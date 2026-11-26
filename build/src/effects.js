@@ -14,6 +14,9 @@ const ROLLSETS = {
 const fxList = st => st.temps || (st.temps = []);
 const fxFlag = (st, f) => fxList(st).find(t => t.flags && t.flags[f]);
 const fxNamed = (st, n) => fxList(st).find(t => t.name === n);
+// Action Negation (Base Mechanics): Neutral Actions Disabled for 1 Turn (Abilities, Changing Position, Equipping, Item actions,
+// Neutral Spells): why st can't take one now, or ""
+const neutralOff = st => (fxFlag(st, "noNeutral") ? "Neutral Actions are Disabled this Turn (Action Negation)" : "");
 function addEffect(st, def) {
   const e = Object.assign({ id: uid(), name: "Effect", src: "", mods: {}, turns: null }, def);
   if (fxFlag(st, "stillness") && e.mods && Object.values(e.mods).some(v => +v < 0) && !e.sus) return null; // Stillness blocks new penalties

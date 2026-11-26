@@ -1801,7 +1801,7 @@ REG("Nitro Charge", {
       if (e) removeEffect(ST, e.id);
       const pa =
         ST.items.some(x => x.eq && /Power Armor/.test(itemName(x))) ||
-        ST.items.some(x => (x.mods || []).some(m => m && m.n === "Power Armor Upgrade"));
+        ST.items.some(x => x.eq && (x.mods || []).some(m => m && m.n === "Power Armor Upgrade")); // at least One Power Armor Piece Equipped
       addEffect(ST, {
         name: "Nitro Charge",
         src: "Nitro Charge",

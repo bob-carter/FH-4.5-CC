@@ -1,0 +1,40 @@
+{
+ "v50.boundActs": [
+  {
+   "b": "Base",
+   "q": "Multi-Legged | Multi-Headed | Horny … Yes."
+  }
+ ],
+ "v50.visor": [
+  {
+   "b": "Base",
+   "q": "A wicked blow to the Head can leave an Opponent dazed … - Augmented Reality Visor"
+  },
+  {
+   "b": "Base",
+   "q": "Cripple Opponents by shattering the bones in their Arms and Legs. … - Augmented Reality Visor"
+  }
+ ],
+ "v50.paddedPaws": [
+  {
+   "b": "Body",
+   "q": "Their Paws must be Exposed to take advantage of the sound dampening effect, preventing them from wearing any of the following: … - Rad Wheels: Roller Skates - Artificial Lift: Jet Boots"
+  }
+ ],
+ "v50.immortal": [
+  {
+   "b": "Soul",
+   "q": "- Suffer Concussed. - Receive Damage Equal or Greater than their Max Total HP to the Main Body or Head within One Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Combining with the following Two Characteristics will change the following: … - Avatar"
+  }
+ ],
+ "v50.sin": [
+  {
+   "b": "Soul",
+   "q": "Lust Overflowing desire. +40 PP Every Turn. … Gluttony Taking more than necessary. Completely devour and permanently destroy Any Equipped Item for 1 AP. HP and Mana is Recovered based on the Remaining Item ID and Mana. Any Traits and Souls from the Item will be usable as long as they have the requirements for them. Taking a Successful Short Rest or Long Rest will Remove All Traits and Souls acquired in this matter."
+  }
+ ]
+}

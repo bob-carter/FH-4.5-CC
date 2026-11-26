@@ -201,6 +201,8 @@ REG("Motionless Casting", {
 });
 REG("Multi-Tailed", {
   order: 5,
+  // Bound tables: Binding Any Tail Disables the Actions made with All Tails (actions.js)
+  rules: { allTailsBound: 1 },
   vAuto(st, o) {
     return (o.tier | 0) === 0 ? 8 : (o.tier | 0) === 1 ? Math.min(8, fl((st.lvl.level | 0) / 3)) : null;
   },
@@ -495,7 +497,7 @@ REG("Possessive Hold", {
   }
 });
 REG("Prehensile Ponytail", {
-  apOnly: { label: "Hair", re: /^$/, lost: st => (st.bound.Hair ? "Hair Bound" : st.bound.Head ? "Head Bound" : "") } // Bound table: Hair or Head Bound
+  apOnly: { label: "Hair", re: /^$/, lost: st => (st.bound.Hair ? "Hair Bound" : headBound(st) ? "Head Bound" : "") } // Bound table: Hair or (Any) Head Bound
 });
 REG("Prehensile Tail", {
   order: 20,
@@ -524,7 +526,7 @@ REG("Prehensile Twintail", {
       v = e && e.m ? e.m["EVA@H"] | 0 : 0;
     if (v < 0) return [["EVA@H", v, "Prehensile Twintail (Hair Evasion penalty ×2)"]];
   },
-  apOnly: { label: "Hair", re: /^$/, lost: st => (st.bound.Hair ? "Hair Bound" : st.bound.Head ? "Head Bound" : "") } // Bound table: Hair or Head Bound
+  apOnly: { label: "Hair", re: /^$/, lost: st => (st.bound.Hair ? "Hair Bound" : headBound(st) ? "Head Bound" : "") } // Bound table: Hair or (Any) Head Bound
 });
 REG("Professional Wrestler", {
   order: 30,

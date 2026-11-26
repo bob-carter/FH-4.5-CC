@@ -292,8 +292,32 @@ function sensRollRaw(extra, label) {
       orgasmNotice(ST, "Orgasm (" + total + ")");
     }
   }
-  if (ST.cur.sensThisTurn >= 2 && total >= 26) effect += " · Neutral Actions disabled 1 turn";
-  if (ST.cur.sensThisTurn >= 4 && total >= 51) effect += " · Offensive Actions disabled 1 turn";
+  // Action Negation: the Second or any later Sensitivity Roll in the Turn at 26 Or Higher Disables Neutral Actions for 1 Turn, the
+  // Fourth or later at 51 Or Higher Offensive Actions (neutralOff reads noNeutral; the Offensive Rolls are a dis list). Automation:
+  // actionNeg (off: only noted on the roll)
+  const an = auto("actionNeg") && !ignore;
+  if (ST.cur.sensThisTurn >= 2 && total >= 26 && !ignore) {
+    if (an && !fxNamed(ST, "Action Negation: Neutral"))
+      addEffect(ST, {
+        name: "Action Negation: Neutral",
+        src: "Sensitivity " + total,
+        turns: 1,
+        flags: { noNeutral: 1 },
+        note: "Neutral Actions Disabled for 1 Turn"
+      });
+    effect += " · Neutral Actions disabled 1 turn";
+  }
+  if (ST.cur.sensThisTurn >= 4 && total >= 51 && !ignore) {
+    if (an && !fxNamed(ST, "Action Negation: Offensive"))
+      addEffect(ST, {
+        name: "Action Negation: Offensive",
+        src: "Sensitivity " + total,
+        turns: 1,
+        dis: OFFR.slice(),
+        note: "Offensive Actions Disabled for 1 Turn"
+      });
+    effect += " · Offensive Actions disabled 1 turn";
+  }
   delete ST.cur.bloomX;
   delete ST.cur.barPenX;
   if (bcMid) effect += " · " + bcMid;

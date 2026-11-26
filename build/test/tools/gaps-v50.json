@@ -1,0 +1,182 @@
+[
+ [
+  "Items",
+  58,
+  "A Limb with a Held Item can still make every Action (its Actions aren't limited to what the Item can do) (claim check v50)"
+ ],
+ [
+  "Items",
+  161,
+  "Character Creation's 100 Item Points and converting Leftover Points into EP (claim check v50)"
+ ],
+ [
+  "Base",
+  2294,
+  "Severed used to Disable a Body Part without removing it (claim check v50)"
+ ],
+ [
+  "Base",
+  2301,
+  "Cybernetics inflicting Severed (claim check v50)"
+ ],
+ [
+  "Items",
+  484,
+  "Injectables need a Limb not Covered by an Armor Piece (and an Opponent forcibly injected with an Attack Roll) (claim check v50)"
+ ],
+ [
+  "Items",
+  522,
+  "Paroxetine: preventing PP Gain and Mindbreak is by hand (claim check v50)"
+ ],
+ [
+  "Items",
+  7948,
+  "Enhanced Armory: Traits with prerequisites (when the Item or the Character fulfils them; Item Traits not fulfilling those of Character Creation) (claim check v50)"
+ ],
+ [
+  "Items",
+  7954,
+  "Enhanced Armory: an Enhanced Fling still needs Push & Pull (prerequisites aren't checked) (claim check v50)"
+ ],
+ [
+  "Items",
+  7958,
+  "Enhanced Armory's prerequisite rule not applying to Armory Creation and White Armory Items (claim check v50)"
+ ],
+ [
+  "Body",
+  3865,
+  "Divide & Conquer: Duplicates sharing a Single Soul (Main Stats, Curses, Blessings and Soul Characteristics affecting everyone); only Items checked (claim check v50)"
+ ],
+ [
+  "Body",
+  3873,
+  "Divide & Conquer: Defeating a Duplicate yields no EP (EP is awarded by hand) (claim check v50)"
+ ],
+ [
+  "Body",
+  95,
+  "Hyper Sensitive Body: the chosen Body Part becoming Lewd-Targetable when Non-Erotic is Exposed (claim check v50)"
+ ],
+ [
+  "Body",
+  97,
+  "Hyper Sensitive Body: the Upper Portion's places (claim check v50)"
+ ],
+ [
+  "Body",
+  98,
+  "Hyper Sensitive Body: the Lower Portion's places (claim check v50)"
+ ],
+ [
+  "Body",
+  2996,
+  "Multi-Tailed: Binding Any Tail Drops All Held Items from Every Tail (Actions of All Tails Disabled: built) (claim check v50)"
+ ],
+ [
+  "Body",
+  3719,
+  "Extreme Stretchiness: Binding Multiple Body Parts with a Single Limb and Grapple Roll (the Roll Penalties combined) (claim check v50)"
+ ],
+ [
+  "Soul",
+  2303,
+  "Shinobi No Jutsu's Specialized Equipment isn't an Item on the sheet: Held, OD 1/1 (claim check v50)"
+ ],
+ [
+  "Soul",
+  2359,
+  "Shinobi No Jutsu's Specialized Equipment isn't an Item on the sheet: Held, OD 1/1 (claim check v50)"
+ ],
+ [
+  "Soul",
+  2397,
+  "Shinobi No Jutsu's Specialized Equipment isn't an Item on the sheet: Held, OD 1/1 (claim check v50)"
+ ],
+ [
+  "Magic",
+  964,
+  "Wordless Connection ignoring Earplugs (their immunity still stops it) (claim check v50)"
+ ],
+ [
+  "Magic",
+  965,
+  "Wordless Connection ignoring Shan: No Evil (Hearing) (claim check v50)"
+ ],
+ [
+  "Magic",
+  1633,
+  "Exchange switches the Caster with the target only: not Two Other Characters or Items (claim check v50)"
+ ],
+ [
+  "Magic",
+  1635,
+  "Exchange redirecting Unresolved Spells and Ranged Physical Actions to whoever was switched (claim check v50)"
+ ],
+ [
+  "Magic",
+  1639,
+  "Exchange switching a Character with a Dropped Item (claim check v50)"
+ ],
+ [
+  "Magic",
+  2515,
+  "False Doll: Dolls aren't separate Characters (they can't change Position or affect Group Dynamics; AP shared) (claim check v50)"
+ ],
+ [
+  "Magic",
+  2523,
+  "False Doll against an AOE: the d(Dolls + 1) roll and the Dolls removed are by hand (claim check v50)"
+ ],
+ [
+  "Magic",
+  2527,
+  "False Doll: not usable while Hidden, Dolls not becoming Hidden (moving freely while Threatened: built) (claim check v50)"
+ ],
+ [
+  "Magic",
+  2707,
+  "Honeyed Words: the forced move Near them on their Next Turn is a note (claim check v50)"
+ ],
+ [
+  "Magic",
+  2709,
+  "Honeyed Words: Airborne Opponents forcibly Grounded for 1 Turn (a note) (claim check v50)"
+ ],
+ [
+  "Magic",
+  2711,
+  "Honeyed Words: not usable on a Character incapable of Changing Position (claim check v50)"
+ ],
+ [
+  "Magic",
+  2995,
+  "Lewd Healing when the Character makes themselves Roll for Sensitivity (claim check v50)"
+ ],
+ [
+  "Physical",
+  436,
+  "Slam!'s Second Attack limited to Professional Warrior, No Need for Spells and Full Force (claim check v50)"
+ ],
+ [
+  "Physical",
+  437,
+  "Slam!'s Second Attack limited to Professional Warrior, No Need for Spells and Full Force (claim check v50)"
+ ],
+ [
+  "Physical",
+  438,
+  "Slam!'s Second Attack limited to Professional Warrior, No Need for Spells and Full Force (claim check v50)"
+ ],
+ [
+  "Physical",
+  1214,
+  "Aphrodisiac Fluid's chance to inflict Heartache (claim check v50)"
+ ],
+ [
+  "Physical",
+  2136,
+  "Nitro Charge with R.A.P.E: PP increases caused by them Doubled (claim check v50)"
+ ]
+]

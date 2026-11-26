@@ -277,6 +277,12 @@ function pillPart(t, name, def, turns, next, side) {
   }
   const st = d.status;
   delete d.status;
+  // Taking more of the Same Pill or Injectable while it is in effect restarts its Turn Duration (not a second copy)
+  const nm = name + (side ? " (side effect)" : "");
+  fxList(t)
+    .filter(x => x.name === nm && x.src === "Pills & Injectables")
+    .forEach(x => removeEffect(t, x.id));
+  if (!side) t.cur.pillQ = (t.cur.pillQ || []).filter(q => q.name !== name);
   const e = addEffect(
     t,
     Object.assign({ name: name + (side ? " (side effect)" : ""), src: "Pills & Injectables", turns }, d)

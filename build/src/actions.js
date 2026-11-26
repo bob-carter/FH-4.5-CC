@@ -127,6 +127,12 @@ function afterBind(path, val) {
       note((m[1] === "items" ? itemName(o) : o.name) + " is Stuck (Profane): the wearer can't unequip it.");
       return;
     }
+    // Action Negation: no Equipping or Unequipping while Neutral Actions are Disabled
+    if (m && o && ST.cur.inBattle && neutralOff(ST)) {
+      o.eq = !val;
+      note(neutralOff(ST) + ".");
+      return;
+    }
   }
   {
     const m = path.match(/^clothes\.(\d+)\.(eq|layer)$/);
@@ -415,13 +421,20 @@ function doCombatRoll() {
       return;
     }
   }
-  // Binding (AP): Actions made with Bound Wings, a Bound Snake Body, a Bound Tentacle or Bound Hair (Ponytail & Twintail) are Disabled
+  // Binding (AP): Actions made with Bound Wings, a Bound Snake Body, a Bound Tentacle, Horns, Tail or Tongue, or Bound Hair (Ponytail &
+  // Twintail) are Disabled; with Multi-Tailed, Any Tail Bound Disables the Actions of All Tails
+  const tailBound =
+    /Tail/.test(R.part || "") &&
+    regRule(ST, "allTailsBound") &&
+    Object.entries(ST.bound || {}).some(([p, b]) => b && /Tail/.test(p) && !/Snake/.test(p) && !boundFree(ST, p));
   if (
     OFFR.includes(key) &&
     R.part &&
-    (/^(Tentacle|Wing|Snake Body)/.test(R.part) || (R.part === "Hair" && !regRule(ST, "tangledHair"))) &&
-    ST.bound[R.part] &&
-    !(typeof boundFree === "function" && boundFree(ST, R.part))
+    (tailBound ||
+      ((/^(Tentacle|Wing|Snake Body|Horn|Tail|Tongue)/.test(R.part) ||
+        (R.part === "Hair" && !regRule(ST, "tangledHair"))) &&
+        ST.bound[R.part] &&
+        !(typeof boundFree === "function" && boundFree(ST, R.part))))
   ) {
     log("✕ " + (RNAME[key] || key), R.part + " is Bound: Actions made with it are Disabled");
     commit();
@@ -535,6 +548,11 @@ function doCombatRoll() {
       commit();
       return;
     }
+  }
+  if (ts && !ts.key && ST.cur.inBattle && neutralOff(ST)) {
+    log("✕ " + ts.name, neutralOff(ST) + " (a Neutral Spell)");
+    commit();
+    return;
   }
   {
     const im = rollImmuneTxt(sr, ts);

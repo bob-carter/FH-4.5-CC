@@ -71,6 +71,21 @@ function defenseChain(p, tC, tst, all) {
           .join("|")
       )
       .filter(Boolean);
+  // Stages of Penetration: a Tentacle currently Penetrating can't Evade a roll aimed at it
+  if (
+    p.part &&
+    /Tentacle/.test(p.part) &&
+    typeof holdsOf === "function" &&
+    holdsOf(tst).pen.some(x => x.with === p.part)
+  )
+    chain = chain
+      .map(g =>
+        g
+          .split("|")
+          .filter(k => k !== "EVA")
+          .join("|")
+      )
+      .filter(Boolean);
   if (p.noBar)
     chain = chain
       .map(g =>

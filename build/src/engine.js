@@ -2061,6 +2061,12 @@ function computeDice(st, C, F, S) {
       blab = "Wings bound by a character";
     }
   }
+  // Stages of Penetration: once Penetration is at the First Stage, the Penetrated Character's Evasion is Disabled (the Character
+  // Penetrating with a Cock: cockPenetrating below; with a Tentacle, only that Tentacle's: encounter.js defenseChain)
+  if (Object.values(st.pen || {}).some(v => (v | 0) > 0)) {
+    pct = 100;
+    blab = "Penetrated";
+  }
   if (st.bound.Hair && !regRule(st, "tangledHair")) {
     pct = 100;
     blab = "Hair bound";

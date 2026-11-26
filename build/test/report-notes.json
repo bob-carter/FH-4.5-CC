@@ -1563,7 +1563,7 @@
   [
    "Pills & Injectables",
    "Pill (from next turn, 5 turns, then side effects 5 turns) or Injectable (both now, 3 turns); the effects that are modifiers, flags or Status Effects; Overdosed after Max Total HP ÷ 40 doses and the defeat on another dose; rests reset the count.",
-   "Effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects, +1 AP), Ivermectin's Parasitization, force-feeding / injecting an Opponent; Acetaminophen's Zero HP penalties negated (by hand)."
+   "Effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects, +1 AP), Ivermectin's Parasitization, force-feeding / injecting an Opponent; Acetaminophen's Zero HP penalties negated (by hand); Injectables needing a Limb not Covered by an Armor Piece, and forcing one with an Attack Roll."
   ],
   [
    "Povidone-Iodine Wipe",
@@ -1778,7 +1778,7 @@
   [
    "Multi-Tailed",
    "One more Tail per Tail (Immediate / Gradual), each an extra Action; Fluffy, Silky and Healthy stacking.",
-   "A Restraint binding Every Tail together."
+   "A Restraint binding Every Tail together; Binding Any Tail Dropping All Held Items from Every Tail."
   ],
   [
    "Minion Recruitment",
@@ -1843,7 +1843,7 @@
   [
    "Shinobi No Jutsu",
    "Loadout and Uses (Enemies by Category, +1 every two Levels), Traps (laid on their Position, sprung Near / leaving, the Evasion Rolls), Caltrops, Ball Bearings, Noise Maker (Near characters), Explosive Powder, Disruption (an Attack Roll at a Group), Flashbang, Pulse Grenade (Tech bodies, Cybernetics), Gooey Bomb, Sonic Grenade, Smoke Bomb, Fake Threat, Firecracker, Glitter Bomb (2 AP to remove), −20 Attack and Grapple.",
-   "A laid Trap's OD (aiming at it); the Pulse Grenade on Power Armor, Battery Bitch and Items; the Gooey Bomb's 100 OD per Limb and Glacialis-imbued Attacks breaking it; the Loadout changed only at a Long Rest."
+   "A laid Trap's OD (aiming at it); the Pulse Grenade on Power Armor, Battery Bitch and Items; the Gooey Bomb's 100 OD per Limb and Glacialis-imbued Attacks breaking it; the Loadout changed only at a Long Rest; Its Specialized Equipment as Items (Held, OD 1/1)."
   ],
   [
    "Animalistic",
@@ -1868,7 +1868,7 @@
   [
    "Cybernetics",
    "Mods and their limits, part-only Mods, the Resistance / MR penalty, Overclock and Soul Lifter, the Multi Mods; halved damage; no restoring by Resting, Consumables, Concoctions, Regeneration, Life Drain or Life Devour; Mana repair; Integrated Items can't be Dropped or Taken; Power Off / BSOD / Pulse disable Mod Effects.",
-   "Removing a Cybernetic part by True / False Shapeshifter or Baleful Transformation; True Shapeshifter and Vitakinesis still heal them; Integrated Items: the 1 AP toggle, one per part and no Held Items, restoring their HP / ID, Enhanced / Malice Traits and Tsukumogami toggles."
+   "Removing a Cybernetic part by True / False Shapeshifter or Baleful Transformation; True Shapeshifter and Vitakinesis still heal them; Integrated Items: the 1 AP toggle, one per part and no Held Items, restoring their HP / ID, Enhanced / Malice Traits and Tsukumogami toggles; Inflicting Severed."
   ],
   [
    "Refined Automatonic Pacification Equipment (R.A.P.E)",
@@ -2048,7 +2048,7 @@
   [
    "Enhanced Armory",
    "Traits granted by the Item.",
-   "Its Sustained Spells Canceled when the Item is Dropped or reaches 0 ID; also when Mana runs short or the Trait is Disabled. An item's Elemental Absorption (item Traits don't reach passive hooks)."
+   "Its Sustained Spells Canceled when the Item is Dropped or reaches 0 ID; also when Mana runs short or the Trait is Disabled. An item's Elemental Absorption (item Traits don't reach passive hooks); Traits with prerequisites: when the Item or the Character fulfils them, Item Traits not fulfilling Character Creation's, Fling still needing Push & Pull, not for Armory Creation / White Armory Items."
   ],
   [
    "Stillness",
@@ -2098,7 +2098,7 @@
   [
    "Hyper Sensitive Body",
    "A Non-Erotic Sensitivity modifier with its MM or MR bonus.",
-   "Choosing which Body Part and how Sensitive it is."
+   "Choosing which Body Part and how Sensitive it is; The Upper / Lower Portion places a Lewd Roll can then Target."
   ],
   [
    "Elemental Immunity",
@@ -2118,7 +2118,7 @@
   [
    "Lewd Healing",
    "The ×10 healing from PP.",
-   "Healslut raising it to ×20."
+   "Healslut raising it to ×20; Making themselves Roll for Sensitivity (only an Ally's Lewd or Violate triggers it)."
   ],
   [
    "Headless",
@@ -2173,7 +2173,7 @@
   [
    "Options After Being Bound",
    "Release + Evasion offered while holding.",
-   "An Opponent Bound with their Arms can't be Evaded unless they Release them (Evasion is still offered); Releasing regaining Evasion (Binding or Penetrating doesn't Disable it)."
+   "An Opponent Bound with their Arms can't be Evaded unless they Release them (Evasion is still offered); Releasing a Grapple regaining Evasion (Binding doesn't Disable it; Penetrating with a Cock does)."
   ],
   [
    "Shield Bearer",
@@ -2198,12 +2198,12 @@
   [
    "Exchange",
    "Switching places (not Bound / Penetrated / holding characters), free of Threatened / Surrounded.",
-   "A Character made Airborne by the switch falling: 20% of Max Total HP Physical Direct Damage to All Body Parts and Knock Down."
+   "A Character made Airborne by the switch falling: 20% of Max Total HP Physical Direct Damage to All Body Parts and Knock Down; Switching Two Other Characters or Items (only the Caster with the target), a Character with a Dropped Item, and redirecting Unresolved Spells and Ranged Physical Actions."
   ],
   [
    "Divide & Conquer",
    "Creating Duplicates (AP and Total Max HP given); the Original Merging with its Duplicates.",
-   "A Duplicate Merging with Another Duplicate; Duplicates' Single HP Pool (each Body Part keeps its own HP; only the Main Body's Max HP is set)."
+   "A Duplicate Merging with Another Duplicate; Duplicates' Single HP Pool (each Body Part keeps its own HP; only the Main Body's Max HP is set); Duplicates sharing a Single Soul (Main Stats, Curses, Blessings and Soul Characteristics affect everyone) and a Single HP Pool; no EP for Defeating a Duplicate."
   ],
   [
    "Resize Convenience",
@@ -2366,11 +2366,6 @@
    "Mating Press's −10 against Impregnation (Impregnation is resolved by hand)."
   ],
   [
-   "Action Negation",
-   "The count of Sensitivity Rolls in a Turn and the 26+ / 51+ results, noted on the roll.",
-   "Disabling Neutral Actions (2 Rolls, 26 Or Higher) and Offensive Actions (4 Rolls, 51 Or Higher) for 1 Turn."
-  ],
-  [
    "Ejaculation (Base Mechanics)",
    "400 PP threshold, Forced Direct / Indirect checks, the Forced penalties (−100 Mana, −15 for a Turn), Delay (0 AP, 3 times), the Mana a Willing Ejaculation inside costs.",
    "Forced Indirect's Top 20% read from the triggering roll (it is asked); after a Delay, anything that can cause Ejaculation triggering it Automatically; Outside: −25 Mana unless Evaded (a note)."
@@ -2379,11 +2374,6 @@
    "Orgasm Pleasure Reduction",
    "PP −800 at 1000 PP with a Sensitivity Roll of 61 or Higher, or Masturbating.",
    "A Successful Lewd or Violate Roll made with their Pussy or Ass against someone."
-  ],
-  [
-   "Penetration and Evasion",
-   "Violate initiators, Arms limited to Stage 3 (Fist Deep: All Five), no Evasion against a further Violate on that hole, Interrupting and Endure.",
-   "The Penetrated Opponent's Evasion Disabled from Stage 1; the Penetrator's Evasion Disabled with a Cock (only that Tentacle with a Tentacle)."
   ],
   [
    "Multiple Rolls (Action Order)",
@@ -2414,6 +2404,71 @@
    "Multipartite",
    "The Virus's True Damage on the infected Tech's parts; one Virus at a time.",
    "Battery Bitch (and the other Tool Forms) as an infected Tech: the sheet has no Tool Forms."
+  ],
+  [
+   "Extreme Stretchiness",
+   "Immune to Direct Physical Damage and Physical Status Effects, Incendium / Glacialis ×2 and guaranteed, Physical Actions at Far, pulling Far characters Near (not Lead Weight).",
+   "Binding Multiple Body Parts with a Single Limb and Grapple Roll."
+  ],
+  [
+   "Wordless Connection",
+   "Voice actions through the bond while Silenced or with the Mouth Penetrated.",
+   "Ignoring the targets' Earplugs and Shan: No Evil (Hearing)."
+  ],
+  [
+   "False Doll",
+   "Decoys against Single-Target rolls (d(Dolls + 1)), moving freely while Threatened.",
+   "Dolls as separate Characters (Position, Group Dynamics, shared AP); the AOE roll; not usable while Hidden."
+  ],
+  [
+   "Honeyed Words",
+   "The Curse Roll against Resistance, once a turn, Voice blocks.",
+   "The forced move and Airborne Grounding (notes); not usable on a Character incapable of Changing Position."
+  ],
+  [
+   "Slam!",
+   "Moving the Opponent Far and smashing them into a Second Opponent.",
+   "The Second Attack limited to Professional Warrior, No Need for Spells and Full Force."
+  ],
+  [
+   "Aphrodisiac Fluid",
+   "The Non-Erotic Sensitivity Rolls until a Resistance Roll; Oral Sensitivity after an Oral hit.",
+   "The chance to inflict Heartache."
+  ],
+  [
+   "Nitro Charge",
+   "Power Armor bonuses (with an Equipped piece), switching off Energy Conserver.",
+   "R.A.P.E's PP increases Doubled."
+  ],
+  [
+   "Severed",
+   "Reducing the part to Zero HP; permanent until removed.",
+   "Disabling a Body Part without removing it."
+  ],
+  [
+   "Held Items",
+   "Equipping to Arms, Tails, Long Tongues and Tentacles; dropping on Bind, Damage and Orgasm.",
+   "A Limb holding an Item limited to that Item's Actions."
+  ],
+  [
+   "Player Character Creation Item Limit",
+   "Item costs by Main Category.",
+   "The 100 Points to spend, and Leftover Points converted into EP."
+  ],
+  [
+   "Seal: Marchosias (Loyalty of the Fallen)",
+   "A Complete Summon's Damage Doubled.",
+   "A Partial Summon: Damage, AP and Traits Halved."
+  ],
+  [
+   "Jinx",
+   "Bottom-percentage rolls failing automatically, with 5 True Damage to the Main Body.",
+   "Overcoming it: a Top 20% Roll against a Bottom 20% target Cancels Jinx and inflicts 5 True Damage on the Opponent."
+  ],
+  [
+   "Mating Bond",
+   "The bonded Opponent marked (doubled damage when boosted).",
+   "Staying by their side and Attacking Any Opponents who get Near (a note)."
   ]
  ],
  "boosts": [

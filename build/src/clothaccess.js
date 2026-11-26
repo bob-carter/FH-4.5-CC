@@ -294,7 +294,12 @@ function itemAimList(t) {
           (od != null ? " (" + od + "/" + ip.od + " OD)" : "") +
           (dr ? " · dropped" : "") +
           (o.broken ? " · destroyed" : ""),
-        pen: dr ? 0 : ITEM_AIM_PEN,
+        // Dropped: no roll needed (no penalty); Equipped: the Same Penalty As The Body Part It Is Equipped To; Unequipped: −20
+        pen: dr
+          ? 0
+          : o.eq && o.slot && computeFor(t).parts.some(p => p.n === o.slot)
+            ? +(computeFor(t).parts.find(p => p.n === o.slot).pen || 0)
+            : ITEM_AIM_PEN,
         dropped: dr,
         unique: !!o.unique && !!o.eq
       };

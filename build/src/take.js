@@ -90,6 +90,7 @@ function takeAct(tid, id) {
   const t = tabOf(tid),
     o = t && (t.items || []).find(x => x.id === id);
   if (!t || !o || !(defeatedNow(t) || (!isAlly(t, ST) && evaOff(t)))) return;
+  if (ST.cur.inBattle && neutralOff(ST)) return note(neutralOff(ST) + ".");
   const b = takeBlock(t, o);
   if (b) return note(b);
   const c = takeCost(o);
@@ -107,6 +108,7 @@ function handAct(kind, tid, id) {
     o = (ST.items || []).find(x => x.id === id);
   if (!t || !o) return;
   if (kind === "place" ? isAlly(t, ST) || !evaOff(t) : !isAlly(t, ST)) return;
+  if (ST.cur.inBattle && neutralOff(ST)) return note(neutralOff(ST) + ".");
   const b = takeBlock(ST, o);
   if (b) return note(b);
   const c = ST.cur.inBattle ? 1 : 0;

@@ -35141,5 +35141,365 @@
    "b": "Curses",
    "q": "An Opponent who has been Successfully Cursed will unintentionally spread that Same Curse to Any Unfortunate Allies within the Same Group who have selected that Particular Curse. Each Opponent will be forced to make a Resistance Roll against the Original Strength of the Curse that the first Opponent was afflicted with. A Failed Roll will inflict the Opponent with the Same Curse."
   }
+ ],
+ "v50.actionNeg": [
+  {
+   "b": "Base",
+   "q": "Both Neutral and Offensive Actions can be Disabled for 1 Turn depending on the Sensitivity Roll Result and Number of Sensitivity Rolls made within a Single Turn."
+  },
+  {
+   "b": "Base",
+   "q": "Neutral | 26 Or Higher | 2"
+  },
+  {
+   "b": "Base",
+   "q": "Offensive | 51 Or Higher | 4"
+  }
+ ],
+ "v50.penEva": [
+  {
+   "b": "Base",
+   "q": "A Violate Roll can be dodged with an Evasion Roll, Barrier Roll, or with Certain Traits before Penetration occurs. Once Penetration is at the First Stage, Evasion for the Opponent is Disabled, but a Mana Barrier can still be used to prevent Penetration from Advancing a Stage."
+  },
+  {
+   "b": "Base",
+   "q": "Evasion is Disabled for the Character who initiated Violate if Penetration is done with a Cock. For Tentacles, Evasion is Disabled only for the Tentacle currently performing the Penetration."
+  }
+ ],
+ "v50.itemAimEq": [
+  {
+   "b": "Items",
+   "q": "Equipped | Same Penalty As The Body Part It Is Equipped To."
+  },
+  {
+   "b": "Items",
+   "q": "Dropped | N/A. Roll Not Needed."
+  }
+ ],
+ "v50.customOpt": [
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: Optional"
+  }
+ ],
+ "v50.dnShield": [
+  {
+   "b": "Base",
+   "q": "- Character A has a Shield that gives a 10 Sided OD Damage Negation Dice, a Characteristic that gives a 10 Sided HP Damage Negation Dice, and a Trait that gives a 5 Sided HP Damage Negation Dice. Only the Dice for HP Damage Negation are combined, resulting in a 15 Sided HP Damage Negation Dice."
+  }
+ ],
+ "v50.boundActs": [
+  {
+   "b": "Base",
+   "q": "Battle Dancer Disabled. | Horny, Ponytail, & Twintail Disabled. | Actions made with Horns are Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Actions made with Tail are Disabled. | Actions made with All Tails are Disabled if Any Tail is Bound. | Actions made with Tongue are Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Multi-Legged | Multi-Headed | Horny … Yes."
+  }
+ ],
+ "v50.pills": [
+  {
+   "b": "Items",
+   "q": "The most popular dose form of medication, they come in a variety of shapes and colors, all promising to cure your ills. Just pop one in your Mouth and it will work its magic on the Next Turn. You’ll feel great! At least until it wears off. Once its Benefits have run their course, you will start experiencing its Side Effects. Both Benefits and Side Effects last 5 Turns."
+  },
+  {
+   "b": "Items",
+   "q": "Taking more of the Same Pill or Injectable while it is in effect will restart its Turn Duration. Multiple different Pills and Injectables can be in effect at once. However, using too many of either before taking a Successful Short Rest or Long Rest will result in a Unique Special Status Effect called Overdosed. When Overdosed, All Offensive and Reactionary Rolls, with the exception of Sensitivity, will suffer a -50 Penalty. Taking Any Pill or Injectable while Overdosed will result in them being Instantly Defeated."
+  }
+ ],
+ "v50.dnc": [
+  {
+   "b": "Body",
+   "q": "Any AP that was originally limited to a Specific Action will be usable for Any Action when given to a Duplicate."
+  },
+  {
+   "b": "Body",
+   "q": "If the Original is Defeated, the Duplicates will remain active until they too are Defeated."
+  }
+ ],
+ "v50.wrongfulDW": [
+  {
+   "b": "Soul",
+   "q": "Wrongful Insertion | Items up to 2 Weight can be used as an Insertable."
+  }
+ ],
+ "v50.multiTailedEva": [
+  {
+   "b": "Body",
+   "q": "- -20 Evasion for Tails."
+  }
+ ],
+ "v50.paddedPaws": [
+  {
+   "b": "Body",
+   "q": "Completely silent. While using Shinobi No Jutsu: Smoke Bomb, Stealth, Bael: True Invisibility, or Invisibility while Grounded, Opponents will be completely unable to Target them with Offensive Rolls or dodge with Evasion Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "Their Paws must be Exposed to take advantage of the sound dampening effect, preventing them from wearing any of the following: … - Rad Wheels: Roller Skates - Artificial Lift: Jet Boots"
+  }
+ ],
+ "v50.stretch": [
+  {
+   "b": "Body",
+   "q": "They are Immune to Direct Physical Damage and Physical Status Effects. They simply shrug off the Attacks as if nothing happened. Their stretchiness, however, does not protect them from Elemental Imbued Damage and Spells, especially from anything Imbued with Incendium or Glacialis. Anything Imbued with them will inflict Double Damage and their Elemental Status Effects are Guaranteed unless the Character has Immunity."
+  },
+  {
+   "b": "Body",
+   "q": "Cannot pull Lead Weight Characters. Target can pull them instead for 1 AP if their BPD is Equal or Greater then theirs."
+  }
+ ],
+ "v50.forms": [
+  {
+   "b": "Soul",
+   "q": "Both Henshin A Go Go Baby and Magical Girl Transformation will always apply to Both States."
+  }
+ ],
+ "v50.immortal": [
+  {
+   "b": "Soul",
+   "q": "- Main Body will have Immutable HP, but Defeat Conditions will follow the ones for Avatar."
+  },
+  {
+   "b": "Soul",
+   "q": "- Suffer Concussed. - Receive Damage Equal or Greater than their Max Total HP to the Main Body or Head within One Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Combining with the following Two Characteristics will change the following: … - Avatar"
+  }
+ ],
+ "v50.sin": [
+  {
+   "b": "Soul",
+   "q": "Lust Overflowing desire. +40 PP Every Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Wrath Self-destructive rage. Double Damage in exchange for inflicting the Same Damage onto themselves. Can choose what Body Part receives the self-inflicted Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Lust Overflowing desire. +40 PP Every Turn. … Gluttony Taking more than necessary. Completely devour and permanently destroy Any Equipped Item for 1 AP. HP and Mana is Recovered based on the Remaining Item ID and Mana. Any Traits and Souls from the Item will be usable as long as they have the requirements for them. Taking a Successful Short Rest or Long Rest will Remove All Traits and Souls acquired in this matter."
+  }
+ ],
+ "v50.special": [
+  {
+   "b": "Soul",
+   "q": "Default of 4 TP and will gain TP at Twice As Fast. They will start off earning Traits Every Level instead of Every 2 Levels."
+  },
+  {
+   "b": "Soul",
+   "q": "Reward Double EP when Defeated."
+  },
+  {
+   "b": "Soul",
+   "q": "The Amount of Traits they can possess for their Category is Doubled. Reward Double EP when Defeated or Killed."
+  }
+ ],
+ "v50.wordlessSilence": [
+  {
+   "b": "Magic",
+   "q": "- Silence"
+  }
+ ],
+ "v50.lewdHealAlly": [
+  {
+   "b": "Magic",
+   "q": "- An Ally makes the Character Roll for Sensitivity."
+  }
+ ],
+ "v50.harm": [
+  {
+   "b": "Magic",
+   "q": "By reversing the process to magically mend wounds, the Character can directly inflict Damage on Opponents with an Attack Roll and can freely choose what Body Parts are Damaged. Harm cannot be dodged with an Evasion Roll. It must be challenged with either a Resistance or Struggle Roll."
+  }
+ ],
+ "v50.harmImbue": [
+  {
+   "b": "Magic",
+   "q": "Elemental Magic cannot be applied to Harm."
+  }
+ ],
+ "v50.reversal": [
+  {
+   "b": "Physical",
+   "q": "The Character can repay back all the pain and humiliation they endured throughout the fight in one massive Physical Attack. All HP Damage inflicted on the Character during Battle can be used to increase the Physical Damage of One Attack. How much Damage can be added is Determined by the Amount of HP Lost."
+  },
+  {
+   "b": "Physical",
+   "q": "HP Loss ÷ 2 = Bonus Physical Damage (Rounded Down)"
+  },
+  {
+   "b": "Physical",
+   "q": "Once used, the accumulated Bonus Physical Damage they had been building up will be reset to Zero and will have to be built up again. This will reset even if they miss so be careful!"
+  }
+ ],
+ "v50.relentless": [
+  {
+   "b": "Physical",
+   "q": "This effect is Cumulative and is lost if a Roll is directed at a Different Body Part. The only exception to losing the Bonus for Targeting a Different Body Part is if the Character switches from Breast to Nipples or Pussy to Clit."
+  },
+  {
+   "b": "Physical",
+   "q": "Bonuses for an Offensive Roll can be transferred to a Different Offensive Roll as long as it is still Targeting the Same Body Part."
+  }
+ ],
+ "v50.stance": [
+  {
+   "b": "Physical",
+   "q": "Pour all your strength and mental focus into Damaging your Opponents. Sacrifice Attack and Evasion for Extra Physical Damage and Resistance."
+  },
+  {
+   "b": "Physical",
+   "q": "-1 Attack & Evasion Roll = +1 Extra Physical Damage & Resistance"
+  },
+  {
+   "b": "Physical",
+   "q": "-1 Base Physical Damage = +1 To Any Chosen Offensive Roll"
+  }
+ ],
+ "v50.afterimageDecoy": [
+  {
+   "b": "Physical",
+   "q": "Any Opponent Targeting them will have to first Roll a Dice Size Equivalent to the Number of Copies plus the Original. If the Opponent is using a Single-Target Action and Rolls a 1, they will be able to Target the Original. Even if the Opponent does manage to Target them, the Character can still Evade or Defend themselves."
+  }
+ ],
+ "v50.afterimage": [
+  {
+   "b": "Physical",
+   "q": "All Copies will disappear if the Character is Successfully Targeted."
+  },
+  {
+   "b": "Physical",
+   "q": "Afterimage is Disabled if Any Leg or Snake Body is Bound or Reduced to 0 HP. Can freely Change Position while Threatened or Surrounded."
+  }
+ ],
+ "v50.regeneration": [
+  {
+   "b": "Physical",
+   "q": "Allows a Character to Passively Restore HP at the Beginning of their Turn. This Trait can be taken up to Four Times, improving the healing factor each time and replacing the previous version. Characters can distribute the HP gained however they want."
+  }
+ ],
+ "v50.regenRows": [
+  {
+   "b": "Physical",
+   "q": "Second | Mid | 10% of Max Total HP | Within 2 Turn"
+  },
+  {
+   "b": "Physical",
+   "q": "Third | Fast | 15% of Max Total HP | Within 1 Turn"
+  }
+ ],
+ "v50.aphroFluid": [
+  {
+   "b": "Physical",
+   "q": "A Lewd Roll that consists of a concentrated liquid that when absorbed can cause the Opponent to lose themselves to pleasure. This will force the Opponent to make a Non-Erotic Sensitivity Roll with a -10 Modifier for Every Offensive Roll, Reactionary Roll, and Neutral Action made until they have made a Successful Resistance Roll against the Original Roll."
+  },
+  {
+   "b": "Physical",
+   "q": "A Successful Roll on Oral will allow Lewd and Violate Rolls to force the Opponent to make Oral Sensitivity Rolls for the remainder of the Battle."
+  }
+ ],
+ "v50.nitro": [
+  {
+   "b": "Physical",
+   "q": "Power Armor The following benefits are granted as long as at least One Active Power Armor Piece is Equipped: +20 to All Offensive and Certain Reactionary Rolls (Evasion / Escape / Struggle) +20 Base Physical Damage Triple Weight Capacity. Multiply Spell Damage by Double."
+  },
+  {
+   "b": "Physical",
+   "q": "Toggling On Nitro Charge while Energy Conserver is On will switch both."
+  }
+ ],
+ "v50.empyreal": [
+  {
+   "b": "Curses",
+   "q": "Heaven on Earth. Reality itself twists around the Character to create an enclosed area that resembles their idea of eternal paradise for those they deem worthy. Allies within this Dimensional Space will be empowered to the heights of a divine being. They can be granted Multiple Effects and Each Effect has an EP Cost."
+  },
+  {
+   "b": "Curses",
+   "q": "The Character cannot drop below 0 EP or low enough to drop a Level."
+  },
+  {
+   "b": "Curses",
+   "q": "The Default Size of this Dimensional Space is Near, but this can be expanded to Far or Distant for Increased EP Cost."
+  }
+ ],
+ "v50.profaneArticle": [
+  {
+   "b": "Curses",
+   "q": "Pour your essence into a Wearable Item to transform it into a Profane Item. This will lower their CM by -10."
+  },
+  {
+   "b": "Curses",
+   "q": "If the Character does not possess the Corresponding Curse connected to the Trait, they will be automatically given the Curse at 50 Strength."
+  }
+ ],
+ "v50.visor": [
+  {
+   "b": "Base",
+   "q": "A wicked blow to the Head can leave an Opponent dazed … - Augmented Reality Visor"
+  },
+  {
+   "b": "Base",
+   "q": "Cripple Opponents by shattering the bones in their Arms and Legs. … - Augmented Reality Visor"
+  }
+ ],
+ "v50.actionNegTurn": [
+  {
+   "b": "Base",
+   "q": "Both Neutral and Offensive Actions can be Disabled for 1 Turn depending on the Sensitivity Roll Result and Number of Sensitivity Rolls made within a Single Turn."
+  }
+ ],
+ "s50.sleeve": [
+  {
+   "b": "Items",
+   "q": "[ Only Upper Or Lower Arm] | Total Max CD: 10/10"
+  }
+ ],
+ "s50.dainty": [
+  {
+   "b": "Body",
+   "q": "Dainty | Softer than most. | +1 Magic Trait. +5 Resistance. -5 Escape / Struggle / Grapple."
+  }
+ ],
+ "s50.loving": [
+  {
+   "b": "Body",
+   "q": "Loving | +10 Tentacle Lewd Roll. -10 Tentacle Attack & Curse Roll."
+  }
+ ],
+ "s50.brown": [
+  {
+   "b": "Body",
+   "q": "Brown | Warmth | +2 Lewd / +2 Sensitivity"
+  }
+ ],
+ "s50.exonerateDemonic": [
+  {
+   "b": "Magic",
+   "q": "Demonic | Instantly reduces HP for the Main Body to 1. All Other Body Parts are reduced to Zero."
+  }
+ ],
+ "s50.coward": [
+  {
+   "b": "Physical",
+   "q": "Incompatible with Protector."
+  }
+ ],
+ "s50.weaponMastery": [
+  {
+   "b": "Physical",
+   "q": "All Additional Physical Attacks earned from Weapon Mastery cannot be used to activate the Trait again."
+  }
  ]
 }

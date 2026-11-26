@@ -58,7 +58,12 @@ const AUTO_INFO = [
       ["sensPP", "PP gain", "Sensitivity results add PP."],
       ["sensMana", "Mana loss", "Sensitivity results, squirting and ejaculation remove Mana."],
       ["sensDmg", "Main Body damage", "Sensitivity results damage the Main Body."],
-      ["sensTemp", "Temporary penalties", "Sensitivity results add their temporary roll penalties."]
+      ["sensTemp", "Temporary penalties", "Sensitivity results add their temporary roll penalties."],
+      [
+        "actionNeg",
+        "Action Negation",
+        "A result of 26+ on the 2nd or later Sensitivity Roll of a turn Disables Neutral Actions for 1 Turn; 51+ on the 4th or later Disables Offensive Actions."
+      ]
     ]
   ],
   [
@@ -549,7 +554,7 @@ function useAbility(n, inputs) {
   if (!row) return;
   const [e, A] = row;
   if (abilUsed(e, A)) return;
-  const why = (A && A.ok ? A.ok() : "") || metaBlock(ST, e);
+  const why = (A && A.ok ? A.ok() : "") || metaBlock(ST, e) || (ST.cur.inBattle ? neutralOff(ST) : "");
   if (why) {
     note(why);
     return;

@@ -2372,18 +2372,6 @@
    "s": "built",
    "where": "Surrender on a Natural 100 (actions.js)"
   },
-  "Base|Action Negation|Both Neutral and Offensive Actions can be Disabled for 1 Turn depending on the Sensitivity Roll Resu": {
-   "s": "gap",
-   "why": "Action Negation: Neutral / Offensive Actions aren't Disabled after 2 / 4 Sensitivity Rolls in a Turn (only noted on the roll) (claim check v49)"
-  },
-  "Base|Action Negation|Neutral | 26 Or Higher | 2": {
-   "s": "gap",
-   "why": "Action Negation: Neutral | 26 Or Higher | 2 (noted only) (claim check v49)"
-  },
-  "Base|Action Negation|Offensive | 51 Or Higher | 4": {
-   "s": "gap",
-   "why": "Action Negation: Offensive | 51 Or Higher | 4 (noted only) (claim check v49)"
-  },
   "Base|Sensitivity Roll Exceptions|Not all sexual interactions will require the need for a Sensitivity Roll to Gain PP. Instead of Roll": {
    "s": "text",
    "why": "Sensitivity Roll exceptions: PP from the dice size, settled at the table"
@@ -2879,14 +2867,6 @@
   "Base|Stages of Penetration & Struggling|Characters can attempt to use a Violate Roll on one of their Opponent's inviting holes (Oral / Ass /": {
    "s": "built",
    "where": "Violate and Penetration: dodged before, Struggle during; the penetrating character's Evasion disabled (encounter.js, holds.js)"
-  },
-  "Base|Stages of Penetration & Struggling|A Violate Roll can be dodged with an Evasion Roll, Barrier Roll, or with Certain Traits before Penet": {
-   "s": "gap",
-   "why": "Once Penetration is at the First Stage, the Penetrated Opponent's Evasion isn't Disabled (only no Evasion against that Violate) (claim check v49)"
-  },
-  "Base|Stages of Penetration & Struggling|Evasion is Disabled for the Character who initiated Violate if Penetration is done with a Cock. For ": {
-   "s": "gap",
-   "why": "Evasion isn't Disabled for the Character Penetrating with a Cock (or the Tentacle doing it) (claim check v49)"
   },
   "Base|Interrupting Penetration|Penetration can be interrupted and ended at Any Stage with a Successful Combat Spell of at least Mod": {
    "s": "built",
@@ -3529,8 +3509,8 @@
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
   },
   "Base|Severed|Alternatively, it can be used to Disable without removing the Body Part, resulting in the same Effec": {
-   "s": "built",
-   "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
+   "s": "gap",
+   "why": "Severed used to Disable a Body Part without removing it (claim check v50)"
   },
   "Base|Severed|Permanent unless Removed with Traits or True Shapeshifter.": {
    "s": "built",
@@ -3545,8 +3525,8 @@
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
   },
   "Base|Severed|- Cybernetics": {
-   "s": "built",
-   "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
+   "s": "gap",
+   "why": "Cybernetics inflicting Severed (claim check v50)"
   },
   "Base|Knock Down|Opponents can be toppled over and forced onto the ground with the right amount of force against thei": {
    "s": "built",
@@ -5087,8 +5067,8 @@
    "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Injectables|Great for emergencies and when you need that hit right now. As long as they have a Limb not Covered ": {
-   "s": "built",
-   "where": "entry Pills & Injectables (its data / registry record)"
+   "s": "gap",
+   "why": "Injectables need a Limb not Covered by an Armor Piece (and an Opponent forcibly injected with an Attack Roll) (claim check v50)"
   },
   "Items|Injectables|An Opponent can be forcibly injected with an Attack Roll.": {
    "s": "gap",
@@ -5147,8 +5127,8 @@
    "where": "entry Pills & Injectables (its data / registry record)"
   },
   "Items|Effect Chart|Paroxetine | Prevent PP Gain and Mindbreak. | All Sensitivity Rolls are made with a 100 Sided Dice.": {
-   "s": "built",
-   "where": "entry Pills & Injectables (its data / registry record)"
+   "s": "gap",
+   "why": "Paroxetine: preventing PP Gain and Mindbreak is by hand (claim check v50)"
   },
   "Items|Adhesive Bandages|Passive | Body Adornment | OD: 1/1 | Wearable | Cost: 1 AP": {
    "s": "built",
@@ -13527,8 +13507,8 @@
    "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Loyalty of the Fallen|When called upon with a Complete Summon, All Damage Dealt by Marchosias is Doubled. During a Partial": {
-   "s": "built",
-   "where": "Seal record: Seal: Marchosias (Loyalty of the Fallen)"
+   "s": "gap",
+   "why": "Seal: Marchosias: the Partial Summon halving Damage, AP and Traits (the Complete Summon doubling is built) (claim check v50 sample)"
   },
   "Items|Most Common Appearance|A Large Owl, its unblinking eyes always looking out into the distance.": {
    "s": "text",
@@ -16551,8 +16531,8 @@
    "why": "Enhanced Armory: a Sustained Spell from an Enhanced Item isn't Canceled when the Item is Dropped or its ID reaches Zero (the Item's own rules for Canceling aren't built) (claim check v34 sample)"
   },
   "Items|Enhanced Armory|Traits with prerequisites can still be used without them as long as they are not dependent on a diff": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Enhanced Armory"
+   "s": "gap",
+   "why": "Enhanced Armory: Traits with prerequisites (when the Item or the Character fulfils them; Item Traits not fulfilling those of Character Creation) (claim check v50)"
   },
   "Items|Enhanced Armory|Ex:": {
    "s": "flavour",
@@ -16563,16 +16543,16 @@
    "where": "modification record (reg/mods.js): Enhanced Armory"
   },
   "Items|Enhanced Armory|- An Enhanced Item with Fling cannot be used without Push & Pull as its effect is limited to Push & ": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Enhanced Armory"
+   "s": "gap",
+   "why": "Enhanced Armory: an Enhanced Fling still needs Push & Pull (prerequisites aren't checked) (claim check v50)"
   },
   "Items|Enhanced Armory|Beware; Opponents can use the Extra Trait as well if they manage to steal their Enhanced Item and Eq": {
    "s": "built",
    "where": "modification record (reg/mods.js): Enhanced Armory"
   },
   "Items|Enhanced Armory|Does not apply to Items made with Armory Creation and White Armory.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Enhanced Armory"
+   "s": "gap",
+   "why": "Enhanced Armory's prerequisite rule not applying to Armory Creation and White Armory Items (claim check v50)"
   },
   "Items|Malice Infused|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatib": {
    "s": "built",
@@ -17565,8 +17545,8 @@
    "where": "Held, Wearable: one Held Item per limb, dropped when the limb is bound or damaged, limited actions (holds.js, reg)"
   },
   "Items|Held|A Limb with a Held Item will have its Actions limited to only the abilities the Item is capable of p": {
-   "s": "built",
-   "where": "Held, Wearable: one Held Item per limb, dropped when the limb is bound or damaged, limited actions (holds.js, reg)"
+   "s": "gap",
+   "why": "A Limb with a Held Item can still make every Action (its Actions aren't limited to what the Item can do) (claim check v50)"
   },
   "Items|Wearable|Wearable Items can be Equipped to a number of Different Body Parts depending on the Item. They can b": {
    "s": "built",
@@ -17717,8 +17697,8 @@
    "why": "recording items on the sheet"
   },
   "Items|Player Character Creation Item Limit|Players are given 100 Points that can be used to purchase Items and Modifications. The Cost of any g": {
-   "s": "built",
-   "where": "100 creation points and category costs (engine.js ITEM_COST; item.cost)"
+   "s": "gap",
+   "why": "Character Creation's 100 Item Points and converting Leftover Points into EP (claim check v50)"
   },
   "Items|Item Category|Warfare | 10": {
    "s": "built",
@@ -19198,16 +19178,16 @@
    "why": "Hyper Sensitive Body: choosing which Non-Erotic Body Part and how Sensitive it is isn't built (a flat Non-Erotic modifier) (claim check v35 sample)"
   },
   "Body|Hyper Sensitive Body|For the Body Part, Lewd Rolls will be able to Target it whenever Non-Erotic is Exposed for the Appro": {
-   "s": "built",
-   "where": "entry Hyper Sensitive Body (its data / registry record)"
+   "s": "gap",
+   "why": "Hyper Sensitive Body: the chosen Body Part becoming Lewd-Targetable when Non-Erotic is Exposed (claim check v50)"
   },
   "Body|Hyper Sensitive Body|- Upper Portion | Small of the Back / Neck / Ears / Armpits / Etc": {
-   "s": "built",
-   "where": "entry Hyper Sensitive Body (its data / registry record)"
+   "s": "gap",
+   "why": "Hyper Sensitive Body: the Upper Portion's places (claim check v50)"
   },
   "Body|Hyper Sensitive Body|- Lower Portion | Thighs / Stomach / Feet / Etc": {
-   "s": "built",
-   "where": "entry Hyper Sensitive Body (its data / registry record)"
+   "s": "gap",
+   "why": "Hyper Sensitive Body: the Lower Portion's places (claim check v50)"
   },
   "Body|Hyper Sensitive Body|The Non-Erotic Sensitivity Roll for the Chosen Body Part will be given an Additive Modifier in excha": {
    "s": "built",
@@ -22934,12 +22914,12 @@
    "where": "entry Multi-Tailed (its data / registry record)"
   },
   "Body|Multi-Tailed|The Penalties for having Tails Bound with this Characteristic is different from Prehensile Tail.": {
-   "s": "built",
-   "where": "entry Multi-Tailed (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v50)"
   },
   "Body|Multi-Tailed|- Binding Any Tail will temporarily Disable All Actions and Drop All Held Items from Every Tail.": {
-   "s": "built",
-   "where": "entry Multi-Tailed (its data / registry record)"
+   "s": "gap",
+   "why": "Multi-Tailed: Binding Any Tail Drops All Held Items from Every Tail (Actions of All Tails Disabled: built) (claim check v50)"
   },
   "Body|Multi-Tailed|- Restraint Pacification Equipment can be used to Bind Every Tail Together.": {
    "s": "gap",
@@ -24310,8 +24290,8 @@
    "why": "Extreme Stretchiness: Tying Up their Bound Limbs (1 AP, to the environment or another limb) isn't built (Body read claim by claim, 2026-10-29)"
   },
   "Body|Offense|The malleable nature of their Body doesn't just affect their defense, but also their offense. All Ph": {
-   "s": "built",
-   "where": "entry Extreme Stretchiness (its data / registry record)"
+   "s": "gap",
+   "why": "Extreme Stretchiness: Binding Multiple Body Parts with a Single Limb and Grapple Roll (the Roll Penalties combined) (claim check v50)"
   },
   "Body|Offense|Cannot pull Lead Weight Characters. Target can pull them instead for 1 AP if their BPD is Equal or G": {
    "s": "built",
@@ -24534,8 +24514,8 @@
    "where": "entry Divide & Conquer (its data / registry record)"
   },
   "Body|Upon Creation|Duplicates will always spawn Near the Character who created them and without Any Items. They are abl": {
-   "s": "built",
-   "where": "entry Divide & Conquer (its data / registry record)"
+   "s": "gap",
+   "why": "Divide & Conquer: Duplicates sharing a Single Soul (Main Stats, Curses, Blessings and Soul Characteristics affecting everyone); only Items checked (claim check v50)"
   },
   "Body|Defeat Condition|Duplicates do not have individual HP for each Body Part, but a Single HP Pool that is depleted regar": {
    "s": "gap",
@@ -24546,8 +24526,8 @@
    "where": "entry Divide & Conquer (its data / registry record)"
   },
   "Body|Defeat Condition|Defeating a Duplicate will not yield Any EP.": {
-   "s": "built",
-   "where": "entry Divide & Conquer (its data / registry record)"
+   "s": "gap",
+   "why": "Divide & Conquer: Defeating a Duplicate yields no EP (EP is awarded by hand) (claim check v50)"
   },
   "Body|Merging|Duplicates can Merge with Another Duplicate or with the Original for 1 AP. The one who initiated the": {
    "s": "gap",
@@ -27330,12 +27310,12 @@
    "why": "One Spell Pony: doubled Polemokinesis penalties and the guaranteed-status option (the partial table)"
   },
   "Soul|Mana Barrier|Only One Specialization can be chosen.": {
-   "s": "built",
-   "where": "entry Mana Barrier (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v50)"
   },
   "Soul|Mana Barrier|Magic Trait Spell (Automatically Given If This Is Chosen)": {
-   "s": "built",
-   "where": "entry Mana Barrier (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v50)"
   },
   "Soul|Mana Barrier|Only Single-Target Spells can be Cast.": {
    "s": "gap",
@@ -27899,8 +27879,8 @@
    "why": "Fundamental Force Imbalance on an Item: the Vehement Resilience / Vulnerability (Curse Strength on the Item, Curse Rolls with it) isn't built (claim check v33)"
   },
   "Soul|Henshin A Go Go Baby!|Transform! The Character can switch from an Unpowered State to a Powered State, becoming a whole new": {
-   "s": "built",
-   "where": "entry Henshin A Go Go Baby! (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v50)"
   },
   "Soul|Henshin A Go Go Baby!|Their Unpowered State is quite limited. These limitations include:": {
    "s": "built",
@@ -27923,8 +27903,8 @@
    "where": "entry Henshin A Go Go Baby! (its data / registry record)"
   },
   "Soul|Henshin A Go Go Baby!|Characters with True Shapeshifter can have a Different Set of Characteristics and Traits every time ": {
-   "s": "built",
-   "where": "entry Henshin A Go Go Baby! (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v50)"
   },
   "Soul|Henshin A Go Go Baby!|Both Henshin A Go Go Baby and Magical Girl Transformation will always apply to Both States.": {
    "s": "built",
@@ -30773,8 +30753,8 @@
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
   "Soul|Flashbang|Held | OD: 1/1": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Shinobi No Jutsu's Specialized Equipment isn't an Item on the sheet: Held, OD 1/1 (claim check v50)"
   },
   "Soul|Flashbang|Can temporarily dazzle Characters with a bright flash of light and deafening noise. This will force ": {
    "s": "built",
@@ -30901,8 +30881,8 @@
    "why": "Gooey Bomb: Glacialis lets a Trapped Character break free at once (built); Attacks Imbued with Glacialis destroying the Bindings they Target aren't (claim check v28)"
   },
   "Soul|Sonic Grenade|Held | OD: 1/1": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Shinobi No Jutsu's Specialized Equipment isn't an Item on the sheet: Held, OD 1/1 (claim check v50)"
   },
   "Soul|Sonic Grenade|Emits a high pitched sound not audible to normal humans, but very disruptive to those with Animal Ea": {
    "s": "built",
@@ -30957,8 +30937,8 @@
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
   "Soul|Glitter Bomb|Held | OD: 1/1": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Shinobi No Jutsu's Specialized Equipment isn't an Item on the sheet: Held, OD 1/1 (claim check v50)"
   },
   "Soul|Glitter Bomb|Creates a rainbow colored mess that covers All Near Opponents. All that glitter and powder can cause": {
    "s": "built",
@@ -35710,12 +35690,12 @@
    "where": "entry Wordless Connection (its data / registry record)"
   },
   "Magic|Wordless Connection|- Earplugs": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "Wordless Connection ignoring Earplugs (their immunity still stops it) (claim check v50)"
   },
   "Magic|Wordless Connection|- Shan: No Evil | Hearing": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "Wordless Connection ignoring Shan: No Evil (Hearing) (claim check v50)"
   },
   "Magic|Wordless Connection|- Silence": {
    "s": "built",
@@ -36678,20 +36658,20 @@
    "where": "Exchange: meta line (requirements and costs read from it)"
   },
   "Magic|Exchange|Grants a Character the power to instantaneously Switch the Positions of Two Different Characters or ": {
-   "s": "built",
-   "where": "entry Exchange (its data / registry record)"
+   "s": "gap",
+   "why": "Exchange switches the Caster with the target only: not Two Other Characters or Items (claim check v50)"
   },
   "Magic|Exchange|All Unresolved Spells and Physical Actions made with a Ranged Weapon, Sharpshooter, Vacuum Blast, or": {
-   "s": "built",
-   "where": "entry Exchange (its data / registry record)"
+   "s": "gap",
+   "why": "Exchange redirecting Unresolved Spells and Ranged Physical Actions to whoever was switched (claim check v50)"
   },
   "Magic|Exchange|Physical Actions that require the Target to be Near will continue unhindered to either Any Character": {
    "s": "gap",
    "why": "Exchange: Unresolved Physical Actions that need the Target Near don't continue to a Near character after the swap; they stay with their original target (claim check v28 sample)"
   },
   "Magic|Exchange|Only Dropped Items can be Switched with a Character.": {
-   "s": "built",
-   "where": "entry Exchange (its data / registry record)"
+   "s": "gap",
+   "why": "Exchange switching a Character with a Dropped Item (claim check v50)"
   },
   "Magic|Exchange|Can freely Change Position while Threatened or Surrounded. If a Character is made Airborne, they wil": {
    "s": "gap",
@@ -37354,8 +37334,8 @@
    "where": "entry Jinx (its data / registry record)"
   },
   "Magic|Jinx|It is still possible for a Character under the influence of Jinx to overcome even the worst odds if ": {
-   "s": "built",
-   "where": "entry Jinx (its data / registry record)"
+   "s": "gap",
+   "why": "Jinx: a Top 20% Roll against a Bottom 20% target Canceling Jinx and inflicting 5 True Damage on the Opponent (claim check v50 sample)"
   },
   "Magic|Jinx|The Effects of Jinx can be neutralized with Lucky.": {
    "s": "built",
@@ -38254,8 +38234,8 @@
    "where": "entry False Doll (its data / registry record)"
   },
   "Magic|False Doll|All Dolls are created Near the Original. Although Dolls are incapable of interacting with anything o": {
-   "s": "built",
-   "where": "entry False Doll (its data / registry record)"
+   "s": "gap",
+   "why": "False Doll: Dolls aren't separate Characters (they can't change Position or affect Group Dynamics; AP shared) (claim check v50)"
   },
   "Magic|False Doll|Any Opponent Targeting them will have to Roll a Dice Size Equivalent to the Number of Dolls plus the": {
    "s": "built",
@@ -38266,16 +38246,16 @@
    "where": "entry False Doll (its data / registry record)"
   },
   "Magic|Ex|- Character A creates 3 Dolls. Opponent A uses an AOE to Target 3. They Roll a 4 Sided Dice. A Roll ": {
-   "s": "built",
-   "where": "entry False Doll (its data / registry record)"
+   "s": "gap",
+   "why": "False Doll against an AOE: the d(Dolls + 1) roll and the Dolls removed are by hand (claim check v50)"
   },
   "Magic|Ex|Once the Original has been found, All False Doll created in their image will disappear. The Caster i": {
    "s": "built",
    "where": "entry False Doll (its data / registry record)"
   },
   "Magic|Ex|Can freely Change Position while Threatened or Surrounded. Cannot be used while Hidden nor can Dolls": {
-   "s": "built",
-   "where": "entry False Doll (its data / registry record)"
+   "s": "gap",
+   "why": "False Doll: not usable while Hidden, Dolls not becoming Hidden (moving freely while Threatened: built) (claim check v50)"
   },
   "Magic|Fabricated Threat|Active | Attack Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Any": {
    "s": "built",
@@ -38562,16 +38542,16 @@
    "where": "Honeyed Words: meta line (requirements and costs read from it)"
   },
   "Magic|Corruption Stage: Perverse Or Higher|Their Voice can be used to magically compel an Opponent to move Near them. The Opponent will need to": {
-   "s": "built",
-   "where": "entry Honeyed Words (its data / registry record)"
+   "s": "gap",
+   "why": "Honeyed Words: the forced move Near them on their Next Turn is a note (claim check v50)"
   },
   "Magic|Corruption Stage: Perverse Or Higher|Airborne Opponents drawn to them will be forcibly Grounded. As long as they are capable of becoming ": {
-   "s": "built",
-   "where": "entry Honeyed Words (its data / registry record)"
+   "s": "gap",
+   "why": "Honeyed Words: Airborne Opponents forcibly Grounded for 1 Turn (a note) (claim check v50)"
   },
   "Magic|Corruption Stage: Perverse Or Higher|Cannot be used on a Character incapable of Changing Position or if the user's Mouth is being Penetra": {
-   "s": "built",
-   "where": "entry Honeyed Words (its data / registry record)"
+   "s": "gap",
+   "why": "Honeyed Words: not usable on a Character incapable of Changing Position (claim check v50)"
   },
   "Magic|Corruption Stage: Sinful Or Higher|Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn": {
    "s": "built",
@@ -38982,12 +38962,12 @@
    "why": "Lewd Healing: Healslut raising the ×10 to ×20 isn't built (claim check v37)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|This can be done a Number of Ways:": {
-   "s": "built",
-   "where": "entry Lewd Healing (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v50)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|- Character make themselves Roll for Sensitivity.": {
-   "s": "built",
-   "where": "entry Lewd Healing (its data / registry record)"
+   "s": "gap",
+   "why": "Lewd Healing when the Character makes themselves Roll for Sensitivity (claim check v50)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|- An Ally makes the Character Roll for Sensitivity.": {
    "s": "built",
@@ -42410,16 +42390,16 @@
    "where": "entry Slam! (its data / registry record)"
   },
   "Physical|Slam!|- Professional Warrior": {
-   "s": "built",
-   "where": "entry Slam! (its data / registry record)"
+   "s": "gap",
+   "why": "Slam!'s Second Attack limited to Professional Warrior, No Need for Spells and Full Force (claim check v50)"
   },
   "Physical|Slam!|- No Need for Spells": {
-   "s": "built",
-   "where": "entry Slam! (its data / registry record)"
+   "s": "gap",
+   "why": "Slam!'s Second Attack limited to Professional Warrior, No Need for Spells and Full Force (claim check v50)"
   },
   "Physical|Slam!|- Full Force": {
-   "s": "built",
-   "where": "entry Slam! (its data / registry record)"
+   "s": "gap",
+   "why": "Slam!'s Second Attack limited to Professional Warrior, No Need for Spells and Full Force (claim check v50)"
   },
   "Physical|Slam!|Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character.": {
    "s": "built",
@@ -43382,8 +43362,8 @@
    "where": "entry Aphrodisiac Fluid (its data / registry record)"
   },
   "Physical|Corruption Stage: Damned|Has a Chance to inflict Heartache.": {
-   "s": "built",
-   "where": "entry Aphrodisiac Fluid (its data / registry record)"
+   "s": "gap",
+   "why": "Aphrodisiac Fluid's chance to inflict Heartache (claim check v50)"
   },
   "Physical|Corruption Stage: Damned|Active | Lewd Roll #2": {
    "s": "built",
@@ -44858,8 +44838,8 @@
    "where": "entry Nitro Charge (its data / registry record)"
   },
   "Physical|Nitro Bonuses|R.A.P.E All PP increases caused by them are Doubled.": {
-   "s": "built",
-   "where": "entry Nitro Charge (its data / registry record)"
+   "s": "gap",
+   "why": "Nitro Charge with R.A.P.E: PP increases caused by them Doubled (claim check v50)"
   },
   "Physical|Nitro Bonuses|Transformative Mech Suit: Full Mech Only Defensive capables are greatly increased. Speed-wise, their": {
    "s": "built",
@@ -47478,8 +47458,8 @@
    "where": "Mating Bond: meta line (requirements and costs read from it)"
   },
   "Curses|Mating Bond|Any Opponent who Successfully Impregnates them or is Impregnated by them will become supernaturally ": {
-   "s": "built",
-   "where": "entry Mating Bond (its data / registry record)"
+   "s": "gap",
+   "why": "Mating Bond: staying by their side and Attacking Any Opponents who get Near is a note (claim check v50 sample)"
   },
   "Curses|Mating Bond|Only One Opponent can be Affected at a time.": {
    "s": "built",

@@ -47,6 +47,8 @@ function itemRec(e) {
 function itemIs(o, flag) {
   return !!itemRec(o && BYKEY[o.key])[flag];
 }
+// Bound tables: Any Head Bound (Multi-Headed's extra Heads too) disables Horny, Prehensile Ponytail and Twintail
+const headBound = st => Object.entries(st.bound || {}).some(([p, b]) => b && /^Head( \d+)?$/.test(p));
 function itemsNamed(st, n) {
   return (st.items || []).filter(o => itemActive(o) && BYKEY[o.key].n === n);
 }

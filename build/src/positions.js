@@ -291,6 +291,10 @@ function moveHeld(st) {
 }
 // a costed move by st relative to target group tg
 async function moveTo(st, tg, to) {
+  if (st.cur.inBattle && neutralOff(st)) {
+    note(tabName(st) + ": " + neutralOff(st) + ".");
+    return;
+  }
   // Knock Down / Paralyzed: no Physically Changing Positions (Base Mechanics, Status Effects; Paralyzed: not Without Magic)
   {
     const ps = (st.status || []).find(s => s.name === "Knock Down" || s.name === "Paralyzed");
@@ -602,6 +606,7 @@ const POS_ACT = {
       L = g && (ENC.piles || {})[g.id],
       i = L ? L.findIndex(x => x.o.id === el.dataset.id) : -1;
     if (i < 0) return;
+    if (ST.cur.inBattle && neutralOff(ST)) return note(neutralOff(ST) + ".");
     const c = pileCost(ST);
     if (c && ST.cur.ap < c) {
       note("Needs " + c + " AP.");

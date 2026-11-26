@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.132.0",
+  "version": "0.7.133.0",
   "changelog": [
+    {
+      "v": "0.7.133.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Built from v49's gaps: Action Negation: a 26+ result on the 2nd or any later Sensitivity Roll of a turn Disables Neutral Actions for 1 Turn (Abilities, Changing Position, Equipping, item actions, Neutral Spells); 51+ on the 4th or later Disables Offensive Actions; its own Automation switch (Sensitivity Rolls, on by default)",
+        "Built from v49's gaps: once Penetration is at Stage 1 the Penetrated Character's Evasion is Disabled; with a Tentacle Penetrating, rolls aimed at that Tentacle can't be Evaded. Corrected v49: the Character Penetrating with a Cock already had Evasion Disabled (only the Tentacle half was missing)",
+        "Claim check v50 (owners with 3 and 4 untested claims, v49's leftover Base and Items lines): 94 claims tested, initially 52 pass / 42 fail (6 fixed, 36 gaps); 6 text",
+        "Fixed: taking the same Pill or Injectable again restarts its Duration (it added a second copy); Elemental Magic can't be applied to Harm; an Equipped Item is aimed at with its Body Part's penalty (−20 only Unequipped); Nitro Charge's Power Armor bonuses need an Equipped piece; Bound Horns, Tails and Tongues can't make Actions, and with Multi-Tailed Any Bound Tail stops All Tails; any Bound Head disables Horny, Prehensile Ponytail and Twintail",
+        "Claim check v50 sample (seed 53241): 3 of 10 failed (Marchosias' Partial Summon, Jinx's escape, Mating Bond's guarding: gaps)",
+        "Test tools: build/test/tools/probe/ runs a check block in the sheet before its quotes exist",
+        "New Open question: who a Willing Ejaculation Outside lands on and what their Evasion Roll must beat"
+      ]
+    },
     {
       "v": "0.7.132.0",
       "date": "2026-11-26",

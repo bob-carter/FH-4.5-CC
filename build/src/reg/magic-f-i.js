@@ -571,6 +571,7 @@ REG("Harm", {
   special: {
     spell: 1,
     noCondense: 1, // its damage is a share of the target's Max HP: Condense doesn't apply (user 2026-11-23)
+    noImbue: 1, // "Elemental Magic cannot be applied to Harm"
     def: ["RES", "STR"],
     dmg: x => PK_BASE(x.tier) + C.stats.SD,
     info: () => ({ harmPct: (tierIx(tsTier(curTraitSpell() || { tier: "Minor" })) + 1) * 20 }),
