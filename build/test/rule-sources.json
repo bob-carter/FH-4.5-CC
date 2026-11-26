@@ -33163,5 +33163,63 @@
    "b": "Physical",
    "q": "Staying on top of the latest fashion trends is hard work. They can swap out Clothing in their Inventory for completely new ones during a Long Rest. New Clothing can be given Stunning Style Modifications."
   }
+ ],
+ "v41.extraQuiet": [
+  {
+   "b": "Body",
+   "q": "- Stealth … - Invisibility"
+  },
+  {
+   "b": "Body",
+   "q": "- Stealth … - Invisibility"
+  }
+ ],
+ "s41.flushed": [
+  {
+   "b": "Base",
+   "q": "A surprisingly comforting flame to the Main Body from Incendium that heats an Opponent up in all the right ways. All Pleasure is Doubled."
+  }
+ ],
+ "s41.lactation": [
+  {
+   "b": "Base",
+   "q": "Only a Select Number of Circumstances will make them start Lactating. These are the following:"
+  }
+ ],
+ "s41.simple": [
+  {
+   "b": "Items",
+   "q": "Genitalia | Covered | Covered |"
+  }
+ ],
+ "s41.overdose": [
+  {
+   "b": "Items",
+   "q": "How many Pills or Injectables can be taken before a Character becomes Overdosed depends on their Max Total HP."
+  }
+ ],
+ "s41.intimidation": [
+  {
+   "b": "Body",
+   "q": "Dominate with presence alone. The Smaller the Opponent is relative to the Character, the Bigger the Penalty they will receive for daring to attempt to fight them."
+  }
+ ],
+ "s41.healthy": [
+  {
+   "b": "Body",
+   "q": "Healthy | Flat belly. | N/A"
+  }
+ ],
+ "s41.greed": [
+  {
+   "b": "Soul",
+   "q": "Sin Embodiment … Greed Hoarding for a neverending future. Unequipped Items have 0 Weight while the Weight of Equipped Items are Doubled."
+  }
+ ],
+ "s41.escapeArtist": [
+  {
+   "b": "Physical",
+   "q": "The Character is quite flexible, able to untangle and free themselves more easily than most. They can initiate an Additional Escape Roll after a Failed Roll."
+  }
  ]
 }

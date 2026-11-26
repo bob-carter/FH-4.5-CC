@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.123.0",
+  "version": "0.7.124.0",
   "changelog": [
+    {
+      "v": "0.7.124.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Claim check v41 (owner batch 15, short: Extra Quiet with Stealth and Invisibility; 2 claims tested, both passed)",
+        "Claim check v41 sample: 2 of 10 failed: the Pills & Injectables Overdose limit used the summed body-part maximums (fixed: Max Total HP ÷ 40, the HP stat); Exchange's Airborne fall (a gap)"
+      ]
+    },
     {
       "v": "0.7.123.0",
       "date": "2026-11-26",

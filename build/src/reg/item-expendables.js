@@ -317,7 +317,7 @@ REG("Pills & Injectables", {
         return name + ": " + tabName(t) + " was Overdosed and is Instantly Defeated (Main Body 0 HP)";
       }
       const c = computeFor(t),
-        lim = Math.max(1, fl((c.totalHPmax || c.stats.HP) / 40));
+        lim = Math.max(1, fl((c.stats.HP || c.totalHPmax) / 40)); // Max Total HP: the HP stat (the v9 ruling)
       t.cur.doses = (t.cur.doses | 0) + 1;
       if (P) {
         if (inj) {
