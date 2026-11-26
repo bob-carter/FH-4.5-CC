@@ -1,0 +1,247 @@
+[
+ [
+  "Base",
+  406,
+  "Enemies picking a Trait that requires other Traits aren't granted those Traits automatically (free of their Trait Limit) (claim check v49)"
+ ],
+ [
+  "Base",
+  494,
+  "Actions on several Body Parts or Characters are always one roll: no choice of up to Six Rolls (claim check v49)"
+ ],
+ [
+  "Base",
+  956,
+  "Swap (two Allies switching an Equipped Item) isn't built (claim check v49)"
+ ],
+ [
+  "Base",
+  960,
+  "Give puts the Item into the Ally's Inventory only; it can't be given Equipped (claim check v49)"
+ ],
+ [
+  "Base",
+  968,
+  "Place needs no Grapple Roll on the sheet (only the Opponent's Evasion Disabled) (claim check v49)"
+ ],
+ [
+  "Base",
+  988,
+  "Holding a Wearable Item in a limb without wearing it (claim check v49)"
+ ],
+ [
+  "Base",
+  992,
+  "Body Adornments and Over Adornments aren't Wearable Types on the sheet (clothing layers are Underwear, Outerwear, Overwear and Armor) (claim check v49)"
+ ],
+ [
+  "Base",
+  994,
+  "The targeting order over all Five Wearable Types (Body Adornments and Over Adornments have no layer) (claim check v49)"
+ ],
+ [
+  "Base",
+  1447,
+  "Orgasm Pleasure Reduction: a Successful Lewd or Violate Roll made with their Pussy or Ass at 1000 PP (only Masturbation and a 61+ Sensitivity Roll reduce PP by 800) (claim check v49)"
+ ],
+ [
+  "Base",
+  1457,
+  "Forced Indirect: whether the triggering roll was in the Top 20% is asked, not read from the roll (claim check v49)"
+ ],
+ [
+  "Base",
+  1509,
+  "Once Delay is used, anything that can cause Ejaculation doesn't Automatically Trigger it (the chance is still asked) (claim check v49)"
+ ],
+ [
+  "Base",
+  1517,
+  "Willing Ejaculation Outside: the -25 Mana (unless Evaded) is a note, not applied (claim check v49)"
+ ],
+ [
+  "Base",
+  1539,
+  "Action Negation: Neutral / Offensive Actions aren't Disabled after 2 / 4 Sensitivity Rolls in a Turn (only noted on the roll) (claim check v49)"
+ ],
+ [
+  "Base",
+  1543,
+  "Action Negation: Neutral | 26 Or Higher | 2 (noted only) (claim check v49)"
+ ],
+ [
+  "Base",
+  1545,
+  "Action Negation: Offensive | 51 Or Higher | 4 (noted only) (claim check v49)"
+ ],
+ [
+  "Base",
+  1708,
+  "Birthing: delaying it to a Short Rest, and a Short Rest with a Birth giving no Recovery or Survival Traits (claim check v49)"
+ ],
+ [
+  "Base",
+  1712,
+  "Birthing at a One-Off Threat Short Rest (Automatically) (claim check v49)"
+ ],
+ [
+  "Base",
+  1716,
+  "Birthing at a Hostile Surroundings / Enemy Territory Short Rest (on a 1 or 2) (claim check v49)"
+ ],
+ [
+  "Base",
+  1821,
+  "Hair: Tangled: -1 AP for each Bound Hair Tendril (claim check v49)"
+ ],
+ [
+  "Base",
+  1886,
+  "Airborne: a Grapple by a Character who can't stay Airborne: both Evasion Disabled, the Grappler kept Airborne by the grip (claim check v49)"
+ ],
+ [
+  "Base",
+  1892,
+  "Once Penetration is at the First Stage, the Penetrated Opponent's Evasion isn't Disabled (only no Evasion against that Violate) (claim check v49)"
+ ],
+ [
+  "Base",
+  1894,
+  "Evasion isn't Disabled for the Character Penetrating with a Cock (or the Tentacle doing it) (claim check v49)"
+ ],
+ [
+  "Base",
+  2044,
+  "Release: Binding or Penetrating doesn't Disable Evasion, so Releasing doesn't regain it (the Evasion Bonus is built) (claim check v49)"
+ ],
+ [
+  "Base",
+  2161,
+  "Wet: Frigid choosing Two Offensive Rolls at Once (claim check v49)"
+ ],
+ [
+  "Base",
+  2237,
+  "Harm (Holy Version) inflicting Physical Status Effects (claim check v49)"
+ ],
+ [
+  "Base",
+  2242,
+  "Apothecary removing Physical Status Effects during Battle (claim check v49)"
+ ],
+ [
+  "Base",
+  2245,
+  "Revive removing Physical Status Effects (claim check v49)"
+ ],
+ [
+  "Base",
+  2249,
+  "Lewd Healing removing Physical Status Effects (claim check v49)"
+ ],
+ [
+  "Base",
+  2325,
+  "Level Drain inflicting Heartache (claim check v49)"
+ ],
+ [
+  "Base",
+  2326,
+  "Honeyed Words inflicting Heartache (claim check v49)"
+ ],
+ [
+  "Base",
+  2332,
+  "Level Drain inflicting Stunted (claim check v49)"
+ ],
+ [
+  "Base",
+  2340,
+  "Level Drain inflicting Vulnerable (claim check v49)"
+ ],
+ [
+  "Base",
+  2342,
+  "Pheromone Attraction inflicting Vulnerable (claim check v49)"
+ ],
+ [
+  "Base",
+  2348,
+  "Level Drain inflicting Weakness (claim check v49)"
+ ],
+ [
+  "Base",
+  2349,
+  "Aphrodisiac Breath inflicting Weakness (claim check v49)"
+ ],
+ [
+  "Base",
+  2350,
+  "Aphrodisiac Fluid inflicting Weakness (claim check v49)"
+ ],
+ [
+  "Base",
+  2352,
+  "D.R.A.I.N inflicting Special Status Effects (claim check v49)"
+ ],
+ [
+  "Items",
+  68,
+  "Body Adornments and Over Adornments aren't Wearable Types on the sheet (claim check v49)"
+ ],
+ [
+  "Items",
+  70,
+  "The targeting order over all Five Wearable Types (no Body / Over Adornment layers) (claim check v49)"
+ ],
+ [
+  "Items",
+  7097,
+  "Gags preventing Custom Acoustikinesis Spells (Custom Spells are by hand) (claim check v49)"
+ ],
+ [
+  "Items",
+  7433,
+  "Ointments' Special Removal Condition: Cleanse / Purify / 10 Turns since applied (claim check v49)"
+ ],
+ [
+  "Items",
+  335,
+  "Shields Negating Bleed (claim check v49)"
+ ],
+ [
+  "Items",
+  336,
+  "Shields Negating Severed (claim check v49)"
+ ],
+ [
+  "Items",
+  337,
+  "Shields Negating Concussed (claim check v49)"
+ ],
+ [
+  "Items",
+  338,
+  "Shields Negating All Elemental Status Effects (claim check v49)"
+ ],
+ [
+  "Items",
+  339,
+  "Shields Negating Toxicology (claim check v49)"
+ ],
+ [
+  "Magic",
+  3739,
+  "Anima Imbued into Shields and Mana Barriers (and their rolls replaced with Resistance Rolls) (claim check v49)"
+ ],
+ [
+  "Items",
+  4153,
+  "Enchanted Jewelry: the Mana in its own section below the Main Mana Meter, one line per Accessory (text sheet) (claim check v49)"
+ ],
+ [
+  "Items",
+  4190,
+  "Enchanted Piercings: Casting Spells fueled by their Mana (and the Energy Blast / Dedicated Warrior transfers) (claim check v49)"
+ ]
+]

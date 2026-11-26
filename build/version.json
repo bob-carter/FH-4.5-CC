@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.131.0",
+  "version": "0.7.132.0",
   "changelog": [
+    {
+      "v": "0.7.132.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Claim check v49 (Base, Items and Soul lines with no owner: Barrier Burst's bypass list, Physical Status Effect removal, Sensitivity / Ejaculation / Surrender, the bound tables, penetration, Special Status Effect sources, items, spells, Hordes; owners Shield Bearer, Anima, Enchanted Jewelry / Piercings, Virtue Embodiment, Slam!, Size Matters): 159 claims tested, initially 101 pass / 58 fail (9 fixed, 49 gaps); 25 text",
+        "Fixed: Space Lock and Possession get past Mana Barrier (Barrier Burst's list); a Bound Head disables Horny, Prehensile Ponytail and Twintail; Wondrous Wings Bound by a Character Disable Evasion; a Restraint only on the Arms no longer stops Changing Position; Arms are limited to Stage 3 Penetration (Fist Deep: All Five); a Gag blocks Draconic Spirit: Debilitating Roar; Anima Damage lowers the Body Part's Max HP, its HP dropping only to the new Max (50/100 → 50/90); Patience's bonus is Removed upon moving away",
+        "Claim check v49 sample (seed 52131): 3 of 10 failed (Brainwashing Cum now ends when the Character who gave it is Defeated: fixed; Divide & Conquer's Single HP Pool and Multipartite's Battery Bitch: gaps)",
+        "Test tools: addgap.js / addtext.js put new entries inside claims.json's claims object (a new text entry had landed at the root)",
+        "New Open question: whether a Lewd Roll can Target the Cock before 150 PP"
+      ]
+    },
     {
       "v": "0.7.131.0",
       "date": "2026-11-26",

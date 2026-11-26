@@ -1083,6 +1083,15 @@ REG("Virtue Embodiment", {
       if (temperanceOn() && v > 0) return fl(v / 2);
     },
     sync(st) {
+      // Patience: the Damage Bonus is Removed upon moving away from the Character
+      const pe = fxNamed(st, "Patience");
+      if (
+        pe &&
+        pe.flags &&
+        pe.flags.patience &&
+        !TABS.some(t => t !== st && isAlly(t, st) && virtueOf(t) === 5 && rangeBetween(st, t) === "Near")
+      )
+        st.temps = st.temps.filter(e => e !== pe);
       const sC = computeFor(st);
       if (temperanceOn() && st.cur.inBattle && !entityOf(st)) {
         const S = st.cur._tmp || { hp: {} };

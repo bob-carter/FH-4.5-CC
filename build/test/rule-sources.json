@@ -142,6 +142,10 @@
   {
    "r": "Quick Retrieval / Quick Draw waive only the base cost; Take is free outside battle.",
    "d": "2026-10-28"
+  },
+  {
+   "b": "Base",
+   "q": "Characters can pick up any Near Dropped Items for 1 AP. All Dropped Items will be given their own Position to keep track of them."
   }
  ],
  "pile.spot": [
@@ -838,6 +842,10 @@
   {
    "b": "Items",
    "q": "Armor Pieces can Negate Damage. The Amount Negated is Determined by a Dice and its Size depends on the Max Total Amount of Armor CD Equipped. This is the formula: … Max Total Armor CD ÷ 4 = Damage Negation Dice Size (Rounded Down)"
+  },
+  {
+   "b": "Items",
+   "q": "An Armor Piece can only Cover One Body Part."
   }
  ],
  "armor.covered": [
@@ -13153,6 +13161,10 @@
   {
    "b": "Magic",
    "q": "Can inflict Dazzled on Opponents."
+  },
+  {
+   "b": "Soul",
+   "q": "making All Mana Barrier Rolls against them Automatically Fail. … - Sacratus"
   }
  ],
  "m1.incendiumC": [
@@ -13801,6 +13813,10 @@
   {
    "b": "Magic",
    "q": "High frequency sounds with Sonic Boom can break through Mana Barriers, causing them to Fail, and reduce the ID of Any Shields or Armor Pieces it Targets to Zero regardless of SP."
+  },
+  {
+   "b": "Soul",
+   "q": "making All Mana Barrier Rolls against them Automatically Fail. … - Defense Shatter"
   }
  ],
  "ds.armor": [
@@ -15079,6 +15095,10 @@
   {
    "b": "Magic",
    "q": "HP Restored = Damage Dealt And PP Gained To Undead"
+  },
+  {
+   "b": "Base",
+   "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Heal"
   }
  ],
  "new.cube": [
@@ -15849,6 +15869,10 @@
   {
    "b": "Body",
    "q": "Slow Transformation One Main and Secondary Body Characteristic can be Added, Changed, or Removed for 1 AP."
+  },
+  {
+   "b": "Base",
+   "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - True Shapeshifter"
   }
  ],
  "cc2.multiArmed": [
@@ -16145,6 +16169,10 @@
   {
    "b": "Magic",
    "q": "Alternatively, if the Character themselves is Lactating, Allies can drink directly from her Nipples for 1 AP. This will, however, cause her to make a Nipple Sensitivity Roll. Restore Mana and HP Equivalent to the Amount of Mana Lost."
+  },
+  {
+   "b": "Base",
+   "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Refresh"
   }
  ],
  "cc3.earwear": [
@@ -17219,6 +17247,10 @@
   {
    "b": "Magic",
    "q": "Effect lasts Indefinitely until the Battle Ends. Cannot be Stacked, but can be Replaced with a Slow Heal from a Higher Tier. One Physical Status Effect is Removed Every Second Turn that Slow Heal is Active."
+  },
+  {
+   "b": "Base",
+   "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Slow Heal"
   }
  ],
  "cc4.soothing": [
@@ -17253,6 +17285,10 @@
   {
    "b": "Magic",
    "q": "All Near Undead Characters will be forced to make a Resistance or Struggle Roll Equal or Above 50 to avoid receiving Damage. Otherwise, Soothing Aura will Damage All Body Parts at the Beginning of their Every Turn and force them to Gain PP Equivalent to the HP Restore Value."
+  },
+  {
+   "b": "Base",
+   "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Soothing Aura"
   }
  ],
  "cc4.multiTailed": [
@@ -18347,6 +18383,10 @@
   {
    "b": "Magic",
    "q": "Cannot Repair an Item that has been reduced to 0 ID."
+  },
+  {
+   "b": "Items",
+   "q": "Alternatively, they can use the following Traits: … - Emergency Fix"
   }
  ],
  "cc6.creampuff": [
@@ -20419,6 +20459,10 @@
   {
    "b": "Body",
    "q": "- Ability for Offensive Rolls to Ignore Mana Barrier. This does not Affect Barrier Bust."
+  },
+  {
+   "b": "Soul",
+   "q": "making All Mana Barrier Rolls against them Automatically Fail. … - Through The Veil"
   }
  ],
  "cc9.girthy": [
@@ -22269,6 +22313,14 @@
   {
    "b": "Base",
    "q": "This can only be done during a Successful Short Rest or Long Rest."
+  },
+  {
+   "b": "Base",
+   "q": "- Blacksmith - Handyman - Tinker"
+  },
+  {
+   "b": "Items",
+   "q": "Alternatively, they can use the following Traits: … - Blacksmith - Handyman - Tinker"
   }
  ],
  "s13.codepAO": [
@@ -30158,6 +30210,10 @@
   {
    "b": "Body",
    "q": "- Multi-Tentacled … - Armless"
+  },
+  {
+   "b": "Base",
+   "q": "Multi-Armed … -10 for Each Arm Bound."
   }
  ],
  "v34.metallic": [
@@ -32646,6 +32702,10 @@
   {
    "b": "Magic",
    "q": "Items that have had their ID reduced to 0 cannot have their ID Restored. This also applies to Clothing Body Parts."
+  },
+  {
+   "b": "Items",
+   "q": "Alternatively, they can use the following Traits: … - Item Reconstruction"
   }
  ],
  "v38.paddedPaws": [
@@ -33986,6 +34046,18 @@
   {
    "b": "Base",
    "q": "1. Character A has Two Wearable Items Equipped; One is Underclothes that Covers both their Chest and Shoulders while the other is Outerwear that only Covers their Chest. Opponents can Target the Underclothes, but only if they aim for the Shoulder. Targeting the Chest will only give them the option to Target the Outerwear."
+  },
+  {
+   "b": "Items",
+   "q": "As long as the CD of the Wearable Item that is Equipped to or Covering the Targeted Body Part has been Reduced to Zero, the Action can Target the Next Wearable Type in the succession."
+  },
+  {
+   "b": "Items",
+   "q": "1. Character A has Two Wearable Items Equipped; One is Underclothes that Covers both their Chest and Shoulders while the other is Outerwear that only Covers their Chest. Opponents can Target the Underclothes, but only if they aim for the Shoulder. Targeting the Chest will only give them the option to Target the Outerwear."
+  },
+  {
+   "b": "Items",
+   "q": "2. Character A has Two Wearable Items Equipped; One is Underclothes that Covers both their Chest and Shoulders while the other is Outerwear that only Covers their Chest. The Outerwear CD for the Chest has been previously Reduced to Zero. This allows Opponents to Target the Underclothes for both Shoulders and Chest."
   }
  ],
  "v46.weights": [
@@ -34523,6 +34595,10 @@
   {
    "b": "Magic",
    "q": "Each Successful Use of Life Drain will Remove One Physical Status Effect."
+  },
+  {
+   "b": "Base",
+   "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Life Drain"
   }
  ],
  "s47.burdened": [
@@ -34604,6 +34680,10 @@
   {
    "b": "Physical",
    "q": "Has a Chance to inflict Stunted."
+  },
+  {
+   "b": "Base",
+   "q": "Disrupts the flow of Mana. Prevents the Opponent from Recovering Mana. … - Breath Play"
   }
  ],
  "v48.fullNelson": [
@@ -34620,6 +34700,10 @@
   {
    "b": "Base",
    "q": "- The Members of the Horde have Silvery as their Main Voice. The Horde is given +8 Curse and -8 MR regardless of how many Members are in the Horde."
+  },
+  {
+   "b": "Base",
+   "q": "All Roll Modifiers from Characteristics, Passives, and Self-Targeting are applied to the Enemy Horde as a whole."
   }
  ],
  "s48.presets": [{"b":"Items","q":"Fire Proximity Suit Equipped To: Chest | Weight: Heavy"},{"b":"Items","q":"Hazmat Helmet Equipped To: Head | Weight: Feathery"}],
@@ -34646,6 +34730,416 @@
   {
    "b": "Curses",
    "q": "Embed an Item within their Inventory with One Blessed Trait, transforming it into a Miracle Infused Item. The Character can only choose to embed Blessed Traits they already possess and the Item cannot be Profane or Malice Infused."
+  }
+ ],
+ "v49.belowZero": [
+  {
+   "b": "Base",
+   "q": "There are Twelve Main Stats. Below is a brief description for each Stat and how they impact the game. Only Corruption can fall below Zero."
+  }
+ ],
+ "v49.levelUp": [
+  {
+   "b": "Base",
+   "q": "Experience Points (EP) Gained from Defeating Opponents. Earning enough will Level Up the Character."
+  }
+ ],
+ "v49.weaponEPD": [
+  {
+   "b": "Base",
+   "q": "Extra Physical Damage (EPD) All Weapons can inflict EPD, adding to the BPD of the Character wielding it."
+  }
+ ],
+ "v49.spellTargets": [
+  {
+   "b": "Base",
+   "q": "Reactionary Rolls are done before a Post in response to Offensive Rolls Targeted at a Character. The Amount of Reactionary Rolls that can be performed is Equivalent to the Amount of Offensive Rolls being Rolled at a Character."
+  },
+  {
+   "b": "Base",
+   "q": "Each Spell has a Target Range and Turn Duration. Some Spells can have Multiple Target Ranges that can be chosen. All Spells are capable of Targeting Near, Far, & Distant Characters and Items."
+  },
+  {
+   "b": "Base",
+   "q": "A Single-Target Spell Costs 1 AP. Only One Character or Item can be selected."
+  },
+  {
+   "b": "Base",
+   "q": "An Area-of-Effect (AOE) Spell will Target All Characters or Items within a Group at the Cost of 2 AP."
+  },
+  {
+   "b": "Base",
+   "q": "- Limited to Single-Target."
+  }
+ ],
+ "v49.trueDmg": [
+  {
+   "b": "Base",
+   "q": "True Damage | Damage unaffected by Shields, Armor, Barriers, and Damage Negation."
+  }
+ ],
+ "v49.corrEnemy": [
+  {
+   "b": "Base",
+   "q": "Heroines, Villains, and Distinguished have an Additional Eighth Exclusive Stat unavailable to Enemies."
+  }
+ ],
+ "v49.sustOrgasm": [
+  {
+   "b": "Base",
+   "q": "- Character has an Orgasm or Forced Ejaculation."
+  }
+ ],
+ "v49.tiers": [
+  {
+   "b": "Base",
+   "q": "Below serves as a general guide for how much any given Spell will Cost. The more powerful the Spell, the more Mana will be needed to spend.There are Five Tiers of Spells; Minor, Moderate, Major, Monumental, and Magnificent."
+  },
+  {
+   "b": "Base",
+   "q": "Combat Spells can be wielded to inflict Spell Damage (SD). Characters do not initially begin with the capability to Cast Combat Spells, but can obtain them with Polemokinesis."
+  }
+ ],
+ "v49.take": [
+  {
+   "b": "Base",
+   "q": "Characters who have either had their Evasion Disabled or been Defeated can be relieved of Any Item they have on their person. Hidden Items will Cost Double AP to Take."
+  }
+ ],
+ "v49.wearTake": [
+  {
+   "b": "Base",
+   "q": "Wearable Items can be Equipped to a number of Different Body Parts depending on the Item. They can be Equipped to Body Parts that already have Items Equipped to it."
+  },
+  {
+   "b": "Items",
+   "q": "Wearable Items can be Equipped to a number of Different Body Parts depending on the Item. They can be Equipped to Body Parts that already have Items Equipped to it. If a Wearable Item has 0 ID, it can be taken from them by Opponents with a Grapple Roll."
+  }
+ ],
+ "v49.sensBasics": [
+  {
+   "b": "Base",
+   "q": "With each Lewd or Violate Roll the Character suffers, they will be forced to make a Sensitivity Roll. They can be avoided with an Evasion Dice or Defended against. The Sensitivity Chart is divided into Six Parts. The more Pleasure Points (PP) they gain, the larger the Dice and the more of the Sensitivity Chart is used."
+  },
+  {
+   "b": "Base",
+   "q": "The Result Total of the Dice Rolled and Modifiers Determines how much of the Sensitivity Chart is used and the Result given to the Character."
+  }
+ ],
+ "v49.erect": [
+  {
+   "b": "Base",
+   "q": "Clit and Cock can only be Targeted once they become Erect at 150 PP."
+  }
+ ],
+ "v49.charts51": [
+  {
+   "b": "Base",
+   "q": "All Sensitivity Rolls 51 And Above are separated into Two Different Charts by Genital. The Character will use either One or Both Charts depending on their Genitals."
+  }
+ ],
+ "v49.ejac400": [
+  {
+   "b": "Base",
+   "q": "Upon reaching 400 PP, Any Character with a Cock or Tentacle will have a chance to Ejaculate. There are Three Ways Ejaculation can potentially happen; Forced Indirect, Forced Direct, & Willingly."
+  }
+ ],
+ "v49.surrender": [
+  {
+   "b": "Base",
+   "q": "Regardless of Genital, All Characters Rolling a Natural 100 will suffer these Effects."
+  },
+  {
+   "b": "Base",
+   "q": "Natural 100 Roll | Surrender | -9999 | Become An Obedient Slave. Must Make A Resistance Roll Of 90 Or Higher To Regain Their Senses."
+  }
+ ],
+ "v49.boundTable": [
+  {
+   "b": "Base",
+   "q": "Head | 100% | Disabled"
+  },
+  {
+   "b": "Base",
+   "q": "One Leg | Battle Dancer Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Both Arms | Halved (Rounded Down). All Actions Using Arms Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "One Arm & Leg | Halved (Rounded Down). Battle Dancer Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Both Arms & One Leg | Halved (Rounded Down). All Actions Using Arms and Battle Dancer Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Head | Horny, Ponytail, & Twintail Disabled."
+  }
+ ],
+ "v49.multiArmedLeg": [
+  {
+   "b": "Base",
+   "q": "If Any Leg is Bound and the Character does not have Multi-Legged, Dice Size will be reduced in accordance with the Single Leg and All Legs Chart."
+  },
+  {
+   "b": "Base",
+   "q": "If Any Leg is Bound and the Character does not have Multi-Legged, Dice Size will be reduced in accordance with the Single Leg and All Legs Chart. … Yes."
+  }
+ ],
+ "v49.violate": [
+  {
+   "b": "Base",
+   "q": "Characters can attempt to use a Violate Roll on one of their Opponent's inviting holes (Oral / Ass / Pussy) or Cock whenever the opportunity presents itself. Violate Rolls can be initiated with Arms, Cocks, Pussies, and Tentacles. Arms are limited to Stage 3 Penetration."
+  }
+ ],
+ "v49.interruptPen": [
+  {
+   "b": "Base",
+   "q": "Penetration can be interrupted and ended at Any Stage with a Successful Combat Spell of at least Moderate Strength or a Physical Attack that inflicts Direct Damage Equal to Half (Rounded Down) or Greater than the Base Physical Damage of the Opponent Penetrating them."
+  },
+  {
+   "b": "Base",
+   "q": "The following can allow the Character to Endure Attacks, preventing Penetration from ending unless hit with either Two Moderate Spells, a Single Major Or Greater Combat Spell, or a Physical Attack that inflicts Direct Damage Equal or Greater than the Base Physical Damage of the Character."
+  },
+  {
+   "b": "Base",
+   "q": "The following can allow the Character to Endure Attacks, preventing Penetration from ending unless hit with either Two Moderate Spells, a Single Major Or Greater Combat Spell, or a Physical Attack that inflicts Direct Damage Equal or Greater than the Base Physical Damage of the Character. … - Armor Piece"
+  }
+ ],
+ "v49.permanent": [
+  {
+   "b": "Base",
+   "q": "Permanent unless Removed with Traits or True Shapeshifter."
+  },
+  {
+   "b": "Base",
+   "q": "With a single stroke, a Character can cleanly bisect Tentacles, Tails, and Tongues. … Permanent unless Removed with Traits or True Shapeshifter."
+  }
+ ],
+ "v49.special": [
+  {
+   "b": "Base",
+   "q": "If Multiple Traits Active with the Same Special Status Effect, the Opponent must Roll for each Activation. All Special Status Effects last a Max of Lasts 3 Turns."
+  },
+  {
+   "b": "Base",
+   "q": "Disrupts the flow of Mana. Prevents the Opponent from Recovering Mana. … - Fatigue"
+  },
+  {
+   "b": "Base",
+   "q": "Vulnerable … - Heartthrob"
+  }
+ ],
+ "v49.hordeDyn": [
+  {
+   "b": "Base",
+   "q": "Group Dynamics only come into effect for the Enemy Hoard itself and Player Characters."
+  },
+  {
+   "b": "Base",
+   "q": "Whether Outnumber or Surrounded is used is Determined by the Member Number of the Enemy Hoard compared to the Player Characters. In the unlikely scenario that Player Characters exceed the Number of Members of an Enemy Hoard, they will follow the normal rules for Surrounded based on their Member Number."
+  }
+ ],
+ "v49.hordeDice": [
+  {
+   "b": "Base",
+   "q": "The Category of an Enemy Horde is Determined by the Category of the Enemy that makes up its numbers. Its Dice Size for Offensive Rolls, however, differs from what is typically used for its individual members. Below is the Offensive Roll Dice Size and Dice Result Cap for each Enemy Horde Category."
+  }
+ ],
+ "v49.apparelWear": [
+  {
+   "b": "Items",
+   "q": "All Items in this section are Wearable."
+  },
+  {
+   "b": "Items",
+   "q": "Accessories All Items in this section are Wearable."
+  }
+ ],
+ "v49.armorBreak": [
+  {
+   "b": "Items",
+   "q": "Damage that exceeds its CD will break it, but it will still protect the Character from the Attack."
+  }
+ ],
+ "v49.peEscape": [
+  {
+   "b": "Items",
+   "q": "Restraint Pacification Equipment will be Automatically Unequipped upon a Successful Escape Roll without the need to spend AP. Anything else Placed on a Character will require them to spend AP after a Successful Escape Roll to Unequip just like any other Item."
+  }
+ ],
+ "v49.restraintArms": [
+  {
+   "b": "Items",
+   "q": "Important Note: Characters will still be capable of Physically Changing Position if the Restraint is only Placed or Equipped to their Arms."
+  }
+ ],
+ "v49.shieldOD": [
+  {
+   "b": "Items",
+   "q": "OD is only reduced by Spell or Physical Attacks."
+  }
+ ],
+ "v49.anima": [
+  {
+   "b": "Magic",
+   "q": "Any use of Anima will Reduce the Max HP of the Character. This can be taken from Any Body Part. Any Max HP that has been reduced during Battle will be Restored at the End of Battle. If used outside Battle, it will be Restored either at the End of their Next Battle or after Resting."
+  },
+  {
+   "b": "Magic",
+   "q": "- Character A Damages the Main Body of Opponent A with an Anima Imbued Attack for 10 Damage. Opponent A has 100/100 HP. The Damage they receive reduces it to 90/90 HP."
+  },
+  {
+   "b": "Magic",
+   "q": "- Character A Damages the Main Body of Opponent A with an Anima Imbued Attack for 10 Damage. Opponent A has 50/100 HP. The Damage they receive reduces it to 50/90 HP."
+  },
+  {
+   "b": "Magic",
+   "q": "The Conversion Rate is 1 Max HP per 1 Mana."
+  },
+  {
+   "b": "Magic",
+   "q": "Physical Actions are less taxing on the Soul, Costing 10 Max HP per Action. This can be taken from Any Body Part of choice."
+  }
+ ],
+ "v49.jewelStore": [
+  {
+   "b": "Items",
+   "q": "Passive | When at Max Mana, all excess Mana earned either through Mana Recovery or Traits will automatically transfer to any Enchanted Jewelry they have."
+  },
+  {
+   "b": "Items",
+   "q": "Active | The Character can choose to fill an Enchanted Accessory with Mana for 0 AP."
+  },
+  {
+   "b": "Items",
+   "q": "Passive | When at Max Mana, all excess Mana earned either through Mana Recovery or Traits will automatically transfer to any Enchanted Piercings she has."
+  },
+  {
+   "b": "Items",
+   "q": "Active | The Character can choose to fill an Enchanted Piercing with Mana for 0 Action."
+  }
+ ],
+ "v49.virtues": [
+  {
+   "b": "Soul",
+   "q": "Humility Show respect to those above you. Grant +5 to All Offensive, Evasion, Escape, Struggle, and Resistance to All Characters above their Level or Enemy Category."
+  },
+  {
+   "b": "Soul",
+   "q": "Temperance Everything in moderation. All Roll Bonuses, Mana, and HP gained during Battle will be Halved (Rounded Down) for All Characters. The Mana Cost is also Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "Patience Slow and steady. Allies Gain +2 to BPD and SP Every Turn they remain Near the Character. This is Cumulative and will continuously build up. Damage Bonus is Removed upon moving away from Character or upon the End of Battle."
+  },
+  {
+   "b": "Soul",
+   "q": "Patience Slow and steady. … Kindness The happiness of others is your happiness. All Roll Bonuses gained during Battle are Divided by Half (Rounded Down) and shared with All Allies."
+  }
+ ],
+ "v49.slam": [
+  {
+   "b": "Physical",
+   "q": "Any Opponent moved with this Trait can be used as a living projectile to smash into a Second Opponent by making a Second Attack Roll. If Successful, it will deal Additional Damage Equivalent to their Base Physical Damage to the Main Body of the Opponent chosen to be moved and the Same Physical Damage to the Main Body of the Second Opponent. Only Certain Physical Traits are compatible with this Second Physical Roll. These Traits are the following:"
+  }
+ ],
+ "v49.sizeMatters": [
+  {
+   "b": "Items",
+   "q": "The Size of these Items deviate greatly from the norm, allowing Super Giant / Monumental Embiggen or Super Mini / Monumental Miniaturize Characters to Equip and use them. While their properties are mostly identical to their reasonably sized counterparts when wielded or carried by a Character of the appropriate size, when in possession of an unsuitable Character, certain complications impede their use depending on if the Item is Enlarged or Shrunken."
+  },
+  {
+   "b": "Items",
+   "q": "Super Giant Characters are incapable of Equipping Shrunken Items."
+  }
+ ],
+ "v49.boundNonHuman": [
+  {
+   "b": "Base",
+   "q": "Prehensile Tail | Multi-Tailed | Beast Tongue: Extremely Long … Disabled. | Disabled if Any Tail is Bound. | Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Wondrous Wings | Serpentine Creature | Tentacle & Multi-Tentacle … Disabled only if Bound by a Character. | Disabled. | Disabled only for Bound Tentacle."
+  }
+ ],
+ "v49.physRemove": [
+  {
+   "b": "Base",
+   "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Magic Devour"
+  },
+  {
+   "b": "Base",
+   "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Regeneration - Shake It Off - Milk Drink"
+  }
+ ],
+ "v49.roarGag": [
+  {
+   "b": "Items",
+   "q": "All Gags prevent the following: … - Draconic Spirit: Debilitating Roar"
+  }
+ ],
+ "v49.burstBypass": [
+  {
+   "b": "Soul",
+   "q": "making All Mana Barrier Rolls against them Automatically Fail. … - Lock On - Space Lock - Leave Luck To The Heavens - Phantom Pain - Orgasmic Gasp"
+  },
+  {
+   "b": "Soul",
+   "q": "making All Mana Barrier Rolls against them Automatically Fail. … - Earthquake - Lacerate - All Vitakinesis Spells - All Sanitization Spells - Soul Rend - Possession - Baleful Transformation"
+  }
+ ],
+ "s49.marbas": [
+  {
+   "b": "Items",
+   "q": "Their ability to cure is so extraordinary … Does not remove Curses nor Roll Penalties caused by Curses or Characteristics."
+  }
+ ],
+ "s49.hazmatSuit": [
+  {
+   "b": "Items",
+   "q": "Equipped To: Chest | Weight: Cumbersome"
+  }
+ ],
+ "s49.brainCum": [
+  {
+   "b": "Body",
+   "q": "The brainwashing effect disappears once the Character is Defeated / Killed or the Battle Ends."
+  }
+ ],
+ "s49.whisper": [
+  {
+   "b": "Body",
+   "q": "- Triggered Cannot be used if their Mouth is being Penetrated."
+  }
+ ],
+ "s49.fallen": [
+  {
+   "b": "Magic",
+   "q": "By taking advantage of the Heroine in their moment of weakness, the Character can mentally dominate her and have her turn on her fellow Heroines. If the Heroine suffers Mindbreak, there is a chance they can transform her into their faithful Ally with a Special Curse Roll. The Heroine will need to make a Resistance Roll to avoid turning on her fellow Heroines. However, if she is forced to Surrender (Receiving a Natural 100 on Sensitivity), she can be automatically converted to a Villain and will not be given the chance to make a Resistance Roll."
+  }
+ ],
+ "s49.slowHealUndead": [
+  {
+   "b": "Magic",
+   "q": "Can be used offensively against Undead Opponents with an Attack Roll and Challenged with a Resistance or Struggle Roll. This will Slowly Damage their HP at the Beginning of Every Turn and force them to Gain PP Equivalent to the HP Restore Value."
+  }
+ ],
+ "s49.slap": [
+  {
+   "b": "Physical",
+   "q": "The Character can give an Opponent a hard, but playful smack across any of their more Sensitive Body Parts with an Attack Roll, forcing them to make a Sensitivity Roll with a +5 Modifier. Unlike a regular Attack, Slap cannot Damage Clothing or Directly Damage HP, but can ignore the Sensitivity Roll Modifier from All Clothing except for Armor Pieces."
+  }
+ ],
+ "s49.infection": [
+  {
+   "b": "Curses",
+   "q": "An Opponent who has been Successfully Cursed will unintentionally spread that Same Curse to Any Unfortunate Allies within the Same Group who have selected that Particular Curse. Each Opponent will be forced to make a Resistance Roll against the Original Strength of the Curse that the first Opponent was afflicted with. A Failed Roll will inflict the Opponent with the Same Curse."
   }
  ]
 }

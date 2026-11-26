@@ -844,7 +844,7 @@ REG("Space Lock", {
     spell: 1,
     roll: "GRA",
     replace: 1,
-    info: () => ({ slTier: tsTier(curTraitSpell()) }),
+    info: () => ({ slTier: tsTier(curTraitSpell()), noBar: 1 }), // past Mana Barrier (Barrier Burst's list)
     land: p => {
       const s = { Minor: 20, Moderate: 40, Major: 60, Monumental: 80, Magnificent: 100 }[p.slTier] || 20;
       ST.bound[p.part] = true;

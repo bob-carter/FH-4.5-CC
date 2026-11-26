@@ -495,7 +495,7 @@ REG("Possessive Hold", {
   }
 });
 REG("Prehensile Ponytail", {
-  apOnly: { label: "Hair", re: /^$/, lost: st => (st.bound.Hair ? "Hair Bound" : "") }
+  apOnly: { label: "Hair", re: /^$/, lost: st => (st.bound.Hair ? "Hair Bound" : st.bound.Head ? "Head Bound" : "") } // Bound table: Hair or Head Bound
 });
 REG("Prehensile Tail", {
   order: 20,
@@ -524,7 +524,7 @@ REG("Prehensile Twintail", {
       v = e && e.m ? e.m["EVA@H"] | 0 : 0;
     if (v < 0) return [["EVA@H", v, "Prehensile Twintail (Hair Evasion penalty ×2)"]];
   },
-  apOnly: { label: "Hair", re: /^$/, lost: st => (st.bound.Hair ? "Hair Bound" : "") }
+  apOnly: { label: "Hair", re: /^$/, lost: st => (st.bound.Hair ? "Hair Bound" : st.bound.Head ? "Head Bound" : "") } // Bound table: Hair or Head Bound
 });
 REG("Professional Wrestler", {
   order: 30,

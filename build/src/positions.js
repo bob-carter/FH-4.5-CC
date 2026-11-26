@@ -273,10 +273,18 @@ function noMoveFx(st) {
   const nm = fxFlag(st, "noMove");
   return nm && !(nm.flags.moveBpd && (computeFor(st).stats.BPD | 0) >= nm.flags.moveBpd) ? nm : null;
 }
-// Base Mechanics: Bound or Penetrated characters, and those Binding or Penetrating someone, can't change their Position
+// Base Mechanics: Bound or Penetrated characters, and those Binding or Penetrating someone, can't change their Position. Items,
+// Restraints: they can still Physically Change Position if the Restraint is only Placed or Equipped to their Arms
 function moveHeld(st) {
   const why = [];
-  if (Object.entries(st.bound || {}).some(([p, b]) => b && !boundFree(st, p))) why.push("it is Bound");
+  const armRestraint = p =>
+    /Arm/.test(p) &&
+    (st.peApplied || []).some(
+      r =>
+        (r.part === p || (r.boundParts || []).includes(p)) && !r.dis && BYKEY[r.key] && BYKEY[r.key].s === "Restraints"
+    );
+  if (Object.entries(st.bound || {}).some(([p, b]) => b && !boundFree(st, p) && !armRestraint(p)))
+    why.push("it is Bound");
   if (Object.values(st.pen || {}).some(v => v > 0)) why.push("it is being Penetrated");
   if (holdsAny(st)) why.push("it is Binding or Penetrating someone");
   return why;

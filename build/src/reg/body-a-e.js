@@ -519,7 +519,7 @@ REG("Brainwashing Cum", {
   orders: { cumInto: 5.02 },
   cumInto(st, o, t, hole) {
     const i = CUM_AT[hole] ?? 0;
-    stackFx(
+    const e = stackFx(
       t,
       "Brainwashing Cum",
       tabName(st),
@@ -527,7 +527,17 @@ REG("Brainwashing Cum", {
       -cumX([2, 4, 6, 8][i]),
       e => "Resistance " + e.mods.RES + " until " + tabName(st) + " is Defeated or the battle ends"
     );
+    if (e) e.flags = Object.assign({}, e.flags, { battleOnly: 1, bwBy: TAB_ID(st) });
     return tabName(t) + " Resistance " + -cumX([2, 4, 6, 8][i]);
+  },
+  // the brainwashing effect disappears once the Character who gave it is Defeated / Killed (battleOnly: or the Battle Ends)
+  always: {
+    sync(st) {
+      const e = fxNamed(st, "Brainwashing Cum");
+      if (!e || !e.flags || !e.flags.bwBy) return;
+      const by = tabOf(e.flags.bwBy);
+      if (!by || defeatedNow(by)) st.temps = st.temps.filter(x => x !== e);
+    }
   }
 });
 REG("Bumpy Tentacle", {

@@ -1753,7 +1753,7 @@
   [
    "General Item Mechanics (Swap)",
    "Give, Place, Take (from the Defeated or an Opponent whose Evasion is Disabled, Hidden Items at double AP), Drop and Pick Up, in the Positions card.",
-   "Swap: two Allies switching an Equipped Item, both spending AP."
+   "Swap: two Allies switching an Equipped Item, both spending AP; Give handing the Item over Equipped (it goes into the Inventory only); Place made with a Grapple Roll (the sheet places it without one)."
   ],
   [
    "Skirts",
@@ -1973,7 +1973,7 @@
   [
    "Level Drain",
    "An Opponent made to Orgasm loses 1 Level unless their Resistance beats that Sensitivity Roll.",
-   "The Level's Stat Bonuses and Traits, the Drainer's EP, the Enemy keeping them, return on Defeat and the Max of Five, the Enemy table (Max HP / Mana Loss, a Trait every second Drain)."
+   "The Level's Stat Bonuses and Traits, the Drainer's EP, the Enemy keeping them, return on Defeat and the Max of Five, the Enemy table (Max HP / Mana Loss, a Trait every second Drain); Inflicting Heartache, Stunted, Vulnerable and Weakness (Base Mechanics' Special Status Effects)."
   ],
   [
    "False Shapeshifter",
@@ -2058,7 +2058,7 @@
   [
    "Divine Healer",
    "Auto-Revive at Max HP; Aggressive Care's bottom roll sparing Allies.",
-   "Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points."
+   "Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points; (Harm, Holy Version: Physical Status Effects are listed in Base Mechanics too.)"
   ],
   [
    "Off With Their Head",
@@ -2093,7 +2093,7 @@
   [
    "Impregnation",
    "Slow / Fast Pregnancy stages and turn limits.",
-   "Protecting the womb with a Mana Barrier and Heart Protection (Impregnation is resolved by hand, including its Resistance Roll); starting Five Turns after Impregnation; Baby Bump's d2 roll and Pregnancy Glow's +1 AP (shown only); the After-Birth effects lasting Five Turns (they never wear off)."
+   "Protecting the womb with a Mana Barrier and Heart Protection (Impregnation is resolved by hand, including its Resistance Roll); starting Five Turns after Impregnation; Baby Bump's d2 roll and Pregnancy Glow's +1 AP (shown only); the After-Birth effects lasting Five Turns (they never wear off); Birthing at a Short Rest: delaying it there, no Recovery or Survival Traits during it, One-Off Threat automatically, Hostile Surroundings / Enemy Territory on a 1 or 2."
   ],
   [
    "Hyper Sensitive Body",
@@ -2173,7 +2173,7 @@
   [
    "Options After Being Bound",
    "Release + Evasion offered while holding.",
-   "An Opponent Bound with their Arms can't be Evaded unless they Release them (Evasion is still offered)."
+   "An Opponent Bound with their Arms can't be Evaded unless they Release them (Evasion is still offered); Releasing regaining Evasion (Binding or Penetrating doesn't Disable it)."
   ],
   [
    "Shield Bearer",
@@ -2203,7 +2203,7 @@
   [
    "Divide & Conquer",
    "Creating Duplicates (AP and Total Max HP given); the Original Merging with its Duplicates.",
-   "A Duplicate Merging with Another Duplicate."
+   "A Duplicate Merging with Another Duplicate; Duplicates' Single HP Pool (each Body Part keeps its own HP; only the Main Body's Max HP is set)."
   ],
   [
    "Resize Convenience",
@@ -2253,7 +2253,7 @@
   [
    "Airborne (Key Terms)",
    "Airborne as a status.",
-   "Nothing stops a Character from moving Near an Airborne one."
+   "Nothing stops a Character from moving Near an Airborne one; A Grapple by a Character who can't stay Airborne: both Evasion Disabled, the Grappler kept Airborne by the grip."
   ],
   [
    "Enemy Horde Group Dynamics",
@@ -2268,7 +2268,7 @@
   [
    "Gags (Items)",
    "Blocking Oral Penetration and Consumables; the Voice actions, Bite Down and the listed Specials while gagged.",
-   "Autosuggestion, Command and Task while gagged."
+   "Autosuggestion, Command and Task while gagged; Custom Acoustikinesis Spells while gagged (Custom Spells are by hand)."
   ],
   [
    "Threatened / Surrounded movement",
@@ -2278,7 +2278,7 @@
   [
    "Wearable Items",
    "Their effects while worn.",
-   "Holding a Wearable in a limb without wearing it."
+   "Holding a Wearable in a limb without wearing it; Body Adornments and Over Adornments as Wearable Types, and the targeting order over all Five Types."
   ],
   [
    "Missing Parts",
@@ -2313,7 +2313,7 @@
   [
    "Bound Non-Human parts",
    "AP, Evasion and the actions each bound part loses.",
-   "The Escape Roll column: no Escape Roll for a bound Prehensile Tail, Multi-Tailed or Wondrous Wings."
+   "The Escape Roll column: no Escape Roll for a bound Prehensile Tail, Multi-Tailed or Wondrous Wings; Hair: Tangled: −1 AP for each Bound Hair Tendril."
   ],
   [
    "Negative Corruption",
@@ -2328,7 +2328,7 @@
   [
    "Aphrodisiac Breath",
    "Exposures, PP and the Oral Sensitivity Rolls.",
-   "Damned: the chance to inflict Heartache."
+   "Damned: the chance to inflict Heartache; Inflicting Weakness (Base Mechanics' Special Status Effects)."
   ],
   [
    "Headwear and Collars (placing)",
@@ -2338,7 +2338,7 @@
   [
    "Elemental Status Effects",
    "Mana Burn, Paralyzed, Lightheaded, Ahegao, Thirsty, Wet's Paralyzed trigger, Petrified and Mindbreak removed at the End of Battle.",
-   "Frigid / Chilled halving a roll of choice, Brittle's Physical Status Effects, Dazzled's d5 rolls, Petrified parts (Bound, immune, no Reactionary Rolls; the Head rule), Mindbreak's start-of-turn Resistance threshold."
+   "Frigid / Chilled halving a roll of choice, Brittle's Physical Status Effects, Dazzled's d5 rolls, Petrified parts (Bound, immune, no Reactionary Rolls; the Head rule), Mindbreak's start-of-turn Resistance threshold; Wet: Frigid choosing Two Offensive Rolls at Once."
   ],
   [
    "Pacification Equipment (removal)",
@@ -2364,6 +2364,56 @@
    "Full Nelson / Mating Press",
    "Both techniques: AP 0 while a Violate lands each turn, Evasion Disabled and −10 / −20 Struggle.",
    "Mating Press's −10 against Impregnation (Impregnation is resolved by hand)."
+  ],
+  [
+   "Action Negation",
+   "The count of Sensitivity Rolls in a Turn and the 26+ / 51+ results, noted on the roll.",
+   "Disabling Neutral Actions (2 Rolls, 26 Or Higher) and Offensive Actions (4 Rolls, 51 Or Higher) for 1 Turn."
+  ],
+  [
+   "Ejaculation (Base Mechanics)",
+   "400 PP threshold, Forced Direct / Indirect checks, the Forced penalties (−100 Mana, −15 for a Turn), Delay (0 AP, 3 times), the Mana a Willing Ejaculation inside costs.",
+   "Forced Indirect's Top 20% read from the triggering roll (it is asked); after a Delay, anything that can cause Ejaculation triggering it Automatically; Outside: −25 Mana unless Evaded (a note)."
+  ],
+  [
+   "Orgasm Pleasure Reduction",
+   "PP −800 at 1000 PP with a Sensitivity Roll of 61 or Higher, or Masturbating.",
+   "A Successful Lewd or Violate Roll made with their Pussy or Ass against someone."
+  ],
+  [
+   "Penetration and Evasion",
+   "Violate initiators, Arms limited to Stage 3 (Fist Deep: All Five), no Evasion against a further Violate on that hole, Interrupting and Endure.",
+   "The Penetrated Opponent's Evasion Disabled from Stage 1; the Penetrator's Evasion Disabled with a Cock (only that Tentacle with a Tentacle)."
+  ],
+  [
+   "Multiple Rolls (Action Order)",
+   "Actions on several Body Parts or Characters as a Single Roll.",
+   "Choosing up to a Max of Six Rolls instead."
+  ],
+  [
+   "Enemy required Traits",
+   "Enemy Trait limits by Category.",
+   "A Trait that requires other Traits Automatically granting them, free of the Trait Limit."
+  ],
+  [
+   "Physical Status Effects (removal)",
+   "Removed by True Shapeshifter, Magic Devour (Prodigious Spellslinger boost), Heal, Slow Heal, Soothing Aura, Refresh, Life Drain, Regeneration, Shake It Off, Milk Drink (Demonic boost).",
+   "Apothecary, Revive and Lewd Healing removing them."
+  ],
+  [
+   "Special Status Effects (sources)",
+   "Max of 3 Turns; Stunted from Fatigue and Breath Play, Vulnerable from Heartthrob.",
+   "Heartache from Honeyed Words and Level Drain; Vulnerable from Pheromone Attraction; Weakness from Aphrodisiac Breath / Fluid; Level Drain's four; D.R.A.I.N's."
+  ],
+  [
+   "Ointments",
+   "Placed with a Lewd Roll, up to three applications, their effects.",
+   "The Special Removal Condition: Cleanse, Purify or 10 Turns since applied."
+  ],
+  [
+   "Multipartite",
+   "The Virus's True Damage on the infected Tech's parts; one Virus at a time.",
+   "Battery Bitch (and the other Tool Forms) as an infected Tech: the sheet has no Tool Forms."
   ]
  ],
  "boosts": [

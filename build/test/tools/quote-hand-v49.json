@@ -1,0 +1,41 @@
+{
+ "s13.repairRest": [
+  {"b": "Base", "q": "- Blacksmith - Handyman - Tinker"},
+  {"b": "Items", "q": "Alternatively, they can use the following Traits: … - Blacksmith - Handyman - Tinker"}
+ ],
+ "v38.irec": [{"b": "Items", "q": "Alternatively, they can use the following Traits: … - Item Reconstruction"}],
+ "cc6.emergencyFix": [{"b": "Items", "q": "Alternatively, they can use the following Traits: … - Emergency Fix"}],
+ "v34.multiArmed": [{"b": "Base", "q": "Multi-Armed … -10 for Each Arm Bound."}],
+ "v49.multiArmedLeg": [{"b": "Base", "q": "If Any Leg is Bound and the Character does not have Multi-Legged, Dice Size will be reduced in accordance with the Single Leg and All Legs Chart. … Yes."}],
+ "v49.boundNonHuman": [
+  {"b": "Base", "q": "Prehensile Tail | Multi-Tailed | Beast Tongue: Extremely Long … Disabled. | Disabled if Any Tail is Bound. | Disabled."},
+  {"b": "Base", "q": "Wondrous Wings | Serpentine Creature | Tentacle & Multi-Tentacle … Disabled only if Bound by a Character. | Disabled. | Disabled only for Bound Tentacle."}
+ ],
+ "v49.interruptPen": [{"b": "Base", "q": "The following can allow the Character to Endure Attacks, preventing Penetration from ending unless hit with either Two Moderate Spells, a Single Major Or Greater Combat Spell, or a Physical Attack that inflicts Direct Damage Equal or Greater than the Base Physical Damage of the Character. … - Armor Piece"}],
+ "cc2.shapeshifter": [{"b": "Base", "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - True Shapeshifter"}],
+ "v49.physRemove": [
+  {"b": "Base", "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Magic Devour"},
+  {"b": "Base", "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Regeneration - Shake It Off - Milk Drink"}
+ ],
+ "new.heal": [{"b": "Base", "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Heal"}],
+ "cc4.slowHeal": [{"b": "Base", "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Slow Heal"}],
+ "cc4.soothing": [{"b": "Base", "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Soothing Aura"}],
+ "cc3.refresh": [{"b": "Base", "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Refresh"}],
+ "s47.lifeDrain": [{"b": "Base", "q": "If the Character Fails the Struggle Roll, it can be Removed during Battle with the following: … - Life Drain"}],
+ "v49.special": [
+  {"b": "Base", "q": "Disrupts the flow of Mana. Prevents the Opponent from Recovering Mana. … - Fatigue"},
+  {"b": "Base", "q": "Vulnerable … - Heartthrob"}
+ ],
+ "v48.breathPlay": [{"b": "Base", "q": "Disrupts the flow of Mana. Prevents the Opponent from Recovering Mana. … - Breath Play"}],
+ "v49.roarGag": [{"b": "Items", "q": "All Gags prevent the following: … - Draconic Spirit: Debilitating Roar"}],
+ "cc9.veil": [{"b": "Soul", "q": "making All Mana Barrier Rolls against them Automatically Fail. … - Through The Veil"}],
+ "m1.sacratus": [{"b": "Soul", "q": "making All Mana Barrier Rolls against them Automatically Fail. … - Sacratus"}],
+ "ds.barrier": [{"b": "Soul", "q": "making All Mana Barrier Rolls against them Automatically Fail. … - Defense Shatter"}],
+ "v49.burstBypass": [
+  {"b": "Soul", "q": "making All Mana Barrier Rolls against them Automatically Fail. … - Lock On - Space Lock - Leave Luck To The Heavens - Phantom Pain - Orgasmic Gasp"},
+  {"b": "Soul", "q": "making All Mana Barrier Rolls against them Automatically Fail. … - Earthquake - Lacerate - All Vitakinesis Spells - All Sanitization Spells - Soul Rend - Possession - Baleful Transformation"}
+ ],
+ "v49.permanent": [{"b": "Base", "q": "With a single stroke, a Character can cleanly bisect Tentacles, Tails, and Tongues. … Permanent unless Removed with Traits or True Shapeshifter."}],
+ "v49.apparelWear": [{"b": "Items", "q": "Accessories All Items in this section are Wearable."}],
+ "v49.virtues": [{"b": "Soul", "q": "Patience Slow and steady. … Kindness The happiness of others is your happiness. All Roll Bonuses gained during Battle are Divided by Half (Rounded Down) and shared with All Allies."}]
+}

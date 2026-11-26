@@ -13,8 +13,9 @@ for (const [book, line, why] of G) {
   else add.push(ent);
 }
 if (add.length) {
-  const i = c.lastIndexOf("}");
-  c = c.slice(0, i).replace(/\s*$/, "") + ",\n" + add.join(",\n") + "\n}\n";
+  // inside "claims" (the last object, closed by "\n }"), not at the root (fixed in v0.7.132.0)
+  const i = c.lastIndexOf("\n }");
+  c = c.slice(0, i) + ",\n" + add.join(",\n") + c.slice(i);
 }
 JSON.parse(c);
 fs.writeFileSync("build/test/claims.json", c);

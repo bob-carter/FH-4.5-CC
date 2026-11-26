@@ -1935,7 +1935,12 @@ const ENC_ACT = {
       const h = holeFor(p.zone);
       if (p.type === "VIO" && h && h in ST.pen && !p.noPen) {
         // Stage 6: Special only with a Violate Roll within the Top Twenty Percent (and if the Opponent desires it: penMax)
-        const lim0 = Math.min(ST.penMax ?? 6, /^Item:/.test(p.using || "") ? 5 : 9),
+        // Arms are limited to Stage 3 Penetration (Base Mechanics, Stages of Penetration)
+        const lim0 = Math.min(
+            ST.penMax ?? 6,
+            /^Item:/.test(p.using || "") ? 5 : 9,
+            /^(Left |Right )?Arm( \d+)?$/.test(p.using || "") && !regRule(tabOf(p.fromId) || ST, "fistDeep") ? 3 : 9 // Fist Deep: All Five
+          ),
           lim = lim0 > 5 && !p.top ? 5 : lim0,
           was = ST.pen[h] | 0,
           noStr = was > 0 && was < 5 && !p.oneStage && !(p.done || []).includes("STR");

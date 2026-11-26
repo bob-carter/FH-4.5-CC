@@ -769,8 +769,9 @@ const drakeTal = st => {
     return o ? o.tier2 | 0 : 0;
   };
 const mouthShut = () => ((ST.pen.Oral | 0) > 0 ? "Mouth is penetrated" : "");
-// Debilitating Roar: an Item held in the Mouth (Mouthful) blocks it as well
-const roarShut = () => mouthShut() || (mouthItem(ST) ? "An item is held in their Mouth" : "");
+// Debilitating Roar: an Item held in the Mouth (Mouthful) blocks it as well, and so does a Gag (Items, Gags)
+const roarShut = () =>
+  mouthShut() || (mouthItem(ST) ? "An item is held in their Mouth" : wornRule(ST, "noOral") ? "Gagged" : "");
 REG("Draconic Spirit", {
   order: 20,
   special: {

@@ -1,0 +1,12 @@
+[
+ [
+  "Body",
+  3869,
+  "Divide & Conquer: Duplicates keep a Body Part each with its own HP (only the Main Body's Max HP is set), not a Single HP Pool (claim check v49 sample)"
+ ],
+ [
+  "Physical",
+  2112,
+  "Multipartite: Battery Bitch isn't a Tech the sheet can recognise (no Tool Forms), so its Virus row isn't reached (claim check v49 sample)"
+ ]
+]

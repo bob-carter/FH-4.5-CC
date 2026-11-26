@@ -644,7 +644,7 @@ REG("Horny", {
       ]);
   },
   boostRules: { hornDouble: 1 },
-  apOnly: { label: "Horns", re: /^Horns$/, lost: apPartLost }
+  apOnly: { label: "Horns", re: /^Horns$/, lost: (st, P, h) => (st.bound.Head ? "Head Bound" : apPartLost(st, P, h)) } // Bound table: Head Bound disables Horny
 });
 REG("Incantation", {
   order: 10,

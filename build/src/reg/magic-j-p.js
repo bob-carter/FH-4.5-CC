@@ -1070,6 +1070,7 @@ REG("Portal Creation", {
 REG("Possession", {
   special: {
     roll: "VIO",
+    info: () => ({ noBar: 1 }), // past Mana Barrier (Barrier Burst's list)
     ok: () => (hasName(ST, "Apparition") || fxNamed(ST, "Astral Projection") ? "" : "Needs Apparition"),
     replace: 1,
     land: p => {

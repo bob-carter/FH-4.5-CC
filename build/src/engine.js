@@ -2055,6 +2055,11 @@ function computeDice(st, C, F, S) {
       pct = 100;
       blab = "Tongue bound";
     }
+    // Wondrous Wings: Evasion Disabled only if Bound by a Character
+    if (/^Wings?$/.test(p.n) && st.bound[p.n] && ((st.boundBy || {})[p.n] || {}).by) {
+      pct = 100;
+      blab = "Wings bound by a character";
+    }
   }
   if (st.bound.Hair && !regRule(st, "tangledHair")) {
     pct = 100;

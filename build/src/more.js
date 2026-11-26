@@ -983,8 +983,12 @@ function moreDamage(p, part, d0) {
     const a = REG_N && regFirst("animaHit", ST, d, part);
     if (a) txt += a;
     else {
-      const mx = C.maxOf(part);
-      (ST.hpMax = ST.hpMax || {})[part] = Math.max(1, mx - d);
+      // Anima (Magic, Damage): the Damage reduces the Body Part's Max HP; its HP only drops to the new Max (100/100 → 90/90,
+      // 50/100 → 50/90): the HP Damage applied after this is given back first
+      const mx = C.maxOf(part),
+        nm = Math.max(1, mx - d);
+      (ST.hpMax = ST.hpMax || {})[part] = nm;
+      ST.hp[part] = Math.min(C.hpOf(part), nm) + d;
       (ST.cur.animaLoss = ST.cur.animaLoss || {})[part] = ((ST.cur.animaLoss || {})[part] | 0) + d;
       txt += "Anima: Max HP of " + part + " −" + d + " · ";
     }
