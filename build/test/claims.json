@@ -11555,8 +11555,8 @@
    "where": "entry Enchanted Jewelry (its data / registry record)"
   },
   "Items|Enchanted Jewelry|Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to their Accessories and": {
-   "s": "built",
-   "where": "entry Enchanted Jewelry (its data / registry record)"
+   "s": "gap",
+   "why": "Enchanted Jewelry: Filling and casting from Accessories is open to anyone for 0 AP; the Energy Blast / Dedicated Warrior transfer and its 1 AP cost aren't built (claim check v44 sample)"
   },
   "Items|Enchanted Jewelry|When creating their Character Sheet, place the additional Mana in its own section below their Main M": {
    "s": "built",
@@ -16551,8 +16551,8 @@
    "where": "modification record (reg/mods.js): Gemstone Accessory"
   },
   "Items|Gemstone Accessory|Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to the Gemstone and Cast": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Gemstone Accessory"
+   "s": "gap",
+   "why": "Gemstone Accessory: Filling the item's Gemstone is open to anyone for 0 AP; the Energy Blast / Dedicated Warrior requirement and its 1 AP cost apply only to the Gemstone Host's gem (claim check v44 sample)"
   },
   "Items|Gemstone Accessory|When creating their Character Sheet, place the Additional Mana in its own section below their Main M": {
    "s": "text",
@@ -24422,8 +24422,8 @@
    "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
   },
   "Body|Super Gelatinous|Even better is their ability to Grapple with their Gelatinous Body. They can initiate a Grapple Roll": {
-   "s": "built",
-   "where": "entry Amorphous Blob (its data / registry record)"
+   "s": "gap",
+   "why": "Amorphous Blob: Super Gelatinous's Main Body Grapple that Binds Multiple Body Parts isn't built (only its Bound Roll Strength) (claim check v44)"
   },
   "Body|Limited Transformation|Their Body is loose enough to allow them to change it at will. One Main Body Characteristic (General": {
    "s": "gap",
@@ -34301,8 +34301,8 @@
    "where": "Mana Barrier: Barrier Rolls after a failed Evasion, Mana cost, shattering doubles what follows, the nine Specialties (advanced.js ADV Mana Barrier, encounter.js barrierResult)"
   },
   "Soul|Energy Efficient Barrier|Characters can choose to use a 50 Sided Dice in place of the Default Dice Size for a Barrier Roll. A": {
-   "s": "built",
-   "where": "Mana Barrier: Barrier Rolls after a failed Evasion, Mana cost, shattering doubles what follows, the nine Specialties (advanced.js ADV Mana Barrier, encounter.js barrierResult)"
+   "s": "gap",
+   "why": "Energy Efficient Barrier: the d50 is built (always, not a choice), but neither the 100 Mana minimum to start a Barrier Roll nor its lowering to 50 is enforced on Barrier Rolls (only shown, and enforced for Wall) (claim check v44 sample)"
   },
   "Soul|Barrier Refund|Every time the Character Fails a Barrier Roll, they can Roll an Additional Barrier Roll to avoid was": {
    "s": "built",
@@ -35021,8 +35021,8 @@
    "where": "entry Elemental Absorption (its data / registry record)"
   },
   "Magic|Elemental Absorption|Items Enhanced with this Trait will always be able to Absorb their Chosen Element.": {
-   "s": "built",
-   "where": "entry Elemental Absorption (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Absorption: an Enhanced Armory item's Elemental Traits don't reach the passive hooks (claim check v44)"
   },
   "Magic|Elemental Boost|Passive | Can be Chosen Multiple Times. One per Elemental.": {
    "s": "built",
@@ -35414,12 +35414,12 @@
    "where": "entry Magic Devour (its data / registry record)"
   },
   "Magic|Passive|- Elemental Affinity (Only Against An Elemental The Character Is Immune To)": {
-   "s": "built",
-   "where": "entry Magic Devour (its data / registry record)"
+   "s": "gap",
+   "why": "Magic Devour: the trigger conditions (Elemental Affinity only against an Elemental they're Immune to, Elemental Imbalance only against one they Resist, Magic Resistance only on a roll of 1) aren't built: any Spell offers it (claim check v44)"
   },
   "Magic|Passive|- Elemental Imbalance (Only Against An Elemental The Character Is Resistant To)": {
-   "s": "built",
-   "where": "entry Magic Devour (its data / registry record)"
+   "s": "gap",
+   "why": "Magic Devour: the trigger conditions (Elemental Affinity only against an Elemental they're Immune to, Elemental Imbalance only against one they Resist, Magic Resistance only on a roll of 1) aren't built: any Spell offers it (claim check v44)"
   },
   "Magic|Passive|- Elemental Resistance #2": {
    "s": "built",
@@ -35434,8 +35434,8 @@
    "where": "entry Magic Devour (its data / registry record)"
   },
   "Magic|Passive|- Magic Resistance (Must Roll A 1)": {
-   "s": "built",
-   "where": "entry Magic Devour (its data / registry record)"
+   "s": "gap",
+   "why": "Magic Devour: the trigger conditions (Elemental Affinity only against an Elemental they're Immune to, Elemental Imbalance only against one they Resist, Magic Resistance only on a roll of 1) aren't built: any Spell offers it (claim check v44)"
   },
   "Magic|Passive|- Mana Barrier #2": {
    "s": "built",
@@ -36334,12 +36334,12 @@
    "where": "entry Item Charge (its data / registry record)"
   },
   "Magic|Item Charge|- Attracted Items do not prevent a Character or Group from changing their Position or making Evasion": {
-   "s": "built",
-   "where": "entry Item Charge (its data / registry record)"
+   "s": "text",
+   "why": "Item Charge: Attracted Items do not prevent changing Position or Evasion: nothing in the code ties them to either (no restriction to test)"
   },
   "Magic|Item Charge|- Items cannot Repel Characters away from them or Attract Characters to them, only be Repelled or At": {
-   "s": "built",
-   "where": "entry Item Charge (its data / registry record)"
+   "s": "text",
+   "why": "Item Charge: Items only move to or away from Characters, never Characters to Items: the Spell only moves the Item (no other behaviour to test)"
   },
   "Magic|Item Charge|- All Repelled Items are considered Dropped.": {
    "s": "built",
@@ -38674,8 +38674,8 @@
    "where": "entry Hypnagogic Tone (its data / registry record)"
   },
   "Magic|Corruption Stage: Sinful Or Higher|Has a Chance to inflict Heartache.": {
-   "s": "built",
-   "where": "entry Hypnagogic Tone (its data / registry record)"
+   "s": "gap",
+   "why": "Hypnagogic Tone: the chance to inflict Heartache isn't built (claim check v44)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|Active | Curse Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn": {
    "s": "built",
@@ -47174,8 +47174,8 @@
    "where": "entry Curse Sight (its data / registry record)"
   },
   "Curses|Passive|- Doppelganger": {
-   "s": "built",
-   "where": "entry Curse Sight (its data / registry record)"
+   "s": "gap",
+   "why": "Curse Sight: Doppelganger has no record, so there's nothing to see through (claim check v44)"
   },
   "Curses|Malicious Gift|Active | Cost: 1 AP": {
    "s": "built",

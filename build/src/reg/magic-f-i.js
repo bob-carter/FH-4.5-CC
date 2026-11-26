@@ -38,7 +38,7 @@ REG("False Doll", {
       if (T.length !== 1 || T[0] === st) return;
       const t = T[0],
         e = fxList(t).find(x => x.flags && x.flags.decoy && (x.dolls | 0) > 0);
-      if (!e || immuneTo(st, e.name)) return;
+      if (!e || immuneTo(st, e.name) || cursedSeen(st, t)) return;
       const n = e.dolls | 0,
         r = rnd(n + 1);
       if (r === 1) {

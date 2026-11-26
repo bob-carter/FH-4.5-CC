@@ -33273,5 +33273,120 @@
    "b": "Body",
    "q": "Is capable of transforming their Tentacle into different forms. Whenever they make the transformation, they are free to pick any Set of Main and Secondary Tentacle Characteristics (Lewd / Grapple / Violate Focused) they wish."
   }
+ ],
+ "v44.devour": [{"b":"Magic","q":"The following can Trigger Magic Devour: … - Elemental Resistance"},{"b":"Magic","q":"The following can Trigger Magic Devour: … - Elemental Immunity"},{"b":"Magic","q":"The following can Trigger Magic Devour: … - Elemental Absorption"},{"b":"Magic","q":"The following can Trigger Magic Devour: … - Mana Barrier"}],
+ "v44.popularity": [{"b":"Soul","q":"Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size. … - Shield"},{"b":"Soul","q":"Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size. … - Mana Barrier"},{"b":"Soul","q":"This will override the following:"},{"b":"Soul","q":"This will override the following: … - Mana Powered"},{"b":"Soul","q":"This will override the following: … - Vitality Powered"},{"b":"Soul","q":"This will override the following: … - Clothing Powered"}],
+ "v44.hypnagogic": [
+  {
+   "b": "Magic",
+   "q": "Shh. Relax. Using their Voice, the Character can soothe the minds of their Opponents, lowering their mental defenses as they sink into a hazy bliss. -5 Resistance per use."
+  },
+  {
+   "b": "Magic",
+   "q": "The Penalty is Cumulative, but will be Removed from the Affected Opponent under the following circumstances:"
+  },
+  {
+   "b": "Magic",
+   "q": "- The Caster is Defeated."
+  },
+  {
+   "b": "Magic",
+   "q": "- Affected Opponent is Successfully Targeted with an Attack or Violate Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "- Affected Opponent is Successfully Targeted with an Attack or Violate Roll. … Opponent must be Near."
+  }
+ ],
+ "v44.curseSight": [{"b":"Curses","q":"Allows the Character to identify Any Curses the Opponent has been afflicted with … - Stealth"},{"b":"Curses","q":"Allows the Character to identify Any Curses the Opponent has been afflicted with … - Invisibility"}],
+ "v44.curseSight2": [{"b":"Curses","q":"Allows the Character to identify Any Curses the Opponent has been afflicted with even when they are hidden by Clothing. Gives Immunity to Smoke Bomb"},{"b":"Curses","q":"Allows the Character to identify Any Curses the Opponent has been afflicted with … - False Doll"}],
+ "v44.blob": [
+  {
+   "b": "Body",
+   "q": "Their Default State. Although their body behaves very similarly to a normal organic body, they are Immune to Almost Every Physical Status Effects with the exception of Knock Down."
+  },
+  {
+   "b": "Body",
+   "q": "Their body becomes quite malleable and squishy. Their defense against Physical has increased, giving them Immunity to All Physical Status Effects and Halving (Rounded Down) Direct Physical Damage."
+  }
+ ],
+ "v44.blobEndure": [
+  {
+   "b": "Body",
+   "q": "Can Endure Attacks during Penetration."
+  }
+ ],
+ "v44.blessedRolls": [{"b":"Items","q":"Weakness Negative Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a -10 Modifier."},{"b":"Items","q":"Damage Negation Positive Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a +10 Modifier."},{"b":"Items","q":"Weakness Positive Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a +10 Modifier."},{"b":"Items","q":"Damage Negation Negative Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a -10 Modifier."}],
+ "v44.blessedStack": [{"b":"Items","q":"Soul Suppression | All Soul Characteristics are Disabled. Main Stats (Each Effect Can Be Stacked Up To A Max Of Two Times)"},{"b":"Items","q":"Image Preservation | Prevents the Body Part it is Equipped to from being changed … Main Stats (Each Effect Can Be Stacked Up To A Max Of Two Times)"}],
+ "v44.soulSupp": [
+  {
+   "b": "Items",
+   "q": "Soul Suppression | All Soul Characteristics are Disabled."
+  }
+ ],
+ "v44.imbalanceImm": [{"b":"Soul","q":"Multiple pairs of Elementals of Any Combination can be chosen. A Max of Four Pairs can be made. A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following:"},{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Elemental Immunity"}],
+ "v44.imbalanceCoats": [{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Fuzzy Fluff: Extra Fluffy"},{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Shiny Scales: Heat Lover"},{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Plushy Plumage: Eye of the Storm"},{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Slippery Slime: Sponge"}],
+ "v44.itemCharge": [
+  {
+   "b": "Magic",
+   "q": "- Items cannot be Equipped if Attracted to a Character, Another Item, or something within the Environment."
+  },
+  {
+   "b": "Magic",
+   "q": "- Attracted Items will add their Weight onto the Character they are stuck to."
+  },
+  {
+   "b": "Magic",
+   "q": "If an Attracted Item or what it is Attracted to loses its Charge, it will Drop to the ground."
+  }
+ ],
+ "v44.absorption": [{"b":"Magic","q":"will have its protection upgraded from Negating Elemental Damage to Absorbing it. … - Fuzzy Fluff: Extra Fluffy"},{"b":"Magic","q":"will have its protection upgraded from Negating Elemental Damage to Absorbing it. … - Shiny Scales: Heat Lover"},{"b":"Magic","q":"will have its protection upgraded from Negating Elemental Damage to Absorbing it. … - Slippery Slime: Sponge"},{"b":"Magic","q":"will have its protection upgraded from Negating Elemental Damage to Absorbing it. … - Elemental Affinity"}],
+ "s44.immediate": [
+  {
+   "b": "Base",
+   "q": "Immediate Spells only last the Turn they were Cast, but can be Cast multiple times within the Same Turn."
+  }
+ ],
+ "s44.levelTraits": [
+  {
+   "b": "Base",
+   "q": "Along with these Upgrades, Characters may be granted One Extra Trait. They will start off earning Traits Every 2 Levels. Every 5 Traits Earned by Level Up afterwards will increase the number of Levels needed by Double."
+  }
+ ],
+ "s44.mainBody": [
+  {
+   "b": "Base",
+   "q": "Main Body | Attack | Curse"
+  }
+ ],
+ "s44.codependency": [
+  {
+   "b": "Body",
+   "q": "Do your best for those who need you. All Roll Bonuses, Mana, and HP Granted to Allies from the Character are Doubled. This desire to be needed does make them quite susceptible to the words of others, increasing the potency of the following:"
+  }
+ ],
+ "s44.dingleberries": [
+  {
+   "b": "Body",
+   "q": "Dingleberries | Two small fruits. | +8 Curse Resistance -15 Lewd or Violate Impregnation Roll -250 Max Mana Meter."
+  }
+ ],
+ "s44.effBarrier": [
+  {
+   "b": "Soul",
+   "q": "Characters can choose to use a 50 Sided Dice in place of the Default Dice Size for a Barrier Roll. Additionally, the 100 Mana threshold for initiating a Barrier Roll is lowered to 50 Mana."
+  }
+ ],
+ "s44.lockOn": [
+  {
+   "b": "Magic",
+   "q": "If used with Malignus, it will instead cause the Character to make a Non-Erotic Sensitivity Roll. Unless the Opponent is Immune, Any Elemental Status Effects they possess are guaranteed to be inflicted but will always have a Strength of 50. Cannot inflict Any Status Effects that the Opponent is Immune to."
+  }
+ ],
+ "s44.quickChange": [
+  {
+   "b": "Physical",
+   "q": "No time to find a telephone booth! -1 AP Cost for Equipping and Unequipping Clothing."
+  }
  ]
 }

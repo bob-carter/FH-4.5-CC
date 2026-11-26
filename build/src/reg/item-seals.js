@@ -39,7 +39,8 @@ REG("Seal: Bael (True Invisibility)", {
           !bellOn(t) &&
           demonOf(t) === sealFull("Bael") &&
           !hasItem(st, sealFull("Bael")) &&
-          !immuneTo(st, sealFull("Bael"))
+          !immuneTo(st, sealFull("Bael")) &&
+          !cursedSeen(st, t)
       );
       if (T) return ["True Invisibility", tabName(T) + " can't be targeted (Bael)"];
     }

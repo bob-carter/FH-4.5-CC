@@ -366,6 +366,9 @@ function ovX(e, st) {
 // t is hidden (flag names: invisible / stealth) from the viewer v
 // a lit battlefield (flags.lit: Highlight): Smoke Bombs, True Invisibility, Stealth and Invisibility do nothing; traps are ignored
 const litAll = () => TABS.some(t => fxFlag(t, "lit"));
+// Curse Sight (rule seesCursed): viewer v sees through t's hiding (Smoke Bomb, True Invisibility, Stealth, Invisibility, False Doll) while t has an active Curse
+const cursedSeen = (v, t) =>
+  !!v && !!t && !!regRule(v, "seesCursed") && t.bc.some(o => BYKEY[o.key] && BYKEY[o.key].b === "Curse" && !o.dis);
 const seesThrough = (t, v) =>
   !!(
     litAll() ||
@@ -373,7 +376,7 @@ const seesThrough = (t, v) =>
     fxFlag(t, "glow") ||
     (fxFlag(t, "noise") && v && rangeBetween(t, v) === "Near") || // Noise Maker: against Near Characters
     (regRule(v, "seesHidden") && (!regRule(t, "scentless") || regBoost(v, "noseAll"))) ||
-    (regRule(v, "seesCursed") && t.bc.some(o => BYKEY[o.key] && BYKEY[o.key].b === "Curse" && !o.dis))
+    cursedSeen(v, t)
   );
 // a spiral (Spiral Pupils) from caster c works on t only while both can see each other: no worn rule noSight (Blindfold) or rule noSight
 // on either, neither hidden from the other, and t not immune to the effect (Headless, Blind Savant)
@@ -396,7 +399,7 @@ function fxDiceVs(key, dice) {
   if (T.length !== 1) return [dice, ""];
   const t = T[0];
   if (fxFlag(t, "marked")) return [100, "Marked target: d100"];
-  if (fxFlag(t, "smoke") && !litAll()) return [10, "In the smoke: d10"];
+  if (fxFlag(t, "smoke") && !litAll() && !cursedSeen(ST, t)) return [10, "In the smoke: d10"];
   // Padded Paws against Blind Savant / Animal Ears Near: two dice tiers down
   if (
     (fxFlag(t, "stealth") || fxFlag(t, "invisible") || fxFlag(t, "smoke")) &&

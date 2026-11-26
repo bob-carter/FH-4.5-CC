@@ -132,7 +132,11 @@ REG("Elemental Imbalance", {
         return false;
       }
       {
-        const imm = [i.k, i.r].find(el => regFire("elemTaken", ST, el, {}).some(v => v && v.x === 0));
+        // immune: a coat's x 0, or Elemental Immunity upgrading a reduction (elemCombine, encounter.js)
+        const imm = [i.k, i.r].find(el => {
+          const L = regFire("elemTaken", ST, el, {}).filter(v => v && (v.x != null || v.up));
+          return L.length > 0 && elemCombine(L, false).f === 0;
+        });
         if (imm) {
           note("They are immune to " + imm + ": it can't be a Resistance or Vulnerability.");
           return false;

@@ -1,0 +1,1 @@
+[["Magic",1393,"Item Charge: Attracted Items do not prevent changing Position or Evasion: nothing in the code ties them to either (no restriction to test)"],["Magic",1395,"Item Charge: Items only move to or away from Characters, never Characters to Items: the Spell only moves the Item (no other behaviour to test)"]]

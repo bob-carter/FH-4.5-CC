@@ -187,6 +187,7 @@ function afterBind(path, val) {
       const why =
         (R && typeof R.equipBlock === "function" ? regSafe(R, "equipBlock", () => R.equipBlock(ST, o)) : "") ||
         (o && gagBlock2(ST, o)) ||
+        (o && o.stuck ? "An Attracted Item (stuck by a Charge) can't be Equipped" : "") ||
         (REG_N && o ? regFirst("equipDeny", ST, o) : "");
       if (why) {
         o.eq = false;

@@ -2087,6 +2087,11 @@ function computeDice(st, C, F, S) {
     }
   }
   D.SHD = 100;
+  // Popularity Contest (dice mode SP): the Shield and Mana Barrier Dice use the Current SP too
+  if (mode === "SP" && st.cur.sp > 0) {
+    D.SHD = Math.max(1, st.cur.sp);
+    if (D.BAR) D.BAR = D.SHD;
+  }
   // sensitivity dice
   let sd = senDiceFor(pp);
   why.sen = "PP " + pp + " → d" + sd;

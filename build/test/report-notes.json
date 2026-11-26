@@ -2048,7 +2048,7 @@
   [
    "Enhanced Armory",
    "Traits granted by the Item.",
-   "Its Sustained Spells Canceled when the Item is Dropped or reaches 0 ID; also when Mana runs short or the Trait is Disabled."
+   "Its Sustained Spells Canceled when the Item is Dropped or reaches 0 ID; also when Mana runs short or the Trait is Disabled. An item's Elemental Absorption (item Traits don't reach passive hooks)."
   ],
   [
    "Stillness",
@@ -2209,6 +2209,41 @@
    "Resize Convenience",
    "Embiggen / Miniaturize don't tear their clothing or drop their items.",
    "Inventory Items gaining the Enlarged / Shrunken Modification under Magnificent Embiggen / Miniaturize."
+  ],
+  [
+   "Magic Devour",
+   "Consuming Spells for Mana / HP; triggered by Elemental Resistance, Immunity, Absorption or Mana Barrier.",
+   "Its trigger conditions: Elemental Affinity only against an Elemental they are Immune to, Elemental Imbalance only against one they Resist, Magic Resistance only on a roll of 1."
+  ],
+  [
+   "Hypnagogic Tone",
+   "−5 Resistance per use (Cumulative), Near only, removed when the caster is Defeated or the target takes an Attack / Violate.",
+   "The chance to inflict Heartache."
+  ],
+  [
+   "Curse Sight",
+   "Seeing through Stealth, Invisibility, Smoke Bomb, Bael and False Doll on a Cursed opponent.",
+   "Doppelganger (it has no record)."
+  ],
+  [
+   "Amorphous Blob",
+   "The States, their immunities, Semi-Solid halving Physical Damage and Enduring, the Bound Roll Strength.",
+   "Super Gelatinous: a Main Body Grapple that Binds Multiple Body Parts."
+  ],
+  [
+   "Gemstone Accessory",
+   "Storing Mana in the item (filling and absorbing for 0 AP) and drawing from it.",
+   "Energy Blast / Dedicated Warrior transferring Mana to and from it (1 AP) and Casting Spells from it."
+  ],
+  [
+   "Enchanted Jewelry",
+   "Storing Mana in Accessories (excess Mana, filling for 0 AP) and drawing from them.",
+   "Energy Blast / Dedicated Warrior transferring Mana to and from them (1 AP) and Casting Spells from them."
+  ],
+  [
+   "Energy Efficient Barrier",
+   "The d50 Barrier dice; Wall's 50 Mana threshold.",
+   "The d50 as a choice; the 100 (or 50) Mana minimum to start a Barrier Roll."
   ]
  ],
  "boosts": [
