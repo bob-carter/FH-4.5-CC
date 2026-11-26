@@ -287,7 +287,7 @@ const PART_ACTS = [
   [/Tail/, "ATT GRA LEW VIO CUR", {}],
   [/Horn/, "ATT", { SPELL: ["Horny"] }],
   [/^Snake Body/, "GRA", {}],
-  [/Wing/, "", {}]
+  [/Wing/, "ATT GRA", {}] // Body Part Interaction: Wings | Attack | Grapple
 ];
 function partActWarn(st, part, type) {
   if (!part || !type || ["EVA", "STR", "RES", "SEN"].includes(type) || /^Item:/.test(part)) return "";

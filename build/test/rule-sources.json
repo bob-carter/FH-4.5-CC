@@ -31503,5 +31503,609 @@
    "b": "Physical",
    "q": "When dealing Damage to Multiple Clothing and HP, the Total Damage inflicted is divided among all them. The Character can decide how much Damage each one receives."
   }
+ ],
+ "v36.immortal": [
+  {
+   "b": "Soul",
+   "q": "- Reach 1000 PP."
+  },
+  {
+   "b": "Soul",
+   "q": "- Orgasm (Sensitivity Roll of 56 or Higher) Three Times within One Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Combining with the following Two Characteristics will change the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "- Undead"
+  },
+  {
+   "b": "Soul",
+   "q": "- HP for All Body Parts will be Immutable."
+  }
+ ],
+ "v36.virtue": [
+  {
+   "b": "Soul",
+   "q": "Nurture the goodness sleeping within your heart and use it to better those around you. The Character is free to choose Any One Virtue that they are most compatible with."
+  },
+  {
+   "b": "Soul",
+   "q": "Chastity Wholesome. -40 PP to All Near Characters Every Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Diligence Encourage effort. Allies gain +1 AP for their Turn Every Time the Character makes a Roll within the Top Twenty Percent of their Dice. However, Rolling in the Bottom Twenty Percent will cause the Roll to Automatically Fail."
+  }
+ ],
+ "v36.battleDancer": [
+  {
+   "b": "Soul",
+   "q": "- Spells"
+  },
+  {
+   "b": "Soul",
+   "q": "- Attack Rolls"
+  },
+  {
+   "b": "Soul",
+   "q": "- Lewd Rolls"
+  },
+  {
+   "b": "Soul",
+   "q": "- Curse Rolls"
+  },
+  {
+   "b": "Soul",
+   "q": "Their 2 Additional AP will be Disabled if at least One Leg is Bound or HP is Zero. Because of their greater reliance on their Legs for Battle, their ability to use Offensive Rolls will also be negatively affected. -10 to Offensive Rolls per Leg that is Bound or at Zero HP."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Serpentine Creature and Multi-Tailed: Immediate."
+  }
+ ],
+ "v36.heroicBW": [
+  {
+   "b": "Magic",
+   "q": "Turn naughty Villains and Enemies into Allies of Justice! The process might be a little morally questionable, but it’s for the greater good! There are Several Conditions that can allow the Character to guide their future Allies to the path of Good. Only Two of Any Combination is needed:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Have their AP Reduced to Zero."
+  },
+  {
+   "b": "Magic",
+   "q": "- Reach 1000 PP."
+  },
+  {
+   "b": "Magic",
+   "q": "- Place a Curse Upon Target."
+  },
+  {
+   "b": "Magic",
+   "q": "- Ahegao"
+  },
+  {
+   "b": "Magic",
+   "q": "- Mindbreak"
+  },
+  {
+   "b": "Magic",
+   "q": "Upon the fulfillment of Any of the Two Conditions above or Rolling a Surrender (Receiving a Natural 100 on Sensitivity), they will be converted to being your friend! When converted, all Character Stats, Traits, and Characteristics will remain the Same. There are Three Ways they can be played as:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Short-Term | Effect ends upon Defeat of the Character who forcibly befriended them."
+  }
+ ],
+ "v36.erotic": [
+  {
+   "b": "Magic",
+   "q": "Instead of using Mana, the Character can choose to gain Pleasure Points and make a Sensitivity Roll in exchange for casting Spells, Mana Barriers, repairing their Chastity Barrier, removing Curses, and using Traits or Characteristics that require Mana."
+  },
+  {
+   "b": "Magic",
+   "q": "All Spells made with an Offensive Roll will be done with a 100 Sided Dice and force the Character to make a Non-Erotic Sensitivity Roll on their Current Turn. The Amount of Pleasure gained is directly Equivalent to the Amount of Mana that would have been spent. The Dice Size for the Sensitivity Roll is Determined by the Spell Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "All Spells made with an Offensive Roll will be done with a 100 Sided Dice and force the Character to make a Non-Erotic Sensitivity Roll on their Current Turn. The Amount of Pleasure gained is directly Equivalent to the Amount of Mana that would have been spent. The Dice Size for the Sensitivity Roll is Determined by the Spell Tier. … Minor | 10"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | 25"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | 25 … Major | 50"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | 75"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | 75 … Magnificent | 100"
+  },
+  {
+   "b": "Magic",
+   "q": "This Trait cannot be used if the Amount of PP gained exceeds Max PP."
+  }
+ ],
+ "v36.detox": [
+  {
+   "b": "Magic",
+   "q": "- Aphrodisiac Cum"
+  },
+  {
+   "b": "Magic",
+   "q": "- Brainwashing Cum"
+  },
+  {
+   "b": "Magic",
+   "q": "- Toxicology"
+  },
+  {
+   "b": "Magic",
+   "q": "- Aphrodisiac Breath"
+  },
+  {
+   "b": "Magic",
+   "q": "- Pheromone Attraction"
+  },
+  {
+   "b": "Magic",
+   "q": "- Aphrodisiac Oil"
+  },
+  {
+   "b": "Magic",
+   "q": "- Sedative Oil"
+  },
+  {
+   "b": "Magic",
+   "q": "- Brainwash Oil"
+  }
+ ],
+ "v36.aggressiveCare": [
+  {
+   "b": "Magic",
+   "q": "Damage Allies with Attacks to Recover their HP. The Amount of HP Recovered is Determined by the Roll used for the Action and the Damage the Action would have potentially inflicted. Anything that can reduce Damage must be accounted for. If the Damaging Action does not require a Roll, the Character will make an Attack Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Damage Potential x Multiplier From Dice Roll = HP Recovered"
+  },
+  {
+   "b": "Magic",
+   "q": "Top Twenty Percent of Dice | 4"
+  },
+  {
+   "b": "Magic",
+   "q": "Top Forty Percent of Dice | 3"
+  },
+  {
+   "b": "Magic",
+   "q": "Top Sixty Percent of Dice | 2"
+  },
+  {
+   "b": "Magic",
+   "q": "Top Eighty Percent of Dice | 1"
+  }
+ ],
+ "v36.anima": [
+  {
+   "b": "Magic",
+   "q": "Mastery of Soul. With this power, they can Imbue spiritual power into Spells and Physical Actions for 2 AP. Once an Action or Item has been Imbued it will persist throughout the Entire Battle. Removing the Imbuement Cost 2 AP. Anima can be Imbued together with Any and All Elementals."
+  },
+  {
+   "b": "Magic",
+   "q": "All Anima Spells are Cast using their very Soul instead of Mana and can bypass the Effects of Magic Resistance, Null Magic, and Anti-Magic. This will Reduce their own Total Max HP in exchange."
+  }
+ ],
+ "v36.aphroBreath": [
+  {
+   "b": "Physical",
+   "q": "A Lewd Roll that creates a concentrated cloud of aphrodisiac gas that increases Pleasure and adds to the Next Sensitivity Roll. How much depends on the Amount of Times the Opponent has been exposed to it during Battle."
+  },
+  {
+   "b": "Physical",
+   "q": "First | +10 | +5"
+  },
+  {
+   "b": "Physical",
+   "q": "Second | +20 | +10"
+  },
+  {
+   "b": "Physical",
+   "q": "Third | +30 | +15"
+  },
+  {
+   "b": "Physical",
+   "q": "Fourth (Max) | +40 | +20"
+  },
+  {
+   "b": "Physical",
+   "q": "Opponent must be Near. Can be Stacked."
+  }
+ ],
+ "v36.virginity": [
+  {
+   "b": "Body",
+   "q": "Incompatible with Jaded. Cannot be changed by the following:"
+  },
+  {
+   "b": "Body",
+   "q": "- True Shapeshifter"
+  },
+  {
+   "b": "Body",
+   "q": "- True Shapeshifter … - Consumables"
+  },
+  {
+   "b": "Body",
+   "q": "- True Shapeshifter … - Henshin A Go Go Baby!"
+  },
+  {
+   "b": "Body",
+   "q": "- True Shapeshifter … - Concoctions"
+  },
+  {
+   "b": "Body",
+   "q": "- False Shapeshifter"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Starry. Cannot be changed by the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Starry. Cannot be changed by the following: … - True Shapeshifter"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Starry. Cannot be changed by the following: … - Consumables"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Starry. Cannot be changed by the following: … - Henshin A Go Go Baby!"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Starry. Cannot be changed by the following: … - Concoctions"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Starry. Cannot be changed by the following: … - False Shapeshifter"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Popped Throat Barrier. Cannot be changed by the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Popped Throat Barrier. Cannot be changed by the following: … - True Shapeshifter"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Popped Throat Barrier. Cannot be changed by the following: … - Consumables"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Popped Throat Barrier. Cannot be changed by the following: … - Henshin A Go Go Baby!"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Popped Throat Barrier. Cannot be changed by the following: … - Concoctions"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Popped Throat Barrier. Cannot be changed by the following: … - False Shapeshifter"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Oral Innocence. Cannot be changed by the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Oral Innocence. Cannot be changed by the following: … - True Shapeshifter"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Oral Innocence. Cannot be changed by the following: … - Consumables"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Oral Innocence. Cannot be changed by the following: … - Henshin A Go Go Baby!"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Oral Innocence. Cannot be changed by the following: … - Concoctions"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Oral Innocence. Cannot be changed by the following: … - False Shapeshifter"
+  },
+  {"b":"Body","q":"Untouched Flower … - True Shapeshifter - Consumables - Henshin A Go Go Baby! - Concoctions - False Shapeshifter"}
+ ],
+ "v36.slime": [
+  {
+   "b": "Body",
+   "q": "Sponge Immunity to Nympha."
+  },
+  {
+   "b": "Body",
+   "q": "Mud Bath Halves (Rounded Down) the Damage of Actions Imbued with Terra."
+  },
+  {
+   "b": "Body",
+   "q": "Permeability Halves (Rounded Down) the Damage of Pure and Effects of Corrupted from Actions Imbued with Ventus."
+  },
+  {
+   "b": "Body",
+   "q": "Beware; those who rely on their Slime are quite susceptible to light, Doubling the Damage of Sacratus."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Fuzzy Fluff, Shiny Scales, and Plushy Plumage."
+  }
+ ],
+ "v36.voreior": [
+  {
+   "b": "Body",
+   "q": "- The Height of the Opponent is at least One Tier Lower then the Character."
+  },
+  {
+   "b": "Body",
+   "q": "- No Height Characteristics for Opponent and Character is at least Lanky or Bigger."
+  },
+  {
+   "b": "Body",
+   "q": "- Character has Super Giant or is under the Effects of Monumental / Magnificent Embiggen."
+  },
+  {
+   "b": "Body",
+   "q": "- Opponent Evasion is Disabled."
+  },
+  {
+   "b": "Body",
+   "q": "Swallow utilizes a Special Six Stages of Penetration for Oral while devouring the Opponent."
+  },
+  {
+   "b": "Body",
+   "q": "Stage 1 | N/A | Licking Lips."
+  }
+ ],
+ "v36.carnal": [
+  {
+   "b": "Soul",
+   "q": "Drowning in lust and an uncontrollable desire to breed, they become an unstoppable force who mindlessly pursues their need to satisfy their sins. While in Carnal Mode State, they will gain the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "- Damage inflicted on them will not Reduce their HP."
+  },
+  {
+   "b": "Soul",
+   "q": "Carnal Mode is Triggered upon reaching 1000 PP. They will remain in Carnal Mode until they have reached 0 PP. There are Two Ways PP is Reduced during Carnal Mode."
+  },
+  {
+   "b": "Soul",
+   "q": "- - 100 PP at the Beginning of Their Every Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "- PP Loss when inflicted with anything that Damages them. -5 PP per 1 Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Can only be Triggered Once per Battle."
+  }
+ ],
+ "v36.sin": [
+  {
+   "b": "Soul",
+   "q": "Indulge in the darkness within your heart and use that to strengthen yourself. The Character is free to choose Any One Sin that they are most compatible with."
+  },
+  {
+   "b": "Soul",
+   "q": "Pride Excessive admiration of the self. Immunity to All Temporary Roll Bonuses and Penalties during Battle."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Virtue Embodiment."
+  }
+ ],
+ "v36.popularity": [
+  {
+   "b": "Soul",
+   "q": "As long as their Roll is Equal or Greater than Half (Rounded Down) the Max Total SP of the Opponent, their Roll will be Successful. This Roll will not be affected by Any Roll Modifiers."
+  }
+ ],
+ "v36.polarity": [
+  {
+   "b": "Magic",
+   "q": "- A Group with a Positive or Negative Charge will make them Repel each other and place them Far from Everyone. This will also Dispel their Charge."
+  }
+ ],
+ "v36.immoveable": [
+  {
+   "b": "Magic",
+   "q": "However, in exchange, the following has been improved: … Casting Immovable on anybody or anything under the influence of Overwhelming Force will override its effects, but not Cancel the Spell itself."
+  },
+  {
+   "b": "Magic",
+   "q": "Casting Immovable on anybody or anything under the influence of Overwhelming Force will override its effects, but not Cancel the Spell itself."
+  }
+ ],
+ "v36.itemFlux": [
+  {
+   "b": "Magic",
+   "q": "Weight cannot go below Zero."
+  }
+ ],
+ "v36.hypnagogic": [{"b":"Magic","q":"Hypnagogic Tone … Cannot be Activated if the Character’s Mouth is being Penetrated. Can only be used Once per Turn."}],
+ "v36.loveBomb": [
+  {
+   "b": "Magic",
+   "q": "Bombard Opponents with positive vibes. The power of their Combat Spells are Determined by both the Spell Tier and the Current PP of the Caster. The Higher the Tier and Hornier they are, the more Damage Love Bomb is capable of."
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | PP ÷ 25 = Damage (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | PP ÷ 20 = Damage (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | PP ÷ 15 = Damage (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | PP ÷ 10 = Damage (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | PP ÷ 5 = Damage (Rounded Down)"
+  }
+ ],
+ "v36.lift": [
+  {
+   "b": "Physical",
+   "q": "If they manage to Successfully Bind One Body Part, the Character can use their superior strength to raise their Opponent into the air as long as One of the following Conditions are met:"
+  },
+  {
+   "b": "Physical",
+   "q": "- Their Height is Equal or Greater then their Opponent."
+  },
+  {
+   "b": "Physical",
+   "q": "- They possess Extreme Stretchiness."
+  },
+  {
+   "b": "Physical",
+   "q": "- Can use Tentacles."
+  },
+  {
+   "b": "Physical",
+   "q": "- Has access to Unseen Hand."
+  },
+  {
+   "b": "Physical",
+   "q": "- Currently Airborne."
+  },
+  {
+   "b": "Physical",
+   "q": "Evasion is Disabled until all Bound Body Parts are freed."
+  }
+ ],
+ "v36.customJacket": [
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: Required … - Stomach | CD: Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: Required … - Stomach | CD: Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: Required … - Stomach | CD: Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: Optional"
+  }
+ ],
+ "v36.furfur": [
+  {
+   "b": "Items",
+   "q": "Characters with the following are Immune to the Reduced Evasion Effect of Tempest:"
+  },
+  {
+   "b": "Items",
+   "q": "- Lead Weight"
+  },
+  {
+   "b": "Items",
+   "q": "- Lead Weight … - Apparition"
+  },
+  {
+   "b": "Items",
+   "q": "- Unrefined Gemstone: Charged Kyanite"
+  },
+  {
+   "b": "Items",
+   "q": "- Ventus: Pure"
+  },
+  {
+   "b": "Items",
+   "q": "- Ventus: Corrupted"
+  }
+ ],
+ "s36.wings": [
+  {
+   "b": "Base",
+   "q": "Wings | Attack | Grapple | Restraint Pacification Equipment"
+  }
+ ],
+ "s36.stage6": [
+  {
+   "b": "Base",
+   "q": "Stage 6: Special is optional. This Stage can only be reached if the Opponent desires it and the Character makes a Violate Roll within the Top Twenty Percent of their Current Dice."
+  }
+ ],
+ "s36.diverHelmet": [
+  {
+   "b": "Items",
+   "q": "Both grant Immunity to All Covered Body Parts are Immune for the following:"
+  }
+ ],
+ "s36.corset": [
+  {
+   "b": "Items",
+   "q": "[ Without Chest ] | Total Max CD: 8/8"
+  }
+ ],
+ "s36.starry": [
+  {
+   "b": "Body",
+   "q": "Their eyes shine with a spark of aspiration. They are strong, but the harshness of reality has a way of stripping away hope from even the most optimistic. Defeat will reduce their Purity and forever change them. This Characteristic will be Removed and Automatically replaced with Jaded."
+  }
+ ],
+ "s36.femininity": [
+  {
+   "b": "Body",
+   "q": "Her Dice Size is reverted back to normal after 1 Turn. However, if she Orgasms before 1 Turn has Passed, the Turn Penalty is Reset."
+  }
+ ],
+ "s36.silverPassive": [
+  {
+   "b": "Soul",
+   "q": "Every use of Sacratus, Sanitization, or a Blessing Trait will inflict True Damage on themselves and make them suffer a Roll Penalty on their Next Turn. Passive Blessing Traits will cause these detrimental effects Every Turn, but can be avoided by Disabling the Blessing Trait for 0 AP. They can be Reinabled for 0 AP."
+  }
+ ],
+ "s36.castFromLewd": [
+  {
+   "b": "Magic",
+   "q": "All Spells made with an Offensive Roll will be done with a 100 Sided Dice. The PP Cost is directly Equivalent to the Amount of Mana that would have been spent."
+  }
+ ],
+ "s36.feint": [
+  {
+   "b": "Physical",
+   "q": "Use skillful movements to trick an Opponent into mistakenly moving too soon. A Character can make One Additional Physical Offensive Roll and choose the Higher Roll."
+  }
  ]
 }

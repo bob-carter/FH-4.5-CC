@@ -1896,7 +1896,9 @@ const ENC_ACT = {
       R.src = p.type === "LEW" ? "Lewd" : "Violate";
       const h = holeFor(p.zone);
       if (p.type === "VIO" && h && h in ST.pen && !p.noPen) {
-        const lim = Math.min(ST.penMax ?? 6, /^Item:/.test(p.using || "") ? 5 : 9),
+        // Stage 6: Special only with a Violate Roll within the Top Twenty Percent (and if the Opponent desires it: penMax)
+        const lim0 = Math.min(ST.penMax ?? 6, /^Item:/.test(p.using || "") ? 5 : 9),
+          lim = lim0 > 5 && !p.top ? 5 : lim0,
           was = ST.pen[h] | 0,
           noStr = was > 0 && was < 5 && !p.oneStage && !(p.done || []).includes("STR");
         ST.pen[h] = Math.min(lim, was + (noStr ? 2 : 1));

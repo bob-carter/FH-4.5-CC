@@ -2099,6 +2099,16 @@
    "Hyper Sensitive Body",
    "A Non-Erotic Sensitivity modifier with its MM or MR bonus.",
    "Choosing which Body Part and how Sensitive it is."
+  ],
+  [
+   "Elemental Immunity",
+   "Immunity to its Elemental (a reduction becomes immunity).",
+   "Keeping the listed sources' Weaknesses: the Open Elemental Resistance ruling question."
+  ],
+  [
+   "Struggle",
+   "Delaying Penetration; resisting Physical Status Effects as they land; ending Special ones (above 50, once per turn).",
+   "Removing Physical Status Effects already inflicted."
   ]
  ],
  "boosts": [

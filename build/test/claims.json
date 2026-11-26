@@ -188,8 +188,8 @@
    "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
   },
   "Base|Universal|Struggle | Delays Penetration. Removes Physical and Special Status Effects.": {
-   "s": "built",
-   "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
+   "s": "gap",
+   "why": "Struggle: Removing Physical Status Effects already inflicted isn't built (Struggle only resists them as they land; Special ones: once per turn above 50) (claim check v36 sample)"
   },
   "Base|Universal|Resistance | Prevents Curses. Removes Elemental, Special, and Various other Negative Effects.": {
    "s": "built",
@@ -20746,8 +20746,8 @@
    "where": "entry Starry (its data / registry record)"
   },
   "Body|Corruption Points Earned: +10|Life is unfair and they know it. Their experience in this world has been less than pleasant, leaving": {
-   "s": "built",
-   "where": "entry Jaded (its data / registry record)"
+   "s": "text",
+   "why": "Jaded: a description"
   },
   "Body|Corruption Points Earned: +10|Incompatible with Starry. Cannot be changed by the following:": {
    "s": "built",
@@ -34941,32 +34941,32 @@
    "where": "entry Elemental Immunity (its data / registry record)"
   },
   "Magic|Elemental Immunity|- Fuzzy Fluff": {
-   "s": "built",
-   "where": "entry Elemental Immunity (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
   },
   "Magic|Elemental Immunity|- Shiny Scales": {
-   "s": "built",
-   "where": "entry Elemental Immunity (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
   },
   "Magic|Elemental Immunity|- Plushy Plumage": {
-   "s": "built",
-   "where": "entry Elemental Immunity (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
   },
   "Magic|Elemental Immunity|- Slippery Slime": {
-   "s": "built",
-   "where": "entry Elemental Immunity (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
   },
   "Magic|Elemental Immunity|- Elemental Imbalance": {
-   "s": "built",
-   "where": "entry Elemental Immunity (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
   },
   "Magic|Elemental Immunity|- Holy": {
-   "s": "built",
-   "where": "entry Elemental Immunity (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
   },
   "Magic|Elemental Immunity|- Demonic": {
-   "s": "built",
-   "where": "entry Elemental Immunity (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
   },
   "Magic|Elemental Immunity|- Elemental Resistance": {
    "s": "built",

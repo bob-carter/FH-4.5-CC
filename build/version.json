@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.118.0",
+  "version": "0.7.119.0",
   "changelog": [
+    {
+      "v": "0.7.119.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Claim check v36 (owner batch 10: Immortal, Virtue Embodiment, Battle Dancer, Elemental Immunity, Heroic Brainwashing, Erotic Casting, Detox, Aggressive Care, Anima, Aphrodisiac Breath, Starry / Jaded / Oral Innocence / Popped Throat Barrier / Untouched Flower, Slippery Slime, Vore-ior, Carnal Mode, Sin Embodiment, Popularity Contest, Polarity Charge, Immoveable, Item Flux, Hypnagogic Tone, Love Bomb, Lift, Custom Jacket, Furfur; 142 claims tested, 135 passed at first, 7 failed: the Elemental Immunity lines under the Open Elemental Resistance ruling)",
+        "Claim check v36 sample: 3 of 10 failed: Wings can Attack and Grapple (fixed); Stage 6 Penetration needs a Violate Roll within the Top Twenty Percent (fixed); Struggle removing Physical Status Effects (a gap)"
+      ]
+    },
     {
       "v": "0.7.118.0",
       "date": "2026-11-26",

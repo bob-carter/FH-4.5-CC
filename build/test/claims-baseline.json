@@ -2,33 +2,33 @@
  "books": {
   "Base": {
    "open": 0,
-   "built": 539
+   "built": 536
   },
   "Items": {
    "open": 0,
-   "built": 337
+   "built": 323
   },
   "Body": {
    "open": 0,
-   "built": 342
+   "built": 299
   },
   "Soul": {
    "open": 0,
-   "built": 142
+   "built": 117
   },
   "Magic": {
    "open": 0,
-   "built": 229
+   "built": 178
   },
   "Physical": {
    "open": 0,
-   "built": 173
+   "built": 159
   },
   "Curses": {
    "open": 0,
    "built": 88
   }
  },
- "updated": "2026-11-25",
+ "updated": "2026-11-26",
  "note": "2026-11-15: built raised by gap claims reconciled to built (untested) in GAP-CHECK-PLAN.md Phase 0"
 }
