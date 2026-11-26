@@ -2204,6 +2204,11 @@
    "Divide & Conquer",
    "Creating Duplicates (AP and Total Max HP given); the Original Merging with its Duplicates.",
    "A Duplicate Merging with Another Duplicate."
+  ],
+  [
+   "Resize Convenience",
+   "Embiggen / Miniaturize don't tear their clothing or drop their items.",
+   "Inventory Items gaining the Enlarged / Shrunken Modification under Magnificent Embiggen / Miniaturize."
   ]
  ],
  "boosts": [

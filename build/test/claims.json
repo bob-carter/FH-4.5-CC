@@ -41102,8 +41102,8 @@
    "where": "entry Resize Convenience (its data / registry record)"
   },
   "Magic|Passive|When the Character is under the influence of Magnificent Embiggen, Items within their Inventory will": {
-   "s": "built",
-   "where": "entry Resize Convenience (its data / registry record)"
+   "s": "gap",
+   "why": "Resize Convenience: under Magnificent Embiggen / Miniaturize, Inventory Items don't gain the Enlarged / Shrunken Modification (it only keeps clothing and items from tearing or dropping) (claim check v43 sample)"
   },
   "Magic|Embiggen|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any": {
    "s": "built",

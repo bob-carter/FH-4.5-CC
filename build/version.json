@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.125.0",
+  "version": "0.7.126.0",
   "changelog": [
+    {
+      "v": "0.7.126.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Claim check v43: a sample-only version at the end of the unattended run (no owner batch)",
+        "Claim check v43 sample: 4 checked, 1 failed (Resize Convenience's Enlarged / Shrunken items: a gap); 6 read only (Group Dynamics scope, Interrupt's fallback, Milk uses, Simplified Clothing SP, Gift list, Mana Barrier's doubled Sensitivity)"
+      ]
+    },
     {
       "v": "0.7.125.0",
       "date": "2026-11-26",

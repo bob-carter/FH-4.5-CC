@@ -2284,6 +2284,11 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
   // ---- claim check v41 (CLAIM-CHECK-PLAN.md, revised plan): owner batch 15 (Extra Quiet)
   { rule("v41.extraQuiet","Extra Quiet: while using Stealth or Invisibility, Opponents' Evasion and Offensive Rolls are Disabled (instead of a 10 Sided Dice)",()=>{ const go=(q,fl)=>{ const [A,X]=pair(); if(q) h.give(A,"Extra Quiet"); h.go(A); addEffect(A,{name:fl,src:fl,mods:{},flags:{[fl==="Stealth"?"stealth":"invisible"]:1}}); h.go(A); return quietStops(A,X); }; return [[false,true,true],[go(0,"Stealth"),go(1,"Stealth"),go(1,"Invisibility")]]; });
   }
+  // ---- claim check v43 sample (seed 45471)
+  { rule("s43.dtf","Don't Think, Feel: Opponents with Lock On, Autosuggestion, or Quick Strike still have a chance (a 2 Sided Dice)",()=>[[["Lock On","Autosuggestion","Quick Strike"]],[DTF_PIERCE]]);
+    rule("s43.castByStyle","Cast By Style: the SP Cost is directly Equivalent to the Amount of Mana that would have been spent",()=>{ fresh(); const A=h.mk("C","Heroine","Pussy"); h.give(A,"Cast By Style"); h.go(A); A.ui.payWith="SP"; A.cur.sp=100; A.roll.type="SPELL:Minor"; payMana(40); return [[60],[A.cur.sp]]; });
+    rule("s43.tentPoly","Tentacle Polymorphism: transforming the Tentacle into a different Main Tentacle Characteristic (1 AP)",()=>{ fresh(); const A=h.mk("T","Heroine","Pussy"); h.give(A,"Tentacle Polymorphism"); const M=E.filter(e=>e.b==="Body"&&e.g==="Tentacle"&&e.s==="Main"); h.give(A,M[0].n); h.go(A); REGS["Tentacle Polymorphism"].ability.use({k:M[1].key}); const now=A.chars.filter(c=>BYKEY[c.key]&&BYKEY[c.key].g==="Tentacle"&&BYKEY[c.key].s==="Main").map(c=>BYKEY[c.key].n); return [[[M[1].n]],[now]]; });
+  }
   // ---- claim check v42 sample (seed 44361)
   { const seq=(L,f)=>{ const r0=window.__testRand; let i=0; window.__testRand=()=>L[Math.min(i++,L.length-1)]; try { return f(); } finally { window.__testRand=r0; } };
     rule("s42.territory3","Enemy Territory: 3 | No opportunity to stop | HP and Mana are not Restored",()=>{ const [A]=pair(); h.go(A); ST.cur.inBattle=false; A.hp["Main Body"]=5; A.cur.mm=0; seq([0.3],()=>PROMPT_FN.restRoll(8)); return [[5,0],[A.hp["Main Body"],A.cur.mm]]; });

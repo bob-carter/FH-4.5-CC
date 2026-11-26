@@ -33255,5 +33255,23 @@
    "b": "Magic",
    "q": "Can be used to Defend against Attacks during Penetration."
   }
+ ],
+ "s43.dtf": [
+  {
+   "b": "Body",
+   "q": "Opponents with Lock On, Autosuggestion, or Quick Strike still have a chance to land a hit. The Chances of this happening is Determined by a 2 Sided Dice. The Opponent must Roll a 1 to Succeed."
+  }
+ ],
+ "s43.castByStyle": [
+  {
+   "b": "Physical",
+   "q": "All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice. The SP Cost is directly Equivalent to the Amount of Mana that would have been spent."
+  }
+ ],
+ "s43.tentPoly": [
+  {
+   "b": "Body",
+   "q": "Is capable of transforming their Tentacle into different forms. Whenever they make the transformation, they are free to pick any Set of Main and Secondary Tentacle Characteristics (Lewd / Grapple / Violate Focused) they wish."
+  }
  ]
 }
