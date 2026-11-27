@@ -388,6 +388,7 @@ const REG_SLOTS = new Set(
     "immune",
     "carriedImmune",
     "endureWhen",
+    "placePart",
     "ownWarn",
     "aura",
     "always",

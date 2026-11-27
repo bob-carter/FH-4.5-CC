@@ -1,9 +1,11 @@
-Full check: current v0.7.141.0 against HEAD (1c17019)
+Full check: current v0.7.142.0 against HEAD (74c047b)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 2 differences (477 entries)
-  CURSE Siphoning: differs
-  CURSE Vibrancy: differs
-Rules: 2235 / 2235 pass
+Tables: 4 differences (477 entries)
+  SR Honeyed Words: differs
+  FX_DEFS Overwhelming Force: differs
+  FX_DEFS Immoveable: differs
+  FX_DEFS Gravity Well: differs
+Rules: 2250 / 2250 pass
 Files: 71 / 71 pass
 FAILED in 195 s

@@ -251,12 +251,56 @@ function peOff(st, r) {
   );
   delete o.slot;
   delete o.dropped;
+  if (r.locked) o.locked = true; // still locked with its Special Key
   if (r.odMax && r.od < r.odMax) {
     o.od = r.od;
     if (r.od <= 0) o.broken = 1;
   }
   pileOf(g.id).push({ o, owner: tabOf(r.by) ? r.by : "", why: "came off " + tabName(st) });
   return " · on the ground in " + groupLabel(g);
+}
+// Insertable Items (Items: Insertable): the Orifice an Item goes in (its "Insertable: Pussy / Ass / Oral" line; "Pussy Or Ass": the
+// first), its zone letter. To Equip or Unequip one the Orifice must be Exposed; Only One Insertable per Orifice; one in a Covered
+// Orifice can't be Targeted (itemNoAim)
+const INS_Z = { Pussy: "P", Ass: "A", Oral: "O", Mouth: "O" };
+const insHoles = e =>
+  ((((e && e.meta) || "").match(/Insertable: ([A-Za-z ]+?)\s*(\||$)/) || [])[1] || "")
+    .split(/ Or /)
+    .filter(h => INS_Z[h]);
+const insHoleOf = o => (o && BYKEY[o.key] ? insHoles(BYKEY[o.key])[0] || "" : "");
+const insOrifice = h => (h === "Mouth" ? "Oral" : h);
+// another Insertable in that Orifice: an equipped Insertable Item, or Pacification Equipment inserted there
+function insTaken(st, hole, not) {
+  const h = insOrifice(hole);
+  return (
+    (st.items || []).some(
+      x => x !== not && x.eq && !x.dropped && itemProps(BYKEY[x.key] || {}, x).ins && insOrifice(insHoleOf(x)) === h
+    ) ||
+    (st.peApplied || []).some(
+      r => r !== not && !r.dis && BYKEY[r.key] && peMeta(BYKEY[r.key]).hole && insOrifice(r.part) === h
+    )
+  );
+}
+// why st can't Equip (on) or Unequip an Insertable Item now, or ""
+function insEquipBlock(st, o, on) {
+  const e = o && BYKEY[o.key];
+  if (!e || !itemProps(e, o).ins) return "";
+  const h = insHoleOf(o);
+  if (!h) return "";
+  if (zoneCovered(st, INS_Z[h]))
+    return "The " + insOrifice(h) + " must be Exposed to " + (on ? "Equip" : "Unequip") + " an Insertable";
+  if (on && insTaken(st, h, o)) return "Only One Insertable can be Equipped to the " + insOrifice(h) + " at a time";
+  return "";
+}
+// Placement & Removal: an Escape Roll against a piece that isn't a Restraint needs a free hand: not while Both Arms are Bound and
+// no Extra Limbs (Tails, Tentacles) are free to help ("the Blindfold cannot be Rolled for until the Rope is Removed")
+function peArmsBlock(st, e) {
+  if (!e || e.s === "Restraints") return "";
+  const c = computeFor(st),
+    arms = c.parts.filter(p => /Arm/.test(p.n));
+  if (!arms.length || !arms.every(p => st.bound[p.n])) return "";
+  if (c.parts.some(p => /Tail|Tentacle/.test(p.n) && !st.bound[p.n] && c.hpOf(p.n) > 0)) return "";
+  return "Both Arms are Bound (and no free Tail or Tentacle): " + e.n + " can't be Rolled for until they are freed";
 }
 // Only One Gag can be Placed on or Equipped to the Head at one time (an equipped one, or one applied as Pacification Equipment)
 function gagBlock2(st, o) {
@@ -275,6 +319,22 @@ function pePlaceOn(A, T, o, a) {
     if (pbx) return itemName(o) + " can't be placed: " + pbx;
     const bw = bwHeadBlock(T, BYKEY[o.key]);
     if (bw) return "Brainwashing Headphones can't be placed: " + bw;
+    // Headwear and Collars on the Head, One Collar, Chastity Device, a Special Key's lock (reg/item-pacification.js); an
+    // Insertable's Orifice Exposed and free
+    const pr = typeof pePlaceRule === "function" ? pePlaceRule(T, o, a) : "";
+    if (pr) return itemName(o) + " can't be placed: " + pr;
+    {
+      const M0 = peMeta(BYKEY[o.key]);
+      const h = M0.hole && ((a.type === "VIO" && PE_HOLE_OF[a.zone]) || insHoles(BYKEY[o.key])[0] || "");
+      if (h && INS_Z[h]) {
+        if (zoneCovered(T, INS_Z[h]))
+          return itemName(o) + " can't be placed: the " + insOrifice(h) + " must be Exposed";
+        if (insTaken(T, h, null))
+          return (
+            itemName(o) + " can't be placed: Only One Insertable can be Equipped to the " + insOrifice(h) + " at a time"
+          );
+      }
+    }
     // Gags: Must Target the Head to Place; Only One Gag on or Equipped to the Head at one time
     if (BYKEY[o.key].s === "Gags") {
       if (!a.at && a.part && a.part !== "Head" && a.zone !== "O")
@@ -285,13 +345,16 @@ function pePlaceOn(A, T, o, a) {
   }
   const e = BYKEY[o.key],
     M = peMeta(e);
-  const part = a.at
-    ? a.at
-    : a.type === "VIO" && M.hole
-      ? PE_HOLE_OF[a.zone] || peDefaultPart(e, M)
-      : a.type === "LEW" && !peWorn(e)
-        ? PE_HOLE_OF[a.zone] || a.part || peDefaultPart(e, M)
-        : peDefaultPart(e, M);
+  const pp = REGS[e.n] && REGS[e.n].placePart; // a piece that always goes on one part (Chastity Device: the Main Body)
+  const part = pp
+    ? pp
+    : a.at
+      ? a.at
+      : a.type === "VIO" && M.hole
+        ? PE_HOLE_OF[a.zone] || peDefaultPart(e, M)
+        : a.type === "LEW" && !peWorn(e)
+          ? PE_HOLE_OF[a.zone] || a.part || peDefaultPart(e, M)
+          : peDefaultPart(e, M);
   if ((o.qty || 1) > 1) o.qty--;
   else A.items.splice(A.items.indexOf(o), 1);
   T.peApplied = T.peApplied || [];

@@ -1191,6 +1191,13 @@ REG("Focused Release", {
     }
   }
 });
+// Follow!: "They can Follow an Airborne Character as long as they also possess the means to become Airborne themselves" (the
+// flight / jump entries, not while Grounded, or already Airborne); why t can't follow st now, or ""
+function followBlock(t, st) {
+  if (!isAirborne(st) || isAirborne(t)) return "";
+  if (!groundedFx(t) && GROUND_OFF.some(n => hasName(t, n))) return "";
+  return tabName(t) + " can't Follow " + tabName(st) + " into the air (no means to become Airborne)";
+}
 REG("Follow!", {
   rules: { followAction: 1 }, // Dedicated Warrior: One Extra Action when they follow (more.js moveCompanions)
   ability: {

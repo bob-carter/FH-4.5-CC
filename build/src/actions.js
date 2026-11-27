@@ -186,6 +186,17 @@ function afterBind(path, val) {
     if (w) ST.roll.weapon = w.id;
   }
   {
+    // Unequipping an Insertable: the Orifice must be Exposed
+    const m = path.match(/^items\.(\d+)\.eq$/),
+      o = m && !val ? ST.items[+m[1]] : null,
+      w = o && insEquipBlock(ST, o, false);
+    if (w) {
+      o.eq = true;
+      note(w);
+      return;
+    }
+  }
+  {
     const m = path.match(/^items\.(\d+)\.eq$/);
     if (m && val) {
       const o = ST.items[+m[1]],
@@ -193,6 +204,10 @@ function afterBind(path, val) {
       const why =
         (R && typeof R.equipBlock === "function" ? regSafe(R, "equipBlock", () => R.equipBlock(ST, o)) : "") ||
         (o && gagBlock2(ST, o)) ||
+        (o && insEquipBlock(ST, o, true)) || // Insertable: the Orifice Exposed, one per Orifice
+        (o && o.locked && BYKEY[o.key] && BYKEY[o.key].g === "Pacification Equipment"
+          ? "Locked with a Special Key: unlock it before Equipping it"
+          : "") ||
         (o && o.stuck ? "An Attracted Item (stuck by a Charge) can't be Equipped" : "") ||
         (REG_N && o ? regFirst("equipDeny", ST, o) : "");
       if (why) {

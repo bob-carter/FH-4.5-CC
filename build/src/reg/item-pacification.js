@@ -471,8 +471,40 @@ REG("Wand Vibrator", {
 });
 
 // ---- Restraints
+// placing rules (Items): Headwear and Collars "Must Target the Head to Place"; "Only One Collar can be Placed on or Equipped to the
+// Head at one time"; a Chastity Device's Body Part "must be Exposed in order for a Chastity Device to be Placed or Equipped"; a piece
+// locked with a Special Key "must be Unlocked before they can be Placed or Equipped". Why T can't have o placed (a: the roll), or ""
+const CHASTITY_Z = { Bra: ["B", "N"], Belt: ["P", "A"], Cage: ["CK"] };
+function pePlaceRule(T, o, a) {
+  const e = BYKEY[o.key];
+  if (!e) return "";
+  if (o.locked) return "it is locked with a Special Key: unlock it first";
+  if ((e.s === "Headwear" || e.s === "Collars") && !a.at && a.part && a.part !== "Head" && a.zone !== "O")
+    return (e.s === "Collars" ? "a Collar" : "Headwear") + " must Target the Head";
+  if (
+    e.s === "Collars" &&
+    ((T.peApplied || []).some(r => !r.dis && BYKEY[r.key] && BYKEY[r.key].s === "Collars") ||
+      (T.items || []).some(
+        x =>
+          x !== o &&
+          x.eq &&
+          !x.dropped &&
+          BYKEY[x.key] &&
+          BYKEY[x.key].s === "Collars" &&
+          peWorn(BYKEY[x.key]) &&
+          x.worn
+      ))
+  )
+    return "Only One Collar can be Placed on or Equipped to the Head at a time";
+  if (e.n === "Chastity Device") {
+    const z = (CHASTITY_Z[o.type || "Belt"] || []).filter(x => zoneCovered(T, x));
+    if (z.length) return "the " + z.map(x => ZONENAME[x] || x).join(" and ") + " must be Exposed";
+  }
+  return "";
+}
 REG("Chastity Device", {
   order: 5,
+  placePart: "Main Body", // "All are Equipped to the Main Body"
   // Bra (Breasts & Nipples), Belt (Pussy & Ass) or Cage (Cock): those parts count as Covered while it is on
   peUI: (st, r, j) =>
     `<label class="inline">Type ${sel(`peApplied.${j}.type`, ["Bra", "Belt", "Cage"], r.type || "Belt", 'style="width:auto"')}</label>`,
@@ -525,6 +557,11 @@ REG("Hardening Glue", {
 const KEY_OK = ["Obedience Collar", "Shock Collar", "Victim Collar", "Bell Collar", "Handcuffs", "Chastity Device"];
 function keyTargets(st) {
   const L = [];
+  // a Paired piece of their own not placed yet (it must be Unlocked before it can be Placed or Equipped)
+  (st.items || []).forEach(o => {
+    const e = BYKEY[o.key];
+    if (e && KEY_OK.includes(e.n)) L.push([st, o, e, 1]);
+  });
   TABS.forEach(T =>
     (T.peApplied || []).forEach(r => {
       const e = BYKEY[r.key];
@@ -564,7 +601,10 @@ REG("Special Key", {
     return L.length
       ? `<label class="inline">Pairs with ${sel(
           `items.${i}.keyFor`,
-          L.map(([T, r, e]) => [r.id, e.n + " on " + tabName(T) + (r.locked ? " (locked)" : "")]),
+          L.map(([T, r, e, own]) => [
+            r.id,
+            e.n + (own ? " (in their Inventory)" : " on " + tabName(T)) + (r.locked ? " (locked)" : "")
+          ]),
           o.keyFor || L[0][1].id,
           'style="width:auto"'
         )}</label>`
@@ -576,9 +616,11 @@ REG("Special Key", {
       const L = keyTargets(st);
       const x = L.find(([T, r]) => r.id === o.keyFor) || L[0];
       if (!x) return false;
-      const [T, r, e] = x;
+      const [T, r, e, own] = x;
       r.locked = !r.locked;
-      return e.n + " on " + tabName(T) + (r.locked ? " locked (Roll Strength ×2)" : " unlocked");
+      return own
+        ? e.n + (r.locked ? " locked (it can't be Placed or Equipped until Unlocked)" : " unlocked")
+        : e.n + " on " + tabName(T) + (r.locked ? " locked (Roll Strength ×2)" : " unlocked");
     }
   }
 });

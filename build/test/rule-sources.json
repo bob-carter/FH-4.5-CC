@@ -38017,5 +38017,151 @@
    "b": "Soul",
    "q": "Anything that is triggered by Rolling in the Top Twenty Percentage of their Dice Size will instead Activate if their Roll Succeeds. Likewise, anything triggered by Rolling in the Bottom Twenty Percentage of their Dice Size will Activate if their Roll Fails."
   }
+ ],
+ "pb5.gravityWell": [
+  {
+   "b": "Magic",
+   "q": "The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Ground them. The following will be Disabled: … - Wondrous Wings"
+  },
+  {
+   "b": "Magic",
+   "q": "The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Ground them. The following will be Disabled: … - Artificial Lift"
+  },
+  {
+   "b": "Magic",
+   "q": "The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Ground them. The following will be Disabled: … - Flight"
+  },
+  {
+   "b": "Magic",
+   "q": "The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Ground them. The following will be Disabled: … - Jump!"
+  },
+  {
+   "b": "Magic",
+   "q": "The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Ground them. The following will be Disabled: … - Vacuum Jump!"
+  }
+ ],
+ "pb5.overwhelming": [
+  {
+   "b": "Magic",
+   "q": "Most means of upward momentum will be Disabled. This includes the following: … - Wondrous Wings"
+  },
+  {
+   "b": "Magic",
+   "q": "Most means of upward momentum will be Disabled. This includes the following: … - Artificial Lift"
+  },
+  {
+   "b": "Magic",
+   "q": "Most means of upward momentum will be Disabled. This includes the following: … - Flight"
+  },
+  {
+   "b": "Magic",
+   "q": "Most means of upward momentum will be Disabled. This includes the following: … - Jump!"
+  },
+  {
+   "b": "Magic",
+   "q": "Most means of upward momentum will be Disabled. This includes the following: … - Vacuum Jump!"
+  }
+ ],
+ "pb5.immoveable": [
+  {
+   "b": "Magic",
+   "q": "This includes most means of upward momentum such as: … - Wondrous Wings"
+  },
+  {
+   "b": "Magic",
+   "q": "This includes most means of upward momentum such as: … - Artificial Lift"
+  },
+  {
+   "b": "Magic",
+   "q": "This includes most means of upward momentum such as: … - Flight"
+  },
+  {
+   "b": "Magic",
+   "q": "This includes most means of upward momentum such as: … - Jump!"
+  },
+  {
+   "b": "Magic",
+   "q": "This includes most means of upward momentum such as: … - Vacuum Jump!"
+  }
+ ],
+ "pb5.ofOverride": [
+  {
+   "b": "Magic",
+   "q": "Can have its effects overridden by Immovable. This will not Cancel the Spell."
+  }
+ ],
+ "pb5.flightBack": [
+  {
+   "b": "Magic",
+   "q": "Airborne Opponents drawn to them will be forcibly Grounded. As long as they are capable of becoming Airborne once more, they will only remain Grounded for 1 Turn."
+  }
+ ],
+ "pb5.pull": [
+  {
+   "b": "Magic",
+   "q": "Using an invisible force, a Character can remotely change the Position of either a Single Character or Multiple Characters within a Group. Airborne Characters can be Pulled Near the Caster and forcibly Grounded."
+  }
+ ],
+ "pb5.pullGroup": [
+  {
+   "b": "Magic",
+   "q": "Using an invisible force, a Character can remotely change the Position of either a Single Character or Multiple Characters within a Group."
+  }
+ ],
+ "pb5.honeyed": [
+  {
+   "b": "Magic",
+   "q": "Airborne Opponents drawn to them will be forcibly Grounded. As long as they are capable of becoming Airborne once more, they will only remain Grounded for 1 Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "Cannot be used on a Character incapable of Changing Position or if the user’s Mouth is being Penetrated. Can only be used Once per Turn."
+  }
+ ],
+ "pb5.follow": [
+  {
+   "b": "Physical",
+   "q": "Cannot be Activated if the Character they are trying to Follow moves with the use of a Teleportation or Exchange. They can Follow an Airborne Character as long as they also possess the means to become Airborne themselves."
+  }
+ ],
+ "pb5.exchangeFall": [
+  {
+   "b": "Magic",
+   "q": "Can freely Change Position while Threatened or Surrounded. If a Character is made Airborne, they will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically be inflicted Knock Down if they lack the means to remain Airborne or safely become Grounded."
+  }
+ ],
+ "pb5.headCollar": [
+  {
+   "b": "Items",
+   "q": "Must Target the Head to Place."
+  },
+  {
+   "b": "Items",
+   "q": "Must Target the Head to Place. Only One Collar can be Placed on or Equipped to the Head at one time."
+  }
+ ],
+ "pb5.chastity": [
+  {
+   "b": "Items",
+   "q": "Manufactured from stainless steel, their purpose is to prevent naughty bits from being played with. There are Three Different Types of Chastity Devices; Bra, Belt, and Cage. All are Equipped to the Main Body and Cover a Specific Body Part. The Body Part they Cover must be Exposed in order for a Chastity Device to be Placed or Equipped."
+  }
+ ],
+ "pb5.insertable": [
+  {
+   "b": "Items",
+   "q": "Insertable Items can be Equipped to an Orifice such as the Pussy, Ass, or Mouth depending on the Item. To Equip or Unequip an Insertable, the Orifice must be Exposed. Only One Insertable can be Equipped to an Orifice at a time. An Insertable cannot be Targeted by Characters if the Orifice it is Equipped to is Covered."
+  }
+ ],
+ "pb5.specialKey": [
+  {
+   "b": "Items",
+   "q": "Paired Pacification Equipment must be Unlocked before they can be Placed or Equipped. Below is a list of Eligible Pacification Equipment."
+  }
+ ],
+ "pb5.armsBound": [
+  {
+   "b": "Items",
+   "q": "- Character A has a Blindfold over their eyes and Rope tied around Both Arms. They do not possess Extra Limbs such as Tails or Tentacles that could be used to help free them. Because Both Arms are Bound the Blindfold cannot be Rolled for until the Rope is Removed."
+  }
  ]
 }

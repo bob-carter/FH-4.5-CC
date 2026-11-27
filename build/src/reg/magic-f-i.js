@@ -208,8 +208,16 @@ REG("Flight", {
       note: "Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps; moves freely while Threatened / Surrounded. Restraints don't disable Evasion or movement; forced off while Airborne: 20% Max Total HP fall damage to every part and Knock Down"
     };
   },
-  // the Spell gone: the Airborne it gave ends too
+  // the Spell gone: the Airborne it gave ends too. Grounded (flags.ground): no Airborne status meanwhile; Flight still sustained
+  // when the Grounding ends: Airborne again ("they will only remain Grounded for 1 Turn")
   always: {
+    sync(st) {
+      if (!st.status) return;
+      if (groundedFx(st)) {
+        if (st.status.some(s => s.name === "Airborne")) st.status = st.status.filter(s => s.name !== "Airborne");
+      } else if (fxNamed(st, "Flight") && !st.status.some(s => s.name === "Airborne"))
+        st.status.push({ name: "Airborne", turns: null, src: "Flight" });
+    },
     turnStart(st, notes) {
       if (!fxNamed(st, "Flight") && st.status.some(s => s.name === "Airborne" && s.src === "Flight")) {
         st.status = st.status.filter(s => !(s.name === "Airborne" && s.src === "Flight"));
@@ -579,7 +587,11 @@ REG("Gravity Shift", {
   }
 });
 REG("Gravity Well", {
-  spellFx: () => ({ flags: { noMove: 1 }, note: "Pulled to the Gravity Well's position; can't move away" })
+  // drags down All Airborne Characters and forcibly Grounds them (flags.ground: the flight / jump Traits Disabled, reg/tech.js)
+  spellFx: () => ({
+    flags: { noMove: 1, ground: 1 },
+    note: "Pulled to the Gravity Well's position; can't move away; Grounded (Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! Disabled)"
+  })
 });
 // Harm: 20–100% of the target's Max Total HP by tier; heals the Undead; no effect on the listed
 const HARM_NO = ["Magic Null", "Apparition", "Metallic Frame", "Refined Automatonic Pacification Equipment (R.A.P.E)"];
@@ -918,7 +930,16 @@ REG("Honeyed Words", {
     boostAoe: "group",
     noAP: 1,
     once: "turn",
-    ok: voiceBlock,
+    // "Cannot be used on a Character incapable of Changing Position"
+    ok: () => {
+      const v = voiceBlock();
+      if (v) return v;
+      const t = tabOf(ST.roll.vs);
+      return t &&
+        (moveHeld(t).length || noMoveFx(t) || t.status.some(s => s.name === "Knock Down" || s.name === "Paralyzed"))
+        ? tabName(t) + " can't Change Position"
+        : "";
+    },
     def: ["RES"],
     replace: 1,
     info: () => ({ hwSpiral: spiralOn(ST, tabOf(ST.roll.vs)) ? 1 : 0 }),
@@ -934,7 +955,14 @@ REG("Honeyed Words", {
           (n > 1 ? " and stay Near for " + n + " turns" : " on their next turn") +
           " (Airborne are grounded)"
       });
-      return "Compelled to move Near " + p.from + (n > 1 ? " (3 turns, Spiral Pupils)" : "");
+      // "Airborne Opponents drawn to them will be forcibly Grounded … only … for 1 Turn"
+      const gr = groundFor(ST, "Honeyed Words");
+      return (
+        "Compelled to move Near " +
+        p.from +
+        (n > 1 ? " (3 turns, Spiral Pupils)" : "") +
+        (gr ? " · Grounded for 1 Turn" : "")
+      );
     }
   },
   // Codependency: their Resistance Roll against it is halved
@@ -1224,12 +1252,19 @@ REG("Ideal Self", {
   }
 });
 REG("Immoveable", {
+  order: 5,
+  always: {
+    tempMods(st, m, t) {
+      if (t && t.name === "Overwhelming Force" && fxList(st).some(e => (e.overrides || []).includes(t.name))) return {};
+    }
+  },
   // Lead Weight ×4: Escape / Struggle +75 more; BPD ×6 (Lead Weight's ×2 included); Direct Damage nullified
   spellFx: () => ({
     dis: ["EVA"].concat(ROLLSETS.PHYS),
-    flags: { noMove: 1, moveBpd: 360, freeBpd: 360, dmgTakenX: 0 },
+    flags: { noMove: 1, moveBpd: 360, freeBpd: 360, dmgTakenX: 0, ground: 1 },
     mods: { ESC: 75, STR: 75, "BPD*": 3 },
-    cancels: ["Overwhelming Force"],
+    // "Overwhelming Force can have its effects overridden by Immovable. This will not Cancel the Spell" (fxLive, tempMods below)
+    overrides: ["Overwhelming Force"],
     note: "Evasion and all Physical actions disabled; can't move (unless BPD 360+); BPD ×6, Escape / Struggle bonuses ×4, Direct Damage nullified"
   })
 });

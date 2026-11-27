@@ -15858,10 +15858,6 @@
    "s": "built",
    "where": "Chastity Device: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Chastity Device|Manufactured from stainless steel, their purpose is to prevent naughty bits from being played with. ": {
-   "s": "gap",
-   "why": "Chastity Device: Equipped to the Main Body, and its Body Part must be Exposed to Place it: neither applied (placed with a Grapple it goes on a limb and Binds it, Covered or not)"
-  },
   "Items|Chastity Device|Chastity Bra | Breast & Nipples": {
    "s": "built",
    "where": "entry Chastity Device (its data / registry record)"
@@ -15881,10 +15877,6 @@
   "Items|Special Key|A Special Key that is Paired with One Specific Pacification Equipment. Anything Paired with a Specia": {
    "s": "built",
    "where": "entry Special Key (its data / registry record)"
-  },
-  "Items|Special Key|Paired Pacification Equipment must be Unlocked before they can be Placed or Equipped. Below is a lis": {
-   "s": "gap",
-   "why": "Special Key: pieces must be unlocked before they can be placed (the partial table)"
   },
   "Items|Rope|Active & Passive | Initiated By Grapple | Weight: Heavy | Wearable: Over Adornment | Roll Strength: ": {
    "s": "built",
@@ -17496,10 +17488,6 @@
    "s": "built",
    "where": "Wearable types, one piece per type per body part, the next layer reached at 0 CD (clothaccess.js, itemmods.js clothConflict)"
   },
-  "Items|Insertable|Insertable Items can be Equipped to an Orifice such as the Pussy, Ass, or Mouth depending on the Ite": {
-   "s": "gap",
-   "why": "Insertables: Equipping or Unequipping needs the Orifice Exposed, only One per Orifice, and one in a Covered Orifice can't be Targeted: none of it is applied (any number go in, Covered or not, and stay targetable)"
-  },
   "Items|Insertable|Every Insertable has a Max Penetration Stage when Equipped and will prevent All Violate Rolls agains": {
    "s": "built",
    "where": "Insertable items: equipped to an orifice, Max Penetration Stage, blocking Violate, forced in with a Violate Roll (advanced2.js peMeta, encounter.js)"
@@ -18817,10 +18805,6 @@
    "s": "flavour",
    "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
-  "Items|Placement & Removal|- Character A has a Blindfold over their eyes and Rope tied around Both Arms. They do not possess Ex": {
-   "s": "gap",
-   "why": "Placement & Removal: a Blindfold (or any piece) can't be Rolled for while Both Arms are Bound with no Extra Limbs: not applied (its Escape goes ahead)"
-  },
   "Items|Placement & Removal|Restraint Pacification Equipment will be Automatically Unequipped upon a Successful Escape Roll with": {
    "s": "built",
    "where": "Pacification Equipment: placed with a Grapple without Evasion Disabled; restraints come off on a successful Escape (actions.js peEscape; item.pe.offer, pile.pe)"
@@ -18840,14 +18824,6 @@
   "Items|Violate|Pacification Equipment initiated by a Violate Roll can be delayed with a Struggle Roll or interrupte": {
    "s": "gap",
    "why": "Violate-placed Pacification Equipment: removing it costs no AP (the rule says Unequipped for 1 AP) (claim check v47 sample)"
-  },
-  "Items|Headwear|Must Target the Head to Place.": {
-   "s": "gap",
-   "why": "Headwear / Collars: Must Target the Head to Place and One Collar at a time are only enforced for Gags (claim check v47)"
-  },
-  "Items|Collars|Must Target the Head to Place. Only One Collar can be Placed on or Equipped to the Head at one time.": {
-   "s": "gap",
-   "why": "Headwear / Collars: Must Target the Head to Place and One Collar at a time are only enforced for Gags (claim check v47)"
   },
   "Items|Gags|Must Target the Head to Place. Only One Gag can be Placed on or Equipped to the Head at one time. Al": {
    "s": "built",
@@ -35593,10 +35569,6 @@
    "s": "built",
    "where": "row check (rows.js): fixed"
   },
-  "Magic|Push & Pull|Using an invisible force, a Character can remotely change the Position of either a Single Character ": {
-   "s": "gap",
-   "why": "Push & Pull: moving Multiple Characters within a Group at once, and an Airborne Character Pulled Near being Grounded for 1 Turn, aren't built (one target; the note only) (claim check v30)"
-  },
   "Magic|Push & Pull|All changes made with Push & Pull are relative to their own Position. Cannot be used on a Bound / Pe": {
    "s": "built",
    "where": "entry Push & Pull (its data / registry record)"
@@ -36456,10 +36428,6 @@
   "Magic|Exchange|Only Dropped Items can be Switched with a Character.": {
    "s": "gap",
    "why": "Exchange switching a Character with a Dropped Item (claim check v50)"
-  },
-  "Magic|Exchange|Can freely Change Position while Threatened or Surrounded. If a Character is made Airborne, they wil": {
-   "s": "gap",
-   "why": "Exchange: a Character made Airborne by the switch doesn't fall (20% of Max Total HP Physical Direct Damage to All Body Parts, Knock Down) (claim check v41 sample)"
   },
   "Magic|Exchange|Cannot be used on a Character who is Bound / Penetrated Character or is Binding / Penetrating a Char": {
    "s": "built",
@@ -37357,26 +37325,6 @@
    "s": "built",
    "where": "entry Overwhelming Force (its data / registry record)"
   },
-  "Magic|Overwhelming Force|- Wondrous Wings": {
-   "s": "gap",
-   "why": "Overwhelming Force: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
-  },
-  "Magic|Overwhelming Force|- Artificial Lift": {
-   "s": "gap",
-   "why": "Overwhelming Force: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
-  },
-  "Magic|Overwhelming Force|- Flight": {
-   "s": "gap",
-   "why": "Overwhelming Force: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
-  },
-  "Magic|Overwhelming Force|- Jump!": {
-   "s": "gap",
-   "why": "Overwhelming Force: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
-  },
-  "Magic|Overwhelming Force|- Vacuum Jump!": {
-   "s": "gap",
-   "why": "Overwhelming Force: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
-  },
   "Magic|Overwhelming Force|However, in exchange, the following has been improved:": {
    "s": "built",
    "where": "entry Overwhelming Force (its data / registry record)"
@@ -37396,10 +37344,6 @@
   "Magic|Overwhelming Force|Characters with a Base Physical Damage of 120 or Greater will be able to move thanks to their impres": {
    "s": "built",
    "where": "entry Overwhelming Force (its data / registry record)"
-  },
-  "Magic|Overwhelming Force|Can have its effects overridden by Immovable. This will not Cancel the Spell.": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Immoveable cancels Overwhelming Force; the rulebook says it overrides its effects without cancelling the Spell"
   },
   "Magic|Weightless|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major | Target Must H": {
    "s": "built",
@@ -37436,26 +37380,6 @@
   "Magic|Immoveable|Evasion and All Physical Actions are Disabled. The ability to change Positions is Disabled as well u": {
    "s": "built",
    "where": "entry Immoveable (its data / registry record)"
-  },
-  "Magic|Immoveable|- Wondrous Wings": {
-   "s": "gap",
-   "why": "Immoveable: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
-  },
-  "Magic|Immoveable|- Artificial Lift": {
-   "s": "gap",
-   "why": "Immoveable: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
-  },
-  "Magic|Immoveable|- Flight": {
-   "s": "gap",
-   "why": "Immoveable: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
-  },
-  "Magic|Immoveable|- Jump!": {
-   "s": "gap",
-   "why": "Immoveable: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
-  },
-  "Magic|Immoveable|- Vacuum Jump!": {
-   "s": "gap",
-   "why": "Immoveable: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
   },
   "Magic|Immoveable|However, in exchange, the following has been improved:": {
    "s": "built",
@@ -37516,30 +37440,6 @@
   "Magic|Gravity Well|Forcibly draw in Everyone and All Dropped Items to the Same Position as the Position the Spell was C": {
    "s": "gap",
    "why": "Gravity Well: main effect missing: the Spell only stops its targets from moving (noMove); drawing Everyone and the Dropped Items to the Spell's Position is left to the player (claim check v4, 2026-11-24)"
-  },
-  "Magic|Gravity Well|The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Grou": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Gravity Well doesn't ground Airborne characters or disable the listed flight / jump Traits (its effect only stops moving away)"
-  },
-  "Magic|Gravity Well|- Wondrous Wings": {
-   "s": "gap",
-   "why": "Gravity Well: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (Airborne characters aren't Grounded) (claim check v38)"
-  },
-  "Magic|Gravity Well|- Artificial Lift": {
-   "s": "gap",
-   "why": "Gravity Well: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (Airborne characters aren't Grounded) (claim check v38)"
-  },
-  "Magic|Gravity Well|- Flight": {
-   "s": "gap",
-   "why": "Gravity Well: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (Airborne characters aren't Grounded) (claim check v38)"
-  },
-  "Magic|Gravity Well|- Jump!": {
-   "s": "gap",
-   "why": "Gravity Well: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (Airborne characters aren't Grounded) (claim check v38)"
-  },
-  "Magic|Gravity Well|- Vacuum Jump!": {
-   "s": "gap",
-   "why": "Gravity Well: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (Airborne characters aren't Grounded) (claim check v38)"
   },
   "Magic|Event Horizon|Active | Neutral Action | AP Cost: 1 | Requires Gravity Well | Increases Spell Tier Of Gravity Well ": {
    "s": "built",
@@ -38312,14 +38212,6 @@
   "Magic|Corruption Stage: Perverse Or Higher|Their Voice can be used to magically compel an Opponent to move Near them. The Opponent will need to": {
    "s": "gap",
    "why": "Honeyed Words: the forced move Near them on their Next Turn is a note (claim check v50)"
-  },
-  "Magic|Corruption Stage: Perverse Or Higher|Airborne Opponents drawn to them will be forcibly Grounded. As long as they are capable of becoming ": {
-   "s": "gap",
-   "why": "Honeyed Words: Airborne Opponents forcibly Grounded for 1 Turn (a note) (claim check v50)"
-  },
-  "Magic|Corruption Stage: Perverse Or Higher|Cannot be used on a Character incapable of Changing Position or if the user's Mouth is being Penetra": {
-   "s": "gap",
-   "why": "Honeyed Words: not usable on a Character incapable of Changing Position (claim check v50)"
   },
   "Magic|Corruption Stage: Sinful Or Higher|Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn": {
    "s": "built",
@@ -41964,10 +41856,6 @@
   "Physical|Active|Allows a Character to automatically change their Position to match Any Character Near them who moves": {
    "s": "built",
    "where": "entry Follow! (its data / registry record)"
-  },
-  "Physical|Active|Cannot be Activated if the Character they are trying to Follow moves with the use of a Teleportation": {
-   "s": "gap",
-   "why": "Follow!: following an Airborne Character only with their own means to become Airborne (claim check v52)"
   },
   "Physical|Carry!|Active | Cost: 1 AP | Neutral Action": {
    "s": "built",

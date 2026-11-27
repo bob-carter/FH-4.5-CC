@@ -1232,7 +1232,19 @@ REG("Exchange", {
     if (a === b) return "already together";
     placeIn(t, a);
     placeIn(ST, b);
-    return "swapped places with " + tabName(t);
+    // "If a Character is made Airborne, they will fall": switched with an Airborne one, a Grounded character falls (fallDown: 20% of
+    // their Max Total HP to every Body Part and Knock Down, unless they can stay up or land safely)
+    const fall = [];
+    [
+      [ST, t],
+      [t, ST]
+    ].forEach(([x, y]) => {
+      if (isAirborne(y) && !isAirborne(x)) {
+        const f = fallDown(x, "Exchange");
+        if (f) fall.push(tabName(x) + " " + f);
+      }
+    });
+    return "swapped places with " + tabName(t) + (fall.length ? " · " + fall.join(" · ") : "");
   }
 });
 // Exonerate: the target chooses a Curse to remove (it must be willing)

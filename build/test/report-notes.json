@@ -1526,11 +1526,6 @@
    "The injected Semen's Balls Characteristic (applied by hand)."
   ],
   [
-   "Special Key",
-   "Locks / unlocks one paired piece you placed (Roll Strength ×2 while locked; locked pieces can't simply be removed).",
-   "Pieces must be unlocked before they can be placed."
-  ],
-  [
    "Consumable Connoisseur",
    "Uses and AP by type and weight; HP / Mana / PP, a Status Effect, and the Lingering stat / roll effects (the last one sets the duration of all); gags block it; fed to a willing ally.",
    "Lasting (Characteristic) effects, force-feeding an Opponent with Violate, Toxin and Elemental effects, Item Proficiency's AP change; the Lingering Effects beyond Stats and Rolls (Elemental, Sustained Spell, Tainted, Status Effect and Toxin immunity)."
@@ -1672,8 +1667,8 @@
   ],
   [
    "Gravity Well",
-   "Its targets can't change their Position.",
-   "Drawing everyone and the Dropped Items to the Spell's Position. Disabling Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! (Airborne characters aren't Grounded)."
+   "Its targets can’t change their Position; they are Grounded (Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! Disabled, no Airborne).",
+   "Drawing everyone and the Dropped Items to the Spell’s Position."
   ],
   [
    "Stop",
@@ -1827,8 +1822,8 @@
   ],
   [
    "Push & Pull",
-   "Pull a Character to the Caster's Position; Push one Far from the Caster (the worked example).",
-   "Moving Multiple Characters of a Group at once; an Airborne Character Grounded for 1 Turn; Pushing a Character Near another Character."
+   "Pull a Character to the Caster’s Position (an Airborne one Grounded for 1 Turn); Push one Far from the Caster; an AOE cast moves Multiple Characters within a Group (a pushed Group stays together).",
+   "Pushing a Character Near another Character."
   ],
   [
    "Combo Craft",
@@ -2051,14 +2046,9 @@
    "A Defeated character's Actions aren't disabled."
   ],
   [
-   "Overwhelming Force",
-   "Lead Weight's effects doubled; no moving (except Teleportation / Exchange).",
-   "Disabling Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump!."
-  ],
-  [
    "Immoveable",
-   "Evasion and Physical actions Disabled; no moving; Direct Damage nullified.",
-   "Disabling Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump!."
+   "Evasion and Physical actions Disabled; no moving; Direct Damage nullified; Grounded (the flight / jump entries Disabled); Overwhelming Force overridden without being Cancelled.",
+   "Its Requires line (Overwhelming Force / Target Must Have Lead Weight) isn’t checked."
   ],
   [
    "Sustained Spells",
@@ -2097,8 +2087,8 @@
   ],
   [
    "Exchange",
-   "Switching places (not Bound / Penetrated / holding characters), free of Threatened / Surrounded.",
-   "A Character made Airborne by the switch falling: 20% of Max Total HP Physical Direct Damage to All Body Parts and Knock Down; Switching Two Other Characters or Items (only the Caster with the target), a Character with a Dropped Item, and redirecting Unresolved Spells and Ranged Physical Actions."
+   "Switching places (not Bound / Penetrated / holding characters), free of Threatened / Surrounded; a Character made Airborne by the switch falls (20% of Max Total HP to All Body Parts, Knock Down).",
+   "Switching Two Other Characters or Items (only the Caster with the target), a Character with a Dropped Item, and redirecting Unresolved Spells and Ranged Physical Actions."
   ],
   [
    "Divide & Conquer",
@@ -2211,11 +2201,6 @@
    "Damned: the chance to inflict Heartache; Inflicting Weakness (Base Mechanics' Special Status Effects)."
   ],
   [
-   "Headwear and Collars (placing)",
-   "Gags must Target the Head; one Gag at a time.",
-   "Headwear and Collars: Must Target the Head to Place; One Collar at a time."
-  ],
-  [
    "Elemental Status Effects",
    "Mana Burn, Paralyzed, Lightheaded, Ahegao, Thirsty, Wet's Paralyzed trigger, Petrified and Mindbreak removed at the End of Battle.",
    "Frigid / Chilled halving a roll of choice, Brittle's Physical Status Effects, Dazzled's d5 rolls, Petrified parts (Bound, immune, no Reactionary Rolls; the Head rule), Mindbreak's start-of-turn Resistance threshold; Wet: Frigid choosing Two Offensive Rolls at Once."
@@ -2297,8 +2282,8 @@
   ],
   [
    "Honeyed Words",
-   "The Curse Roll against Resistance, once a turn, Voice blocks.",
-   "The forced move and Airborne Grounding (notes); not usable on a Character incapable of Changing Position."
+   "The Curse Roll against Resistance, once a turn, Voice blocks; Airborne targets Grounded for 1 Turn; not usable on a Character incapable of Changing Position.",
+   "The forced move on their Next Turn (a note)."
   ],
   [
    "Aphrodisiac Fluid",
@@ -2361,11 +2346,6 @@
    "Spending 2 AP to force the rest inside, Completely Binding All Body Parts and Equipping it."
   ],
   [
-   "Follow!",
-   "Moving with the Character they Follow (not by Teleportation / Exchange).",
-   "Following an Airborne Character only with their own means to be Airborne."
-  ],
-  [
    "Dress Malfunction",
    "Displacing clothing with a Lewd Roll (not Armor Pieces); fixed for 1 AP.",
    "Stealing from a Hidden Compartment with Sticky Fingers."
@@ -2411,24 +2391,9 @@
    "Negating Physical Status Effects, Pure Elemental Status Effects and Toxicology when the Attack does Zero Damage."
   ],
   [
-   "Insertable Items",
-   "Equipped to the Pussy, Ass or Mouth (Oral) and listed there; dropped by a large Embiggen.",
-   "Exposing the Orifice to Equip or Unequip; Only One Insertable per Orifice; an Insertable in a Covered Orifice can't be Targeted."
-  ],
-  [
-   "Pacification Equipment Placement & Removal",
-   "Placing, Escape Rolls against the Roll Strength, Restraints coming off at once, anything else Unequipped for AP afterwards.",
-   "A piece that can't be Rolled for while Both Arms are Bound with no Extra Limbs to help (the Blindfold example)."
-  ],
-  [
    "Malice Infused",
    "Its Curse Trait while Equipped; Incompatible With Miracle Infused and Sanctified.",
    "The associated Curse at Strength 50 while Equipped (not inflicted), its Strength taking precedence over the Character's own, and its being visible to everyone."
-  ],
-  [
-   "Chastity Device",
-   "Bra, Belt or Cage: their Body Parts count as Covered while it is on; a Special Key.",
-   "Equipped to the Main Body; the Body Part it Covers must be Exposed to Place or Equip it."
   ],
   [
    "Horny",

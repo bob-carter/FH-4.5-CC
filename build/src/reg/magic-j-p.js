@@ -802,7 +802,7 @@ REG("Overwhelming Force", {
   // Lead Weight doubled: Evasion −25 more, Escape / Struggle +25 more; BPD ×4 (Lead Weight's ×2 included), Direct Damage taken ¼
   // the ¼ replaces Lead Weight's ½ (dmgTakenOnly); the Violate bonus doubles through Lead Weight's record (leadX2)
   spellFx: () => ({
-    flags: { noMove: 1, moveBpd: 120, dmgTakenX: 0.25, dmgTakenOnly: 1, leadX2: 1 },
+    flags: { noMove: 1, moveBpd: 120, dmgTakenX: 0.25, dmgTakenOnly: 1, leadX2: 1, ground: 1 },
     mods: { EVA: -25, ESC: 25, STR: 25, "BPD*": 2 },
     note: "Lead Weight Evasion penalty and Escape / Struggle / Violate bonuses ×2, BPD ×4, Direct Damage taken ¼; can't move except by Teleportation / Exchange (unless BPD 120+)"
   })
@@ -1187,7 +1187,25 @@ REG("Purify", {
     return tabName(t) + ": " + (n0 - t.status.length - t.temps.length) + " effects removed";
   }
 });
+// Grounded for 1 Turn (a Pull, Honeyed Words): only an Airborne character; flags.ground while it lasts
+const isAirborne = t => t.status.some(s => s.name === "Airborne") || !!fxFlag(t, "airborne");
+function groundFor(t, src) {
+  if (!isAirborne(t)) return false;
+  addEffect(t, {
+    name: "Grounded (" + src + ")",
+    src,
+    turns: 1,
+    unique: 1,
+    flags: { ground: 1 },
+    note: "Forcibly Grounded for 1 Turn (Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! Disabled)"
+  });
+  return true;
+}
+// one AOE Push sends the whole Group to the same new Position (PP_PUSH: this cast's destination)
+let PP_PUSH = null;
 REG("Push & Pull", {
+  // "either a Single Character or Multiple Characters within a Group": an AOE cast moves every one of them (spellMulti)
+  spellMulti: 1,
   spellOk: t =>
     holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0)
       ? "can't move a Bound / Penetrated character or one Binding / Penetrating"
@@ -1195,8 +1213,19 @@ REG("Push & Pull", {
   spell: t => {
     if (holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0))
       return "can't move a Bound / Penetrated character or one holding someone";
-    const same = groupOf(t) === groupOf(ST);
-    placeIn(t, same ? "new" : (groupOf(ST) || {}).id);
-    return tabName(t) + (same ? " pushed Far" : " pulled Near (grounded for 1 turn if Airborne)");
+    const same = groupOf(t) === groupOf(ST),
+      k = TAB_ID(ST) + ":" + ST.cur.turn + ":" + (ST.log || []).length;
+    placeIn(
+      t,
+      same
+        ? PP_PUSH && PP_PUSH.k === k && ENC.groups.some(g => g.id === PP_PUSH.g)
+          ? PP_PUSH.g
+          : "new"
+        : (groupOf(ST) || {}).id
+    );
+    if (same) PP_PUSH = { k, g: (groupOf(t) || {}).id };
+    // "Airborne Characters can be Pulled Near the Caster and forcibly Grounded … they will only remain Grounded for 1 Turn"
+    const gr = !same && groundFor(t, "Push & Pull");
+    return tabName(t) + (same ? " pushed Far" : " pulled Near" + (gr ? " and Grounded for 1 Turn" : ""));
   }
 });

@@ -226,6 +226,16 @@ const paLive = st => paPieces(st).filter(c => !paDead(c));
 const paInt = (st, cat) => (paOn(st) ? paLive(st).reduce((a, c) => a + paIntN(c, cat), 0) : 0);
 // the Traits that are off: integrated into a piece at 0 CD
 const paDisKeys = st => new Set(paPieces(st).filter(paDead).flatMap(paTraits));
+// Grounded (an effect with flags.ground: Gravity Well, Overwhelming Force, Immoveable, a Pull or Honeyed Words for 1 Turn): Wondrous
+// Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! are Disabled; offKeys: every Disabled entry key (engine.js hasName,
+// ownedEntries)
+const GROUND_OFF = ["Wondrous Wings", "Artificial Lift", "Flight", "Jump!", "Vacuum Jump!"];
+const groundedFx = st => !!(st && st.temps && st.temps.some(e => e.flags && e.flags.ground));
+const offKeys = st => {
+  const s = paDisKeys(st);
+  if (groundedFx(st)) E.filter(e => GROUND_OFF.includes(e.n)).forEach(e => s.add(e.key));
+  return s;
+};
 const paIntKeys = st => new Set(paLive(st).flatMap(paTraits));
 // battery Mana Recovery each turn: into the Special Gemstone (no multiplier) or shared over the batteries (× their number)
 const paMR = st => {

@@ -1810,6 +1810,13 @@ Object.assign(ACT, {
     const r = ST.peApplied[+el.dataset.j];
     if (!r) return;
     const e = BYKEY[r.key];
+    {
+      const ab = peArmsBlock(ST, e);
+      if (ab) {
+        note(ab + ".");
+        return;
+      }
+    }
     ST.roll._peEsc = 1; // the equipment's own Escape (not refused as a single limb's)
     let t;
     try {

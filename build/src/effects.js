@@ -12,7 +12,16 @@ const ROLLSETS = {
   PHYS: ["ATT", "GRA", "LEW", "VIO"]
 };
 const fxList = st => st.temps || (st.temps = []);
-const fxFlag = (st, f) => fxList(st).find(t => t.flags && t.flags[f]);
+// the effects that apply now: one another effect overrides (e.overrides: Immoveable over Overwhelming Force) stays on without
+// applying, and while Grounded (flags.ground) the effects keeping them Airborne don't apply. Read-only: never assign it to temps
+const fxLive = st => {
+  const L = fxList(st);
+  if (!L.some(e => e.overrides || (e.flags && e.flags.ground))) return L;
+  const ov = new Set(L.flatMap(e => e.overrides || [])),
+    gr = L.some(e => e.flags && e.flags.ground && !ov.has(e.name));
+  return ov.size || gr ? L.filter(e => !ov.has(e.name) && !(gr && e.flags && e.flags.airborne)) : L;
+};
+const fxFlag = (st, f) => fxLive(st).find(t => t.flags && t.flags[f]);
 const fxNamed = (st, n) => fxList(st).find(t => t.name === n);
 // Action Negation (Base Mechanics): Neutral Actions Disabled for 1 Turn (Abilities, Changing Position, Equipping, Item actions,
 // Neutral Spells): why st can't take one now, or ""
@@ -511,7 +520,7 @@ function fxOnHit(part, d) {
   const msgs = [];
   if (d) {
     const L = [];
-    const fx = fxList(ST).filter(e => e.flags),
+    const fx = fxLive(ST).filter(e => e.flags),
       repl = fx.some(e => e.flags.dmgTakenOnly);
     fx.forEach(e => {
       if (e.flags.dmgTakenX != null) L.push([e.flags.dmgTakenX, e.name]);

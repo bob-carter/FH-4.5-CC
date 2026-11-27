@@ -721,8 +721,10 @@ function ownedEntries(st) {
     out.push(...modVirtuals(c, c.name, "", st));
   }
   // a Trait integrated into a Power Armor piece at 0 CD is disabled (reg/tech.js)
-  const off = typeof paDisKeys === "function" ? paDisKeys(st) : null;
-  return out.filter(x => x[1] && !(off && off.size && (x[2] === "trait" || x[2] === "virt") && off.has(x[0].key)));
+  const off = typeof offKeys === "function" ? offKeys(st) : null; // Grounded: the flight / jump entries too (reg/tech.js)
+  return out.filter(
+    x => x[1] && !(off && off.size && (x[2] === "trait" || x[2] === "virt" || x[2] === "char") && off.has(x[0].key))
+  );
 }
 function itemGrantedKeys(st) {
   const out = [];
@@ -751,7 +753,7 @@ function itemGrantedKeys(st) {
   return out;
 }
 function hasName(st, n) {
-  const off = typeof paDisKeys === "function" && st.clothes ? paDisKeys(st) : null; // integrated into a Power Armor piece at 0 CD
+  const off = typeof offKeys === "function" && st.clothes ? offKeys(st) : null; // integrated into a Power Armor piece at 0 CD; Grounded
   const ok = k => !(off && off.has(k));
   if (WEIGHT_OPP[n] && st.chars) {
     const wg = weightGrant(st);
@@ -760,7 +762,9 @@ function hasName(st, n) {
   return (
     grantedTraits(st).some(([k]) => BYKEY[k].n === n && ok(k)) ||
     (st.temps || []).some(fx => (fx.grant || []).includes(n)) ||
-    st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n && !secOff(st, BYKEY[o.key])) ||
+    st.chars.some(
+      o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n && !secOff(st, BYKEY[o.key]) && ok(o.key)
+    ) ||
     st.traits.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n && ok(o.key)) ||
     itemGrantedKeys(st).some(k => BYKEY[k] && BYKEY[k].n === n && ok(k))
   );

@@ -1,7 +1,27 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.141.0",
+  "version": "0.7.142.0",
   "changelog": [
+    {
+      "v": "0.7.142.0",
+      "date": "2026-11-27",
+      "notes": [
+        "Partial build-out 5 (Phase 2, part 2: grounding and Airborne, placing equipment)",
+        "Grounded: Gravity Well, Overwhelming Force and Immoveable Ground their targets while they last: no Airborne, and Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! are Disabled",
+        "Push & Pull and Honeyed Words: an Airborne character pulled or drawn Near is Grounded for 1 Turn; a still-sustained Flight takes them back up afterwards",
+        "Immoveable overrides Overwhelming Force without Cancelling it (it used to cancel it)",
+        "Push & Pull: an AOE cast moves every character of the targeted Group (it used to act on the caster); a pushed Group stays together",
+        "Honeyed Words can’t be used on a character who can’t Change Position (Bound, Penetrated, holding someone, Knock Down, Paralyzed, a no-move effect)",
+        "Follow!: following an Airborne character needs their own means to become Airborne",
+        "Exchange: a character switched into the air falls (20% of Max Total HP to every Body Part, Knock Down) unless they can stay up or land safely",
+        "Headwear and Collars must Target the Head to be placed; only one Collar at a time",
+        "Chastity Device: placed on the Main Body; the Body Part it covers must be Exposed",
+        "Insertables: the Orifice must be Exposed to Equip or Unequip one or to place one; only one per Orifice; one in a Covered Orifice can’t be Targeted",
+        "Special Key: it can also lock a paired piece in their Inventory; a locked piece can’t be Placed or Equipped until Unlocked (a locked piece that comes off stays locked)",
+        "Placement & Removal: an Escape Roll against a piece that isn’t a Restraint can’t be made while Both Arms are Bound and no Tail or Tentacle is free",
+        "Partial table: 7 rows closed (Overwhelming Force, Follow!, Headwear and Collars (placing), Chastity Device, Insertable Items, Special Key, Pacification Equipment Placement & Removal), 5 trimmed (Gravity Well, Immoveable, Push & Pull, Honeyed Words, Exchange); 208 → 201 rows"
+      ]
+    },
     {
       "v": "0.7.141.0",
       "date": "2026-11-27",

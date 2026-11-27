@@ -269,6 +269,15 @@ const ITEM_AIM_PEN = -20;
 const itemNoAim = (st, o) => {
   const n = itemRec(BYKEY[o.key]).noAim;
   if (sizeNoAim(st, o)) return true; // Size Matters: an unsuitable Shrunken item can't be targeted
+  // an Insertable in a Covered Orifice can't be Targeted
+  if (
+    o.eq &&
+    !o.dropped &&
+    insHoleOf(o) &&
+    itemProps(BYKEY[o.key] || {}, o).ins &&
+    zoneCovered(st, INS_Z[insHoleOf(o)])
+  )
+    return true;
   // Hidden Stash: Unequipped Items of Weight 1 or Lighter (2 with Dedicated Warrior) are hidden from Opponents
   if (
     !o.eq &&

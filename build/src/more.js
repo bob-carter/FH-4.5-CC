@@ -243,8 +243,10 @@ function moveCompanions(st, gid) {
   const g = ENC.groups.find(x => x.id === gid) || groupOf(st);
   TABS.forEach(t => {
     if (t === st) return;
-    const f = fxNamed(t, "Following");
-    if (f && f.flags.follow === TAB_ID(st)) {
+    const f = fxNamed(t, "Following"),
+      fb = f && f.flags.follow === TAB_ID(st) && typeof followBlock === "function" ? followBlock(t, st) : "";
+    if (fb) out.push(fb);
+    else if (f && f.flags.follow === TAB_ID(st)) {
       BC_VOLUNTARY++;
       try {
         placeInRaw(t, (groupOf(st) || {}).id);
