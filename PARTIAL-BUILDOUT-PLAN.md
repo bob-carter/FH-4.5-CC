@@ -93,6 +93,42 @@ These don't share a mechanism with others. They go into whichever phase has room
 
 Phase 0 (one short version) → Phase 1 (2 versions) → Phase 2 (6–8) → Phase 3 (8–10) → Phase 4 (10+). The "single mediums" fill gaps along the way. Phases 1–2 are the quick ones; core changes (C1, C2) come before the large systems because several of those depend on them. All counts are estimates from the 2026-11-27 table.
 
+
+## Handoff (2026-11-27, after v0.7.145.0): start here in a new session
+
+**State.** Last commit: v0.7.145.0 (build-out 7), plus this handoff. Done: Phase 0, Phase 1 (all but Leave Luck To The Heavens' first 54, an Open ruling), Phase 2 groups B1–B8 (B4 after its rulings). Partial table: 194 rows. Claims ledger: 8,641 checked, 2,103 gap. Every version so far was one bump, one build, one full check, one commit and one itch.io zip; the user is told every partial-table change (closed, trimmed, added) and is asked before each new part.
+
+**Next version (v0.7.146.0): B9, Special Status Effect chances.** The two rulings are in RULES-FOR-CLARIFICATION.md, Settled (2026-11-27):
+1. "Has a Chance to inflict …" counts the Reactionary Roll against the Trait's own roll; failed in the Bottom 20% of their dice, the Status lands.
+2. Where a Trait's own line and Base Mechanics' list of sources disagree, the Trait's line wins.
+
+What to build:
+- **The flag.** encounter.js (incDefend, after `win = regReduce("defendResult", …)`) sets `p.evaBot` only for a failed Evasion. Add a general `p.defBot = !!R.lastC.bot` for any failed reaction (keep evaBot: Roller Skates reads it; add defBot to the two "delete q[k]" key lists in encounter.js and rollio.js).
+- **Aphrodisiac Breath** (reg/physical.js, special.land): Heartache when p.defBot (immunity: immuneTo; no stacking; statusOn). Gap: Physical 1237.
+- **Aphrodisiac Fluid** (reg/physical.js): Heartache when p.defBot at landing, and when its per-turn Resistance Roll against the Original Roll (more.js moreTurnStart, the "resist-once-per-turn" list, key aphroFluid) fails in its bottom 20% (rollTotal gives raw and dice). Gap: Physical 1214.
+- **Breath Play** (reg/physical.js land): it uses p.evaBot; switch it to p.defBot (any failed reaction against the Grapple).
+- **Pheromone Attraction**: already built (positions.js: resCheck 50 then specialChance). Close its row with a check. Gap: Physical 1250.
+- **Hypnagogic Tone** (reg/magic-f-i.js): Heartache per its own line, but it is a Neutral Action with no roll to react against. Ask the user which roll (if any) gives the chance before building; leave its row until then. Gap: Magic 2732.
+- **"Special Status Effects (sources)" row**: trim to what is left (Level Drain's four, D.R.A.I.N's; Heartache from Honeyed Words is superseded by ruling 2: Base's list loses).
+- hooks.js `specialChance(st, n, src)` works off the last resCheck (RES_LAST); for the defence cases use a small helper beside it that takes the payload instead.
+
+**After B9:** Phase 3 (C1–C7, above). Ask the user first. C1 (item-granted Blessings / Curses / Traits) and C2 (Disabled entries keep their hooks; every way a Sustained Spell ends) are the core ones several later rows need.
+
+**Still open with the user:** the Flashlight's duration on an Apparition (2 Turns vs the Remainder of the Battle); Hypnagogic Tone's roll; Leave Luck To The Heavens' first 54. All in RULES-FOR-CLARIFICATION.md Open (Hypnagogic Tone: in the Settled B9 entry's note).
+
+**How each version runs** (scratchpad paths are per session; make a new folder):
+1. List the rows (`build/test/report-notes.json` partial) and their gaps (a short node script over `require("./build/test/claims.js").check().all`, filtering `s==="gap"` by book and line range or by the `why` text). Read the rule text in `build/raw/<Book>.norm.txt`.
+2. Edit `build/src` (registry records in `build/src/reg/*.js`; entry names only inside reg/). Patch with node scripts written via the Write tool or Edit; heredocs eat regex backslashes (grep the result). The build runs Prettier on build/src, so later string matches must use the formatted text.
+3. Bump `build/version.json` (new changelog entry first), `node build/build.js`.
+4. Write the checks as a block file; run them before quotes exist with `bash build/test/tools/probe/probe.sh <block.js>` (syntax-check first: wrap in `function f(){…}` and `node --check`). Insert the block into `build/test/rules.js` before the previous `  // ---- partial build-out …` line.
+5. Map gap claims `{"id":[["section",[lines]]]}` (verify each maps to exactly one gap claim), then `node build/test/tools/rowdone.js map.json "Row|Row"` (drops rows, deletes the gap entries, adds empty source keys), `node build/test/tools/quote-gen.js build/test map.json`, and hand quotes for repeated list lines (`"anchor line … - item"`) with `node build/test/tools/probe/putq.js hand.json` and `qcheck.js`. A quote (and its anchor) marks its whole line checked: never quote a line whose rule isn't fully built. Rulings go in as `{"r":"…","d":"date"}` entries.
+6. Trim partial rows in place (`JSON.stringify(o,null,1)+"\n"`). Check the ledger delta in the build output equals the claims meant.
+7. `npm run check` (it does NOT rebuild: rebuild after any late src edit). Expected differences are the tables you changed; inspect any golden / interaction diff with `KEEP_BASELINE=1 node build/test/tools/check-all.js`, then `INSPECT="<id>" MAX=1 node build/test/tools/pw.js runner inspect` (or `interactions`), then `git checkout -- build/test/baseline.html`; re-record intended golden changes with `node build/test/tools/rec.js jobs.json` (`[[[ids],"reason"]]`).
+8. Note-only scan: compare `node build/test/notes.js` with HEAD (stash); comments containing "by hand", "not built" or "left as" are flagged.
+9. Commit with `git -c user.name=Claude -c user.email=noreply@anthropic.com commit` and `git add -u` (never the untracked DW-UPGRADE-SWEEP.md, build/test/backups/, build/test/tools/v14-block.js, v15-block.js, imports/Slaver Triad/Slaver_Lieutenant.png). Zip: copy the root HTML as index.html into `itch\Fallen Heroine 4.5 Simulator v<ver> (itch.io).zip` (PowerShell Compress-Archive) and send it.
+
+**Lessons from versions 138–145.** New REG slots go in REG_SLOTS (core.js); hook slots need an order, and damage hooks only run inside moreDamage's bands (20–30); new cur fields go in build/test/state-cur.json under "fields"; hasName reads st.traits directly (move records, not virtual entries); test clothing needs a real layer (Underwear / Outerwear / Overwear); Elemental Immunity upgrades Resistance and Absorption upgrades Immunity (combine with elemCombine); Combat Spell checks need Polemokinesis; a helper that calls fresh() wipes characters made before it; older checks may call hooks without their record.
+
 ## Progress
 
 Row numbers above stay as they were on 2026-11-27 (the table shrinks as rows close).
