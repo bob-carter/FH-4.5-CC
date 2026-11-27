@@ -1279,6 +1279,35 @@ REG("Triggered", {
       });
     }
   },
+  // a Phrase said in their presence (0 AP): its counter +1, each Phrase effective Once per Turn; nothing while Incomplete
+  ability: {
+    name: "Triggered: a Phrase said",
+    ui: () =>
+      sel(
+        "",
+        [
+          ["0", "the Horny Phrase (+1 Sensitivity)"],
+          ["1", "the Submissive Phrase (−1 Escape)"]
+        ],
+        "0",
+        'class="abil-in" data-in="w" style="width:auto" aria-label="Phrase"'
+      ),
+    ok: () => {
+      const o = ST.bc.find(x => BYKEY[x.key] && BYKEY[x.key].n === "Triggered");
+      return o && (o.c || {})["Incomplete State (no Phrases chosen)"] ? "Incomplete State: no Phrases chosen yet" : "";
+    },
+    use: i => {
+      const o = ST.bc.find(x => BYKEY[x.key] && BYKEY[x.key].n === "Triggered");
+      if (!o) return false;
+      const j = (i && i.w) === "1" ? 1 : 0,
+        s = o.s || (o.s = {}),
+        u = s.phraseTurn || (s.phraseTurn = {});
+      if (u[j] === ST.cur.turn) return "That Phrase was already effective this turn (Once per Turn)";
+      u[j] = ST.cur.turn;
+      (o.k = o.k || {})[j] = ((o.k || {})[j] | 0) + 1;
+      return (j ? "Submissive Phrase: Escape −" : "Horny Phrase: Sensitivity +") + o.k[j] + " in all";
+    }
+  },
   curse: {
     forced: (st, o) => {
       (o.c = o.c || {})["Forced Activation (+2 SEN, −2 ESC this battle)"] = true;

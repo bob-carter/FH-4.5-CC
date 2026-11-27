@@ -3492,10 +3492,6 @@
    "s": "built",
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
   },
-  "Base|Broken|Given by the following Characteristics:": {
-   "s": "gap",
-   "why": "Broken: Horny: Curved doesn't inflict Broken (its own entry lists Knock Down and Concussed; the Broken list repeats the Concussed one: an Open ruling question); Augmented Reality Visor's X-Ray does (claim check v37 sample)"
-  },
   "Base|Broken|- Horny: Curved": {
    "s": "built",
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
@@ -16794,10 +16790,6 @@
    "s": "built",
    "where": "modification record (reg/mods.js): Tsukumogami"
   },
-  "Items|Bestow|Bestow temporarily gives a Character the properties of the Soul that inhabits inside it when Equippe": {
-   "s": "gap",
-   "why": "Tsukumogami · Bestow: a Bestowed Soul incompatible with the Character's Characteristics is still granted (claim check v38 sample)"
-  },
   "Items|Koinos Kosmos|There are Three Different Types of Koinos Kosmos Tsukumogami; Mastery, Endow and Gift.": {
    "s": "built",
    "where": "modification record (reg/mods.js): Tsukumogami"
@@ -20501,10 +20493,6 @@
    "s": "built",
    "where": "entry Frizzled (its data / registry record)"
   },
-  "Body|Hair Mana ÷ 5 = Damage (Rounded Down)|This Special Attack will leave their Hair in a complete mess, preventing them from storing Any Mana ": {
-   "s": "gap",
-   "why": "Frizzled: the Hair Secondary Characteristics staying usable (only the Hair Mana is stopped) (claim check v51)"
-  },
   "Body|Hair Mana ÷ 5 = Damage (Rounded Down)|Can be Imbued with Elementals.": {
    "s": "built",
    "where": "entry Frizzled (its data / registry record)"
@@ -23921,14 +23909,6 @@
    "s": "built",
    "where": "entry Headless (its data / registry record)"
   },
-  "Body|Headless|- Draconic Spirit: Breath": {
-   "s": "gap",
-   "why": "Headless: Draconic Spirit's Breath and Debilitating Roar aren't barred (claim check v37)"
-  },
-  "Body|Headless|- Draconic Spirit: Debilitating Roar #2": {
-   "s": "gap",
-   "why": "Headless: Draconic Spirit's Breath and Debilitating Roar aren't barred (claim check v37)"
-  },
   "Body|Headless|- Hypnotic Suggestion #2": {
    "s": "built",
    "where": "entry Headless (its data / registry record)"
@@ -24028,10 +24008,6 @@
   "Body|Defeat Condition|- Nipples": {
    "s": "built",
    "where": "entry Off With Their Head (its data / registry record)"
-  },
-  "Body|Defeat Condition|- Lower Body": {
-   "s": "gap",
-   "why": "Off With Their Head: Incompatible with the Lower Body Characteristics isn't in its list (claim check v35)"
   },
   "Body|Defeat Condition|- Dangerous Claws": {
    "s": "built",
@@ -26701,10 +26677,6 @@
    "s": "built",
    "where": "entry Tentacle Abomination (its data / registry record)"
   },
-  "Body|Singular Type|Requires Armless, Legless, and Headless.": {
-   "s": "gap",
-   "why": "Tentacle Abomination: the Singular and Hydra Types don't Require Armless, Legless and Headless (claim check v31)"
-  },
   "Body|Singular Type|This Enemy is the Tentacle. They do not have a Main Body or any other Body Parts. Instead, their bod": {
    "s": "gap",
    "why": "Tentacle Abomination: Hydra actions by Tentacles above 0 HP, Internal Organ targeting limits, pulling a character in and Severed instantly Defeating a Singular aren't applied (the Singular / Hydra Defeat rules are built: defeatAt, 2026-10-29)"
@@ -26757,14 +26729,6 @@
    "s": "built",
    "where": "entry Tentacle Abomination (its data / registry record)"
   },
-  "Body|Singular Type|Incompatible with All Koinos Kosmos and Humanoid Body Characteristics.": {
-   "s": "gap",
-   "why": "Tentacle Abomination: the Singular and Hydra Types aren't Incompatible with Koinos Kosmos and Humanoid Body Characteristics (claim check v31)"
-  },
-  "Body|Hydra Type|Requires Armless, Legless, and Headless.": {
-   "s": "gap",
-   "why": "Tentacle Abomination: the Singular and Hydra Types don't Require Armless, Legless and Headless (claim check v31)"
-  },
   "Body|Hydra Type|A strange Enemy whose being consists of multiple interconnected Tentacles. They do not have a Main B": {
    "s": "gap",
    "why": "Tentacle Abomination: Hydra actions by Tentacles above 0 HP, Internal Organ targeting limits, pulling a character in and Severed instantly Defeating a Singular aren't applied (the Singular / Hydra Defeat rules are built: defeatAt, 2026-10-29)"
@@ -26772,10 +26736,6 @@
   "Body|Hydra Type|The Number of Actions a Hydra Type is capable of is equivalent to the Number of Tentacles above Zero": {
    "s": "built",
    "where": "Tentacle AP: a Tentacle at 0 HP takes away its AP (engine.js, v0.6.3.3) (gap reason reconciled 2026-11-15)"
-  },
-  "Body|Hydra Type|Incompatible with All Koinos Kosmos and Humanoid Body Characteristics.": {
-   "s": "gap",
-   "why": "Tentacle Abomination: the Singular and Hydra Types aren't Incompatible with Koinos Kosmos and Humanoid Body Characteristics (claim check v31)"
   },
   "Body|Internal Organ Type|Unlike the other Types, these have a Main Body and Any Number of Body Parts. The insides of this Ene": {
    "s": "gap",
@@ -28037,10 +27997,6 @@
   "Soul|Super Mode Transformation|- All Mana Loss, Damage, and Additional Effects from Sensitivity Roll Results are Ignored. PP is sti": {
    "s": "built",
    "where": "entry Super Mode Transformation (its data / registry record)"
-  },
-  "Soul|Super Mode Transformation|- Can Endure Attacks during Penetration.": {
-   "s": "gap",
-   "why": "Super Mode Transformation: Enduring Attacks during Penetration isn't built (rule text) (claim check v33)"
   },
   "Soul|Super Mode Transformation|Super Mode Costs 0 AP to Activate and Deactivate. It can be Triggered Multiple Times in Battle, but ": {
    "s": "built",
@@ -36693,10 +36649,6 @@
    "s": "built",
    "where": "entry Portal Creation (its data / registry record)"
   },
-  "Magic|Portal Creation|Portal Creation is only compatible with Two Mana Barrier Specialties; Barrier Guardian and Energy Ef": {
-   "s": "gap",
-   "why": "Portal Creation: compatible only with Barrier Guardian and Energy Efficient Barrier (no Mana Barrier Specialty restriction) (claim check v52)"
-  },
   "Magic|Portal Creation|Allows Character to Defend against Attacks during Penetration.": {
    "s": "built",
    "where": "entry Portal Creation (its data / registry record)"
@@ -37648,10 +37600,6 @@
   "Magic|Weightless|- Weight Capacity is Quartered (Rounded Down).": {
    "s": "built",
    "where": "entry Weightless (its data / registry record)"
-  },
-  "Magic|Weightless|Can freely Change Position while Threatened or Surrounded. Can have its effects overridden by Ethere": {
-   "s": "gap",
-   "why": "Weightless: Ethereal overriding its effects without Cancelling it isn't applied (both effects add up)"
   },
   "Magic|Immoveable|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental | Requires": {
    "s": "gap",
@@ -38696,10 +38644,6 @@
   "Magic|Corruption Stage: Blemished Or Higher|- All Mana Loss, Damage, and Additional Effects from Sensitivity Roll Results are Ignored. PP is sti": {
    "s": "gap",
    "why": "Heart Knight: Status Effects and Sensitivity results being ignored are applied by hand (its note says so) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Corruption Stage: Blemished Or Higher|- Can Endure Attacks during Penetration.": {
-   "s": "gap",
-   "why": "Heart Knight: Enduring Attacks during Penetration isn't built (claim check v34)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|This immense power comes from their complete, unwavering devotion to the Caster. As such, Heart Knig": {
    "s": "text",
@@ -42049,14 +41993,6 @@
    "s": "built",
    "where": "entry Counter Dodge (its data / registry record)"
   },
-  "Physical|Active|- Double Cast": {
-   "s": "gap",
-   "why": "Counter Dodge: Double Cast and Weapon Mastery aren't blocked during or by it (only Whirlwind Dance and AOE / Omni, by the single-target follow-up) (claim check v38)"
-  },
-  "Physical|Active|- Weapon Mastery": {
-   "s": "gap",
-   "why": "Counter Dodge: Double Cast and Weapon Mastery aren't blocked during or by it (only Whirlwind Dance and AOE / Omni, by the single-target follow-up) (claim check v38)"
-  },
   "Physical|Active|If they choose to use Counter Dodge while Stealth or Invisibility is Active, it will end their Effec": {
    "s": "built",
    "where": "entry Counter Dodge (its data / registry record)"
@@ -42080,14 +42016,6 @@
   "Physical|Active|- AOE & Omni Spells": {
    "s": "built",
    "where": "entry Parry (its data / registry record)"
-  },
-  "Physical|Active|- Double Cast #2": {
-   "s": "gap",
-   "why": "Parry: Double Cast and Weapon Mastery aren't blocked during or by it (only Whirlwind Dance and AOE / Omni, by the single-target follow-up) (claim check v38)"
-  },
-  "Physical|Active|- Weapon Mastery #2": {
-   "s": "gap",
-   "why": "Parry: Double Cast and Weapon Mastery aren't blocked during or by it (only Whirlwind Dance and AOE / Omni, by the single-target follow-up) (claim check v38)"
   },
   "Physical|Active|If they choose to use Parry while Stealth or Invisibility is Active, it will end their Effect unless": {
    "s": "built",
@@ -42545,10 +42473,6 @@
    "s": "built",
    "where": "entry Assassin (its data / registry record)"
   },
-  "Physical|Passive|Will only Activate Once per Opponent per Turn. #2": {
-   "s": "gap",
-   "why": "Assassin: Once per Opponent per Turn isn't enforced (the toggle is by hand) (claim check v35)"
-  },
   "Physical|Leave No Witnesses|Passive | Requires Invisibility or Stealth": {
    "s": "built",
    "where": "Leave No Witnesses: meta line (requirements and costs read from it)"
@@ -42604,10 +42528,6 @@
   "Physical|Passive|- Afterimage #2": {
    "s": "built",
    "where": "entry Ambush (its data / registry record)"
-  },
-  "Physical|Passive|Will only Activate Once per Opponent per Turn. #3": {
-   "s": "gap",
-   "why": "Ambush: Once per Turn in all, not Once per Opponent per Turn (claim check v33)"
   },
   "Physical|Sticky Fingers|Active | Grapple Roll": {
    "s": "built",
@@ -45089,54 +45009,6 @@
    "s": "built",
    "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
   },
-  "Physical|Tech Savvy|- Cybernetics": {
-   "s": "gap",
-   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
-  },
-  "Physical|Tech Savvy|- Metallic Frame": {
-   "s": "gap",
-   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
-  },
-  "Physical|Tech Savvy|- R.A.P.E": {
-   "s": "gap",
-   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
-  },
-  "Physical|Tech Savvy|- Transformative Mech Suit": {
-   "s": "gap",
-   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
-  },
-  "Physical|Tech Savvy|- Power Armor": {
-   "s": "gap",
-   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
-  },
-  "Physical|Tech Savvy|- Tool Conversion: War Trophy (Robotification Only)": {
-   "s": "gap",
-   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
-  },
-  "Physical|Tech Savvy|- Tool Conversion: Perverse Palladium (Robotification Only)": {
-   "s": "gap",
-   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
-  },
-  "Physical|Tech Savvy|- Tool Conversion: Battery Bitch": {
-   "s": "gap",
-   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
-  },
-  "Physical|Tech Savvy|- Cellphone": {
-   "s": "gap",
-   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
-  },
-  "Physical|Tech Savvy|- Augmented Reality Visor": {
-   "s": "gap",
-   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
-  },
-  "Physical|Tech Savvy|- Fulgur": {
-   "s": "gap",
-   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
-  },
-  "Physical|Tech Savvy|- Polarity Charge": {
-   "s": "gap",
-   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
-  },
   "Physical|Tech Savvy|All Tech Savvy Traits can be used on Near, Far, and Distant Characters or Items.": {
    "s": "built",
    "where": "Tech Savvy Traits work at any range (no range limit applied)"
@@ -45404,10 +45276,6 @@
   "Curses|Righteous|If the Character does not possess the Corresponding Blessing connected to the Trait, they will be au": {
    "s": "built",
    "where": "entry Sanctified Article (its data / registry record)"
-  },
-  "Curses|Righteous|Character must be at Corruption Stage: Blessed to choose any of the below Blessed Traits.": {
-   "s": "gap",
-   "why": "Righteous: Corruption Stage Blessed to choose the Blessed Traits isn't required (no warning)"
   },
   "Curses|Righteous|- Ascension | Godly": {
    "s": "built",
@@ -46989,10 +46857,6 @@
    "s": "built",
    "where": "entry Task (its data / registry record)"
   },
-  "Curses|Triggered|Description Certain Phrases are given sinister meaning. Every single utterance of them makes them fe": {
-   "s": "gap",
-   "why": "Triggered: a Phrase effective Once per Turn and the Incomplete State (the phrase counters are set by hand) (claim check v52)"
-  },
   "Curses|Triggered|Horny Trigger Phrase | Permanent +1 to Every Sensitivity Roll": {
    "s": "built",
    "where": "entry Triggered (its data / registry record)"
@@ -47148,10 +47012,6 @@
   "Curses|Tainted|If the Character does not possess the Corresponding Curse connected to the Trait, they will be autom": {
    "s": "built",
    "where": "entry Profane Article (its data / registry record)"
-  },
-  "Curses|Tainted|Character must be at least Corruption Stage: Blemished to choose any of the below Curse Traits.": {
-   "s": "gap",
-   "why": "Tainted: Corruption Stage Blemished or Higher to choose the Curse Traits isn't required (no warning)"
   },
   "Curses|Curse & Corresponding Trait List|- Animalistic | A Little Beastly": {
    "s": "built",

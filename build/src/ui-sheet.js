@@ -431,8 +431,13 @@ function entrySummary(e) {
   const tn = typeof REGS !== "undefined" && REGS[e.n] && REGS[e.n].tipNote;
   return tn ? out + " · " + tn : out;
 }
-function reqCheck(e) {
+// o: the owned copy, for warnings that depend on its chosen option (REG ownWarn: Tentacle Abomination's Types)
+function reqCheck(e, o) {
   const w = [];
+  {
+    const R = o && typeof REGS !== "undefined" && REGS[e.n];
+    if (R && typeof R.ownWarn === "function") w.push(...(regSafe(R, "ownWarn", () => R.ownWarn(ST, o)) || []));
+  }
   if (reqUnmet(ST, e)) w.push(reqText(e));
   {
     const g = genLock(ST, e);
@@ -463,8 +468,16 @@ function reqCheck(e) {
       w.push("Incompatible with " + mine.map(x => x.n).join(", "));
   }
   if (e.enemy && ST.id.type !== "Enemy") w.push("Enemy only");
+  if (e.g === "Tech Savvy" && typeof techSavvyTech === "function" && !techSavvyTech(ST).length) w.push(TECH_SAVVY_MSG);
   w.push(...banReasons(ST, e));
-  const m = (e.meta || "").match(/Corruption Stage: (\w+)(?: Or (Higher|Lower))?/i);
+  // a header's own Corruption Stage; else its group's: Righteous Blessed Traits need Blessed, Tainted Curse Traits Blemished or Higher
+  const m =
+    (e.meta || "").match(/Corruption Stage: (\w+)(?: Or (Higher|Lower))?/i) ||
+    (e.g === "Blessing Traits" && e.s === "Righteous"
+      ? [, "Blessed"]
+      : e.g === "Curse Traits" && e.s === "Tainted"
+        ? [, "Blemished", "Higher"]
+        : null);
   const sf = regRule(ST, "stageFree"); // Yin Yang Mastery: Sacratus and Sanitization Traits at any Corruption Stage
   if (m && ST.id.type !== "Enemy" && !(typeof sf === "function" && sf(e))) {
     const need = STAGE_ORDER.indexOf(m[1]);
@@ -597,7 +610,7 @@ function renderOwned(kind, arr) {
       const e = BYKEY[o.key];
       if (!e)
         return `<tr><td>${i + 1}</td><td colspan="5" class="badline">Unknown entry ${esc(o.key)} <button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕</button></td></tr>`;
-      const w = reqCheck(e).filter(x => !/Incompatible/.test(x) || true);
+      const w = reqCheck(e, o).filter(x => !/Incompatible/.test(x) || true);
       return `<tr><td class="oc-c">${i + 1}</td><td class="oc-n"><b>${esc(e.n)}</b>${implChip(e)}<div class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}</div>${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}${w.map(x => `<div class="warnline tiny">⚠ ${esc(x)}</div>`).join("")}${(() => {
         const wg = kind === "chars" && WEIGHT_OPP[e.n] ? weightGrant(ST) : null;
         return wg && wg.n !== e.n

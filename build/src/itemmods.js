@@ -234,8 +234,8 @@ function pickOf(list, name) {
   return list.find(x => x.n === name);
 }
 // trait/soul/curse/blessing entries granted by modifications
-// only: "Gift" for an unequipped item (only a Gift Soul reaches the character)
-function modVirtuals(o, label, only) {
+// only: "Gift" for an unequipped item (only a Gift Soul reaches the character); st: its owner (Bestow checks their Characteristics)
+function modVirtuals(o, label, only, st) {
   const out = [];
   const v = (key, tier, via, c) => {
     if (key && BYKEY[key])
@@ -258,7 +258,7 @@ function modVirtuals(o, label, only) {
   for (const m of o.mods || []) {
     if (!m || typeof m === "string") continue;
     const R = MODS[m.n];
-    if (R && R.grants && (!only || R.soulKey)) R.grants.call(R, o, m, v, label, only);
+    if (R && R.grants && (!only || R.soulKey)) R.grants.call(R, o, m, v, label, only, st);
   }
   return out;
 }

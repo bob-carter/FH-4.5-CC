@@ -92,3 +92,9 @@ These don't share a mechanism with others. They go into whichever phase has room
 ## Order and estimate
 
 Phase 0 (one short version) → Phase 1 (2 versions) → Phase 2 (6–8) → Phase 3 (8–10) → Phase 4 (10+). The "single mediums" fill gaps along the way. Phases 1–2 are the quick ones; core changes (C1, C2) come before the large systems because several of those depend on them. All counts are estimates from the 2026-11-27 table.
+
+## Progress
+
+Row numbers above stay as they were on 2026-11-27 (the table shrinks as rows close).
+
+- **v0.7.138.0 (build-out 1: Phase 0 and Phase 1, part 1).** Phase 0: Broken closed (stale: its heading line just wasn't quoted); the sweep of the rows with no owner entry found no other stale row (P.R.I.S.O.N and S.U.C.C have their missing pieces marked text in the ledger, not gap). Phase 1 kinds 1, 2 and the overrides: 13 rows closed (Broken, Headless, Portal Creation, Sanctified Article, Profane Article, Tech Savvy, Ambush, Assassin, Triggered, Counter Dodge, Parry, Weightless, Frizzled), 5 trimmed to the gaps left (Super Mode Transformation, Heart Knight, Off With Their Head, Tentacle Abomination, Tsukumogami); 36 gap claims now checked (15 checks, pb1.*). 260 → 247 rows. New hooks: REG endureWhen (an Endure source only while it holds), ownWarn (an owned entry's option-dependent warnings), the effect flags endure and secOff. Next: Phase 1 part 2 (the numbers and conditions, item options).

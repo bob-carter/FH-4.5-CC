@@ -1463,6 +1463,14 @@ REG("Wall", {
   }
 });
 REG("Weightless", {
+  order: 5,
+  // Ethereal overrides its effects without Cancelling it: its bonuses and penalties drop out while Ethereal is on them (Ethereal's
+  // own damage rule and WC 0 already supersede damage ×4 and WC ÷4); the Spell stays up
+  always: {
+    tempMods(st, m, t) {
+      if (t && t.name === "Weightless" && fxNamed(st, "Ethereal")) return {};
+    }
+  },
   // Feather Weight's ±25 doubled (+25 / −25 on top)
   spellFx: () => ({
     mods: { EVA: 25, ATT: 25, LEW: 25, ESC: -25, STR: -25, "WC/": 4 },

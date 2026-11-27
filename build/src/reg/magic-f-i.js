@@ -629,8 +629,8 @@ REG("Heart Knight", {
   spellFx: () => ({
     dice: { CORE: 100 },
     mods: { "OFF*": 2, "EVA*": 2, "ESC*": 2, "STR*": 2, "BPD*": 2, "SP*": 2, "MR*": 2, "AP*": 2 },
-    flags: { dmgTakenHalf: 1 },
-    note: "Offensive / Evasion / Escape / Struggle use d100 and are doubled; BPD, SP, MR and AP doubled; damage received halved. Status Effects and Sensitivity results ignored (by hand); devoted to the caster"
+    flags: { dmgTakenHalf: 1, endure: 1 },
+    note: "Offensive / Evasion / Escape / Struggle use d100 and are doubled; BPD, SP, MR and AP doubled; damage received halved; can Endure Attacks during Penetration. Status Effects and Sensitivity results ignored (by hand); devoted to the caster"
   })
 });
 REG("Heartthrob", {

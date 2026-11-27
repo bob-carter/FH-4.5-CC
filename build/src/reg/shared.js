@@ -24,6 +24,32 @@ const cyPart = (st, p) => {
   return !!(c && c.cyber && c.cyber.parts.has(p));
 };
 // (Power Armor Upgrade) or "Cybernetics: <group> Mod" (any Mod of that group installed)
+// Once per Opponent per Turn (Ambush, Assassin): true the first time against that opponent this turn, and marks it
+function oncePerOpp(st, key, vs) {
+  const c = st.cur.oppOnce || (st.cur.oppOnce = {});
+  const u = c[key] && c[key].turn === st.cur.turn ? c[key] : (c[key] = { turn: st.cur.turn, ids: [] });
+  if (u.ids.includes(vs)) return false;
+  u.ids.push(vs);
+  return true;
+}
+const HUMANOID_G = [
+  "Form",
+  "Height",
+  "Mind",
+  "Voice",
+  "Personality",
+  "Hair",
+  "Eyes",
+  "Lips",
+  "Breast",
+  "Nipples",
+  "Pussy",
+  "Clit",
+  "Ass",
+  "Womb",
+  "Cock",
+  "Balls"
+];
 function incHas(st, n) {
   if (hasName(st, n)) return true;
   if (st.bc.some(o => BYKEY[o.key] && BYKEY[o.key].n === n)) return true;

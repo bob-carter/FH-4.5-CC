@@ -651,6 +651,17 @@ REG("Tangled", {
 });
 REG("Tentacle Abomination", {
   order: 0, // explicit since v0.7.41.0: the default it always ran at
+  // Singular and Hydra Types: Require Armless, Legless and Headless; Incompatible with All Koinos Kosmos and Humanoid Body
+  // Characteristics (the Humanoid Attributes groups, as R.A.P.E's list)
+  ownWarn(st, o) {
+    if ((o.tier | 0) > 1) return [];
+    const w = [],
+      need = ["Armless", "Legless", "Headless"].filter(n => !hasName(st, n));
+    if (need.length) w.push("Singular / Hydra Type: Requires " + need.join(", "));
+    const bad = ["Koinos Kosmos"].concat(HUMANOID_G).filter(g => incHas(st, "group:" + g));
+    if (bad.length) w.push("Singular / Hydra Type: Incompatible with " + bad.join(", ") + " Characteristics");
+    return w;
+  },
   // Singular: its one Tentacle at 0 HP Defeats them; Hydra: every Tentacle at 0 HP (Internal Organ: the usual rule)
   defeatAt(st, o, sC) {
     const t = o.tier | 0;

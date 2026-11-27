@@ -189,6 +189,11 @@
    "lifetime": "saved",
    "cleared": []
   },
+  "oppOnce": {
+   "lifetime": "saved",
+   "note": "Once per Opponent per Turn uses (Ambush, Assassin): {key: {turn, ids}}, per turn number",
+   "cleared": []
+  },
   "breathTurn": {
    "lifetime": "saved",
    "cleared": []

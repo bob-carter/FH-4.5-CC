@@ -356,7 +356,7 @@ REG("Carnal Mode Transformation", {
 // Super Mode Transformation: the toggle carries the d100 and the doubling (engine); 0 AP on / off, one use per turn active, uses per
 // battle 1 + 1 per 4 Levels (Enemies by category, Lowly 1 … Lord 5). Active: damage received halved, Status Effects removed and
 // ignored, Sensitivity results' Mana loss / damage / penalties ignored. Ended: the Aftermath for as many turns as it was active,
-// those results doubled. Left as rule text: the Extra Trait(s), enduring Attacks during Penetration
+// those results doubled. Endures Attacks during Penetration while active (endureWhen). Left as rule text: the Extra Trait(s)
 const SUPER = "Super Mode active (d100, ×2 rolls/BPD/SD/MR/AP)",
   SUPER_AFT = "Aftermath (halved)";
 const superOn = o => !!(o.c || {})[SUPER],
@@ -376,6 +376,7 @@ function superEnd(st, o, why) {
 }
 REG("Super Mode Transformation", {
   order: 30,
+  endureWhen: (st, o) => !!o && superOn(o),
   ability: {
     name: "Super Mode",
     toggle: () => {
@@ -768,7 +769,9 @@ const drakeTal = st => {
     const o = recOf(st, "Draconic Spirit");
     return o ? o.tier2 | 0 : 0;
   };
-const mouthShut = () => ((ST.pen.Oral | 0) > 0 ? "Mouth is penetrated" : "");
+// Breath and Debilitating Roar need a Mouth: Headless has none (Headless lists both as unusable)
+const mouthShut = () =>
+  hasName(ST, "Headless") ? "Headless: no Mouth" : (ST.pen.Oral | 0) > 0 ? "Mouth is penetrated" : "";
 // Debilitating Roar: an Item held in the Mouth (Mouthful) blocks it as well, and so does a Gag (Items, Gags)
 const roarShut = () =>
   mouthShut() || (mouthItem(ST) ? "An item is held in their Mouth" : wornRule(ST, "noOral") ? "Gagged" : "");

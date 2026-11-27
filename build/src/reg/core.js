@@ -387,6 +387,8 @@ const REG_SLOTS = new Set(
     "commit",
     "immune",
     "carriedImmune",
+    "endureWhen",
+    "ownWarn",
     "aura",
     "always",
     "onSpecial",

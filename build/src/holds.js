@@ -113,6 +113,19 @@ const hasAnyName = (st, L) =>
   L.filter(
     n => hasName(st, n) || (n === "Armor Piece" && (st.clothes || []).some(c => c.eq !== false && c.layer === "Armor"))
   );
+// Endure sources: the listed names (an entry with endureWhen counts only while it holds: Super Mode Transformation while it is
+// active), an effect flagged endure (Heart Knight's target), an Armor Piece
+function endureOf(st) {
+  const L = hasAnyName(st, ENDURE_SRC.concat(["Armor Piece"])).filter(n => {
+    const R = REGS[n];
+    return (
+      !(R && typeof R.endureWhen === "function") || !!regSafe(R, "endureWhen", () => R.endureWhen(st, recOf(st, n)))
+    );
+  });
+  const f = fxFlag(st, "endure");
+  if (f) L.unshift(f.name);
+  return L;
+}
 // attacker A hit defender D: does it end D's penetration of A?
 function penInterruptCheck(D, A, p, dmg) {
   const mine = holdsOf(D).pen.filter(x => x.t === A && !releaseBlocked(A, x.hole, TAB_ID(D)));
@@ -121,7 +134,7 @@ function penInterruptCheck(D, A, p, dmg) {
   const dC = computeFor(D);
   const half = fl((dC.stats.BPD | 0) / 2);
   const tier = p.type === "SPELL" ? TIER_RANK[(p.label.match(/Combat Spell (\w+)/) || [])[1]] || 0 : 0;
-  const endure = hasAnyName(D, ENDURE_SRC.concat(["Armor Piece"]));
+  const endure = endureOf(D);
   let ends;
   if (endure.length) {
     D.cur.endureMod = (D.cur.endureMod | 0) + (tier === 2 ? 1 : 0);
@@ -204,7 +217,7 @@ function holdOptions(p) {
   const h = holdsOf(ST);
   const fromHeld = h.pen.concat(h.bind).some(x => TAB_ID(x.t) === p.fromId);
   const bonus = releaseBonus(ST);
-  const end = hasAnyName(ST, ENDURE_SRC.concat(["Armor Piece"])),
+  const end = endureOf(ST),
     def = hasAnyName(ST, DEFEND_SRC);
   let b = `<span class="hopt"><b class="tiny">While holding:</b> <button class="sm" data-a="incRelease" data-id="${p.id}" title="Let go of everyone you are binding or penetrating, regain Evasion and roll it with +${bonus}">Release + Evasion (+${bonus})</button>`;
   if (fromHeld && !p.interrupted) {

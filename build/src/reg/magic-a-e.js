@@ -785,8 +785,9 @@ REG("Don’t Feel A Thing", {
 REG("Double Cast", {
   order: 5,
   orders: { landed: 5.09 },
+  // not by a Counter Dodge or Parry (neither can Activate Double Cast)
   landed(A, o, T, p) {
-    if (p.freeRoll || !hitIsSpell(p)) return;
+    if (p.freeRoll || !hitIsSpell(p) || p.counter || p.parry) return;
     const t = [freeNext(A, "SPELL", "Double Cast")];
     if (boosted(A, "Double Cast")) t.push(freeNext(A, "SPELL", "Double Cast"));
     return t.join(" · ");

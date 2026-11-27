@@ -1019,6 +1019,22 @@ REG("Polarity Scatter", {
   }
 });
 REG("Portal Creation", {
+  // only compatible with Two Mana Barrier Specialties: Barrier Guardian and Energy Efficient Barrier
+  ownWarn(st) {
+    const o = advChar(st, "Mana Barrier"),
+      bad = o
+        ? (advOf(o, BYKEY[o.key]).spec || []).filter(
+            s => s && !["Barrier Guardian", "Energy Efficient Barrier"].includes(s)
+          )
+        : [];
+    return bad.length
+      ? [
+          "Incompatible with the Mana Barrier Specialty " +
+            bad.join(", ") +
+            " (only Barrier Guardian and Energy Efficient Barrier)"
+        ]
+      : [];
+  },
   reaction: {
     has: () => hasName(ST, "Portal Creation"),
     when: p => OFFR.includes(p.type) || p.type === "SPELL",

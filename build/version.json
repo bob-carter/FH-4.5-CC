@@ -1,7 +1,28 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.137.1",
+  "version": "0.7.138.0",
   "changelog": [
+    {
+      "v": "0.7.138.0",
+      "date": "2026-11-27",
+      "notes": [
+        "Partial build-out, Phase 0: Broken taken off the partial table (its Horny: Curved ruling was settled in v53; its list heading is now quoted by that check)",
+        "Endure during Penetration: Super Mode Transformation only while it is active; Heart Knight while the Spell is on them",
+        "Headless: Draconic Spirit: Breath and Debilitating Roar can’t be used (no Mouth)",
+        "Off With Their Head: Incompatible with the Lower Body Characteristics (Pussy, Clit, Ass, Womb, Cock, Balls)",
+        "Tentacle Abomination: the Singular and Hydra Types warn unless the character has Armless, Legless and Headless, and when they have a Koinos Kosmos or Humanoid Body Characteristic",
+        "Portal Creation: warns with a Mana Barrier Specialty other than Barrier Guardian and Energy Efficient Barrier",
+        "Righteous Blessed Traits need Corruption Stage: Blessed; Tainted Curse Traits need Blemished or Higher (a warning, as other Stage requirements)",
+        "Tech Savvy: its Traits warn until the character has one of the listed Tech (Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, Cellphone, Augmented Reality Visor, Fulgur, Polarity Charge)",
+        "Tsukumogami · Bestow: a Bestowed Soul incompatible with the character’s Characteristics isn’t granted",
+        "Ambush and Assassin: Once per Opponent per Turn (Ambush picks the Opponent ambushed)",
+        "Triggered: a ‘Phrase said’ action (0 AP) raises the Horny or Submissive counter, each Phrase effective Once per Turn; an Incomplete State toggle stops it",
+        "Counter Dodge and Parry: a counter roll doesn’t trigger Double Cast or Weapon Mastery",
+        "Weightless: Ethereal overrides its bonuses and penalties without Cancelling the Spell",
+        "Frizzled: the character’s other Hair Secondary Characteristics are unusable for the rest of the battle",
+        "Partial table: 13 rows closed (Broken, Headless, Portal Creation, Sanctified Article, Profane Article, Tech Savvy, Ambush, Assassin, Triggered, Counter Dodge, Parry, Weightless, Frizzled), 5 trimmed (Super Mode Transformation, Heart Knight, Off With Their Head, Tentacle Abomination, Tsukumogami); 260 → 247 rows"
+      ]
+    },
     {
       "v": "0.7.137.1",
       "date": "2026-11-27",

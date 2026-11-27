@@ -1897,8 +1897,8 @@
   ],
   [
    "Tentacle Abomination",
-   "Three Types; Singular Type's Tentacle boosts and Defeat at 0 HP; Hydra Type's Actions = Tentacles above 0 HP; Internal Organ Type's Main Body Max HP ÷ 10 Actions.",
-   "Singular and Hydra Types: Requires Armless, Legless and Headless, and Incompatible with Koinos Kosmos and Humanoid Body Characteristics."
+   "Three Types; Singular Type's Tentacle boosts and Defeat at 0 HP; Hydra Type's Actions = Tentacles above 0 HP; Internal Organ Type's Main Body Max HP ÷ 10 Actions; Singular and Hydra Types: Require Armless, Legless and Headless, Incompatible with Koinos Kosmos and Humanoid Body Characteristics.",
+   "Internal Organ Type: the Endless Tentacles (each 1 HP) and their targeting limits; pulling a Character with Evasion Disabled Inside its Main Body for 1 AP."
   ],
   [
    "Border Crossing",
@@ -1957,8 +1957,8 @@
   ],
   [
    "Super Mode Transformation",
-   "The d100 and doubling, 0 AP toggle, uses per battle, Status Effects removed, Sensitivity results ignored, the Aftermath.",
-   "Enduring Attacks during Penetration; the One Extra Trait while Active."
+   "The d100 and doubling, 0 AP toggle, uses per battle, Status Effects removed, Sensitivity results ignored, the Aftermath; Enduring Attacks during Penetration while it is active.",
+   "The One Extra Trait while Active (and More Traits every 2 Uses)."
   ],
   [
    "Unseen Hand",
@@ -1979,16 +1979,6 @@
    "False Shapeshifter",
    "Changes per cast by Tier; Bestial, Multi-* and Tentacle Characteristics and the Secondaries (not Mind or Personality); its alterations end with the battle.",
    "General / Upper / Lower Main Characteristics other than Form and Breast; Removed ones restored at the End of Battle; keeping the alterations."
-  ],
-  [
-   "Ambush",
-   "+1 AP once per turn (when the listed ways bring them Near: by hand).",
-   "Once per Opponent per Turn."
-  ],
-  [
-   "Tech Savvy",
-   "Each Tech Savvy Trait's own effects.",
-   "Needing one of the listed Tech (Cybernetics … Polarity Charge) to use them."
   ],
   [
    "Mother Of A Thousand Young",
@@ -2017,8 +2007,8 @@
   ],
   [
    "Heart Knight",
-   "The d100 and doublings, damage received halved.",
-   "Enduring Attacks during Penetration."
+   "The d100 and doublings, damage received halved, Enduring Attacks during Penetration.",
+   "All Status Effects Ignored, and Sensitivity Roll results (Mana Loss, Damage, Additional Effects) Ignored: by hand."
   ],
   [
    "Projection",
@@ -2062,8 +2052,8 @@
   ],
   [
    "Off With Their Head",
-   "A Head that acts, its Sensitivity dice, Defeat at Head 0 HP.",
-   "Incompatible with the Lower Body Characteristics."
+   "A Head that acts, its Sensitivity dice, Defeat at Head 0 HP; Incompatible with the Lower Body Characteristics.",
+   "The Tentacle exception to the 50 cap on Sensitivity Rolls; a Successful Grapple taking their AP to Zero, Evasion Disabled and carrying them; the Head Immune to Severed (Cleave)."
   ],
   [
    "Elemental Resistance",
@@ -2079,11 +2069,6 @@
    "Void",
    "No Targeting in or out, no movement or Evasion; dispersed by a Flashlight.",
    "Its own stationary Position; dispersal by Explosion, Incendium: Pure, Sacratus, Flashbang, Flasher."
-  ],
-  [
-   "Assassin",
-   "Double Damage on a roll toggled by hand.",
-   "Once per Opponent per Turn."
   ],
   [
    "Ascension",
@@ -2121,19 +2106,9 @@
    "Healslut raising it to ×20; Making themselves Roll for Sensitivity (only an Ally's Lewd or Violate triggers it)."
   ],
   [
-   "Headless",
-   "No Head: the Head's actions barred.",
-   "Draconic Spirit's Breath and Debilitating Roar still allowed."
-  ],
-  [
    "Defeated (Key Terms)",
    "Defeat detected and read by other rules (Starry, Siphoning, corruption, take).",
    "A Defeated character's Actions aren't disabled."
-  ],
-  [
-   "Broken",
-   "Inflicted by Augmented Reality Visor's X-Ray; removed by the listed entries.",
-   "Horny: Curved (the Broken list repeats Concussed's; Horny's entry gives only Knock Down and Concussed): an Open ruling question."
   ],
   [
    "Overwhelming Force",
@@ -2146,24 +2121,14 @@
    "Disabling Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump!."
   ],
   [
-   "Counter Dodge",
-   "The single-target follow-up (no Whirlwind Dance, AOE or Omni).",
-   "Blocking Double Cast and Weapon Mastery during or by it."
-  ],
-  [
-   "Parry",
-   "The single-target counter (no Whirlwind Dance, AOE or Omni).",
-   "Blocking Double Cast and Weapon Mastery during or by it."
-  ],
-  [
    "Sustained Spells",
    "Upkeep, and Cancelling on low Mana, a Body Part at 0 HP, Orgasm / Forced Ejaculation and Status Effects.",
    "Cancelling when the Trait itself is Disabled."
   ],
   [
    "Tsukumogami",
-   "Bestow / Endow / Gift granting the Soul.",
-   "Refusing a Bestowed Soul incompatible with the Character's Characteristics."
+   "Bestow / Endow / Gift granting the Soul; a Bestowed Soul incompatible with the Character’s Characteristics refused.",
+   "Some Souls’ specifics: Ideal Spellbound; Mastery (Clothing Powered, Master of One); Endow (Dedicated Warrior, Apothecary, Talisman User, Item Proficiency, Habitual Defense, Tainted, Otherworldly Entity, Master of One, Early Sacrifice Exchange); Gift (Transformative Mech Suit, Inked)."
   ],
   [
    "Oral Innocence",
@@ -2471,11 +2436,6 @@
    "Staying by their side and Attacking Any Opponents who get Near (a note)."
   ],
   [
-   "Frizzled",
-   "The Hair Mana explosion (Hair Mana ÷ 5, AOE at Near characters, once per turn), the Hair unable to store Mana for the battle.",
-   "The Hair Secondary Characteristics becoming unusable until after the Battle."
-  ],
-  [
    "Sentimental Memento",
    "Its Item requirement.",
    "Only One Item can be a Sentimental Memento during Character Creation."
@@ -2504,11 +2464,6 @@
    "Armory Creation",
    "Materialized Weapons, Shields and Ammo; Materialized Weapons can't be given a Physical Status Effect.",
    "Imbuing the Materialized Shield with an Elemental (0 AP) to Negate that Elemental's Damage."
-  ],
-  [
-   "Portal Creation",
-   "The two Barrier Rolls redirecting an Offensive Roll; Defending during Penetration.",
-   "Compatible with only Barrier Guardian and Energy Efficient Barrier."
   ],
   [
    "Living Item",
@@ -2591,11 +2546,6 @@
    "Suppressing Miracle Infused and Blessed Items Near them."
   ],
   [
-   "Triggered",
-   "The Phrase counters; the Forced Activation (+2 Sensitivity, −2 Escape for the Battle).",
-   "A Phrase effective Once per Turn; the Incomplete State."
-  ],
-  [
    "Malicious Gift",
    "Embedding an own Curse Trait in an Item (Malice Infused); Demonic's wider reach.",
    "Malignus letting them Target Items not in their possession; a matching Curse Trait for a cursed Tsukumogami."
@@ -2656,16 +2606,6 @@
    "On a Forced Activation, the Character who Triggered it picking the Penalty and the Bonus (a die picks)."
   ],
   [
-   "Sanctified Article",
-   "Its Blessed Traits (Corruption Stage: Blessed for the Trait itself).",
-   "Corruption Stage: Blessed to choose any of the Righteous Blessed Traits."
-  ],
-  [
-   "Profane Article",
-   "Its Curse Traits.",
-   "Corruption Stage: Blemished or Higher to choose any of the Tainted Curse Traits."
-  ],
-  [
    "Egg Nuke",
    "The Curse Egg explodes: 40 × Delays Spell Damage to All Body Parts and Items Near it (Omni past 4 Delays).",
    "The Explosive Categorization for the Curse Egg (Explosive rules)."
@@ -2694,11 +2634,6 @@
    "Fling",
    "Smashing an Opponent into a Second Opponent (the Same Major Spell Damage to both); no Elementals; Separate.",
    "Push & Pull's rules (no Bound / Penetrated / Binding target) and Unseen Hand's augmenting Traits."
-  ],
-  [
-   "Weightless",
-   "Feather Weight doubled, Damage taken ×4, WC quartered, free movement while Threatened or Surrounded.",
-   "Ethereal overriding its effects without Cancelling it (they add up)."
   ],
   [
    "Love Bomb",

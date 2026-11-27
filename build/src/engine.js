@@ -677,12 +677,18 @@ function weightGrant(st) {
   return gd ? { n: "Feather Weight", via: itemName(gd) } : null;
 }
 // ======================= OWNERSHIP HELPERS =======================
+// an effect switching off a group's other Secondary Characteristics (flags.secOff: the group; the effect's source stays usable)
+const secOff = (st, e) => {
+  const f = e && e.s === "Secondary" && (st.temps || []).find(t => t.flags && t.flags.secOff === e.g);
+  return !!f && e.n !== f.src;
+};
 function ownedEntries(st) {
   const out = [];
   const wg = st.chars ? weightGrant(st) : null;
   for (const o of st.chars) {
     const e = BYKEY[o.key];
     if (wg && e && e.n === WEIGHT_OPP[wg.n]) continue; // set aside by the granted one
+    if (secOff(st, e)) continue;
     out.push([o, e, "char"]);
   }
   if (wg && !st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === wg.n)) {
@@ -708,11 +714,11 @@ function ownedEntries(st) {
   for (const o of st.items) {
     if (o.dropped || !BYKEY[o.key]) continue;
     // an unequipped item still lends a Gift Soul (Tsukumogami: anywhere in the inventory)
-    out.push(...modVirtuals(o, o.label || BYKEY[o.key].n, o.eq || o.paIn ? "" : "Gift")); // integrated into Power Armor: On or Off
+    out.push(...modVirtuals(o, o.label || BYKEY[o.key].n, o.eq || o.paIn ? "" : "Gift", st)); // integrated into Power Armor: On or Off
   }
   for (const c of st.simpleCloth ? [] : st.clothes) {
     if (c.eq === false) continue;
-    out.push(...modVirtuals(c, c.name));
+    out.push(...modVirtuals(c, c.name, "", st));
   }
   // a Trait integrated into a Power Armor piece at 0 CD is disabled (reg/tech.js)
   const off = typeof paDisKeys === "function" ? paDisKeys(st) : null;
@@ -728,7 +734,7 @@ function itemGrantedKeys(st) {
       if (!R) return;
       if (R.grantKeys && !only) R.grantKeys(m).forEach(k => out.push(k));
       if (R.soulKey) {
-        const k = R.soulKey(m, o, only);
+        const k = R.soulKey(m, o, only, st);
         if (k) out.push(k);
       }
     });
@@ -754,7 +760,7 @@ function hasName(st, n) {
   return (
     grantedTraits(st).some(([k]) => BYKEY[k].n === n && ok(k)) ||
     (st.temps || []).some(fx => (fx.grant || []).includes(n)) ||
-    st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n) ||
+    st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n && !secOff(st, BYKEY[o.key])) ||
     st.traits.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n && ok(o.key)) ||
     itemGrantedKeys(st).some(k => BYKEY[k] && BYKEY[k].n === n && ok(k))
   );

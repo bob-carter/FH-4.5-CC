@@ -33,7 +33,7 @@ X("Siphoning",{},{k:[["Outside (−5 EVA)",{EVA:-5},20],["Oral (−5 ESC)",{ESC:
 X("Slave",{}); X("Statistics",{}); X("Suffer",{});
 X("Sway",{OFF:-10,REACT:-10},{v:["Forced Activations",0,20],f:{OFF:"-10*V",REACT:"-10*V"}});
 X("Task",{});
-X("Triggered",{},{k:[["Horny phrase (+1 all Sensitivity)",{SEN:1},999],["Submissive phrase (−1 Escape)",{ESC:-1},999]],c:[["Forced Activation (+2 SEN, −2 ESC this battle)",{SEN:2,ESC:-2}]]});
+X("Triggered",{},{k:[["Horny phrase (+1 all Sensitivity)",{SEN:1},999],["Submissive phrase (−1 Escape)",{ESC:-1},999]],c:[["Forced Activation (+2 SEN, −2 ESC this battle)",{SEN:2,ESC:-2}],["Incomplete State (no Phrases chosen)",{}]]});
 X("Vibrancy",{},{k:[["Arms: Softer (−2 Arm Escape)",{"ESC@ARM":-2},20],["Lips: Fuller (+2 Oral Sens)",{SEN_O:2},20],["Breast: Larger (+2 Breast Sens)",{SEN_B:2},20],["Nipples: Harder (+2 Nipple Sens)",{SEN_N:2},20],["Pussy: Wetter (−2 Pussy Struggle)",{"STR@P":-2},20],["Clit: Hotter (+2 Clit Sens)",{SEN_CT:2},20],["Ass: Thicker (+2 Ass Sens)",{SEN_A:2},20],["Hips (Womb): Wider (−2 EVA)",{EVA:-2},20],["Cock: Girthier (+2 Cock Sens)",{SEN_CK:2},20],["Balls: Heavier (−2 EVA)",{EVA:-2},20]]});
 X("Violove",{}); X("Wombgasm",{});
 

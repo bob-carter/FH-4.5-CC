@@ -38,7 +38,7 @@ REG("Frizzled", {
       addEffect(ST, {
         name: "Frizzled",
         src: "Frizzled",
-        flags: { battleOnly: 1 },
+        flags: { battleOnly: 1, secOff: "Hair" }, // the other Hair Secondary Characteristics are unusable until after the Battle
         note: "Hair can't store Mana and Hair Secondaries are unusable for the rest of the battle"
       });
     }

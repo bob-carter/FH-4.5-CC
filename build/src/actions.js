@@ -1290,8 +1290,10 @@ function doCombatRoll() {
     }
     if (R.assassin && regRule(ST, "assassin")) {
       const ax = regRule(ST, "dwUpgrades") ? 3 : 2; // Dedicated Warrior (~Deception~): Triple Damage
-      dmg *= ax;
-      extra.push("Assassin ×" + ax);
+      if (oncePerOpp(ST, "assassin", R.vs || "")) {
+        dmg *= ax;
+        extra.push("Assassin ×" + ax);
+      } else extra.push("Assassin: once per Opponent per Turn (already used on them)");
       R.assassin = false;
     }
     {
@@ -1328,7 +1330,8 @@ function doCombatRoll() {
       dmgTxt += " · Horde (" + C.horde.name + ") ×" + C.horde.idx;
     }
     if (R.assassin && regRule(ST, "assassin")) {
-      outDmg *= regRule(ST, "dwUpgrades") ? 3 : 2;
+      if (oncePerOpp(ST, "assassin", R.vs || "")) outDmg *= regRule(ST, "dwUpgrades") ? 3 : 2;
+      else dmgTxt += " · Assassin: once per Opponent per Turn (already used on them)";
       R.assassin = false;
     }
     {

@@ -227,12 +227,28 @@ MOD(
     "Two beneficial effects. Roll and Main Stat effects can be taken twice. Only one item may be Sanctified at creation, and not if any item has Enhanced Armory."
   )
 );
+// Bestow: a Character can't receive a Bestowed Soul incompatible with any of their Characteristics (either side's Incompatible
+// list, by name or group; their own Characteristics only, so it doesn't loop through hasName)
+function bestowBlocked(st, k) {
+  const e = BYKEY[k];
+  if (!st || !e || !st.chars) return false;
+  const list = x =>
+      (x.inc || "")
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean),
+    names = x => [x.n, x.g, "group:" + x.g];
+  return st.chars
+    .filter(o => o.on !== false && BYKEY[o.key] && o.key !== k)
+    .map(o => BYKEY[o.key])
+    .some(x => list(e).some(n => names(x).includes(n)) || list(x).some(n => names(e).includes(n)));
+}
 MOD("Tsukumogami", {
   defaults: { mode: "" },
   // a Weapon, Shield, Accessory, Utility, Pacification Equipment or Something (not clothing)
   eligible: it => !it.cloth && !!(it.weapon || it.shield || it.apparel || it.utility || it.pac || it.something),
   // a Soul in the item (and a second one with Sanctified's Twin Soul): Bestow / Endow (or Gift while On) grant it
-  grants(o, m, v, label, only) {
+  grants(o, m, v, label, only, st) {
     const twin = blessedHas(o, "Twin Soul");
     if (o.paIn && m.paSoulOff) return; // integrated into Power Armor: its Soul switched off (1 AP)
     [
@@ -242,12 +258,14 @@ MOD("Tsukumogami", {
       mode = mode || "";
       if (only && mode !== only) return;
       if (k && BYKEY[k] && !koinosGrantOK(o, BYKEY[k].n, mode)) return; // Endow Battle Dancer: on the Legs only
+      if (mode === "Bestow" && bestowBlocked(st, k)) return;
       if (k && (mode === "Bestow" || mode === "Endow" || (mode === "Gift" && (j ? m.giftOn2 : m.giftOn))))
         v(k, t, label + " (Tsukumogami · " + mode + ")");
     });
   },
-  soulKey(m, o, only) {
+  soulKey(m, o, only, st) {
     if (
+      (m.mode === "Bestow" && bestowBlocked(st, m.soul)) ||
       (o && o.paIn && m.paSoulOff) ||
       !m.soul ||
       (only && m.mode !== only) ||

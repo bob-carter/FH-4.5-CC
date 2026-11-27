@@ -121,6 +121,23 @@ function paSet(st, v) {
 // Power keeps it running whatever its Mana, with or without a battery (user's ruling 2026-11-15), until the Artifact is lost. Deactivated, every benefit of the upgrade stops and each equipped piece gives −10 Attack / Evasion / Escape
 // something to run on: a battery piece equipped, or the Special Gemstone
 const paPowered = st => paBatAll(st).length > 0 || !!paGem(st);
+// Tech Savvy (the group rule): a Tech Savvy Trait is only properly used with one of these (Tool Conversion isn't on the sheet)
+const TECH_SAVVY_TECH = [
+  "Cybernetics",
+  "Metallic Frame",
+  "Refined Automatonic Pacification Equipment (R.A.P.E)",
+  "Transformative Mech Suit",
+  "Power Armor",
+  "Cellphone",
+  "Augmented Reality Visor",
+  "Fulgur: Pure",
+  "Fulgur: Corrupted",
+  "Polarity Charge"
+];
+const TECH_SAVVY_MSG =
+  "Needs a Tech to use: Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, Tool Conversion, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge";
+const techSavvyTech = st =>
+  TECH_SAVVY_TECH.filter(n => (n === "Power Armor" ? paPieces(st).length > 0 : hasName(st, n) || hasItem(st, n)));
 const paOn = st =>
   paPieces(st).length > 0 &&
   !fxFlag(st, "techOff") && // Power Off / BSOD

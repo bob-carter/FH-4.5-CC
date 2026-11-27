@@ -36812,6 +36812,10 @@
    "q": "Cripple Opponents by shattering the bones in their Arms and Legs. … - Horny: Curved"
   },
   {
+   "b": "Base",
+   "q": "Cripple Opponents by shattering the bones in their Arms and Legs. … Given by the following Characteristics:"
+  },
+  {
    "r": "Horny: Curved does not inflict Broken (the Broken list repeats Concussed's by mistake); Curved inflicts Knock Down and Concussed.",
    "d": "2026-11-26"
   }
@@ -37526,6 +37530,172 @@
   {
    "r": "Breath Play: the first −5 comes at the choked character's second turn after the choke (0 at the first), then −10 …",
    "d": "2026-11-27"
+  }
+ ],
+ "pb1.superEndure": [
+  {
+   "b": "Soul",
+   "q": "- Can Endure Attacks during Penetration."
+  }
+ ],
+ "pb1.heartEndure": [
+  {
+   "b": "Magic",
+   "q": "- Can Endure Attacks during Penetration."
+  }
+ ],
+ "pb1.headlessBreath": [
+  {
+   "b": "Body",
+   "q": "- Draconic Spirit: Breath"
+  },
+  {
+   "b": "Body",
+   "q": "- Draconic Spirit: Breath … - Draconic Spirit: Debilitating Roar"
+  }
+ ],
+ "pb1.offHeadLower": [
+  {
+   "b": "Body",
+   "q": "The strange nature of their being makes their Head Immune to Severed and thus are unaffected by Cleave. … - Lower Body"
+  }
+ ],
+ "pb1.tentacleTypes": [
+  {
+   "b": "Body",
+   "q": "Requires Armless, Legless, and Headless."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with All Koinos Kosmos and Humanoid Body Characteristics."
+  },
+  {
+   "b": "Body",
+   "q": "Requires Armless, Legless, and Headless. … Incompatible with All Koinos Kosmos and Humanoid Body Characteristics."
+  },
+  {
+   "b": "Body",
+   "q": "Requires Armless, Legless, and Headless. … Incompatible with All Koinos Kosmos and Humanoid Body Characteristics."
+  }
+ ],
+ "pb1.portal": [
+  {
+   "b": "Magic",
+   "q": "Portal Creation is only compatible with Two Mana Barrier Specialties; Barrier Guardian and Energy Efficient Barrier."
+  }
+ ],
+ "pb1.righteous": [
+  {
+   "b": "Curses",
+   "q": "Character must be at Corruption Stage: Blessed to choose any of the below Blessed Traits."
+  },
+  {
+   "b": "Curses",
+   "q": "Character must be at least Corruption Stage: Blemished to choose any of the below Curse Traits."
+  }
+ ],
+ "pb1.techSavvy": [
+  {
+   "b": "Physical",
+   "q": "- Cybernetics … - Metallic Frame"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cybernetics … - Metallic Frame"
+  },
+  {
+   "b": "Physical",
+   "q": "- R.A.P.E"
+  },
+  {
+   "b": "Physical",
+   "q": "- Transformative Mech Suit"
+  },
+  {
+   "b": "Physical",
+   "q": "- Power Armor"
+  },
+  {
+   "b": "Physical",
+   "q": "- Tool Conversion: War Trophy (Robotification Only)"
+  },
+  {
+   "b": "Physical",
+   "q": "- Tool Conversion: Perverse Palladium (Robotification Only)"
+  },
+  {
+   "b": "Physical",
+   "q": "- Tool Conversion: Battery Bitch"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cellphone"
+  },
+  {
+   "b": "Physical",
+   "q": "- Augmented Reality Visor"
+  },
+  {
+   "b": "Physical",
+   "q": "- Fulgur"
+  },
+  {
+   "b": "Physical",
+   "q": "- Polarity Charge"
+  }
+ ],
+ "pb1.bestow": [
+  {
+   "b": "Items",
+   "q": "Bestow temporarily gives a Character the properties of the Soul that inhabits inside it when Equipped. All Idios Kosmos Characteristics can Bestow their properties. A Character cannot receive the properties of a Bestowed Soul if it is incompatible with any of their Characteristics."
+  }
+ ],
+ "pb1.ambush": [
+  {
+   "b": "Physical",
+   "q": "One Extra AP on their Current Turn against Opponents if they change their Position to Near them … Will only Activate Once per Opponent per Turn."
+  }
+ ],
+ "pb1.assassin": [
+  {
+   "b": "Physical",
+   "q": "Spell & Physical Attacks will inflict Double Damage with use of a Kunoichi Smoke Bomb … Will only Activate Once per Opponent per Turn."
+  }
+ ],
+ "pb1.triggered": [
+  {
+   "b": "Curses",
+   "q": "Description Certain Phrases are given sinister meaning. Every single utterance of them makes them feel like they are sinking further and further in a deep abyss. Activation Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn Two Specific Phrases are chosen by the Original Character who Cursed them. In the event the Opponent does not have the intelligence or ability to select Two Phrases or are Defeated before choosing, Triggered will remain in an Incomplete State. Triggered can be completed by someone other than the Original Character if they are aware of the Curse by choosing Phrases for it. A Phrase is only effective Once per Turn. Effects The Character will become slightly Hornier or Submissive every time a Phrase is said within their presence. The effect is Cumulative and will continuously pile on with each use of the Phrases. | Effect"
+  }
+ ],
+ "pb1.counterNoDouble": [
+  {
+   "b": "Physical",
+   "q": "- Double Cast"
+  },
+  {
+   "b": "Physical",
+   "q": "- Weapon Mastery"
+  },
+  {
+   "b": "Physical",
+   "q": "- Weapon Mastery … - Double Cast"
+  },
+  {
+   "b": "Physical",
+   "q": "- Weapon Mastery … - Weapon Mastery"
+  }
+ ],
+ "pb1.weightless": [
+  {
+   "b": "Magic",
+   "q": "Can freely Change Position while Threatened or Surrounded. Can have its effects overridden by Ethereal. This will not Cancel the Spell."
+  }
+ ],
+ "pb1.frizzled": [
+  {
+   "b": "Body",
+   "q": "This Special Attack will leave their Hair in a complete mess, preventing them from storing Any Mana into their Hair or using Any Other Secondary Hair Characteristics they have until after the Battle has ended."
   }
  ]
 }

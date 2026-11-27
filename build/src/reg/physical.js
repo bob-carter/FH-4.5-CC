@@ -67,12 +67,20 @@ REG("Alert", {
   rules: { alert: 1 }
 });
 REG("Ambush", {
+  // Once per Opponent per Turn: the opponent they Ambushed (none listed: once this turn)
   ability: {
-    once: "turn",
-    use: () => {
+    ui: () =>
+      pickTab(
+        TABS.filter(t => t !== ST && !isAlly(t, ST)),
+        "the opponent ambushed"
+      ),
+    use: i => {
+      const t = tabOf(i && i.t);
+      if (!oncePerOpp(ST, "ambush", t ? TAB_ID(t) : ""))
+        return "Ambush: already used against " + (t ? tabName(t) : "them") + " this turn";
       const n = regRule(ST, "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Deception~): Two Extra AP
       ST.cur.ap += n;
-      return "+" + n + " AP this turn";
+      return "+" + n + " AP this turn" + (t ? " (ambushed " + tabName(t) + ")" : "");
     }
   }
 });
@@ -3183,12 +3191,13 @@ REG("Waist Grab", {
 REG("Weapon Mastery", {
   order: 5,
   orders: { landed: 5.06, missed: 5.06 },
+  // not by a Counter Dodge or Parry (neither can Activate Weapon Mastery)
   landed(A, o, T, p) {
-    if (!p.freeRoll && hitIsAtt(p)) return freeNext(A, "ATT", "Weapon Mastery");
+    if (!p.freeRoll && hitIsAtt(p) && !p.counter && !p.parry) return freeNext(A, "ATT", "Weapon Mastery");
   },
   // Dedicated Warrior (~Technique~): a Second Physical Attack as long as they Roll a 50 or Higher (hit or not)
   missed(A, o, p) {
-    if (!p.freeRoll && hitIsAtt(p) && (p.total | 0) >= 50 && regRule(A, "dwUpgrades"))
+    if (!p.freeRoll && hitIsAtt(p) && !p.counter && !p.parry && (p.total | 0) >= 50 && regRule(A, "dwUpgrades"))
       return freeNext(A, "ATT", "Weapon Mastery");
   }
 });
