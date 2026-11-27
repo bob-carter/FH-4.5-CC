@@ -916,7 +916,7 @@ REG("Undead", {
     if (!L.length) return;
     return L.every(p => sC.hpOf(p.n) <= 0) ? "yes" : "no";
   },
-  rules: { downTraitsOff: 1, noZeroPen: 1 }, // noZeroPen: no 0 HP penalties but the Main Body's (engine.js)
+  rules: { downTraitsOff: 1, noZeroPen: 1, incendiumMax: 1 }, // noZeroPen: no 0 HP penalties but the Main Body's (engine.js); incendiumMax: Incendium: Pure's Mana roll maxed
   // Defeated: every body part but the Main Body is left with 1 HP after the battle
   battleEnd(st) {
     if (!defeatedNow(st)) return;

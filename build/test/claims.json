@@ -11426,10 +11426,6 @@
    "s": "built",
    "where": "entry Enchanted Jewelry (its data / registry record)"
   },
-  "Items|Enchanted Jewelry|Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to their Accessories and": {
-   "s": "gap",
-   "why": "Enchanted Jewelry: Filling and casting from Accessories is open to anyone for 0 AP; the Energy Blast / Dedicated Warrior transfer and its 1 AP cost aren't built (claim check v44 sample)"
-  },
   "Items|Enchanted Jewelry|When creating their Character Sheet, place the additional Mana in its own section below their Main M": {
    "s": "gap",
    "why": "Enchanted Jewelry: the Mana in its own section below the Main Mana Meter, one line per Accessory (text sheet) (claim check v49)"
@@ -11485,14 +11481,6 @@
   "Items|Enchanted Piercings|Active | The Character can choose to fill an Enchanted Piercing with Mana for 0 Action.": {
    "s": "built",
    "where": "entry Enchanted Piercings (its data / registry record)"
-  },
-  "Items|Enchanted Piercings|During battle, they can utilize the stored Mana by either drawing from it directly or absorbing it t": {
-   "s": "gap",
-   "why": "Enchanted Piercings: Casting Spells fueled by their Mana (and the Energy Blast / Dedicated Warrior transfers) (claim check v49)"
-  },
-  "Items|Enchanted Piercings|Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to their Piercings and C": {
-   "s": "gap",
-   "why": "Enchanted Piercings: Energy Blast / Dedicated Warrior transferring Mana to and from Piercings (1 AP) and Casting from them isn't built (claim check v40 sample)"
   },
   "Items|Enchanted Piercings|When creating their Character Sheet, place the additional Mana in its own section below their Main M": {
    "s": "text",
@@ -16334,10 +16322,6 @@
    "s": "built",
    "where": "modification record (reg/mods.js): Gemstone Accessory"
   },
-  "Items|Gemstone Accessory|Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to the Gemstone and Cast": {
-   "s": "gap",
-   "why": "Gemstone Accessory: Filling the item's Gemstone is open to anyone for 0 AP; the Energy Blast / Dedicated Warrior requirement and its 1 AP cost apply only to the Gemstone Host's gem (claim check v44 sample)"
-  },
   "Items|Gemstone Accessory|When creating their Character Sheet, place the Additional Mana in its own section below their Main M": {
    "s": "text",
    "why": "Gemstone Accessory: where the Mana goes on the Character Sheet"
@@ -20192,26 +20176,6 @@
   "Body|(Choose No More than One)|Rapunzel | 2000 Mana": {
    "s": "built",
    "where": "entry Rapunzel (its data / registry record)"
-  },
-  "Body|(Choose No More than One)|There are Two Methods they can use to store Mana.": {
-   "s": "gap",
-   "why": "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
-  },
-  "Body|(Choose No More than One)|Passive | When at Max Mana, all excess Mana earned either through Mana Recovery or Traits will autom": {
-   "s": "gap",
-   "why": "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
-  },
-  "Body|(Choose No More than One)|Active | The Character can choose to fill their Long Locks with Any Amount of Mana (Up to Max) for 0": {
-   "s": "gap",
-   "why": "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
-  },
-  "Body|(Choose No More than One)|During battle, they can utilize the stored Mana by either casting Spells directly from it or absorbi": {
-   "s": "gap",
-   "why": "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
-  },
-  "Body|(Choose No More than One)|Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to their Hair and Cast S": {
-   "s": "gap",
-   "why": "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
   },
   "Body|(Choose No More than One)|Beware; their Hair can be Targeted by Grapple Rolls. If Bound, their Hair cannot be freed with an Es": {
    "s": "gap",
@@ -24496,10 +24460,6 @@
   "Body|Corruption Points Earned: +20|Certain Traits have Unique Properties when used against Undead.": {
    "s": "built",
    "where": "entry Undead (its data / registry record)"
-  },
-  "Body|Corruption Points Earned: +20|Incendium | Guaranteed increased Damage & Max Mana received.": {
-   "s": "gap",
-   "why": "Undead: Incendium's guaranteed increased Damage and Max Mana received against Undead isn't built (claim check v32)"
   },
   "Body|Corruption Points Earned: +20|Sacratus | Inflicts Double Damage. Quadruple Damage if combined with Demonic or Fallen Magical Girl.": {
    "s": "built",

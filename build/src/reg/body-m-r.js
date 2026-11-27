@@ -569,6 +569,11 @@ REG("Quick Shot", {
   }
 });
 // Reckless Desire: Sexual Damage and Mana loss she deals with her Pussy are doubled too (received: fl.pussyDmgX)
+// Rapunzel: the Hair stores Mana (up to its 2000 Hair MM): excess Mana past Max Mana flows in, it can be filled and absorbed, and
+// Spells can be cast from it (a Draw source); more.js gem Mana (rule hairStore)
+REG("Rapunzel", {
+  rules: { hairStore: 1 }
+});
 REG("Reckless Desire", {
   order: 30,
   send(st, o, P) {

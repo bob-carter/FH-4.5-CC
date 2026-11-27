@@ -38259,5 +38259,63 @@
    "b": "Items",
    "q": "Elemental Absorption: Fulgur will gain Positive Modifiers based on how powerful the shock is. … - High Power | +8"
   }
+ ],
+ "r1127.gemAP": [
+  {
+   "b": "Items",
+   "q": "During battle, they can utilize the stored Mana by either drawing from it directly or absorbing it to replenish their own Mana for 0 Action. Casting Spells fueled by the Mana of an Enchanted Piercing still requires AP to perform, but transferring Mana back to them can be done even while completely Bound."
+  },
+  {
+   "b": "Items",
+   "q": "Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to their Piercings and Cast Spells from them. Transferring Mana to and from their Piercings, however, will Cost 1 AP."
+  },
+  {
+   "b": "Items",
+   "q": "Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to the Gemstone and Cast Spells from them. Transferring Mana to and from their Gemstone, however, will Cost 1 AP."
+  },
+  {
+   "b": "Items",
+   "q": "Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to their Accessories and cast Spells from them. Transferring Mana to and from their Accessories, however, will Cost 1 AP."
+  },
+  {
+   "r": "Mana stores: anyone fills, absorbs and draws (Spells included) for 0 AP; having Energy Blast or Dedicated Warrior makes transferring Mana to and from the store cost 1 AP instead of 0.",
+   "d": "2026-11-27"
+  }
+ ],
+ "r1127.rapunzel": [
+  {
+   "b": "Body",
+   "q": "There are Two Methods they can use to store Mana."
+  },
+  {
+   "b": "Body",
+   "q": "Passive | When at Max Mana, all excess Mana earned either through Mana Recovery or Traits will automatically transfer to her Long Locks."
+  },
+  {
+   "b": "Body",
+   "q": "Active | The Character can choose to fill their Long Locks with Any Amount of Mana (Up to Max) for 0 Action."
+  },
+  {
+   "b": "Body",
+   "q": "During battle, they can utilize the stored Mana by either casting Spells directly from it or absorbing it to replenish their own Mana for 0 AP. Casting Spells fueled by the Mana inside their Hair still require AP to perform, but transferring Mana back to them can be done even while completely Bound."
+  },
+  {
+   "b": "Body",
+   "q": "Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to their Hair and Cast Spells from it. Transferring Mana to and from their Hair, however, will Cost 1 Action."
+  },
+  {
+   "r": "Rapunzel: \"Choose No More than One\" is the Hair Characteristic subgroup; both storing methods work; the Energy Blast / Dedicated Warrior transfer costs 1 Action instead of 0.",
+   "d": "2026-11-27"
+  }
+ ],
+ "r1127.incendiumUndead": [
+  {
+   "b": "Body",
+   "q": "Incendium | Guaranteed increased Damage & Max Mana received."
+  },
+  {
+   "r": "Undead: Incendium: Pure’s Mana drain roll is automatically maxed against Undead; the increased Damage is an error in the sheet (ignored).",
+   "d": "2026-11-27"
+  }
  ]
 }

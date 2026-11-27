@@ -1353,9 +1353,24 @@ function gemCap(st, o) {
   return v > 0 ? Math.max(0, v * (idealOn(o, "Extra Extraordinary") ? 2 : 1) + ffiItem(o).MM) : v;
 }
 const gemItems = st => (st.items || []).filter(o => itemActive(o) && gemCap(st, o) > 0);
+// Mana stores (user ruling 2026-11-27): filling and absorbing cost 0 AP, but 1 AP for a character with Energy Blast or Dedicated
+// Warrior (rule gemTransfer). The Hair of a Rapunzel character (rule hairStore) is a store too: st.cur.hair, up to Hair MM
+const gemAP = st => (regRule(st, "gemTransfer") ? 1 : 0);
+function gemPayAP(st, what) {
+  const n = gemAP(st);
+  if (!n) return "";
+  if ((st.cur.ap | 0) < n) {
+    note("Transferring Mana " + what + " costs 1 AP (Energy Blast / Dedicated Warrior).");
+    return null;
+  }
+  st.cur.ap -= n;
+  return " · −1 AP";
+}
+const hairStore = st => !!regRule(st, "hairStore") && (computeFor(st).stats.HAIRMM | 0) > 0;
 function drawSrc(st) {
   const d = st.cur && st.cur.draw;
   if (!d) return null;
+  if (d === "hair") return hairStore(st) ? { kind: "hair", st } : null;
   if (d === "host") {
     const g = gemState(st);
     return g && g.o.on !== false && g.A.od > 0 && regRule(st, "gemTransfer") ? { kind: "host", g, st } : null;
@@ -1370,39 +1385,46 @@ function drawSrc(st) {
   return o && itemActive(o) && gemCap(st, o) > 0 ? { kind: "item", o, st } : null;
 }
 const srcMM = s =>
-  s.kind === "bond"
-    ? tpProvMM(s.st)
-    : s.kind === "mech"
-      ? mechBat(s.st)
-      : s.kind === "pa"
-        ? paPowMM(s.st)
-        : Math.max(0, (s.kind === "host" ? s.g.A.mm : s.o.gemMM) | 0);
+  s.kind === "hair"
+    ? Math.max(0, s.st.cur.hair | 0)
+    : s.kind === "bond"
+      ? tpProvMM(s.st)
+      : s.kind === "mech"
+        ? mechBat(s.st)
+        : s.kind === "pa"
+          ? paPowMM(s.st)
+          : Math.max(0, (s.kind === "host" ? s.g.A.mm : s.o.gemMM) | 0);
 // a Draw source's limit, and setting its Mana
 const srcCap = s =>
-  s.kind === "mech"
-    ? mechCapNow(s.st)
-    : s.kind === "pa"
-      ? paPowCap(s.st)
-      : s.kind === "host"
-        ? s.g.S.mm | 0
-        : gemCap(s.st, s.o);
+  s.kind === "hair"
+    ? computeFor(s.st).stats.HAIRMM | 0
+    : s.kind === "mech"
+      ? mechCapNow(s.st)
+      : s.kind === "pa"
+        ? paPowCap(s.st)
+        : s.kind === "host"
+          ? s.g.S.mm | 0
+          : gemCap(s.st, s.o);
 function srcSet(s, v) {
   v = Math.max(0, v | 0);
-  if (s.kind === "mech") mechBatSet(s.st, v);
+  if (s.kind === "hair") s.st.cur.hair = v;
+  else if (s.kind === "mech") mechBatSet(s.st, v);
   else if (s.kind === "pa") paSet(s.st, v);
   else if (s.kind === "host") s.g.A.mm = v;
   else s.o.gemMM = v;
 }
 const srcLabel = s =>
-  s.kind === "mech"
-    ? mechPwrName(s.st)
-    : s.kind === "pa"
-      ? paGem(s.st)
-        ? "the Special Gemstone (Power Armor)"
-        : "the Power Armor batteries"
-      : s.kind === "host"
-        ? "the Special Gemstone"
-        : itemName(s.o);
+  s.kind === "hair"
+    ? "their Hair"
+    : s.kind === "mech"
+      ? mechPwrName(s.st)
+      : s.kind === "pa"
+        ? paGem(s.st)
+          ? "the Special Gemstone (Power Armor)"
+          : "the Power Armor batteries"
+        : s.kind === "host"
+          ? "the Special Gemstone"
+          : itemName(s.o);
 // Mana restored to st (Elemental Absorption, Incendium: Pure, Mana Drip, Magic Devour, Life Devour): into the active Mana source,
 // up to its limit (Full Mech's power, else the Draw source), else the Mana Meter (up to cap; no limit when cap is left out).
 // from: the Trait restoring it; Power Armor takes it instead when that Trait is integrated (or is Elemental Absorption).
@@ -1471,6 +1493,13 @@ function gemOverflow(st, n, notes) {
     left -= t;
     notes.push(itemName(o) + ": +" + t + " Mana (past Max Mana)");
   }
+  if (left > 0 && hairStore(st)) {
+    const t = Math.min(left, (computeFor(st).stats.HAIRMM | 0) - (st.cur.hair | 0));
+    if (t > 0) {
+      st.cur.hair = (st.cur.hair | 0) + t;
+      notes.push("Hair: +" + t + " Mana (past Max Mana)");
+    }
+  }
 }
 // after each change: destroyed items lose their Mana; stored Mana within its cap; the old single pool (cur.acc) shared out once
 function gemSweep(st) {
@@ -1513,7 +1542,15 @@ function gemCtlHTML(id, mm, cap, fillWhy, drawWhy) {
   );
 }
 // the Gemstone Host's gem as an item row
+// Rapunzel's Hair as a Mana store row
+function hairStoreRow() {
+  if (!hairStore(ST)) return "";
+  return `<div class="itrow flex small"><b>Hair</b><span class="tiny muted">Rapunzel · stores Mana${gemAP(ST) ? " · transfers 1 AP" : ""}</span><span class="itctl">${gemCtlHTML("hair", ST.cur.hair | 0, computeFor(ST).stats.HAIRMM | 0, "", "")}</span></div>`;
+}
 function hostGemRow() {
+  return hostGemRow0() + hairStoreRow();
+}
+function hostGemRow0() {
   const g = gemState(ST);
   if (!g || g.o.on === false) return "";
   const why = regRule(ST, "gemTransfer")
@@ -1546,13 +1583,27 @@ const GEM_ACT = {
       commit();
       return;
     }
+    if (id === "hair") {
+      if (!hairStore(ST)) return;
+      const n = Math.min(a ?? Infinity, ST.cur.mm, (C.stats.HAIRMM | 0) - (ST.cur.hair | 0));
+      if (n <= 0) return;
+      const ap = gemPayAP(ST, "to their Hair");
+      if (ap == null) return;
+      ST.cur.mm -= n;
+      ST.cur.hair = (ST.cur.hair | 0) + n;
+      log("Mana stored in their Hair", n + " Mana" + (ap || " (0 AP)"));
+      commit();
+      return;
+    }
     const o = ST.items.find(x => x.id === id);
     if (!o || !itemActive(o)) return;
     const n = Math.min(a ?? Infinity, ST.cur.mm, gemCap(ST, o) - (o.gemMM | 0));
     if (n <= 0) return;
+    const ap = gemPayAP(ST, "into " + itemName(o));
+    if (ap == null) return;
     ST.cur.mm -= n;
     o.gemMM = (o.gemMM | 0) + n;
-    log("Mana stored in " + itemName(o), n + " Mana (0 AP)");
+    log("Mana stored in " + itemName(o), n + " Mana" + (ap || " (0 AP)"));
     commit();
   },
   gemAbsorb(el) {
@@ -1570,13 +1621,27 @@ const GEM_ACT = {
       commit();
       return;
     }
+    if (id === "hair") {
+      if (!hairStore(ST)) return;
+      const n = Math.min(a ?? Infinity, ST.cur.hair | 0, room);
+      if (n <= 0) return;
+      const ap = gemPayAP(ST, "from their Hair");
+      if (ap == null) return;
+      ST.cur.hair -= n;
+      ST.cur.mm += n;
+      log("Mana absorbed from their Hair", "+" + n + " Mana" + (ap || " (0 AP)"));
+      commit();
+      return;
+    }
     const o = ST.items.find(x => x.id === id);
     if (!o || !itemActive(o)) return;
     const n = Math.min(a ?? Infinity, o.gemMM | 0, room);
     if (n <= 0) return;
+    const ap = gemPayAP(ST, "from " + itemName(o));
+    if (ap == null) return;
     o.gemMM -= n;
     ST.cur.mm += n;
-    log("Mana absorbed from " + itemName(o), "+" + n + " Mana (0 AP)");
+    log("Mana absorbed from " + itemName(o), "+" + n + " Mana" + (ap || " (0 AP)"));
     commit();
   },
   gemDraw(el) {

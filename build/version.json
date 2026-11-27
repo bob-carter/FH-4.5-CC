@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.143.0",
+  "version": "0.7.144.0",
   "changelog": [
+    {
+      "v": "0.7.144.0",
+      "date": "2026-11-27",
+      "notes": [
+        "Rulings (2026-11-27): the Mana stores; Undead and Incendium",
+        "Mana stores (Enchanted Piercings, Enchanted Jewelry, Gemstone Accessory): filling and absorbing still cost 0 AP for anyone, but 1 AP for a character with Energy Blast or Dedicated Warrior",
+        "Rapunzel: the Hair stores Mana (up to 2000): Mana past Max Mana flows into it, it can be filled and absorbed (0 AP; 1 AP with Energy Blast / Dedicated Warrior) and Spells can be cast from it (Draw); a Hair row appears with the gem rows",
+        "Undead: Incendium: Pure’s Mana drain roll is automatically maxed against them (the “increased Damage” is an error in the sheet: ignored)",
+        "Partial table: 2 rows closed (Enchanted Piercings, Gemstone Accessory), 3 trimmed (Enchanted Jewelry, Rapunzel, Undead); 196 → 194 rows"
+      ]
+    },
     {
       "v": "0.7.143.0",
       "date": "2026-11-27",

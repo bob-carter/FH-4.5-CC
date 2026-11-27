@@ -1857,8 +1857,8 @@
   ],
   [
    "Undead",
-   "Halved Sensitivity, the immunities, Defeat rules, no 0 HP penalties but the Main Body's, and the Trait interactions (Heal, Revive, Harm, Soothing Aura, Cleanse, Purify, Exonerate, Sacratus ×2 / ×4 / Defeat; Holy's immunity).",
-   "Incendium's increased Damage and Max Mana received; Portal Slice applying the 0 HP Penalty for Appendages."
+   "Halved Sensitivity, the immunities, Defeat rules, no 0 HP penalties but the Main Body’s, Incendium: Pure’s Mana roll maxed (ruling), and the Trait interactions (Heal, Revive, Harm, Soothing Aura, Cleanse, Purify, Exonerate, Sacratus ×2 / ×4 / Defeat; Holy’s immunity).",
+   "Portal Slice applying the 0 HP Penalty for Appendages."
   ],
   [
    "Stunning Style",
@@ -1882,8 +1882,8 @@
   ],
   [
    "Rapunzel",
-   "2000 Hair Mana; the Hair Evasion penalties; Bound Hair Disables Evasion; Bald's incompatibilities.",
-   "Storing Mana in the Hair (Passive overflow, Active filling, absorbing, Casting from it; 1 Action with Energy Blast or Dedicated Warrior); Bound Hair can't be freed with an Escape Roll."
+   "2000 Hair Mana; the Hair stores Mana (excess past Max Mana, filling and absorbing for 0 AP, 1 AP with Energy Blast / Dedicated Warrior, Casting from it); the Hair Evasion penalties; Bound Hair Disables Evasion; Bald’s incompatibilities.",
+   "Bound Hair can’t be freed with an Escape Roll."
   ],
   [
    "Fundamental Force Imbalance",
@@ -2061,11 +2061,6 @@
    "An Opponent Bound with their Arms can't be Evaded unless they Release them (Evasion is still offered); Releasing a Grapple regaining Evasion (Binding doesn't Disable it; Penetrating with a Cock does)."
   ],
   [
-   "Enchanted Piercings",
-   "Storing Mana (excess Mana, filling for 0 AP) and drawing from it.",
-   "Energy Blast / Dedicated Warrior transferring Mana to and from them (1 AP) and Casting Spells from them."
-  ],
-  [
    "Nosey Snout",
    "Smelling the unseen; immunity to the hiding and blinding effects.",
    "Its susceptibilities to scents (On Your Knees, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, Aphrodisiac Oil …)."
@@ -2101,14 +2096,9 @@
    "Super Gelatinous: a Main Body Grapple that Binds Multiple Body Parts."
   ],
   [
-   "Gemstone Accessory",
-   "Storing Mana in the item (filling and absorbing for 0 AP) and drawing from it.",
-   "Energy Blast / Dedicated Warrior transferring Mana to and from it (1 AP) and Casting Spells from it."
-  ],
-  [
    "Enchanted Jewelry",
-   "Storing Mana in Accessories (excess Mana, filling for 0 AP) and drawing from them.",
-   "Energy Blast / Dedicated Warrior transferring Mana to and from them (1 AP) and Casting Spells from them; one text-sheet line per Accessory with its Body Part; Attached Jewelry Equipped onto another Wearable Item, Dropping Near the Character when that Item's ID reaches Zero."
+   "Storing Mana in Accessories (excess Mana, filling and absorbing for 0 AP, 1 AP with Energy Blast / Dedicated Warrior) and drawing from them, Spells included.",
+   "One text-sheet line per Accessory with its Body Part; Attached Jewelry Equipped onto another Wearable Item, Dropping Near the Character when that Item’s ID reaches Zero."
   ],
   [
    "Lactation and Milk",

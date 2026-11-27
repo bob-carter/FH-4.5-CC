@@ -1293,7 +1293,8 @@ REG("Incendium: Pure", {
       const d = p._dealt | 0;
       if (d < 1) return "";
       const A = tabOf(p.fromId);
-      const n = Math.min(rnd(d), ST.cur.mm);
+      // against Undead the roll is automatically maxed (user ruling 2026-11-27; Undead: "Incendium | … Max Mana received")
+      const n = Math.min(regRule(ST, "incendiumMax") ? d : rnd(d), ST.cur.mm);
       ST.cur.mm -= n;
       const g = A ? manaGain(A, n, undefined, "Incendium: Pure") : { to: "" };
       return "Incendium: d" + d + " → " + n + " Mana drained" + g.to;
