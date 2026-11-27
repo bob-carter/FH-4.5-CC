@@ -406,6 +406,12 @@ function coatTaken(name) {
     return { x, dmgOnly: d && x !== 0, txt: name + ": " + el + (x === 0 ? " immune" : " ×" + x) };
   };
 }
+// Fuzzy Fluff · Friend Shaped: "Halves (Rounded Down) the Strength of Curses Inflicted or Activated by Malignus": the factor on a
+// Malignus-imbued Curse Roll's Strength (bc.js curseLanded)
+function curseStrX(st, p) {
+  const o = recOf(st, "Fuzzy Fluff");
+  return o && coatHas(st, o, 1) && ((p && p.imbue) || []).includes("Malignus") ? 0.5 : 1;
+}
 REG("Fuzzy Fluff", {
   order: 30,
   elemTaken: coatTaken("Fuzzy Fluff"),
@@ -647,6 +653,32 @@ REG("Horny", {
       ]);
   },
   boostRules: { hornDouble: 1 },
+  // a Horn Attack: Spiral deals Double Damage against Cybernetic Body Parts, Metallic Frame, Armor, Shields and Hardened Body (the
+  // Armor / Shield share: spiralX, read where they take the hit); Soft quarters it (Rounded Down)
+  send(st, o, P, t) {
+    if (P.type !== "ATT" || !/Horn/.test(P.using || "")) return;
+    const k = o.tier | 0;
+    if (k === 2) {
+      P.spiralX = 2;
+      if (t && (hasName(t, "Metallic Frame") || hasName(t, "Hardened Body") || cyPart(t, P.part || "Main Body"))) {
+        P.dmg = (P.dmg | 0) * 2;
+        P.label += " (Spiral Horn ×2)";
+      }
+    } else if (k === 4) {
+      P.dmg = fl((P.dmg | 0) / 4);
+      P.label += " (Soft Horn ¼)";
+    }
+  },
+  // "While Bound, all Violate Rolls against Oral are Doubled against them … and Evasion is Halved (Rounded Down)"
+  mods(st) {
+    if (st.bound && st.bound.Horns) return [["EVA/", 2, "Horny: Horns Bound"]];
+  },
+  targeted(st, o, P) {
+    if (st.bound && st.bound.Horns && P.type === "VIO" && P.zone === "O") {
+      P.total = (P.total | 0) * 2;
+      P.label += " (Horns Bound: Violate against Oral ×2)";
+    }
+  },
   apOnly: { label: "Horns", re: /^Horns$/, lost: (st, P, h) => (headBound(st) ? "Head Bound" : apPartLost(st, P, h)) } // Bound table: Head Bound disables Horny
 });
 REG("Incantation", {

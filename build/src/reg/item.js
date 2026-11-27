@@ -74,6 +74,7 @@ const smBot = (st, p) =>
   hasName(st, "Shield Mastery") && (p.bot || pctOf(p) <= (regRule(st, "dwUpgrades") ? 0.4 : 0.2));
 function shieldTake(o, p, res) {
   const ip = itemProps(BYKEY[o.key], o);
+  if (p) p.shieldNeg = 1; // its Status Effects the Shield Negates (statusNeg, reg/shared.js)
   const dnD = shieldDie(o);
   // Shield Mastery: an attacker's roll in the bottom 20% does no damage to the Shield
   if (smBot(ST, p)) return "blocked with " + itemName(o) + " (Shield Mastery: their low roll does no damage)";
@@ -92,7 +93,7 @@ function shieldTake(o, p, res) {
       cur = o.od ?? mx,
       idl = idealItemHit(o, d, p); // Tsukumogami · Ideal (reg/mods-tsuku.js)
     if (idl.txt) out.push(idl.txt);
-    o.od = p.shatter ? 0 : Math.max(0, cur - idl.d); // Defense Shatter: 0 OD
+    o.od = p.shatter ? 0 : Math.max(0, cur - idl.d * (p.spiralX || 1)); // Defense Shatter: 0 OD; Horny · Spiral: ×2 to Shields
     if (p.shatter) out.push("Defense Shatter");
     out.push("Shield OD " + cur + " → " + o.od);
     if (mx && o.od <= 0) {

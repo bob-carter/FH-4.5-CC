@@ -726,6 +726,13 @@ function elemStatus(p) {
   (p.imbue || []).forEach(n => {
     const s = IMBUE[n] && IMBUE[n].status;
     if (!s || ST.status.some(x => x.name === s.n)) return;
+    {
+      const ng = statusNeg(ST, p, "elem", n);
+      if (ng) {
+        out += " · " + s.n + ": " + ng;
+        return;
+      }
+    }
     const sure = !!p.statusSure || (REG_N && !!regFirst("elemSure", ST, n.split(":")[0].trim()));
     if (!p.top && !p.str50 && !sure) return;
     const str = p.str50 ? 50 : p.total | 0;
@@ -966,8 +973,8 @@ function armorHit(p, cp, d) {
   }
   const a = d - n,
     was = effCd(c, cp);
-  hitCloth(c, cp, a);
-  txt += ST.ui.lastHit;
+  hitCloth(c, cp, a * (p.spiralX || 1)); // Horny · Spiral: Double Damage against Armor
+  txt += ST.ui.lastHit + (p.spiralX > 1 && a > 0 ? " (Spiral Horn: ×" + p.spiralX + " to the Armor)" : "");
   const absorbed = a > 0 && effCd(c, cp) === was && was > 0; // SP took the hit: nothing reaches the body
   // Power Armor: a top-20% roll that damages the piece deals the same damage to the item Toggled On in it (reg/tech.js)
   if (p.top && !absorbed && a > 0)

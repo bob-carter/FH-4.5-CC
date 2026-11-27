@@ -38163,5 +38163,101 @@
    "b": "Items",
    "q": "- Character A has a Blindfold over their eyes and Rope tied around Both Arms. They do not possess Extra Limbs such as Tails or Tentacles that could be used to help free them. Because Both Arms are Bound the Blindfold cannot be Rolled for until the Rope is Removed."
   }
+ ],
+ "pb6.shieldNeg": [
+  {
+   "b": "Items",
+   "q": "Shield can Negate the following: … - Bleed"
+  },
+  {
+   "b": "Items",
+   "q": "Shield can Negate the following: … - Severed"
+  },
+  {
+   "b": "Items",
+   "q": "Shield can Negate the following: … - Concussed"
+  },
+  {
+   "b": "Items",
+   "q": "Shield can Negate the following: … - All Elemental Status Effects"
+  },
+  {
+   "b": "Items",
+   "q": "Shield can Negate the following: … - Toxicology"
+  }
+ ],
+ "pb6.indomitable": [
+  {
+   "b": "Body",
+   "q": "Physical Status Effects, Pure Elemental Status Effects, and Toxicology are Negated if the Attack does Zero Damage."
+  }
+ ],
+ "pb6.hornSpiral": [
+  {
+   "b": "Body",
+   "q": "Spiral | Double Damage against Cybernetic Body Parts, Metallic Frame, Armor, Shields, and Hardened Body."
+  },
+  {
+   "b": "Body",
+   "q": "Soft | Horn Damage Quartered (Rounded Down) in exchange for 250 MM."
+  }
+ ],
+ "pb6.hornBound": [
+  {
+   "b": "Body",
+   "q": "While Bound, all Violate Rolls against Oral are Doubled against them. Can be freed with an Escape Roll and Evasion is Halved (Rounded Down)."
+  }
+ ],
+ "pb6.friendShaped": [
+  {
+   "b": "Body",
+   "q": "Friend Shaped Halves (Rounded Down) the Strength of Curses Inflicted or Activated by Malignus."
+  }
+ ],
+ "pb6.shockFulgur": [
+  {
+   "b": "Items",
+   "q": "5. Ass | Twitching Rosebud | Threshold for Ejaculation for Cocks or Tentacles lowered Next Turn / Cannot be Stacked."
+  },
+  {
+   "b": "Items",
+   "q": "5. Ass | Twitching Rosebud | Threshold for Ejaculation for Cocks or Tentacles lowered Next Turn / Cannot be Stacked. … - 1 | Low Power | 20%"
+  },
+  {
+   "b": "Items",
+   "q": "5. Ass | Twitching Rosebud | Threshold for Ejaculation for Cocks or Tentacles lowered Next Turn / Cannot be Stacked. … - 2 | Mid Power | 40%"
+  },
+  {
+   "b": "Items",
+   "q": "5. Ass | Twitching Rosebud | Threshold for Ejaculation for Cocks or Tentacles lowered Next Turn / Cannot be Stacked. … - 3 | High Power | 60%"
+  },
+  {
+   "b": "Items",
+   "q": "Characters who possess the following will only be affected by High Power charges: … - Fuzzy Fluff: Wooly"
+  },
+  {
+   "b": "Items",
+   "q": "Characters who possess the following will only be affected by High Power charges: … - Elemental Imbalance: Fulgur Resistance"
+  },
+  {
+   "b": "Items",
+   "q": "Characters who possess the following will only be affected by High Power charges: … - Elemental Resistance: Fulgur"
+  },
+  {
+   "b": "Items",
+   "q": "Characters who possess Immunity to Fulgur will be unaffected while those with Elemental Absorption: Fulgur will gain Positive Modifiers based on how powerful the shock is."
+  },
+  {
+   "b": "Items",
+   "q": "Elemental Absorption: Fulgur will gain Positive Modifiers based on how powerful the shock is. … - Low Power | +2"
+  },
+  {
+   "b": "Items",
+   "q": "Elemental Absorption: Fulgur will gain Positive Modifiers based on how powerful the shock is. … - Mid Power | +4"
+  },
+  {
+   "b": "Items",
+   "q": "Elemental Absorption: Fulgur will gain Positive Modifiers based on how powerful the shock is. … - High Power | +8"
+  }
  ]
 }

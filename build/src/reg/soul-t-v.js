@@ -558,7 +558,10 @@ REG("Toxicology", {
       if (st.cur.toxRoll) P.toxin = Object.assign({}, st.cur.toxRoll);
     },
     landed(A, T, p) {
-      if (T && p && p.toxin) return " · " + toxApply(T, A, p.toxin.n, p.total);
+      if (T && p && p.toxin) {
+        const ng = statusNeg(T, p, "tox");
+        return " · " + (ng ? "Toxicology: " + ng : toxApply(T, A, p.toxin.n, p.total));
+      }
     },
     // Simulated Slumber: 5+ damage wakes them
     damaged(st, r, p, part, d) {

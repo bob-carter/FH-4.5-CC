@@ -1,7 +1,22 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.142.0",
+  "version": "0.7.143.0",
   "changelog": [
+    {
+      "v": "0.7.143.0",
+      "date": "2026-11-27",
+      "notes": [
+        "Partial build-out 6 (Phase 2, part 3: damage and negation by target type)",
+        "Shields: a hit a Shield met can’t inflict Bleed, Severed, Concussed, any Elemental Status Effect or Toxicology (Shield Bearer)",
+        "Indomitable: an Attack that does Zero Damage can’t inflict Physical Status Effects, Pure Elemental Status Effects or Toxicology",
+        "Horny: Spiral Horn Attacks deal Double Damage against Cybernetic Body Parts, Metallic Frame, Hardened Body, Armor and Shields; Soft Horn damage is Quartered; while the Horns are Bound, Violate Rolls against Oral are Doubled and Evasion is Halved",
+        "Fuzzy Fluff · Friend Shaped: a Curse Inflicted by Malignus has half the Strength, and one Activated by Malignus is resisted against half",
+        "Shock Collar: Elemental Immunity and Absorption to Fulgur now count (it read only the first Fulgur record, so Absorption never applied)",
+        "Checked as already built: Shock Collar’s Fulgur resistance (High Power only) and the Ass’s Ejaculation threshold",
+        "Partial table: 5 rows closed (Shield Bearer, Indomitable, Horny, Fuzzy Fluff, Shock Collar); 201 → 196 rows",
+        "Rule questions added: the Mana stores’ 0 AP fill vs the Energy Blast / Dedicated Warrior 1 AP transfer; Undead’s Incendium line"
+      ]
+    },
     {
       "v": "0.7.142.0",
       "date": "2026-11-27",

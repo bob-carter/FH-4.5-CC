@@ -1496,11 +1496,6 @@
    "Triggering Curses on others, and switching off the normal ways of gaining SP."
   ],
   [
-   "Shock Collar",
-   "The Remote's shock: body part by dice, power d3, roll penalties / Mana loss / Sensitivity bonus, and a −10 Sensitivity Roll.",
-   "Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption."
-  ],
-  [
    "Handcuffs",
    "Placement, Roll Strength, Special Key pairing.",
    "Shackling a limb to the environment (no position change)."
@@ -2031,11 +2026,6 @@
    "Removing Physical Status Effects already inflicted."
   ],
   [
-   "Fuzzy Fluff",
-   "Friend Shaped halving Malignus damage; the coat's other lines.",
-   "Halving the Strength of Curses Inflicted or Activated by Malignus."
-  ],
-  [
    "Lewd Healing",
    "The ×10 healing from PP.",
    "Healslut raising it to ×20; Making themselves Roll for Sensitivity (only an Ally's Lewd or Violate triggers it)."
@@ -2069,11 +2059,6 @@
    "Options After Being Bound",
    "Release + Evasion offered while holding.",
    "An Opponent Bound with their Arms can't be Evaded unless they Release them (Evasion is still offered); Releasing a Grapple regaining Evasion (Binding doesn't Disable it; Penetrating with a Cock does)."
-  ],
-  [
-   "Shield Bearer",
-   "The Shield roll, Block sending hits to the Shield, OD.",
-   "Negating Bleed, Severed, Concussed, Elemental Status Effects and Toxicology."
   ],
   [
    "Enchanted Piercings",
@@ -2386,19 +2371,9 @@
    "Degrading the Item's Blessing with Curses and turning it into a Malice Item; the Blessing at Strength 50 is not imparted (only its Blessing Trait is granted)."
   ],
   [
-   "Indomitable",
-   "Resistance Rolls in place of Evasion / Escape / Struggle; its Damage Negation; Enduring during Penetration.",
-   "Negating Physical Status Effects, Pure Elemental Status Effects and Toxicology when the Attack does Zero Damage."
-  ],
-  [
    "Malice Infused",
    "Its Curse Trait while Equipped; Incompatible With Miracle Infused and Sanctified.",
    "The associated Curse at Strength 50 while Equipped (not inflicted), its Strength taking precedence over the Character's own, and its being visible to everyone."
-  ],
-  [
-   "Horny",
-   "The Horn types (Straight, Curved, Unihorn); the Additional Action lost while the Horns are Bound or at 0 HP.",
-   "Spiral (Double Damage against Cybernetics, Metallic Frame, Armor, Shields, Hardened Body); Soft (Damage Quartered for 250 MM); while Bound, Violate Rolls against Oral Doubled and Evasion Halved."
   ],
   [
    "True Shapeshifter",

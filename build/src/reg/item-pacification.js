@@ -268,13 +268,16 @@ function shockOnce(T) {
     P = ["Low", "Mid", "High"][pw - 1];
   let t = n + " (" + P + " Power)";
   // Fulgur: immune → nothing; resistant (Wooly, Fulgur Resistance) → only High Power; Absorption → a positive modifier instead
-  const et = REG_N ? regFirst("elemTaken", T, "Fulgur") : null;
-  if (immuneTo(T, "Fulgur") || (et && et.x === 0)) return t + ": immune to Fulgur, no effect";
-  if (et && et.absorb) {
+  // every Fulgur record combined as on a hit (elemCombine): Immunity (or a reduction upgraded to it), Absorption on top of it
+  const EL = REG_N ? regFire("elemTaken", T, "Fulgur", {}).filter(v => v && (v.x != null || v.up)) : [];
+  const ec = EL.length ? elemCombine(EL, false) : { f: 1 },
+    et = { x: ec.f, absorb: !!ec.abs };
+  if (et.absorb) {
     rollFx(T, "Shock Collar (absorbed)", { OFF: [2, 4, 8][pw - 1] }, 1);
     return t + ": absorbed, +" + [2, 4, 8][pw - 1] + " Offensive next turn";
   }
-  if (et && et.x < 1 && pw < 3) return t + ": resisted (only High Power affects them)";
+  if (immuneTo(T, "Fulgur") || et.x === 0) return t + ": immune to Fulgur, no effect";
+  if (et.x < 1 && pw < 3) return t + ": resisted (only High Power affects them)";
   if (n === "Arms" || n === "Legs")
     rollFx(T, "Shock Collar: Numbed " + n, { [n === "Arms" ? "ATT" : "EVA"]: -5 * pw }, 2);
   else if (["Breast", "Pussy", "Cock"].includes(n)) {

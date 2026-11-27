@@ -4842,30 +4842,6 @@
    "s": "built",
    "where": "entry Shield Bearer (its data / registry record)"
   },
-  "Items|Shield Bearer|Shield can Negate the following:": {
-   "s": "gap",
-   "why": "Shield Bearer: a Shield doesn't Negate Bleed, Severed, Concussed, Elemental Status Effects or Toxicology (claim check v40 sample)"
-  },
-  "Items|Shield Bearer|- Bleed": {
-   "s": "gap",
-   "why": "Shields Negating Bleed (claim check v49)"
-  },
-  "Items|Shield Bearer|- Severed": {
-   "s": "gap",
-   "why": "Shields Negating Severed (claim check v49)"
-  },
-  "Items|Shield Bearer|- Concussed": {
-   "s": "gap",
-   "why": "Shields Negating Concussed (claim check v49)"
-  },
-  "Items|Shield Bearer|- All Elemental Status Effects": {
-   "s": "gap",
-   "why": "Shields Negating All Elemental Status Effects (claim check v49)"
-  },
-  "Items|Shield Bearer|- Toxicology": {
-   "s": "gap",
-   "why": "Shields Negating Toxicology (claim check v49)"
-  },
   "Items|Consumable Connoisseur|Active | Weight: Varies | OD: 1/1 | Held": {
    "s": "built",
    "where": "Consumable Connoisseur: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -15270,22 +15246,6 @@
    "s": "built",
    "where": "entry Shock Collar (its data / registry record)"
   },
-  "Items|Shock Collar|5. Ass | Twitching Rosebud | Threshold for Ejaculation for Cocks or Tentacles lowered Next Turn / Ca": {
-   "s": "gap",
-   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
-  },
-  "Items|Shock Collar|- 1 | Low Power | 20%": {
-   "s": "gap",
-   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
-  },
-  "Items|Shock Collar|- 2 | Mid Power | 40%": {
-   "s": "gap",
-   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
-  },
-  "Items|Shock Collar|- 3 | High Power | 60%": {
-   "s": "gap",
-   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
-  },
   "Items|Shock Collar|6. Pussy | Forced To Squirt | Lose Mana. Roll to determine the amount lost.": {
    "s": "built",
    "where": "entry Shock Collar (its data / registry record)"
@@ -15333,38 +15293,6 @@
   "Items|Shock Collar|- 1 | High Power | 75 Sided Dice": {
    "s": "built",
    "where": "entry Shock Collar (its data / registry record)"
-  },
-  "Items|Shock Collar|Characters who possess the following will only be affected by High Power charges:": {
-   "s": "gap",
-   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
-  },
-  "Items|Shock Collar|- Fuzzy Fluff: Wooly": {
-   "s": "gap",
-   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
-  },
-  "Items|Shock Collar|- Elemental Imbalance: Fulgur Resistance": {
-   "s": "gap",
-   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
-  },
-  "Items|Shock Collar|- Elemental Resistance: Fulgur": {
-   "s": "gap",
-   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
-  },
-  "Items|Shock Collar|Characters who possess Immunity to Fulgur will be unaffected while those with Elemental Absorption: ": {
-   "s": "gap",
-   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
-  },
-  "Items|Shock Collar|- Low Power | +2": {
-   "s": "gap",
-   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
-  },
-  "Items|Shock Collar|- Mid Power | +4": {
-   "s": "gap",
-   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
-  },
-  "Items|Shock Collar|- High Power | +8": {
-   "s": "gap",
-   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
   },
   "Items|Shock Collar Remote|Active | Weight: Light | Held | OD 1/1": {
    "s": "built",
@@ -20229,10 +20157,6 @@
    "s": "built",
    "where": "entry Indomitable (its data / registry record)"
   },
-  "Body|Requires Assertive, Commanding, or Alpha|Physical Status Effects, Pure Elemental Status Effects, and Toxicology are Negated if the Attack doe": {
-   "s": "gap",
-   "why": "Indomitable: Negating Physical Status Effects, Pure Elemental Status Effects and Toxicology when the Attack does Zero Damage (claim check v53 sample)"
-  },
   "Body|Requires Assertive, Commanding, or Alpha|Allows Character to Endure Attacks during Penetration. Incompatible with Brace Yourself.": {
    "s": "built",
    "where": "entry Indomitable (its data / registry record)"
@@ -22897,25 +22821,13 @@
    "s": "built",
    "where": "entry Horny (its data / registry record)"
   },
-  "Body|Choose No More than One|Spiral | Double Damage against Cybernetic Body Parts, Metallic Frame, Armor, Shields, and Hardened B": {
-   "s": "gap",
-   "why": "Horny: Spiral (double damage against Cybernetics, Metallic Frame, Armor, Shields, Hardened Body) and Soft (Horn damage quartered) aren't applied (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Choose No More than One|Unihorn | Can be used to Cast Spells instead of Physical Attacks.": {
    "s": "built",
    "where": "entry Horny (its data / registry record)"
   },
-  "Body|Choose No More than One|Soft | Horn Damage Quartered (Rounded Down) in exchange for 250 MM.": {
-   "s": "gap",
-   "why": "Horny: Spiral (double damage against Cybernetics, Metallic Frame, Armor, Shields, Hardened Body) and Soft (Horn damage quartered) aren't applied (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Choose No More than One|Beware; the Additional Action is temporarily lost if their Horns are Bound by a Grapple Roll or has ": {
    "s": "built",
    "where": "entry Horny (its data / registry record)"
-  },
-  "Body|Choose No More than One|While Bound, all Violate Rolls against Oral are Doubled against them. Can be freed with an Escape Ro": {
-   "s": "gap",
-   "why": "Horny: while the Horns are Bound, Violate Rolls against Oral Doubled and Evasion Halved: not applied"
   },
   "Body|Twitchy Antennae|These delicate Appendages are quite sensitive to the flow of Mana within the air. They can sense whe": {
    "s": "built",
@@ -23236,10 +23148,6 @@
   "Body|Choose No More than One|Extra Fluffy Immunity to Glacialis.": {
    "s": "built",
    "where": "entry Fuzzy Fluff (its data / registry record)"
-  },
-  "Body|Choose No More than One|Friend Shaped Halves (Rounded Down) the Strength of Curses Inflicted or Activated by Malignus.": {
-   "s": "gap",
-   "why": "Fuzzy Fluff: Friend Shaped halving the Strength of Curses Inflicted or Activated by Malignus isn't built (it halves Malignus damage) (claim check v37)"
   },
   "Body|Choose No More than One|Slick Halves (Rounded Down) the Damage of Pure and Effects of Corrupted from Actions Imbued with Nym": {
    "s": "built",

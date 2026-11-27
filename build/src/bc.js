@@ -295,7 +295,12 @@ function curseLanded(p) {
   const limit = A ? regReduce("curseLimit", A, 1, ST) : 1;
   if (mine.length >= limit) {
     const o = mine[rnd(mine.length) - 1];
-    return "Curse Roll: Forced Activation · " + curseForced(ST, BYKEY[o.key].n, { by });
+    // Friend Shaped (curseStrX): an Activation by Malignus at half the Curse's Strength (its Resistance Roll gains the other half)
+    const hx = typeof curseStrX === "function" ? curseStrX(ST, p) : 1;
+    return (
+      "Curse Roll: Forced Activation · " +
+      curseForced(ST, BYKEY[o.key].n, { by, mod: hx < 1 ? (o.str | 0) - fl((o.str | 0) * hx) : 0 })
+    );
   }
   // pick a Curse at random from the target's Favored list (all Curses when the list is empty)
   const all = E.filter(e => e.b === "Curse");
@@ -315,7 +320,8 @@ function curseLanded(p) {
       if (rest.length) e = rest[rnd(rest.length) - 1];
     }
   }
-  let str = p.total | 0;
+  // Friend Shaped (curseStrX): a Curse Inflicted by Malignus at half Strength (Rounded Down)
+  let str = fl((p.total | 0) * (typeof curseStrX === "function" ? curseStrX(ST, p) : 1));
   const loc = partLoc(p.part);
   const bn = blessingOf(e.n),
     cp = bn ? ST.bc.find(o => BYKEY[o.key] && BYKEY[o.key].n === bn) : null;

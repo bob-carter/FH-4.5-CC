@@ -695,6 +695,10 @@ function physStatusLand(p) {
   const A0 = tabOf(p.fromId),
     top40 = !!A0 && regRule(A0, "dwUpgrades") && regRule(A0, "brutal40:" + n) && (p.pct != null ? p.pct : 0) > 0.6;
   if (!n || (!p.pstatG && !p.top && !top40 && !p.str50 && !p.statusSure)) return "";
+  {
+    const ng = statusNeg(ST, p, "phys", n);
+    if (ng) return " · " + n + ": " + ng;
+  }
   const str = p.str50 ? 50 : p.total | 0;
   const part = p.part || "Main Body",
     tC = computeFor(ST);

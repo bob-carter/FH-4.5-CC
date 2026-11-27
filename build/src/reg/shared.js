@@ -31,6 +31,23 @@ function charLv(st, n) {
     I = st.lvl && st.lvl.ideal;
   return I && (I.keep || []).includes(n) && hasName(st, n) ? L + Math.max(0, (I.from | 0) - 1) : L;
 }
+// Status Effects a hit's target Negates (kind: "phys" a Physical Status Effect n, "elem" an Elemental imbue n, "tox" Toxicology):
+// a Shield that met the hit (p.shieldNeg: Shield Bearer "can Negate … Bleed, Severed, Concussed, All Elemental Status Effects,
+// Toxicology"), and Indomitable when the Attack does Zero Damage (Physical, Pure Elemental, Toxicology). The reason, or ""
+const SHIELD_NEG = ["Bleed", "Severed", "Concussed"];
+function statusNeg(st, p, kind, n) {
+  if (!p) return "";
+  if (p.shieldNeg && (kind === "elem" || kind === "tox" || (kind === "phys" && SHIELD_NEG.includes(n))))
+    return "Negated by the Shield";
+  if (
+    hasName(st, "Indomitable") &&
+    p._dealt != null &&
+    (p._dealt | 0) === 0 &&
+    (kind === "phys" || kind === "tox" || (kind === "elem" && /: Pure$/.test(n || "")))
+  )
+    return "Negated by Indomitable (the Attack did no Damage)";
+  return "";
+}
 // Once per Opponent per Turn (Ambush, Assassin): true the first time against that opponent this turn, and marks it
 function oncePerOpp(st, key, vs) {
   const c = st.cur.oppOnce || (st.cur.oppOnce = {});
