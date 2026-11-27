@@ -1032,7 +1032,8 @@ function recvAdj(type, d, p) {
 }
 // the incoming roll as it is sent at t (also built for a stand-in target when nothing is targeted, for the roll's import code)
 // the roller's own die (Willing Ejaculation reads it when a Cock / Tentacle Lewd or Violate lands)
-const WILLING_PCT = [20, 20, 40, 40, 60, 60, 80, 80, 100];
+const WILLING_PCT = [20, 20, 40, 40, 60, 60, 80, 80, 100],
+  WILLING_QS = [20, 40, 60, 80, 100];
 function willingChance(A, p) {
   if (!A || !p.rawDice || (A.ejac && A.ejac.refractory > 0)) return "";
   if (["Bloom Tentacle", "Scrubber Tentacle"].some(n => tentWith(A, n, p.using))) return ""; // Incapable of Ejaculation
@@ -1040,7 +1041,12 @@ function willingChance(A, p) {
   r.n++;
   A.cur.ejacRun = r;
   // a failed Forced Direct raises the next Willing chance as well (Base Mechanics, Forced Direct: ejac.bonus)
-  const pct = Math.min(100, WILLING_PCT[Math.min(8, r.n - 1)] + (A.cur.ejacBoost | 0) + ((A.ejac && A.ejac.bonus) | 0)),
+  // Quick Shot: its own Willing table, one row better (1 Roll top 20 %, 2 Rolls 40 % … 5 Rolls 100 %)
+  const W = regRule(A, "quickShot") ? WILLING_QS : WILLING_PCT;
+  const pct = Math.min(
+      100,
+      W[Math.min(W.length - 1, r.n - 1)] + (A.cur.ejacBoost | 0) + ((A.ejac && A.ejac.bonus) | 0)
+    ),
     hit = pct >= 100 || p.rawRoll > p.rawDice * (1 - pct / 100);
   if (!hit) return "";
   delete A.cur.ejacBoost; /* Handjob (Hypnotic Suggestion): one roll's chance 20 % higher */

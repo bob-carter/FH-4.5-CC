@@ -87,12 +87,14 @@ function sensRollRaw(extra, label) {
   let pp = ST.cur.sensNoPP
     ? 0
     : fl(PLEASURE[zone][b] * ppF * pm * (+R.ppMult || 1) * sexX * (ST.cur.sensMul ?? 1) * (ST.cur.ppX || 1));
-  let manaLoss = fl(mana * pm * sexX * (zone === "P" && C.flags.pussyDmgX ? 2 : 1));
+  // Reckless Desire (Pussy) / Drill Bit (Cock): Damage and Mana Loss from that zone's Sensitivity Rolls doubled
+  const zoneX = (zone === "P" && C.flags.pussyDmgX) || (zone === "CK" && C.flags.cockDmgX) ? 2 : 1;
+  let manaLoss = fl(mana * pm * sexX * zoneX);
   let dmg = SEXDMG[b] * pm * sexX;
   if (C.flags.sensDmgHalf) dmg = fl(dmg / 2);
   if (C.flags.dmgTakenHalf) dmg = fl(dmg / 2);
   if (C.flags.dmgTakenX) dmg *= 2;
-  if (zone === "P" && C.flags.pussyDmgX) dmg *= 2;
+  dmg *= zoneX;
   dmg *= (ST.cur.sensMul ?? 1) * (ST.cur.sexDmgX ?? 1);
   // Profane: Pained Existence (HP damage ×2) and Cracked Basin (Mana lost ×2), each pick
   dmg = fl(dmg * blessedF(ST, "Pained Existence"));

@@ -8062,10 +8062,6 @@
    "s": "built",
    "where": "clothing preset data, imported (build.js): Cocktail Dress"
   },
-  "Items|Cocktail Dress|[ With Lower Leg ] | Total Max CD: 70/70": {
-   "s": "gap",
-   "why": "Cocktail Dress: the [ With Lower Leg ] version (70 CD, the Optional Lower Leg) isn't offered; the preset has only the 60 CD one (claim check v32 sample)"
-  },
   "Items|Cocktail Dress|Protects:": {
    "s": "skip",
    "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
@@ -11349,30 +11345,6 @@
   "Items|Gloves|Keep those little digits happy. Only One Glove per Arm. Cannot be used if Any Lower Arm Armor Piece ": {
    "s": "built",
    "where": "entry Gloves (its data / registry record)"
-  },
-  "Items|OD: 2/2|For medical use. Great for protecting oneself from bodily fluids during examination of genitals. +2 ": {
-   "s": "gap",
-   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
-  },
-  "Items|OD: 2/2|- Aphrodisiac Cum": {
-   "s": "gap",
-   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
-  },
-  "Items|OD: 2/2|- Brainwashing Cum": {
-   "s": "gap",
-   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
-  },
-  "Items|OD: 2/2|- Invigorating Cum": {
-   "s": "gap",
-   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
-  },
-  "Items|OD: 2/2|- Purifying Cum": {
-   "s": "gap",
-   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
-  },
-  "Items|OD: 2/2|- Corrupting Cum": {
-   "s": "gap",
-   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
   },
   "Items|OD: 8/8|Professionals love them. +5 Lewd against Cocks and Tentacles with Gloved Hand.": {
    "s": "built",
@@ -22425,30 +22397,6 @@
    "s": "built",
    "where": "entry Quick Shot (its data / registry record)"
   },
-  "Body|Willing|| 10 Dice | 25 Dice | 50 Dice | 75 Dice | 100 Dice": {
-   "s": "gap",
-   "why": "Quick Shot: the Willing Ejaculation table (one row better) isn't applied (the partial table)"
-  },
-  "Body|Willing|1 Roll | Top 20 % | 9 - 10 Roll | 21 - 25 Roll | 41 - 50 Roll | 61 - 75 Roll | 81 - 100 Roll": {
-   "s": "gap",
-   "why": "Quick Shot: the Willing Ejaculation table (one row better) isn't applied (the partial table)"
-  },
-  "Body|Willing|2 Rolls | Top 40 % | 7 - 10 Roll | 16 - 25 Roll | 31 - 50 Roll | 46 - 75 Roll | 61-100 Roll": {
-   "s": "gap",
-   "why": "Quick Shot: the Willing Ejaculation table (one row better) isn't applied (the partial table)"
-  },
-  "Body|Willing|3 Rolls | Top 60 % | 5 - 10 Roll | 11 - 25 Roll | 21 - 50 Roll | 31 - 75 Roll | 41 - 100 Roll": {
-   "s": "gap",
-   "why": "Quick Shot: the Willing Ejaculation table (one row better) isn't applied (the partial table)"
-  },
-  "Body|Willing|4 Rolls | Top 80 % | 3 - 10 Roll | 6 - 25 Roll | 11 - 50 Roll | 16 - 75 Roll | 21 - 100 Roll": {
-   "s": "gap",
-   "why": "Quick Shot: the Willing Ejaculation table (one row better) isn't applied (the partial table)"
-  },
-  "Body|Willing|5 Rolls | 100 % | All | All | All | All | All": {
-   "s": "gap",
-   "why": "Quick Shot: the Willing Ejaculation table (one row better) isn't applied (the partial table)"
-  },
   "Body|Cost: 1 AP & PP|This questionable technique will allow them to Ejaculate and spray Semen from a distance without the": {
    "s": "built",
    "where": "entry White Projectile (its data / registry record)"
@@ -23580,10 +23528,6 @@
   "Body|Bumpy Ride|The strange barbs all over their Cock give a mixture of both pain and pleasure. +5 Sensitivity Roll ": {
    "s": "built",
    "where": "entry Exotic Meat (its data / registry record)"
-  },
-  "Body|Drill Bit|Their Cock is corkscrew-shaped, perfect for quickly penetrating stubborn Opponents. All Cock Violate": {
-   "s": "gap",
-   "why": "Exotic Meat · Drill Bit: the Doubled Damage and Mana Loss from Cock Sensitivity Rolls (only the Cock Violate Roll doubling is built) (claim check v52)"
   },
   "Body|Prehensile Worm|They have complete control over their Cock. One Extra Lewd or Violate Roll can be performed with the": {
    "s": "built",
@@ -27277,14 +27221,6 @@
    "s": "text",
    "why": "no mechanic to test (claim check v50)"
   },
-  "Soul|Mana Barrier|Only Single-Target Spells can be Cast.": {
-   "s": "gap",
-   "why": "One Spell Pony: Magic Trait Spell: only Single-Target casting isn't enforced (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Mana Barrier|This limitation only applies to themselves. Spells from Enhanced Items or Power Armor can still be C": {
-   "s": "gap",
-   "why": "Mana Barrier: the limitation (Only Single-Target Spells) isn't built, so its exception for Enhanced Items and Power Armor has nothing to apply to"
-  },
   "Soul|Mana Barrier|Incompatible with Utility Mage, Magic Null, and Talisman User.": {
    "s": "built",
    "where": "entry Mana Barrier (its data / registry record)"
@@ -28359,10 +28295,6 @@
    "s": "built",
    "where": "entry Immortal (its data / registry record)"
   },
-  "Soul|Immortal|- Have their AP Reduced to Zero.": {
-   "s": "gap",
-   "why": "Immortal: \"AP reduced to 0\" counts only when their turn starts with 0 AP (the partial table)"
-  },
   "Soul|Immortal|- Reach 1000 PP.": {
    "s": "built",
    "where": "entry Immortal (its data / registry record)"
@@ -29050,10 +28982,6 @@
   "Soul|Corruption Points Earned: -10|Temperance Everything in moderation. All Roll Bonuses, Mana, and HP gained during Battle will be Hal": {
    "s": "built",
    "where": "entry Virtue Embodiment (its data / registry record)"
-  },
-  "Soul|Corruption Points Earned: -10|Charity Better to give than receive. Items given to Allies will have their Damage, ID, and MM Double": {
-   "s": "gap",
-   "why": "Virtue Embodiment (Charity): the given item's MM isn't doubled (the partial table)"
   },
   "Soul|Corruption Points Earned: -10|Diligence Encourage effort. Allies gain +1 AP for their Turn Every Time the Character makes a Roll w": {
    "s": "built",
@@ -34164,17 +34092,9 @@
    "s": "built",
    "where": "Mana Barrier: Barrier Rolls after a failed Evasion, Mana cost, shattering doubles what follows, the nine Specialties (advanced.js ADV Mana Barrier, encounter.js barrierResult)"
   },
-  "Soul|Counter Barrier|A Successful Barrier Roll will give them the opportunity to retaliate with a Mana Blast at the Oppon": {
-   "s": "gap",
-   "why": "Counter Barrier: the Mana Blast always goes to the Main Body; choosing the Body Part is by hand (claim check v45)"
-  },
   "Soul|Counter Barrier|The Mana Blast can be avoided with a Reactionary Roll against the Barrier Roll or Defended against.": {
    "s": "built",
    "where": "Mana Barrier: Barrier Rolls after a failed Evasion, Mana cost, shattering doubles what follows, the nine Specialties (advanced.js ADV Mana Barrier, encounter.js barrierResult)"
-  },
-  "Soul|Energy Efficient Barrier|Characters can choose to use a 50 Sided Dice in place of the Default Dice Size for a Barrier Roll. A": {
-   "s": "gap",
-   "why": "Energy Efficient Barrier: the d50 is built (always, not a choice), but neither the 100 Mana minimum to start a Barrier Roll nor its lowering to 50 is enforced on Barrier Rolls (only shown, and enforced for Wall) (claim check v44 sample)"
   },
   "Soul|Barrier Refund|Every time the Character Fails a Barrier Roll, they can Roll an Additional Barrier Roll to avoid was": {
    "s": "built",
@@ -35955,7 +35875,7 @@
   },
   "Magic|Fling|Using an invisible force, a Character can violently change the Position of an Opponent and smash the": {
    "s": "gap",
-   "why": "Fling: Push & Pull's rules (no Bound / Penetrated / Binding target) and Unseen Hand's augmenting Traits aren't applied to it"
+   "why": "Fling: Unseen Hand’s augmenting Traits aren’t applied to it (Push & Pull’s rules are: pb2.flingPush, partial build-out 2)"
   },
   "Magic|Fling|Like Unseen Hand, Elemental Magic cannot be applied to this Spell.": {
    "s": "built",
@@ -38476,10 +38396,6 @@
   "Magic|Corruption Stage: Perverse Or Higher|Damn Ally | Forces Opponent to waste a Turn making Curse Rolls against their Allies. | Opponent Roll": {
    "s": "gap",
    "why": "Hypnotic Suggestion: only \"loses their next turn following instructions\" is applied: the suggestion table (each suggestion's Resistance threshold and effect: Present, Allow Touching, Handjob … Damn Ally) isn't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Corruption Stage: Perverse Or Higher|Only One Suggestion per Turn. Opponent must be Near.": {
-   "s": "gap",
-   "why": "Hypnotic Suggestion: Once per Turn is built; Opponent must be Near isn't enforced (claim check v40 sample)"
   },
   "Magic|Corruption Stage: Perverse Or Higher|Cannot be Activated if the Character's Mouth is being Penetrated. Can only be used Once per Turn.": {
    "s": "built",
@@ -42993,10 +42909,6 @@
    "s": "built",
    "where": "entry Tight Hold (its data / registry record)"
   },
-  "Physical|Passive|Tight Hold Doubles the Mana Cost for Grapple Rolls when using Barrier Burst.": {
-   "s": "gap",
-   "why": "Tight Hold: Doubling the Mana Cost for Grapple Rolls when using Barrier Burst (claim check v52)"
-  },
   "Physical|Active|If the right conditions are met, the Character can Trigger a Special Binding Technique. These Two Te": {
    "s": "built",
    "where": "entry Full Nelson / Mating Press (its data / registry record)"
@@ -44756,10 +44668,6 @@
   "Physical|Nitro Charge|Push the Mana Battery beyond its limits! This will Double the Mana Cost of Rolls and Spells that dra": {
    "s": "built",
    "where": "entry Nitro Charge (its data / registry record)"
-  },
-  "Physical|Nitro Bonuses|R.A.P.E All PP increases caused by them are Doubled.": {
-   "s": "gap",
-   "why": "Nitro Charge with R.A.P.E: PP increases caused by them Doubled (claim check v50)"
   },
   "Physical|Nitro Bonuses|Transformative Mech Suit: Full Mech Only Defensive capables are greatly increased. Speed-wise, their": {
    "s": "built",

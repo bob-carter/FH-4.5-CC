@@ -11,7 +11,7 @@ X("Shiny Scales",{},{inc:"Fuzzy Fluff,Plushy Plumage,Slippery Slime",t:[["Heat L
 X("Plushy Plumage",{},{inc:"Fuzzy Fluff,Shiny Scales,Slippery Slime",t:[["Eye of the Storm",{}],["Downery",{}],["Waterproof",{}],["Vibrant",{}],["Sky Dancer",{},{},[["Airborne (+1 AP)",{AP:1}]]]]});
 X("Slippery Slime",{},{inc:"Fuzzy Fluff,Shiny Scales,Plushy Plumage",t:[["Sponge",{}],["Mud Bath",{}],["Permeability",{}],["Super Slippery",{},{},[["Escaping bound parts (×2)",{"ESC*":2},1]]],["Thick Coating",{}]]});
 X("Serpentine Creature",{"ESC@SNAKE":10},{inc:"Multi-Legged,Prehensile Tail",parts:[["Snake Body",40,0,"SEN_SNAKE"]],fl:{noLegs:1}});
-X("Exotic Meat",{},{req:"cock",t:[["Tying The Knot",{}],["Bumpy Ride (+5 opp. Sens; 2 dmg)",{"VIO@CK":-5}],["Drill Bit (Cock Violate ×2)",{"VIO@CK*":2}],["Prehensile Worm (Cock Violate ½)",{"VIO@CK/":2}]]});
+X("Exotic Meat",{},{req:"cock",t:[["Tying The Knot",{}],["Bumpy Ride (+5 opp. Sens; 2 dmg)",{"VIO@CK":-5}],["Drill Bit (Cock Violate ×2)",{"VIO@CK*":2},{},[],[],{cockDmgX:1}],["Prehensile Worm (Cock Violate ½)",{"VIO@CK/":2}]]});
 
 G("Non-Human","Fantastical",0);
 X("Multi-Armed",{},{v:["Extra arms",2,6],f:{AP:"V",OFF:"-5*V"},inc:"Multi-Tailed: Immediate,Multi-Tentacled,Armless",note:"−1 AP and −10 EVA per bound arm. Opponents gain +5 Offensive per extra arm."});

@@ -225,6 +225,8 @@ REG("Flight", {
 });
 REG("Fling", {
   order: 30,
+  // Follows the same rules as Push & Pull: no Bound / Penetrated character, nor one Binding / Penetrating
+  spellOk: t => REGS["Push & Pull"].spellOk(t),
   // "Like Unseen Hand, Elemental Magic cannot be applied to this Spell"
   imbueAllow(st, o, ok) {
     const ts = curTraitSpell();
@@ -1135,7 +1137,13 @@ REG("Hypnotic Suggestion", {
     boostAoe: "group",
     noAP: 1,
     once: "turn",
-    ok: voiceBlock,
+    // Opponent must be Near (a single target; a boosted group by its members' own ranges)
+    ok: () => {
+      const v = voiceBlock();
+      if (v) return v;
+      const t = tabOf(ST.roll.vs);
+      return t && rangeBetween(ST, t) !== "Near" ? "The Opponent must be Near" : "";
+    },
     def: ["RES"],
     replace: 1,
     ui: hypnoUI,

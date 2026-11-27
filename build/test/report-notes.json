@@ -1441,11 +1441,6 @@
    "What the laid Eggs become."
   ],
   [
-   "Quick Shot",
-   "Forced Direct uses the next row of chance and Mana.",
-   "The Willing Ejaculation table (one row better than the base table)."
-  ],
-  [
    "Codependency",
    "Ally gifts doubled; Hypnotic Suggestion needs two Resistance Rolls; Sticks & Stones 10; Honeyed Words halved; Hypnagogic Tone doubled; Command −10 per success; Task −10; Triggered doubled.",
    "Come Get Some (affected when an Ally is Targeted) and Help Me."
@@ -1501,11 +1496,6 @@
    "Immunities only apply where the listed thing has a code path (Smoke Bomb / Flashbang / Bael have none)."
   ],
   [
-   "Immortal",
-   "Infinite HP, the knock-out conditions, Soul Rend, Cleave and Sacrifice Exchange.",
-   "\"AP reduced to 0\" counts only when their turn starts with 0 AP (spending all AP yourself doesn't count)."
-  ],
-  [
    "Otherworldly Entity",
    "Summon / dismiss, d200, infinite HP and Mana, True Damage, turn limit, the summoner's penalties.",
    "Its Traits (TP ÷ 2) are picked by hand on its tab; \"any Spell Tier\" isn't enforced."
@@ -1514,11 +1504,6 @@
    "Sin Embodiment (Envy)",
    "+4 SP for damaging items, stealing and inflicting Curses; full SP for a Defeat or a Virginity.",
    "Triggering Curses on others, and switching off the normal ways of gaining SP."
-  ],
-  [
-   "Virtue Embodiment (Charity)",
-   "Giving an item doubles its damage and ID; the giver can't equip it again.",
-   "The item's MM isn't doubled."
   ],
   [
    "Shock Collar",
@@ -1589,11 +1574,6 @@
    "Hat",
    "Tier modifiers and toggles; Tin Foil: immune to Pathokinesis and Telepathy.",
    "Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand)."
-  ],
-  [
-   "Gloves",
-   "Tier toggles; Wool prevents Frigid / Chilled; Fingerless keeps a held item through Attacks (only 0 HP drops it).",
-   "Latex (blocking Balls effects)."
   ],
   [
    "Extra Storage",
@@ -1946,11 +1926,6 @@
    "Storing Mana in the Hair (Passive overflow, Active filling, absorbing, Casting from it; 1 Action with Energy Blast or Dedicated Warrior); Bound Hair can't be freed with an Escape Roll."
   ],
   [
-   "Cocktail Dress",
-   "The preset without the Lower Leg (60 CD).",
-   "The [ With Lower Leg ] version (70 CD)."
-  ],
-  [
    "Fundamental Force Imbalance",
    "The Character's Resilience and Vulnerability rows and their limits; on an Ideal Tsukumogami Item its Physical and Magic rows (−1 ID, −5 MM per point).",
    "On an Item: the Vehement rows (Curse Strength and Curse Rolls) and Magic Vulnerability's SD for Spells Cast with it."
@@ -2156,11 +2131,6 @@
    "Its susceptibilities to scents (On Your Knees, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, Aphrodisiac Oil …)."
   ],
   [
-   "Hypnotic Suggestion",
-   "The Suggestion (Curse vs Resistance), Once per Turn, Codependency / Spiral Pupils / Collar.",
-   "Opponent must be Near."
-  ],
-  [
    "Exchange",
    "Switching places (not Bound / Penetrated / holding characters), free of Threatened / Surrounded.",
    "A Character made Airborne by the switch falling: 20% of Max Total HP Physical Direct Damage to All Body Parts and Knock Down; Switching Two Other Characters or Items (only the Caster with the target), a Character with a Dropped Item, and redirecting Unresolved Spells and Ranged Physical Actions."
@@ -2206,11 +2176,6 @@
    "Energy Blast / Dedicated Warrior transferring Mana to and from them (1 AP) and Casting Spells from them; one text-sheet line per Accessory with its Body Part; Attached Jewelry Equipped onto another Wearable Item, Dropping Near the Character when that Item's ID reaches Zero."
   ],
   [
-   "Energy Efficient Barrier",
-   "The d50 Barrier dice; Wall's 50 Mana threshold.",
-   "The d50 as a choice; the 100 (or 50) Mana minimum to start a Barrier Roll."
-  ],
-  [
    "Lactation and Milk",
    "Impregnation, the Lactation Curse, White Fountain, Dribble and D.R.A.I.N cause it; Milk Jugs and Mana lost; Dribble gathers Milk; Lactokinesis Spells spend it.",
    "Cybernetics: Breast Mod (Dispenser, Milk Tap); the Thermos and S.P.L.U.R (no records)."
@@ -2224,11 +2189,6 @@
    "Enemy Horde Group Dynamics",
    "Harmonized / Outnumber Offensive bonus and Surrounded Evasion / Barrier / Shield penalties by Unit Size.",
    "The Harmonized Movement column (+2 to +24 by Unit Size)."
-  ],
-  [
-   "Counter Barrier",
-   "A Mana Blast back on a successful Barrier Roll, Spell Damage = the Barrier Roll, defendable.",
-   "Choosing the Body Part it targets (always the Main Body)."
   ],
   [
    "Gags (Items)",
@@ -2401,11 +2361,6 @@
    "The chance to inflict Heartache."
   ],
   [
-   "Nitro Charge",
-   "Power Armor bonuses (with an Equipped piece), switching off Energy Conserver.",
-   "R.A.P.E's PP increases Doubled."
-  ],
-  [
    "Severed",
    "Reducing the part to Zero HP; permanent until removed.",
    "Disabling a Body Part without removing it."
@@ -2454,11 +2409,6 @@
    "Beast Tongue",
    "The Additional Action lost during Oral Penetration; −20 Oral Struggle; the Ejaculation threshold; a Bound Tongue's Actions and Evasion.",
    "The Tongue Casting Spells while Binding a Target."
-  ],
-  [
-   "Exotic Meat",
-   "Tying The Knot (no Release, no Interrupt at Stage 4); Bumpy Ride; Drill Bit's doubled Cock Violate.",
-   "Drill Bit: the doubled Damage and Mana Loss from Cock Sensitivity Rolls."
   ],
   [
    "Armory Creation",
@@ -2519,11 +2469,6 @@
    "Follow!",
    "Moving with the Character they Follow (not by Teleportation / Exchange).",
    "Following an Airborne Character only with their own means to be Airborne."
-  ],
-  [
-   "Tight Hold",
-   "One Additional Successful Escape Roll to free a Body Part.",
-   "Doubling the Mana Cost of Grapple Rolls with Barrier Burst."
   ],
   [
    "Dress Malfunction",
@@ -2621,19 +2566,14 @@
    "HP for Newly Added parts taken from existing ones, a Removed part's HP kept to share out; Morphed Weapons and Shields."
   ],
   [
-   "Mana Barrier",
-   "The Barrier, its Specializations and Magic Trait Spell.",
-   "Only Single-Target Spells can be Cast (and its exception for Enhanced Items and Power Armor)."
-  ],
-  [
    "Polemokinesis",
    "Combat Spell Tiers, Single-Target / AOE / Omni at Characters, the Casting Modes.",
    "AOE Spells Targeting Items (only Main Body items)."
   ],
   [
    "Fling",
-   "Smashing an Opponent into a Second Opponent (the Same Major Spell Damage to both); no Elementals; Separate.",
-   "Push & Pull's rules (no Bound / Penetrated / Binding target) and Unseen Hand's augmenting Traits."
+   "Smashing an Opponent into a Second Opponent (the Same Major Spell Damage to both); no Elementals; Separate; Push & Pull’s rules (no Bound / Penetrated target, nor one Binding / Penetrating).",
+   "Unseen Hand’s augmenting Traits (Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal, Deflect)."
   ],
   [
    "Love Bomb",

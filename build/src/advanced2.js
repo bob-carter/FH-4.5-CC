@@ -485,10 +485,14 @@ function peDefaultPart(e, M) {
   if (e.s === "Headwear" || e.s === "Collars") return "Head";
   return "Main Body";
 }
+// Barrier Burst: the Bound limbs' Roll Strength (Tight Hold: a binder with it counts double)
 function boundSum() {
   return Object.keys(ST.bound)
     .filter(p => ST.bound[p])
-    .reduce((a, p) => a + ((ST.boundStr || {})[p] | 0), 0);
+    .reduce((a, p) => {
+      const by = tabOf(((ST.boundBy || {})[p] || {}).by);
+      return a + ((ST.boundStr || {})[p] | 0) * (by && regRule(by, "tightHold") ? 2 : 1);
+    }, 0);
 }
 function peActive() {
   return (ST.peApplied || []).filter(r => !r.dis && BYKEY[r.key] && (r.odMax ? r.od > 0 : true));

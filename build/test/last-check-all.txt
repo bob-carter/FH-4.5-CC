@@ -1,13 +1,10 @@
-Full check: current v0.7.138.0 against HEAD (0bb574f)
+Full check: current v0.7.139.0 against HEAD (6293c53)
 Goldens: 2441 / 2441 match
 Interactions: 25 / 26 match
-  action rules: rolls state, statuses and ejaculation state, rests state
-Tables: 5 differences (475 entries)
-  ABIL : key order differs
-  ABIL Ambush: differs
-  ABIL Triggered: added
-  SR Frizzled: differs
-  FX_DEFS Heart Knight: differs
-Rules: 2197 / 2197 pass
+  cum and milk: setup state log
+Tables: 2 differences (476 entries)
+  SR Hypnotic Suggestion: differs
+  ADV Mana Barrier: differs
+Rules: 2210 / 2210 pass
 Files: 71 / 71 pass
-FAILED in 194 s
+FAILED in 192 s

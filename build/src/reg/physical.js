@@ -1795,6 +1795,15 @@ REG("Nipple Play", {
 });
 REG("Nitro Charge", {
   order: 20,
+  // R.A.P.E: All PP increases caused by them are Doubled (their Lewd and Violate Rolls)
+  send(st, o, P) {
+    if (
+      (P.type === "LEW" || P.type === "VIO") &&
+      fxNamed(st, "Nitro Charge") &&
+      hasName(st, "Refined Automatonic Pacification Equipment (R.A.P.E)")
+    )
+      P.ppX = (P.ppX || 1) * 2;
+  },
   // Nitro Bonuses: Full Mech only, against what they can't dodge (Integrated Armor and Reactive Armor Plating: one die, doubled)
   armorDN(st, o, d, part, p) {
     return d * mechNitroX(st, p);
@@ -1824,7 +1833,7 @@ REG("Nitro Charge", {
           "Mana Battery costs doubled" +
           (pa
             ? "; Power Armor: +20 rolls, +20 BPD, ×3 Weight Capacity, Spell Damage ×2"
-            : "; R.A.P.E PP doubled / Mech Suit defences per the rule text")
+            : "; R.A.P.E: PP they cause doubled; Mech Suit defences per the rule text")
       });
       return "Nitro Charge on";
     }

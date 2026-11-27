@@ -373,6 +373,14 @@ const mbGuard = st => {
         ) || null
     : null;
 };
+// the Mana a Barrier Roll needs to start: 100, or 50 with Energy Efficient Barrier
+const mbMin = st => (wallSpec(st, "Energy Efficient Barrier") ? 50 : 100);
+// Counter Barrier: the Body Part its Mana Blast Targets (chosen on the sheet; Main Body when the attacker has no such part)
+const cbPartOf = (st, A) => {
+  const o = advChar(st, "Mana Barrier"),
+    want = (o && advOf(o, BYKEY[o.key]).cbPart) || "Main Body";
+  return A && computeFor(A).parts.some(x => x.n === want) ? want : "Main Body";
+};
 const mbElems = st =>
   Object.keys(IMBUE)
     .filter(n => hasName(st, n))
@@ -415,14 +423,14 @@ REG("Mana Barrier", {
     }
     if (rolled && A && A !== st) {
       // a successful Barrier Roll (not a Shatter Resistant save)
-      // Counter Barrier: a Mana Blast back, Spell Damage = the Barrier Roll (Main Body; other parts by hand)
+      // Counter Barrier: a Mana Blast back, Spell Damage = the Barrier Roll, at the Body Part they chose
       if (has("Counter Barrier")) {
         pushIncoming(A, st, {
           type: "SPELL",
           label: "Counter Barrier (Mana Blast)",
           total: t,
           dmg: t,
-          part: "Main Body"
+          part: cbPartOf(st, A)
         });
         out.push("Counter Barrier: a " + t + " Mana Blast at " + tabName(A));
       }
@@ -457,13 +465,27 @@ REG("Mana Barrier", {
     return res;
   },
   // Heart Protection: a Barrier Roll after a failed Resistance Roll (not against Impregnation)
-  chain(st, o, L, p) {
+  // the Mana threshold for initiating a Barrier Roll (100; Energy Efficient Barrier: 50): below it, no Barrier Roll is offered
+  chain(st, o, L0, p) {
+    let L = L0;
+    const low = manaHave(st) < mbMin(st);
+    if (low)
+      L = L.map(g =>
+        Array.isArray(g)
+          ? g.filter(k => k !== "BAR")
+          : String(g)
+              .split("|")
+              .filter(k => k !== "BAR")
+              .join("|")
+      ).filter(g => (Array.isArray(g) ? g.length : g));
     // the chain is a list of groups (arrays of roll keys, encounter.js defenseChain): a Barrier group after a last Resistance group
-    if (!wallSpec(st, "Heart Protection") || !L.length) return;
-    const last = L[L.length - 1],
-      res = Array.isArray(last) ? last.includes("RES") : last === "RES";
-    const d = computeFor(st).dice;
-    if (res && (d.BAR | 0) > 0 && !d.disabled.has("BAR")) return L.concat([Array.isArray(last) ? ["BAR"] : "BAR"]);
+    if (!low && wallSpec(st, "Heart Protection") && L.length) {
+      const last = L[L.length - 1],
+        res = Array.isArray(last) ? last.includes("RES") : last === "RES";
+      const d = computeFor(st).dice;
+      if (res && (d.BAR | 0) > 0 && !d.disabled.has("BAR")) return L.concat([Array.isArray(last) ? ["BAR"] : "BAR"]);
+    }
+    return L === L0 ? undefined : L;
   },
   // Barrier Guardian: a Near ally with it can make the Barrier Roll for them
   reaction: {
@@ -483,9 +505,9 @@ REG("Mana Barrier", {
       return { txt: tabName(G) + "'s Barrier " + r.total + " vs " + p.total + ": shattered (−" + c + " Mana)" };
     }
   },
-  // Barrier dice d100 (d50 with the Energy Efficient Barrier specialisation)
+  // Barrier dice d100; Energy Efficient Barrier: they can choose a d50 in its place (the default; A.eeD100 keeps the d100)
   barrierDice(st) {
-    return advHas(st, "Mana Barrier", A => (A.spec || []).includes("Energy Efficient Barrier")) ? 50 : 100;
+    return advHas(st, "Mana Barrier", A => (A.spec || []).includes("Energy Efficient Barrier") && !A.eeD100) ? 50 : 100;
   },
   advanced: {
     init(o, e) {
@@ -533,7 +555,18 @@ REG("Mana Barrier", {
       return `<div class="small muted" style="margin-bottom:6px">Barrier Rolls can follow a failed Evasion Roll or be made while Bound / Penetrated. They cost Mana equal to the number rolled, success or failure. A failed Barrier shatters: Physical / Spell damage ×2, Grapple roll ×2, Lewd Pleasure ×2, Violate Sensitivity penalties ×2, Curse Strength ×2.</div>
      <div class="row">${[0, 1].map(j => `<div><label>Specialty ${j + 1}</label>${sel(`chars.${i}.adv.spec.${j}`, opts, S[j] || "")}${S[j] ? `<div class="tiny">${esc(MB_SPECS[S[j]])}</div>` : ""}</div>`).join("")}</div>
      ${S[0] && S[0] === S[1] ? '<div class="warnline">⚠ Choose two different Specialties</div>' : ""}
-     <div class="small" style="margin-top:6px">Barrier dice <b>d${ee ? 50 : 100}</b> · needs at least <b>${ee ? 50 : 100}</b> Mana to roll (current ${manaHave(ST)}${manaHave(ST) < (ee ? 50 : 100) ? ' <span class="warnline">⚠ not enough</span>' : ""}).</div>
+     ${ee ? `<div class="small">${chk(`chars.${i}.adv.eeD100`, !!A.eeD100, "Energy Efficient Barrier: roll the d100 instead of the d50")}</div>` : ""}
+     ${
+       S.includes("Counter Barrier")
+         ? `<div class="small"><label class="inline">Counter Barrier aims at ${sel(
+             `chars.${i}.adv.cbPart`,
+             ["Main Body", "Head", "Left Arm", "Right Arm", "Left Leg", "Right Leg"].map(x => [x, x]),
+             A.cbPart || "Main Body",
+             'style="width:auto"'
+           )}</label></div>`
+         : ""
+     }
+     <div class="small" style="margin-top:6px">Barrier dice <b>d${ee && !A.eeD100 ? 50 : 100}</b> · needs at least <b>${ee ? 50 : 100}</b> Mana to roll (current ${manaHave(ST)}${manaHave(ST) < (ee ? 50 : 100) ? ' <span class="warnline">⚠ not enough</span>' : ""}).</div>
      ${S.includes("Barrier Burst") ? `<div class="calcgrid"><div><label>Bound Roll Strength</label><input class="n" value="${bs}" disabled></div><div><label>Equipment Roll Strength</label><input class="n" value="${es}" disabled></div><div><label>Holes penetrated × 5</label><input class="n" value="${vc} × 5" disabled></div><div><label>Adjustment</label>${num(`chars.${i}.adv.burst.extra`, B.extra | 0)}</div><div><label>Barrier Burst cost</label><div class="flex" style="gap:6px;flex-wrap:nowrap"><input class="n" value="${burst}" disabled><button class="alt" data-a="mbBurst" data-c="${burst}" ${burst && (bp ? !bp.err : manaHave(ST) >= burst) ? "" : "disabled"} title="${esc(bp ? bp.err || bp.txt : "Costs " + burst + " Mana")}">Burst</button></div></div></div><div class="tiny muted" style="margin-top:2px">Bound limbs and applied equipment come from the Combat Dashboard.</div>` : ""}`;
     }
   }

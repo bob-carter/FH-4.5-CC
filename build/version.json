@@ -1,7 +1,25 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.138.0",
+  "version": "0.7.139.0",
   "changelog": [
+    {
+      "v": "0.7.139.0",
+      "date": "2026-11-27",
+      "notes": [
+        "Partial build-out 2 (Phase 1, part 2)",
+        "Hypnotic Suggestion: the Opponent must be Near",
+        "Mana Barrier: a Barrier Roll can only start with at least 100 Mana (50 with Energy Efficient Barrier); below it no Barrier Roll is offered",
+        "Energy Efficient Barrier: the d50 is now a choice (a checkbox keeps the d100)",
+        "Counter Barrier: the Mana Blast aims at the Body Part chosen on the Mana Barrier card (Main Body if the attacker has no such part)",
+        "Tight Hold: a binder with it counts double toward Barrier Burst’s Mana Cost",
+        "Nitro Charge with R.A.P.E: the PP their Lewd and Violate Rolls cause is doubled",
+        "Quick Shot: its own Willing Ejaculation table (1 Roll top 20 %, 2 Rolls 40 % … 5 Rolls 100 %)",
+        "Exotic Meat · Drill Bit: Damage and Mana Loss from their Cock Sensitivity Rolls doubled",
+        "Fling: follows Push & Pull’s rules (no Bound / Penetrated target, nor one Binding / Penetrating)",
+        "Checked as already built: Immortal’s AP-reduced-to-0 condition, Charity doubling a given Item’s MM, Latex Gloves (no Cum effects reach the hand), One Spell Pony’s Single-Target limit and its Enhanced Item / Power Armor exception, the Cocktail Dress With Lower Leg preset",
+        "Partial table: 12 rows closed (Immortal, Virtue Embodiment (Charity), Gloves, Mana Barrier, Cocktail Dress, Hypnotic Suggestion, Energy Efficient Barrier, Counter Barrier, Tight Hold, Nitro Charge, Quick Shot, Exotic Meat), Fling trimmed; 247 → 235 rows"
+      ]
+    },
     {
       "v": "0.7.138.0",
       "date": "2026-11-27",

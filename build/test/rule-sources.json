@@ -37697,5 +37697,127 @@
    "b": "Body",
    "q": "This Special Attack will leave their Hair in a complete mess, preventing them from storing Any Mana into their Hair or using Any Other Secondary Hair Characteristics they have until after the Battle has ended."
   }
+ ],
+ "pb2.immortalAP": [
+  {
+   "b": "Soul",
+   "q": "- Have their AP Reduced to Zero."
+  }
+ ],
+ "pb2.charityMM": [
+  {
+   "b": "Soul",
+   "q": "Charity Better to give than receive. Items given to Allies will have their Damage, ID, and MM Doubled. Any Item given away can never be Equipped by the Character ever again."
+  }
+ ],
+ "pb2.latex": [
+  {
+   "b": "Items",
+   "q": "For medical use. Great for protecting oneself from bodily fluids during examination of genitals. +2 Lewd and Violate with Gloved Hand. Can prevent the Effects of the following Balls Characteristics whenever they cause a Character to Ejaculate with their Gloved Hand."
+  },
+  {
+   "b": "Items",
+   "q": "- Aphrodisiac Cum"
+  },
+  {
+   "b": "Items",
+   "q": "- Brainwashing Cum"
+  },
+  {
+   "b": "Items",
+   "q": "- Invigorating Cum"
+  },
+  {
+   "b": "Items",
+   "q": "- Purifying Cum"
+  },
+  {
+   "b": "Items",
+   "q": "- Corrupting Cum"
+  }
+ ],
+ "pb2.ospSingle": [
+  {
+   "b": "Soul",
+   "q": "Only Single-Target Spells can be Cast."
+  },
+  {
+   "b": "Soul",
+   "q": "This limitation only applies to themselves. Spells from Enhanced Items or Power Armor can still be Cast."
+  }
+ ],
+ "pb2.cocktail": [
+  {
+   "b": "Items",
+   "q": "[ With Lower Leg ] | Total Max CD: 70/70"
+  }
+ ],
+ "pb2.hypnoNear": [
+  {
+   "b": "Magic",
+   "q": "Only One Suggestion per Turn. Opponent must be Near."
+  }
+ ],
+ "pb2.eeBarrier": [
+  {
+   "b": "Soul",
+   "q": "Characters can choose to use a 50 Sided Dice in place of the Default Dice Size for a Barrier Roll. Additionally, the 100 Mana threshold for initiating a Barrier Roll is lowered to 50 Mana."
+  }
+ ],
+ "pb2.counterPart": [
+  {
+   "b": "Soul",
+   "q": "A Successful Barrier Roll will give them the opportunity to retaliate with a Mana Blast at the Opponent who Attacked them. The Character can choose which Body Part is Targeted and the Amount of Spell Damage is Equivalent to the Barrier Roll."
+  }
+ ],
+ "pb2.tightHold": [
+  {
+   "b": "Physical",
+   "q": "Tight Hold Doubles the Mana Cost for Grapple Rolls when using Barrier Burst."
+  }
+ ],
+ "pb2.nitroRape": [
+  {
+   "b": "Physical",
+   "q": "R.A.P.E All PP increases caused by them are Doubled."
+  }
+ ],
+ "pb2.quickShot": [
+  {
+   "b": "Body",
+   "q": "| 10 Dice | 25 Dice | 50 Dice | 75 Dice | 100 Dice"
+  },
+  {
+   "b": "Body",
+   "q": "1 Roll | Top 20 % | 9 - 10 Roll | 21 - 25 Roll | 41 - 50 Roll | 61 - 75 Roll | 81 - 100 Roll"
+  },
+  {
+   "b": "Body",
+   "q": "2 Rolls | Top 40 % | 7 - 10 Roll | 16 - 25 Roll | 31 - 50 Roll | 46 - 75 Roll | 61-100 Roll"
+  },
+  {
+   "b": "Body",
+   "q": "3 Rolls | Top 60 % | 5 - 10 Roll | 11 - 25 Roll | 21 - 50 Roll | 31 - 75 Roll | 41 - 100 Roll"
+  },
+  {
+   "b": "Body",
+   "q": "4 Rolls | Top 80 % | 3 - 10 Roll | 6 - 25 Roll | 11 - 50 Roll | 16 - 75 Roll | 21 - 100 Roll"
+  },
+  {
+   "b": "Body",
+   "q": "5 Rolls | 100 % | All | All | All | All | All"
+  }
+ ],
+ "pb2.drillBit": [
+  {
+   "b": "Body",
+   "q": "Their Cock is corkscrew-shaped, perfect for quickly penetrating stubborn Opponents. All Cock Violate Rolls are Doubled, making them quite formidable in matters of sex. Their defense against more assertive partners is less solid though. All Damage and Mana Loss from Cock Sensitivity Rolls are Doubled."
+  }
+ ],
+ "pb2.flingPush": [
+  {
+   "b": "Magic",
+   "q": "All changes made with Push & Pull are relative to their own Position. Cannot be used on a Bound / Penetrated Character or a Character Binding / Penetrating."
+  }
  ]
 }
