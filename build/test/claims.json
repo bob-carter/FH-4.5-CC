@@ -11331,8 +11331,8 @@
    "where": "entry Pasties (its data / registry record)"
   },
   "Items|Pasties|When creating their Character Sheet, place the Pasties in its own section below their Clothing. It s": {
-   "s": "built",
-   "where": "entry Pasties (its data / registry record)"
+   "s": "text",
+   "why": "How to lay out the Pasties on a paper Character Sheet (the sheet tracks each Pasty itself)"
   },
   "Items|Pasties|- Right Nipple Pasty : Intact / Destroyed": {
    "s": "built",
@@ -11479,8 +11479,8 @@
    "where": "entry Enchanted Jewelry (its data / registry record)"
   },
   "Items|Enchanted Jewelry|Attached Jewelry is Equipped onto Another Wearable Item. If the Item has its ID reduced to Zero, the": {
-   "s": "built",
-   "where": "entry Enchanted Jewelry (its data / registry record)"
+   "s": "gap",
+   "why": "Enchanted Jewelry: Attached Jewelry Equipped onto another Wearable Item, Dropping Near the Character when that Item's ID reaches Zero: no attaching"
   },
   "Items|Enchanted Jewelry|There are Two Methods they can use to store Mana.": {
    "s": "text",
@@ -12163,8 +12163,8 @@
    "where": "entry Mirror (its data / registry record)"
   },
   "Items|Mirror|Something to keep in mind; Spells that directly Target the Mirror will automatically Reflect back as": {
-   "s": "built",
-   "where": "entry Mirror (its data / registry record)"
+   "s": "gap",
+   "why": "Mirror: Spells that directly Target the Mirror (aimed at it as an item) automatically Reflecting back: only the 1 AP reaction exists"
   },
   "Items|Unrefined Gemstone|Active | Weight: Heavy | Held | OD: 20/20 | Cost: 1 AP": {
    "s": "built",
@@ -15939,8 +15939,8 @@
    "where": "Chastity Device: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Chastity Device|Manufactured from stainless steel, their purpose is to prevent naughty bits from being played with. ": {
-   "s": "built",
-   "where": "entry Chastity Device (its data / registry record)"
+   "s": "gap",
+   "why": "Chastity Device: Equipped to the Main Body, and its Body Part must be Exposed to Place it: neither applied (placed with a Grapple it goes on a limb and Binds it, Covered or not)"
   },
   "Items|Chastity Device|Chastity Bra | Breast & Nipples": {
    "s": "built",
@@ -16559,16 +16559,16 @@
    "where": "modification record (reg/mods.js): Malice Infused"
   },
   "Items|Malice Infused|Something about their Item feels sinister. Any Weapon, Shield, Apparel, Utility, Pacification Equipm": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Malice Infused"
+   "s": "gap",
+   "why": "Malice Infused: the Curse Trait is granted, but the associated Curse at Strength 50 isn't inflicted (the item's virtual Curse never reaches the Curse engine)"
   },
   "Items|Malice Infused|If the Character has the Same Curse upon them as the Malice Item, the Curse Strength of the Item wil": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Malice Infused"
+   "s": "gap",
+   "why": "Malice Infused: the item's Curse Strength taking precedence over the same Curse on the Character isn't applied (the Character's own Strength is used)"
   },
   "Items|Malice Infused|Beware; Curses on Malice Items are visible to everyone as long as the Item is Equipped.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Malice Infused"
+   "s": "gap",
+   "why": "Malice Infused: the item's Curse being visible to everyone needs the Curse itself, which isn't inflicted"
   },
   "Items|Profane|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatib": {
    "s": "gap",
@@ -16675,8 +16675,8 @@
    "where": "modification record (reg/mods.js): Miracle Infused"
   },
   "Items|Miracle Infused|Something about their Item feels soothing. Any Weapon, Shield, Apparel, Utility, Pacification Equipm": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Miracle Infused"
+   "s": "gap",
+   "why": "Miracle Infused: the Blessing Trait is granted, but the associated Blessing at Strength 50 isn't imparted (the item's virtual Blessing never reaches the Blessing engine)"
   },
   "Items|Miracle Infused|If the Character has the Same Blessing upon them as the Miracle Item, the Blessing Strength possesse": {
    "s": "built",
@@ -17036,8 +17036,8 @@
    "where": "modification record (reg/mods.js): Tsukumogami"
   },
   "Items|Gift|Below is the list of Koinos Kosmos Characteristics capable of Gifting.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Tsukumogami"
+   "s": "text",
+   "why": "A list heading (the Gift list follows)"
   },
   "Items|Gift|Vitality Powered | Can use HP to Determine Dice Size.": {
    "s": "gap",
@@ -17597,8 +17597,8 @@
    "where": "Wearable types, one piece per type per body part, the next layer reached at 0 CD (clothaccess.js, itemmods.js clothConflict)"
   },
   "Items|Insertable|Insertable Items can be Equipped to an Orifice such as the Pussy, Ass, or Mouth depending on the Ite": {
-   "s": "built",
-   "where": "Insertable items: equipped to an orifice, Max Penetration Stage, blocking Violate, forced in with a Violate Roll (advanced2.js peMeta, encounter.js)"
+   "s": "gap",
+   "why": "Insertables: Equipping or Unequipping needs the Orifice Exposed, only One per Orifice, and one in a Covered Orifice can't be Targeted: none of it is applied (any number go in, Covered or not, and stay targetable)"
   },
   "Items|Insertable|Every Insertable has a Max Penetration Stage when Equipped and will prevent All Violate Rolls agains": {
    "s": "built",
@@ -18078,12 +18078,12 @@
    "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
   },
   "Items|Simplified GM Clothing Rules Option|- Clothing Powered": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "gap",
+   "why": "Simplified GM Clothing Rules: Clothing Powered isn't exempted (it stays available and reads the CD, 0 under the option, for its dice)"
   },
   "Items|Simplified GM Clothing Rules Option|- Transmutation": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "gap",
+   "why": "Simplified GM Clothing Rules: Transmutation isn't exempted (Fashionista and Forge still list the clothing)"
   },
   "Items|Simplified GM Clothing Rules Option|- Item Mastery": {
    "s": "built",
@@ -18930,8 +18930,8 @@
    "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Placement & Removal|- Character A has a Blindfold over their eyes and Rope tied around Both Arms. They do not possess Ex": {
-   "s": "built",
-   "where": "Pacification Equipment: placed with a Grapple without Evasion Disabled; restraints come off on a successful Escape (actions.js peEscape; item.pe.offer, pile.pe)"
+   "s": "gap",
+   "why": "Placement & Removal: a Blindfold (or any piece) can't be Rolled for while Both Arms are Bound with no Extra Limbs: not applied (its Escape goes ahead)"
   },
   "Items|Placement & Removal|Restraint Pacification Equipment will be Automatically Unequipped upon a Successful Escape Roll with": {
    "s": "built",
@@ -23078,8 +23078,8 @@
    "where": "entry Horny (its data / registry record)"
   },
   "Body|Choose No More than One|While Bound, all Violate Rolls against Oral are Doubled against them. Can be freed with an Escape Ro": {
-   "s": "built",
-   "where": "entry Horny (its data / registry record)"
+   "s": "gap",
+   "why": "Horny: while the Horns are Bound, Violate Rolls against Oral Doubled and Evasion Halved: not applied"
   },
   "Body|Twitchy Antennae|These delicate Appendages are quite sensitive to the flow of Mana within the air. They can sense whe": {
    "s": "built",
@@ -24418,8 +24418,8 @@
    "why": "True Shapeshifter: an introduction"
   },
   "Body|True Shapeshifter|Body Characteristics can be Added, Changed, or Removed. The HP for All Newly Added Body Parts must b": {
-   "s": "built",
-   "where": "entry True Shapeshifter (its data / registry record)"
+   "s": "gap",
+   "why": "True Shapeshifter: HP for Newly Added Body Parts taken from existing ones, and the HP of Removed ones kept to share out: not applied (added parts get their default HP)"
   },
   "Body|True Shapeshifter|- Humanoid": {
    "s": "built",
@@ -27322,8 +27322,8 @@
    "why": "One Spell Pony: Magic Trait Spell: only Single-Target casting isn't enforced (Soul read claim by claim, 2026-10-29)"
   },
   "Soul|Mana Barrier|This limitation only applies to themselves. Spells from Enhanced Items or Power Armor can still be C": {
-   "s": "built",
-   "where": "entry Mana Barrier (its data / registry record)"
+   "s": "gap",
+   "why": "Mana Barrier: the limitation (Only Single-Target Spells) isn't built, so its exception for Enhanced Items and Power Armor has nothing to apply to"
   },
   "Soul|Mana Barrier|Incompatible with Utility Mage, Magic Null, and Talisman User.": {
    "s": "built",
@@ -29504,8 +29504,8 @@
    "where": "entry Polemokinesis (its data / registry record)"
   },
   "Soul|Area-of-Effect (AOE)|For Items, only those Equipped to the Main Body can be Targeted.": {
-   "s": "built",
-   "where": "entry Polemokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Polemokinesis AOE: Items can't be Targeted by an AOE at all (only a single target aims at items), so the Main Body items limit isn't applied"
   },
   "Soul|Omni|An Omni Combat Spell can Target All Characters and Items regardless of their Position. Only the Cast": {
    "s": "built",
@@ -29657,8 +29657,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|Dedicated Warrior|- Next Trait": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "text",
+   "why": "A navigation line in the Dedicated Warrior list"
   },
   "Soul|~Damage~|Professional Warrior | Default Base Physical Damage is increased to 20. Characters with Stout Streng": {
    "s": "built",
@@ -35998,8 +35998,8 @@
    "where": "Fling: meta line (requirements and costs read from it)"
   },
   "Magic|Fling|Using an invisible force, a Character can violently change the Position of an Opponent and smash the": {
-   "s": "built",
-   "where": "entry Fling (its data / registry record)"
+   "s": "gap",
+   "why": "Fling: Push & Pull's rules (no Bound / Penetrated / Binding target) and Unseen Hand's augmenting Traits aren't applied to it"
   },
   "Magic|Fling|Like Unseen Hand, Elemental Magic cannot be applied to this Spell.": {
    "s": "built",
@@ -37650,8 +37650,8 @@
    "where": "entry Weightless (its data / registry record)"
   },
   "Magic|Weightless|Can freely Change Position while Threatened or Surrounded. Can have its effects overridden by Ethere": {
-   "s": "built",
-   "where": "entry Weightless (its data / registry record)"
+   "s": "gap",
+   "why": "Weightless: Ethereal overriding its effects without Cancelling it isn't applied (both effects add up)"
   },
   "Magic|Immoveable|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental | Requires": {
    "s": "gap",
@@ -38882,8 +38882,8 @@
    "where": "entry Love Bomb (its data / registry record)"
   },
   "Magic|Requires Polemokinesis|Incapable of inflicting Any Pure Elemental Status Effects when Imbued, but can inflict a Guaranteed ": {
-   "s": "built",
-   "where": "entry Love Bomb (its data / registry record)"
+   "s": "gap",
+   "why": "Love Bomb: no Pure Elemental Status Effects when Imbued, a Guaranteed Corrupted Elemental Status Effect: not applied"
   },
   "Magic|Corruption Stage: Damned|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental": {
    "s": "built",
@@ -38946,8 +38946,8 @@
    "where": "entry Don’t Feel A Thing (its data / registry record)"
   },
   "Magic|Don’t Feel A Thing|Be warned; once the Spell ends, the HP Damage, Mana Loss, and Additional Effects from all previous S": {
-   "s": "built",
-   "where": "entry Don’t Feel A Thing (its data / registry record)"
+   "s": "gap",
+   "why": "Don't Feel A Thing: the held damage is applied only when it ends after 20 Sensitivity Rolls (ending it any other way drops it), and Additional Effects aren't held back"
   },
   "Magic|Corruption Stage: Blemished Or Higher|The Character can mend wounds with a bit of love making. All Sexual Damage, Mana Loss, and Subtracti": {
    "s": "built",
@@ -39158,8 +39158,8 @@
    "where": "entry Silence (its data / registry record)"
   },
   "Magic|Silence|- All Custom Acoustikinesis Spells": {
-   "s": "built",
-   "where": "entry Silence (its data / registry record)"
+   "s": "text",
+   "why": "The sheet has no Custom Spells (made by hand)"
   },
   "Magic|Silence|- Musical Instrument": {
    "s": "built",
@@ -40446,8 +40446,8 @@
    "where": "entry Ego Swap (its data / registry record)"
   },
   "Magic|Ego Swap|All Animakinesis Traits will only be usable by the Original Soul who had it and they will be able to": {
-   "s": "built",
-   "where": "entry Ego Swap (its data / registry record)"
+   "s": "gap",
+   "why": "Ego Swap: only the players swap; Animakinesis Traits staying with the Original Soul in its new body isn't applied"
   },
   "Magic|Locked Potential|Using the connection a Soul Fragment has to its original host, the Character can forcibly suppress t": {
    "s": "built",
@@ -40746,8 +40746,8 @@
    "where": "entry Material Alteration (its data / registry record)"
   },
   "Magic|Exotic|Items revert back to their Original Form at the End of Battle, but can retain their Changed Formed i": {
-   "s": "built",
-   "where": "entry Material Alteration (its data / registry record)"
+   "s": "gap",
+   "why": "Material Alteration: the Item always reverts at the End of Battle; keeping the Changed Form if the Owner desires isn't possible"
   },
   "Magic|Perfect Fit|Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major": {
    "s": "built",
@@ -42106,8 +42106,8 @@
    "where": "entry Relentless (its data / registry record)"
   },
   "Physical|Passive|An Attack, Lewd, and Violate Roll that has been changed into a Curse Roll can retain the Bonus. This": {
-   "s": "built",
-   "where": "entry Relentless (its data / registry record)"
+   "s": "gap",
+   "why": "Relentless: an Attack, Lewd or Violate changed into a Curse Roll keeping the Bonus, left out of the Curse Strength: not applied"
   },
   "Physical|Stance Change|Active | Cost: 2 AP": {
    "s": "built",
@@ -44802,8 +44802,8 @@
    "why": "Multipartite: the 5 True Damage goes to one part (Cybernetic part or Main Body): Main Body and Head, the Integrated-Item parts, the Head and all parts aren't used (Magic, Physical and Curses read claim by claim, 2026-10-29)"
   },
   "Physical|Multipartite|War Trophy | Main Body.": {
-   "s": "built",
-   "where": "entry Multipartite (its data / registry record)"
+   "s": "gap",
+   "why": "Multipartite: War Trophy | Main Body: the sheet has no Tool Forms, so a War Trophy can't be infected"
   },
   "Physical|Multipartite|Perverse Palladium | All Body Parts.": {
    "s": "gap",
@@ -45406,8 +45406,8 @@
    "where": "entry Sanctified Article (its data / registry record)"
   },
   "Curses|Righteous|Character must be at Corruption Stage: Blessed to choose any of the below Blessed Traits.": {
-   "s": "built",
-   "where": "entry Sanctified Article (its data / registry record)"
+   "s": "gap",
+   "why": "Righteous: Corruption Stage Blessed to choose the Blessed Traits isn't required (no warning)"
   },
   "Curses|Righteous|- Ascension | Godly": {
    "s": "built",
@@ -46350,8 +46350,8 @@
    "where": "entry Virgin Hope (its data / registry record)"
   },
   "Curses|Virgin Hope|Additional Effects are available with Untouched Flower or Herbivore.": {
-   "s": "built",
-   "where": "entry Virgin Hope (its data / registry record)"
+   "s": "text",
+   "why": "A heading for the Additional Effects listed after it"
   },
   "Curses|Virgin Hope|Neutral Action | Cost: 2 AP | Requires Untouched Flower": {
    "s": "built",
@@ -46966,8 +46966,8 @@
    "where": "entry Siphoning (its data / registry record)"
   },
   "Curses|Forced Activation Effect|The Character who Triggered the Forced Activation can pick One Penalty to give the Character and One": {
-   "s": "built",
-   "where": "entry Siphoning (its data / registry record)"
+   "s": "gap",
+   "why": "Siphoning Forced Activation: the Character who Triggered it can't pick the Penalty and Bonus (picked by a die)"
   },
   "Curses|Slave|Description Discomfort and pain when disobeying those who stand above you. Activation Disobedience. ": {
    "s": "built",
@@ -47050,16 +47050,16 @@
    "where": "entry Vibrancy (its data / registry record)"
   },
   "Curses|Vibrancy|Depending on what Penalty is chosen, they can Permanently Lose or Change Certain Body Characteristic": {
-   "s": "built",
-   "where": "entry Vibrancy (its data / registry record)"
+   "s": "gap",
+   "why": "Vibrancy: every Two Activations of the Same Body Part moving it to the Next Tier Down is only a note (done by hand)"
   },
   "Curses|Vibrancy|Any Secondary Characters that require a Specific Main Characteristic will be Lost. They are free to ": {
-   "s": "built",
-   "where": "entry Vibrancy (its data / registry record)"
+   "s": "gap",
+   "why": "Vibrancy: Secondary Characteristics that need the changed Main Characteristic being Lost isn't applied"
   },
   "Curses|Forced Activation Effect|The Character who Triggered the Forced Activation can freely choose an Acceptable Body Parts to Chan": {
-   "s": "built",
-   "where": "entry Vibrancy (its data / registry record)"
+   "s": "gap",
+   "why": "Vibrancy Forced Activation: the Character who Triggered it can't choose the Body Part (it is picked by a die)"
   },
   "Curses|Violove|Description Being abused turns them on and forces them to develop a strong crush on their abuser. Th": {
    "s": "built",
@@ -47150,8 +47150,8 @@
    "where": "entry Profane Article (its data / registry record)"
   },
   "Curses|Tainted|Character must be at least Corruption Stage: Blemished to choose any of the below Curse Traits.": {
-   "s": "built",
-   "where": "entry Profane Article (its data / registry record)"
+   "s": "gap",
+   "why": "Tainted: Corruption Stage Blemished or Higher to choose the Curse Traits isn't required (no warning)"
   },
   "Curses|Curse & Corresponding Trait List|- Animalistic | A Little Beastly": {
    "s": "built",
@@ -47366,8 +47366,8 @@
    "where": "Egg Nuke: meta line (requirements and costs read from it)"
   },
   "Curses|Egg Nuke|The Curse Egg they Birth houses a compressed, unstable mass of Mana that explodes upon anything impa": {
-   "s": "built",
-   "where": "entry Egg Nuke (its data / registry record)"
+   "s": "gap",
+   "why": "Egg Nuke: the Curse Egg doesn't get the Explosive Categorization (it isn't an Explosive Item for the Explosive rules; its explosion is built)"
   },
   "Curses|Egg Nuke|If it is Destroyed or Impacts against anything, this will cause it to release all the compressed Man": {
    "s": "built",

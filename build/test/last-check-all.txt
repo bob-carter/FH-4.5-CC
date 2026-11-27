@@ -1,7 +1,8 @@
-Full check: current v0.7.136.0 against HEAD (3bf2a0c)
+Full check: current v0.7.137.0 against HEAD (71e50fc)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: identical (475 entries)
-Rules: 2118 / 2118 pass
+Tables: 1 differences (475 entries)
+  ABIL Audacious: differs
+Rules: 2181 / 2181 pass
 Files: 71 / 71 pass
-PASSED in 215 s
+FAILED in 168 s

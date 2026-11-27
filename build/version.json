@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.136.0",
+  "version": "0.7.137.0",
   "changelog": [
+    {
+      "v": "0.7.137.0",
+      "date": "2026-11-27",
+      "notes": [
+        "Claim check v54 (the last untested claims: the 3-claim owners and the 1-claim Item, Body, Soul, Magic, Physical and Curses owners): 103 claims tested, initially 65 pass / 38 fail (8 fixed, 30 gaps); 5 text; 1 left for its ruling (Breath Play)",
+        "Fixed: Hardening Glue is Destroyed by a Successful Escape (not dropped); Audacious doubles the chosen one, the Roll Result or the Damage Dealt, and its Damage multiplier comes last; On Your Knees for Your King / Queen only reach Near Opponents; Legless keeps its Evasion and movement while Airborne or under Levitation; Headless can't make Oral Rolls (a roll-panel warning); Selective Casting adds its 1 AP to an Omni Spell (and Cracked doubles AOE / Omni costs too); Trick Riding lets a rider make Lewd Rolls without the extra Traits; the Cross gives its Seal immunity while carried, not only Equipped",
+        "Claim check v54 sample: none (the pool of untested claims is empty except Breath Play, whose ruling is open)"
+      ]
+    },
     {
       "v": "0.7.136.0",
       "date": "2026-11-26",

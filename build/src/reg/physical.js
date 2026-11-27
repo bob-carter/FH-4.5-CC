@@ -447,6 +447,7 @@ REG("Carry!", {
     actGate(st, key, spell, ts, T) {
       if (spell || ts || !fxNamed(st, "Carried") || !["ATT", "GRA", "LEW", "VIO"].includes(key)) return;
       if (CARRY_REACH.some(n => hasName(st, n))) return;
+      if (key === "LEW" && hasName(st, "Trick Riding")) return; // Trick Riding: Lewd Rolls without the need for Additional Traits
       if ((T || []).some(t => t !== st && !isAlly(t, st)))
         return "Carry!: while Riding, Physical Actions can't Target Opponents (needs a Prehensile Tail, Ponytail, Weapon User, Sharpshooter or Vacuum Blast)";
     },

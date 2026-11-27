@@ -2238,7 +2238,7 @@
   [
    "Enchanted Jewelry",
    "Storing Mana in Accessories (excess Mana, filling for 0 AP) and drawing from them.",
-   "Energy Blast / Dedicated Warrior transferring Mana to and from them (1 AP) and Casting Spells from them; one text-sheet line per Accessory with its Body Part."
+   "Energy Blast / Dedicated Warrior transferring Mana to and from them (1 AP) and Casting Spells from them; one text-sheet line per Accessory with its Body Part; Attached Jewelry Equipped onto another Wearable Item, Dropping Near the Character when that Item's ID reaches Zero."
   ],
   [
    "Energy Efficient Barrier",
@@ -2353,7 +2353,7 @@
   [
    "Vibrancy",
    "Every 100 PP a Main Body Characteristic changes, picked by a die.",
-   "The Player's List of Acceptable Body Parts."
+   "The Player's List of Acceptable Body Parts; every Two Activations of the Same Body Part moving it to the Next Tier Down (a note only); Secondary Characteristics that need the changed Main one being Lost; on a Forced Activation, the Character who Triggered it choosing the Body Part."
   ],
   [
    "Clit Play",
@@ -2403,7 +2403,7 @@
   [
    "Multipartite",
    "The Virus's True Damage on the infected Tech's parts; one Virus at a time.",
-   "Battery Bitch (and the other Tool Forms) as an infected Tech: the sheet has no Tool Forms."
+   "Battery Bitch (and the other Tool Forms) as an infected Tech: the sheet has no Tool Forms; War Trophy | Main Body (no Tool Forms on the sheet)."
   ],
   [
    "Extreme Stretchiness",
@@ -2612,13 +2612,118 @@
   ],
   [
    "Miracle Infused",
-   "A Blessing Trait and its Blessing at Strength 50 while Equipped.",
-   "Degrading the Item's Blessing with Curses and turning it into a Malice Item."
+   "Its Blessing Trait while Equipped; the Character's own Strength of the same Blessing kept.",
+   "Degrading the Item's Blessing with Curses and turning it into a Malice Item; the Blessing at Strength 50 is not imparted (only its Blessing Trait is granted)."
   ],
   [
    "Indomitable",
    "Resistance Rolls in place of Evasion / Escape / Struggle; its Damage Negation; Enduring during Penetration.",
    "Negating Physical Status Effects, Pure Elemental Status Effects and Toxicology when the Attack does Zero Damage."
+  ],
+  [
+   "Insertable Items",
+   "Equipped to the Pussy, Ass or Mouth (Oral) and listed there; dropped by a large Embiggen.",
+   "Exposing the Orifice to Equip or Unequip; Only One Insertable per Orifice; an Insertable in a Covered Orifice can't be Targeted."
+  ],
+  [
+   "Simplified GM Clothing Rules Option",
+   "Covered / Destroyed / Removed per body part and layer; no Lewd / Violate penalty, no individual Clothing bonuses or Modifications; Clothing is no longer an Item (its Weight drops out).",
+   "Exempting Clothing Powered (still selectable, its dice read CD 0) and Transmutation (Fashionista and Forge still list the clothing)."
+  ],
+  [
+   "Pacification Equipment Placement & Removal",
+   "Placing, Escape Rolls against the Roll Strength, Restraints coming off at once, anything else Unequipped for AP afterwards.",
+   "A piece that can't be Rolled for while Both Arms are Bound with no Extra Limbs to help (the Blindfold example)."
+  ],
+  [
+   "Malice Infused",
+   "Its Curse Trait while Equipped; Incompatible With Miracle Infused and Sanctified.",
+   "The associated Curse at Strength 50 while Equipped (not inflicted), its Strength taking precedence over the Character's own, and its being visible to everyone."
+  ],
+  [
+   "Mirror",
+   "1 AP (this turn's or the next): an incoming Spell reflected back if its Weight can take the Tier, otherwise the Mirror shatters.",
+   "Spells that directly Target the Mirror (aimed at it as an Item) automatically Reflecting back."
+  ],
+  [
+   "Chastity Device",
+   "Bra, Belt or Cage: their Body Parts count as Covered while it is on; a Special Key.",
+   "Equipped to the Main Body; the Body Part it Covers must be Exposed to Place or Equip it."
+  ],
+  [
+   "Siphoning",
+   "A Penalty for the Character and a Bonus for the Opponent by where the Semen went; they end with the battle or the giver's Defeat.",
+   "On a Forced Activation, the Character who Triggered it picking the Penalty and the Bonus (a die picks)."
+  ],
+  [
+   "Sanctified Article",
+   "Its Blessed Traits (Corruption Stage: Blessed for the Trait itself).",
+   "Corruption Stage: Blessed to choose any of the Righteous Blessed Traits."
+  ],
+  [
+   "Profane Article",
+   "Its Curse Traits.",
+   "Corruption Stage: Blemished or Higher to choose any of the Tainted Curse Traits."
+  ],
+  [
+   "Egg Nuke",
+   "The Curse Egg explodes: 40 × Delays Spell Damage to All Body Parts and Items Near it (Omni past 4 Delays).",
+   "The Explosive Categorization for the Curse Egg (Explosive rules)."
+  ],
+  [
+   "Horny",
+   "The Horn types (Straight, Curved, Unihorn); the Additional Action lost while the Horns are Bound or at 0 HP.",
+   "Spiral (Double Damage against Cybernetics, Metallic Frame, Armor, Shields, Hardened Body); Soft (Damage Quartered for 250 MM); while Bound, Violate Rolls against Oral Doubled and Evasion Halved."
+  ],
+  [
+   "True Shapeshifter",
+   "Slow and Fast Transformations (Add, Change, Remove; moving Max HP; removing Physical Status Effects).",
+   "HP for Newly Added parts taken from existing ones, a Removed part's HP kept to share out; Morphed Weapons and Shields."
+  ],
+  [
+   "Mana Barrier",
+   "The Barrier, its Specializations and Magic Trait Spell.",
+   "Only Single-Target Spells can be Cast (and its exception for Enhanced Items and Power Armor)."
+  ],
+  [
+   "Polemokinesis",
+   "Combat Spell Tiers, Single-Target / AOE / Omni at Characters, the Casting Modes.",
+   "AOE Spells Targeting Items (only Main Body items)."
+  ],
+  [
+   "Fling",
+   "Smashing an Opponent into a Second Opponent (the Same Major Spell Damage to both); no Elementals; Separate.",
+   "Push & Pull's rules (no Bound / Penetrated / Binding target) and Unseen Hand's augmenting Traits."
+  ],
+  [
+   "Weightless",
+   "Feather Weight doubled, Damage taken ×4, WC quartered, free movement while Threatened or Surrounded.",
+   "Ethereal overriding its effects without Cancelling it (they add up)."
+  ],
+  [
+   "Love Bomb",
+   "Its Spell Damage (PP ÷ the tier divisor + SD).",
+   "No Pure Elemental Status Effects when Imbued and a Guaranteed Corrupted Elemental Status Effect."
+  ],
+  [
+   "Don’t Feel A Thing",
+   "Sensitivity HP Damage and Mana Loss held back, Pleasure still gained, all applied at once after 20 Sensitivity Rolls.",
+   "The held damage applied when it ends any other way; Additional Effects held back too."
+  ],
+  [
+   "Ego Swap",
+   "The players swap sheets (an effect note).",
+   "Its header (Sustained, an Equipped Soul Fragment, only with Anima); Animakinesis Traits staying with the Original Soul in its new body."
+  ],
+  [
+   "Material Alteration",
+   "The Material and its effects (Material Means); it reverts at the End of Battle.",
+   "Keeping the Changed Form if the Owner desires it."
+  ],
+  [
+   "Relentless",
+   "+5 per consecutive Offensive Roll at the same body part (+10 with Dedicated Warrior).",
+   "An Attack, Lewd or Violate changed into a Curse Roll keeping the Bonus, left out of the Curse Strength."
   ]
  ],
  "boosts": [

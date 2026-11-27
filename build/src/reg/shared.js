@@ -293,6 +293,8 @@ const PART_ACTS = [
 ];
 function partActWarn(st, part, type) {
   if (!part || !type || ["EVA", "STR", "RES", "SEN"].includes(type) || /^Item:/.test(part)) return "";
+  // Headless: unable to use Oral Rolls (nothing is done with a Mouth or Tongue they don't have)
+  if (/^(Mouth|Tongue|Long Tongue)/.test(part) && hasName(st, "Headless")) return "Headless: no Oral Rolls (no Mouth)";
   const sr = type.startsWith("SR:") ? SR[type.slice(3)] : null; // a Special by the roll it makes
   const k = type.startsWith("SPELL") || type.startsWith("TSPELL") || (sr && sr.spell) ? "SPELL" : sr ? srKey(sr) : type;
   const row = PART_ACTS.find(([re]) => re.test(part));

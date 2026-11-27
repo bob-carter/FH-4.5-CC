@@ -1844,7 +1844,8 @@ Object.assign(ACT, {
             " ≥ " +
             str +
             ": removed (no AP needed)" +
-            peOff(ST, r) +
+            // applied.escGone: always Destroyed by a Successful Escape (Hardening Glue), not left on the ground
+            (((REGS[e.n] || {}).applied || {}).escGone ? " · destroyed" : peOff(ST, r)) +
             (ST.bound[r.part] ? ". Untick Bound on " + r.part + " if nothing else holds it" : "")
         );
       } else {

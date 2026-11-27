@@ -1120,12 +1120,21 @@ function doCombatRoll() {
       staticNote = (staticNote ? staticNote + "; " : "") + fn;
     }
   }
+  // Audacious: the d2 doubles (1) or zeroes (2) the chosen one, the Roll Result here or the Damage Dealt (aud, applied after
+  // every other damage multiplier below)
   let aud = 1;
   if (ST.cur.audacious) {
-    const r2 = rnd(2);
-    aud = r2 === 1 ? 2 : 0;
-    total = aud ? total * 2 : 0;
-    staticNote = (staticNote ? staticNote + "; " : "") + "Audacious d2 = " + r2 + (aud ? ": ×2" : ": 0");
+    const r2 = rnd(2),
+      onDmg = ST.cur.audacious === "dmg";
+    const x = r2 === 1 ? 2 : 0;
+    if (onDmg) aud = x;
+    else total = x ? total * 2 : 0;
+    staticNote =
+      (staticNote ? staticNote + "; " : "") +
+      "Audacious d2 = " +
+      r2 +
+      (x ? ": ×2" : ": 0") +
+      (onDmg ? " (Damage)" : " (Roll)");
     delete ST.cur.audacious;
   }
   // Disoriented: the total the higher of the two rolls would have made (both failing: 5 True Damage to one of their own parts)
@@ -1285,10 +1294,6 @@ function doCombatRoll() {
       extra.push("Assassin ×" + ax);
       R.assassin = false;
     }
-    if (aud !== 1) {
-      dmg *= aud;
-      extra.push("Audacious " + (aud ? "×2" : "→ 0"));
-    }
     {
       const ex = elemDmgX(ST, imb);
       if (ex.x !== 1) {
@@ -1326,7 +1331,6 @@ function doCombatRoll() {
       outDmg *= regRule(ST, "dwUpgrades") ? 3 : 2;
       R.assassin = false;
     }
-    if (aud !== 1) outDmg *= aud;
     {
       const ex = elemDmgX(ST, imb);
       if (ex.x !== 1) {
@@ -1340,6 +1344,10 @@ function doCombatRoll() {
   if (cmb > 1 && key === "ATT" && outDmg) {
     outDmg *= cmb;
     dmgTxt += " · Combined ×" + cmb + ": " + outDmg + " damage (each Action added together)";
+  }
+  if (aud !== 1 && outDmg) {
+    outDmg *= aud;
+    dmgTxt += " · Audacious (applied last) " + (aud ? "×2" : "→ 0") + ": " + outDmg + " damage";
   }
   if (sr && sr.cost && sr.cost.SP) {
     ST.cur.sp = Math.max(0, ST.cur.sp - sr.cost.SP);

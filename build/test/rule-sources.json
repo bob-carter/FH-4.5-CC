@@ -1054,6 +1054,10 @@
   {
    "b": "Physical",
    "q": "AP Spent x 20 = Virus HP"
+  },
+  {
+   "b": "Physical",
+   "q": "Due to these factors, All Viruses need HP in order to survive. How much HP they have is Determined by the Amount of AP spent to create them."
   }
  ],
  "v553.sloth": [
@@ -15993,6 +15997,10 @@
   {
    "b": "Body",
    "q": "Huge, bulbous Tentacle with transparent round sacks and suction cup-like head."
+  },
+  {
+   "b": "Body",
+   "q": "All Mana Loss from Lactating is Tripled."
   }
  ],
  "cc2.idolLove": [
@@ -16111,6 +16119,10 @@
   {
    "b": "Body",
    "q": "Incapable of Ejaculation."
+  },
+  {
+   "b": "Body",
+   "q": "A Tentacle in the shape of a flower bud. Inside is multiple tiny dexterous Tentacles, capable of Immediately Targeting Nipples and Clits. … Incapable of Ejaculation."
   }
  ],
  "cc3.utilityMage": [
@@ -17621,6 +17633,10 @@
   {
    "r": "The smothered Opponent's Non-Erotic Sensitivity Roll comes at the end of their turn, as written.",
    "d": "2026-11-24"
+  },
+  {
+   "b": "Body",
+   "q": "Using her squishy marshmallows, she can bury her Near Opponent's Head into her Breast with a Grapple Roll. This will Disable Evasion for both herself and her smothered Opponent. Additionally, the Opponent is forced to make a Non-Erotic Sensitivity Roll at the End of Their Every Turn."
   }
  ],
  "cc5.hiddenComp": [
@@ -20645,6 +20661,10 @@
   {
    "b": "Body",
    "q": "+500 Mana | +6 | x6"
+  },
+  {
+   "b": "Body",
+   "q": "Her Breasts have the capability to store far more Mana than Breasts typical of its size. The more full to bursting they are with Mana, the higher her Breast Sensitivity. Additionally, if she is forced to Lactate and is Milked, the Amount of Milk Jugs leaked out and Mana Lost from it will be Increased."
   }
  ],
  "cc9.tables": [
@@ -33304,6 +33324,10 @@
   {
    "b": "Physical",
    "q": "All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice. The SP Cost is directly Equivalent to the Amount of Mana that would have been spent."
+  },
+  {
+   "b": "Physical",
+   "q": "Channel the power of awesomeness. Instead of using Mana, the Character can substitute the Cost for Anything that requires Mana from their SP."
   }
  ],
  "s43.tentPoly": [
@@ -34617,6 +34641,10 @@
   {
    "b": "Physical",
    "q": "Every 1 Point Over WC = +2 Extra Physical Damage"
+  },
+  {
+   "b": "Physical",
+   "q": "Turn that extra Weight into something useful. Every point of Weight over their WC limit will give Extra Physical Damage Bonus."
   }
  ],
  "s47.squeeze": [
@@ -37090,6 +37118,400 @@
   {
    "b": "Magic",
    "q": "Can have its effects overridden by Flight. This will not Cancel the Spell."
+  },
+  {
+   "b": "Magic",
+   "q": "Casting Flight on anybody or anything under the influence of Levitation will override its effects, but not Cancel the Spell itself."
+  }
+ ],
+ "v54.lostCrowdMove": [
+  {
+   "b": "Body",
+   "q": "Changing their Position while Surrounded is quite easy thanks to their smaller stature. Sadly, they have a tendency to get overlooked by their own Allies during Battle when they have the number advantage, negating any Bonuses received when they Outnumber the Opponent."
+  }
+ ],
+ "v54.offHeadMove": [
+  {
+   "b": "Body",
+   "q": "Their ability to move about is surprisingly good. They can Physically Change Position with no issues or magical assistance."
+  }
+ ],
+ "v54.mgRest": [
+  {
+   "b": "Soul",
+   "q": "- Can only Transform into a Magical Girl during a Successful Short Rest or Long Rest."
+  }
+ ],
+ "v54.genSplit": [
+  {
+   "b": "Curses",
+   "q": "Can bequest Two Blessings at Once for the Cost of One. This will split the Blessing Strength in Half between them."
+  }
+ ],
+ "v54.simpleMastery": [
+  {
+   "b": "Items",
+   "q": "- Item Mastery"
+  }
+ ],
+ "v54.pasties": [
+  {
+   "b": "Items",
+   "q": "- Right Nipple Pasty : Intact / Destroyed"
+  },
+  {
+   "b": "Items",
+   "q": "- Left Nipple Pasty : Intact / Destroyed"
+  }
+ ],
+ "v54.miracleOwn": [
+  {
+   "b": "Items",
+   "q": "If the Character has the Same Blessing upon them as the Miracle Item, the Blessing Strength possessed by the Character will take precedence."
+  }
+ ],
+ "v54.koinosTypes": [
+  {
+   "b": "Items",
+   "q": "There are Three Different Types of Koinos Kosmos Tsukumogami; Mastery, Endow and Gift."
+  }
+ ],
+ "v54.cross": [
+  {
+   "b": "Items",
+   "q": "Additionally, the Cross can banish anything Summoned with Otherworldly Entity, prematurely Dismissing it, and provide Immunity to the Authority of Any Demon Summoned with a Seal of Ars Goetia by simply being on their person."
+  }
+ ],
+ "v54.dildoGag": [
+  {
+   "b": "Items",
+   "q": "Obstructs the mouth with a phallic object. Once it has reached Penetration: Stage 5, the Opponent will need to make a Successful Escape Roll against its Roll Strength to remove it."
+  }
+ ],
+ "v54.tape": [
+  {
+   "b": "Items",
+   "q": "Taping a Toggled On Vibrator will make it so their Effect is Automatically Activated Once per Turn until Removed."
+  }
+ ],
+ "v54.glue": [
+  {
+   "b": "Items",
+   "q": "Hardening Glue is always Destroyed upon a Successful Escape Roll."
+  }
+ ],
+ "v54.enhPushPull": [
+  {
+   "b": "Items",
+   "q": "- An Enhanced Item with Push & Pull can be used without the need for Unseen Hand as it can be used independent of its prerequisite."
+  }
+ ],
+ "v54.endurance": [
+  {
+   "b": "Body",
+   "q": "They are built to last. The stronger the Character is, the more Damage they can shrug off. A Positive Modifier based on their Base Physical Damage can be either added to their HP or allow them to Negate Damage with a Dice Roll. Only one can be chosen. This is the Formula for both:"
+  }
+ ],
+ "v54.lostCrowd": [
+  {
+   "b": "Body",
+   "q": "Changing their Position while Surrounded is quite easy thanks to their smaller stature. Sadly, they have a tendency to get overlooked by their own Allies during Battle when they have the number advantage, negating any Bonuses received when they Outnumber the Opponent."
+  }
+ ],
+ "v54.intimLost": [
+  {
+   "b": "Body",
+   "q": "Opponents will lose these Bonuses if they are Successfully Targeted with Any Offensive Roll."
+  }
+ ],
+ "v54.audacious": [
+  {
+   "b": "Body",
+   "q": "Risk it all. Can double Any Roll Result or Damage Dealt with a 2 Sided Dice. If the Character Rolls a 1, the chosen Roll or Damage is Doubled. The multiplier from Audacious is always applied last. A Roll of 2, however, will drop it to Zero regardless of Modifiers."
+  }
+ ],
+ "v54.afro": [
+  {
+   "b": "Body",
+   "q": "Puffy. Harder to Grapple than long, flowing Hair, but less adept at retaining Mana."
+  }
+ ],
+ "v54.beaming": [
+  {
+   "b": "Body",
+   "q": "The BPD of the Character is not applied to the EPD of the Beam."
+  }
+ ],
+ "v54.femSymbol": [
+  {
+   "b": "Body",
+   "q": "While this is a powerful ability if used correctly, it holds a major weakness. If she is forced to Orgasm (Sensitivity Roll of 56 or Higher) against her will, the power within her will go berserk and cause the Mana within her to go out of control. All Bonuses gained are Lost and her Dice Size for Attack, Evasion, Grapple, Escape, and Struggle will drop to 10."
+  }
+ ],
+ "v54.clench": [
+  {
+   "b": "Body",
+   "q": "No cumming. They can Delay the Ejaculation of their Opponent while they are inside their Ass using their powerful muscles."
+  }
+ ],
+ "v54.kingNear": [
+  {
+   "b": "Body",
+   "q": "Their Cock demands worship. All Near Opponents will feel compelled to lick and suck their Cock as long as it is Exposed. Before Every Action Targeted at them, the Opponent must make a Resistance Roll of 50 Or Greater. A Failed Roll will force them to make Oral Lewd or Violate Rolls against their Cock."
+  }
+ ],
+ "v54.whiteProj": [
+  {
+   "b": "Body",
+   "q": "Can Target Near, Far, & Distant Opponents. Cannot be used during Penetration. Is not affected by Refractory Period."
+  }
+ ],
+ "v54.slippery": [
+  {
+   "b": "Body",
+   "q": "Super Slippery Nothing can keep hold of them for too long. Escape Rolls for freeing Bound Body Parts are Doubled."
+  }
+ ],
+ "v54.legless": [
+  {
+   "b": "Body",
+   "q": "They lack any Lower Limbs and Feet. This makes performing Certain Actions that would typically involve the use of Legs much harder unless they are under the influence of Levitation or Airborne."
+  }
+ ],
+ "v54.headless": [
+  {
+   "b": "Body",
+   "q": "- Oral Rolls"
+  }
+ ],
+ "v54.lnwDW": [
+  {
+   "b": "Soul",
+   "q": "Leave No Witnesses | Invisibility and Stealth retained if Main Body HP is depleted to Zero in Two Attacks."
+  }
+ ],
+ "v54.magicNull": [
+  {
+   "b": "Soul",
+   "q": "Does not give immunity to Energy Blast, Unseen Hand (Attack Only), or Anima. Incompatible with the following:"
+  }
+ ],
+ "v54.mundane": [
+  {
+   "b": "Soul",
+   "q": "Incompatible with Extra Extraordinary. Bonuses gained are not affected by Contrarian or Double Down."
+  }
+ ],
+ "v54.carnal": [
+  {
+   "b": "Soul",
+   "q": "- Lewd and Violate Rolls will use a 100 Sided Dice."
+  }
+ ],
+ "v54.earlySac": [
+  {
+   "b": "Soul",
+   "q": "The Character can choose to use Sacrifice Exchange before the game begins. Only One Exchange can be chosen."
+  }
+ ],
+ "v54.corrupted": [
+  {
+   "b": "Magic",
+   "q": "Corrupted Elementals can be Imbued into Lewd, Violate, and Curse Rolls. These Rolls can be done as a Combat Spell or Physical Action. Although Imbued Corrupted Elemental Rolls do not inflict Damage, they do use the Damage Potential for their effects. The Damage Potential does not include Damage Bonuses or Penalties from interactions with the Target. For Spells, the Damage Potential is Determined by the Spell Tier it is Cast at in addition to anything that boosts or lowers Spell Damage. They can be Cast as either a Single-Target, AOE, or Omni and take advantage of Spell Modes. For Physical, the Damage Potential is Determined by their Base Physical Damage and anything that modifies it. This does not include Extra Physical Damage."
+  }
+ ],
+ "v54.fulgurArmor": [
+  {
+   "b": "Magic",
+   "q": "Can Damage both Armor Piece CD and Character HP simultaneously."
+  }
+ ],
+ "v54.runeTrap": [
+  {
+   "b": "Magic",
+   "q": "- A Near Opponent moves away from their Position."
+  }
+ ],
+ "v54.selective": [
+  {
+   "b": "Magic",
+   "q": "Characters can direct Non-Damaging Omni Spells to exclusively Target only Opponents or Allies for an Additional 1 AP Cost."
+  }
+ ],
+ "v54.denseMix": [
+  {
+   "b": "Magic",
+   "q": "Combine the effects of Rapid or Power with Dense."
+  }
+ ],
+ "v54.separate": [
+  {
+   "b": "Magic",
+   "q": "Allows a Character to free themselves or another Bound/Penetrated Character from an Opponent with Fling."
+  }
+ ],
+ "v54.jinx": [
+  {
+   "b": "Magic",
+   "q": "Ensure the odds are not in the Opponent's favor. The Character can increase the Chance of Any Offensive, Evasion, Escape, Struggle, Resistance, Mana Barrier, Chastity Barrier, and Shield Roll Automatically Failing. This Chance is Determined by the Spell Tier Jinx is Cast."
+  }
+ ],
+ "v54.puppetry": [
+  {
+   "b": "Magic",
+   "q": "Extra Body Parts being Added or Removed will not gain or lose the Shadow Any Roll Modifiers or Extra Effects associated with Certain Body Parts. Only the Base Usage for a Body Part will be accounted for."
+  }
+ ],
+ "v54.hypnotic": [
+  {
+   "b": "Magic",
+   "q": "Cannot be Activated if the Character’s Mouth is being Penetrated. Can only be used Once per Turn."
+  }
+ ],
+ "v54.heartthrob": [
+  {
+   "b": "Magic",
+   "q": "A strange pressure emanates from them, causing all Near Opponents to feel entranced by their presence. Before Every Action Targeted at them, the Opponent must make a Resistance Roll of 50 Or Greater. A Failed Roll will force the Opponent to waste their Action without doing anything."
+  }
+ ],
+ "v54.bodySac": [
+  {
+   "b": "Magic",
+   "q": "The Character can strengthen themselves with their own Life Force, increasing the Damage of One Attack in exchange for Damaging Themselves. The HP spent can be taken from Any Body Part. This is the formula:"
+  }
+ ],
+ "v54.cleanseSab": [
+  {
+   "b": "Magic",
+   "q": "- Sabnock: Strange Illness"
+  }
+ ],
+ "v54.itemShift": [
+  {
+   "b": "Magic",
+   "q": "Items revert back to their Original Form at the End of Battle. Does not affect Tool Conversion: Sentient Sex Doll, Consumables, or Items being worn by a Character."
+  }
+ ],
+ "v54.trickRiding": [
+  {
+   "b": "Physical",
+   "q": "Their skill in riding is phenomenal. Characters riding on those who have ‘Carry!’ or a Bridled Equipped gain +10 in Lewd and Grapple. Their skill is so great that they can make Lewd Rolls without the need for Additional Traits."
+  }
+ ],
+ "v54.protector": [
+  {
+   "b": "Physical",
+   "q": "Protector cannot be used to help Allies against Opponents who are currently Physically Grappling and/or Penetrating them."
+  }
+ ],
+ "v54.coward": [
+  {
+   "b": "Physical",
+   "q": "Will use Any Ally Near Them to protect themselves from Offensive Rolls. All Damage received will be directed to the Main Body of the Ally they choose to hide behind."
+  }
+ ],
+ "v54.hostage": [
+  {
+   "b": "Physical",
+   "q": "There is no such thing as honor to this Character. If they manage to Disable the Offensive Rolls of an Opponent, they can use them as a means to protect themselves. All Offensive Rolls against their Main Body are Quartered (Rounded Down) and All Missed Offensive Rolls will instead Target the Main Body of the Hostage."
+  }
+ ],
+ "v54.aphroOral": [
+  {
+   "b": "Physical",
+   "q": "Any exposure to Aphrodisiac Breath will allow All Lewd and Violate Rolls to force the Opponent to make Oral Sensitivity Rolls for the Remainder of the Battle."
+  }
+ ],
+ "v54.mouthPurson": [
+  {
+   "b": "Physical",
+   "q": "- Purson: Enochian"
+  }
+ ],
+ "v54.natLube": [
+  {
+   "b": "Physical",
+   "q": "Using their own bodily fluids, they can give any Pacification Equipment initiated by Violate Rolls a +10 to the Roll for the remainder of the Battle. Can be Stacked up to Three Times."
+  }
+ ],
+ "v54.techRange": [
+  {
+   "b": "Physical",
+   "q": "All Tech Savvy Traits can be used on Near, Far, and Distant Characters or Items."
+  }
+ ],
+ "v54.companion": [
+  {
+   "b": "Physical",
+   "q": "Cannot be used simultaneously with Polymorphic or Multipartite."
+  }
+ ],
+ "v54.restHandouts": [
+  {
+   "b": "Physical",
+   "q": "You never know when your next meal could be. The Character can whip up Any Number of Consumables and pass them out to their Allies whenever they have a Long Rest."
+  },
+  {
+   "b": "Physical",
+   "q": "Always keep your first aid kit stocked. The Character can get their hands on Any Number of Medical Supplies and pass them out to their Allies whenever they have a Long Rest."
+  },
+  {
+   "b": "Physical",
+   "q": "Don’t let your ammo box run out. The Character can secure Any Number of Ammo and pass them out to their Allies whenever they have a Long Rest."
+  }
+ ],
+ "v54.blessDrop": [
+  {
+   "b": "Curses",
+   "q": "It is not wise to solely depend on the Chaste Blessing for protection. Each Failed Resistance Roll against a Curse Roll will Temporarily Reduce the Blessing Strength by -10. Zero is the Minimal it can drop and once it does, the Blessing Effect it provides will be Disabled."
+  }
+ ],
+ "v54.blissful": [
+  {
+   "b": "Curses",
+   "q": "Lost Blessing Strength can be Restored with a Successful Short Rest. The Amount Restored is about Half (Rounded Down) the Original Strength of the Chaste Blessing."
+  }
+ ],
+ "v54.refinedGold": [
+  {
+   "b": "Curses",
+   "q": "Perfect Miasma Control | Disable One Curse Trait on a Near Character for 1 AP. Lasts 2 Turns."
+  }
+ ],
+ "v54.adrenaline": [
+  {
+   "b": "Curses",
+   "q": "You have one chance to push through and turn around this impossible situation. While Faith is Active, you can push yourself to the absolute limit to gain a massive boost. For 2 Turns, they will gain the following:"
+  }
+ ],
+ "v54.receptacle": [
+  {
+   "b": "Curses",
+   "q": "Double All Penalties."
+  }
+ ],
+ "v54.twiceBlight": [
+  {
+   "b": "Curses",
+   "q": "Can afflict a Second Curse to an Opponent."
+  }
+ ],
+ "v54.clingy": [
+  {
+   "b": "Curses",
+   "q": "Curses manifested by the Character can deeply stain the Soul. Opponents will need to make Two Simultaneous Successful Resistances Rolls to prevent Curses enhanced with this Trait from Activating."
+  }
+ ],
+ "v54.infection": [
+  {
+   "b": "Curses",
+   "q": "Will Only Activate Once per New Curse."
+  }
+ ],
+ "v54.delayed": [
+  {
+   "b": "Curses",
+   "q": "Whenever a Character Triggers the Forced Activation Effect of a Curse, they can choose to have it Active on Any Future Turn of their Opponent."
   }
  ]
 }

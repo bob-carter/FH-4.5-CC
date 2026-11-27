@@ -298,6 +298,12 @@ function manaAdj(c, spell) {
 // AP for an action: Spells 1 / AOE 2 / Omni 4 (Boom Expert 1, Omni-Directional 3), Whirlwind Dance 2; Motionless Casting / Incantation 0; Showboasting −1
 function apCostOf(spell, ts) {
   let w = rollMode() === "whirl" ? (regRule(ST, "dwUpgrades") ? 1 : 2) : 1; // Whirlwind Dance: 2 AP (Dedicated Warrior: 1)
+  if (spell || ts) {
+    const tp = ts ? tsType(ts) : ST.roll.spType || "Single";
+    if (tp === "AOE") w = regRule(ST, "boomExpert") ? 1 : 2;
+    if (tp === "Omni") w = regRule(ST, "omniDirectional") ? (regBoost(ST, "omniCheap") ? 2 : 3) : 4;
+  }
+  // Selective Casting: an Omni Magic Trait Spell aimed at only Opponents or only Allies costs 1 AP more (after the Omni cost)
   if (
     ts &&
     !ts.key &&
@@ -307,13 +313,8 @@ function apCostOf(spell, ts) {
     !regBoost(ST, "selectiveFree")
   )
     w++;
-  if (fxFlag(ST, "apX")) w *= 2;
-  if (spell || ts) {
-    const tp = ts ? tsType(ts) : ST.roll.spType || "Single";
-    if (tp === "AOE") w = regRule(ST, "boomExpert") ? 1 : 2;
-    if (tp === "Omni") w = regRule(ST, "omniDirectional") ? (regBoost(ST, "omniCheap") ? 2 : 3) : 4;
-    if (ST.cur.motionless || ST.cur.incant) w = 0;
-  }
+  if (fxFlag(ST, "apX")) w *= 2; // every AP cost doubled (Cracked), AOE / Omni included
+  if ((spell || ts) && (ST.cur.motionless || ST.cur.incant)) w = 0;
   if (ST.cur.discount) {
     w = Math.max(0, w - ST.cur.discount);
   }

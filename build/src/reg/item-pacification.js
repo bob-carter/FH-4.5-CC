@@ -501,8 +501,9 @@ REG("Hardening Glue", {
       return " · Hardening Glue missed: destroyed";
     }
   },
-  // placed on a limb it binds it and hardens to OD 30 (an Escape removes it, Restraints are destroyed then)
+  // placed on a limb it binds it and hardens to OD 30; a Successful Escape always Destroys it (escGone: not dropped)
   applied: {
+    escGone: 1,
     placed(w, r) {
       r.od = 30;
       r.odMax = 30;

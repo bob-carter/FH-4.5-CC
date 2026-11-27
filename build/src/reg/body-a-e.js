@@ -247,12 +247,29 @@ REG("Attractive Privilege", {
     return x * 2;
   }
 });
+// Audacious: the Roll Result or the Damage Dealt of the next combat roll (the player picks one), a d2 applied last: 1 = ×2, 2 = 0
 REG("Audacious", {
   ability: {
     toggle: () => !!ST.cur.audacious,
-    use: () => {
-      ST.cur.audacious = !ST.cur.audacious;
-      return ST.cur.audacious ? "Next combat roll: d2 after modifiers (1 = ×2, 2 = 0)" : "Audacious cancelled";
+    ui: () =>
+      ST.cur.audacious
+        ? ""
+        : sel(
+            "",
+            [
+              ["roll", "the Roll Result"],
+              ["dmg", "the Damage Dealt"]
+            ],
+            "roll",
+            'class="abil-in" data-in="w" style="width:auto" aria-label="Audacious on"'
+          ),
+    use: i => {
+      ST.cur.audacious = ST.cur.audacious ? false : (i && i.w) === "dmg" ? "dmg" : "roll";
+      return ST.cur.audacious
+        ? "Next combat roll: d2 on " +
+            (ST.cur.audacious === "dmg" ? "its Damage" : "its Roll Result") +
+            ", applied last (1 = ×2, 2 = 0)"
+        : "Audacious cancelled";
     }
   }
 });

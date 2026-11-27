@@ -327,6 +327,7 @@ REG("On Your Knees for Your King", {
         const exP = !(computeFor(t).cov.parts.Genitalia || {}).covered;
         if (
           exP &&
+          rangeBetween(st, t) === "Near" && // All Near Opponents
           hasName(t, "On Your Knees for Your King") &&
           (t.id.genitals === "Cock" || t.id.genitals === "Both") &&
           key !== "LEW" &&
@@ -337,7 +338,7 @@ REG("On Your Knees for Your King", {
               "On Your Knees: failed Resistance — must Lewd or Violate " +
               tabName(t) +
               "'s " +
-              (t.id.genitals === "Cock" ? "Cock (Oral)" : "Pussy") +
+              "Cock (Oral)" +
               " instead"
             );
         }
@@ -356,6 +357,7 @@ REG("On Your Knees For Your Queen", {
         const exP = !(computeFor(t).cov.parts.Genitalia || {}).covered;
         if (
           exP &&
+          rangeBetween(st, t) === "Near" && // All Near Opponents
           hasName(t, "On Your Knees For Your Queen") &&
           (t.id.genitals === "Pussy" || t.id.genitals === "Both") &&
           key !== "LEW" &&

@@ -386,6 +386,7 @@ const REG_SLOTS = new Set(
     "vAutoWhy",
     "commit",
     "immune",
+    "carriedImmune",
     "aura",
     "always",
     "onSpecial",
@@ -460,7 +461,8 @@ function REG(name, rec) {
         Object.keys(rec[g] || {})
           .filter(
             s =>
-              !REG_HOOKS.includes(s) && !(g === "applied" && ["placed", "removed", "escapeFail", "escNeed"].includes(s))
+              !REG_HOOKS.includes(s) &&
+              !(g === "applied" && ["placed", "removed", "escapeFail", "escNeed", "escGone"].includes(s))
           )
           .map(s => g + "." + s)
       )
@@ -900,6 +902,12 @@ function immuneTo(st, n) {
   for (const e of fxList(st))
     if (Array.isArray(e.immune) && (e.immune.includes(n) || e.immune.includes(b))) return e.name;
   const e = E.find(x => x.n === b && x.b !== "Item");
+  // an Item whose immunity needs it only on their person (carried, not dropped or stored: the Cross): its carriedImmune test
+  for (const o of st.items || []) {
+    const R = !o.dropped && !o.stored && BYKEY[o.key] && REGS[BYKEY[o.key].n];
+    if (R && typeof R.carriedImmune === "function" && regSafe(R, "carriedImmune", () => R.carriedImmune(st, o, n, b)))
+      return R.name;
+  }
   for (const [o, , R] of regOwned(st))
     if (typeof R.immuneTest === "function" && regSafe(R, "immuneTest", () => R.immuneTest(st, o, n, b, e)))
       return R.name;

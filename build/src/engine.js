@@ -2010,7 +2010,8 @@ function computeDice(st, C, F, S) {
     ["ATT", "EVA", "GRA", "ESC", "STR"].forEach(r => (D[r] = 10));
     why.berserk = "Berserk: d10";
   }
-  if (F.evaDice) {
+  // Legless: Evasion on a d10 unless Airborne or under Levitation (its liftRetry flag; Flight's too)
+  if (F.evaDice && !st.status.some(s => s.name === "Airborne") && !fxFlag(st, "liftRetry")) {
     D.EVA = F.evaDice;
     why.leg = "Legless: Evasion d10";
   }

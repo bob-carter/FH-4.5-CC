@@ -419,8 +419,9 @@ REG("Fuzzy Fluff", {
 // Legless: moving costs double AP unless Airborne (Levitation counts through Airborne)
 REG("Legless", {
   order: 30,
+  // the AP Cost of Physically Changing Position Doubled, unless Airborne or under Levitation (liftRetry)
   moveCost(st, o, c) {
-    return grounded(st) ? c * 2 : c;
+    return grounded(st) && !fxFlag(st, "liftRetry") ? c * 2 : c;
   }
 });
 // Rooted: once Entrenched (its toggle), nobody can move them, themselves included

@@ -525,7 +525,8 @@ REG("Cross", {
       return out.length ? out.join(" · ") : "nobody Near is affected";
     }
   },
-  immuneTest(st, o, n) {
+  // "by simply being on their person": carried counts, equipped or not (core.js immuneTo reads carriedImmune)
+  carriedImmune(st, o, n) {
     return /^Seal: |Authority/.test(n);
   }
 });
