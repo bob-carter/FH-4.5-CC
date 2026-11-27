@@ -1754,11 +1754,13 @@ const ENC_ACT = {
       commit();
       return;
     }
+    // light and explosions disperse a Void or a Shadow (reg/magic-r-y.js darkHit)
+    const dark = typeof darkHit === "function" ? darkHit(ST, p) : "";
     // a Trait Spell sent as a roll whose landing its record handles (p.landBy → spellLand: Revive / Slow Heal against Undead)
     {
       const LR = p.landBy && REGS[p.landBy];
       if (LR && typeof LR.spellLand === "function") {
-        msg = regSafe(LR, "spellLand", () => LR.spellLand(p, tabOf(p.fromId))) || "";
+        msg = (regSafe(LR, "spellLand", () => LR.spellLand(p, tabOf(p.fromId))) || "") + dark;
         log("Accepted " + p.from + "'s " + p.label + " (" + p.total + ")", msg);
         tellAttacker(p, "Accepted: " + msg);
         commit();
@@ -2128,7 +2130,7 @@ const ENC_ACT = {
       C = compute(ST);
       if (defeatedNow(ST)) msg += corrEvent(tabOf(p.fromId), 4, "defeated " + tabName(ST) + " via rape");
     } // Corruption in play
-    msg += onLanded(p, p._dealt | 0);
+    msg += dark + onLanded(p, p._dealt | 0);
     {
       const A3 = tabOf(p.fromId);
       if (

@@ -244,12 +244,24 @@ REG("Apothecary", {
 });
 // Apparition: no Body (data: Body Characteristics, Physical Traits, Mana, BPD, WC off); purely Physical actions (Attack, Grapple,
 // Lewd, Violate without an Elemental imbue) pass through them both ways until they are Made Physical (its toggle); the
-// immunities below. Left as rule text: shared HP, no healing, Items, Anima-only Spells
+// immunities below; "Can only Cast Anima Imbued Spells"; "Cannot carry Any Items except Soul Fragments or Apparition Tsukumogami";
+// Made Physical by Contact with Milk or Semen, or Any Anima Imbued Physical Action or Spell (for the Remainder of the Battle).
+// Still open (the partial table): shared HP, no healing
 const APP_PHYS = ["ATT", "GRA", "LEW", "VIO"];
 const appGhost = t => {
   const o = recOf(t, "Apparition");
   return !!o && !(o.c || {})["Made Physical (Milk / Semen / Anima / light)"];
 };
+const APP_MP = "Made Physical (Milk / Semen / Anima / light)";
+const appMakePhys = (st, o, why) => {
+  if (!o || (o.c || {})[APP_MP]) return;
+  (o.c = o.c || {})[APP_MP] = true;
+  return "Apparition: Made Physical (" + why + ") for the Remainder of the Battle";
+};
+// an Item an Apparition may carry: a Soul Fragment, or one with the Apparition Tsukumogami
+const appItemOK = o =>
+  /Soul Fragment/.test(itemName(o)) ||
+  (typeof tsukuSouls === "function" && tsukuSouls(o).some(s => s.n === "Apparition"));
 const physRoll = st => {
   const t = st.roll.type || "";
   return APP_PHYS.includes(t) && !(curSR() && curSR().spell) && !activeImbues(t).length;
@@ -267,6 +279,25 @@ REG("Apparition", {
   block(st, o) {
     if (appGhost(st) && physRoll(st))
       return ["Apparition", "Purely Physical actions pass through the mortal plane (not Made Physical)"];
+    if (rollIsSpell() && !st.cur.anima) return ["Apparition", "Can only Cast Anima Imbued Spells"];
+  },
+  equipDeny(st, o, x) {
+    if (!appItemOK(x)) return "An Apparition can't carry Items except Soul Fragments or Apparition Tsukumogami";
+  },
+  ownWarn(st) {
+    const L = (st.items || []).filter(x => !appItemOK(x));
+    return L.length
+      ? ["Cannot carry Any Items except Soul Fragments or Apparition Tsukumogami (" + L.map(itemName).join(", ") + ")"]
+      : [];
+  },
+  semen(st, o) {
+    return appMakePhys(st, o, "Semen");
+  },
+  milk(st, o) {
+    return appMakePhys(st, o, "Milk");
+  },
+  struck(st, o, A, p) {
+    if (p && p.anima) return appMakePhys(st, o, "an Anima Imbued action");
   },
   always: {
     block(st) {

@@ -240,6 +240,11 @@ REG("Flashlight", {
     cost: { AP: 1 },
     run(st) {
       const out = [];
+      // a Shadow in range is dispersed too (darkDisperse, reg/magic-r-y.js)
+      TABS.filter(t => t !== st && rangeBetween(st, t) !== "Distant" && t.cur && t.cur.shadowAP).forEach(t => {
+        const d = darkDisperse(t, "Flashlight");
+        if (d) out.push(d);
+      });
       TABS.filter(t => rangeBetween(st, t) !== "Distant").forEach(t =>
         fxList(t)
           .filter(x => x.sus && (E.find(e => e.n === x.sus.spell) || {}).g === "Umbrakinesis")

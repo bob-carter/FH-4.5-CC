@@ -38317,5 +38317,89 @@
    "r": "Undead: Incendium: Pure’s Mana drain roll is automatically maxed against Undead; the increased Damage is an error in the sheet (ignored).",
    "d": "2026-11-27"
   }
+ ],
+ "pb8.shadowDisperse": [
+  {
+   "b": "Magic",
+   "q": "It can be dispersed, Canceling the Spell and returning the Shadow to normal. This can be done with the following: … - Explosions"
+  },
+  {
+   "b": "Magic",
+   "q": "It can be dispersed, Canceling the Spell and returning the Shadow to normal. This can be done with the following: … - Incendium: Pure"
+  },
+  {
+   "b": "Magic",
+   "q": "It can be dispersed, Canceling the Spell and returning the Shadow to normal. This can be done with the following: … - Sacratus"
+  },
+  {
+   "b": "Magic",
+   "q": "It can be dispersed, Canceling the Spell and returning the Shadow to normal. This can be done with the following: … - Shinobi No Jutsu: Flashbang | Firecracker"
+  },
+  {
+   "b": "Magic",
+   "q": "It can be dispersed, Canceling the Spell and returning the Shadow to normal. This can be done with the following: … - Flasher"
+  }
+ ],
+ "pb8.shadowNoHP": [
+  {
+   "b": "Magic",
+   "q": "As they are born from nothing, they possess no HP and cannot be harmed by any means. Both Physical Actions and Non-Damaging Spells are able to interact with it. It can be dispersed, Canceling the Spell and returning the Shadow to normal. This can be done with the following:"
+  }
+ ],
+ "pb8.voidDisperse": [
+  {
+   "b": "Magic",
+   "q": "Void can be dispersed, Canceling the Spell and destroying the unnatural darkness. This can be done with the following: … - Explosion"
+  },
+  {
+   "b": "Magic",
+   "q": "Void can be dispersed, Canceling the Spell and destroying the unnatural darkness. This can be done with the following: … - Incendium: Pure"
+  },
+  {
+   "b": "Magic",
+   "q": "Void can be dispersed, Canceling the Spell and destroying the unnatural darkness. This can be done with the following: … - Sacratus"
+  },
+  {
+   "b": "Magic",
+   "q": "Void can be dispersed, Canceling the Spell and destroying the unnatural darkness. This can be done with the following: … - Shinobi No Jutsu: Flashbang"
+  },
+  {
+   "b": "Magic",
+   "q": "Void can be dispersed, Canceling the Spell and destroying the unnatural darkness. This can be done with the following: … - Flasher"
+  }
+ ],
+ "pb8.eggShadow": [
+  {
+   "b": "Magic",
+   "q": "It can be dispersed, Canceling the Spell and returning the Shadow to normal. This can be done with the following: … - Explosions"
+  },
+  {
+   "b": "Magic",
+   "q": "Void can be dispersed, Canceling the Spell and destroying the unnatural darkness. This can be done with the following: … - Explosion"
+  }
+ ],
+ "pb8.appAnima": [
+  {
+   "b": "Soul",
+   "q": "- Cannot carry Any Items except Soul Fragments or Apparition Tsukumogami."
+  },
+  {
+   "b": "Soul",
+   "q": "- Can only Cast Anima Imbued Spells."
+  }
+ ],
+ "pb8.appPhysical": [
+  {
+   "b": "Soul",
+   "q": "there are Four Methods that can be used to forcibly make their bodies Physical; … - Contact with Milk or Semen."
+  },
+  {
+   "b": "Soul",
+   "q": "there are Four Methods that can be used to forcibly make their bodies Physical; … - Any Anima Imbued Physical Action or Spell."
+  },
+  {
+   "b": "Soul",
+   "q": "The above will make them both susceptible to and capable of Physical Actions for the Remainder of the Battle."
+  }
  ]
 }

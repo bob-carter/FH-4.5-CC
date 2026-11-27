@@ -1782,8 +1782,8 @@
   ],
   [
    "Apparition",
-   "No Body (Body Characteristics, Physical Traits, Mana, BPD and WC off); purely Physical actions pass through them both ways until they are Made Physical (a toggle that ends with the Battle); its immunities; Imbuement for 1 AP.",
-   "Shared HP, HP not Restored (reset at the End of Battle), Items limited to Soul Fragments / Apparition Tsukumogami, Anima-only Spells; Made Physical set automatically by Milk / Semen, Anima or light; Incorporeal making them Physical for its duration."
+   "No Body (Body Characteristics, Physical Traits, Mana, BPD and WC off); purely Physical actions pass through them both ways until they are Made Physical (automatically by Milk / Semen or an Anima Imbued action, for the Remainder of the Battle; a toggle for light); its immunities; Imbuement for 1 AP; only Anima Imbued Spells; only Soul Fragments / Apparition Tsukumogami carried.",
+   "Shared HP, HP not Restored (reset at the End of Battle); Made Physical by a Flashlight / Cellphone Light (the toggle); Incorporeal making them Physical for its duration."
   ],
   [
    "Shinobi No Jutsu",
@@ -1992,13 +1992,13 @@
   ],
   [
    "Shadow Puppetry",
-   "A Shadow with AP by Tier and the Caster's Form; dispersed by a Flashlight.",
-   "Always Near, the Caster's Body Parts for Grappling / Penetration, no HP; dispersal by Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker, Flasher."
+   "A Shadow with AP by Tier and the Caster’s Form; it can’t be harmed (no HP); dispersed (the Spell Cancelled) by a Flashlight, Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker and Flasher.",
+   "Always Near; the Caster’s Body Parts for Grappling / Penetration."
   ],
   [
    "Void",
-   "No Targeting in or out, no movement or Evasion; dispersed by a Flashlight.",
-   "Its own stationary Position; dispersal by Explosion, Incendium: Pure, Sacratus, Flashbang, Flasher."
+   "No Targeting in or out, no movement or Evasion; dispersed by a Flashlight, Explosion, Incendium: Pure, Sacratus, Flashbang and Flasher.",
+   "Its own stationary Position (and breaking out of it)."
   ],
   [
    "Ascension",

@@ -28131,17 +28131,9 @@
    "s": "built",
    "where": "entry Apparition (its data / registry record)"
   },
-  "Soul|Apparition|- Cannot carry Any Items except Soul Fragments or Apparition Tsukumogami.": {
-   "s": "gap",
-   "why": "Apparition: left as rule text (its code comment): shared HP across body parts, no healing / reset after battle, the Items limit and Anima-only Spells (Soul read claim by claim, 2026-10-29)"
-  },
   "Soul|Apparition|- Physical Traits are Disabled.": {
    "s": "built",
    "where": "entry Apparition (its data / registry record)"
-  },
-  "Soul|Apparition|- Can only Cast Anima Imbued Spells.": {
-   "s": "gap",
-   "why": "Apparition: left as rule text (its code comment): shared HP across body parts, no healing / reset after battle, the Items limit and Anima-only Spells (Soul read claim by claim, 2026-10-29)"
   },
   "Soul|Apparition|- HP cannot be Restored. Does Reset at the End of Battle.": {
    "s": "gap",
@@ -37577,33 +37569,9 @@
    "s": "built",
    "where": "entry Shadow Puppetry (its data / registry record)"
   },
-  "Magic|Shadow Puppetry|As they are born from nothing, they possess no HP and cannot be harmed by any means. Both Physical A": {
-   "s": "gap",
-   "why": "Shadow Puppetry: the Shadow's own rules (always Near, the Caster's Body Parts for Grappling and Penetration, no HP, unharmable) aren't built (a plain sheet with the Form Characteristics) (claim check v35)"
-  },
   "Magic|Shadow Puppetry|- Flashlight": {
    "s": "built",
    "where": "entry Shadow Puppetry (its data / registry record)"
-  },
-  "Magic|Shadow Puppetry|- Explosions": {
-   "s": "gap",
-   "why": "Shadow Puppetry: dispersal by Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker and Flasher isn't built (only the Flashlight) (claim check v35)"
-  },
-  "Magic|Shadow Puppetry|- Incendium: Pure": {
-   "s": "gap",
-   "why": "Shadow Puppetry: dispersal by Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker and Flasher isn't built (only the Flashlight) (claim check v35)"
-  },
-  "Magic|Shadow Puppetry|- Sacratus": {
-   "s": "gap",
-   "why": "Shadow Puppetry: dispersal by Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker and Flasher isn't built (only the Flashlight) (claim check v35)"
-  },
-  "Magic|Shadow Puppetry|- Shinobi No Jutsu: Flashbang | Firecracker": {
-   "s": "gap",
-   "why": "Shadow Puppetry: dispersal by Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker and Flasher isn't built (only the Flashlight) (claim check v35)"
-  },
-  "Magic|Shadow Puppetry|- Flasher": {
-   "s": "gap",
-   "why": "Shadow Puppetry: dispersal by Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker and Flasher isn't built (only the Flashlight) (claim check v35)"
   },
   "Magic|Independence|Passive | Requires Shadow Puppetry.": {
    "s": "built",
@@ -37700,26 +37668,6 @@
   "Magic|Void|- Flashlight": {
    "s": "built",
    "where": "entry Void (its data / registry record)"
-  },
-  "Magic|Void|- Explosion": {
-   "s": "gap",
-   "why": "Void: dispersal by Explosion, Incendium: Pure, Sacratus, Flashbang and Flasher isn't built (only the Flashlight) (claim check v35)"
-  },
-  "Magic|Void|- Incendium: Pure": {
-   "s": "gap",
-   "why": "Void: dispersal by Explosion, Incendium: Pure, Sacratus, Flashbang and Flasher isn't built (only the Flashlight) (claim check v35)"
-  },
-  "Magic|Void|- Sacratus": {
-   "s": "gap",
-   "why": "Void: dispersal by Explosion, Incendium: Pure, Sacratus, Flashbang and Flasher isn't built (only the Flashlight) (claim check v35)"
-  },
-  "Magic|Void|- Shinobi No Jutsu: Flashbang": {
-   "s": "gap",
-   "why": "Void: dispersal by Explosion, Incendium: Pure, Sacratus, Flashbang and Flasher isn't built (only the Flashlight) (claim check v35)"
-  },
-  "Magic|Void|- Flasher": {
-   "s": "gap",
-   "why": "Void: dispersal by Explosion, Incendium: Pure, Sacratus, Flashbang and Flasher isn't built (only the Flashlight) (claim check v35)"
   },
   "Magic|Shadowless|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate": {
    "s": "built",

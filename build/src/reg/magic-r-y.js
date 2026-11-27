@@ -504,10 +504,19 @@ REG("Selective Casting", {
 });
 REG("Shadow Puppetry", {
   order: 5,
+  orders: { "always.damaged": 29.99 }, // after every other damage step: the Shadow takes nothing
   // the Shadow's AP per turn: 1 / 2 / 3 / 4 / 5 by Spell Tier (cur.shadowAP, set again at the start of each of its turns)
   always: {
     turnStart(st) {
       if (st.cur.shadowAP) st.cur.ap = st.cur.shadowAP;
+    },
+    // "they possess no HP and cannot be harmed by any means": damage to the Shadow comes to nothing
+    damaged(st, r) {
+      if (st.cur && st.cur.shadowAP && r && r.d > 0) {
+        r.d = 0;
+        r.txt = (r.txt || "") + "the Shadow can't be harmed · ";
+      }
+      return r;
     }
   },
   spell: (t, tier) => {
@@ -1277,6 +1286,36 @@ REG("Ventus: Pure", {
     land: () => "Ventus: targeting penalty became a bonus"
   }
 });
+// Dispersing the dark (Shadow Puppetry, Void): "It can be dispersed, Canceling the Spell … Explosions, Incendium: Pure, Sacratus,
+// Shinobi No Jutsu: Flashbang | Firecracker, Flasher" (and a Flashlight). t: who was hit or lit. Ends a Void on them; a Shadow
+// is dispersed (its Caster's Shadow Puppetry Cancelled, the Shadow gone). Returns the text, or ""
+function darkDisperse(t, src) {
+  const out = [];
+  fxList(t)
+    .filter(e => e.name === "Void")
+    .forEach(e => {
+      fxEnd(t, e, src);
+      out.push("Void on " + tabName(t) + " dispersed");
+    });
+  if (t.cur && t.cur.shadowAP) {
+    const caster = TABS.find(x => x !== t && shadowOf(x) === t);
+    const s = caster && (caster.cur.sustain || []).find(x => x.name === "Shadow Puppetry");
+    if (s) sustainCancel(caster, s.link, "dispersed by " + src);
+    removeTab(t);
+    out.push(tabName(t) + " dispersed (Shadow Puppetry Cancelled)");
+  }
+  return out.length ? src + ": " + out.join(", ") : "";
+}
+// a landed roll that disperses the dark: imbued with Incendium: Pure or Sacratus, a Flashbang / Firecracker, an Explosive
+function darkHit(t, p) {
+  if (!p) return "";
+  const src =
+    (p.imbue || []).find(n => n === "Incendium: Pure" || n === "Sacratus") ||
+    (["Flashbang", "Firecracker"].includes(p.shin) ? p.shin : "") ||
+    (p.sr === "Explosive Crash" || p.explosion ? "an Explosion" : "");
+  const t2 = src ? darkDisperse(t, src) : "";
+  return t2 ? " · " + t2 : "";
+}
 REG("Void", {
   spellFx: () => ({
     dis: ["EVA"],

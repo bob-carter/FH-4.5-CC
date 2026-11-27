@@ -143,7 +143,11 @@ function eggBoom(egg, at) {
   const L = (egg.omni ? TABS.slice() : at ? [at].concat(nearOf(at)) : [ST].concat(nearOf(ST))).filter(
     (t, i, a) => t !== mom && a.indexOf(t) === i
   );
+  const dk = [];
   L.forEach(t => {
+    const d = darkDisperse(t, "the Explosion");
+    if (d) dk.push(d);
+    if (!TABS.includes(t)) return; // a dispersed Shadow
     const tC = computeFor(t);
     tC.parts.forEach(p => (t.hp[p.n] = Math.max(0, tC.hpOf(p.n) - egg.nuke)));
     (t.items || [])
@@ -158,7 +162,8 @@ function eggBoom(egg, at) {
     " Spell Damage (" +
     (egg.omni ? "Omni" : "AOE") +
     ") to every body part and equipped Item of " +
-    (L.map(tabName).join(", ") || "nobody")
+    (L.map(tabName).join(", ") || "nobody") +
+    (dk.length ? " · " + dk.join(" · ") : "")
   );
 }
 // Breedgasm: birth of the Curse Egg (Egg Nuke: it explodes; the Explosive Categorization)

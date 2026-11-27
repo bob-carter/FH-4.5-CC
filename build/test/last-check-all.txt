@@ -1,8 +1,7 @@
-Full check: current v0.7.144.0 against HEAD (20dcb9f)
+Full check: current v0.7.145.0 against HEAD (d7db2f2)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 1 differences (477 entries)
-  IMBUE Incendium: Pure: differs
-Rules: 2259 / 2259 pass
+Tables: identical (477 entries)
+Rules: 2265 / 2265 pass
 Files: 71 / 71 pass
-FAILED in 209 s
+PASSED in 231 s

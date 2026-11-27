@@ -907,7 +907,8 @@ REG("Flasher", {
       ST.cur.flasher = (ST.cur.flasher | 0) + 1;
       const n = Math.min(5, ST.bc.filter(o => BYKEY[o.key] && BYKEY[o.key].b === "Curse").length);
       const L = nearOf(ST);
-      L.forEach(t =>
+      const dk = L.map(t => darkDisperse(t, "Flasher")).filter(Boolean); // light disperses a Void or a Shadow
+      L.filter(t => TABS.includes(t)).forEach(t =>
         addEffect(t, {
           name: "Flashed",
           src: tabName(ST),
@@ -916,7 +917,10 @@ REG("Flasher", {
           note: "Blinded: roll two d4 each turn for which Offensive (Attack/Lewd/Curse/Violate) and Reactionary (Evasion/Escape/Struggle/Resistance) Roll to use; unusable rolls waste the AP"
         })
       );
-      return L.length ? L.map(tabName).join(", ") + " blinded for " + n + " turn(s)" : "nobody is Near";
+      return (
+        (L.length ? L.map(tabName).join(", ") + " blinded for " + n + " turn(s)" : "nobody is Near") +
+        (dk.length ? " · " + dk.join(" · ") : "")
+      );
     }
   }
 });

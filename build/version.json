@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.144.0",
+  "version": "0.7.145.0",
   "changelog": [
+    {
+      "v": "0.7.145.0",
+      "date": "2026-11-27",
+      "notes": [
+        "Partial build-out 7 (Phase 2, part 4: dispersal and light)",
+        "Shadow Puppetry and Void are dispersed (the Spell Cancelled; the Shadow gone) by an Explosion (Explosive Crash, Egg Nuke’s Curse Egg), a roll imbued with Incendium: Pure or Sacratus, a Flashbang or Firecracker, Flasher, and the Flashlight (which now disperses a Shadow in range too)",
+        "Shadow Puppetry: the Shadow can’t be harmed (damage to it comes to nothing)",
+        "Apparition: can only Cast Anima Imbued Spells; can’t carry Items other than Soul Fragments or Apparition Tsukumogami (a warning, and Equipping them is refused); Contact with Milk or Semen and any Anima Imbued action Make them Physical for the Remainder of the Battle",
+        "Partial table: 3 rows trimmed (Shadow Puppetry, Void, Apparition)",
+        "Rule question added: a Flashlight’s effect on an Apparition (2 Turns or the Remainder of the Battle)"
+      ]
+    },
     {
       "v": "0.7.144.0",
       "date": "2026-11-27",
