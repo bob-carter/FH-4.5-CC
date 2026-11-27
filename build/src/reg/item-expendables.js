@@ -1121,6 +1121,7 @@ const onaRec = n => ({
       P.noSexDmg = 1;
     } else if (m === "Living Tongue") P.doubleSens = 1;
     else if (m === "Super Suckage") P.noRefr = 1;
+    else if (m === "Lubricated") P.twoStage = 1; // Successful Violate Rolls advance Two Stages (encounter.js)
     P.label += " (" + m + ")";
   }
 });

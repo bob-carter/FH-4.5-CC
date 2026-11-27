@@ -83,9 +83,18 @@ function onLanded(p, dealt) {
   if (!A || A === ST) return "";
   return (
     landedHooks(A, ST, p, dealt) +
-    (p.type === "LEW" || p.type === "VIO" ? willingChance(A, p) : "") +
+    (p.type === "LEW" || p.type === "VIO" ? willingChance(A, p) + oprLanded(A, p) : "") +
     spRegain(A, dealt > 0 ? "dealt damage" : p.top ? "top-20 % Offensive Roll" : "")
   );
+}
+// Orgasm Pleasure Reduction (Base Mechanics): at 1000 PP, a Successful Lewd or Violate Roll made with their Pussy or Ass reduces
+// their PP by 800 ("allowing them to have an Orgasm without any negative effects": nothing dropped, no Orgasm prompt)
+function oprLanded(A, p) {
+  if (!["Pussy", "Ass"].includes(p.using) || (A.cur.pp | 0) < 1000) return "";
+  const b = A.cur.pp;
+  A.cur.pp = Math.max(0, b - 800);
+  A.orgasms = (A.orgasms | 0) + 1;
+  return " · Orgasm Pleasure Reduction (" + tabName(A) + ", " + p.using + "): PP " + b + " → " + A.cur.pp;
 }
 // A = attacker, T = target (null when the target has no sheet: the single-sheet "Did it land?" prompt)
 const LANDED_TRAITS = [

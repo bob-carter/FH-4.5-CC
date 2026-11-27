@@ -571,10 +571,6 @@
    "s": "flavour",
    "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
-  "Base|Negative Corruption|- Character has -20 Corruption. They use -10 on the 50 Sensitivity Roll they make, bringing it down ": {
-   "s": "gap",
-   "why": "Negative Corruption: spending Corruption works on Combat Rolls only, not on a Sensitivity Roll (claim check v46 sample)"
-  },
   "Base|Negative Corruption|- Character has +20 Corruption. They use +10 on their 50 Attack Roll, bringing it up to 60 and leavi": {
    "s": "built",
    "where": "spending Corruption Points on a roll (cur.corrSpent; the Stage and dice don't change)"
@@ -718,10 +714,6 @@
   "Base|Action Order|Neutral Actions can be performed and written within the Post itself.": {
    "s": "flavour",
    "why": "Neutral Actions are written in the Post"
-  },
-  "Base|Action Order|Actions that Target Multiple Body Parts or Characters which Require a Roll can be either done with a": {
-   "s": "gap",
-   "why": "Actions on several Body Parts or Characters are always one roll: no choice of up to Six Rolls (claim check v49)"
   },
   "Base|Action Order|Likewise, Reactionary Rolls against Actions that Target Multiple Body Parts at Once can be done as e": {
    "s": "gap",
@@ -2239,10 +2231,6 @@
   "Base|Orgasm Pleasure Reduction|Once they reach 1000 PP, it will be reduced by 800 if any of the following conditions are meet:": {
    "s": "built",
    "where": "Orgasm at 1000 PP: −800 PP (actions.js)"
-  },
-  "Base|Orgasm Pleasure Reduction|- They make a Successful Lewd or Violate Roll with their Pussy or Ass, allowing them to have an Orga": {
-   "s": "gap",
-   "why": "Orgasm Pleasure Reduction: a Successful Lewd or Violate Roll made with their Pussy or Ass at 1000 PP (only Masturbation and a 61+ Sensitivity Roll reduce PP by 800) (claim check v49)"
   },
   "Base|Orgasm Pleasure Reduction|- They make a Sensitivity Roll of 61 or Higher.": {
    "s": "built",
@@ -12130,10 +12118,6 @@
    "s": "built",
    "where": "entry Mirror (its data / registry record)"
   },
-  "Items|Mirror|Something to keep in mind; Spells that directly Target the Mirror will automatically Reflect back as": {
-   "s": "gap",
-   "why": "Mirror: Spells that directly Target the Mirror (aimed at it as an item) automatically Reflecting back: only the 1 AP reaction exists"
-  },
   "Items|Unrefined Gemstone|Active | Weight: Heavy | Held | OD: 20/20 | Cost: 1 AP": {
    "s": "built",
    "where": "Unrefined Gemstone: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -15710,26 +15694,6 @@
    "s": "built",
    "where": "Mouth Onahole: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Mouth Onahole|An Artificial Mouth designed to pleasure Cocks and Tentacles made to feel like one is receiving a bl": {
-   "s": "gap",
-   "why": "Mouth Onahole: the model options that map to existing roll effects are built (+10 Sensitivity, PP doubled, Mana loss doubled for no Sensitivity Damage, two Sensitivity Rolls, no Ejaculation cooldown); Adjustable Suckage, Lubricated, Extra Thick, Fuckable Cheeks and Irresistibly Tight are not (the partial table)"
-  },
-  "Items|Choose Only One Option Per Onahole|Living Tongue | Opponent forced to make Two Sensitivity Rolls.": {
-   "s": "gap",
-   "why": "Mouth Onahole: no behaviour (Not automated after Item plan phase 2: The model options (two Sensitivity Rolls, cooldown, PP, two stages).)"
-  },
-  "Items|Choose Only One Option Per Onahole|Super Suckage | Ejaculation Cooldown is Disabled.": {
-   "s": "gap",
-   "why": "Mouth Onahole: no behaviour (Not automated after Item plan phase 2: The model options (two Sensitivity Rolls, cooldown, PP, two stages).)"
-  },
-  "Items|Choose Only One Option Per Onahole|Warm | PP gained is Doubled.": {
-   "s": "gap",
-   "why": "Mouth Onahole: no behaviour (Not automated after Item plan phase 2: The model options (two Sensitivity Rolls, cooldown, PP, two stages).)"
-  },
-  "Items|Choose Only One Option Per Onahole|Lubricated | Successful Violate Rolls advance Two Stages.": {
-   "s": "gap",
-   "why": "Mouth Onahole: no behaviour (Not automated after Item plan phase 2: The model options (two Sensitivity Rolls, cooldown, PP, two stages).)"
-  },
   "Items|Ass Onahole|Active | Initiated By Violate | Weight: Medium | Held | OD 10/10": {
    "s": "built",
    "where": "Ass Onahole: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -18040,14 +18004,6 @@
   "Items|Simplified GM Clothing Rules Option|- All Clothing Item Modifications": {
    "s": "built",
    "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
-  },
-  "Items|Simplified GM Clothing Rules Option|- Clothing Powered": {
-   "s": "gap",
-   "why": "Simplified GM Clothing Rules: Clothing Powered isn't exempted (it stays available and reads the CD, 0 under the option, for its dice)"
-  },
-  "Items|Simplified GM Clothing Rules Option|- Transmutation": {
-   "s": "gap",
-   "why": "Simplified GM Clothing Rules: Transmutation isn't exempted (Fashionista and Forge still list the clothing)"
   },
   "Items|Simplified GM Clothing Rules Option|- Item Mastery": {
    "s": "built",
@@ -27209,10 +27165,6 @@
    "s": "built",
    "where": "entry One Spell Pony (its data / registry record)"
   },
-  "Soul|Combat Spells|The Penalties for gaining Combat Spells from Polemokinesis are Doubled. Choosing All Three Penalties": {
-   "s": "gap",
-   "why": "One Spell Pony: doubled Polemokinesis penalties and the guaranteed-status option (the partial table)"
-  },
   "Soul|Mana Barrier|Only One Specialization can be chosen.": {
    "s": "text",
    "why": "no mechanic to test (claim check v50)"
@@ -35409,10 +35361,6 @@
    "s": "built",
    "where": "entry Armory Creation (its data / registry record)"
   },
-  "Magic|Shield|If the Character possesses Any Elementals, they can Imbue their Materialized Shield with One for 0 A": {
-   "s": "gap",
-   "why": "Armory Creation: Imbuing the Materialized Shield with an Elemental for 0 AP to Negate Damage from the Same Elemental (claim check v52)"
-  },
   "Magic|Ammo|A Single Cast can create 6 Materialized Ammo. Only its Era can be chosen. Once a Materialized Ammo h": {
    "s": "built",
    "where": "entry Armory Creation (its data / registry record)"
@@ -40297,17 +40245,9 @@
    "s": "built",
    "where": "entry Intertwined Stars (its data / registry record)"
   },
-  "Magic|Ego Swap|Active | Neutral Action | Sustained Spell | Single-Target | Tier: Minor | Requires an Equipped Soul ": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): an Equipped Soul Fragment"
-  },
   "Magic|Ego Swap|Using the connection a Soul Fragment has to its original host, the Character can switch bodies with ": {
    "s": "built",
    "where": "entry Ego Swap (its data / registry record)"
-  },
-  "Magic|Ego Swap|All Animakinesis Traits will only be usable by the Original Soul who had it and they will be able to": {
-   "s": "gap",
-   "why": "Ego Swap: only the players swap; Animakinesis Traits staying with the Original Soul in its new body isn't applied"
   },
   "Magic|Locked Potential|Using the connection a Soul Fragment has to its original host, the Character can forcibly suppress t": {
    "s": "built",
@@ -40605,10 +40545,6 @@
    "s": "built",
    "where": "entry Material Alteration (its data / registry record)"
   },
-  "Magic|Exotic|Items revert back to their Original Form at the End of Battle, but can retain their Changed Formed i": {
-   "s": "gap",
-   "why": "Material Alteration: the Item always reverts at the End of Battle; keeping the Changed Form if the Owner desires isn't possible"
-  },
   "Magic|Perfect Fit|Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major": {
    "s": "built",
    "where": "Perfect Fit: meta line (requirements and costs read from it)"
@@ -40616,10 +40552,6 @@
   "Magic|Perfect Fit|There is no such thing as one size fits all. Items can be transformed into an Enlarged or Shrunken I": {
    "s": "built",
    "where": "entry Perfect Fit (its data / registry record)"
-  },
-  "Magic|Perfect Fit|Items revert back to their Original Form at the End of Battle, but can retain their Changed Formed i": {
-   "s": "gap",
-   "why": "Perfect Fit: Items reverting to their Original Form at the End of Battle (unless the Owner keeps it) (claim check v52)"
   },
   "Magic|Perfect Fit|Does not affect Consumables and Tool Conversion: Sentient Sex Doll.": {
    "s": "built",
@@ -40872,10 +40804,6 @@
   "Magic|Passive|All Items will automatically become the appropriate size needed whenever the Character has had their": {
    "s": "built",
    "where": "entry Resize Convenience (its data / registry record)"
-  },
-  "Magic|Passive|When the Character is under the influence of Magnificent Embiggen, Items within their Inventory will": {
-   "s": "gap",
-   "why": "Resize Convenience: under Magnificent Embiggen / Miniaturize, Inventory Items don't gain the Enlarged / Shrunken Modification (it only keeps clothing and items from tearing or dropping) (claim check v43 sample)"
   },
   "Magic|Embiggen|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any": {
    "s": "built",
@@ -41408,10 +41336,6 @@
   "Magic|Idealized Form|- Only TP gained from Sacrifice Exchange or Characteristics will be kept. Characters may keep Any Tr": {
    "s": "built",
    "where": "entry Idealized Form (its data / registry record)"
-  },
-  "Magic|Idealized Form|- Bonuses gained from Characteristics by Leveling Up will be retained. This only applies if the Char": {
-   "s": "gap",
-   "why": "Idealized Form: no behaviour: only its Level 9 requirement is kept after the reset; which stats and Characteristic bonuses persist is left to the player (claim check v5, 2026-11-24)"
   },
   "Magic|Dribble|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Minor": {
    "s": "built",
@@ -42232,18 +42156,6 @@
   "Physical|Slam!|Any Opponent moved with this Trait can be used as a living projectile to smash into a Second Opponen": {
    "s": "built",
    "where": "entry Slam! (its data / registry record)"
-  },
-  "Physical|Slam!|- Professional Warrior": {
-   "s": "gap",
-   "why": "Slam!'s Second Attack limited to Professional Warrior, No Need for Spells and Full Force (claim check v50)"
-  },
-  "Physical|Slam!|- No Need for Spells": {
-   "s": "gap",
-   "why": "Slam!'s Second Attack limited to Professional Warrior, No Need for Spells and Full Force (claim check v50)"
-  },
-  "Physical|Slam!|- Full Force": {
-   "s": "gap",
-   "why": "Slam!'s Second Attack limited to Professional Warrior, No Need for Spells and Full Force (claim check v50)"
   },
   "Physical|Slam!|Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character.": {
    "s": "built",
@@ -43268,10 +43180,6 @@
   "Physical|Think Fast|Equipped Weapons, Shinobi No Jutsu: Disruption Items, and Explosives can be thrown directly at Far C": {
    "s": "built",
    "where": "entry Think Fast (its data / registry record)"
-  },
-  "Physical|Think Fast|All Items can be thrown to Damage Opponents if the Character has Combat Pragmatist.": {
-   "s": "gap",
-   "why": "Think Fast with Combat Pragmatist: only Weapons can be picked to throw; All Items aren't offered (claim check v29 sample)"
   },
   "Physical|Think Fast|Except for Explosives, unless the Item is Intercepted, it will be considered Dropped at the Position": {
    "s": "built",
@@ -47132,10 +47040,6 @@
   "Curses|Egg Nuke|Passive | Breedgasm": {
    "s": "built",
    "where": "Egg Nuke: meta line (requirements and costs read from it)"
-  },
-  "Curses|Egg Nuke|The Curse Egg they Birth houses a compressed, unstable mass of Mana that explodes upon anything impa": {
-   "s": "gap",
-   "why": "Egg Nuke: the Curse Egg doesn't get the Explosive Categorization (it isn't an Explosive Item for the Explosive rules; its explosion is built)"
   },
   "Curses|Egg Nuke|If it is Destroyed or Impacts against anything, this will cause it to release all the compressed Man": {
    "s": "built",

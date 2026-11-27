@@ -697,7 +697,7 @@ function renderS2() {
       ? `<div class="warnline">${lab} is targetable from ${need} PP (now ${pp}).</div>`
       : "";
   })()}`;
-  const sensMore = `<div><label>Situational ±</label>${num("roll.sit2", R.sit2)}</div>
+  const sensMore = `<div><label>Situational ±</label>${num("roll.sit2", R.sit2)}</div>${ST.id.type !== "Enemy" && C.corr ? `<div><label>Corruption to spend (${ST.cur.corrSpent | 0}/${Math.abs(C.corr)} used${C.corr < 0 ? ", lowers the roll" : ""})</label>${num("roll.corr2", R.corr2, "", 'min="0"')}</div>` : ""}
    <div><label>${chk("roll.sovr", R.sovr, "Override dice")}</label>${num("roll.sovrD", R.sovrD)}</div>`;
   if (tab === "sens")
     h += `<div class="small muted" style="margin-bottom:6px">${esc(ZONENAME[zone] || zone)}${stg ? " · Stage " + stg : ""} · d${C.dice.SEN} <button class="sm" data-a="sensMods" data-k="ref" title="The Sensitivity Modifiers tab in the Combat Dashboard">Sensitivity modifiers ▸</button></div>

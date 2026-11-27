@@ -39,6 +39,10 @@ const mechLvBat = st => {
   if (!st || !st.lvl) return 0;
   let n = 0;
   for (let L = 2; L <= (st.lvl.level | 0); L++) if ((st.lvl.ups || {})[L] === "MECHBAT") n++;
+  // Idealized Form: the Level Ups before the reset to Level 1 still count while the Mech Suit is kept
+  const I = st.lvl.ideal;
+  if (I && charLv(st, "Transformative Mech Suit") !== (st.lvl.level | 0 || 1))
+    Object.values(I.ups || {}).forEach(u => u === "MECHBAT" && n++);
   return n * 50 * (regRule(st, "extraX") ? 2 : 1);
 };
 const mechCap = (o, st) => (MECH_BAT[o.batW | 0] || MECH_BAT[0])[2] + mechLvBat(st);

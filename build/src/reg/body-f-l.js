@@ -719,7 +719,7 @@ REG("Invigorating Cum", {
   // whoever they're penetrating restores HP and Mana when they ejaculate
   ejacGift(st, o, forced, manaLost) {
     const out = [];
-    const x = st.id.type === "Enemy" ? INVIG_CAT[st.enemy.cat] || 2 : st.lvl.level | 0 || 1;
+    const x = st.id.type === "Enemy" ? INVIG_CAT[st.enemy.cat] || 2 : charLv(st, "Invigorating Cum");
     TABS.forEach(t => {
       if (t === st) return;
       Object.entries(t.penBy || {}).forEach(([hole, b]) => {

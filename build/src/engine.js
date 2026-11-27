@@ -1943,7 +1943,10 @@ function computeDice(st, C, F, S) {
       v = thr(C.totalHP, [160, 120, 80, 40]);
       lab = "Total HP " + C.totalHP;
     }
-    if (mode === "CD" || mode === "invCD") {
+    // Simplified GM Clothing Rules Option: Clothing Powered is exempted (no CD is tracked): the dice stay the default
+    if ((mode === "CD" || mode === "invCD") && st.simpleCloth)
+      why.mode = "Simplified Clothing Rules: no CD, so no Powered dice";
+    else if (mode === "CD" || mode === "invCD") {
       v = thr(C.cd.cur, [160, 120, 80, 40]);
       lab = "CD " + C.cd.cur;
     }

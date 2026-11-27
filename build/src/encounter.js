@@ -291,6 +291,14 @@ function rollTargetsRaw() {
 // Spells (Combat Spells and Magic Trait Spells) may target the caster, e.g. to buff themselves
 const isSpellRoll = () => ST.roll.type.startsWith("SPELL:") || ST.roll.type.startsWith("TSPELL:");
 const multiTarget = () => rollMode() !== "single";
+// Action Order: a Single Roll for every target, or up to Six Rolls (roll.nRolls)
+const nRollsSel = R =>
+  sel(
+    "roll.nRolls",
+    [1, 2, 3, 4, 5, 6].map(n => [n, n === 1 ? "Single Roll" : n + " Rolls"]),
+    +R.nRolls || 1,
+    'title="Action Order: a Single Roll for every target, or up to Six Rolls (the targets after the first get their own)"'
+  );
 // Physical attacks need the target Near (Sharpshooter / Vacuum Blast reach further); Spells take −10 against Distant
 // rule spellsNear (Sharpshooter): their Spells only reach Near
 function rangeBlock(key, spell) {
@@ -429,6 +437,7 @@ function vsControls() {
   if ((R.type === "ATT" || srWhirl()) && regRule(ST, "whirlwind"))
     h += `<div class="shrink"><label>&nbsp;</label>${chk("roll.whirl", R.whirl, "Whirlwind Dance (AOE, 2 AP)")}</div>`;
   const T = rollTargets();
+  if (mode !== "single" && T.length > 1) h += `<div class="shrink"><label>Rolls</label>${nRollsSel(R)}</div>`;
   const t = mode === "single" ? T[0] : null;
   if (t) {
     const tC = computeFor(t);
@@ -1259,7 +1268,30 @@ function sendIncoming(info) {
   const multi = multiTarget(),
     grp = multi ? uid() : null; // one id shared by every copy of an AOE / Omni roll (Protector with Dedicated Warrior takes them all)
   let autoN = 0,
-    immune = [];
+    immune = [],
+    sentK = 0;
+  // Action Order (Base Mechanics): Actions that Target Multiple Characters "can be either done with a Single Roll or up to a Max of
+  // Six Rolls" (roll.nRolls): the targets after the first each get their own roll, up to that many; any further share the first
+  const nR = multi && info.sep ? Math.min(6, Math.max(1, +R.nRolls || 1)) : 1,
+    rolls = [info],
+    rollsTxt = [];
+  const infoFor = k => {
+    if (nR < 2 || k >= nR) return info;
+    if (!rolls[k]) {
+      const dice = info.rawDice,
+        raw = rnd(dice),
+        s = info.sep;
+      rolls[k] = Object.assign({}, info, {
+        total: clamp(info.total + fl(raw * s.factor) - fl(info.rawRoll * s.factor), 1, s.cap),
+        rawRoll: raw,
+        pct: raw / dice,
+        top: raw >= dice - fl(dice * 0.2) + 1,
+        bot: raw <= fl(dice * 0.2),
+        disoHi: null
+      });
+    }
+    return Object.assign({}, rolls[k], { label: info.label + " (roll " + (k + 1) + " of " + nR + ")" });
+  };
   T.forEach(t => {
     const tC = computeFor(t);
     // Base Mechanics, Key Terms: a Hidden character can't be targeted by Opponents or Allies
@@ -1314,7 +1346,9 @@ function sendIncoming(info) {
       immune.push(tabName(t) + " (a Horde: non-damaging effects need AOE or Omni)");
       return;
     }
-    const P = buildPayload(info, type, t, multi, tC);
+    const k = sentK++,
+      P = buildPayload(infoFor(k), type, t, multi, tC);
+    if (k > 0 && k < nR) rollsTxt.push(tabName(t) + " " + P.total);
     if (grp) P.grp = grp;
     if (conc > 1) {
       P.dmg = (P.dmg | 0) * conc;
@@ -1337,6 +1371,7 @@ function sendIncoming(info) {
   const sentTo = T.filter(t => !immune.some(x => x === tabName(t) || x.startsWith(tabName(t) + " ("))).map(tabName);
   return (
     (sentTo.length ? " · sent to " + sentTo.join(", ") : "") +
+    (rollsTxt.length ? " · own rolls: " + rollsTxt.join(", ") : "") +
     (autoN ? " (Counter Dodge: hits automatically)" : "") +
     (immune.length ? " · immune: " + immune.join(", ") : "")
   );
@@ -1978,7 +2013,8 @@ const ENC_ACT = {
           lim = lim0 > 5 && !p.top ? 5 : lim0,
           was = ST.pen[h] | 0,
           noStr = was > 0 && was < 5 && !p.oneStage && !(p.done || []).includes("STR");
-        ST.pen[h] = Math.min(lim, was + (noStr ? 2 : 1));
+        // Mouth Onahole, Lubricated (twoStage): a Successful Violate Roll advances Two Stages
+        ST.pen[h] = Math.min(lim, was + (noStr || p.twoStage ? 2 : 1));
         // Combined Violate: +1 Stage per Additional Action (to the hole's limit); once at Stage 5+, +4 to their Sensitivity Roll instead
         let cmbTxt = "";
         if (p.acts > 1) {
@@ -2002,7 +2038,11 @@ const ENC_ACT = {
           h +
           " penetration Stage " +
           ST.pen[h] +
-          (noStr && ST.pen[h] > was + 1 ? " (no Struggle Roll: two Stages)" : "") +
+          (noStr && ST.pen[h] > was + 1
+            ? " (no Struggle Roll: two Stages)"
+            : p.twoStage && ST.pen[h] > was + 1
+              ? " (Lubricated: two Stages)"
+              : "") +
           (was >= lim ? " (held at the character's limit)" : "") +
           " · " +
           cmbTxt;

@@ -624,17 +624,17 @@ REG("Combat Pragmatist", {
           : '<input disabled value="no items">'
       }</div>`;
     },
-    dmg: x => {
-      const o = ST.items.find(i => i.id === ST.roll.srItem);
-      const w = o ? itemProps(BYKEY[o.key], o).w : 0,
-        e = o && BYKEY[o.key],
-        // Dedicated Warrior (~Item Mastery~): doubled for Shields, Pacification Equipment and Unique Items
-        x2 =
-          e && regRule(ST, "dwUpgrades") && (e.s === "Shields" || e.g === "Pacification Equipment" || o.unique) ? 2 : 1;
-      return fl((C.stats.BPD + Math.max(1, w * 2) * x2) * C.pdFactor);
-    }
+    dmg: x => cpItemDmg(ST.items.find(i => i.id === ST.roll.srItem))
   }
 });
+// Combat Pragmatist: an Item used to hit (or thrown with Think Fast): BPD + twice its Weight, × the Physical Damage factor
+function cpItemDmg(o) {
+  const w = o ? itemProps(BYKEY[o.key], o).w : 0,
+    e = o && BYKEY[o.key],
+    // Dedicated Warrior (~Item Mastery~): doubled for Shields, Pacification Equipment and Unique Items
+    x2 = e && regRule(ST, "dwUpgrades") && (e.s === "Shields" || e.g === "Pacification Equipment" || o.unique) ? 2 : 1;
+  return fl((C.stats.BPD + Math.max(1, w * 2) * x2) * C.pdFactor);
+}
 // Physical, Combo Craft: the chart of Base → Craft Item Categories that combine (Base row: the Craft categories marked Yes).
 // Item Shift or Material Alteration combine anything except Unique Items (the two casts of either Spell are not counted)
 const COMBO_OK = {
@@ -741,6 +741,7 @@ const COMBO_OK = {
 function comboCat(o) {
   const e = BYKEY[o.key];
   if (!e) return "";
+  if (o.explosive) return "Explosive"; // Egg Nuke: the Curse Egg has the Explosive Categorization
   if (o.unique) return "Unique";
   const s = e.s || "",
     g = e.g || "";
@@ -2504,6 +2505,20 @@ REG("Sick Maneuvering", {
     }
   }
 });
+// Slam!: "Only Certain Physical Traits are compatible with this Second Physical Roll": Professional Warrior, No Need for Spells,
+// Full Force; the other Physical Traits' modifiers to the Attack Roll are left out of it
+const SLAM_OK = ["Professional Warrior", "No Need for Spells", "Full Force"];
+function slamRoll(st) {
+  const r = rollTotal(st, "ATT"),
+    L = (computeFor(st).rolls.ATT || {}).list || [];
+  const off = L.filter(
+    c => !SLAM_OK.includes(c.src) && E.some(e => e.b === "Physical" && e.n === c.src) && c.op === "+"
+  );
+  return {
+    total: Math.max(1, r.total - off.reduce((a, c) => a + (+c.v || 0), 0)),
+    off: [...new Set(off.map(c => c.src))]
+  };
+}
 REG("Slam!", {
   order: 20,
   // Dedicated Warrior (~Movement~): Failing the Second Roll will still Damage the Opponent they moved
@@ -2535,10 +2550,11 @@ REG("Slam!", {
         note("Pick the second opponent.");
         return false;
       }
-      const r = rollTotal(ST, "ATT");
+      const r = slamRoll(ST);
       pushIncoming(t, ST, {
         type: "ATT",
-        label: "Slam! (" + tabName(m) + " smashed into them)",
+        label:
+          "Slam! (" + tabName(m) + " smashed into them)" + (r.off.length ? " (without " + r.off.join(", ") + ")" : ""),
         total: r.total,
         dmg: computeFor(ST).stats.BPD | 0,
         landBy: "Slam!",
@@ -2887,10 +2903,32 @@ REG("Tension Relief", {
     }
   }
 });
+// Think Fast with Combat Pragmatist: "All Items can be thrown to Damage Opponents" (roll.tfItem: an Item that isn't a Weapon, its
+// damage as Combat Pragmatist's); without it only the Weapon chosen is thrown
+// Explosives (an Explosive Categorization included: Egg Nuke's Curse Egg) can be thrown without it
+const tfOK = (st, o) =>
+  !o.dropped && !!BYKEY[o.key] && !itemIs(o, "weapon") && (hasName(st, "Combat Pragmatist") || itemExplosive(o));
+const tfItem = st => (st.roll.tfItem && st.items.find(o => o.id === st.roll.tfItem && tfOK(st, o))) || null;
 REG("Think Fast", {
   special: {
     roll: "ATT",
     anyRange: 1,
+    ui: () => {
+      const L = ST.items.filter(o => tfOK(ST, o));
+      if (!L.length) return "";
+      return `<div><label>Throw</label>${sel(
+        "roll.tfItem",
+        [["", "The Weapon chosen"]].concat(
+          L.map(o => [o.id, (o.label || BYKEY[o.key].n) + " (W" + itemProps(BYKEY[o.key], o).w + ")"])
+        ),
+        ST.roll.tfItem || ""
+      )}</div>`;
+    },
+    get dmg() {
+      const o = tfItem(ST);
+      // a Curse Egg does its damage by exploding (eggBoom, after)
+      return o ? () => (o.curseEgg ? 0 : cpItemDmg(o)) : undefined;
+    },
     // Right Back At Ya: "Can be used with Whirlwind Dance, but will require Multiple Items to toss at Each Target and Quick Draw to use Unequipped Items"
     whirlOK: () => hasName(ST, "Right Back At Ya"),
     // thrown at Far Characters; Dedicated Warrior (~Item Mastery~): Distant Characters and Positions are Targetable
@@ -2936,7 +2974,14 @@ REG("Think Fast", {
     },
     after: () => {
       if (rbayNow(ST) && rbayNow(ST).used) delete ST.cur.rbay;
-      const w = ST.items.find(o => o.id === ST.roll.weapon);
+      const egg = tfItem(ST);
+      // Egg Nuke: the thrown Curse Egg explodes on impact, where it was thrown
+      if (egg && egg.curseEgg && egg.nuke) {
+        ST.items = ST.items.filter(o => o !== egg);
+        log("Egg Nuke", eggBoom(egg, rollTargets()[0] || null));
+        return;
+      }
+      const w = egg || ST.items.find(o => o.id === ST.roll.weapon);
       // without Right Back At Ya the Item stays where it lands (an Integrated Item can't be dropped)
       if (!hasName(ST, "Right Back At Ya") && !itemIntegrated(ST, w)) {
         if (w) {

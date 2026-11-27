@@ -577,6 +577,27 @@ REG("Mirror", {
   // 1 AP (this turn's or next turn's): an incoming Spell is reflected back at its caster if the Mirror can take its Tier,
   // otherwise the Mirror shatters
   item: { byWeight: o => [o.mw || Object.keys(MIRROR_W).find(k => MIRROR_W[k] === (o.maxTier || "Minor")), null] },
+  order: 5,
+  // "Spells that directly Target the Mirror will automatically Reflect back as long as the Mirror can handle the Spell Tier": a Spell
+  // aimed at the Mirror itself (P.item) goes back to its caster, no AP, and doesn't reach it
+  always: {
+    targeted(st, P, A) {
+      if (!P.item || !A || !(P.type === "SPELL" || P.textSpell)) return;
+      const o = (st.items || []).find(x => x.id === P.item.id && (BYKEY[x.key] || {}).n === "Mirror");
+      if (!o || MIRROR_TIERS.indexOf(P.tier || "Minor") > MIRROR_TIERS.indexOf(mirrorMax(o))) return;
+      pushIncoming(A, st, {
+        type: P.type,
+        label: P.label + " (Mirrored)",
+        total: P.total,
+        dmg: P.dmg,
+        tier: P.tier,
+        textSpell: P.textSpell || null,
+        imbue: P.imbue,
+        part: "Main Body"
+      });
+      P.blockedBy = "aimed at the Mirror: reflected back at " + tabName(A);
+    }
+  },
   itemUI: (st, o, i) =>
     wPick(
       i,

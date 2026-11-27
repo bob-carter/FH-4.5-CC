@@ -53,7 +53,7 @@ const toxMax = st =>
     ? 3 // Endow: always 3 uses
     : st.id.type === "Enemy"
       ? TOX_ENEMY[st.enemy.cat] || 3
-      : (TOX_MAX[toxOf(st)] || 1) + fl(((st.lvl.level | 0) - 1) / 2);
+      : (TOX_MAX[toxOf(st)] || 1) + fl((charLv(st, "Toxicology") - 1) / 2);
 function toxEligible() {
   const R = ST.roll,
     t = R.type;
@@ -140,7 +140,7 @@ const talMax = (st, t) => {
   const j = TAL_T.indexOf(t);
   return st.id.type === "Enemy"
     ? TAL_BASE[j] * (TAL_CAT[st.enemy.cat] || 1)
-    : TAL_BASE[j] + TAL_UP[j] * Math.max(0, (st.lvl.level | 0) - 1);
+    : TAL_BASE[j] + TAL_UP[j] * Math.max(0, charLv(st, "Talisman User") - 1);
 };
 const talNeed = st => {
   const ts = curTraitSpell(),

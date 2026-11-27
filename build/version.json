@@ -1,7 +1,30 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.139.0",
+  "version": "0.7.140.0",
   "changelog": [
+    {
+      "v": "0.7.140.0",
+      "date": "2026-11-27",
+      "notes": [
+        "Partial build-out 3 (Phase 1, part 3)",
+        "Idealized Form: the Characteristics owned at the reset keep their Leveling Up bonuses (Multi-Tailed, Super Mode uses, Shinobi upgrades, Toxicology and Talisman uses, Invigorating Cum, Mech Battery Level Ups count the Levels before the reset) while they are not Removed",
+        "Negative Corruption: Corruption can be spent on a Sensitivity Roll (Corruption to spend, in the Sensitivity options); Negative Corruption lowers it",
+        "Orgasm Pleasure Reduction: at 1000 PP, a Successful Lewd or Violate Roll made with their Pussy or Ass reduces their PP by 800",
+        "Action Order: an action at several Characters (AOE, Omni, a Group) can be a Single Roll or up to Six Rolls (the Rolls choice); the targets after the first get their own roll",
+        "Slam!: the Second Attack Roll leaves out the Physical Traits other than Professional Warrior, No Need for Spells and Full Force",
+        "Mouth Onahole, Lubricated: Successful Violate Rolls advance Two Stages",
+        "Think Fast: with Combat Pragmatist any Item can be thrown (the Throw choice; its damage as Combat Pragmatist’s); Explosives can be thrown without it",
+        "Resize Convenience: under Magnificent Embiggen / Miniaturize the Items in their Inventory gain the Enlarged / Shrunken Modification until it ends",
+        "Perfect Fit and Material Alteration: the Item’s own Size / Material comes back at the End of Battle (it used to be lost); the Owner can keep the Changed Form (a checkbox under the Item’s Modifications)",
+        "Egg Nuke: the Curse Egg has the Explosive Categorization (Combo Craft; Think Fast throws it and it explodes where it lands, never harming the one who Birthed it)",
+        "Armory Creation: a new 0 AP ability imbues the Materialized Shield with one of their Elementals; it Negates that Elemental’s Damage",
+        "Mirror: a Spell aimed at the Mirror itself is reflected back automatically when the Mirror can take its Tier",
+        "Simplified GM Clothing Rules: Clothing Powered gives no dice (no CD is tracked) and Transmutation (Fashionista, Forge) can’t use the clothing",
+        "Ego Swap: the swap lasts while the Sustained Spell does (the players swap back when it ends); the Animakinesis Traits move with their own Soul to the other sheet",
+        "Checked as already built: One Spell Pony’s doubled Polemokinesis penalties and guaranteed Status Effects; Mouth Onahole’s Living Tongue, Super Suckage and Warm",
+        "Partial table: 15 rows closed (Idealized Form, Negative Corruption, Orgasm Pleasure Reduction, Slam!, One Spell Pony, Mouth Onahole, Think Fast, Resize Convenience, Perfect Fit, Material Alteration, Egg Nuke, Armory Creation, Mirror, Simplified GM Clothing Rules Option, Ego Swap), Multiple Rolls trimmed; 235 → 220 rows"
+      ]
+    },
     {
       "v": "0.7.139.0",
       "date": "2026-11-27",

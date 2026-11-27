@@ -657,6 +657,30 @@ function shiftRevert(o) {
   delete o.shiftFrom;
   delete o.shiftOD;
 }
+// Material Alteration / Perfect Fit: the Changed Form (m, spell-made; null: back to Normal) lasts until the End of Battle; the Item's
+// own modification of that kind waits in o.formWas and comes back then, unless the Owner keeps the Changed Form (o.keepForm)
+function formChange(o, n, m) {
+  const L = o.mods || [];
+  o.formWas = (o.formWas || []).concat(L.filter(x => x && x.n === n && !x.spell));
+  if (!o.formWas.length) delete o.formWas;
+  o.mods = L.filter(x => !(x && x.n === n));
+  if (m) o.mods.push(Object.assign({ n }, m, { spell: 1, form: 1 }));
+}
+// at the End of Battle: kept, the Changed Form becomes the Item's own; otherwise it goes and the Item's own comes back
+function formEnd(o) {
+  if (o.keepForm) {
+    (o.mods || []).forEach(m => {
+      if (m && m.form) {
+        delete m.spell;
+        delete m.form;
+      }
+    });
+  } else {
+    o.mods = (o.mods || []).filter(m => !(m && m.form)).concat(o.formWas || []);
+  }
+  delete o.formWas;
+  delete o.keepForm;
+}
 const addMod = (o, m) => {
   o.mods = (o.mods || []).filter(x => !(x && x.n === m.n && m.replace));
   delete m.replace;
@@ -1153,6 +1177,7 @@ function moreBattleEnd(st) {
     delete st.cur.animaLoss;
   }
   st.items.forEach(o => {
+    formEnd(o);
     o.mods = (o.mods || []).filter(m => !(m && m.spell));
     (o.mods || []).forEach(m => {
       if (m) delete m.disabled;
@@ -1161,6 +1186,7 @@ function moreBattleEnd(st) {
     delete o.csUsed;
   });
   st.clothes.forEach(c => {
+    if (c.formWas || (c.mods || []).some(m => m && m.form)) formEnd(c);
     if (c.styleWas != null) {
       c.style = c.styleWas;
       delete c.styleWas;
@@ -1190,7 +1216,7 @@ function moreRollUI(rtype, ts, R) {
     const L = [];
     T.forEach(t =>
       t.items
-        .concat(nm === "Fashionista" || nm === "Forge" ? t.clothes : [])
+        .concat((nm === "Fashionista" || nm === "Forge") && !t.simpleCloth ? t.clothes : []) // Simplified Clothing: not Transmutation
         .forEach(o => L.push([TAB_ID(t) + "|" + o.id, (t === ST ? "" : tabName(t) + ": ") + itemName(o)]))
     );
     x += `<div><label>Item</label>${sel("roll.srItem2", [["", "— choose —"]].concat(L), R.srItem2 || "")}</div>`;

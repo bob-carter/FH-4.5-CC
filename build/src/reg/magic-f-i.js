@@ -88,9 +88,15 @@ REG("False Shapeshifter", {
 });
 REG("Fashionista", {
   itemOpts: ["Slutty", "Cute", "Elegant", "Casual", "Sporty", "Gothic", "Fortified"],
+  // Simplified GM Clothing Rules Option: Transmutation is exempted, so their clothing can't be restyled
+  spellOk: () => {
+    const { t, o } = pickItem();
+    return o && o.parts && t.simpleCloth ? SIMPLE_CLOTH_NO : "";
+  },
   spell: () => {
-    const { o } = pickItem();
+    const { t, o } = pickItem();
     if (!o || !o.parts) return "choose a piece of clothing";
+    if (t.simpleCloth) return SIMPLE_CLOTH_NO;
     o.styleWas = o.styleWas ?? (o.style || "");
     o.style = ST.roll.itemOpt || "Slutty";
     return o.name + " restyled: " + o.style;
@@ -272,9 +278,12 @@ REG("Fling", {
 // Forge's raw material: an item on their person that uses OD with at least the Weight of what is Forged (Item Recycling), or their own
 // Clothes with the CD the Weight needs (Feathery 5, Light 10, Medium 20, Heavy 40, Cumbersome 80, Leaden 160); "" = it can be used
 const FORGE_CD = { 0: 5, 1: 10, 2: 20, 4: 40, 8: 80, 16: 160 }; // Feathery … Leaden
+// Simplified GM Clothing Rules Option: "exempt them from … Clothing Powered, Transmutation"
+const SIMPLE_CLOTH_NO = "Simplified Clothing Rules: Transmutation can't use their clothing";
 const forgeWhy = (t, o, k) => {
   if (!k) return "choose what to Forge";
   if (!o) return "choose the raw material (an item that uses OD, or their own clothing)";
+  if (o.parts && t.simpleCloth) return SIMPLE_CLOTH_NO;
   if (t !== ST) return "the raw material must be on their person";
   const w = itemProps(BYKEY[k], { key: k }).w;
   if (o.parts) {

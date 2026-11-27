@@ -166,7 +166,7 @@ function modPanel(list, i, o, isCloth) {
          return `<div style="border-top:1px solid var(--line);padding:8px 0"><div class="flex"><b>${esc(m.n)}</b>${implChip({ n: m.n })}<span class="tiny muted">${def ? def.cost + " pts" : ""}</span><button class="sm danger" style="margin-left:auto" data-a="rmMod" data-list="${list}" data-i="${i}" data-j="${j}">Remove</button></div>${modOptionsHTML(list, i, j, m, isCloth, o)}${def ? `<details class="more"><summary>Rules ▾</summary><div class="entry-text">${esc(def.t)}</div></details>` : ""}</div>`;
        })
        .join("") || `<div class="small muted">No modifications.</div>`
-   }
+   }${o.formWas || o.mods.some(m => m && m.form) ? `<div class="small" style="margin-top:4px">${chk(`${list}.${i}.keepForm`, !!o.keepForm, "Keep the Changed Form after the Battle (the Owner's choice)")}</div>` : ""}
    <div class="row" style="margin-top:6px"><div>${sel("", [["", "+ Add modification…"]].concat(avail.map(m => [m.n, m.n + " (" + m.cost + " pts)"])), "", `id="addMod-${list}-${i}"`)}</div><div class="shrink"><button class="sm" data-a="addMod" data-list="${list}" data-i="${i}">Add</button></div></div></div>`;
 }
 function clothPresetSelect() {

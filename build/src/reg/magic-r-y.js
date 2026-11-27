@@ -167,8 +167,37 @@ REG("Reroute", {
     }
   }
 });
+// Resize Convenience under Magnificent Embiggen / Miniaturize: the Items in their Inventory gain the Enlarged / Shrunken
+// Modification while it lasts (a Size Matters entry marked rc; the Item's own Size Matters waits in o.rcWas and comes back after)
+const rcSize = st =>
+  !hasName(st, "Resize Convenience")
+    ? ""
+    : reqFx(st, "fx:Embiggen@Magnificent")
+      ? "Enlarged"
+      : reqFx(st, "fx:Miniaturize@Magnificent")
+        ? "Shrunken"
+        : "";
 REG("Resize Convenience", {
   order: 20,
+  always: {
+    sync(st) {
+      const s = rcSize(st);
+      (st.items || []).forEach(o => {
+        const L = o.mods || [],
+          rc = L.find(m => m && m.rc);
+        if (rc && rc.size === s) return;
+        if (rc) {
+          o.mods = L.filter(m => m !== rc).concat(o.rcWas || []);
+          delete o.rcWas;
+        }
+        if (!s) return;
+        const M = o.mods || [];
+        o.rcWas = M.filter(m => m && m.n === "Size Matters");
+        o.mods = M.filter(m => !(m && m.n === "Size Matters")).concat([{ n: "Size Matters", size: s, rc: 1 }]);
+        if (!o.rcWas.length) delete o.rcWas;
+      });
+    }
+  },
   // Embiggen / Miniaturize don't tear their clothing or drop their items
   resizeKeep(st, o, what) {
     return what === "all";

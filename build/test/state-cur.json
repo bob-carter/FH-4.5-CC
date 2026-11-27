@@ -1281,6 +1281,11 @@
    "lifetime": "saved",
    "cleared": [],
    "note": "Escape tried against a bind: part → the turn (once per Bound limb a turn)"
+  },
+  "egoSwap": {
+   "lifetime": "saved",
+   "note": "Ego Swap: the other character whose soul is in this sheet while the Sustained Spell lasts (reg/magic-a-e.js)",
+   "cleared": []
   }
  }
 }

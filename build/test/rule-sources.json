@@ -37819,5 +37819,133 @@
    "b": "Magic",
    "q": "All changes made with Push & Pull are relative to their own Position. Cannot be used on a Bound / Penetrated Character or a Character Binding / Penetrating."
   }
+ ],
+ "pb3.idealLv": [
+  {
+   "b": "Magic",
+   "q": "- Bonuses gained from Characteristics by Leveling Up will be retained. This only applies if the Characteristic in question isn’t Removed."
+  }
+ ],
+ "pb3.negCorrSens": [
+  {
+   "b": "Base",
+   "q": "- Character has -20 Corruption. They use -10 on the 50 Sensitivity Roll they make, bringing it down to 40 and leaving them with a spare -10 Corruption to use for the remainder of the Battle."
+  }
+ ],
+ "pb3.oprLanded": [
+  {
+   "b": "Base",
+   "q": "- They make a Successful Lewd or Violate Roll with their Pussy or Ass, allowing them to have an Orgasm without any negative effects."
+  }
+ ],
+ "pb3.multiRolls": [
+  {
+   "b": "Base",
+   "q": "Actions that Target Multiple Body Parts or Characters which Require a Roll can be either done with a Single Roll or up to a Max of Six Rolls."
+  }
+ ],
+ "pb3.slam": [
+  {
+   "b": "Physical",
+   "q": "Only Certain Physical Traits are compatible with this Second Physical Roll. These Traits are the following: … - Professional Warrior"
+  },
+  {
+   "b": "Physical",
+   "q": "Only Certain Physical Traits are compatible with this Second Physical Roll. These Traits are the following: … - No Need for Spells"
+  },
+  {
+   "b": "Physical",
+   "q": "Only Certain Physical Traits are compatible with this Second Physical Roll. These Traits are the following: … - Full Force"
+  }
+ ],
+ "pb3.ospPolemo": [
+  {
+   "b": "Soul",
+   "q": "The Penalties for gaining Combat Spells from Polemokinesis are Doubled. Choosing All Three Penalties will make Any Status Effect triggered by their Combat Spell Guaranteed unless the Opponent is Immune to it."
+  }
+ ],
+ "pb3.mouthOna": [
+  {
+   "b": "Items",
+   "q": "An Artificial Mouth designed to pleasure Cocks and Tentacles made to feel like one is receiving a blowjob. Comes in a variety of Different Lip Models."
+  },
+  {
+   "b": "Items",
+   "q": "Living Tongue | Opponent forced to make Two Sensitivity Rolls."
+  },
+  {
+   "b": "Items",
+   "q": "Super Suckage | Ejaculation Cooldown is Disabled."
+  },
+  {
+   "b": "Items",
+   "q": "Warm | PP gained is Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Lubricated | Successful Violate Rolls advance Two Stages."
+  }
+ ],
+ "pb3.thinkFast": [
+  {
+   "b": "Physical",
+   "q": "All Items can be thrown to Damage Opponents if the Character has Combat Pragmatist."
+  }
+ ],
+ "pb3.resizeConv": [
+  {
+   "b": "Magic",
+   "q": "When the Character is under the influence of Magnificent Embiggen, Items within their Inventory will gain the Enlarged Modification. Likewise, being under the influence of Magnificent Miniaturize, Items will gain the Shrunken Modification. The Items will return to their original size once either Embiggen or Miniaturize is no longer Active."
+  }
+ ],
+ "pb3.perfectFit": [
+  {
+   "b": "Magic",
+   "q": "There is no such thing as one size fits all. … Items revert back to their Original Form at the End of Battle, but can retain their Changed Formed if the Owner desires it."
+  }
+ ],
+ "pb3.matAlt": [
+  {
+   "b": "Magic",
+   "q": "Items revert back to their Original Form at the End of Battle, but can retain their Changed Formed if the Owner desires it."
+  }
+ ],
+ "pb3.eggNuke": [
+  {
+   "b": "Curses",
+   "q": "The Curse Egg they Birth houses a compressed, unstable mass of Mana that explodes upon anything impacting it. This adds the Explosive Categorization to the Curse Egg."
+  }
+ ],
+ "pb3.armoryImbue": [
+  {
+   "b": "Magic",
+   "q": "If the Character possesses Any Elementals, they can Imbue their Materialized Shield with One for 0 AP. This will allow the Shield to Negate Any Damage from the Same Elemental."
+  }
+ ],
+ "pb3.mirror": [
+  {
+   "b": "Items",
+   "q": "Something to keep in mind; Spells that directly Target the Mirror will automatically Reflect back as long as the Mirror can handle the Spell Tier."
+  }
+ ],
+ "pb3.simpleCloth": [
+  {
+   "b": "Items",
+   "q": "The Simplified Clothing Rules will exempt them from anything that requires Tracking CD or benefiting from having their Clothing be treated as an Item. … - Clothing Powered"
+  },
+  {
+   "b": "Items",
+   "q": "The Simplified Clothing Rules will exempt them from anything that requires Tracking CD or benefiting from having their Clothing be treated as an Item. … - Transmutation"
+  }
+ ],
+ "pb3.egoSwap": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target | Tier: Minor | Requires an Equipped Soul Fragment | Can only be Cast with Anima."
+  },
+  {
+   "b": "Magic",
+   "q": "All Animakinesis Traits will only be usable by the Original Soul who had it and they will be able to still use them in their new body."
+  }
  ]
 }

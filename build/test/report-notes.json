@@ -1481,11 +1481,6 @@
    "Semen landing Outside, and the Draconic Spirit origins (no origin choice on the sheet)."
   ],
   [
-   "One Spell Pony",
-   "Chosen Spell for 0 Mana; every other Spell blocked.",
-   "Doubled Polemokinesis penalties and the guaranteed-status option."
-  ],
-  [
    "Possessive",
    "Near ally rolls Resistance against Curse Rolls; −5 Resistance per failure.",
    "The claimed-ally protection (Enthrallment, Command, Task, the listed equipment) and protecting against Curse effects / equipment."
@@ -1621,11 +1616,6 @@
    "The random Special Status Effects on low rolls; sprays on Orgasm and high Sensitivity Rolls; Additional Hits forcing a Breast Sensitivity Roll."
   ],
   [
-   "Mouth Onahole",
-   "Held, Initiated By Violate; Living Tongue two Sensitivity Rolls, Super Suckage no Ejaculation cooldown, Warm PP doubled.",
-   "Lubricated (two stages)."
-  ],
-  [
    "Musical Instrument",
    "Played (1 AP) until the player's next turn: them and every Near / Far character get Sensational Dancer's, Battle Dancer's (+3 AP) and Whirlwind Dance's (every body part) improvements.",
    "The Pitch improvements by combined Instrument weight; The Art of War."
@@ -1704,11 +1694,6 @@
    "Reverse Shadow Puppetry",
    "Frees the Caster's Bound parts when their Shadow is Near.",
    "Paying the Shadow's AP and Mana, its Roll Strength, the Advanced Puppetry and Same Body Parts conditions."
-  ],
-  [
-   "Idealized Form",
-   "The reset to Level 1 (an ability) keeps the Level Up stats and Sacrifice Exchange losses; its Level 9 requirement stays met.",
-   "Keeping the Characteristic bonuses earned by Leveling Up."
   ],
   [
    "Soul Rend",
@@ -1839,11 +1824,6 @@
    "Exonerate",
    "Removes One Curse from a willing Character (they choose it); Holy's tier boost.",
    "Purification (a Lewd Curse back into its Chaste Blessing); Removing Curses, Malice Infused and Profane from Items; its Attack Roll against Certain Opponents; dismissing a Demon Summoned with a Seal of Ars Goetia."
-  ],
-  [
-   "Think Fast",
-   "Throwing a Weapon with an Attack Roll at Far characters (Distant with Dedicated Warrior); Right Back At Ya.",
-   "With Combat Pragmatist, any Item thrown (only Weapons can be picked)."
   ],
   [
    "Cybernetics",
@@ -2141,11 +2121,6 @@
    "A Duplicate Merging with Another Duplicate; Duplicates' Single HP Pool (each Body Part keeps its own HP; only the Main Body's Max HP is set); Duplicates sharing a Single Soul (Main Stats, Curses, Blessings and Soul Characteristics affect everyone) and a Single HP Pool; no EP for Defeating a Duplicate."
   ],
   [
-   "Resize Convenience",
-   "Embiggen / Miniaturize don't tear their clothing or drop their items.",
-   "Inventory Items gaining the Enlarged / Shrunken Modification under Magnificent Embiggen / Miniaturize."
-  ],
-  [
    "Magic Devour",
    "Consuming Spells for Mana / HP; triggered by Elemental Resistance, Immunity, Absorption or Mana Barrier.",
    "Its trigger conditions: Elemental Affinity only against an Elemental they are Immune to, Elemental Imbalance only against one they Resist, Magic Resistance only on a roll of 1."
@@ -2241,11 +2216,6 @@
    "The Escape Roll column: no Escape Roll for a bound Prehensile Tail, Multi-Tailed or Wondrous Wings; Hair: Tangled: −1 AP for each Bound Hair Tendril."
   ],
   [
-   "Negative Corruption",
-   "Spending Corruption on Combat Rolls.",
-   "Spending it on a Sensitivity Roll."
-  ],
-  [
    "Steel Chains (pulling)",
    "Pulling a Far Character Near with Knock Down; Lead Weight can't be pulled.",
    "The Target pulling them instead for 1 AP (only a note); the Chains attached to the Bound Character can be Targeted."
@@ -2296,14 +2266,9 @@
    "Forced Indirect's Top 20% read from the triggering roll (it is asked); after a Delay, anything that can cause Ejaculation triggering it Automatically; Outside: −25 Mana unless Evaded (a note)."
   ],
   [
-   "Orgasm Pleasure Reduction",
-   "PP −800 at 1000 PP with a Sensitivity Roll of 61 or Higher, or Masturbating.",
-   "A Successful Lewd or Violate Roll made with their Pussy or Ass against someone."
-  ],
-  [
    "Multiple Rolls (Action Order)",
-   "Actions on several Body Parts or Characters as a Single Roll.",
-   "Choosing up to a Max of Six Rolls instead."
+   "Actions on several Characters (AOE, Omni, a Group): a Single Roll or up to Six Rolls (the Rolls choice on the roll panel; the targets after the first get their own roll, any past the sixth share the first).",
+   "Several Body Parts of one Character (Dense, Whirlwind Dance with a Musical item) are still one roll."
   ],
   [
    "Enemy required Traits",
@@ -2349,11 +2314,6 @@
    "Honeyed Words",
    "The Curse Roll against Resistance, once a turn, Voice blocks.",
    "The forced move and Airborne Grounding (notes); not usable on a Character incapable of Changing Position."
-  ],
-  [
-   "Slam!",
-   "Moving the Opponent Far and smashing them into a Second Opponent.",
-   "The Second Attack limited to Professional Warrior, No Need for Spells and Full Force."
   ],
   [
    "Aphrodisiac Fluid",
@@ -2411,11 +2371,6 @@
    "The Tongue Casting Spells while Binding a Target."
   ],
   [
-   "Armory Creation",
-   "Materialized Weapons, Shields and Ammo; Materialized Weapons can't be given a Physical Status Effect.",
-   "Imbuing the Materialized Shield with an Elemental (0 AP) to Negate that Elemental's Damage."
-  ],
-  [
    "Living Item",
    "Merging an Item with a Soul Fragment into a Tsukumogami.",
    "Extracting or swapping the Tsukumogami's Soul Characteristic."
@@ -2424,11 +2379,6 @@
    "Possession",
    "The Violate Roll that Possesses an Opponent.",
    "Using the victim's Traits as well as their own."
-  ],
-  [
-   "Perfect Fit",
-   "Enlarging / Shrinking an Item; not Consumables or Sentient Sex Doll.",
-   "Reverting the Item to its Original Form at the End of Battle."
   ],
   [
    "Disenchant",
@@ -2521,11 +2471,6 @@
    "Exposing the Orifice to Equip or Unequip; Only One Insertable per Orifice; an Insertable in a Covered Orifice can't be Targeted."
   ],
   [
-   "Simplified GM Clothing Rules Option",
-   "Covered / Destroyed / Removed per body part and layer; no Lewd / Violate penalty, no individual Clothing bonuses or Modifications; Clothing is no longer an Item (its Weight drops out).",
-   "Exempting Clothing Powered (still selectable, its dice read CD 0) and Transmutation (Fashionista and Forge still list the clothing)."
-  ],
-  [
    "Pacification Equipment Placement & Removal",
    "Placing, Escape Rolls against the Roll Strength, Restraints coming off at once, anything else Unequipped for AP afterwards.",
    "A piece that can't be Rolled for while Both Arms are Bound with no Extra Limbs to help (the Blindfold example)."
@@ -2536,11 +2481,6 @@
    "The associated Curse at Strength 50 while Equipped (not inflicted), its Strength taking precedence over the Character's own, and its being visible to everyone."
   ],
   [
-   "Mirror",
-   "1 AP (this turn's or the next): an incoming Spell reflected back if its Weight can take the Tier, otherwise the Mirror shatters.",
-   "Spells that directly Target the Mirror (aimed at it as an Item) automatically Reflecting back."
-  ],
-  [
    "Chastity Device",
    "Bra, Belt or Cage: their Body Parts count as Covered while it is on; a Special Key.",
    "Equipped to the Main Body; the Body Part it Covers must be Exposed to Place or Equip it."
@@ -2549,11 +2489,6 @@
    "Siphoning",
    "A Penalty for the Character and a Bonus for the Opponent by where the Semen went; they end with the battle or the giver's Defeat.",
    "On a Forced Activation, the Character who Triggered it picking the Penalty and the Bonus (a die picks)."
-  ],
-  [
-   "Egg Nuke",
-   "The Curse Egg explodes: 40 × Delays Spell Damage to All Body Parts and Items Near it (Omni past 4 Delays).",
-   "The Explosive Categorization for the Curse Egg (Explosive rules)."
   ],
   [
    "Horny",
@@ -2584,16 +2519,6 @@
    "Don’t Feel A Thing",
    "Sensitivity HP Damage and Mana Loss held back, Pleasure still gained, all applied at once after 20 Sensitivity Rolls.",
    "The held damage applied when it ends any other way; Additional Effects held back too."
-  ],
-  [
-   "Ego Swap",
-   "The players swap sheets (an effect note).",
-   "Its header (Sustained, an Equipped Soul Fragment, only with Anima); Animakinesis Traits staying with the Original Soul in its new body."
-  ],
-  [
-   "Material Alteration",
-   "The Material and its effects (Material Means); it reverts at the End of Battle.",
-   "Keeping the Changed Form if the Owner desires it."
   ],
   [
    "Relentless",

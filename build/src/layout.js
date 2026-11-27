@@ -89,6 +89,12 @@ function corrSpend(R) {
   const a = Math.abs(+R.corr || 0);
   return (C.corr < 0 ? -1 : 1) * a;
 }
+// Corruption spent on a Sensitivity Roll (roll.corr2), at most what is left this battle (Base Mechanics: "use -10 on the 50
+// Sensitivity Roll they make, bringing it down to 40")
+function sensCorr(R) {
+  const left = Math.max(0, Math.abs(C.corr | 0) - (ST.cur.corrSpent | 0));
+  return corrSpend({ corr: Math.min(Math.abs(+R.corr2 || 0), left) });
+}
 function paneFocus(ev) {
   const p = ev.target && ev.target.closest && ev.target.closest(".pane[data-pane]");
   if (!p) {
@@ -224,14 +230,16 @@ function sensCalc() {
   const sa = C.sen.SEN,
     sz = C.sen[SENKEY[zone]] || { add: 0, list: [], factor: 1 };
   const cp = R.cloth === "auto" ? clothPenaltyFor(C, zone) : { v: +R.cloth, txt: "manual" };
-  const sit = +R.sit2 || 0;
+  const sit = (+R.sit2 || 0) + sensCorr(R),
+    corr = sensCorr(R);
   const hole = holeFor(zone),
     stg = hole ? ST.pen[hole] : 0,
     pm = hole === "Nipples" ? NIP_PEN_MULT[stg] : PEN_MULT[stg];
   const L = sa.list
     .concat(sz.list)
     .concat(cp.v ? [{ src: "Clothing: " + cp.txt, op: "+", v: cp.v }] : [])
-    .concat(sit ? [{ src: "Situational", op: "+", v: sit }] : []);
+    .concat(sit - corr ? [{ src: "Situational", op: "+", v: sit - corr }] : [])
+    .concat(corr ? [{ src: "Corruption spent", op: "+", v: corr }] : []);
   const add = sa.add + sz.add + cp.v + sit;
   const lo = Math.max(1, fl(1 * sa.factor) + add),
     hi = Math.max(1, fl(dice * sa.factor) + add);

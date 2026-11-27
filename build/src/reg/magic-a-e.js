@@ -141,8 +141,37 @@ const armKinds = () =>
       : []
   ); // "Corruption Stage: Sinful Or Higher"
 const armPEs = () => E.filter(e => e.b === "Item" && e.g === "Pacification Equipment").map(e => [e.key, e.n]);
+// Armory Creation: a Character with Any Elementals can Imbue their Materialized Shield (o.armShield) with One for 0 AP (o.armEl): the
+// Shield Negates Any Damage from the Same Elemental (reg/item.js shieldTake)
+const armShields = st => (st.items || []).filter(o => o.armShield && !o.dropped);
 REG("Armory Creation", {
   order: 0, // explicit since v0.7.41.0: the default it always ran at
+  ability: {
+    name: "Imbue the Materialized Shield (0 AP)",
+    cost: { AP: 0 },
+    ok: () => (!armShields(ST).length ? "No Materialized Shield" : !mbElems(ST).length ? "Needs Any Elementals" : ""),
+    ui: () =>
+      sel(
+        "",
+        armShields(ST).map(o => [o.id, itemName(o) + (o.armEl ? " (" + o.armEl + ")" : "")]),
+        "",
+        'class="abil-in" data-in="o" style="width:auto" title="The Materialized Shield"'
+      ) +
+      sel(
+        "",
+        [...new Set(mbElems(ST))].map(n => [n, n]),
+        "",
+        'class="abil-in" data-in="el" style="width:auto" title="The Elemental"'
+      ),
+    use: i => {
+      const L = armShields(ST),
+        o = L.find(x => x.id === i.o) || L[0],
+        el = i.el || mbElems(ST)[0];
+      if (!o || !el) return (note("Pick the Materialized Shield and the Elemental."), false);
+      o.armEl = el;
+      return itemName(o) + " imbued with " + el + ": it Negates Any " + el + " Damage";
+    }
+  },
   rollUI(st, o, rtype, ts) {
     if (!ts || ts.name !== "Armory Creation") return "";
     const k = st.roll.armKind || "W1",
@@ -187,7 +216,7 @@ REG("Armory Creation", {
         t,
         "Shield Bearer",
         "Materialized Shield (OD " + od + ", DN d" + dn + ")",
-        Object.assign(ex, { od, tierSet: ["Materialized", {}, {}, [], [], { w: 0, od, dn }] })
+        Object.assign(ex, { od, armShield: 1, tierSet: ["Materialized", {}, {}, [], [], { w: 0, od, dn }] })
       );
       return tabName(t) + " receives a materialized Shield (OD " + od + ", DN d" + dn + ")";
     }
@@ -880,18 +909,64 @@ REG("Earthquake", {
     );
   }
 });
+// Ego Swap (a Sustained Spell): the two characters' players swap sheets while it is sustained (cur.egoSwap: the other one); "All
+// Animakinesis Traits will only be usable by the Original Soul who had it and they will be able to still use them in their new
+// body": each sheet's Animakinesis Traits move to the other sheet meanwhile (o.egoFrom: the sheet they came from)
+const egoAnima = st => (st.traits || []).filter(o => !o.egoFrom && BYKEY[o.key] && BYKEY[o.key].g === "Animakinesis");
+const egoSwapPlayers = (a, b) => {
+  const p = a.id.player;
+  a.id.player = b.id.player;
+  b.id.player = p;
+  const L = egoAnima(a),
+    M = egoAnima(b);
+  a.traits = a.traits.filter(o => !L.includes(o)).concat(M.map(o => Object.assign(o, { egoFrom: TAB_ID(b) })));
+  b.traits = b.traits.filter(o => !M.includes(o)).concat(L.map(o => Object.assign(o, { egoFrom: TAB_ID(a) })));
+};
+// the souls go back: the players, and each Animakinesis Trait to the sheet it came from
+const egoUnswap = (a, b) => {
+  const p = a.id.player;
+  a.id.player = b.id.player;
+  b.id.player = p;
+  const back = (x, y) => {
+    const L = x.traits.filter(o => o.egoFrom === TAB_ID(y));
+    x.traits = x.traits.filter(o => !L.includes(o));
+    L.forEach(o => delete o.egoFrom);
+    return L;
+  };
+  const toB = back(a, b),
+    toA = back(b, a);
+  a.traits = a.traits.concat(toA);
+  b.traits = b.traits.concat(toB);
+};
 REG("Ego Swap", {
+  order: 5,
+  // the Sustained Spell gone (cancelled, not paid, broken, the battle over): the souls go back
+  always: {
+    sync(st) {
+      const t = st.cur.egoSwap && tabOf(st.cur.egoSwap);
+      if (!st.cur.egoSwap) return;
+      const on = t && [st, t].some(x => fxList(x).some(e => e.name === "Ego Swap" && e.sus));
+      if (on) return;
+      if (t && t.cur.egoSwap === TAB_ID(st)) {
+        egoUnswap(st, t);
+        delete t.cur.egoSwap;
+        t.temps = fxList(t).filter(e => e.name !== "Souls swapped");
+      }
+      delete st.cur.egoSwap;
+      st.temps = fxList(st).filter(e => e.name !== "Souls swapped");
+    }
+  },
   spell: t => {
-    const a = ST.id.player,
-      b = t.id.player;
-    ST.id.player = b;
-    t.id.player = a;
+    if (!t || t === ST) return "Ego Swap needs another character";
+    egoSwapPlayers(ST, t);
+    ST.cur.egoSwap = TAB_ID(t);
+    t.cur.egoSwap = TAB_ID(ST);
     [ST, t].forEach(x =>
       addEffect(x, {
-        name: "Ego Swap",
-        src: tabName(ST),
+        name: "Souls swapped",
+        src: "Ego Swap",
         unique: 1,
-        note: "Souls swapped: players use each other's sheets (Animakinesis stays with the original Soul)"
+        note: "Ego Swap: players use each other's sheets while it is Sustained (Animakinesis Traits go with their own Soul)"
       })
     );
     return "Souls swapped with " + tabName(t) + " (players swapped)";

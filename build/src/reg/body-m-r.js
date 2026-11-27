@@ -204,12 +204,12 @@ REG("Multi-Tailed", {
   // Bound tables: Binding Any Tail Disables the Actions made with All Tails (actions.js)
   rules: { allTailsBound: 1 },
   vAuto(st, o) {
-    return (o.tier | 0) === 0 ? 8 : (o.tier | 0) === 1 ? Math.min(8, fl((st.lvl.level | 0) / 3)) : null;
+    return (o.tier | 0) === 0 ? 8 : (o.tier | 0) === 1 ? Math.min(8, fl(charLv(st, "Multi-Tailed") / 3)) : null;
   },
   vAutoWhy(st, o) {
     return (o.tier | 0) === 0
       ? "Immediate: all nine tails"
-      : "Gradual: one more tail every three levels (level " + (st.lvl.level | 0) + ")";
+      : "Gradual: one more tail every three levels (level " + charLv(st, "Multi-Tailed") + ")";
   },
   sync(st, o) {
     const v = REGS["Multi-Tailed"].vAuto(st, o);

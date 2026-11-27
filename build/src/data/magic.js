@@ -60,6 +60,6 @@ N("Embiggen","Miniaturize");
 X("Invigorate",{},{gate:1,t:[["Minor (BPD ×1.5)",{"BPD*":1.5}],["Moderate (×2)",{"BPD*":2}],["Major (×2.5)",{"BPD*":2.5}],["Monumental (×3)",{"BPD*":3}],["Magnificent (×3.5)",{"BPD*":3.5}]],c:[["Sustained on self",{},0]],note:"Spell; the tier multiplier only applies while the toggle is on."});
 X("Enfeeble",{},{gate:1,t:[["Minor (BPD ÷1.5)",{"BPD/":1.5}],["Moderate (÷2)",{"BPD/":2}],["Major (÷2.5)",{"BPD/":2.5}],["Monumental (÷3)",{"BPD/":3}],["Magnificent (÷3.5)",{"BPD/":3.5}]],c:[["Affecting self",{},0]]});
 N("True Doll","False Shapeshifter","Baleful Transformation");
-X("Idealized Form",{},{req:"Level 9",note:"Set the Level to 1 and change the Body and Idios Kosmos Characteristics by hand. Keep: Stats from Level Ups (and those lost to Sacrifice Exchange), TP from Sacrifice Exchange or Characteristics (spent on kept Traits; Idealized Form stays), and Level Up bonuses of kept Characteristics."});
+X("Idealized Form",{},{req:"Level 9",note:"Set the Level to 1 and change the Body and Idios Kosmos Characteristics by hand. Keep: Stats from Level Ups (and those lost to Sacrifice Exchange), TP from Sacrifice Exchange or Characteristics (spent on kept Traits; Idealized Form stays), and Level Up bonuses of kept Characteristics (their Level-based bonuses count the Levels before the reset while they are kept)."});
 G("Lactokinesis","",0);
 N("Dribble","Suckle","Creampuff","Pasteurization","Moovement","Nurse","Refresh","Cold Storage","White Armoury");

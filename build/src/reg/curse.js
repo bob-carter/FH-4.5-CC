@@ -136,7 +136,32 @@ REG("Attraction", {
   },
   manual: ["Became Near after being alone", 0, 0]
 });
-// Breedgasm: birth of the Curse Egg (Egg Nuke: it explodes)
+// Egg Nuke: the Curse Egg explodes (at: the character it was thrown at, else where it lies, Near ST). AOE: everyone Near it;
+// Delayed beyond 4 Turns, Omni; their body parts and equipped Items; never the Character who Birthed it nor their Items
+function eggBoom(egg, at) {
+  const mom = tabOf(egg.curseEgg);
+  const L = (egg.omni ? TABS.slice() : at ? [at].concat(nearOf(at)) : [ST].concat(nearOf(ST))).filter(
+    (t, i, a) => t !== mom && a.indexOf(t) === i
+  );
+  L.forEach(t => {
+    const tC = computeFor(t);
+    tC.parts.forEach(p => (t.hp[p.n] = Math.max(0, tC.hpOf(p.n) - egg.nuke)));
+    (t.items || [])
+      .filter(x => x.eq && !x.dropped)
+      .forEach(x => {
+        const mx = itemProps(BYKEY[x.key], x).od;
+        if (mx) x.od = Math.max(0, (x.od ?? mx) - egg.nuke);
+      });
+  });
+  return (
+    egg.nuke +
+    " Spell Damage (" +
+    (egg.omni ? "Omni" : "AOE") +
+    ") to every body part and equipped Item of " +
+    (L.map(tabName).join(", ") || "nobody")
+  );
+}
+// Breedgasm: birth of the Curse Egg (Egg Nuke: it explodes; the Explosive Categorization)
 function breedBirth(st, o) {
   const S = bcS(o);
   const nuke = hasName(st, "Egg Nuke");
@@ -149,7 +174,14 @@ function breedBirth(st, o) {
     st,
     "Something of Note",
     "Curse Egg" + (nuke ? " (Egg Nuke: " + dmg + " Spell Damage, " + ((S.delays | 0) > 4 ? "Omni" : "AOE") + ")" : ""),
-    { eq: false, dropped: true, curseEgg: TAB_ID(st), nuke: nuke ? dmg : 0, omni: nuke && (S.delays | 0) > 4 ? 1 : 0 }
+    {
+      eq: false,
+      dropped: true,
+      curseEgg: TAB_ID(st),
+      nuke: nuke ? dmg : 0,
+      omni: nuke && (S.delays | 0) > 4 ? 1 : 0,
+      ...(nuke ? { explosive: 1 } : {}) // Egg Nuke: the Explosive Categorization
+    }
   );
   return "gives birth to a Curse Egg (dropped Near them) · Ahegao";
 }
@@ -219,26 +251,7 @@ REG("Breedgasm", {
       const j = ST.items.findIndex(x => x.curseEgg && x.nuke);
       if (j < 0) return;
       const egg = ST.items.splice(j, 1)[0];
-      // AOE: everyone Near the mother; Delayed beyond 4 Turns, Omni (everyone else); their body parts and equipped Items
-      const L = egg.omni ? TABS.filter(t => t !== ST) : nearOf(ST);
-      L.forEach(t => {
-        const tC = computeFor(t);
-        tC.parts.forEach(p => (t.hp[p.n] = Math.max(0, tC.hpOf(p.n) - egg.nuke)));
-        (t.items || [])
-          .filter(x => x.eq && !x.dropped)
-          .forEach(x => {
-            const mx = itemProps(BYKEY[x.key], x).od;
-            if (mx) x.od = Math.max(0, (x.od ?? mx) - egg.nuke);
-          });
-      });
-      log(
-        "Egg Nuke",
-        egg.nuke +
-          " Spell Damage (" +
-          (egg.omni ? "Omni" : "AOE") +
-          ") to every body part and equipped Item of " +
-          (L.map(tabName).join(", ") || "nobody")
-      );
+      log("Egg Nuke", eggBoom(egg, null));
       commit();
     }
   },

@@ -1,10 +1,13 @@
-Full check: current v0.7.139.0 against HEAD (6293c53)
+Full check: current v0.7.140.0 against HEAD (9447c1a)
 Goldens: 2441 / 2441 match
 Interactions: 25 / 26 match
-  cum and milk: setup state log
-Tables: 2 differences (476 entries)
-  SR Hypnotic Suggestion: differs
-  ADV Mana Barrier: differs
-Rules: 2210 / 2210 pass
+  blessing buttons: birth state, rows after state
+Tables: 5 differences (476 entries)
+  ABIL : key order differs
+  ABIL Shinobi No Jutsu: differs
+  ABIL Armory Creation: added
+  SR Think Fast: differs
+  SR Combat Pragmatist: differs
+Rules: 2226 / 2226 pass
 Files: 71 / 71 pass
 FAILED in 192 s

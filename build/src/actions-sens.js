@@ -30,7 +30,13 @@ function sensRollRaw(extra, label) {
     sz = C.sen[SENKEY[zone]] || { add: 0, list: [] };
   const factor = sa.factor;
   const cp = R.cloth === "auto" ? clothPenaltyFor(C, zone) : { v: +R.cloth, txt: "manual" };
-  const sit = +R.sit2 || 0,
+  // Corruption spent on this Sensitivity Roll (with the character's own sign: Negative Corruption lowers it)
+  const corr = sensCorr(R);
+  if (R.corr2) {
+    ST.cur.corrSpent = (ST.cur.corrSpent | 0) + Math.abs(corr);
+    R.corr2 = 0;
+  }
+  const sit = (+R.sit2 || 0) + corr,
     ex = extra || 0;
   const nn = ST.cur.noNegSens;
   delete ST.cur.noNegSens;
@@ -327,7 +333,7 @@ function sensRollRaw(extra, label) {
     const bp = bcSensPost(total, chart, label);
     if (bp) effect += " · " + bp;
   }
-  const calc = `d${dice} → ${raw}${factor !== 1 ? " " + factorTxt(factor) + " = " + fl(raw * factor) : ""}${sa.add ? "  " + sgn(sa.add) + " SEN" : ""}${sz.add ? "  " + sgn(sz.add) + " " + ZONENAME[zone] : ""}${cp.v ? "  " + sgn(cp.v) + " clothing" : ""}${sit ? "  " + sgn(sit) + " situational" : ""}${ex ? "  " + sgn(ex) + " " + (label || "extra") : ""} = ${total}${nat ? " (NATURAL 100)" : ""}
+  const calc = `d${dice} → ${raw}${factor !== 1 ? " " + factorTxt(factor) + " = " + fl(raw * factor) : ""}${sa.add ? "  " + sgn(sa.add) + " SEN" : ""}${sz.add ? "  " + sgn(sz.add) + " " + ZONENAME[zone] : ""}${cp.v ? "  " + sgn(cp.v) + " clothing" : ""}${sit - corr ? "  " + sgn(sit - corr) + " situational" : ""}${corr ? "  " + sgn(corr) + " Corruption" : ""}${ex ? "  " + sgn(ex) + " " + (label || "extra") : ""} = ${total}${nat ? " (NATURAL 100)" : ""}
 ${chart} chart ${total > 50 ? "(51+)" : ""}: ${name}${effect ? " — " + effect : ""}
 PP:   ${PLEASURE[zone][b]} (${ZONENAME[zone] || zone} band ${["1–10", "11–25", "26–50", "51–75", "76+"][b]})${ppF !== 1 ? " ×" + ppF + " PP mods" : ""}${pm !== 1 ? " ×" + pm + " " + hole + " stage " + stg : ""}${(+R.ppMult || 1) !== 1 ? " ×" + R.ppMult + " mult" : ""}${sexX !== 1 ? " ×" + sexX : ""} = +${pp}
 Mana: −${manaLoss}${pm !== 1 && mana ? " (×" + pm + " " + hole + " stage)" : ""}   Damage: ${dmg}${pm !== 1 && dmg ? " (×" + pm + " " + hole + " stage)" : ""}${ignore ? " (ignored: Super Mode / Heart Knight)" : ""}
@@ -370,7 +376,8 @@ ${applied.length ? "Applied: " + applied.join(" · ") : "(nothing auto-applied)"
       rollBreakdown(sa.list),
       rollBreakdown(sz.list),
       cp.v ? sgn(cp.v) + " " + cp.txt : "",
-      sit ? sgn(sit) + " situational" : "",
+      sit - corr ? sgn(sit - corr) + " situational" : "",
+      corr ? sgn(corr) + " Corruption spent" : "",
       ex ? sgn(ex) + " " + (label || "") : "",
       pm !== 1 ? hole + " Stage " + stg + ": PP, Mana loss and damage ×" + pm + "" : "",
       ppNotes.join(", "),

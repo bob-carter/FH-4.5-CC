@@ -662,6 +662,7 @@ function bpTargets(s) {
   // Whirlwind Dance: an Attack into a whole group (2 AP)
   if ((R.type === "ATT" || srWhirl()) && regRule(ST, "whirlwind"))
     h += tg("roll.whirl", R.whirl, "Whirlwind Dance (AOE, 2 AP)");
+  if (mode !== "single" && rollTargets().length > 1) h += bpRow("Rolls", nRollsSel(R));
   if (mode === "omni")
     return (
       h +

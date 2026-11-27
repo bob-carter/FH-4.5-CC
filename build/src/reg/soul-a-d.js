@@ -362,7 +362,9 @@ const SUPER = "Super Mode active (d100, ×2 rolls/BPD/SD/MR/AP)",
 const superOn = o => !!(o.c || {})[SUPER],
   superAft = o => !!(o.c || {})[SUPER_AFT];
 const superMax = st =>
-  (st.id.type === "Enemy" ? Math.max(1, CAT.indexOf(st.enemy.cat) + 1) : 1 + fl((st.lvl.level | 0) / 4)) +
+  (st.id.type === "Enemy"
+    ? Math.max(1, CAT.indexOf(st.enemy.cat) + 1)
+    : 1 + fl(charLv(st, "Super Mode Transformation") / 4)) +
   (st.cur.superBonus | 0); // Resonate: +1 per Opponent Defeated while it is active (reg/mods-tsuku.js)
 function superEnd(st, o, why) {
   const n = st.cur.superTurns | 0;

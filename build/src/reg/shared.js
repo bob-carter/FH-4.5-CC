@@ -24,6 +24,13 @@ const cyPart = (st, p) => {
   return !!(c && c.cyber && c.cyber.parts.has(p));
 };
 // (Power Armor Upgrade) or "Cybernetics: <group> Mod" (any Mod of that group installed)
+// Idealized Form: a Characteristic owned at the reset to Level 1 (lvl.ideal.keep) keeps the bonuses it gained by Leveling Up, so its
+// level-based bonuses count the Levels before the reset as well (only while the Characteristic isn't Removed)
+function charLv(st, n) {
+  const L = (st.lvl && st.lvl.level) | 0 || 1,
+    I = st.lvl && st.lvl.ideal;
+  return I && (I.keep || []).includes(n) && hasName(st, n) ? L + Math.max(0, (I.from | 0) - 1) : L;
+}
 // Once per Opponent per Turn (Ambush, Assassin): true the first time against that opponent this turn, and marks it
 function oncePerOpp(st, key, vs) {
   const c = st.cur.oppOnce || (st.cur.oppOnce = {});
@@ -70,6 +77,8 @@ function itemRec(e) {
   const R = e && REGS[e.n];
   return (R && R.item) || {};
 }
+// an Explosive: the Explosive Item, or an Item given the Explosive Categorization (Egg Nuke's Curse Egg: o.explosive)
+const itemExplosive = o => !!o && (!!o.explosive || (BYKEY[o.key] || {}).s === "Explosive");
 function itemIs(o, flag) {
   return !!itemRec(o && BYKEY[o.key])[flag];
 }

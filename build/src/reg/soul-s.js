@@ -23,7 +23,7 @@ const SHIN = {
 };
 // Every Two Levels: +1 to either the Loadout or the Uses (the Loadout's upgrades are counted first)
 const shinUp = (st, o, k) => {
-  const n = fl((st.lvl.level | 0) / 2),
+  const n = fl(charLv(st, "Shinobi No Jutsu") / 2),
     load = Math.min(o.upLoad | 0, n);
   return k === "load" ? load : Math.min(o.upUses | 0, n - load);
 };
@@ -77,7 +77,7 @@ REG("Shinobi No Jutsu", {
           'class="abil-in" data-in="g" style="width:auto" title="Disruption: the Group"'
         );
       if (ST.id.type !== "Enemy")
-        h += `<span class="tiny muted">Upgrades (${fl((ST.lvl.level | 0) / 2)})</span> Loadout ${num(`chars.${ix}.upLoad`, o.upLoad | 0, "s", "min=0")} Uses ${num(`chars.${ix}.upUses`, o.upUses | 0, "s", "min=0")}`;
+        h += `<span class="tiny muted">Upgrades (${fl(charLv(ST, "Shinobi No Jutsu") / 2)})</span> Loadout ${num(`chars.${ix}.upLoad`, o.upLoad | 0, "s", "min=0")} Uses ${num(`chars.${ix}.upUses`, o.upUses | 0, "s", "min=0")}`;
       return h;
     },
     use: i => {

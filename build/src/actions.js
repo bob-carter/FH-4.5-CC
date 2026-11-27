@@ -1570,6 +1570,10 @@ function doCombatRoll() {
           rawRoll: raw,
           disoHi,
           rawDice: dice,
+          // Multiple Rolls (Action Order): another roll for another target re-rolls the dice with the same modifiers
+          sep: staticNote
+            ? null
+            : { factor, cap: fxFlag(ST, "noClamp") ? Infinity : d.noCap && d.noCap.has(key) ? Infinity : cap },
           dmg: outDmg,
           foc,
           ts: ts && !(sr && (sr.dmg || sr.land || sr.def)) ? ts.name : null,

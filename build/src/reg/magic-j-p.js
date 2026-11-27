@@ -92,7 +92,12 @@ REG("Idealized Form", {
         if (ST.lvl.ups[i]) ups[i] = ST.lvl.ups[i];
         if (ST.lvl.sac[i]) sac[i] = ST.lvl.sac[i];
       }
-      ST.lvl.ideal = { from: L, ups, sac };
+      // the Characteristics owned now keep their Leveling Up bonuses (charLv, reg/shared.js) while they aren't Removed
+      const keep = (ST.chars || [])
+        .filter(Boolean)
+        .map(o => (BYKEY[o.key] || {}).n)
+        .filter(Boolean);
+      ST.lvl.ideal = { from: L, ups, sac, keep };
       for (let i = 2; i <= L; i++) {
         delete ST.lvl.ups[i];
         delete ST.lvl.sac[i];
@@ -588,7 +593,7 @@ REG("Material Alteration", {
     if (!o) return "choose the item";
     if (!alterable(o)) return itemName(o) + " isn't a Weapon, Shield or Something";
     const mat = ST.roll.itemOpt && MATERIALS[ST.roll.itemOpt] ? ST.roll.itemOpt : "Metal";
-    addMod(o, { n: "Material Means", material: mat, spell: 1, replace: 1 });
+    formChange(o, "Material Means", { material: mat });
     return itemName(o) + " becomes " + mat + " (" + MATERIALS[mat].d + ")";
   }
 });
@@ -857,8 +862,7 @@ REG("Perfect Fit", {
     if ((BYKEY[o.key] || {}).s === "Consumable" || /Sentient Sex Doll/.test(itemName(o)))
       return itemName(o) + " can't be resized";
     const s = ST.roll.itemOpt || "Enlarged";
-    o.mods = (o.mods || []).filter(x => !(x && x.n === "Size Matters"));
-    if (s !== "Normal") o.mods.push({ n: "Size Matters", size: s, spell: 1 });
+    formChange(o, "Size Matters", s !== "Normal" ? { size: s } : null);
     return itemName(o) + ": " + s;
   }
 });
