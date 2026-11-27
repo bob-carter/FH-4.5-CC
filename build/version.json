@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.137.0",
+  "version": "0.7.137.1",
   "changelog": [
+    {
+      "v": "0.7.137.1",
+      "date": "2026-11-27",
+      "notes": [
+        "Ruling (2026-11-27): Fulgur: Pure against an Armor Piece: the body part takes the full damage as well as the Armor (not the Quarter through Armor)",
+        "Ruling (2026-11-27): Breath Play: the first −5 comes at the choked character's second turn (as built); checked, so every built claim is now tested"
+      ]
+    },
     {
       "v": "0.7.137.0",
       "date": "2026-11-27",

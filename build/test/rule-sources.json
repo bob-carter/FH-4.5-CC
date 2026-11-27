@@ -37324,6 +37324,10 @@
   {
    "b": "Magic",
    "q": "Can Damage both Armor Piece CD and Character HP simultaneously."
+  },
+  {
+   "r": "Fulgur: Pure on Armor: the body part takes the full damage as well as the Armor (not the Quarter that passes through Armor).",
+   "d": "2026-11-27"
   }
  ],
  "v54.runeTrap": [
@@ -37512,6 +37516,16 @@
   {
    "b": "Curses",
    "q": "Whenever a Character Triggers the Forced Activation Effect of a Curse, they can choose to have it Active on Any Future Turn of their Opponent."
+  }
+ ],
+ "v54.breathPlay": [
+  {
+   "b": "Physical",
+   "q": "If Breath Play is still Active after 1 Turn, the Opponent will start receiving Penalties to All Offensive, Evasion, and Resistance Rolls. -5 per Turn Breath Play is Active. The Effect is Cumulative. Once freed, these Penalties will be removed at a rate of 5 per Turn."
+  },
+  {
+   "r": "Breath Play: the first −5 comes at the choked character's second turn after the choke (0 at the first), then −10 …",
+   "d": "2026-11-27"
   }
  ]
 }

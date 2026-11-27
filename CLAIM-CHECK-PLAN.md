@@ -546,7 +546,7 @@ Per version, as before: one bump, a full check, a commit and the zip; small gaps
 
 **Revised (user 2026-11-25, after version 26), replacing phases 1–3 above:** risk-ordered owner batches of about 250 claims per version (biggest owners, records that do little, and the areas samples failed in come first), with table-driven checks wherever many claims share one mechanic (boost tables, Draconic option lists, Roll Tables). **The 10-claim random sample comes back** as the measure (seeds from 27711, +1110 each). **Stop when it fails about 1 in 20 three versions running**; whatever is left stays built but untested, with that measured rate. Decision 2 (review 10 generated checks per version) applies only to generated checks.
 
-**Next (after version 54, v0.7.137.0):** the "Every untested claim" pass is done: 1 claim is left untested (Breath Play, Physical 1188, waiting on its Open ruling), so the 10-claim sample has no pool and its stop measure no longer applies. Ask the user before starting anything: the plan resumes the partial-table build-out ("The queue is empty" section; 260 rows after v54) once they agree. Open rulings: Breath Play timing, Fulgur: Pure on Armor (v54), and the older ones in RULES-FOR-CLARIFICATION.md.
+**Next (after v0.7.137.1):** the claim check is complete: every built claim is tested (Breath Play checked after the 2026-11-27 ruling; Fulgur: Pure on Armor built). The partial-table build-out continues in PARTIAL-BUILDOUT-PLAN.md (phased, grouped by shared framework); ask the user before starting a phase.
 
 **Each version, step by step (start here in a new session; tools in build/test/tools):**
 1. Bump `build/version.json` (version + a changelog entry) before any build.

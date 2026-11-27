@@ -1794,8 +1794,14 @@ const ENC_ACT = {
         if (h) {
           armored = true;
           comb = !!h.comb;
-          msg += h.txt + " · " + part + " takes ¼ through the armor · ";
-          d = h.body;
+          // Fulgur: Pure (armorFull): the Armor takes it and the body part the full damage too (user ruling 2026-11-27)
+          msg +=
+            h.txt +
+            " · " +
+            part +
+            (p.armorFull ? " takes the full damage as well (Fulgur)" : " takes ¼ through the armor") +
+            " · ";
+          if (!p.armorFull) d = h.body;
         }
       }
       if (!comb) {
@@ -1880,8 +1886,13 @@ const ENC_ACT = {
             try {
               const h = armorHit(p, cpx, dPre);
               if (h) {
-                msg += " · " + h.txt + " · " + x + " takes ¼ through the armor";
-                dx = h.body;
+                msg +=
+                  " · " +
+                  h.txt +
+                  " · " +
+                  x +
+                  (p.armorFull ? " takes the full damage as well (Fulgur)" : " takes ¼ through the armor");
+                if (!p.armorFull) dx = h.body;
               }
             } finally {
               HIT_FROM = null;

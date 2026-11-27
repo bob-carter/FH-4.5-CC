@@ -382,7 +382,7 @@ REG("Fulgur: Pure", {
   // Damage Negation ignored (encounter.js): the listed Traits, Shields / Block, Cybernetics halving, Brace Yourself; a hit on clothing also hits HP
   imbue: {
     rolls: ["ATT"],
-    send: { ignoreDN: 1 },
+    send: { ignoreDN: 1, armorFull: 1 }, // armorFull: on Armor, the body part takes the full damage too (user ruling 2026-11-27)
     status: { n: "Paralyzed", at: "Head", wet: 1 },
     land: () => "Fulgur: ignores Damage Negation"
   }
