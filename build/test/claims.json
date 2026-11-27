@@ -3548,10 +3548,6 @@
    "s": "gap",
    "why": "Level Drain inflicting Heartache (claim check v49)"
   },
-  "Base|Heartache|- Honeyed Words": {
-   "s": "gap",
-   "why": "Honeyed Words inflicting Heartache (claim check v49)"
-  },
   "Base|Stunted|Disrupts the flow of Mana. Prevents the Opponent from Recovering Mana.": {
    "s": "built",
    "where": "the Special Status Effects on a bottom-20 % failed Reactionary Roll (hooks.js specialChance, engine.js STATUS)"
@@ -3580,10 +3576,6 @@
    "s": "built",
    "where": "the Special Status Effects on a bottom-20 % failed Reactionary Roll (hooks.js specialChance, engine.js STATUS)"
   },
-  "Base|Vulnerable|- Pheromone Attraction": {
-   "s": "gap",
-   "why": "Pheromone Attraction inflicting Vulnerable (claim check v49)"
-  },
   "Base|Weakness|Saps strength. Prevents the Opponent from using Physical Traits and reducing their Base Physical Dam": {
    "s": "gap",
    "why": "Weakness: Base Physical Damage goes to Zero and Physical Traits leave the sheet's numbers, but their rules (registry hooks) keep working (claim check v46)"
@@ -3591,14 +3583,6 @@
   "Base|Weakness|- Level Drain": {
    "s": "gap",
    "why": "Level Drain inflicting Weakness (claim check v49)"
-  },
-  "Base|Weakness|- Aphrodisiac Breath": {
-   "s": "gap",
-   "why": "Aphrodisiac Breath inflicting Weakness (claim check v49)"
-  },
-  "Base|Weakness|- Aphrodisiac Fluid": {
-   "s": "gap",
-   "why": "Aphrodisiac Fluid inflicting Weakness (claim check v49)"
   },
   "Base|Weakness|D.R.A.I.N is also capable of inflicting Special Status Effects.": {
    "s": "gap",
@@ -36721,169 +36705,9 @@
    "s": "built",
    "where": "entry Leave Luck To The Heavens (its data / registry record)"
   },
-  "Magic|Skip To Next Trait|54 | Temporarily Gain One Trait Of Choice For The Remainder Of Battle": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens: the first of the two 54s (Temporarily Gain One Trait Of Choice) is skipped; only losing a Trait is built (claim check v32)"
-  },
   "Magic|Skip To Next Trait|55 | Temporarily Lose One Trait Of Choice For The Remainder Of Battle": {
    "s": "gap",
    "why": "Leave Luck To The Heavens result 55 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|56 | Double Damage Dealt For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 56 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|57 | Quadruple Damage Dealt For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 57 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|58 | Infinite Damage Dealt For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 58 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|59 | Halve Damage Dealt (Rounded Down) For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 59 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|60 | Quarter Damage Dealt (Rounded Down) For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 60 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|61 | Zero Damage Dealt For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 61 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|62 | Double Damage Received For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|63 | Quadruple Damage Received For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|64 | Infinite Damage Received For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|65 | Halve Damage Received (Rounded Down) For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 65 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|66 | Quarter Damage Received (Rounded Down) For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 66 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|67 | Zero Damage Received For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 67 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|68 | +100 Attack For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|69 | +100 Grapple For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|70 | +100 Lewd For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|71 | +100 Violate For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|72 | +100 Curse For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|73 | +100 Evasion For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|74 | +100 Escape For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|75 | +100 Struggle For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|76 | +100 Resistance For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|77 | -100 Attack For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|78 | -100 Grapple For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|79 | -100 Lewd For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|80 | -100 Violate For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|81 | -100 Curse For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|82 | -100 Evasion For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|83 | -100 Escape For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|84 | -100 Struggle For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|85 | -100 Resistance For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
-  },
-  "Magic|Skip To Next Trait|86 | Quadruple Mana Cost For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 86 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|87 | Double Mana Cost For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 87 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|88 | Halve Mana Cost (Rounded Down) For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 88 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|89 | Zero Mana Cost For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 89 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|90 | Double CD For The Remainder Of Battle": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 90 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|91 | Halve CD (Rounded Down) For The Remainder Of Battle": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 91 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|92 | Reduce CD To Zero For The Remainder Of Battle": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 92 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|93 | Explode & Inflict 200 Physical Damage to All Body Parts with a Static Roll Strength Of 75 On Al": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 93 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
-  "Magic|Skip To Next Trait|94 | Explode & Inflict 200 Spell Damage to All Body Parts with a Static Roll Strength Of 75 On All C": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 94 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|95 | Traits From The Last Character They Targeted Can Be Used For 1 Turn.": {
    "s": "text",
@@ -38052,18 +37876,6 @@
   "Magic|Corruption Stage: Sinful Or Higher|- Affected Opponent is Successfully Targeted with an Attack or Violate Roll.": {
    "s": "built",
    "where": "entry Hypnagogic Tone (its data / registry record)"
-  },
-  "Magic|Corruption Stage: Sinful Or Higher|Opponent must be Near.": {
-   "s": "built",
-   "where": "entry Hypnagogic Tone (its data / registry record)"
-  },
-  "Magic|Corruption Stage: Sinful Or Higher|Cannot be Activated if the Character's Mouth is being Penetrated. Can only be used Once per Turn.": {
-   "s": "built",
-   "where": "entry Hypnagogic Tone (its data / registry record)"
-  },
-  "Magic|Corruption Stage: Sinful Or Higher|Has a Chance to inflict Heartache.": {
-   "s": "gap",
-   "why": "Hypnagogic Tone: the chance to inflict Heartache isn't built (claim check v44)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|Active | Curse Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn": {
    "s": "built",
@@ -42765,10 +42577,6 @@
    "s": "built",
    "where": "entry Aphrodisiac Fluid (its data / registry record)"
   },
-  "Physical|Corruption Stage: Damned|Has a Chance to inflict Heartache.": {
-   "s": "gap",
-   "why": "Aphrodisiac Fluid's chance to inflict Heartache (claim check v50)"
-  },
   "Physical|Corruption Stage: Damned|Active | Lewd Roll #2": {
    "s": "built",
    "where": "Aphrodisiac Breath: meta line (requirements and costs read from it)"
@@ -42797,10 +42605,6 @@
    "s": "built",
    "where": "entry Aphrodisiac Breath (its data / registry record)"
   },
-  "Physical|Corruption Stage: Damned|Has a Chance to inflict Heartache. #2": {
-   "s": "gap",
-   "why": "Aphrodisiac Breath (Damned): the chance to inflict Heartache isn't built (claim check v46 sample)"
-  },
   "Physical|Corruption Stage: Damned|Opponent must be Near. Can be Stacked.": {
    "s": "built",
    "where": "entry Aphrodisiac Breath (its data / registry record)"
@@ -42808,10 +42612,6 @@
   "Physical|Passive|Their enticing scent makes it difficult for Any Opponent to leave their presence. All Near Opponents": {
    "s": "built",
    "where": "entry Pheromone Attraction (its data / registry record)"
-  },
-  "Physical|Passive|Has a Chance to inflict Vulnerable.": {
-   "s": "gap",
-   "why": "Pheromone Attraction's chance to inflict Vulnerable (claim check v51)"
   },
   "Physical|Passive|Equipping Items or Toggling Integrated Items On requires One Less AP.": {
    "s": "built",
@@ -47880,6 +47680,94 @@
   "Base|Dice Size Percentage Chance|There are a number of Characteristics and Traits that Active Effects upon Rolling within a Certain P": {
    "s": "text",
    "why": "no mechanic to test (claim check v49)"
+  },
+  "Base|Heartache|- Anima": {
+   "s": "gap",
+   "why": "Anima as a source of Heartache (Base Mechanics' Special Status Effects, Google Doc of 2026-11-27) isn't built: see the Anima row"
+  },
+  "Base|Stunted|- Anima": {
+   "s": "gap",
+   "why": "Anima as a source of Stunted (Base Mechanics' Special Status Effects, Google Doc of 2026-11-27) isn't built: see the Anima row"
+  },
+  "Base|Vulnerable|- Anima": {
+   "s": "gap",
+   "why": "Anima as a source of Vulnerable (Base Mechanics' Special Status Effects, Google Doc of 2026-11-27) isn't built: see the Anima row"
+  },
+  "Base|Weakness|- Anima": {
+   "s": "gap",
+   "why": "Anima as a source of Weakness (Base Mechanics' Special Status Effects, Google Doc of 2026-11-27) isn't built: see the Anima row"
+  },
+  "Magic|Skip To Next Trait|56 | Temporarily Gain One Trait Of Choice For The Remainder Of Battle": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 56 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check (numbered 56 in the Google Doc of 2026-11-27; it was the second 54)"
+  },
+  "Magic|Skip To Next Trait|57 | Double Damage Dealt For 1 Turn": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 57 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|58 | Quadruple Damage Dealt For 1 Turn": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 58 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|59 | Infinite Damage Dealt For 1 Turn": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 59 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|60 | Halve Damage Dealt (Rounded Down) For 1 Turn": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 60 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|61 | Quarter Damage Dealt (Rounded Down) For 1 Turn": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 61 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|62 | Zero Damage Dealt For 1 Turn": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 62 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|65 | Infinite Damage Received For 1 Turn": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 65 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|66 | Halve Damage Received (Rounded Down) For 1 Turn": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 66 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|67 | Quarter Damage Received (Rounded Down) For 1 Turn": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 67 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|87 | Quadruple Mana Cost For 1 Turn": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 87 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|88 | Double Mana Cost For 1 Turn": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 88 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|89 | Halve Mana Cost (Rounded Down) For 1 Turn": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 89 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|90 | Zero Mana Cost For 1 Turn": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 90 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|91 | Restore Total CD To Full": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 91 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|92 | Reduce Total CD To Zero": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 92 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|93 | Explode & Inflict 200 Direct EPD to All Body Parts with a Static Roll Strength Of 75 On All Cha": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 93 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Magic|Skip To Next Trait|94 | Explode & Inflict 200 SD to All Body Parts with a Static Roll Strength Of 75 On All Characters": {
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 94 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   }
  }
 }

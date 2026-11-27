@@ -2322,13 +2322,16 @@ Heartache
 
 Disrupts the process of converting Mana into a usable form. Prevents the Opponent from Using Mana.
 
+- Anima
 - Level Drain
 - Honeyed Words
+- Hypnagogic Tone
 
 Stunted
 
 Disrupts the flow of Mana. Prevents the Opponent from Recovering Mana.
 
+- Anima
 - Level Drain
 - Fatigue
 - Breath Play
@@ -2337,6 +2340,7 @@ Vulnerable
 
 Makes the Body more susceptible to perversion. Prevents the Opponent from defending against Lewd or Violate Rolls. Does not affect Chastity Barrier.
 
+- Anima
 - Level Drain
 - Heartthrob
 - Pheromone Attraction
@@ -2345,6 +2349,7 @@ Weakness
 
 Saps strength. Prevents the Opponent from using Physical Traits and reducing their Base Physical Damage to Zero.
 
+- Anima
 - Level Drain
 - Aphrodisiac Breath
 - Aphrodisiac Fluid

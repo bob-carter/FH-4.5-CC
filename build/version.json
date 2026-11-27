@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.145.0",
+  "version": "0.7.146.0",
   "changelog": [
+    {
+      "v": "0.7.146.0",
+      "date": "2026-11-27",
+      "notes": [
+        "Partial build-out 8 (Phase 2, part 5: Special Status Effect chances), with the rule text of Special Status Effects, Honeyed Words, Hypnagogic Tone, Leave Luck To The Heavens and Aphrodisiac Breath / Fluid taken from the Google Doc of 2026-11-27",
+        "Special Status Effects follow Base Mechanics’ list of sources (ruling 2026-11-27): they land when the Opponent Fails their Reactionary Roll against the Trait within the Bottom 20% of their dice",
+        "Aphrodisiac Breath and Aphrodisiac Fluid inflict Weakness when the defence against their Lewd Roll failed in the bottom 20%; Aphrodisiac Fluid also when its Resistance Roll each turn fails in the bottom 20%",
+        "Breath Play inflicts Stunted on any failed Reactionary Roll against the Grapple in the bottom 20% (it used to be a failed Evasion only)",
+        "Honeyed Words inflicts Heartache when the Resistance Roll against its Curse Roll fails in the bottom 20%",
+        "Hypnagogic Tone: Opponents prevent it with a Resistance Roll of 70 or Greater; failed, the −5 Resistance as before, and Heartache when the roll was in the bottom 20%",
+        "Leave Luck To The Heavens: the Consequence table follows the Doc’s new numbering (1–100, one 54): 55 Lose a Trait, 56 Gain a Trait (both by hand), 57–90 one higher than before, 91 Restore Total CD To Full, 92 Reduce Total CD To Zero, 93 / 94 Direct EPD / SD. Fixed: Infinite Damage Received set damage received to zero; Zero Damage Received (68) now does that"
+      ]
+    },
     {
       "v": "0.7.145.0",
       "date": "2026-11-27",

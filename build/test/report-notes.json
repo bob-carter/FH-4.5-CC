@@ -1851,11 +1851,6 @@
    "A Detached part acting on its own (Actions, Reactionary Rolls), the Lower Body / Hips against the Main Body's HP, Pull Off, Binding a Detached part, Detached parts as separate characters."
   ],
   [
-   "Leave Luck To The Heavens",
-   "Who it affects (d8) and the d100 Consequences, applied.",
-   "The first of the two 54s: Temporarily Gain One Trait Of Choice (only losing one is built)."
-  ],
-  [
    "Undead",
    "Halved Sensitivity, the immunities, Defeat rules, no 0 HP penalties but the Main Body’s, Incendium: Pure’s Mana roll maxed (ruling), and the Trait interactions (Heal, Revive, Harm, Soothing Aura, Cleanse, Purify, Exonerate, Sacratus ×2 / ×4 / Defeat; Holy’s immunity).",
    "Portal Slice applying the 0 HP Penalty for Appendages."
@@ -2081,11 +2076,6 @@
    "Its trigger conditions: Elemental Affinity only against an Elemental they are Immune to, Elemental Imbalance only against one they Resist, Magic Resistance only on a roll of 1."
   ],
   [
-   "Hypnagogic Tone",
-   "−5 Resistance per use (Cumulative), Near only, removed when the caster is Defeated or the target takes an Attack / Violate.",
-   "The chance to inflict Heartache."
-  ],
-  [
    "Curse Sight",
    "Seeing through Stealth, Invisibility, Smoke Bomb, Bael and False Doll on a Cursed opponent.",
    "Doppelganger (it has no record)."
@@ -2171,11 +2161,6 @@
    "The Target pulling them instead for 1 AP (only a note); the Chains attached to the Bound Character can be Targeted."
   ],
   [
-   "Aphrodisiac Breath",
-   "Exposures, PP and the Oral Sensitivity Rolls.",
-   "Damned: the chance to inflict Heartache; Inflicting Weakness (Base Mechanics' Special Status Effects)."
-  ],
-  [
    "Elemental Status Effects",
    "Mana Burn, Paralyzed, Lightheaded, Ahegao, Thirsty, Wet's Paralyzed trigger, Petrified and Mindbreak removed at the End of Battle.",
    "Frigid / Chilled halving a roll of choice, Brittle's Physical Status Effects, Dazzled's d5 rolls, Petrified parts (Bound, immune, no Reactionary Rolls; the Head rule), Mindbreak's start-of-turn Resistance threshold; Wet: Frigid choosing Two Offensive Rolls at Once."
@@ -2227,8 +2212,8 @@
   ],
   [
    "Special Status Effects (sources)",
-   "Max of 3 Turns; Stunted from Fatigue and Breath Play, Vulnerable from Heartthrob.",
-   "Heartache from Honeyed Words and Level Drain; Vulnerable from Pheromone Attraction; Weakness from Aphrodisiac Breath / Fluid; Level Drain's four; D.R.A.I.N's."
+   "Max of 3 Turns; the Reactionary Roll in the bottom 20% (ruling 2026-11-27); Stunted from Fatigue and Breath Play, Vulnerable from Heartthrob and Pheromone Attraction, Heartache from Honeyed Words and Hypnagogic Tone, Weakness from Aphrodisiac Breath / Fluid.",
+   "Level Drain’s four; Anima’s four (Google Doc 2026-11-27); D.R.A.I.N’s."
   ],
   [
    "Ointments",
@@ -2261,11 +2246,6 @@
    "The forced move on their Next Turn (a note)."
   ],
   [
-   "Aphrodisiac Fluid",
-   "The Non-Erotic Sensitivity Rolls until a Resistance Roll; Oral Sensitivity after an Oral hit.",
-   "The chance to inflict Heartache."
-  ],
-  [
    "Severed",
    "Reducing the part to Zero HP; permanent until removed.",
    "Disabling a Body Part without removing it."
@@ -2284,11 +2264,6 @@
    "Mating Bond",
    "The bonded Opponent marked (doubled damage when boosted).",
    "Staying by their side and Attacking Any Opponents who get Near (a note)."
-  ],
-  [
-   "Pheromone Attraction",
-   "The Resistance Roll before leaving their presence.",
-   "The chance to inflict Vulnerable."
   ],
   [
    "Beast Tongue",

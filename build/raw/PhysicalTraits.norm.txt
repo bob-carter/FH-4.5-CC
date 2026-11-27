@@ -1211,7 +1211,7 @@ A Lewd Roll that consists of a concentrated liquid that when absorbed can cause 
 
 A Successful Roll on Oral will allow Lewd and Violate Rolls to force the Opponent to make Oral Sensitivity Rolls for the remainder of the Battle.
 
-Has a Chance to inflict Heartache.
+Has a Chance to inflict Weakness.
 
 ~~~~
 Aphrodisiac Breath
@@ -1234,7 +1234,7 @@ Fourth (Max) | +40 | +20
 
 Any exposure to Aphrodisiac Breath will allow All Lewd and Violate Rolls to force the Opponent to make Oral Sensitivity Rolls for the Remainder of the Battle.
 
-Has a Chance to inflict Heartache.
+Has a Chance to inflict Weakness.
 
 Opponent must be Near. Can be Stacked.
 

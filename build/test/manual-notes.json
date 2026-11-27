@@ -39,7 +39,7 @@
  "Leave Luck To The Heavens": {
   "s": "partial",
   "w": "the d8 targets and 58 of the d100 results (HP, Mana and PP changes, the Status Effects with their Resistance 70, the ±100 rolls, AP, rooted / free movement, damage received ×2 / ×4 / 0, the forced Sensitivity Rolls).",
-  "m": "results 38–41, 51–52, 55–61, 65–67 and 86–94: PP gain, Sensitivity, damage dealt / received and Mana cost multipliers for 1 turn, the CD changes, the two explosions, losing a Trait; 95–99 are the GM's choice (redo, choose, two results). The table has two 54s."
+  "m": "results 38–41, 51–52, 55–62, 65–67 and 87–94: PP gain, Sensitivity, damage dealt / received and Mana cost multipliers for 1 turn, the Total CD changes, the two explosions, losing or gaining a Trait; 95–99 are the GM's choice (redo, choose, two results)."
  },
  "Tsukumogami": {
   "s": "partial",

@@ -79,7 +79,8 @@ function moreTurnStart(st, notes) {
       .filter(e => e.name.startsWith(n) && e.flags && e.flags[k])
       .forEach(e => {
         const bonus = e.bonus | 0;
-        const r = rollTotal(st, "RES").total + bonus;
+        const rt = rollTotal(st, "RES"),
+          r = rt.total + bonus;
         const need = n === "Meld" ? 50 : e.flags[k];
         if (r >= need) {
           if (n === "Baleful Transformation" && !e.stage2) {
@@ -104,6 +105,9 @@ function moreTurnStart(st, notes) {
         } else {
           e.bonus = bonus + 5;
           N(n + ": Resistance " + r + " vs " + need + ": failed (+5 next time)");
+          // Aphrodisiac Fluid: a failed Resistance Roll in the bottom 20% of its dice inflicts Weakness (Base Mechanics, ruling 2026-11-27)
+          if (k === "aphroFluid" && rt.raw <= fl(rt.dice * 0.2))
+            N(specialOnHit(st, "Weakness", "Aphrodisiac Fluid", { defBot: 1 }));
         }
       });
   });

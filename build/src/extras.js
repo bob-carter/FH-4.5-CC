@@ -151,7 +151,7 @@ function fistDeepBonus(t, hole) {
 }
 
 // Leave Luck To The Heavens: the consequences that can be applied directly; the rest are named for the GM
-// the d100 consequences (the rulebook numbers them 1–100 with 54 twice; the second 54 onwards keep their printed numbers)
+// the d100 consequences, numbered 1–100 as in the Google Doc of 2026-11-27
 const LUCK_TXT = [
   "",
   "Instant Defeat (Resistance 70+ to resist)",
@@ -208,7 +208,8 @@ const LUCK_TXT = [
   "Sensitivity Rolls ignored for 1 turn",
   "AP doubled for 1 turn",
   "AP halved for 1 turn",
-  "Lose one Trait of choice for the battle (the table lists two 54s; gaining a Trait is skipped)",
+  "Lose one Trait of choice for the battle",
+  "Gain one Trait of choice for the battle",
   "Damage dealt ×2 for 1 turn",
   "Damage dealt ×4 for 1 turn",
   "Infinite damage dealt for 1 turn",
@@ -243,11 +244,10 @@ const LUCK_TXT = [
   "Mana costs ×2 for 1 turn",
   "Mana costs halved for 1 turn",
   "No Mana costs for 1 turn",
-  "CD doubled for the battle",
-  "CD halved for the battle",
-  "CD 0 for the battle",
-  "Explode: 200 Physical Damage to all body parts of everyone (static Roll Strength 75)",
-  "Explode: 200 Spell Damage to all body parts of everyone (static Roll Strength 75)",
+  "Total CD restored to full",
+  "Total CD reduced to 0",
+  "Explode: 200 Direct EPD to all body parts of everyone (static Roll Strength 75)",
+  "Explode: 200 SD to all body parts of everyone (static Roll Strength 75)",
   "The last targeted character's Traits usable for 1 turn",
   "Redo both rolls",
   "The caster chooses any consequence",
@@ -346,19 +346,19 @@ function luckApply(c, W) {
     const z = ["NE", "O", "B", "N", "A", "P", "CT", "CK"][c - 42];
     return LUCK_TXT[c] + ": " + W.map(t => sensAs(t, z, 0, "Leave Luck To The Heavens")).join(" · ");
   }
-  if (c === 62 || c === 63 || c === 64)
+  if (c === 63 || c === 64 || c === 68)
     each(t =>
       addEffect(t, {
         name: "Luck: damage received",
         src: "Leave Luck To The Heavens",
         turns: 1,
-        flags: c === 64 ? { anyDmgZero: 1 } : { dmgTakenX: c === 62 ? 2 : 4 },
+        flags: c === 68 ? { anyDmgZero: 1 } : { dmgTakenX: c === 63 ? 2 : 4 },
         note: LUCK_TXT[c]
       })
     );
   if (c === 36) each((t, tC) => (t.cur.pp = tC.ppMax));
   if (c === 37) each(t => (t.cur.pp = 0));
-  const R100 = { 68: "ATT", 69: "GRA", 70: "LEW", 71: "VIO", 72: "CUR", 73: "EVA", 74: "ESC", 75: "STR", 76: "RES" };
+  const R100 = { 69: "ATT", 70: "GRA", 71: "LEW", 72: "VIO", 73: "CUR", 74: "EVA", 75: "ESC", 76: "STR", 77: "RES" };
   if (R100[c] || R100[c - 9]) {
     const k = R100[c] || R100[c - 9],
       v = R100[c] ? 100 : -100;
@@ -392,7 +392,7 @@ function luckApply(c, W) {
       })
     );
   const auto =
-    [2, 3, 4, 5, 6, 7, 8, 9, 10, 34, 35, 36, 37, 50, 53, 54, 62, 63, 64].includes(c) || R100[c] || R100[c - 9];
+    [2, 3, 4, 5, 6, 7, 8, 9, 10, 34, 35, 36, 37, 50, 53, 54, 63, 64, 68].includes(c) || R100[c] || R100[c - 9];
   return (LUCK_TXT[c] || "consequence " + c) + (auto ? "" : " (apply by hand)");
 }
 

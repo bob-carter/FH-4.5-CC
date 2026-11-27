@@ -16,8 +16,12 @@
   {
    "b": "Items",
    "q": "they can utilize the stored Mana by either drawing from it directly or absorbing it to replenish their MM for 0 AP as long as the Gemstone Item is Equipped."
+  },
+  {
+   "b": "Soul",
+   "q": "Completely engulf them. Target All Body Parts and Equipped Items with a Single Spell. This will be done as a Single Roll against the Main Body. Any Items Equipped will receive the Same Damage as the Targeted Character. … Incompatible with Utility Mage, Energy Blast and Magic Null."
   }
- ,{"b":"Soul","q":"Completely engulf them. Target All Body Parts and Equipped Items with a Single Spell. This will be done as a Single Roll against the Main Body. Any Items Equipped will receive the Same Damage as the Targeted Character. … Incompatible with Utility Mage, Energy Blast and Magic Null."}],
+ ],
  "gem.draw": [
   {
    "b": "Items",
@@ -7563,87 +7567,87 @@
   },
   {
    "b": "Magic",
-   "q": "62 | Double Damage Received For 1 Turn"
+   "q": "63 | Double Damage Received For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "63 | Quadruple Damage Received For 1 Turn"
+   "q": "64 | Quadruple Damage Received For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "64 | Infinite Damage Received For 1 Turn"
+   "q": "68 | Zero Damage Received For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "68 | +100 Attack For 1 Turn"
+   "q": "69 | +100 Attack For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "69 | +100 Grapple For 1 Turn"
+   "q": "70 | +100 Grapple For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "70 | +100 Lewd For 1 Turn"
+   "q": "71 | +100 Lewd For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "71 | +100 Violate For 1 Turn"
+   "q": "72 | +100 Violate For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "72 | +100 Curse For 1 Turn"
+   "q": "73 | +100 Curse For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "73 | +100 Evasion For 1 Turn"
+   "q": "74 | +100 Evasion For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "74 | +100 Escape For 1 Turn"
+   "q": "75 | +100 Escape For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "75 | +100 Struggle For 1 Turn"
+   "q": "76 | +100 Struggle For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "76 | +100 Resistance For 1 Turn"
+   "q": "77 | +100 Resistance For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "77 | -100 Attack For 1 Turn"
+   "q": "78 | -100 Attack For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "78 | -100 Grapple For 1 Turn"
+   "q": "79 | -100 Grapple For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "79 | -100 Lewd For 1 Turn"
+   "q": "80 | -100 Lewd For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "80 | -100 Violate For 1 Turn"
+   "q": "81 | -100 Violate For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "81 | -100 Curse For 1 Turn"
+   "q": "82 | -100 Curse For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "82 | -100 Evasion For 1 Turn"
+   "q": "83 | -100 Evasion For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "83 | -100 Escape For 1 Turn"
+   "q": "84 | -100 Escape For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "84 | -100 Struggle For 1 Turn"
+   "q": "85 | -100 Struggle For 1 Turn"
   },
   {
    "b": "Magic",
-   "q": "85 | -100 Resistance For 1 Turn"
+   "q": "86 | -100 Resistance For 1 Turn"
   },
   {
    "b": "Magic",
@@ -10842,7 +10846,28 @@
    "q": "Elemental Status Effects can be prevented before they can take Effect or be prematurely ended with a Successful Resistance Roll against the Original Offensive Roll Once Every Turn."
   }
  ],
- "lact.spray": [{"b":"Base","q":"the Character will be forced to spray out their Milk and Mana whenever they make a Breasts or Nipples Sensitivity Roll."},{"b":"Base","q":"Total Max MM ÷ 25 = MJ & Mana Lost (Rounded Down) x Number of Lactating Causing Effects"},{"b":"Base","q":"For Characters who have 0 Mana, they will instead use a Different Formula: … Total Max HP ÷ 5 = MJ x Number of Lactating Causing Effects"},{"b":"Base","q":"Milk is measured as Milk Jugs (MJ) and Mana Lost is Determined by the following Formula:"},{"r":"Lactation at 0 Mana: Total Max HP is the HP stat","d":"2026-11-26"}],
+ "lact.spray": [
+  {
+   "b": "Base",
+   "q": "the Character will be forced to spray out their Milk and Mana whenever they make a Breasts or Nipples Sensitivity Roll."
+  },
+  {
+   "b": "Base",
+   "q": "Total Max MM ÷ 25 = MJ & Mana Lost (Rounded Down) x Number of Lactating Causing Effects"
+  },
+  {
+   "b": "Base",
+   "q": "For Characters who have 0 Mana, they will instead use a Different Formula: … Total Max HP ÷ 5 = MJ x Number of Lactating Causing Effects"
+  },
+  {
+   "b": "Base",
+   "q": "Milk is measured as Milk Jugs (MJ) and Mana Lost is Determined by the following Formula:"
+  },
+  {
+   "r": "Lactation at 0 Mana: Total Max HP is the HP stat",
+   "d": "2026-11-26"
+  }
+ ],
  "semen.mana": [
   {
    "b": "Base",
@@ -26639,7 +26664,32 @@
    "q": "Lingering Rest Duration | 1"
   }
  ],
- "v29.apoUse": [{"b":"Soul","q":"There are Four Ways a Concoction can be applied:"},{"b":"Soul","q":"1. Drink it. This will apply the Effects of the Concoction onto the Character."},{"b":"Soul","q":"There are a large variety of Effects that can be crafted and poured into a Vial. A Vial can hold a Concoction with Multiple Effects. The Same Effect can be used Multiple Times within a Concoction."},{"b":"Soul","q":"Below is a List of Effects that a Concoction may have. All Effects have Positive and Negative Version. Each Version is considered its own Separate Effect and Count as One Effect in itself."},{"b":"Soul","q":"Milk sourced from Characters can also be used in Concoctions. It will be considered One Effect, but in exchange will Double All Effects of the Concoction it is a part of. Requires 25 MJ."},{"b":"Base","q":"Milk has applications with the following: - Apothecary"}],
+ "v29.apoUse": [
+  {
+   "b": "Soul",
+   "q": "There are Four Ways a Concoction can be applied:"
+  },
+  {
+   "b": "Soul",
+   "q": "1. Drink it. This will apply the Effects of the Concoction onto the Character."
+  },
+  {
+   "b": "Soul",
+   "q": "There are a large variety of Effects that can be crafted and poured into a Vial. A Vial can hold a Concoction with Multiple Effects. The Same Effect can be used Multiple Times within a Concoction."
+  },
+  {
+   "b": "Soul",
+   "q": "Below is a List of Effects that a Concoction may have. All Effects have Positive and Negative Version. Each Version is considered its own Separate Effect and Count as One Effect in itself."
+  },
+  {
+   "b": "Soul",
+   "q": "Milk sourced from Characters can also be used in Concoctions. It will be considered One Effect, but in exchange will Double All Effects of the Concoction it is a part of. Requires 25 MJ."
+  },
+  {
+   "b": "Base",
+   "q": "Milk has applications with the following: - Apothecary"
+  }
+ ],
  "v29.apoEffects": [
   {
    "b": "Soul",
@@ -27898,7 +27948,12 @@
    "q": "Phantom Armor | Mana Cost is Halved (Rounded Down)."
   }
  ],
- "v31.psSpot": [{"b":"Soul","q":"Phantom Armor | Mana Cost is Halved (Rounded Down). … Incompatible with Magic Null."}],
+ "v31.psSpot": [
+  {
+   "b": "Soul",
+   "q": "Phantom Armor | Mana Cost is Halved (Rounded Down). … Incompatible with Magic Null."
+  }
+ ],
  "v31.sizeOff": [
   {
    "b": "Magic",
@@ -28559,7 +28614,12 @@
    "q": "Instead of Attacking, the Character can Spend 1 AP to Add the Spell Damage of a Chosen Tier to the Next Attack they or an Ally make. Any Elementals the Character has can also be Imbued to their Ally’s Next Offensive Roll. … Charge is Lost if Succussfully Targeted with an Offensive Roll or if the Charged Offensive Roll Fails. Up to a Max of Three Charges can be held onto at a Time."
   }
  ],
- "v31.pkPower": [{"b":"Soul","q":"Slow, but devastating if it hits. Triple Damage in exchange for Halving Roll (Rounded Down). … Incompatible with Utility Mage, Energy Blast and Magic Null."}],
+ "v31.pkPower": [
+  {
+   "b": "Soul",
+   "q": "Slow, but devastating if it hits. Triple Damage in exchange for Halving Roll (Rounded Down). … Incompatible with Utility Mage, Energy Blast and Magic Null."
+  }
+ ],
  "s31.nonHuman": [
   {
    "b": "Base",
@@ -28572,7 +28632,12 @@
    "q": "2 | A quick breather. | HP and Mana are Restored by a Quarter (Rounded Down) based on their Max."
   }
  ],
- "s31.armorPiece": [{"b":"Items","q":"Armor Piece Passive | Equipped To: Varies | Weight: Varies"}],
+ "s31.armorPiece": [
+  {
+   "b": "Items",
+   "q": "Armor Piece Passive | Equipped To: Varies | Weight: Varies"
+  }
+ ],
  "s31.weaponFeathery": [
   {
    "b": "Items",
@@ -28585,7 +28650,12 @@
    "q": "- Opponent has Super Mini or is under the Effects of Monumental / Magnificent Miniaturize."
   }
  ],
- "s31.disarmReq": [{"b":"Body","q":"Disarming Smile Requires Sympathetic, Bleeding Heart, or Empath"}],
+ "s31.disarmReq": [
+  {
+   "b": "Body",
+   "q": "Disarming Smile Requires Sympathetic, Bleeding Heart, or Empath"
+  }
+ ],
  "s31.immortalCleave": [
   {
    "b": "Soul",
@@ -28940,7 +29010,12 @@
    "q": "- Triggered"
   }
  ],
- "v32.animDice": [{"b":"Magic","q":"Number of Actions | Dice Size Minor | 10 Moderate | 25 Major | 50 Monumental | 75 Magnificent | 100"}],
+ "v32.animDice": [
+  {
+   "b": "Magic",
+   "q": "Number of Actions | Dice Size Minor | 10 Moderate | 25 Major | 50 Monumental | 75 Magnificent | 100"
+  }
+ ],
  "v32.material": [
   {
    "b": "Items",
@@ -28998,7 +29073,10 @@
    "b": "Items",
    "q": "- Doubled Extra Physical Damage"
   },
-  {"b":"Items","q":"Exotic - Halve Weight"}
+  {
+   "b": "Items",
+   "q": "Exotic - Halve Weight"
+  }
  ],
  "v32.styles": [
   {
@@ -29059,7 +29137,10 @@
    "b": "Body",
    "q": "Incompatible with Corrupting Cum."
   },
-  {"b":"Body","q":"Purifying Cum … Heroine / Villain / Distinguished Only | Corruption Points Outside | -2 Oral | -4 Ass | -6 Pussy | -8"}
+  {
+   "b": "Body",
+   "q": "Purifying Cum … Heroine / Villain / Distinguished Only | Corruption Points Outside | -2 Oral | -4 Ass | -6 Pussy | -8"
+  }
  ],
  "v32.corruptCum": [
   {
@@ -29962,7 +30043,10 @@
    "b": "Items",
    "q": "Heavy | 4 | 3 | 4"
   },
-  {"b":"Items","q":"Mmmm… Yummy! Eating Consumables can grant a number of Beneficial Effects. Once eaten, it is permanently removed from their Inventory. … There are Two Types of Consumable; Solids and Liquids."}
+  {
+   "b": "Items",
+   "q": "Mmmm… Yummy! Eating Consumables can grant a number of Beneficial Effects. Once eaten, it is permanently removed from their Inventory. … There are Two Types of Consumable; Solids and Liquids."
+  }
  ],
  "v33.mother": [
   {
@@ -30729,7 +30813,10 @@
    "b": "Soul",
    "q": "- Triple Weight Capacity."
   },
-  {"b":"Soul","q":"Full Mech Mode In this Mode, they will gain the following:"}
+  {
+   "b": "Soul",
+   "q": "Full Mech Mode In this Mode, they will gain the following:"
+  }
  ],
  "s34.top20": [
   {
@@ -31553,7 +31640,12 @@
    "q": "Passive | Initiated By Grapple | Weight: Light | Wearable: Outerwear | Roll Strength: 25 | OD 3/3"
   }
  ],
- "s35.customJacket": [{"b":"Items","q":"Custom Jacket … - Upper Arm | CD: Required"}],
+ "s35.customJacket": [
+  {
+   "b": "Items",
+   "q": "Custom Jacket … - Upper Arm | CD: Required"
+  }
+ ],
  "s35.fuzzy": [
   {
    "b": "Body",
@@ -31901,7 +31993,10 @@
    "b": "Body",
    "q": "Incompatible with Oral Innocence. Cannot be changed by the following: … - False Shapeshifter"
   },
-  {"b":"Body","q":"Untouched Flower … - True Shapeshifter - Consumables - Henshin A Go Go Baby! - Concoctions - False Shapeshifter"}
+  {
+   "b": "Body",
+   "q": "Untouched Flower … - True Shapeshifter - Consumables - Henshin A Go Go Baby! - Concoctions - False Shapeshifter"
+  }
  ],
  "v36.slime": [
   {
@@ -32019,7 +32114,16 @@
    "q": "Weight cannot go below Zero."
   }
  ],
- "v36.hypnagogic": [{"b":"Magic","q":"Hypnagogic Tone … Cannot be Activated if the Character’s Mouth is being Penetrated. Can only be used Once per Turn."}],
+ "v36.hypnagogic": [
+  {
+   "b": "Magic",
+   "q": "Hypnagogic Tone … Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "Hypnagogic Tone … Cannot be Activated if the Character’s Mouth is being Penetrated."
+  }
+ ],
  "v36.loveBomb": [
   {
    "b": "Magic",
@@ -33336,12 +33440,54 @@
    "q": "Is capable of transforming their Tentacle into different forms. Whenever they make the transformation, they are free to pick any Set of Main and Secondary Tentacle Characteristics (Lewd / Grapple / Violate Focused) they wish."
   }
  ],
- "v44.devour": [{"b":"Magic","q":"The following can Trigger Magic Devour: … - Elemental Resistance"},{"b":"Magic","q":"The following can Trigger Magic Devour: … - Elemental Immunity"},{"b":"Magic","q":"The following can Trigger Magic Devour: … - Elemental Absorption"},{"b":"Magic","q":"The following can Trigger Magic Devour: … - Mana Barrier"}],
- "v44.popularity": [{"b":"Soul","q":"Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size. … - Shield"},{"b":"Soul","q":"Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size. … - Mana Barrier"},{"b":"Soul","q":"This will override the following:"},{"b":"Soul","q":"This will override the following: … - Mana Powered"},{"b":"Soul","q":"This will override the following: … - Vitality Powered"},{"b":"Soul","q":"This will override the following: … - Clothing Powered"}],
+ "v44.devour": [
+  {
+   "b": "Magic",
+   "q": "The following can Trigger Magic Devour: … - Elemental Resistance"
+  },
+  {
+   "b": "Magic",
+   "q": "The following can Trigger Magic Devour: … - Elemental Immunity"
+  },
+  {
+   "b": "Magic",
+   "q": "The following can Trigger Magic Devour: … - Elemental Absorption"
+  },
+  {
+   "b": "Magic",
+   "q": "The following can Trigger Magic Devour: … - Mana Barrier"
+  }
+ ],
+ "v44.popularity": [
+  {
+   "b": "Soul",
+   "q": "Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size. … - Shield"
+  },
+  {
+   "b": "Soul",
+   "q": "Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size. … - Mana Barrier"
+  },
+  {
+   "b": "Soul",
+   "q": "This will override the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "This will override the following: … - Mana Powered"
+  },
+  {
+   "b": "Soul",
+   "q": "This will override the following: … - Vitality Powered"
+  },
+  {
+   "b": "Soul",
+   "q": "This will override the following: … - Clothing Powered"
+  }
+ ],
  "v44.hypnagogic": [
   {
    "b": "Magic",
-   "q": "Shh. Relax. Using their Voice, the Character can soothe the minds of their Opponents, lowering their mental defenses as they sink into a hazy bliss. -5 Resistance per use."
+   "q": "Shh. Relax. Using their Voice, the Character can soothe the minds of their Opponents, lowering their mental defenses as they sink into a hazy bliss. Opponents can prevent the deterioration of their mind by making a Resistance Roll of 70 or Greater. If they Fail, the Opponent will receive a -5 Resistance Penalty."
   },
   {
    "b": "Magic",
@@ -33360,8 +33506,26 @@
    "q": "- Affected Opponent is Successfully Targeted with an Attack or Violate Roll. … Opponent must be Near."
   }
  ],
- "v44.curseSight": [{"b":"Curses","q":"Allows the Character to identify Any Curses the Opponent has been afflicted with … - Stealth"},{"b":"Curses","q":"Allows the Character to identify Any Curses the Opponent has been afflicted with … - Invisibility"}],
- "v44.curseSight2": [{"b":"Curses","q":"Allows the Character to identify Any Curses the Opponent has been afflicted with even when they are hidden by Clothing. Gives Immunity to Smoke Bomb"},{"b":"Curses","q":"Allows the Character to identify Any Curses the Opponent has been afflicted with … - False Doll"}],
+ "v44.curseSight": [
+  {
+   "b": "Curses",
+   "q": "Allows the Character to identify Any Curses the Opponent has been afflicted with … - Stealth"
+  },
+  {
+   "b": "Curses",
+   "q": "Allows the Character to identify Any Curses the Opponent has been afflicted with … - Invisibility"
+  }
+ ],
+ "v44.curseSight2": [
+  {
+   "b": "Curses",
+   "q": "Allows the Character to identify Any Curses the Opponent has been afflicted with even when they are hidden by Clothing. Gives Immunity to Smoke Bomb"
+  },
+  {
+   "b": "Curses",
+   "q": "Allows the Character to identify Any Curses the Opponent has been afflicted with … - False Doll"
+  }
+ ],
  "v44.blob": [
   {
    "b": "Body",
@@ -33378,10 +33542,62 @@
    "q": "Can Endure Attacks during Penetration."
   }
  ],
- "v44.blessedRolls": [{"b":"Items","q":"Weakness Negative Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a -10 Modifier."},{"b":"Items","q":"Damage Negation Positive Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a +10 Modifier."},{"b":"Items","q":"Weakness Positive Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a +10 Modifier."},{"b":"Items","q":"Damage Negation Negative Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a -10 Modifier."}],
- "v44.blessedStack": [{"b":"Items","q":"Main Stats (Each Effect Can Be Stacked Up To A Max Of Two Times)"},{"b":"Items","q":"Image Preservation | Prevents the Body Part it is Equipped to from being changed … Main Stats (Each Effect Can Be Stacked Up To A Max Of Two Times)"}],
- "v44.imbalanceImm": [{"b":"Soul","q":"Multiple pairs of Elementals of Any Combination can be chosen. A Max of Four Pairs can be made. A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following:"},{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Elemental Immunity"}],
- "v44.imbalanceCoats": [{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Fuzzy Fluff: Extra Fluffy"},{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Shiny Scales: Heat Lover"},{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Plushy Plumage: Eye of the Storm"},{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Slippery Slime: Sponge"}],
+ "v44.blessedRolls": [
+  {
+   "b": "Items",
+   "q": "Weakness Negative Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a -10 Modifier."
+  },
+  {
+   "b": "Items",
+   "q": "Damage Negation Positive Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a +10 Modifier."
+  },
+  {
+   "b": "Items",
+   "q": "Weakness Positive Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a +10 Modifier."
+  },
+  {
+   "b": "Items",
+   "q": "Damage Negation Negative Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a -10 Modifier."
+  }
+ ],
+ "v44.blessedStack": [
+  {
+   "b": "Items",
+   "q": "Main Stats (Each Effect Can Be Stacked Up To A Max Of Two Times)"
+  },
+  {
+   "b": "Items",
+   "q": "Image Preservation | Prevents the Body Part it is Equipped to from being changed … Main Stats (Each Effect Can Be Stacked Up To A Max Of Two Times)"
+  }
+ ],
+ "v44.imbalanceImm": [
+  {
+   "b": "Soul",
+   "q": "Multiple pairs of Elementals of Any Combination can be chosen. A Max of Four Pairs can be made. A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Elemental Immunity"
+  }
+ ],
+ "v44.imbalanceCoats": [
+  {
+   "b": "Soul",
+   "q": "A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Fuzzy Fluff: Extra Fluffy"
+  },
+  {
+   "b": "Soul",
+   "q": "A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Shiny Scales: Heat Lover"
+  },
+  {
+   "b": "Soul",
+   "q": "A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Plushy Plumage: Eye of the Storm"
+  },
+  {
+   "b": "Soul",
+   "q": "A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Slippery Slime: Sponge"
+  }
+ ],
  "v44.itemCharge": [
   {
    "b": "Magic",
@@ -33396,7 +33612,24 @@
    "q": "If an Attracted Item or what it is Attracted to loses its Charge, it will Drop to the ground."
   }
  ],
- "v44.absorption": [{"b":"Magic","q":"will have its protection upgraded from Negating Elemental Damage to Absorbing it. … - Fuzzy Fluff: Extra Fluffy"},{"b":"Magic","q":"will have its protection upgraded from Negating Elemental Damage to Absorbing it. … - Shiny Scales: Heat Lover"},{"b":"Magic","q":"will have its protection upgraded from Negating Elemental Damage to Absorbing it. … - Slippery Slime: Sponge"},{"b":"Magic","q":"will have its protection upgraded from Negating Elemental Damage to Absorbing it. … - Elemental Affinity"}],
+ "v44.absorption": [
+  {
+   "b": "Magic",
+   "q": "will have its protection upgraded from Negating Elemental Damage to Absorbing it. … - Fuzzy Fluff: Extra Fluffy"
+  },
+  {
+   "b": "Magic",
+   "q": "will have its protection upgraded from Negating Elemental Damage to Absorbing it. … - Shiny Scales: Heat Lover"
+  },
+  {
+   "b": "Magic",
+   "q": "will have its protection upgraded from Negating Elemental Damage to Absorbing it. … - Slippery Slime: Sponge"
+  },
+  {
+   "b": "Magic",
+   "q": "will have its protection upgraded from Negating Elemental Damage to Absorbing it. … - Elemental Affinity"
+  }
+ ],
  "s44.immediate": [
   {
    "b": "Base",
@@ -33445,11 +33678,44 @@
    "q": "All Characters, regardless of their Role, are considered part of a Group if they are Near each other. Characters who are Far or Distant cannot be part of a Group."
   }
  ],
- "v45.posDistant1": [{"b":"Base","q":"1. There are One Heroine and Two Enemies. Heroine A is Alone and Far from Enemy A. Enemy A and B are Near each other. - Group 1 - Members - Enemy A - Enemy B - Far - Heroine A - Heroine A - Far - Group 1"}],
- "v45.posDistant2": [{"b":"Base","q":"2. There are Two Heroines, One Enemy, and One Villain. Heroine A is Near Heroine B and Far from Enemy A. Enemy A and Villain A are Near each other. Heroine A and B are Near each other. - Group 1 - Members - Enemy A - Villain A - Far - Group 2 - Group 2 - Members - Heroine A - Heroine B - Far - Group 1"}],
- "v45.posNear1": [{"b":"Base","q":"1. There are One Heroine, One Enemy, and One Villain. Heroine A is Alone and Distant from Villain A. Enemy A is Alone and Far from Heroine A. Villain A is Alone and Far from Enemy A. - Heroine A - Far - Enemy A - Distant - Villain A - Enemy A - Far - Heroine A - Villain A - Villain A - Far - Enemy A - Distant - Heroine A"}],
- "v45.posNear2": [{"b":"Base","q":"Any Position to Near - Characters become part of a Group and inherit the Same Positions as the Character or Group they are Near."},{"b":"Base","q":"switching her Position relative of Villain A from Distant to Far for 1 AP. - Group 1 - Members - Enemy A - Heroine A - Far - Villain A - Villain A - Far - Group 1"},{"b":"Base","q":"Grounded | Feet firmly planted. All Characters are Grounded by Default and can be approached."}],
- "v45.posNear3": [{"b":"Base","q":"3. Alternatively, Heroine A can select Villain A as a Target to move closer to and form a Group with them, spending 2 AP at once. - Group 1 - Members - Villain A - Heroine A - Far - Enemy A - Enemy A - Far - Group 1"}],
+ "v45.posDistant1": [
+  {
+   "b": "Base",
+   "q": "1. There are One Heroine and Two Enemies. Heroine A is Alone and Far from Enemy A. Enemy A and B are Near each other. - Group 1 - Members - Enemy A - Enemy B - Far - Heroine A - Heroine A - Far - Group 1"
+  }
+ ],
+ "v45.posDistant2": [
+  {
+   "b": "Base",
+   "q": "2. There are Two Heroines, One Enemy, and One Villain. Heroine A is Near Heroine B and Far from Enemy A. Enemy A and Villain A are Near each other. Heroine A and B are Near each other. - Group 1 - Members - Enemy A - Villain A - Far - Group 2 - Group 2 - Members - Heroine A - Heroine B - Far - Group 1"
+  }
+ ],
+ "v45.posNear1": [
+  {
+   "b": "Base",
+   "q": "1. There are One Heroine, One Enemy, and One Villain. Heroine A is Alone and Distant from Villain A. Enemy A is Alone and Far from Heroine A. Villain A is Alone and Far from Enemy A. - Heroine A - Far - Enemy A - Distant - Villain A - Enemy A - Far - Heroine A - Villain A - Villain A - Far - Enemy A - Distant - Heroine A"
+  }
+ ],
+ "v45.posNear2": [
+  {
+   "b": "Base",
+   "q": "Any Position to Near - Characters become part of a Group and inherit the Same Positions as the Character or Group they are Near."
+  },
+  {
+   "b": "Base",
+   "q": "switching her Position relative of Villain A from Distant to Far for 1 AP. - Group 1 - Members - Enemy A - Heroine A - Far - Villain A - Villain A - Far - Group 1"
+  },
+  {
+   "b": "Base",
+   "q": "Grounded | Feet firmly planted. All Characters are Grounded by Default and can be approached."
+  }
+ ],
+ "v45.posNear3": [
+  {
+   "b": "Base",
+   "q": "3. Alternatively, Heroine A can select Villain A as a Target to move closer to and form a Group with them, spending 2 AP at once. - Group 1 - Members - Villain A - Heroine A - Far - Enemy A - Enemy A - Far - Group 1"
+  }
+ ],
  "v45.clothPen": [
   {
    "b": "Base",
@@ -33514,8 +33780,30 @@
    "q": "Overwear: Armor | Immune to Lewd"
   }
  ],
- "v45.lactCauses": [{"b":"Base","q":"Only a Select Number of Circumstances will make them start Lactating. These are the following: - Impregnation - Lactation Curse - White Fountain"},{"b":"Base","q":"Only a Select Number of Circumstances will make them start Lactating. … - Dribble - D.R.A.I.N While under the Effects of Lactation"}],
- "v45.milk": [{"b":"Base","q":"Milk has applications with the following:"},{"b":"Base","q":"Milk has applications with the following: … - Lactokinesis Spells These require Milk to be Gathered. This can be done with the following:"},{"b":"Base","q":"These require Milk to be Gathered. This can be done with the following: … - Dribble"}],
+ "v45.lactCauses": [
+  {
+   "b": "Base",
+   "q": "Only a Select Number of Circumstances will make them start Lactating. These are the following: - Impregnation - Lactation Curse - White Fountain"
+  },
+  {
+   "b": "Base",
+   "q": "Only a Select Number of Circumstances will make them start Lactating. … - Dribble - D.R.A.I.N While under the Effects of Lactation"
+  }
+ ],
+ "v45.milk": [
+  {
+   "b": "Base",
+   "q": "Milk has applications with the following:"
+  },
+  {
+   "b": "Base",
+   "q": "Milk has applications with the following: … - Lactokinesis Spells These require Milk to be Gathered. This can be done with the following:"
+  },
+  {
+   "b": "Base",
+   "q": "These require Milk to be Gathered. This can be done with the following: … - Dribble"
+  }
+ ],
  "v45.allyOpp": [
   {
    "b": "Base",
@@ -33630,7 +33918,12 @@
    "q": "Hair | Grapple"
   }
  ],
- "v45.humanoid": [{"b":"Base","q":"A Humanoid Body is the Default for All Characters. - Head - Main Body - Left Arm - Right Arm - Left Leg - Right Leg"}],
+ "v45.humanoid": [
+  {
+   "b": "Base",
+   "q": "A Humanoid Body is the Default for All Characters. - Head - Main Body - Left Arm - Right Arm - Left Leg - Right Leg"
+  }
+ ],
  "v45.mainBody0": [
   {
    "b": "Base",
@@ -33649,7 +33942,12 @@
    "q": "Leg Opponent Offensive Roll Penalty -10 Zero HP Consequence Evasion is Halved for the Legs/Main Body (Rounded Down)."
   }
  ],
- "v45.nonHuman": [{"b":"Base","q":"- Horns - Tongue - Tail - Wings - Snake Body - Tentacle Horns: Horny Opponent Offensive Roll Penalty -40"}],
+ "v45.nonHuman": [
+  {
+   "b": "Base",
+   "q": "- Horns - Tongue - Tail - Wings - Snake Body - Tentacle Horns: Horny Opponent Offensive Roll Penalty -40"
+  }
+ ],
  "v45.nonHuman0": [
   {
    "b": "Base",
@@ -33772,17 +34070,54 @@
    "q": "(Bound Roll Strength Per Bound Body Part + Equipment Roll Strength) + (Body Parts Violated x 5) = Mana Cost"
   }
  ],
- "v45.burstBypass": [{"b":"Soul","q":"There are numerous Characteristics and Traits that utilize Offensive Rolls capable of bypassing its protection, making All Mana Barrier Rolls against them Automatically Fail. Anything that requires them to make a Resistance Roll can still be defended against with Heart Protection."},{"b":"Soul","q":"capable of bypassing its protection, making All Mana Barrier Rolls against them Automatically Fail. … - Magic Null"},{"b":"Soul","q":"capable of bypassing its protection, making All Mana Barrier Rolls against them Automatically Fail. … - Armor Piercing Blow"}],
- "v45.sticksBar": [{"b":"Soul","q":"Anything that requires them to make a Resistance Roll can still be defended against with Heart Protection. - Sticks & Stones"}],
+ "v45.burstBypass": [
+  {
+   "b": "Soul",
+   "q": "There are numerous Characteristics and Traits that utilize Offensive Rolls capable of bypassing its protection, making All Mana Barrier Rolls against them Automatically Fail. Anything that requires them to make a Resistance Roll can still be defended against with Heart Protection."
+  },
+  {
+   "b": "Soul",
+   "q": "capable of bypassing its protection, making All Mana Barrier Rolls against them Automatically Fail. … - Magic Null"
+  },
+  {
+   "b": "Soul",
+   "q": "capable of bypassing its protection, making All Mana Barrier Rolls against them Automatically Fail. … - Armor Piercing Blow"
+  }
+ ],
+ "v45.sticksBar": [
+  {
+   "b": "Soul",
+   "q": "Anything that requires them to make a Resistance Roll can still be defended against with Heart Protection. - Sticks & Stones"
+  }
+ ],
  "v45.mbNull": [
   {
    "b": "Soul",
    "q": "Incompatible with Magic Null."
   }
  ],
- "v45.gags": [{"b":"Items","q":"All Gags prevent the following: - Bite Down - Sticks & Stones - Come Get Some - High-Pitched Shriek - Ventriloquist - Attack Order - Incantation"},{"b":"Items","q":"All Gags prevent the following: … - Hypnotic Suggestion - Honeyed Words - Hypnagogic Tone - Help Me"}],
- "v45.hordeHarm": [{"b":"Base","q":"Enemy Hoards will gain Bonus Roll Modifiers to Offensive Rolls for Harmonized and Outnumber based on their Unit Size rather than the exact number of members they have."}],
- "v45.hordeDyn": [{"b":"Base","q":"Enemy Hoards will gain Bonus Roll Modifiers to Offensive Rolls for Harmonized and Outnumber based on their Unit Size rather than the exact number of members they have. Likewise, the Penalty Roll Modifiers given to Surrounded Player Characters for Evasion, Mana Barrier, and Shield will be also based on the Unit Size."}],
+ "v45.gags": [
+  {
+   "b": "Items",
+   "q": "All Gags prevent the following: - Bite Down - Sticks & Stones - Come Get Some - High-Pitched Shriek - Ventriloquist - Attack Order - Incantation"
+  },
+  {
+   "b": "Items",
+   "q": "All Gags prevent the following: … - Hypnotic Suggestion - Honeyed Words - Hypnagogic Tone - Help Me"
+  }
+ ],
+ "v45.hordeHarm": [
+  {
+   "b": "Base",
+   "q": "Enemy Hoards will gain Bonus Roll Modifiers to Offensive Rolls for Harmonized and Outnumber based on their Unit Size rather than the exact number of members they have."
+  }
+ ],
+ "v45.hordeDyn": [
+  {
+   "b": "Base",
+   "q": "Enemy Hoards will gain Bonus Roll Modifiers to Offensive Rolls for Harmonized and Outnumber based on their Unit Size rather than the exact number of members they have. Likewise, the Penalty Roll Modifiers given to Surrounded Player Characters for Evasion, Mana Barrier, and Shield will be also based on the Unit Size."
+  }
+ ],
  "s45.villainDice": [
   {
    "b": "Base",
@@ -33795,7 +34130,12 @@
    "q": "Grapple can be prevented with defensive options such as Evasion Roll, Shield, Mana Barrier, or Certain Traits, but Failure can end with One or Multiple Limbs Bound."
   }
  ],
- "s45.artifact": [{"b":"Items","q":"Artifact of Power Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."}],
+ "s45.artifact": [
+  {
+   "b": "Items",
+   "q": "Artifact of Power Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."
+  }
+ ],
  "s45.thickCoating": [
   {
    "b": "Body",
@@ -33826,8 +34166,42 @@
    "q": "Can initiate a Violate Roll with their Arms that’s capable of completing All Five Stages of Penetration for Pussy and Ass. Reaching the Fifth Stage will grant themselves and All Allies +30 on All Violate Rolls for Cocks/Tentacles for that Particular Hole until the Battle has Ended."
   }
  ],
- "v46.pregStages": [{"b":"Base","q":"Stage 1 (Slow: Turns 1-20 | Fast: Turns 1-2)"},{"b":"Base","q":"Stage 2 (Slow: Turns 21-40 | Fast: Turns 2-4)"},{"b":"Base","q":"Stage 3 (Slow: Turns 41-60 | Fast: Turns 4-6)"},{"b":"Base","q":"Stage 4 (Slow: Turns 61-80 | Fast: Turns 6-8)"},{"b":"Base","q":"Stage 5 (Slow: Turns 81-100+ | Fast: Turns 8-10+)"},{"r":"Pregnancy stages: Slow Stage 2 starts at Turn 20 (the sheet: Stage k at Turn 20 × (k − 1); Fast at 2 × (k − 1))","d":"2026-11-26"}],
- "v46.bpiHead": [{"b":"Base","q":"Head | Attack | Curse"},{"r":"Body Part Interaction: a Head Grapple with Pacification Equipment is allowed","d":"2026-11-26"}],
+ "v46.pregStages": [
+  {
+   "b": "Base",
+   "q": "Stage 1 (Slow: Turns 1-20 | Fast: Turns 1-2)"
+  },
+  {
+   "b": "Base",
+   "q": "Stage 2 (Slow: Turns 21-40 | Fast: Turns 2-4)"
+  },
+  {
+   "b": "Base",
+   "q": "Stage 3 (Slow: Turns 41-60 | Fast: Turns 4-6)"
+  },
+  {
+   "b": "Base",
+   "q": "Stage 4 (Slow: Turns 61-80 | Fast: Turns 6-8)"
+  },
+  {
+   "b": "Base",
+   "q": "Stage 5 (Slow: Turns 81-100+ | Fast: Turns 8-10+)"
+  },
+  {
+   "r": "Pregnancy stages: Slow Stage 2 starts at Turn 20 (the sheet: Stage k at Turn 20 × (k − 1); Fast at 2 × (k − 1))",
+   "d": "2026-11-26"
+  }
+ ],
+ "v46.bpiHead": [
+  {
+   "b": "Base",
+   "q": "Head | Attack | Curse"
+  },
+  {
+   "r": "Body Part Interaction: a Head Grapple with Pacification Equipment is allowed",
+   "d": "2026-11-26"
+  }
+ ],
  "v46.bpiHorns": [
   {
    "b": "Base",
@@ -33840,8 +34214,26 @@
    "q": "Tongue | Attack (Beast Tongue: Extremely Long)"
   }
  ],
- "v46.bpiSnake": [{"b":"Base","q":"Snake Body | Lewd | Curse. Can only Bound by Grapple Roll Traits, Characteristics, or Pacification Equipment."},{"r":"Body Part Interaction: the targeting limits apply; a Grapple placing Pacification Equipment is allowed","d":"2026-11-26"}],
- "v46.bounce": [{"b":"Soul","q":"All Combat Spells can be Reflected back at an Opponent with a Successful Barrier Roll. Non-Damaging Spells can be Reflected back as well with Any Barrier Roll 50 or Above."},{"r":"Bounce: a failed Barrier Roll of 50 or more still reflects a Non-Damaging Spell, and that protects the defender","d":"2026-11-26"}],
+ "v46.bpiSnake": [
+  {
+   "b": "Base",
+   "q": "Snake Body | Lewd | Curse. Can only Bound by Grapple Roll Traits, Characteristics, or Pacification Equipment."
+  },
+  {
+   "r": "Body Part Interaction: the targeting limits apply; a Grapple placing Pacification Equipment is allowed",
+   "d": "2026-11-26"
+  }
+ ],
+ "v46.bounce": [
+  {
+   "b": "Soul",
+   "q": "All Combat Spells can be Reflected back at an Opponent with a Successful Barrier Roll. Non-Damaging Spells can be Reflected back as well with Any Barrier Roll 50 or Above."
+  },
+  {
+   "r": "Bounce: a failed Barrier Roll of 50 or more still reflects a Non-Damaging Spell, and that protects the defender",
+   "d": "2026-11-26"
+  }
+ ],
  "v46.pctBands": [
   {
    "b": "Base",
@@ -34286,8 +34678,38 @@
    "q": "Artifact of Power | 20"
   }
  ],
- "v46.physSrc": [{"b":"Base","q":"Inflicting Bleed on the Same Body Part will add an Additional -2 HP. Automatically Removed at the End of Battle. Given by the following Characteristics: - Horny: Straight - Sharp Fangs - Dangerous Claws"},{"b":"Base","q":"reducing their Max AP by Half (Rounded Down). Automatically Removed at the End of Battle. Given by the following Characteristics: - Horny: Curved"},{"b":"Base","q":"Given by the following Characteristics: - Multi-Legged - Draconic Spirit"},{"b":"Base","q":"Given by the following Characteristics: - Dangerous Claws"}],
- "v46.physEnd": [{"b":"Base","q":"Inflicting Bleed on the Same Body Part will add an Additional -2 HP. Automatically Removed at the End of Battle."},{"b":"Base","q":"reducing their Max AP by Half (Rounded Down). Automatically Removed at the End of Battle."},{"b":"Base","q":"With a single stroke, a Character can cleanly bisect Tentacles, Tails, and Tongues. This will Reduce their HP to Zero regardless of how much HP they have."}],
+ "v46.physSrc": [
+  {
+   "b": "Base",
+   "q": "Inflicting Bleed on the Same Body Part will add an Additional -2 HP. Automatically Removed at the End of Battle. Given by the following Characteristics: - Horny: Straight - Sharp Fangs - Dangerous Claws"
+  },
+  {
+   "b": "Base",
+   "q": "reducing their Max AP by Half (Rounded Down). Automatically Removed at the End of Battle. Given by the following Characteristics: - Horny: Curved"
+  },
+  {
+   "b": "Base",
+   "q": "Given by the following Characteristics: - Multi-Legged - Draconic Spirit"
+  },
+  {
+   "b": "Base",
+   "q": "Given by the following Characteristics: - Dangerous Claws"
+  }
+ ],
+ "v46.physEnd": [
+  {
+   "b": "Base",
+   "q": "Inflicting Bleed on the Same Body Part will add an Additional -2 HP. Automatically Removed at the End of Battle."
+  },
+  {
+   "b": "Base",
+   "q": "reducing their Max AP by Half (Rounded Down). Automatically Removed at the End of Battle."
+  },
+  {
+   "b": "Base",
+   "q": "With a single stroke, a Character can cleanly bisect Tentacles, Tails, and Tongues. This will Reduce their HP to Zero regardless of how much HP they have."
+  }
+ ],
  "v46.knockDown": [
   {
    "b": "Base",
@@ -34380,8 +34802,62 @@
    "q": "Focus on survival. Sacrifice Offensive Rolls for Reactionary or Damage Negating Rolls."
   }
  ],
- "v47.presetSlots": [{"b":"Items","q":"Underpants Passive | Equipped To: Genitalia or Head | Weight: Feathery"},{"b":"Items","q":"Bras Passive | Equipped To: Chest | Weight: Feathery"},{"b":"Items","q":"Undershirt Passive | Equipped To: Chest | Weight: Feathery"},{"b":"Items","q":"Shirts Passive | Equipped To: Chest | Weight: Feathery"},{"b":"Items","q":"Pants Passive | Equipped To: Hips | Weight: Feathery"},{"b":"Items","q":"Shorts Passive | Equipped To: Hips | Weight: Feathery"},{"b":"Items","q":"Skirts Passive | Equipped To: Hips | Weight: Feathery"},{"b":"Items","q":"Dresses Passive | Equipped To: Chest | Weight: Feathery"},{"b":"Items","q":"One-Piece Passive | Equipped To: Shoulders | Weight: Feathery"},{"b":"Items","q":"Jacket Passive | Equipped To: Shoulders | Weight: Feathery"},{"b":"Items","q":"Robe Passive | Equipped To: Shoulders | Weight: Light"},{"b":"Items","q":"Coat Passive | Equipped To: Chest | Weight: Medium"}],
- "v47.coatImm": [{"b":"Items","q":"Coat Passive | Equipped To: Chest | Weight: Medium An outer garment worn over Clothes to provide extra protection from the environment. All Covered Body Parts are Immune to the following: - Frigid - Brittle - Wet - Chilled - Petrified - Toxicology"}],
+ "v47.presetSlots": [
+  {
+   "b": "Items",
+   "q": "Underpants Passive | Equipped To: Genitalia or Head | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Bras Passive | Equipped To: Chest | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Undershirt Passive | Equipped To: Chest | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Shirts Passive | Equipped To: Chest | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Pants Passive | Equipped To: Hips | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Shorts Passive | Equipped To: Hips | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Skirts Passive | Equipped To: Hips | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Dresses Passive | Equipped To: Chest | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "One-Piece Passive | Equipped To: Shoulders | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Jacket Passive | Equipped To: Shoulders | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Robe Passive | Equipped To: Shoulders | Weight: Light"
+  },
+  {
+   "b": "Items",
+   "q": "Coat Passive | Equipped To: Chest | Weight: Medium"
+  }
+ ],
+ "v47.coatImm": [
+  {
+   "b": "Items",
+   "q": "Coat Passive | Equipped To: Chest | Weight: Medium An outer garment worn over Clothes to provide extra protection from the environment. All Covered Body Parts are Immune to the following: - Frigid - Brittle - Wet - Chilled - Petrified - Toxicology"
+  }
+ ],
  "v47.protective": [
   {
    "b": "Items",
@@ -34460,7 +34936,12 @@
    "q": "- All Clothing Item Modifications"
   }
  ],
- "v47.armor": [{"b":"Items","q":"The higher its Weight, the bigger its CD is. | CD Light | 16 Medium | 24 Heavy | 32 Cumbersome | 40"}],
+ "v47.armor": [
+  {
+   "b": "Items",
+   "q": "The higher its Weight, the bigger its CD is. | CD Light | 16 Medium | 24 Heavy | 32 Cumbersome | 40"
+  }
+ ],
  "v47.itemCat": [
   {
    "b": "Items",
@@ -34543,7 +35024,12 @@
    "q": "No Spell or Physical Offensive Penalty."
   }
  ],
- "v47.distDice": [{"b":"Base","q":"80 ~ 100 Corruption Points | 100 Can use the Default Dice Rules for Heroines if the Player or GM wishes."}],
+ "v47.distDice": [
+  {
+   "b": "Base",
+   "q": "80 ~ 100 Corruption Points | 100 Can use the Default Dice Rules for Heroines if the Player or GM wishes."
+  }
+ ],
  "v47.corrSpend": [
   {
    "b": "Base",
@@ -34596,7 +35082,16 @@
    "q": "A suffocating wind to the Head from Ventus that takes their breath away. Dice Size for Offensive, Evasion, Escape, Struggle, and Resistance is dropped down One Dice Tier. Dice is Disabled if Opponent has a 10 Sided Dice."
   }
  ],
- "v47.battleEndSE": [{"b":"Base","q":"Automatically Removed at the End of Battle."},{"b":"Base","q":"Automatically Removed at the End of Battle. ~~~~ Physical Status Effects"}],
+ "v47.battleEndSE": [
+  {
+   "b": "Base",
+   "q": "Automatically Removed at the End of Battle."
+  },
+  {
+   "b": "Base",
+   "q": "Automatically Removed at the End of Battle. ~~~~ Physical Status Effects"
+  }
+ ],
  "v47.heartache": [
   {
    "b": "Base",
@@ -34619,14 +35114,24 @@
    "q": "Corruption serves as a measurement of their degeneracy and moral compass. This can be raised both at Character Creation and throughout the game. There are Six Ways Corruption can be gained."
   }
  ],
- "s47.tsuku": [{"b":"Items","q":"Tsukumogami Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."}],
+ "s47.tsuku": [
+  {
+   "b": "Items",
+   "q": "Tsukumogami Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."
+  }
+ ],
  "s47.whiteProj": [
   {
    "b": "Body",
    "q": "This questionable technique will allow them to Ejaculate and spray Semen from a distance without the need of any stimulation with a Lewd Roll. The Character must have at least 100 PP to use White Projectile. Each White Projectile will spend PP to use. Any Amount of PP can be used, but the Strength of CD Damage and Mana Loss against Opponents are Determined by PP Spent."
   }
  ],
- "s47.hardWorker": [{"b":"Soul","q":"Every 4 Levels instead of Every 2 Levels. Reward Double EP when Defeated."}],
+ "s47.hardWorker": [
+  {
+   "b": "Soul",
+   "q": "Every 4 Levels instead of Every 2 Levels. Reward Double EP when Defeated."
+  }
+ ],
  "s47.lifeDrain": [
   {
    "b": "Magic",
@@ -34677,7 +35182,12 @@
    "q": "79 ~ 40 CD | 25 … 39 ~ 0 CD | 10"
   }
  ],
- "v48.shiftDress": [{"b":"Items","q":"Shift Dress Total Max CD: 40/40 Protects: - Shoulders | CD: 2/2 - Chest | CD: 4/4 - Stomach | CD: 4/4"}],
+ "v48.shiftDress": [
+  {
+   "b": "Items",
+   "q": "Shift Dress Total Max CD: 40/40 Protects: - Shoulders | CD: 2/2 - Chest | CD: 4/4 - Stomach | CD: 4/4"
+  }
+ ],
  "v48.hardened": [
   {
    "b": "Physical",
@@ -34696,7 +35206,24 @@
    "q": "- Ambush"
   }
  ],
- "v48.modReq": [{"b":"Items","q":"Enhanced Armory Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."},{"b":"Items","q":"Gemstone Accessory Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."},{"b":"Items","q":"Miracle Infused Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatible With Malice Infused and Profane."},{"b":"Items","q":"Size Matters Requires Any Item."}],
+ "v48.modReq": [
+  {
+   "b": "Items",
+   "q": "Enhanced Armory Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."
+  },
+  {
+   "b": "Items",
+   "q": "Gemstone Accessory Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."
+  },
+  {
+   "b": "Items",
+   "q": "Miracle Infused Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatible With Malice Infused and Profane."
+  },
+  {
+   "b": "Items",
+   "q": "Size Matters Requires Any Item."
+  }
+ ],
  "v48.dildoGag": [
   {
    "b": "Items",
@@ -34707,7 +35234,12 @@
    "q": "Passive | Initiated By Violate | Weight: Medium | Insertable: Oral | Max Penetration Stage: 5 | Roll Strength: 70 OD 20/20 … Prevents Oral Penetration and using Consumables."
   }
  ],
- "v48.bullwhip": [{"b":"Items","q":"Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. Narrative Something of Note"}],
+ "v48.bullwhip": [
+  {
+   "b": "Items",
+   "q": "Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. Narrative Something of Note"
+  }
+ ],
  "v48.breathPlay": [
   {
    "b": "Physical",
@@ -34746,7 +35278,16 @@
    "q": "All Roll Modifiers from Characteristics, Passives, and Self-Targeting are applied to the Enemy Horde as a whole."
   }
  ],
- "s48.presets": [{"b":"Items","q":"Fire Proximity Suit Equipped To: Chest | Weight: Heavy"},{"b":"Items","q":"Hazmat Helmet Equipped To: Head | Weight: Feathery"}],
+ "s48.presets": [
+  {
+   "b": "Items",
+   "q": "Fire Proximity Suit Equipped To: Chest | Weight: Heavy"
+  },
+  {
+   "b": "Items",
+   "q": "Hazmat Helmet Equipped To: Head | Weight: Feathery"
+  }
+ ],
  "s48.attractive": [
   {
    "b": "Body",
@@ -34759,7 +35300,12 @@
    "q": "Every use of Malignus, Enthrallment, or Curse Trait will Cost +1 Additional AP and force them to make a Non-Erotic Sensitivity Roll."
   }
  ],
- "s48.purify": [{"b":"Magic","q":"- All Elemental or Special Status Effects - Toxicology - Sabnock: Strange Illness"}],
+ "s48.purify": [
+  {
+   "b": "Magic",
+   "q": "- All Elemental or Special Status Effects - Toxicology - Sabnock: Strange Illness"
+  }
+ ],
  "s48.molester": [
   {
    "b": "Physical",
@@ -38400,6 +38946,106 @@
   {
    "b": "Soul",
    "q": "The above will make them both susceptible to and capable of Physical Actions for the Remainder of the Battle."
+  }
+ ],
+ "pb9.defBot": [
+  {
+   "b": "Base",
+   "q": "Special Status Effects are Triggered when the Opponent Fails their Reactionary Roll against Any Trait associated with them and is within the Bottom Twenty Percent of their Dice. They can be prematurely ended with a Successful Resistance or Struggle Roll above 50 Once Every Turn."
+  }
+ ],
+ "pb9.aphroBreath": [
+  {
+   "b": "Physical",
+   "q": "Any exposure to Aphrodisiac Breath will allow All Lewd and Violate Rolls to force the Opponent to make Oral Sensitivity Rolls for the Remainder of the Battle. … Has a Chance to inflict Weakness."
+  },
+  {
+   "b": "Base",
+   "q": "- Pheromone Attraction … - Aphrodisiac Breath"
+  }
+ ],
+ "pb9.aphroFluid": [
+  {
+   "b": "Physical",
+   "q": "Has a Chance to inflict Weakness."
+  },
+  {
+   "b": "Base",
+   "q": "- Pheromone Attraction … - Aphrodisiac Fluid"
+  }
+ ],
+ "pb9.breathPlay": [
+  {
+   "b": "Base",
+   "q": "- Breath Play"
+  }
+ ],
+ "pb9.honeyed": [
+  {
+   "b": "Magic",
+   "q": "Has a Chance to inflict Heartache."
+  },
+  {
+   "b": "Base",
+   "q": "- Honeyed Words"
+  }
+ ],
+ "pb9.hypnagogic": [
+  {
+   "b": "Magic",
+   "q": "Shh. Relax. Using their Voice, the Character can soothe the minds of their Opponents, lowering their mental defenses as they sink into a hazy bliss. Opponents can prevent the deterioration of their mind by making a Resistance Roll of 70 or Greater. If they Fail, the Opponent will receive a -5 Resistance Penalty."
+  },
+  {
+   "b": "Magic",
+   "q": "Opponent must be Near. Has a Chance to inflict Heartache."
+  },
+  {
+   "b": "Base",
+   "q": "- Hypnagogic Tone"
+  }
+ ],
+ "pb9.pheromone": [
+  {
+   "b": "Physical",
+   "q": "Has a Chance to inflict Vulnerable."
+  },
+  {
+   "b": "Base",
+   "q": "- Pheromone Attraction"
+  }
+ ],
+ "pb9.luck": [
+  {
+   "b": "Magic",
+   "q": "54 | Halve AP (Rounded Down) For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "63 | Double Damage Received For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "64 | Quadruple Damage Received For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "68 | Zero Damage Received For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "69 | +100 Attack For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "77 | +100 Resistance For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "78 | -100 Attack For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "86 | -100 Resistance For 1 Turn"
   }
  ]
 }

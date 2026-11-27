@@ -1484,7 +1484,7 @@ function rollImportCode() {
   if (!SENT_LAST.length) return "";
   const strip = p => {
     const q = Object.assign({}, p);
-    ["id", "done", "tried", "skipped", "t", "evaBot", "barFail", "_dealt"].forEach(k => delete q[k]);
+    ["id", "done", "tried", "skipped", "t", "evaBot", "defBot", "barFail", "_dealt"].forEach(k => delete q[k]);
     return q;
   };
   const d = {
@@ -2382,6 +2382,7 @@ const ENC_ACT = {
     } else {
       p.tried.push(RNAME[k] + " " + t);
       (p.done = p.done || []).push(k);
+      p.defBot = !!R.lastC.bot; // the last failed Reactionary Roll was in the bottom 20% of its dice (Special Status Effects)
       log(
         "Failed to contest " + p.from + "'s " + p.label,
         RNAME[k] + " " + t + " vs " + p.total + regText(regFire("defendLost", ST, p, k, R.lastC))

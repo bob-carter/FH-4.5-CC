@@ -576,7 +576,9 @@ rollImportCode = function () {
   if (!SENT_LAST.length) return "";
   const strip = p => {
     const q = Object.assign({}, p);
-    ["id", "done", "tried", "skipped", "t", "evaBot", "barFail", "_dealt", "imported"].forEach(k => delete q[k]);
+    ["id", "done", "tried", "skipped", "t", "evaBot", "defBot", "barFail", "_dealt", "imported"].forEach(
+      k => delete q[k]
+    );
     return q;
   };
   return encCode({

@@ -1882,87 +1882,85 @@ Skip To Next Trait
 
 54 | Halve AP (Rounded Down) For 1 Turn
 
-54 | Temporarily Gain One Trait Of Choice For The Remainder Of Battle
-
 55 | Temporarily Lose One Trait Of Choice For The Remainder Of Battle
 
-56 | Double Damage Dealt For 1 Turn
+56 | Temporarily Gain One Trait Of Choice For The Remainder Of Battle
 
-57 | Quadruple Damage Dealt For 1 Turn
+57 | Double Damage Dealt For 1 Turn
 
-58 | Infinite Damage Dealt For 1 Turn
+58 | Quadruple Damage Dealt For 1 Turn
 
-59 | Halve Damage Dealt (Rounded Down) For 1 Turn
+59 | Infinite Damage Dealt For 1 Turn
 
-60 | Quarter Damage Dealt (Rounded Down) For 1 Turn
+60 | Halve Damage Dealt (Rounded Down) For 1 Turn
 
-61 | Zero Damage Dealt For 1 Turn
+61 | Quarter Damage Dealt (Rounded Down) For 1 Turn
 
-62 | Double Damage Received For 1 Turn
+62 | Zero Damage Dealt For 1 Turn
 
-63 | Quadruple Damage Received For 1 Turn
+63 | Double Damage Received For 1 Turn
 
-64 | Infinite Damage Received For 1 Turn
+64 | Quadruple Damage Received For 1 Turn
 
-65 | Halve Damage Received (Rounded Down) For 1 Turn
+65 | Infinite Damage Received For 1 Turn
 
-66 | Quarter Damage Received (Rounded Down) For 1 Turn
+66 | Halve Damage Received (Rounded Down) For 1 Turn
 
-67 | Zero Damage Received For 1 Turn
+67 | Quarter Damage Received (Rounded Down) For 1 Turn
 
-68 | +100 Attack For 1 Turn
+68 | Zero Damage Received For 1 Turn
 
-69 | +100 Grapple For 1 Turn
+69 | +100 Attack For 1 Turn
 
-70 | +100 Lewd For 1 Turn
+70 | +100 Grapple For 1 Turn
 
-71 | +100 Violate For 1 Turn
+71 | +100 Lewd For 1 Turn
 
-72 | +100 Curse For 1 Turn
+72 | +100 Violate For 1 Turn
 
-73 | +100 Evasion For 1 Turn
+73 | +100 Curse For 1 Turn
 
-74 | +100 Escape For 1 Turn
+74 | +100 Evasion For 1 Turn
 
-75 | +100 Struggle For 1 Turn
+75 | +100 Escape For 1 Turn
 
-76 | +100 Resistance For 1 Turn
+76 | +100 Struggle For 1 Turn
 
-77 | -100 Attack For 1 Turn
+77 | +100 Resistance For 1 Turn
 
-78 | -100 Grapple For 1 Turn
+78 | -100 Attack For 1 Turn
 
-79 | -100 Lewd For 1 Turn
+79 | -100 Grapple For 1 Turn
 
-80 | -100 Violate For 1 Turn
+80 | -100 Lewd For 1 Turn
 
-81 | -100 Curse For 1 Turn
+81 | -100 Violate For 1 Turn
 
-82 | -100 Evasion For 1 Turn
+82 | -100 Curse For 1 Turn
 
-83 | -100 Escape For 1 Turn
+83 | -100 Evasion For 1 Turn
 
-84 | -100 Struggle For 1 Turn
+84 | -100 Escape For 1 Turn
 
-85 | -100 Resistance For 1 Turn
+85 | -100 Struggle For 1 Turn
 
-86 | Quadruple Mana Cost For 1 Turn
+86 | -100 Resistance For 1 Turn
 
-87 | Double Mana Cost For 1 Turn
+87 | Quadruple Mana Cost For 1 Turn
 
-88 | Halve Mana Cost (Rounded Down) For 1 Turn
+88 | Double Mana Cost For 1 Turn
 
-89 | Zero Mana Cost For 1 Turn
+89 | Halve Mana Cost (Rounded Down) For 1 Turn
 
-90 | Double CD For The Remainder Of Battle
+90 | Zero Mana Cost For 1 Turn
 
-91 | Halve CD (Rounded Down) For The Remainder Of Battle
+91 | Restore Total CD To Full
 
-92 | Reduce CD To Zero For The Remainder Of Battle
+92 | Reduce Total CD To Zero
 
-93 | Explode & Inflict 200 Physical Damage to All Body Parts with a Static Roll Strength Of 75 On All Characters
+93 | Explode & Inflict 200 Direct EPD to All Body Parts with a Static Roll Strength Of 75 On All Characters
 
-94 | Explode & Inflict 200 Spell Damage to All Body Parts with a Static Roll Strength Of 75 On All Characters
+94 | Explode & Inflict 200 SD to All Body Parts with a Static Roll Strength Of 75 On All Characters
 
 95 | Traits From The Last Character They Targeted Can Be Used For 1 Turn.
 
@@ -2710,6 +2708,8 @@ Airborne Opponents drawn to them will be forcibly Grounded. As long as they are 
 
 Cannot be used on a Character incapable of Changing Position or if the user’s Mouth is being Penetrated. Can only be used Once per Turn.
 
+Has a Chance to inflict Heartache.
+
 ~~~~
 Hypnagogic Tone
 
@@ -2717,7 +2717,7 @@ Corruption Stage: Sinful Or Higher
 
 Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn
 
-Shh. Relax. Using their Voice, the Character can soothe the minds of their Opponents, lowering their mental defenses as they sink into a hazy bliss. -5 Resistance per use.
+Shh. Relax. Using their Voice, the Character can soothe the minds of their Opponents, lowering their mental defenses as they sink into a hazy bliss. Opponents can prevent the deterioration of their mind by making a Resistance Roll of 70 or Greater. If they Fail, the Opponent will receive a -5 Resistance Penalty.
 
 The Penalty is Cumulative, but will be Removed from the Affected Opponent under the following circumstances:
 
@@ -2725,11 +2725,9 @@ The Penalty is Cumulative, but will be Removed from the Affected Opponent under 
 - At the End of Battle.
 - Affected Opponent is Successfully Targeted with an Attack or Violate Roll.
 
-Opponent must be Near.
+Opponent must be Near. Has a Chance to inflict Heartache.
 
-Cannot be Activated if the Character’s Mouth is being Penetrated. Can only be used Once per Turn.
-
-Has a Chance to inflict Heartache.
+Cannot be Activated if the Character’s Mouth is being Penetrated.
 
 ~~~~
 Help Me

@@ -957,11 +957,13 @@ REG("Honeyed Words", {
       });
       // "Airborne Opponents drawn to them will be forcibly Grounded … only … for 1 Turn"
       const gr = groundFor(ST, "Honeyed Words");
+      const h = specialOnHit(ST, "Heartache", "Honeyed Words", p); // Base Mechanics: Heartache (ruling 2026-11-27)
       return (
         "Compelled to move Near " +
         p.from +
         (n > 1 ? " (3 turns, Spiral Pupils)" : "") +
-        (gr ? " · Grounded for 1 Turn" : "")
+        (gr ? " · Grounded for 1 Turn" : "") +
+        (h ? " · " + h : "")
       );
     }
   },
@@ -1003,6 +1005,8 @@ REG("Hypnagogic Tone", {
       const L =
         boosted(ST, "Hypnagogic Tone") && g ? g.members.map(tabOf).filter(x => x && x !== ST && !isAlly(x, ST)) : [t0];
       return L.map(t => {
+        // Opponents prevent it with a Resistance Roll of 70 or Greater; failed in the bottom 20% of their dice: Heartache (Doc 2026-11-27)
+        if (resCheck(t, 70, "Hypnagogic Tone")) return tabName(t) + " resisted (Resistance 70)";
         const hv = hv0 * (hasName(t, "Codependency") ? 2 : 1);
         const o = fxNamed(t, "Hypnagogic Tone");
         if (o) {
@@ -1018,7 +1022,8 @@ REG("Hypnagogic Tone", {
               hv +
               " Resistance until the caster is Defeated, the battle ends or they take an Attack / Violate"
           });
-        return tabName(t) + " Resistance " + (o ? o.mods.RES : -hv);
+        const h = specialChance(t, "Heartache", "Hypnagogic Tone");
+        return tabName(t) + " Resistance " + (o ? o.mods.RES : -hv) + (h ? " · " + h : "");
       }).join(", ");
     }
   },

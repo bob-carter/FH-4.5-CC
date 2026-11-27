@@ -139,12 +139,14 @@ REG("Aphrodisiac Breath", {
           flags: { oralSens: 1, battleOnly: 1 },
           note: "Lewd / Violate force Oral Sensitivity Rolls this battle"
         });
+      const w = specialOnHit(ST, "Weakness", "Aphrodisiac Breath", p); // Base Mechanics: Weakness (ruling 2026-11-27)
       return (
         "Aphrodisiac Breath: +" +
         pp +
         " PP, next Sensitivity +" +
         sb +
-        "; Lewd / Violate now force Oral Sensitivity Rolls"
+        "; Lewd / Violate now force Oral Sensitivity Rolls" +
+        (w ? " · " + w : "")
       );
     }
   }
@@ -172,7 +174,8 @@ REG("Aphrodisiac Fluid", {
           flags: { oralSens: 1 },
           note: "Lewd / Violate force Oral Sensitivity Rolls this battle"
         });
-      return "Aphrodisiac Fluid absorbed" + (p.zone === "O" ? " (Oral)" : "");
+      const w = specialOnHit(ST, "Weakness", "Aphrodisiac Fluid", p); // Base Mechanics: Weakness (ruling 2026-11-27)
+      return "Aphrodisiac Fluid absorbed" + (p.zone === "O" ? " (Oral)" : "") + (w ? " · " + w : "");
     }
   }
 });
@@ -359,12 +362,8 @@ REG("Breath Play", {
         flags: { choke: p.fromId, battleOnly: 1 },
         note: "Neck squeezed: Evasion as if one Leg were Bound; a Non-Erotic Sensitivity Roll each turn; −5 Offensive / Evasion / Resistance per turn after the first"
       });
-      let x = "";
-      if (p.evaBot && !immuneTo(ST, "Stunted") && !ST.status.some(s => s.name === "Stunted")) {
-        statusOn(ST, "Stunted");
-        x = " · Stunted (a bottom-20% Evasion)";
-      }
-      return "Neck Bound" + x;
+      const x = specialOnHit(ST, "Stunted", "Breath Play", p); // any failed Reactionary Roll against the Grapple (ruling 2026-11-27)
+      return "Neck Bound" + (x ? " · " + x : "");
     }
   },
   // each turn: a Non-Erotic Sensitivity Roll, −5 more per turn after the first (Attack disabled while Lifted); freed, the penalty fades 5 a turn

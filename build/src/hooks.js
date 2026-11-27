@@ -27,6 +27,15 @@ function specialChance(st, n, src) {
   st.log.unshift({ title: "Status Effect", body: t, turn: st.cur.turn, t: Date.now() });
   return t;
 }
+// the same for a roll that landed after its target failed to contest it: p.defBot is set when the last failed Reactionary Roll
+// was in the bottom 20% of its dice (encounter.js incDefend); a roll accepted without contest has no Reactionary Roll
+function specialOnHit(st, n, src, p) {
+  if (!p || !p.defBot || st.status.some(s => s.name === n) || immuneTo(st, n)) return "";
+  statusOn(st, n);
+  const t = n + " (" + src + ": the Reactionary Roll failed in the bottom 20%)";
+  st.log.unshift({ title: "Status Effect", body: t, turn: st.cur.turn, t: Date.now() });
+  return t;
+}
 // need: the number to reach; one the action doesn't state is 50 (user ruling 2026-11-24, Lofty)
 function resCheck(st, need, label) {
   if (need == null) need = 50;
