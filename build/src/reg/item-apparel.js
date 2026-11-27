@@ -345,8 +345,11 @@ REG("Gloves", {
 });
 REG("Socks", {
   immuneTest: tierImmune({ Wool: COLD }),
-  equipBlock: st =>
-    clawFeetBlock(st, "Socks") || (hasName(st, "Padded Paws") ? "Socks can't be Equipped with Padded Paws" : ""),
+  // "Only One Sock per Leg": a second pair can't be Equipped
+  equipBlock: (st, o) =>
+    clawFeetBlock(st, "Socks") ||
+    (hasName(st, "Padded Paws") ? "Socks can't be Equipped with Padded Paws" : "") ||
+    (itemsNamed(st, "Socks").some(x => x !== o) ? "Only One Sock per Leg (a pair is already Equipped)" : ""),
   // not Targeted while Footwear or a Lower Leg Armor Piece covers them (both legs assumed, as a pair)
   item: {
     noAim: (st, o) =>

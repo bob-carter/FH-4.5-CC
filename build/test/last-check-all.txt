@@ -1,13 +1,9 @@
-Full check: current v0.7.140.0 against HEAD (9447c1a)
+Full check: current v0.7.141.0 against HEAD (1c17019)
 Goldens: 2441 / 2441 match
-Interactions: 25 / 26 match
-  blessing buttons: birth state, rows after state
-Tables: 5 differences (476 entries)
-  ABIL : key order differs
-  ABIL Shinobi No Jutsu: differs
-  ABIL Armory Creation: added
-  SR Think Fast: differs
-  SR Combat Pragmatist: differs
-Rules: 2226 / 2226 pass
+Interactions: 26 / 26 match
+Tables: 2 differences (477 entries)
+  CURSE Siphoning: differs
+  CURSE Vibrancy: differs
+Rules: 2235 / 2235 pass
 Files: 71 / 71 pass
-FAILED in 192 s
+FAILED in 195 s

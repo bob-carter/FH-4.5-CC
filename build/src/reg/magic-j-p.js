@@ -1,4 +1,31 @@
 REG("Jinx", {
+  order: 5,
+  orders: { "always.defendResult": 5.05 },
+  // overcoming Jinx: the Jinxed character's Roll in the Top 20% of their dice against their Target's Roll in its Bottom 20% Cancels
+  // Jinx and inflicts 5 True Damage onto the Main Body of that Opponent (the contest's result stands)
+  always: {
+    defendResult(st, win, p, k, lc) {
+      if (!p || !lc) return;
+      const A = tabOf(p.fromId),
+        jA = A && fxFlag(A, "jinx"),
+        jD = fxFlag(st, "jinx");
+      const over = (who, e, foe) => {
+        fxEnd(who, e, "overcome");
+        const mp = computeFor(foe).parts.some(x => x.n === "Main Body") ? "Main Body" : "Head";
+        foe.hp[mp] = Math.max(0, computeFor(foe).hpOf(mp) - 5);
+        log(
+          "Jinx",
+          tabName(who) +
+            " overcomes Jinx (Top 20% vs Bottom 20%): Jinx cancelled, 5 True Damage to " +
+            tabName(foe) +
+            "'s " +
+            mp
+        );
+      };
+      if (jA && p.top && lc.bot) over(A, jA, st);
+      else if (jD && lc.top && p.bot && A) over(st, jD, A);
+    }
+  },
   spellFx: t => ({
     flags: { jinx: PCT20[tierIx(t)] },
     note:

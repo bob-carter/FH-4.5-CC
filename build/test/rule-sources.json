@@ -37947,5 +37947,75 @@
    "b": "Magic",
    "q": "All Animakinesis Traits will only be usable by the Original Soul who had it and they will be able to still use them in their new body."
   }
+ ],
+ "pb4.oneMod": [
+  {
+   "b": "Items",
+   "q": "Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatible With Miracle Infused and Sanctified. Only One Item can be Profane during Character Creation."
+  },
+  {
+   "b": "Items",
+   "q": "Only One Item can be a Sentimental Memento during Character Creation."
+  },
+  {
+   "b": "Items",
+   "q": "Only One Item can be given Artifact of Power during Character Creation. Only affects the Original Owner."
+  },
+  {
+   "b": "Items",
+   "q": "Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatible With Malice Infused and Profane. Only One Item can be Sanctified during Character Creation. Sanctified cannot be chosen if Any Item has been given Enhanced Armory during Character Creation."
+  }
+ ],
+ "pb4.budget": [
+  {
+   "b": "Items",
+   "q": "Players are given 100 Points that can be used to purchase Items and Modifications. The Cost of any given Item is Determined by their Main Category. Leftover Points can be converted directly into EP."
+  }
+ ],
+ "pb4.socks": [
+  {
+   "b": "Items",
+   "q": "Keep your Feet comfy. Different Socks have Different Effects. Only One Sock per Leg. Cannot be Equipped if Character has Clawed Feet or Padded Paws."
+  }
+ ],
+ "pb4.sealPP": [
+  {
+   "b": "Items",
+   "q": "Upon being Summoned, the Summoner will have their HP, CD, and Items all Fully Restored. PP is either Reduced to Zero or Completely Filled depending on the preference of the Player or GM playing the Character. This bypasses Any Characteristics or Traits that would normally prevent healing."
+  },
+  {
+   "b": "Items",
+   "q": "Upon being Summoned, All Defeated Allies will have their HP Completely Restored to full. PP is either Reduced to Zero or Completely Filled depending on the preference of the Player or GM playing the Character."
+  }
+ ],
+ "pb4.siphFA": [
+  {
+   "b": "Curses",
+   "q": "The Character who Triggered the Forced Activation can pick One Penalty to give the Character and One Bonus to Themselves."
+  }
+ ],
+ "pb4.vibFA": [
+  {
+   "b": "Curses",
+   "q": "The Character who Triggered the Forced Activation can freely choose an Acceptable Body Parts to Change."
+  }
+ ],
+ "pb4.jinx": [
+  {
+   "b": "Magic",
+   "q": "It is still possible for a Character under the influence of Jinx to overcome even the worst odds if they manage to Roll within the Top 20% of their Dice Size and their Target Rolls within the Bottom 20%. This will not only Cancel Jinx, but also inflict 5 True Damage onto the Main Body of the Opponent."
+  }
+ ],
+ "pb4.habitual": [
+  {
+   "b": "Soul",
+   "q": "Because of how reliant they are on their Armor protecting them, this leaves them quite vulnerable when it is Destroyed. Wearing Destroyed Armor Pieces will Double the Direct Damage the Body Part it is Equipped to will receive and ensure Any Actions that can inflict Status Effects will be Guaranteed unless they are Immune."
+  }
+ ],
+ "pb4.popularity": [
+  {
+   "b": "Soul",
+   "q": "Anything that is triggered by Rolling in the Top Twenty Percentage of their Dice Size will instead Activate if their Roll Succeeds. Likewise, anything triggered by Rolling in the Bottom Twenty Percentage of their Dice Size will Activate if their Roll Fails."
+  }
  ]
 }

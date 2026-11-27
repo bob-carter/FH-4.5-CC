@@ -1076,6 +1076,52 @@ REG("Sensitivity", {
     }
   }
 });
+// Forced Activations the Character who Triggered them chooses (Siphoning, Vibrancy): a prompt on that character's sheet (its buttons
+// call faPickRun through PROMPT_FN.faPick); without such a character (the sheet button, or themselves) the die picks as before
+function faChoose(st, n, by, text, opts, extra) {
+  const T = by && tabOf(by);
+  if (!T || T === st || !T.prompts) return "";
+  T.prompts.push({
+    id: uid(),
+    title: n + " (Forced Activation on " + tabName(st) + ")",
+    text,
+    btns: opts.map(([v, l]) => ({
+      label: l,
+      fn: "faPick",
+      arg: Object.assign({ t: TAB_ID(st), n, by, pick: v }, extra || {})
+    }))
+  });
+  return tabName(T) + " chooses (a prompt on their sheet)";
+}
+const FA_PICK = {};
+function faPickRun(a) {
+  const t = a && tabOf(a.t),
+    o = t && cOn(t, a.n);
+  if (!o || !FA_PICK[a.n]) return;
+  const r = FA_PICK[a.n](t, o, a);
+  if (r)
+    bcLog(
+      t,
+      "Curse: " + a.n,
+      a.n + " (Forced Activation, chosen by " + (tabOf(a.by) ? tabName(tabOf(a.by)) : "?") + "): " + r
+    );
+}
+// Siphoning: the Penalty given to the Character, then the Bonus to Themselves (each its own row of the table)
+const SIPH_HOLES = ["Outside", "Oral", "Ass", "Pussy"],
+  SIPH_PEN = ["−5 Evasion", "−5 Escape", "−5 Resistance", "−5 Struggle"],
+  SIPH_BON = ["+5 Lewd", "+5 Grapple", "+5 Curse", "+5 Violate"];
+FA_PICK.Siphoning = (t, o, a) =>
+  a.step === 1
+    ? (faChoose(
+        t,
+        "Siphoning",
+        a.by,
+        "Pick One Bonus to give Yourself",
+        SIPH_BON.map((l, i) => [i, l]),
+        { step: 2, pen: a.pick }
+      ),
+      "")
+    : CURSE.Siphoning.on(t, o, { hole: SIPH_HOLES[a.pen], bonus: a.pick, by: a.by });
 REG("Siphoning", {
   boostScale(st) {
     if (boosted(st, "Reverse Flow")) return (k, v) => v * 2;
@@ -1110,7 +1156,9 @@ REG("Siphoning", {
           m = (S[c.by || ""] = S[c.by || ""] || {});
         m[i] = (m[i] | 0) + 1;
       }
-      /* per opponent, for ending at their Defeat */ const b = ["LEW", "GRA", "CUR", "VIO"][i];
+      /* per opponent, for ending at their Defeat */ const b = ["LEW", "GRA", "CUR", "VIO"][
+        c.bonus != null ? c.bonus : i
+      ]; // c.bonus: a Forced Activation's own pick
       if (A) {
         const e = fxNamed(A, "Siphoning bonus (" + tabName(st) + ")");
         if (e) e.mods[b] = (e.mods[b] | 0) + 5;
@@ -1123,13 +1171,18 @@ REG("Siphoning", {
             note: "Until " + tabName(st) + "'s battle ends"
           });
       }
-      return (
-        ["−5 Evasion", "−5 Escape", "−5 Resistance", "−5 Struggle"][i] +
-        (A ? " · " + tabName(A) + " +5 " + RNAME[b] : "")
-      );
+      return SIPH_PEN[i] + (A ? " · " + tabName(A) + " +5 " + RNAME[b] : "");
     },
+    // "The Character who Triggered the Forced Activation can pick One Penalty to give the Character and One Bonus to Themselves"
     forced: (st, o, c) =>
-      CURSE.Siphoning.on(st, o, Object.assign({ hole: ["Outside", "Oral", "Ass", "Pussy"][rnd(4) - 1] }, c))
+      faChoose(
+        st,
+        "Siphoning",
+        c.by,
+        "Pick One Penalty to give " + tabName(st),
+        SIPH_PEN.map((l, i) => [i, l]),
+        { step: 1 }
+      ) || CURSE.Siphoning.on(st, o, Object.assign({ hole: SIPH_HOLES[rnd(4) - 1] }, c))
   },
   battleEnd(st, o) {
     o.k = {};
@@ -1328,6 +1381,16 @@ REG("Triggered", {
     }
   }
 });
+// Vibrancy: the Body Parts it can change (not the other genitals' ones)
+const vibOk = (st, o) =>
+  BYKEY[o.key].k
+    .map((k, i) => [k, i])
+    .filter(
+      ([k]) =>
+        !(/Pussy|Clit|Hips/.test(k[0]) && st.id.genitals === "Cock") &&
+        !(/Cock|Balls/.test(k[0]) && st.id.genitals === "Pussy")
+    );
+FA_PICK.Vibrancy = (t, o, a) => CURSE.Vibrancy.on(t, o, { pick: a.pick });
 REG("Vibrancy", {
   order: 10,
   orders: { pp100: 10.02 },
@@ -1339,17 +1402,20 @@ REG("Vibrancy", {
     can: st => !(hasName(st, "Preserved Form") && bOn(st, "Figuration")),
     on: (st, o, c) => {
       const e = BYKEY[o.key];
-      const ok = e.k
-        .map((k, i) => [k, i])
-        .filter(
-          ([k]) =>
-            !(/Pussy|Clit|Hips/.test(k[0]) && st.id.genitals === "Cock") &&
-            !(/Cock|Balls/.test(k[0]) && st.id.genitals === "Pussy")
-        );
+      const ok = vibOk(st, o);
       const [k, i] = c.pick != null ? [e.k[c.pick], c.pick] : ok[rnd(ok.length) - 1];
       (o.k = o.k || {})[i] = ((o.k || {})[i] | 0) + 1;
       return k[0] + (o.k[i] % 2 === 0 ? " · second change: move that Characteristic one tier down the chart" : "");
-    }
+    },
+    // "The Character who Triggered the Forced Activation can freely choose an Acceptable Body Parts to Change"
+    forced: (st, o, c) =>
+      faChoose(
+        st,
+        "Vibrancy",
+        c.by,
+        "Choose the Body Part to Change",
+        vibOk(st, o).map(([k, i]) => [i, k[0]])
+      ) || CURSE.Vibrancy.on(st, o, c)
   },
   manual: ["+100 PP", 0, 0]
 });

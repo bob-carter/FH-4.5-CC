@@ -426,6 +426,11 @@ function immDamage(st, part, d) {
     tot = c.parts.reduce((t, p) => t + (c.maxOf(p.n) | 0), 0);
   return K.dmg >= Math.max(1, tot) ? immMark(st, "dmg") : "";
 } // Max Total HP with the Immutable parts at their battle-start Max
+// Habitual Defense: the Body Part wears a Destroyed Armor Piece
+const hdBroken = (st, part) => {
+  const L = ARMOR_COVER[part] || [];
+  return armorPieces(st).some(c => L.some(cp => c.parts[cp] && effCd(c, cp) <= 0));
+};
 REG("Habitual Defense", {
   order: 20,
   rules: { armorLight: 1 },
@@ -440,12 +445,19 @@ REG("Habitual Defense", {
     return d * m;
   },
   damaged(st, o, r, p, part) {
-    const L = ARMOR_COVER[part] || [];
-    if (r.d > 0 && armorPieces(st).some(c => L.some(cp => c.parts[cp] && effCd(c, cp) <= 0))) {
+    if (r.d > 0 && hdBroken(st, part)) {
       r.d *= 2;
       r.txt += "Habitual Defense: destroyed armor ×2 · ";
     }
     return r;
+  },
+  // "… and ensure Any Actions that can inflict Status Effects will be Guaranteed unless they are Immune": aimed at a Body Part
+  // wearing a Destroyed Armor Piece, its Status Effects are guaranteed (P.statusSure; immunities still apply)
+  targeted(st, o, P) {
+    if (P && hdBroken(st, P.part || "Main Body")) {
+      P.statusSure = 1;
+      P.label += " (Habitual Defense: destroyed armor, Status Effects guaranteed)";
+    }
   }
 });
 REG("Hard Worker", {

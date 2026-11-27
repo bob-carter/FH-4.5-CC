@@ -1,7 +1,23 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.140.0",
+  "version": "0.7.141.0",
   "changelog": [
+    {
+      "v": "0.7.141.0",
+      "date": "2026-11-27",
+      "notes": [
+        "Partial build-out 4 (Phase 2, part 1: creation and slot limits, the triggering player’s choice, top / bottom 20%)",
+        "Character Creation limits: only one Item can be Profane, Sanctified, a Sentimental Memento or given Artifact of Power (a second one is left out of the Modifications list); Sanctified can’t be chosen while any Item has Enhanced Armory; Gear warns when a sheet breaks these",
+        "Creation budget: a Convert to EP button turns the Leftover Points into EP (the budget shrinks by as much)",
+        "Socks: only one pair can be Equipped (One Sock per Leg)",
+        "Seal: Marbas and Seal: Phenex: PP on Summoning is Reduced to Zero or Completely Filled, the choice on the Seal (Phenex: each restored Ally)",
+        "Siphoning and Vibrancy Forced Activations: the Character who Triggered them chooses (a prompt on their sheet: Siphoning’s Penalty, then their own Bonus; Vibrancy’s Body Part); without one the die picks as before",
+        "Jinx: a Top 20% Roll against a Bottom 20% Roll overcomes it: Jinx is cancelled and the Opponent takes 5 True Damage to the Main Body",
+        "Habitual Defense: Status Effects of an action aimed at a Body Part wearing Destroyed Armor are guaranteed (immunities still apply)",
+        "Checked as already built: Popularity Contest’s top / bottom 20% following success / failure",
+        "Partial table: 12 rows closed (Profane, Sentimental Memento, Artifact of Power, Sanctified, Socks, Player Character Creation Item Limit, Seal: Marbas, Seal: Phenex, Siphoning, Jinx, Popularity Contest, Habitual Defense), Vibrancy trimmed; 220 → 208 rows"
+      ]
+    },
     {
       "v": "0.7.140.0",
       "date": "2026-11-27",

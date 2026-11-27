@@ -702,6 +702,15 @@ const ACT = {
     }
     commit();
   },
+  // Player Character Creation Item Limit: the Leftover Points become EP (the budget shrinks by as much)
+  gearToEP() {
+    const left = gearBudget() - gearSpent();
+    if (left <= 0) return;
+    ST.lvl.ep = (ST.lvl.ep | 0) + left;
+    ST.lvl.gearEP = (ST.lvl.gearEP | 0) + left;
+    log("Creation budget", left + " Leftover Points converted into " + left + " EP");
+    commit();
+  },
   addMod(el) {
     const o = ST[el.dataset.list][+el.dataset.i];
     const n = ($("#addMod-" + el.dataset.list + "-" + el.dataset.i) || {}).value;

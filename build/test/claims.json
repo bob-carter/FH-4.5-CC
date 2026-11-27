@@ -11398,10 +11398,6 @@
    "s": "built",
    "where": "Socks: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Socks|Keep your Feet comfy. Different Socks have Different Effects. Only One Sock per Leg. Cannot be Equip": {
-   "s": "gap",
-   "why": "Socks: Only One Sock per Leg (a second pair can be Equipped) (claim check v52)"
-  },
   "Items|Socks|Cotton | Breathable and affordable. +1 Attack per Sock.": {
    "s": "built",
    "where": "entry Socks (its data / registry record)"
@@ -12958,10 +12954,6 @@
    "s": "flavour",
    "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
-  "Items|Authority: Reconstruction|Upon being Summoned, the Summoner will have their HP, CD, and Items all Fully Restored. PP is either": {
-   "s": "gap",
-   "why": "Seal: Marbas (Reconstruction): PP Reduced to Zero or Completely Filled (the player's choice) on Summoning (claim check v52)"
-  },
   "Items|Authority: Reconstruction|Their ability to cure is so extraordinary that it will Remove All Status Effects, Toxicology, & Roll": {
    "s": "built",
    "where": "Seal record: Seal: Marbas (Reconstruction)"
@@ -13489,10 +13481,6 @@
   "Items|Most Common Appearance|A Large and Majestic Bird engulfed in the shifting hues of glowing embers.": {
    "s": "flavour",
    "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
-  },
-  "Items|Authority: Once More|Upon being Summoned, All Defeated Allies will have their HP Completely Restored to full. PP is eithe": {
-   "s": "gap",
-   "why": "Seal: Phenex (Once More): PP Reduced to Zero or Completely Filled for the restored Allies (claim check v52)"
   },
   "Items|Most Common Appearance|A Tall, Dark Stork capable of towering over most people.": {
    "s": "text",
@@ -16502,10 +16490,6 @@
    "s": "gap",
    "why": "Malice Infused: the item's Curse being visible to everyone needs the Curse itself, which isn't inflicted"
   },
-  "Items|Profane|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatib": {
-   "s": "gap",
-   "why": "Profane: Incompatible With Miracle Infused and Sanctified is built (modExcl); Only One Item can be Profane during Character Creation isn't (the partial table)"
-  },
   "Items|Profane|Miasma envelops this Item like a thick blanket. Can be given Two Detrimental Effects that will torme": {
    "s": "built",
    "where": "modification record (reg/mods.js): Profane"
@@ -16617,10 +16601,6 @@
   "Items|Miracle Infused|Beware; Blessings on Miracle Items can be Temporarily Degraded with Curses in the same way Blessings": {
    "s": "gap",
    "why": "Miracle Infused: an Item's Blessing Temporarily Degraded by Curses (no Resistance Roll for Items) and turning into a Malice Item once Corrupted (claim check v52 sample)"
-  },
-  "Items|Sanctified|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatib": {
-   "s": "gap",
-   "why": "Sanctified: Only One Item during Character Creation; not if Any Item has Enhanced Armory (claim check v52)"
   },
   "Items|Sanctified|Love radiates from this Item. Can be given Two Beneficial Effects that will aid those Equipped.": {
    "s": "built",
@@ -17036,10 +17016,6 @@
    "s": "built",
    "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
-  "Items|Sentimental Memento|Only One Item can be a Sentimental Memento during Character Creation.": {
-   "s": "gap",
-   "why": "Sentimental Memento: Only One Item during Character Creation (claim check v51)"
-  },
   "Items|Magick Foci|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item.": {
    "s": "built",
    "where": "modification record (reg/mods.js): Magick Foci"
@@ -17396,10 +17372,6 @@
    "s": "built",
    "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
-  "Items|Mundane|Only One Item can be given Artifact of Power during Character Creation. Only affects the Original Ow": {
-   "s": "gap",
-   "why": "Artifact of Power: Only One Item during Character Creation (claim check v51)"
-  },
   "Items|Mundane|Skip To The Beginning of Items.": {
    "s": "text",
    "why": "no mechanic to test (claim check v51)"
@@ -17623,10 +17595,6 @@
   "Items|Base Physical Damage ÷ 2 = WC|The number of Items any given Character has on their person must be recorded in the Inventory Sectio": {
    "s": "text",
    "why": "recording items on the sheet"
-  },
-  "Items|Player Character Creation Item Limit|Players are given 100 Points that can be used to purchase Items and Modifications. The Cost of any g": {
-   "s": "gap",
-   "why": "Character Creation's 100 Item Points and converting Leftover Points into EP (claim check v50)"
   },
   "Items|Item Category|Warfare | 10": {
    "s": "built",
@@ -31356,10 +31324,6 @@
    "s": "built",
    "where": "entry Popularity Contest (its data / registry record)"
   },
-  "Soul|Condition For A Successful Roll|Anything that is triggered by Rolling in the Top Twenty Percentage of their Dice Size will instead A": {
-   "s": "gap",
-   "why": "Popularity Contest: top / bottom 20 % triggers following success / failure aren't applied (the partial table)"
-  },
   "Soul|Style Is Substance|The Character is in tune with the fashion world, to the point their sense of Style ebbs and flows wi": {
    "s": "built",
    "where": "entry Style Is Substance (its data / registry record)"
@@ -31559,10 +31523,6 @@
   "Soul|Max Total Armor Pieces CD|- Ass": {
    "s": "built",
    "where": "entry Habitual Defense (its data / registry record)"
-  },
-  "Soul|Max Total Armor Pieces CD|Because of how reliant they are on their Armor protecting them, this leaves them quite vulnerable wh": {
-   "s": "gap",
-   "why": "Habitual Defense: Status Effects guaranteed on a Body Part wearing Destroyed Armor isn't built (the Direct Damage ×2 is) (claim check v34)"
   },
   "Soul|Transformative Mech Suit|Requires Cybernetics. Prevents Armor Pieces from being Equipped.": {
    "s": "gap",
@@ -37152,10 +37112,6 @@
   "Magic|Jinx|Magnificent | Near Guaranteed Failure": {
    "s": "built",
    "where": "entry Jinx (its data / registry record)"
-  },
-  "Magic|Jinx|It is still possible for a Character under the influence of Jinx to overcome even the worst odds if ": {
-   "s": "gap",
-   "why": "Jinx: a Top 20% Roll against a Bottom 20% target Canceling Jinx and inflicting 5 True Damage on the Opponent (claim check v50 sample)"
   },
   "Magic|Jinx|The Effects of Jinx can be neutralized with Lucky.": {
    "s": "built",
@@ -46649,10 +46605,6 @@
    "s": "built",
    "where": "entry Siphoning (its data / registry record)"
   },
-  "Curses|Forced Activation Effect|The Character who Triggered the Forced Activation can pick One Penalty to give the Character and One": {
-   "s": "gap",
-   "why": "Siphoning Forced Activation: the Character who Triggered it can't pick the Penalty and Bonus (picked by a die)"
-  },
   "Curses|Slave|Description Discomfort and pain when disobeying those who stand above you. Activation Disobedience. ": {
    "s": "built",
    "where": "entry Slave (its data / registry record)"
@@ -46736,10 +46688,6 @@
   "Curses|Vibrancy|Any Secondary Characters that require a Specific Main Characteristic will be Lost. They are free to ": {
    "s": "gap",
    "why": "Vibrancy: Secondary Characteristics that need the changed Main Characteristic being Lost isn't applied"
-  },
-  "Curses|Forced Activation Effect|The Character who Triggered the Forced Activation can freely choose an Acceptable Body Parts to Chan": {
-   "s": "gap",
-   "why": "Vibrancy Forced Activation: the Character who Triggered it can't choose the Body Part (it is picked by a die)"
   },
   "Curses|Violove|Description Being abused turns them on and forces them to develop a strong crush on their abuser. Th": {
    "s": "built",

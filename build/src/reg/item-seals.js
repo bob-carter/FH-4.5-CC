@@ -57,10 +57,28 @@ REG("Seal: Vassago (Truth Seeker)", {
     );
   }
 });
+// Marbas, Phenex: "PP is either Reduced to Zero or Completely Filled depending on the preference of the Player or GM playing the
+// Character" (the choice on the Seal: o.ppSet)
+const sealPPUI = (st, o, i) =>
+  `<label class="inline">PP on Summoning ${sel(
+    `items.${i}.ppSet`,
+    [
+      ["0", "Reduced to Zero"],
+      ["full", "Completely Filled"]
+    ],
+    o.ppSet || "0",
+    'style="width:auto"'
+  )}</label>`;
+const sealPP = (t, o) => {
+  o = o || {};
+  t.cur.pp = o.ppSet === "full" ? computeFor(t).ppMax | 0 : 0;
+  return "PP " + (o.ppSet === "full" ? "Completely Filled" : "Reduced to Zero");
+};
 REG("Seal: Marbas (Reconstruction)", {
   order: 5,
-  // Reconstruction: HP, CD and Items fully restored; Status Effects and roll penalties (not from Curses) removed
-  summoned(st) {
+  itemUI: sealPPUI,
+  // Reconstruction: HP, CD and Items fully restored; Status Effects and roll penalties (not from Curses) removed; PP to zero or full
+  summoned(st, o) {
     const c = computeFor(st);
     c.parts.forEach(p => {
       st.hp[p.n] = c.maxOf(p.n);
@@ -74,7 +92,7 @@ REG("Seal: Marbas (Reconstruction)", {
     });
     st.status = [];
     st.temps = fxList(st).filter(x => !(x.flags && x.flags.toxin) && !(NEG_TEMP(x) && !/Curse/i.test(x.src || ""))); // Toxicology too
-    return "HP, CD and Items restored; Status Effects and penalties removed";
+    return "HP, CD and Items restored; Status Effects and penalties removed; " + sealPP(st, o);
   }
 });
 REG("Seal: Barbatos (Beast Tamer)", {
@@ -438,16 +456,23 @@ REG("Seal: Andras (Crippling Fear)", {
 });
 REG("Seal: Phenex (Once More)", {
   order: 5,
-  // Once More: defeated allies get their HP back in full
-  summoned(st) {
+  itemUI: sealPPUI,
+  // Once More: defeated allies get their HP back in full, their PP to zero or full
+  summoned(st, o) {
     const L = TABS.filter(t => t !== st && isAlly(t, st) && computeFor(t).hpOf("Main Body") <= 0);
     L.forEach(t => {
       const c = computeFor(t);
       c.parts.forEach(p => {
         t.hp[p.n] = c.maxOf(p.n);
       });
+      sealPP(t, o);
     });
-    return L.length ? L.map(tabName).join(", ") + " restored" : "no defeated ally";
+    return L.length
+      ? L.map(tabName).join(", ") +
+          " restored (" +
+          ((o || {}).ppSet === "full" ? "PP Completely Filled" : "PP Reduced to Zero") +
+          ")"
+      : "no defeated ally";
   }
 });
 REG("Seal: Cimeies (Built For War)", {

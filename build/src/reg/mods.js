@@ -451,6 +451,33 @@ MOD("Magick Foci", {
     )
 });
 MOD("Sentimental Memento", { ui: x => x.desc("Only this character can use the item.") });
+// Character Creation limits (Items): Only One Item can be Profane, Sanctified, a Sentimental Memento or given Artifact of Power
+// during Character Creation; Sanctified cannot be chosen if Any Item has been given Enhanced Armory. modCreationBlock: why a
+// modification can't be added to o (the Modifications list leaves it out); creationWarn: the limits a sheet breaks (Gear warnings)
+const MOD_ONE = {
+  "Profane": "Profane",
+  "Sanctified": "Sanctified",
+  "Sentimental Memento": "a Sentimental Memento",
+  "Artifact of Power": "given Artifact of Power"
+};
+const gearAll = st => (st.items || []).concat(st.clothes || []);
+const hasModN = (o, n) => (o.mods || []).some(m => m && (m === n || m.n === n));
+function modCreationBlock(st, o, n) {
+  if (MOD_ONE[n] && gearAll(st).some(x => x !== o && hasModN(x, n)))
+    return "Only One Item can be " + MOD_ONE[n] + " during Character Creation";
+  if (n === "Sanctified" && gearAll(st).some(x => hasModN(x, "Enhanced Armory")))
+    return "Sanctified cannot be chosen if Any Item has been given Enhanced Armory";
+  return "";
+}
+function creationWarn(st) {
+  const out = Object.keys(MOD_ONE)
+    .map(n => [n, gearAll(st).filter(x => hasModN(x, n)).length])
+    .filter(([, k]) => k > 1)
+    .map(([n, k]) => "Only One Item can be " + MOD_ONE[n] + " during Character Creation (" + k + " are)");
+  if (gearAll(st).some(x => hasModN(x, "Sanctified")) && gearAll(st).some(x => hasModN(x, "Enhanced Armory")))
+    out.push("Sanctified cannot be chosen if Any Item has been given Enhanced Armory");
+  return out;
+}
 // variants placed by Spells (not in the modification list)
 MOD("Replica", {
   effects(x) {

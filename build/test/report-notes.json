@@ -1471,11 +1471,6 @@
    "Practical, Comfy (free casts), Classy / Plain (CD restore) and Cool (SP from rolls) are still text."
   ],
   [
-   "Popularity Contest",
-   "SP dice, the 0-SP penalty, success at half the target's Max SP.",
-   "Top / bottom 20% triggers following success / failure."
-  ],
-  [
    "Purifying / Corrupting Cum",
    "Corruption and damage by Oral / Ass / Pussy, Heroines resist Corrupting Cum, +1 Refractory turn.",
    "Semen landing Outside, and the Draconic Spirit origins (no origin choice on the sheet)."
@@ -1751,11 +1746,6 @@
    "The Humanoid Characteristics exclusion (Super Giant / Super Mini from Embiggen or Miniaturize allowed); the Traits it can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits); Level / Category-based Characteristics deferring to the Creator; its Items staying in its Inventory."
   ],
   [
-   "Profane (Item Modification)",
-   "Two Detrimental Effects (Roll and Main Stat effects twice); Incompatible With Miracle Infused and Sanctified.",
-   "Only One Item can be Profane during Character Creation."
-  ],
-  [
    "Serpentine Creature",
    "The Snake Body (40 HP), its Grapple binding every limb, +10 Escape, its Evasion Penalty when Bound, Lewd on it.",
    "Only Traits, Characteristics and the listed Restraints (Rope, Steel Chains, Titanium Carbon Fiber Net) can Bind the Snake Body."
@@ -1984,11 +1974,6 @@
    "Multi-Headed",
    "Up to Seven Extra Heads; −10 per Head at 0 HP; +10 Attack against their Heads.",
    "Each Head's own Main Characteristics; the Extra Bonuses for Certain Characteristics."
-  ],
-  [
-   "Habitual Defense",
-   "Armor Damage Negation × by Armor CD and unprotected parts; Direct Damage ×2 on Destroyed Armor.",
-   "Status Effects guaranteed on Destroyed Armor."
   ],
   [
    "Enhanced Armory",
@@ -2247,8 +2232,8 @@
   ],
   [
    "Vibrancy",
-   "Every 100 PP a Main Body Characteristic changes, picked by a die.",
-   "The Player's List of Acceptable Body Parts; every Two Activations of the Same Body Part moving it to the Next Tier Down (a note only); Secondary Characteristics that need the changed Main one being Lost; on a Forced Activation, the Character who Triggered it choosing the Body Part."
+   "Every 100 PP a Main Body Characteristic changes, picked by a die; on a Forced Activation the Character who Triggered it chooses the Body Part (a prompt on their sheet).",
+   "The Player’s List of Acceptable Body Parts; every Two Activations of the Same Body Part moving it to the Next Tier Down (a note only); Secondary Characteristics that need the changed Main one being Lost."
   ],
   [
    "Clit Play",
@@ -2331,34 +2316,14 @@
    "A Limb holding an Item limited to that Item's Actions."
   ],
   [
-   "Player Character Creation Item Limit",
-   "Item costs by Main Category.",
-   "The 100 Points to spend, and Leftover Points converted into EP."
-  ],
-  [
    "Seal: Marchosias (Loyalty of the Fallen)",
    "A Complete Summon's Damage Doubled.",
    "A Partial Summon: Damage, AP and Traits Halved."
   ],
   [
-   "Jinx",
-   "Bottom-percentage rolls failing automatically, with 5 True Damage to the Main Body.",
-   "Overcoming it: a Top 20% Roll against a Bottom 20% target Cancels Jinx and inflicts 5 True Damage on the Opponent."
-  ],
-  [
    "Mating Bond",
    "The bonded Opponent marked (doubled damage when boosted).",
    "Staying by their side and Attacking Any Opponents who get Near (a note)."
-  ],
-  [
-   "Sentimental Memento",
-   "Its Item requirement.",
-   "Only One Item can be a Sentimental Memento during Character Creation."
-  ],
-  [
-   "Artifact of Power",
-   "Its effects for the Original Owner.",
-   "Only One Item can be given Artifact of Power during Character Creation."
   ],
   [
    "Pheromone Attraction",
@@ -2391,29 +2356,9 @@
    "The Bullwhip attached to the Bound Character can be Targeted."
   ],
   [
-   "Socks",
-   "The Sock effects; not with Clawed Feet or Padded Paws.",
-   "Only One Sock per Leg."
-  ],
-  [
-   "Seal: Marbas (Reconstruction)",
-   "HP, CD and Items fully restored; Status Effects and penalties removed.",
-   "PP Reduced to Zero or Completely Filled (the player's choice)."
-  ],
-  [
-   "Seal: Phenex (Once More)",
-   "Defeated Allies' HP Completely Restored.",
-   "PP Reduced to Zero or Completely Filled (the player's choice)."
-  ],
-  [
    "Bodysack",
    "Placing it over the top or bottom half.",
    "Spending 2 AP to force the rest inside, Completely Binding All Body Parts and Equipping it."
-  ],
-  [
-   "Sanctified",
-   "Its two effects; Incompatible with Malice Infused and Profane.",
-   "Only One Item during Character Creation; not if Any Item has Enhanced Armory."
   ],
   [
    "Follow!",
@@ -2484,11 +2429,6 @@
    "Chastity Device",
    "Bra, Belt or Cage: their Body Parts count as Covered while it is on; a Special Key.",
    "Equipped to the Main Body; the Body Part it Covers must be Exposed to Place or Equip it."
-  ],
-  [
-   "Siphoning",
-   "A Penalty for the Character and a Bonus for the Opponent by where the Semen went; they end with the battle or the giver's Defeat.",
-   "On a Forced Activation, the Character who Triggered it picking the Penalty and the Bonus (a die picks)."
   ],
   [
    "Horny",

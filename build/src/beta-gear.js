@@ -29,12 +29,13 @@ function bgPage() {
     mana = gemItems(ST).reduce((a, o) => a + (o.gemMM | 0), 0),
     eqN = ST.items.filter(o => o.eq && !o.dropped).length + ST.clothes.filter(c => c.eq !== false).length,
     all = ST.items.length + ST.clothes.length;
-  const meters = `<div class="bgms">${bgMeter("Creation budget", spent, 100, spent < 100 ? `${100 - spent} points left (convertible to EP)` : spent > 100 ? '<span class="badline">Over budget</span>' : "all spent", spent > 100 ? "bad" : "")}${bgMeter("Weight", C.weight, C.stats.WC, C.over ? `<span class="badline">Encumbered: −${2 * C.over} to rolls</span>` : "Over Weight Capacity gives penalties", C.over ? "bad" : "")}${bgMeter("Item Mana", mana, C.stats.ACCMM | 0, "Stored in Gemstones, jewelry, piercings, batteries")}${bgMeter("Equipped", eqN, all, all - eqN ? all - eqN + " not equipped" : "")}</div>`;
+  const bud = gearBudget();
+  const meters = `<div class="bgms">${bgMeter("Creation budget", spent, bud, spent < bud ? `${bud - spent} points left (convertible to EP)${gearEPBtn(bud - spent)}` : spent > bud ? '<span class="badline">Over budget</span>' : "all spent", spent > bud ? "bad" : "")}${bgMeter("Weight", C.weight, C.stats.WC, C.over ? `<span class="badline">Encumbered: −${2 * C.over} to rolls</span>` : "Over Weight Capacity gives penalties", C.over ? "bad" : "")}${bgMeter("Item Mana", mana, C.stats.ACCMM | 0, "Stored in Gemstones, jewelry, piercings, batteries")}${bgMeter("Equipped", eqN, all, all - eqN ? all - eqN + " not equipped" : "")}</div>`;
   const add = ST.ui.bgAdd || "";
   const btn = (v, l) =>
     `<button class="${add === v ? "primary" : ""}" data-a="bgAdd" data-v="${v}" aria-expanded="${add === v}">${l}</button>`;
   const addBar = `<div class="bgadd">${btn("item", "+ Add Item")}${btn("cloth", "+ Add Clothing or Armor")}<span class="tiny muted">Costs: Warfare 10 · Expendable 2 · Apparel / Clothing 2 · Utility 20 · Pacification 10 · Narrative 1 · plus modifications</span></div>${add ? `<div class="bgaddp">${add === "item" ? `<div class="bbpickbody">${bbPickerBody("items", ["Item"])}</div>` : bgClothPicker()}</div>` : ""}`;
-  return `<div class="bgear">${meters}${addBar}${bgItems()}${bgClothing()}</div>`;
+  return `<div class="bgear">${meters}${gearWarnHTML()}${addBar}${bgItems()}${bgClothing()}</div>`;
 }
 
 // ---- Items, grouped by where they are

@@ -463,6 +463,10 @@ const dropWilling = st => {
   st.prompts = (st.prompts || []).filter(p => p.kind !== "willing");
 };
 const PROMPT_FN = {
+  // a Forced Activation's pick by the Character who Triggered it (reg/curse.js faChoose)
+  faPick(a) {
+    faPickRun(a);
+  },
   noop() {},
   statusShake(a) {
     statusShake(a);

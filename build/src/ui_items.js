@@ -157,7 +157,9 @@ function modOptionsHTML(list, i, j, m, isCloth, o) {
 function modPanel(list, i, o, isCloth) {
   normMods(o);
   const it = itemKind(o, isCloth);
-  const avail = ITEMMODS.filter(m => modEligible(m.n, it) && !o.mods.some(x => x.n === m.n || modExcl(m.n, x.n)));
+  const avail = ITEMMODS.filter(
+    m => modEligible(m.n, it) && !o.mods.some(x => x.n === m.n || modExcl(m.n, x.n)) && !modCreationBlock(ST, o, m.n)
+  );
   return `<div class="card" style="margin-top:8px;background:var(--panel)"><h4>Modifications <span class="r small muted">${modCost(o)} pts</span></h4>
    ${
      o.mods
@@ -180,6 +182,17 @@ function clothPresetSelect() {
     h += `<optgroup label="${esc(g)}">${groups[g].map(([c, i]) => `<option value="${i}" ${String(ST.ui.clothPick) === String(i) ? "selected" : ""}>${esc(c.n)} (CD ${Object.values(c.parts).reduce((a, b) => a + b, 0)})</option>`).join("")}</optgroup>`;
   return h + "</select>";
 }
+// the Gear budget: 100 Points, less any Leftover Points already converted into EP (lvl.gearEP)
+const gearBudget = () => 100 - ((ST.lvl && ST.lvl.gearEP) | 0);
+// "Leftover Points can be converted directly into EP": a button beside the budget
+const gearEPBtn = left =>
+  left > 0 && !inBattle()
+    ? ` <button class="sm" data-a="gearToEP" title="Player Character Creation Item Limit: Leftover Points can be converted directly into EP">Convert ${left} to EP</button>`
+    : "";
+const gearWarnHTML = () =>
+  creationWarn(ST)
+    .map(t => `<div class="warnline small">⚠ ${esc(t)}</div>`)
+    .join("");
 // creation points spent on items and clothing (the Gear budget)
 function gearSpent() {
   let spent = 0;
@@ -266,9 +279,10 @@ function itemCardHTML(o, i) {
      ${modPanel("items", i, o, false)}</div>`;
 }
 function renderS7() {
-  const spent = gearSpent();
+  const spent = gearSpent(),
+    bud = gearBudget();
   const tab = ST.ui.addTab || "item";
-  let h = `<div class="grid g4"><div class="card"><h4>Creation budget</h4><div class="stat"><span class="v">${spent}</span><span class="muted">/ 100 pts</span></div>${spent < 100 ? `<div class="small muted">${100 - spent} left (convertible to EP)</div>` : spent > 100 ? '<div class="badline">Over budget</div>' : ""}</div>
+  let h = `<div class="grid g4"><div class="card"><h4>Creation budget</h4><div class="stat"><span class="v">${spent}</span><span class="muted">/ ${bud} pts</span></div>${spent < bud ? `<div class="small muted">${bud - spent} left (convertible to EP)${gearEPBtn(bud - spent)}</div>` : spent > bud ? '<div class="badline">Over budget</div>' : ""}${gearWarnHTML()}</div>
    <div class="card"><h4>Weight</h4><div class="stat"><span class="v">${C.weight}</span><span class="muted">/ ${C.stats.WC} WC</span></div>${C.over ? `<div class="badline">Encumbered (−${2 * C.over})</div>` : ""}</div>
    <div class="card"><h4>Item Mana</h4><div class="stat"><span class="v">${gemItems(ST).reduce((a, o) => a + (o.gemMM | 0), 0)}</span><span class="muted">/ ${C.stats.ACCMM}</span></div><div class="tiny muted">Stored in Gemstones, jewelry, piercings, Power Armor batteries (each on its item)${ST.cur.draw ? " · Drawing from " + esc(ST.cur.draw === "bond" ? "the Providers" : ST.cur.draw === "host" ? (gemState(ST) || {}).form || "gem" : itemName(ST.items.find(o => o.id === ST.cur.draw) || {})) : ""}</div></div>
    <div class="card"><h4>Equipped</h4><div class="stat"><span class="v">${ST.items.filter(o => o.eq && !o.dropped).length + ST.clothes.filter(c => c.eq !== false).length}</span><span class="muted">of ${ST.items.length + ST.clothes.length}</span></div></div></div>
