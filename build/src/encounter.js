@@ -194,12 +194,13 @@ function sensQHTML() {
     .join("");
 }
 function renderIncoming() {
-  const L = ST.incoming || [];
+  const L = ST.incoming || [],
+    HH = heldHTML();
   if (!L.length)
-    return (ST.sensQ || []).length
-      ? `<div class="card incoming" data-j="inc"><h4>⚔ Reactions for ${esc(tabName(ST))}</h4>${sensQHTML()}</div>`
+    return (ST.sensQ || []).length || HH
+      ? `<div class="card incoming" data-j="inc"><h4>⚔ Reactions for ${esc(tabName(ST))}</h4>${HH}${sensQHTML()}</div>`
       : "";
-  return `<div class="card incoming" data-j="inc"><h4>⚔ Rolls against ${esc(tabName(ST))} <span class="r small muted">${L.length} pending${L.length > 1 ? ", answer top first" : ""}</span></h4>${L.map(
+  return `<div class="card incoming" data-j="inc"><h4>⚔ Rolls against ${esc(tabName(ST))} <span class="r small muted">${L.length} pending${L.length > 1 ? ", answer top first" : ""}</span></h4>${HH}${L.map(
     (p, cardI) => {
       const chain = defenseChain(p, C, ST);
       const first = chain[0] || [];
@@ -1257,6 +1258,43 @@ function buildPayload(info, type, t, multi, tC) {
   regSendFire(ST, t, P, info, "@5.025-10");
   return P;
 }
+// ---- incoming rolls held back (t.heldIn): Stop (until it is released: then no Evasion or Shield against them) and Singularity
+// (a Chronokinesis / Spatiokinesis Spell's roll, until the caster's Turn it was delayed to); heldSync releases them on commit
+function holdIn(t, P, w) {
+  (t.heldIn = t.heldIn || []).push(Object.assign({ p: P }, w));
+}
+function heldSync() {
+  TABS.forEach(t => {
+    const L = t.heldIn || [];
+    if (!L.length) return;
+    const out = L.filter(h => (h.stop ? !stopBy(t) : !tabOf(h.by) || tabOf(h.by).cur.turn >= h.at));
+    if (!out.length) return;
+    t.heldIn = L.filter(h => !out.includes(h));
+    out.forEach(h => {
+      const P = h.p;
+      if (h.stop) {
+        // Opponents will, with the exception of Evasion and Shield, be allowed to make Reactionary Rolls
+        P.undodge = 1;
+        P.stopped = 1;
+        P.noShield = 1;
+        P.label += " (held by Stop)";
+      } else P.label += " (delayed by Singularity)";
+      (t.incoming = t.incoming || []).push(P);
+    });
+    t.log.unshift({
+      title: out.some(h => h.stop) ? "Stop released" : "Singularity",
+      body: out.map(h => h.p.from + "'s " + h.p.label).join("; ") + ": now to react to",
+      turn: t.cur.turn,
+      t: Date.now()
+    });
+  });
+}
+const heldHTML = () => {
+  const H = ST.heldIn || [];
+  return H.length
+    ? `<div class="small warnline">⏸ Waiting: ${esc(H.map(h => h.p.from + "'s " + h.p.label + (h.stop ? " (time is stopped)" : " (Singularity: " + Math.max(0, h.at - ((tabOf(h.by) || { cur: { turn: 0 } }).cur.turn | 0)) + " more Turns of " + h.p.from + ")")).join("; "))}</div>`
+    : "";
+};
 function sendIncoming(info) {
   const R = ST.roll;
   const type = info.spell ? "SPELL" : info.key;
@@ -1281,6 +1319,9 @@ function sendIncoming(info) {
   let autoN = 0,
     immune = [],
     sentK = 0;
+  const held = [],
+    sgTs = curTraitSpell(),
+    sgD = sgTs && !ST.cur.singRun && typeof singDelay === "function" ? singDelay(ST, sgTs.name) : 0;
   // Action Order (Base Mechanics): Actions that Target Multiple Characters "can be either done with a Single Roll or up to a Max of
   // Six Rolls" (roll.nRolls): the targets after the first each get their own roll, up to that many; any further share the first
   const nR = multi && info.sep ? Math.min(6, Math.max(1, +R.nRolls || 1)) : 1,
@@ -1372,6 +1413,14 @@ function sendIncoming(info) {
       immune.push(tabName(t) + (P.blockedBy ? " (" + P.blockedBy + ")" : ""));
       return;
     }
+    // a Stopped Character: All Damage and Effects imposed on them are delayed until Stop is released; Singularity: the Spell's
+    // effects wait a Set Number of Turns
+    const fz = typeof stopBy === "function" ? stopBy(t) : null;
+    if (fz || sgD) {
+      holdIn(t, P, fz ? { stop: TAB_ID(fz) } : { by: TAB_ID(ST), at: ST.cur.turn + sgD });
+      held.push(tabName(t) + (fz ? " (time is stopped)" : " (Singularity: " + sgD + " Turns)"));
+      return;
+    }
     (t.incoming = t.incoming || []).push(P);
     if (info.counter && P.undodge && autoHit(t, P)) autoN++;
     else autoReact(t, P);
@@ -1384,6 +1433,7 @@ function sendIncoming(info) {
     (sentTo.length ? " · sent to " + sentTo.join(", ") : "") +
     (rollsTxt.length ? " · own rolls: " + rollsTxt.join(", ") : "") +
     (autoN ? " (Counter Dodge: hits automatically)" : "") +
+    (held.length ? " · held: " + held.join(", ") : "") +
     (immune.length ? " · immune: " + immune.join(", ") : "")
   );
 }

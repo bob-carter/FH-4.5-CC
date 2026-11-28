@@ -680,6 +680,52 @@ REG("Singularity", {
     }
   }
 });
+// Singularity: while the Gravity Well's caster keeps it Active with Singularity on, Chronokinesis and Spatiokinesis Spells are
+// delayed by where their caster is relative to the Gravity Well when cast (its Position: where it pulled its targets): the Turns,
+// counted on the caster (0: not delayed)
+const SING_DELAY = { Near: 6, Far: 4, Distant: 2 };
+function singDelay(st, name) {
+  const e = E.find(x => x.n === name && x.b === "Magic");
+  if (!e || !["Chronokinesis", "Spatiokinesis"].includes(e.g)) return 0;
+  const W = TABS.find(t => fxNamed(t, "Singularity") && (t.cur.sustain || []).some(s => s.name === "Gravity Well"));
+  if (!W) return 0;
+  const s = W.cur.sustain.find(x => x.name === "Gravity Well"),
+    at = TABS.find(t => fxList(t).some(x => x.sus && x.sus.link === s.link)) || W,
+    r = st === at ? "Near" : rangeBetween(st, at);
+  return SING_DELAY[r] || 6;
+}
+// the delayed Neutral Spells (cur.singQ, actions.js) take effect at the start of the caster's Turn they were delayed to
+function singRun(st, notes) {
+  const Q = st.cur.singQ || [],
+    due = Q.filter(q => st.cur.turn >= q.at);
+  if (!due.length) return;
+  st.cur.singQ = Q.filter(q => !due.includes(q));
+  const prev = ST,
+    prevC = C,
+    R = st.roll,
+    keep = { type: R.type, vs: R.vs, spType: R.spType };
+  ST = st;
+  C = compute(st);
+  st.cur.singRun = 1;
+  try {
+    for (const q of due) {
+      R.type = q.type;
+      R.vs = q.vs;
+      if (q.spType) R.spType = q.spType;
+      const ts = curTraitSpell();
+      notes.push(
+        ts
+          ? q.name + " takes effect (Singularity)" + (spellFx(ts) + castFx(ts, q.cost))
+          : q.name + " (Singularity): the Spell is gone"
+      );
+    }
+  } finally {
+    delete st.cur.singRun;
+    Object.assign(R, keep);
+    ST = prev;
+    C = prevC;
+  }
+}
 REG("Skilled Support", {
   rules: { secondFxRoll: 1 }
 });
@@ -978,10 +1024,21 @@ REG("Stillness", {
 // Magic, Stop: "The following cannot be Activated while Stop is Active": Iron Bell, All Enthrallment Traits, Obedience Collar,
 // Task, Command. While anyone has Stop up, nobody rolls or casts those (Obedience Collar, an item, isn't read here)
 const STOP_NO = ["Iron Bell", "Obedience Collar", "Task", "Command"];
+// Characters can be Immune to Stop: Apparition, Holy, Demonic, Haste (Active), a Wristwatch (their immune lists), Any Chronokinesis Trait
+const stopImmune = t =>
+  immuneTo(t, "Stop") || E.filter(e => e.b === "Magic" && e.g === "Chronokinesis").find(e => hasName(t, e.n)) || "";
+// the character whose Stop has t frozen in time (null: not Stopped, or Immune)
+function stopBy(t) {
+  if (!t || !TABS.some(x => x !== t && fxNamed(x, "Stop")) || stopImmune(t)) return null;
+  return TABS.find(x => x !== t && fxNamed(x, "Stop")) || null;
+}
 REG("Stop", {
   order: 0, // explicit since v0.7.41.0: the default it always ran at
   always: {
     block(st) {
+      // a Stopped Character is frozen in time: no Actions until Stop is released (the Immune follow the Normal Turn Rules)
+      const by = stopBy(st);
+      if (by) return ["Stop", "Time is stopped for " + tabName(st) + " (" + tabName(by) + "'s Stop)"];
       if (!TABS.some(t => fxNamed(t, "Stop"))) return;
       const ts = curTraitSpell(),
         n = ts ? ts.name : st.roll.type.startsWith("SR:") ? st.roll.type.slice(3) : "",
@@ -992,24 +1049,55 @@ REG("Stop", {
   },
   ability: {
     ok: () => (fxNamed(ST, "Stop") ? "Already active" : ""),
-    use: () => {
-      const c = 1000;
+    // the Caster can spend Multiple Turns in a Single Post (a Max of Three), one Activation (1000 Mana) each: the Turns are
+    // the caster's own End Turns while the Stopped wait
+    ui: () =>
+      sel(
+        "",
+        [
+          ["1", "1 Turn"],
+          ["2", "2 Turns"],
+          ["3", "3 Turns"]
+        ],
+        "1",
+        'class="abil-in" data-in="n" style="width:auto"'
+      ),
+    use: i => {
+      const n = clamp(+(i && i.n) || 1, 1, 3),
+        c = 1000 * n;
       if (auto("spellMana")) {
         if (!canPay(c)) {
-          note("Stop needs 1000 Mana per activation.");
+          note("Stop needs 1000 Mana per activation (" + c + " for " + n + " Turns).");
           return false;
         }
         payMana(c);
       }
+      // All Actions Targeting them prior to Activation will Automatically Fail
+      const gone = (ST.incoming || []).splice(0);
+      gone.forEach(p => tellAttacker(p, "Failed: " + tabName(ST) + " cast Stop"));
       addEffect(ST, {
         name: "Stop",
         src: "Stop",
         unique: 1,
-        turns: 1,
-        flags: { clairvoyant: 1, immunePhys: 1, immuneMagic: 1 },
-        note: "Time is stopped: actions against them fail, theirs succeed (immune: Apparition, Holy, Demonic, Chronokinesis, active Haste)"
+        turns: n,
+        flags: { stop: 1 },
+        note:
+          "Time is stopped (" +
+          n +
+          " Turn" +
+          (n > 1 ? "s" : "") +
+          "): the Stopped can't act, and what is done to them waits until Stop is released (no Evasion or Shield against it then); immune: Apparition, Holy, Demonic, a Chronokinesis Trait, active Haste, a Wristwatch"
       });
-      return "Time stopped (−1000 Mana)";
+      return (
+        "Time stopped for " +
+        n +
+        " Turn" +
+        (n > 1 ? "s" : "") +
+        " (−" +
+        c +
+        " Mana)" +
+        (gone.length ? " · " + gone.length + " roll" + (gone.length > 1 ? "s" : "") + " against them fail" : "")
+      );
     }
   }
 });

@@ -1095,6 +1095,7 @@ function evaHalfOf(p, k, t) {
   commit = function () {
     if (typeof itemModSync === "function") TABS.concat(TABS.includes(ST) ? [] : [ST]).forEach(t => itemModSync(t));
     TABS.concat(TABS.includes(ST) ? [] : [ST]).forEach(t => sustainOffSync(t)); // a Sustained Spell's Trait Disabled (C2)
+    if (typeof heldSync === "function") heldSync(); // rolls held by Stop / Singularity released (encounter.js)
     if (REG_N) {
       const lv = new Set();
       Object.values(REGS).forEach(R => {

@@ -39313,5 +39313,75 @@
    "b": "Magic",
    "q": "Be warned; once the Spell ends, the HP Damage, Mana Loss, and Additional Effects from all previous Sensitivity Rolls will be applied at the same time."
   }
+ ],
+ "pbC2b.stopHold": [
+  {
+   "b": "Magic",
+   "q": "All Damage and Effects imposed on a Stopped Character are delayed until Stop is released. Opponents will, with the exception of Evasion and Shield, be allowed to make Reactionary Rolls against the accumulated onslaught piled on them while frozen in time."
+  }
+ ],
+ "pbC2b.stopTurns": [
+  {
+   "b": "Magic",
+   "q": "Due to the nature of this Spell, the Caster can spend Multiple Turns in a Single Post. Each Turn will be measured by the number of Actions made within the Post. Only a Max of Three Turns can be used at a time."
+  }
+ ],
+ "pbC2b.stopChrono": [
+  {
+   "b": "Magic",
+   "q": "- Any Chronokinesis Trait"
+  },
+  {
+   "b": "Magic",
+   "q": "If there are Any Character Immune to Stop during Battle, the Normal Turn Rules will be applied on the Caster and the Immune Characters."
+  }
+ ],
+ "pbC2b.stopPrior": [
+  {
+   "b": "Magic",
+   "q": "An immensely powerful Magic that halts the flow of Time for Everyone but the Caster. Stop must be Cast first before making any other Actions. While this Trait is Active, All Actions Targeting them prior to Activation will Automatically Fail and all their Actions will Automatically Succeed. This includes Positive Effects that Activate upon getting a Roll within a Certain Percentage."
+  }
+ ],
+ "pbC2b.singDelay": [
+  {
+   "b": "Magic",
+   "q": "Near | 6"
+  },
+  {
+   "b": "Magic",
+   "q": "Far | 4"
+  },
+  {
+   "b": "Magic",
+   "q": "Far | 4 … Distant | 2"
+  }
+ ],
+ "pbC2b.singNeutral": [
+  {
+   "b": "Magic",
+   "q": "Far | 4"
+  }
+ ],
+ "pbC2b.singRoll": [
+  {
+   "b": "Magic",
+   "q": "Far | 4"
+  }
+ ],
+ "pbC2b.grimSus": [
+  {
+   "b": "Items",
+   "q": "For Sustained Spells, the Number of Turns they can last depends on how much Mana was spent on the Spell when Storing it. The Max Number of Turns a Stored Sustained Spell can reach is 5."
+  },
+  {
+   "b": "Items",
+   "q": "Sustained Spell Cost x Number of Turns Wanted = Mana Cost"
+  }
+ ],
+ "pbC2b.grimCombat": [
+  {
+   "b": "Items",
+   "q": "Combat Spells will be Stored with what Spell Mode they were Cast with and its Damage will be based on the Caster who originally Stored the Spell."
+  }
  ]
 }

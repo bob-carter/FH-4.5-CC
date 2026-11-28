@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.150.0",
+  "version": "0.7.151.0",
   "changelog": [
+    {
+      "v": "0.7.151.0",
+      "date": "2026-11-28",
+      "notes": [
+        "Partial build-out 12 (Phase 3, C2 part 2: Stop, Grimoire, Singularity)",
+        "Stop: a Stopped Character (everyone but the Caster and those Immune) is frozen in time: they can’t act, and the rolls made against them wait until Stop is released; then they react to them all, with anything but Evasion or Shield. The rolls already made against the Caster when Stop is Activated fail. The Caster can spend up to Three Turns in a Single Post (1000 Mana per Turn, picked when Activating it). Any Chronokinesis Trait makes a Character Immune too, and the Immune follow the Normal Turn Rules: their rolls with the Caster are answered as usual (Stop no longer makes the Caster’s rolls Unavoidable or the Caster immune to them)",
+        "Grimoire: a Sustained Spell is Stored with the Turns bought (its Cost × the Turns, Max 5) and lasts that long with no upkeep; a Combat Spell is Stored with its Spell Mode and the Damage of the Caster who Stored it",
+        "Singularity: while the Gravity Well’s caster keeps Singularity on, Chronokinesis and Spatiokinesis Spells are delayed by where their caster is relative to the Gravity Well (Near 6, Far 4, Distant 2 Turns): a Neutral Spell takes effect at the start of that Turn, a rolled one’s roll reaches its target then. Used as an Ability or a Reaction they aren’t delayed yet"
+      ]
+    },
     {
       "v": "0.7.150.0",
       "date": "2026-11-28",

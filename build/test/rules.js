@@ -1007,7 +1007,7 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("cc4.timeShift","Time Shift: resisted with a Resistance Roll; Max HP and Mana Quartered (Rounded Down), Offensive and Evasion on a 10 Sided Dice; Avatar, Apparition, Holy and Demonic Immune; Undead Immune only Forwards; a Resistance Roll Once per Turn, +5 per Failure",()=>{ const [A,X]=pair(); const R=REGS["Time Shift"].special; h.go(X); R.land({from:"Caster",total:60,dir:"back"}); const e=fxNamed(X,"Time Shift (Backwards)")||{}; const im=n=>{ const Y=h.mk("Y","Enemy","Both"); h.give(Y,n); h.go(Y); const b=R.land({from:"Caster",total:60,dir:"back"}), f=R.land({from:"Caster",total:60,dir:"fwd"}); return [/immune/i.test(b),/immune/i.test(f)]; };
       e.flags.resistStr=999; moreTurnStart(X,[]); return [[4,4,10,10,["RES"],[true,true],[true,true],[true,true],[true,true],[false,true],5],[e.mods["HP/"],e.mods["MM/"],e.dice.ATT,e.dice.EVA,R.def,im("Avatar"),im("Apparition"),im("Holy"),im("Demonic"),im("Undead"),e.bonus]]; });
     rule("cc4.falseShape","False Shapeshifter: Body Parts of themselves or Allies Added, Changed or Removed; how many alterations at once by Spell Tier (1 / 3 / 5 / 7 / 9)",()=>{ const [A]=pair(); h.go(A); const n=TIERS.map(t=>{ REGS["False Shapeshifter"].spell(A,t); return A.cur.fsLeft[TAB_ID(A)]; }); return [[[1,3,5,7,9],""],[n,REGS["False Shapeshifter"].ability.ok()]]; });
-    rule("cc4.stop","Stop: halts Time for Everyone but the Caster (1000 Mana per Activation): Actions Targeting them Fail; Iron Bell, Task and Command cannot be Activated while Stop is Active",()=>{ const [A,X]=pair(); h.give(A,"Stop"); A.cur.mm=1500; h.go(A); REGS.Stop.ability.use(); const e=fxNamed(A,"Stop"); const mm=A.cur.mm; h.go(X); X.roll.type="SR:Task"; const b=REGS.Stop.always.block(X); X.roll.type="ATT"; return [[500,true,true,true],[mm,!!(e&&e.flags.clairvoyant),!!b,!REGS.Stop.always.block(X)]]; });
+    rule("cc4.stop","Stop: halts Time for Everyone but the Caster (1000 Mana per Activation): Actions Targeting them Fail; Iron Bell, Task and Command cannot be Activated while Stop is Active",()=>{ const [A,X]=pair(); h.give(A,"Stop"); A.cur.mm=1500; h.go(A); REGS.Stop.ability.use(); const e=fxNamed(A,"Stop"); const mm=A.cur.mm; h.give(X,"Rewind"); h.go(X); X.roll.type="SR:Task"; const b=REGS.Stop.always.block(X); X.roll.type="ATT"; return [[500,true,true,true],[mm,!!(e&&e.flags.stop),!!b,!REGS.Stop.always.block(X)]]; });
     rule("cc4.harm","Harm: Damage from the Spell Tier as a share of Max Total HP (Minor 20% … Magnificent 100%); cannot Damage Null Magic, Apparition, Metallic Frame, Cybernetic Body Parts, R.A.P.E, active Anti-Magic or Incorporeal; Undead are Healed instead",()=>{ const [A,X]=pair(); h.go(A); const tot=computeFor(X).totalHPmax; const sh=(t,pct,part)=>{ const P={harmPct:pct,label:"",part:part||"Main Body"}; REGS.Harm.send(A,null,P,t,{sr:{name:"Harm"}}); return P; }; const d=[20,40,60,80,100].map(p=>sh(X,p).dmg);
       const no=n=>{ const Y=h.mk("Y","Enemy","Both"); h.give(Y,n); return sh(Y,40).dmg; }; const Z=h.mk("Z","Enemy","Both"); Z.temps.push({id:uid(),name:"Anti-Magic",mods:{},flags:{immuneMagic:1}}); const W=h.mk("W","Enemy","Both"); W.temps.push({id:uid(),name:"Incorporeal",mods:{},flags:{immunePhys:1}}); const U=h.mk("U","Enemy","Both"); h.give(U,"Undead"); const u=sh(U,20);
       return [[[20,40,60,80,100].map(p=>Math.floor(tot*p/100)),[0,0,0,0],0,0,0,true],[d,["Magic Null","Apparition","Metallic Frame","Refined Automatonic Pacification Equipment (R.A.P.E)"].map(no),sh(Z,40).dmg,sh(W,40).dmg,u.dmg,u.harmHeal>0]]; });
@@ -2815,6 +2815,52 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.invisTarget","Invisibility: while Active, Characters cannot be Targeted by Any Neutral Action Spells or Physical Traits",()=>{ const go=inv=>{ const [A,X]=pair(); h.give(A,"Sticky Fingers"); if(inv) addEffect(X,{name:"Invisibility",flags:{invisible:1,endOnAttack:1}}); h.go(A); A.roll.type="SR:Sticky Fingers"; A.roll.vs=TAB_ID(X); return rollTargets().includes(X); }; return [[true,false],[go(0),go(1)]]; });
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
+  }
+  // ---- partial build-out 12 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C2 part 2): Stop, Grimoire, Singularity
+  { const IT=n=>E.find(e=>e.n===n&&e.b==="Item"); const useIt=(st,o)=>{ h.go(st); useItem(st.items.indexOf(o)); const l=st.log[0]||{}; return (l.title||"")+": "+(l.body||""); };
+    const stopUp=(A,n)=>{ h.go(A); A.cur.mm=5000; REGS.Stop.ability.use({n:String(n||1)}); h.go(A); };
+    const atk=(A,X)=>{ h.go(A); Object.assign(A.roll,{type:"ATT",vs:TAB_ID(X),vsPart:"Main Body",part:"",override:true,ovr:60}); doCombatRoll(); };
+    rule("pbC2b.stopHold","Stop: All Damage and Effects imposed on a Stopped Character are delayed until Stop is released; then Reactionary Rolls but Evasion and Shield",()=>{
+      const [A,X]=pair(); h.give(A,"Stop"); stopUp(A); atk(A,X); const during=[(X.incoming||[]).length,(X.heldIn||[]).length,!!regFirst("block",X)];
+      removeEffect(A,fxNamed(A,"Stop").id); commit(); const p=(X.incoming||[])[0]||{}; const ch=defenseChain(p,computeFor(X),X,true).flat();
+      return [[[0,1,true],[1,0,true,true,false]],[during,[(X.incoming||[]).length,(X.heldIn||[]).length,!!p.undodge,!!p.noShield,ch.includes("EVA")]]]; });
+    rule("pbC2b.stopTurns","Stop: the Caster can spend Multiple Turns in a Single Post, a Max of Three, each an Activation (3 Turns: 3000 Mana)",()=>{
+      const [A]=pair(); h.give(A,"Stop"); h.go(A); A.cur.mm=5000; REGS.Stop.ability.use({n:"3"}); const a=[A.cur.mm,fxNamed(A,"Stop").turns];
+      removeEffect(A,fxNamed(A,"Stop").id); A.cur.mm=5000; REGS.Stop.ability.use({n:"7"}); return [[[2000,3],[2000,3]],[a,[A.cur.mm,fxNamed(A,"Stop").turns]]]; });
+    rule("pbC2b.stopChrono","Stop: Characters can be Immune to Stop if they have Any Chronokinesis Trait (the Normal Turn Rules: rolls answered as usual)",()=>{
+      const [A,X]=pair(); h.give(A,"Stop"); h.give(X,"Rewind"); h.go(X); stopUp(A); atk(A,X); const p=(X.incoming||[])[0]||{};
+      return [[null,1,0,false],[stopBy(X),(X.incoming||[]).length,(X.heldIn||[]).length,!!p.undodge]]; });
+    rule("pbC2b.stopPrior","Stop: While this Trait is Active, All Actions Targeting them prior to Activation will Automatically Fail",()=>{
+      const [A,X]=pair(); h.give(A,"Stop"); atk(X,A); const a=(A.incoming||[]).length; stopUp(A); return [[1,0],[a,(A.incoming||[]).length]]; });
+    const well=(W,X,A)=>{ h.give(W,"Gravity Well"); W.cur.sustain=[{link:"gw",name:"Gravity Well",tier:"Major",cost:50,targets:[TAB_ID(X)]}]; addEffect(X,{name:"Gravity Well",src:"W",sus:{link:"gw",by:TAB_ID(W),byName:tabName(W),spell:"Gravity Well",tier:"Major",cost:50},flags:{noMove:1,ground:1}}); addEffect(W,{name:"Singularity",src:"Gravity Well",flags:{singularity:1}}); };
+    rule("pbC2b.singDelay","Singularity: Chronokinesis and Spatiokinesis Spells are Delayed by where the Caster was relative to Gravity Well (Near 6, Far 4, Distant 2); other Spells aren't",()=>{
+      fresh(); const W=h.mk("Well","Enemy","Both"), X=h.mk("Foe","Enemy","Both"), A=h.mk("Mage","Heroine","Pussy"), B=h.mk("Near","Heroine","Pussy"), D=h.mk("Far","Heroine","Pussy"); h.near(W,X); h.near(X,B); well(W,X,A); encNormalize();
+      ENC.rel[relKey(groupOf(D).id,groupOf(X).id)]="Distant";
+      const off=[singDelay(A,"Teleportation")]; W.cur.sustain=[]; off.push(singDelay(A,"Teleportation")); W.cur.sustain=[{link:"gw",name:"Gravity Well",tier:"Major",cost:50,targets:[TAB_ID(X)]}];
+      return [[[6,4,2,6,0],[4,0]],[[singDelay(B,"Stop"),singDelay(A,"Teleportation"),singDelay(D,"Rewind"),singDelay(X,"Space Lock"),singDelay(A,"Haste")],off]]; });
+    rule("pbC2b.singNeutral","Singularity: All Spell Effects will be Delayed by a Set Number of Turns (a Neutral Spell: Teleportation, cast Far, takes effect 4 Turns later)",()=>{
+      fresh(); const W=h.mk("Well","Enemy","Both"), X=h.mk("Foe","Enemy","Both"), A=h.mk("Mage","Heroine","Pussy"); h.near(W,X); well(W,X,A); encNormalize();
+      const o=h.give(A,"Teleportation"); h.go(A); A.cur.mm=5000; A.cur.ap=9; Object.assign(A.roll,{type:"TSPELL:"+o.id,vs:TAB_ID(X)}); doCombatRoll(); const g0=groupOf(X)===groupOf(A), q=(A.cur.singQ||[]).length, t0=A.cur.turn;
+      const n=[]; A.cur.turn=t0+3; singRun(A,n); const g3=groupOf(X)===groupOf(A); A.cur.turn=t0+4; singRun(A,n);
+      return [[false,1,false,true,0],[g0,q,g3,groupOf(X)===groupOf(A),(A.cur.singQ||[]).length]]; });
+    rule("pbC2b.singRoll","Singularity: a rolled Chronokinesis / Spatiokinesis Spell's roll waits the Turns (Time Shift, cast Far: 4), then is answered as usual",()=>{
+      fresh(); const W=h.mk("Well","Enemy","Both"), X=h.mk("Foe","Enemy","Both"), A=h.mk("Mage","Heroine","Pussy"); h.near(W,X); well(W,X,A); encNormalize();
+      const o=h.give(A,"Time Shift"); h.go(A); A.cur.mm=5000; A.cur.ap=9; Object.assign(A.roll,{type:"TSPELL:"+o.id,vs:TAB_ID(X),override:true,ovr:50}); doCombatRoll();
+      const a=[(X.incoming||[]).length,(X.heldIn||[]).length]; A.cur.turn+=3; commit(); const b=(X.incoming||[]).length; A.cur.turn+=1; commit();
+      return [[[0,1],0,1],[a,b,(X.incoming||[]).length]]; });
+    const susT=E.find(e=>e.b==="Magic"&&/Sustained Spell/.test(e.meta||"")&&/\bSpell\b/.test(e.meta||"")&&FX_DEFS[e.n]&&/Neutral/.test(e.meta||"")&&!/Requires/.test(e.meta||""));
+    rule("pbC2b.grimSus","Grimoire: a Stored Sustained Spell lasts the Turns bought (Sustained Spell Cost x Number of Turns Wanted = Mana Cost, Max 5), no upkeep",()=>{
+      fresh(); const A=h.mk("Mage","Heroine","Pussy"), X=h.mk("Foe","Enemy","Both"); h.near(A,X); h.go(A); A.cur.mm=9000; const so=h.give(A,susT); const g=h.give(A,IT("Grimoire")); g.eq=true; g.wt="1"; h.go(A);
+      g.pick="TSPELL:"+so.id; const one=spellCostNow(A,g.pick); g.turns="3"; const m0=A.cur.mm; useIt(A,g); const paid=m0-A.cur.mm;
+      g.pick="TSPELL:"+so.id; g.turns="9"; const m1=A.cur.mm; useIt(A,g); const paid5=m1-A.cur.mm; g.spells.pop();
+      h.go(X); ACT.startBattle(); h.go(A); ACT.startBattle(); A.cur.ap=9; A.roll.vs=TAB_ID(A); g.pick="0"; useIt(A,g); const s0=((A.cur.sustain||[])[0]||{}).paid;
+      const mm=A.cur.mm; const n=[]; fxTurnStart(A,n); const k1=(A.cur.sustain||[]).length; fxTurnStart(A,n); const k2=(A.cur.sustain||[]).length; fxTurnStart(A,n);
+      return [[one*3,one*5,2,1,1,0,true],[paid,paid5,s0,k1,k2,(A.cur.sustain||[]).length,A.cur.mm===mm]]; });
+    rule("pbC2b.grimCombat","Grimoire: Combat Spells are Stored with the Spell Mode they were Cast with, their Damage based on the Caster who originally Stored it",()=>{
+      fresh(); const A=h.mk("Mage","Heroine","Pussy"), X=h.mk("Foe","Enemy","Both"); h.near(A,X); h.go(A); A.cur.mm=99999; h.give(A,"Polemokinesis",{k:{0:1}}); const g=h.give(A,IT("Grimoire")); g.eq=true; g.wt="1"; h.go(A);
+      const base=C.spell.find(s=>s.tier==="Minor").dmg; A.roll.spMode="Power"; g.pick="SPELL:Minor"; useIt(A,g); const sp=g.spells[0]||{};
+      A.roll.spMode="Normal"; A.manual.SD=200; h.go(X); ACT.startBattle(); h.go(A); ACT.startBattle(); A.cur.ap=9; Object.assign(A.roll,{vs:TAB_ID(X),vsPart:"Main Body",part:"",override:true,ovr:60}); g.pick="0"; useIt(A,g);
+      const p=(X.incoming||[])[0]||{}; return [["Power",base,base*3,"Normal"],[sp.mode,sp.dmg,p.dmg,A.roll.spMode]]; });
   }
   // ---- partial build-out 11 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C2 part 1): Disabled entries stop their hooks and rules; a Sustained Spell's Trait Disabled
   { const one12=(g,t)=>{ fresh(); const A=h.mk("V",t||"Heroine",g||"Pussy"); h.go(A); return A; };

@@ -1286,6 +1286,16 @@
    "lifetime": "saved",
    "note": "Ego Swap: the other character whose soul is in this sheet while the Sustained Spell lasts (reg/magic-a-e.js)",
    "cleared": []
+  },
+  "singQ": {
+   "lifetime": "saved",
+   "note": "Singularity: Neutral Chronokinesis / Spatiokinesis Spells delayed to a later Turn of the caster (singRun)",
+   "cleared": []
+  },
+  "singRun": {
+   "lifetime": "scratch",
+   "note": "Singularity: a delayed Spell is taking effect now (not delayed again)",
+   "cleared": []
   }
  }
 }

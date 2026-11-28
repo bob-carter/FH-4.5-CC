@@ -164,7 +164,9 @@ function castFx(ts, cost) {
     (ST.cur.sustain = ST.cur.sustain || []).push(
       Object.assign(
         { link, name: ts.name, tier, cost, targets: T.map(TAB_ID) },
-        ts.o && ts.o.item ? { item: ts.o.item.id } : {} // cast from an Enhanced Armory item's Trait (itemModSync)
+        ts.o && ts.o.item ? { item: ts.o.item.id } : {}, // cast from an Enhanced Armory item's Trait (itemModSync)
+        // cast from a Grimoire: it lasts the Turns bought when it was Stored (no upkeep), this one counted
+        ST.cur.freeCast && ST.cur.freeCast.turns ? { paid: ST.cur.freeCast.turns - 1 } : {}
       )
     );
   if (ts.name === "Highlight")
@@ -249,10 +251,18 @@ const sustainBreak = (st, why) =>
 
 // ---- start of the next turn (run from End Turn): upkeep, heals, Auto-Revive
 function fxTurnStart(st, notes) {
+  if (typeof singRun === "function") singRun(st, notes); // Singularity's delayed Spells
   const sC = st === ST ? C : computeFor(st);
   // upkeep: a record can keep it up another way (Talisman User's Talismans)
   if (auto("sustainUpkeep"))
     for (const s of (st.cur.sustain || []).slice()) {
+      if (s.paid != null) {
+        if (s.paid > 0) {
+          s.paid--;
+          notes.push(s.name + " kept up by its stored Turns (" + s.paid + " more)");
+        } else notes.push(sustainCancel(st, s.link, "its stored Turns are over"));
+        continue;
+      }
       const u = REG_N && regFirst("upkeep", st, s);
       if (u) {
         notes.push(u);

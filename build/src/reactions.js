@@ -92,7 +92,7 @@ function reactButtons(p, next) {
   const evaOK = (C.dice.EVA | 0) > 0 && !C.dice.disabled.has("EVA");
   if (p.undodge)
     return (
-      `<span class="small warnline">Undodgeable (${esc(p.pierce && p.pierce.length ? p.pierce.join(", ") + ": no Mana Barrier, Shields, Block or Parry" + ((p.bypass || []).includes("Portal Creation") ? " or Portal Creation" : "") : "Counter Dodge")})</span>` +
+      `<span class="small warnline">Undodgeable (${esc(p.pierce && p.pierce.length ? p.pierce.join(", ") + ": no Mana Barrier, Shields, Block or Parry" + ((p.bypass || []).includes("Portal Creation") ? " or Portal Creation" : "") : p.stopped ? "held by Stop: no Evasion or Shield" : "Counter Dodge")})</span>` +
       (hasName(ST, DTF) && evaOK ? dtfBtn(p) : "")
     );
   if (p.parry) b += `<span class="small muted">Parry counter</span>`;

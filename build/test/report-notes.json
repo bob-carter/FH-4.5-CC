@@ -1606,11 +1606,6 @@
    "Teleportation / Toss! / Jump!; the 0 AP / 0 Mana upkeep; the positioning notes and immunities while Airborne."
   ],
   [
-   "Grimoire",
-   "Spells stored at a rest (their Mana), cast for no Mana, removed once cast; the limit by weight.",
-   "Sustained Spells (turns bought), Combat Spells with their Mode; a Spell the reader doesn't know."
-  ],
-  [
    "R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)",
    "Load (1 AP), launch at a Far (70) or Distant (50) opponent; Explosives doubled; other Items Extra Physical Damage by weight.",
    "Launching Restraints."
@@ -1661,14 +1656,9 @@
    "Drawing everyone and the Dropped Items to the Spell’s Position."
   ],
   [
-   "Stop",
-   "1000 Mana per Activation; actions against the Caster fail; Iron Bell, Task and Command can't be used meanwhile; Obedience Collar can't be used either; Holy, Demonic and an Active Haste are Immune.",
-   "Holding back the Damage and Effects on a Stopped Character until Stop is released; spending up to Three Turns in a Single Post; the Normal Turn Rules for the Caster and those Immune."
-  ],
-  [
    "Singularity",
-   "A toggle that marks the Gravity Well's caster.",
-   "Delaying Chronokinesis and Spatiokinesis Spells by distance (Near 6, Far 4, Distant 2 turns)."
+   "While the Gravity Well’s caster has it on, Trait Spells of Chronokinesis / Spatiokinesis cast as Neutral Spells or rolled are delayed by the caster’s distance from the Well (Near 6, Far 4, Distant 2 Turns).",
+   "Chronokinesis / Spatiokinesis Spells used as an Ability or a Reaction (Stop, Border Crossing, Reverse, Teleportation’s dodge, Portal Creation, Reroute) aren’t delayed."
   ],
   [
    "Reverse Shadow Puppetry",

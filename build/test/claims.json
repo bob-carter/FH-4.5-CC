@@ -12674,18 +12674,6 @@
    "s": "text",
    "why": "Grimoire: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
-  "Items|Grimoire|For Sustained Spells, the Number of Turns they can last depends on how much Mana was spent on the Sp": {
-   "s": "gap",
-   "why": "Grimoire: Stored Sustained Spells (turns bought) and Combat Spells kept with their Mode and the storer's damage aren't built; casting needs a Spell the reader knows"
-  },
-  "Items|Grimoire|Sustained Spell Cost x Number of Turns Wanted = Mana Cost": {
-   "s": "gap",
-   "why": "Grimoire: Stored Sustained Spells (turns bought) and Combat Spells kept with their Mode and the storer's damage aren't built; casting needs a Spell the reader knows"
-  },
-  "Items|Grimoire|Combat Spells will be Stored with what Spell Mode they were Cast with and its Damage will be based o": {
-   "s": "gap",
-   "why": "Grimoire: Stored Sustained Spells (turns bought) and Combat Spells kept with their Mode and the storer's damage aren't built; casting needs a Spell the reader knows"
-  },
   "Items|Seals of Ars Goetia|Passive | Weight: Light | Held | OD: 10/10 | Requires Otherworldly Entity": {
    "s": "built",
    "where": "row check (rows.js): fixed"
@@ -35865,13 +35853,9 @@
    "s": "built",
    "where": "entry Stop (its data / registry record)"
   },
-  "Magic|Stop|Due to the nature of this Spell, the Caster can spend Multiple Turns in a Single Post. Each Turn wil": {
-   "s": "gap",
-   "why": "Stop: spending Multiple Turns (up to Three) in a Single Post isn't built; it lasts 1 turn (the partial table)"
-  },
   "Magic|Stop|Ex:": {
-   "s": "gap",
-   "why": "Stop: spending Multiple Turns (up to Three) in a Single Post isn't built; it lasts 1 turn (the partial table)"
+   "s": "text",
+   "why": "Stop: the examples of counting a Post's Actions as Turns; the caster picks the Turns (1 to 3) when Activating it, 1000 Mana each (v0.7.151.0)"
   },
   "Magic|Stop|- Character has a Max of Four Actions per Turn. They Activate Stop and use Eight Single-Target Attac": {
    "s": "text",
@@ -35884,10 +35868,6 @@
   "Magic|Stop|- Character has a Max of Four Actions per Turn. They Activate Stop and use Four Single-Target Attack": {
    "s": "text",
    "why": "Stop: an example of counting Turns and Activations in a Post (play procedure)"
-  },
-  "Magic|Stop|All Damage and Effects imposed on a Stopped Character are delayed until Stop is released. Opponents ": {
-   "s": "gap",
-   "why": "Stop: main effect missing: Damage and Effects on a Stopped Character aren't held back until Stop is released (claim check v4, 2026-11-24)"
   },
   "Magic|Stop|The following cannot be Activated while Stop is Active:": {
    "s": "built",
@@ -35929,17 +35909,9 @@
    "s": "built",
    "where": "entry Stop (its data / registry record)"
   },
-  "Magic|Stop|- Any Chronokinesis Trait": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Stop: a Chronokinesis Trait (and Holy, Demonic, Active Haste) doesn't make them immune; only Apparition and a Wristwatch do"
-  },
   "Magic|Stop|- Haste (Must be Active. Effects of Haste will be Temporarily Negated while Stop is Active.)": {
    "s": "built",
    "where": "entry Stop (its data / registry record)"
-  },
-  "Magic|Stop|If there are Any Character Immune to Stop during Battle, the Normal Turn Rules will be applied on th": {
-   "s": "gap",
-   "why": "Stop: the Normal Turn Rules for the Caster and Characters Immune to it aren't built (play procedure) (claim check v34)"
   },
   "Magic|Stop|Allows Character to Defend against Attacks during Penetration.": {
    "s": "built",
@@ -36999,19 +36971,7 @@
   },
   "Magic|Singularity|Chronokinesis and Spatiokinesis Spells will behave strangely while Gravity Well is Active. All Spell": {
    "s": "gap",
-   "why": "Singularity: main effect missing: the ability only sets a flag nothing reads; delaying Chronokinesis and Spatiokinesis Spells by the caster's distance from the Gravity Well (Near 6, Far 4, Distant 2 turns) is left to the player (claim check v5, 2026-11-24)"
-  },
-  "Magic|Singularity|Near | 6": {
-   "s": "gap",
-   "why": "Singularity: main effect missing: the ability only sets a flag nothing reads; delaying Chronokinesis and Spatiokinesis Spells by the caster's distance from the Gravity Well (Near 6, Far 4, Distant 2 turns) is left to the player (claim check v5, 2026-11-24)"
-  },
-  "Magic|Singularity|Far | 4": {
-   "s": "gap",
-   "why": "Singularity: main effect missing: the ability only sets a flag nothing reads; delaying Chronokinesis and Spatiokinesis Spells by the caster's distance from the Gravity Well (Near 6, Far 4, Distant 2 turns) is left to the player (claim check v5, 2026-11-24)"
-  },
-  "Magic|Singularity|Distant | 2": {
-   "s": "gap",
-   "why": "Singularity: main effect missing: the ability only sets a flag nothing reads; delaying Chronokinesis and Spatiokinesis Spells by the caster's distance from the Gravity Well (Near 6, Far 4, Distant 2 turns) is left to the player (claim check v5, 2026-11-24)"
+   "why": "Singularity: Trait Spells cast as Neutral Spells or rolled are delayed (v0.7.151.0: cur.singQ, held rolls); used as an Ability or a Reaction (Stop, Border Crossing, Reverse, Teleportation's dodge, Portal Creation, Reroute) they aren't"
   },
   "Magic|Spaghettification|Active | Neutral Action | AP Cost: 1 | Requires Event Horizon & Singularity": {
    "s": "built",

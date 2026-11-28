@@ -161,6 +161,7 @@ REG("Shield Bearer", {
       p.type !== "CUR" && // Roll Order: Curse | Resistance (Doc of 2026-11-21)
       !["Rune Trap", "Devious Trap"].includes(p.sr) &&
       !(p.pierce && p.pierce.length) &&
+      !p.noShield && // held by Stop: no Shield against it when released
       !(p.tried || []).some(x => /^Shield/.test(x)),
     roll: "SHD",
     label: "Shield (d100)",

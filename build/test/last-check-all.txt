@@ -1,8 +1,9 @@
-Full check: current v0.7.150.0 against HEAD (fa1b228)
+Full check: current v0.7.151.0 against HEAD (9ecc921)
 Goldens: 2441 / 2441 match
-Interactions: 25 / 26 match
-  casting: values log
-Tables: identical (477 entries)
-Rules: 2300 / 2300 pass
+Interactions: 26 / 26 match
+Tables: 2 differences (477 entries)
+  ABIL Stop: differs
+  RX Shield Bearer: differs
+Rules: 2309 / 2309 pass
 Files: 71 / 71 pass
-FAILED in 267 s
+FAILED in 249 s

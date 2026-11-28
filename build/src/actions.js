@@ -356,6 +356,9 @@ function doCombatRoll() {
   else if (type.startsWith("SPELL:")) {
     key = "ATT";
     spell = C.spell.find(s => s.tier === type.slice(6));
+    // Grimoire: a stored Combat Spell's Damage is based on the Caster who originally Stored it
+    if (spell && ST.cur.freeCast && ST.cur.freeCast.dmg != null)
+      spell = Object.assign({}, spell, { dmg: ST.cur.freeCast.dmg });
   }
   const ts = curTraitSpell();
   if (type.startsWith("TSPELL:") && !ts) {
@@ -700,7 +703,20 @@ function doCombatRoll() {
       apT = " · −" + w + " AP";
       ST.cur.discount = 0;
     }
-    const fx = spellFx(ts) + castFx(ts, c);
+    // Singularity: a Chronokinesis / Spatiokinesis Spell's effects are delayed (paid now; singRun applies them on that Turn)
+    const sgD = !ST.cur.singRun && typeof singDelay === "function" ? singDelay(ST, ts.name) : 0;
+    if (sgD)
+      (ST.cur.singQ = ST.cur.singQ || []).push({
+        type: R.type,
+        vs: R.vs || "",
+        spType: R.spType || "",
+        at: ST.cur.turn + sgD,
+        name: ts.name,
+        cost: c
+      });
+    const fx = sgD
+      ? " · Singularity: its effects are delayed " + sgD + " Turns (to Turn " + (ST.cur.turn + sgD) + ")"
+      : spellFx(ts) + castFx(ts, c);
     talismanUse(tsTier(ts));
     clearSpellFlags();
     ST.cur.actedTurn = ST.cur.turn;

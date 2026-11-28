@@ -535,11 +535,18 @@ const castStored = (st, sp, from, noAP) => {
   const R = st.roll,
     keep = R.type;
   R.type = sp.type;
-  st.cur.freeCast = { from, noAP: noAP ? 1 : 0 };
+  const md = R.spMode;
+  if (sp.mode) R.spMode = sp.mode; // Grimoire: a Combat Spell Stored with the Spell Mode it was Cast with
+  st.cur.freeCast = Object.assign(
+    { from, noAP: noAP ? 1 : 0 },
+    sp.dmg != null ? { dmg: sp.dmg } : {}, // … and the Damage of the Caster who Stored it
+    sp.turns ? { turns: sp.turns } : {} // a Stored Sustained Spell: the Turns bought
+  );
   try {
     doCombatRoll();
   } finally {
     delete st.cur.freeCast;
+    if (sp.mode) R.spMode = md;
   }
   if (R.type === sp.type && keep !== sp.type) R.type = keep;
 };
@@ -577,7 +584,16 @@ REG("Grimoire", {
       ].slice(1),
       String(o.wt || 1),
       'style="width:auto"'
-    )}</label> <span class="tiny muted">${S.length} / ${GRIM_LIMIT[o.wt || 1]} stored${S.length ? ": " + S.map(x => esc(x.label)).join(", ") : ""}</span>${L.length ? ` <label class="inline">${inBattle() ? "Cast" : "Store"} ${sel(`items.${i}.pick`, [["", "—"]].concat(inBattle() ? S.map((x, j) => [String(j), x.label]) : L), o.pick || "", 'style="width:auto"')}</label>` : ""}`;
+    )}</label> <span class="tiny muted">${S.length} / ${GRIM_LIMIT[o.wt || 1]} stored${S.length ? ": " + S.map(x => esc(x.label)).join(", ") : ""}</span>${L.length ? ` <label class="inline">${inBattle() ? "Cast" : "Store"} ${sel(`items.${i}.pick`, [["", "—"]].concat(inBattle() ? S.map((x, j) => [String(j), x.label]) : L), o.pick || "", 'style="width:auto"')}</label>` : ""}${
+      !inBattle() && L.length
+        ? ` <label class="inline" title="A Sustained Spell lasts the Turns bought: its Cost × the Turns (Max 5)">Sustained Turns ${sel(
+            `items.${i}.turns`,
+            ["1", "2", "3", "4", "5"].map(v => [v, v]),
+            String(o.turns || 1),
+            'style="width:auto"'
+          )}</label>`
+        : ""
+    }`;
   },
   use: {
     cost: { AP: 0 },
@@ -593,12 +609,31 @@ REG("Grimoire", {
           x = L.find(([v]) => v === o.pick);
         if (!x) return (note("Pick a Spell to store."), false);
         if (o.spells.length >= GRIM_LIMIT[o.wt || 1]) return (note("The Grimoire is full."), false);
-        const m = spellCostNow(st, x[0]);
+        // Sustained Spell Cost x Number of Turns Wanted = Mana Cost (Max 5 Turns); a Combat Spell keeps its Spell Mode and the
+        // storer's Damage
+        const R = st.roll,
+          k0 = R.type;
+        R.type = x[0];
+        const ts = curTraitSpell(),
+          cs = x[0].startsWith("SPELL:") ? C.spell.find(s => s.tier === x[0].slice(6)) : null;
+        R.type = k0;
+        const turns = ts && isSustained(ts) ? clamp(+o.turns || 1, 1, 5) : 0,
+          m = spellCostNow(st, x[0]) * (turns || 1);
         if (manaHave(st) < m) return (note("Storing it costs " + m + " Mana."), false);
         manaSpend(st, m);
-        o.spells.push({ type: x[0], label: x[1] });
+        const sp = { type: x[0], label: x[1] };
+        if (turns) {
+          sp.turns = turns;
+          sp.label += " (" + turns + " Turn" + (turns > 1 ? "s" : "") + ")";
+        }
+        if (cs) {
+          sp.mode = R.spMode || "Normal";
+          sp.dmg = cs.dmg | 0;
+          sp.label += " (" + sp.mode + ", " + sp.dmg + " dmg)";
+        }
+        o.spells.push(sp);
         o.pick = "";
-        return x[1] + " stored (−" + m + " Mana)";
+        return sp.label + " stored (−" + m + " Mana)";
       }
       const j = +o.pick,
         sp = o.spells[j];
