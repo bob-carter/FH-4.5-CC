@@ -1351,10 +1351,6 @@
    "s": "built",
    "where": "Sustained Spells end: cancelled (free), no Mana, a body part at 0 HP, Orgasm or Forced Ejaculation, a Status Effect (effects.js sustainBreak)"
   },
-  "Base|Sustained Spells|- Trait itself is Disabled.": {
-   "s": "gap",
-   "why": "Sustained Spells: Disabling the Trait doesn't Cancel its Sustained Spell (claim check v38 sample)"
-  },
   "Base|Sustained Spells|- Character is Defeated.": {
    "s": "built",
    "where": "the Trait Disabled, Defeat (effects.js)"
@@ -3336,10 +3332,6 @@
    "s": "built",
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
-  "Base|Airhead|A dizzying breeze to the Head from Ventus that leaves Opponents silly and dumb. All Traits are Disab": {
-   "s": "gap",
-   "why": "Airhead: All Traits are Disabled in the sheet's numbers, but their rules (registry hooks) keep working (claim check v47)"
-  },
   "Base|Airhead|Lasts 2 Turns.": {
    "s": "built",
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
@@ -3571,10 +3563,6 @@
   "Base|Vulnerable|- Heartthrob": {
    "s": "built",
    "where": "the Special Status Effects on a bottom-20 % failed Reactionary Roll (hooks.js specialChance, engine.js STATUS)"
-  },
-  "Base|Weakness|Saps strength. Prevents the Opponent from using Physical Traits and reducing their Base Physical Dam": {
-   "s": "gap",
-   "why": "Weakness: Base Physical Damage goes to Zero and Physical Traits leave the sheet's numbers, but their rules (registry hooks) keep working (claim check v46)"
   },
   "Base|Weakness|- Level Drain": {
    "s": "gap",
@@ -16314,10 +16302,6 @@
    "s": "flavour",
    "why": "Phase 1 sample 2026-11-15: introduction to how Enhanced Armory Sustained Spells end"
   },
-  "Items|Enhanced Armory|- Trait itself is Disabled.": {
-   "s": "gap",
-   "why": "Enhanced Armory: an Enhanced Item's Sustained Spell Canceled when Mana runs short, the Trait is Disabled or the Item is Dropped isn't built (claim check v35)"
-  },
   "Items|Enhanced Armory|Traits with prerequisites can still be used without them as long as they are not dependent on a diff": {
    "s": "gap",
    "why": "Enhanced Armory: Traits with prerequisites (when the Item or the Character fulfils them; Item Traits not fulfilling those of Character Creation) (claim check v50)"
@@ -16377,10 +16361,6 @@
   "Items|(The Same Effect Cannot Be Chosen Twice)|Body Shame | All Body Characteristics are Disabled.": {
    "s": "built",
    "where": "modification record (reg/mods.js): Profane"
-  },
-  "Items|(The Same Effect Cannot Be Chosen Twice)|Soul Suppression | All Soul Characteristics are Disabled.": {
-   "s": "gap",
-   "why": "Profane · Soul Suppression: the Soul Characteristics leave the sheet's numbers, but their rules (registry hooks) keep working (claim check v46; v44.soulSupp only checked the sheet's note and was removed)"
   },
   "Items|Main Stats|(Each Effect Can Be Stacked Up To A Max Of Two Times)": {
    "s": "built",
@@ -38084,10 +38064,6 @@
   "Magic|Don’t Feel A Thing|A Dangerous Spell that completely numbs the senses. All HP Damage, Mana Loss and Additional Effects ": {
    "s": "built",
    "where": "entry Don’t Feel A Thing (its data / registry record)"
-  },
-  "Magic|Don’t Feel A Thing|Be warned; once the Spell ends, the HP Damage, Mana Loss, and Additional Effects from all previous S": {
-   "s": "gap",
-   "why": "Don't Feel A Thing: the held damage is applied only when it ends after 20 Sensitivity Rolls (ending it any other way drops it), and Additional Effects aren't held back"
   },
   "Magic|Corruption Stage: Blemished Or Higher|The Character can mend wounds with a bit of love making. All Sexual Damage, Mana Loss, and Subtracti": {
    "s": "built",

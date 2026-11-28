@@ -535,13 +535,16 @@ const regSig = st =>
     .join(""); // an effect's granted Characteristics (Magnificent Miniaturize / Embiggen)
 function regOwned(st) {
   if (!REG_N || !st || !st.chars) return [];
-  const sig = regSig(st),
-    c = regCache.get(st);
+  const inner = REG_OFF_IN, // while the Disabled test itself runs: unfiltered, not cached
+    off = inner ? null : regOffTest(st);
+  const sig = regSig(st) + "|off" + (off ? off.sig : "-"),
+    c = inner ? null : regCache.get(st);
   if (c && c.sig === sig) return c.list;
   const seen = new Set(),
     list = [];
   for (const [o, e, kind] of ownedEntries(st)) {
     if (!e || kind === "item" || !REG_BOOKS.includes(e.b) || o.on === false || o.manual || seen.has(e.n)) continue;
+    if (off && off.on && off.why(o, e, kind)) continue; // Disabled (C2): its hooks stop
     const R = REGS[e.n];
     if (!R) continue;
     if (kind === "bc" && (o.dis || (e.b === "Curse" ? (o.str | 0) <= 0 : ((o.temp ?? o.str) | 0) <= 0))) continue;
@@ -558,8 +561,100 @@ function regOwned(st) {
   }
   // worn clothing whose rulebook text states rules (reg/item.js clothRecs)
   if (typeof clothRecs === "function") list.push(...clothRecs(st));
-  regCache.set(st, { sig, list });
+  if (!inner) regCache.set(st, { sig, list });
   return list;
+}
+// ---- Disabled Traits and Characteristics (C2): the tests compute() uses for the sheet's numbers (engine.js), so a Disabled entry's
+// record stops as well: its hooks (regOwned) and its rules (regRule). Airhead, an effect's traitsOff (EMP, …), Henshin untransformed,
+// Undead / Avatar at 0 Main Body HP, the Mech Suit compact, the Artifact of Power lost: all Traits; Weakness / Apparition: Physical
+// Traits; Magic Null: their own Magic Traits; Profane's Body Shame / Soul Suppression (and Apparition): Body / Soul Characteristics.
+// regOffTest(st) → { sig, on, why(o, e, kind) → the reason, or "" }
+let REG_OFF_IN = false;
+const regOffMemo = new WeakMap();
+function regOffTest(st) {
+  if (REG_OFF_IN || !REG_LIVE || !st || !st.chars) return null;
+  REG_OFF_IN = true;
+  try {
+    const sig0 = regSig(st);
+    let m = regOffMemo.get(st);
+    if (!m || m.sig !== sig0) {
+      const F = { blank: {}, mainX: {} },
+        noop = () => {};
+      for (const o of st.items || [])
+        if (o.eq && !o.dropped && BYKEY[o.key]) modEffects(o, o.label || BYKEY[o.key].n, false, noop, noop, F);
+      for (const c of st.simpleCloth ? [] : st.clothes || [])
+        if (c.eq !== false) modEffects(c, c.name, true, noop, noop, F);
+      for (const o of st.chars.concat(st.traits || [])) {
+        const e = BYKEY[o.key];
+        if (!e || o.on === false || o.manual) continue;
+        for (const x of ["apparition", "bodyOff", "soulOff"]) if ((e.fl || {})[x]) F[x] = 1;
+      }
+      m = {
+        sig: sig0,
+        F,
+        henshin: !!regRuleRaw(st, "henshin"),
+        down: !!regRuleRaw(st, "downTraitsOff"),
+        mech: !!regRuleRaw(st, "mechSuit"),
+        mnull: !!regRuleRaw(st, "magicNull")
+      };
+      regOffMemo.set(st, m);
+    }
+    const F = m.F,
+      statusOn = n => (st.status || []).some(s => s.name === n);
+    const artLost = typeof artifactLost === "function" && artifactLost(st);
+    const allOff =
+      (st.temps || []).some(t => t.flags && t.flags.traitsOff) ||
+      statusOn("Airhead") ||
+      (m.henshin && !isTransformed(st) && (!st.forms || st.forms.disableTraits !== false)) ||
+      (m.down && st.hp && st.hp["Main Body"] != null && st.hp["Main Body"] <= 0) ||
+      (m.mech && typeof mechFull === "function" && !mechFull(st)) ||
+      artLost;
+    const weak = statusOn("Weakness") || !!F.weakness;
+    const fl = [allOff, weak, F.apparition, F.bodyOff, F.soulOff, m.mnull, artLost];
+    const why = (o, e, kind) => {
+      if (!e) return "";
+      const tr = kind === "trait",
+        cv = kind === "char" || kind === "virt",
+        tv = tr || kind === "virt";
+      if (tv && allOff && (tr || e.b === "Physical" || e.b === "Magic" || e.b === "BCTrait"))
+        return "all Traits Disabled";
+      if (tv && e.b === "Physical" && (weak || F.apparition)) return weak ? "Weakness" : "Apparition";
+      if (tr && e.b === "Magic" && m.mnull) return "Magic Null";
+      if (cv && F.bodyOff && e.b === "Body") return F.apparition ? "Apparition" : "Body Shame";
+      if (cv && F.soulOff && e.b === "Soul") return "Soul Suppression";
+      if (cv && e.b === "Soul" && e.g === "Idios Kosmos" && artLost) return "Artifact of Power lost";
+      return "";
+    };
+    return { sig: fl.map(b => (b ? 1 : 0)).join(""), on: fl.some(Boolean), why };
+  } finally {
+    REG_OFF_IN = false;
+  }
+}
+// "Trait itself is Disabled" (Base Mechanics, Sustained Spells; Enhanced Armory's item Traits): a Sustained Spell whose Trait is
+// Disabled is Canceled (run on every commit, after itemModSync)
+function sustainOffSync(st) {
+  if (!st || !st.cur || !(st.cur.sustain || []).length) return;
+  const T = regOffTest(st);
+  if (!T || !T.on) return;
+  for (const s of st.cur.sustain.slice()) {
+    let ent = null;
+    if (s.item) {
+      const it = (st.items || []).find(x => x.id === s.item),
+        ea =
+          it &&
+          (it.mods || []).find(m => m && m.n === "Enhanced Armory" && BYKEY[m.trait] && BYKEY[m.trait].n === s.name);
+      if (ea) ent = [{ key: ea.trait, _item: 1 }, BYKEY[ea.trait], "virt"];
+    } else {
+      const o = (st.traits || []).find(x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].n === s.name);
+      if (o) ent = [o, BYKEY[o.key], "trait"];
+      else {
+        const g = grantedTraits(st).find(([k]) => BYKEY[k] && BYKEY[k].n === s.name);
+        if (g) ent = [{ key: g[0] }, BYKEY[g[0]], "virt"];
+      }
+    }
+    const why = ent && T.why(...ent);
+    if (why) sustainCancel(st, s.link, "its Trait is Disabled: " + why);
+  }
 }
 // an Item copy whose record runs: equipped, not dropped, not stored away
 function itemActive(o) {
@@ -694,6 +789,12 @@ const regJoin = (r, L) => {
 // character has (Characteristics and Traits, the same entries hasName sees), else undefined
 function regRule(st, k) {
   if (!REG_LIVE || !st || !st.chars) return undefined;
+  const T = regOffTest(st);
+  return regRuleRaw(st, k, T && T.on ? T.why : null);
+}
+// skip(o, e, kind): a Disabled entry's rules don't count (C2)
+function regRuleRaw(st, k, skip) {
+  if (!REG_LIVE || !st || !st.chars) return undefined;
   const v = n => {
     const R = REGS[n];
     return R && R.rules ? R.rules[k] : undefined;
@@ -702,6 +803,7 @@ function regRule(st, k) {
   for (const L of [st.chars, st.traits])
     for (const o of L || []) {
       if (o.on === false || o.manual || !BYKEY[o.key]) continue;
+      if (skip && skip(o, BYKEY[o.key], L === st.chars ? "char" : "trait")) continue;
       x = v(BYKEY[o.key].n);
       if (x !== undefined) return x;
     }
@@ -711,11 +813,13 @@ function regRule(st, k) {
     if (x !== undefined) return x;
   }
   for (const [k2] of grantedTraits(st)) {
+    if (skip && skip({ key: k2 }, BYKEY[k2], "virt")) continue;
     x = v(BYKEY[k2].n);
     if (x !== undefined) return x;
   }
   for (const k2 of itemGrantedKeys(st)) {
     if (!BYKEY[k2]) continue;
+    if (skip && skip({ key: k2 }, BYKEY[k2], "virt")) continue;
     x = v(BYKEY[k2].n);
     if (x !== undefined) return x;
   }
@@ -990,6 +1094,7 @@ function evaHalfOf(p, k, t) {
   const cm = commit;
   commit = function () {
     if (typeof itemModSync === "function") TABS.concat(TABS.includes(ST) ? [] : [ST]).forEach(t => itemModSync(t));
+    TABS.concat(TABS.includes(ST) ? [] : [ST]).forEach(t => sustainOffSync(t)); // a Sustained Spell's Trait Disabled (C2)
     if (REG_N) {
       const lv = new Set();
       Object.values(REGS).forEach(R => {

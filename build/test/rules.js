@@ -2816,6 +2816,49 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 11 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C2 part 1): Disabled entries stop their hooks and rules; a Sustained Spell's Trait Disabled
+  { const one12=(g,t)=>{ fresh(); const A=h.mk("V",t||"Heroine",g||"Pussy"); h.go(A); return A; };
+    const owns=(A,n)=>regOwned(A).some(x=>x[1].n===n);
+    const magR=E.find(e=>e.b==="Magic"&&REGS[e.n]&&!/Sustained/.test(e.meta||""));
+    const susT=E.find(e=>e.b==="Magic"&&/Sustained Spell/.test(e.meta||"")&&/\bSpell\b/.test(e.meta||""));
+    rule("pbC2.airhead","Airhead: All Traits are Disabled (their rules stop too: Disabled Traits and Characteristics)",()=>{
+      const A=one12(); h.give(A,"Parry"); h.give(A,magR); h.go(A); const b=[!!regRule(A,"parry"),owns(A,"Parry"),owns(A,magR.n)];
+      A.status.push({name:"Airhead",turns:2}); const a=[!!regRule(A,"parry"),owns(A,"Parry"),owns(A,magR.n)];
+      A.status=A.status.filter(s=>s.name!=="Airhead"); const back=!!regRule(A,"parry");
+      return [[[true,true,true],[false,false,false],true],[b,a,back]]; });
+    rule("pbC2.weakness","Weakness: Physical Traits are Disabled (their rules stop; Magic Traits keep working)",()=>{
+      const A=one12(); h.give(A,"Parry"); h.give(A,magR); h.go(A); A.status.push({name:"Weakness",turns:3});
+      return [[false,false,true],[!!regRule(A,"parry"),owns(A,"Parry"),owns(A,magR.n)]]; });
+    rule("pbC2.emp","EMP Ray · Metallic Frame: Disables Traits. Lasts 1 Turn (their rules stop too)",()=>{
+      const A=one12(); h.give(A,"Parry"); h.go(A); addEffect(A,{name:"EMP: Traits disabled",src:"EMP Ray",turns:1,flags:{traitsOff:1}});
+      return [false,!!regRule(A,"parry")]; });
+    rule("pbC2.soulSupp","Profane · Soul Suppression: All Soul Characteristics are Disabled (their rules stop too)",()=>{
+      const A=one12(); h.give(A,"Magic Null"); h.go(A); const b=!!regRule(A,"magicNull");
+      const o=h.give(A,E.find(e=>e.n==="Weapon User"&&e.b==="Item"),{tier:1}); o.eq=true; o.mods=[{n:"Profane",e1:"Soul Suppression",e2:"Leech"}]; h.go(A);
+      return [[true,false,false],[b,!!regRule(A,"magicNull"),owns(A,"Magic Null")]]; });
+    rule("pbC2.sustainOff","Sustained Spells: a Sustained Spell is Canceled when the Trait itself is Disabled (its 2-Turn wait starts)",()=>{
+      const A=one12(); h.give(A,susT); h.go(A); A.cur.sustain=[{link:"pbc2",name:susT.n,tier:"Novice",cost:5,targets:[]}]; commit(); const kept=A.cur.sustain.length;
+      addEffect(A,{name:"EMP: Traits disabled",src:"EMP Ray",turns:1,flags:{traitsOff:1}}); commit();
+      return [[1,0,true],[kept,A.cur.sustain.length,(A.cur.fxCD||{})[susT.n]!=null]]; });
+    rule("pbC2.itemSustain","Enhanced Armory: an Item Trait's Sustained Spell is Canceled when the Trait itself is Disabled",()=>{
+      const A=one12(); const o=h.give(A,E.find(e=>e.n==="Weapon User"&&e.b==="Item"),{tier:1}); o.eq=true; o.mods=[{n:"Enhanced Armory",trait:susT.key,traitTier:0}]; h.go(A);
+      A.cur.sustain=[{link:"pbc2i",name:susT.n,tier:"Novice",cost:5,targets:[],item:o.id}]; commit(); const kept=A.cur.sustain.length;
+      A.status.push({name:"Airhead",turns:2}); commit();
+      return [[1,0],[kept,A.cur.sustain.length]]; });
+    const DF="Don’t Feel A Thing";
+    const numb=(A,sus)=>{ const d=Object.assign({id:uid(),name:DF,src:"Caster",mods:{},turns:null},REGS[DF].spellFx("Minor",{})); if(sus){ d.sus={link:"dfat",by:TAB_ID(A),byName:tabName(A),spell:DF,tier:"Minor",cost:5}; A.cur.sustain=[{link:"dfat",name:DF,tier:"Minor",cost:5,targets:[TAB_ID(A)]}]; } A.temps.push(d); return d; };
+    rule("pbC2.numbHold","Don’t Feel A Thing: All HP Damage, Mana Loss and Additional Effects from Sensitivity Roll Results will not be applied during its duration; once the Spell ends (Canceled), all of them are applied at the same time",()=>{
+      fresh(); const A=h.mk("Numb","Heroine","Pussy"); h.go(A); h.give(A,DF); h.go(A); const e=numb(A,true); A.cur.mm=500; A.cur.pp=0; h.go(A); const hp=C.hpOf("Main Body");
+      h.sens(A,"P",40,"t"); h.go(A); const during=[C.hpOf("Main Body")===hp,A.cur.mm,A.temps.filter(x=>x.fromSens).length,((e.deferred||{}).fx||[]).length];
+      sustainCancel(A,"dfat","cancelled"); h.go(A); const after=[C.hpOf("Main Body")<hp,A.cur.mm<500,A.temps.filter(x=>x.fromSens).length,!fxFlag(A,"numb")];
+      return [[[true,500,0,1],[true,true,1,true]],[during,after]]; });
+    rule("pbC2.numb20","Don’t Feel A Thing: Spell will automatically end after 20 Sensitivity Rolls; the 20th Roll’s results are applied with the rest",()=>{
+      fresh(); const A=h.mk("Numb","Heroine","Pussy"); h.go(A); const e=numb(A,false); e.count=19; A.cur.mm=500; h.go(A); const hp=C.hpOf("Main Body");
+      h.sens(A,"P",40,"t"); h.go(A); return [[true,true,1,false],[C.hpOf("Main Body")<hp,A.cur.mm<500,A.temps.filter(x=>x.fromSens).length,!!fxFlag(A,"numb")]]; });
+    rule("pbC2.numbDisabled","Don’t Feel A Thing: ended by its Trait being Disabled (Airhead), what it held is applied at once",()=>{
+      fresh(); const A=h.mk("Numb","Heroine","Pussy"); h.go(A); h.give(A,DF); h.go(A); numb(A,true); A.cur.mm=500; h.go(A); h.sens(A,"P",40,"t"); h.go(A); const hp=C.hpOf("Main Body");
+      A.status.push({name:"Airhead",turns:2}); commit(); h.go(A); return [[false,true],[!!fxFlag(A,"numb"),A.temps.filter(x=>x.fromSens).length===1]]; });
+  }
   // ---- partial build-out 10 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C1 part 2): Curses on Items (user 2026-11-28), suppression, Exonerate / Malicious Gift on Items, FFI on an Item
   { const one11=(g,t)=>{ fresh(); const A=h.mk("V",t||"Heroine",g||"Pussy"); h.go(A); return A; };
     const IT11=n=>E.find(e=>e.n===n&&e.b==="Item");

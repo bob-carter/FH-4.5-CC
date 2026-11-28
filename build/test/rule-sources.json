@@ -39255,5 +39255,63 @@
    "r": "Exonerate removing Curses, Malice Infused and Profane from Items, chosen by the caster (its line also holds Purification and the Attack Roll, still gaps)",
    "d": "2026-11-28"
   }
+ ],
+ "pbC2.airhead": [
+  {
+   "b": "Base",
+   "q": "A dizzying breeze to the Head from Ventus that leaves Opponents silly and dumb. All Traits are Disabled."
+  }
+ ],
+ "pbC2.weakness": [
+  {
+   "b": "Base",
+   "q": "Saps strength. Prevents the Opponent from using Physical Traits and reducing their Base Physical Damage to Zero."
+  }
+ ],
+ "pbC2.emp": [
+  {
+   "b": "Items",
+   "q": "Metallic Frame | Disables Traits. Lasts 1 Turn."
+  }
+ ],
+ "pbC2.soulSupp": [
+  {
+   "b": "Items",
+   "q": "Soul Suppression | All Soul Characteristics are Disabled."
+  }
+ ],
+ "pbC2.sustainOff": [
+  {
+   "b": "Base",
+   "q": "- Trait itself is Disabled."
+  }
+ ],
+ "pbC2.itemSustain": [
+  {
+   "b": "Items",
+   "q": "- Trait itself is Disabled."
+  }
+ ],
+ "pbC2.numbHold": [
+  {
+   "b": "Magic",
+   "q": "A Dangerous Spell that completely numbs the senses. All HP Damage, Mana Loss and Additional Effects from Sensitivity Roll Results will not be applied during its duration. Pleasure, however, will still be gained. Spell will automatically end after 20 Sensitivity Rolls."
+  },
+  {
+   "b": "Magic",
+   "q": "Be warned; once the Spell ends, the HP Damage, Mana Loss, and Additional Effects from all previous Sensitivity Rolls will be applied at the same time."
+  }
+ ],
+ "pbC2.numb20": [
+  {
+   "b": "Magic",
+   "q": "A Dangerous Spell that completely numbs the senses. All HP Damage, Mana Loss and Additional Effects from Sensitivity Roll Results will not be applied during its duration. Pleasure, however, will still be gained. Spell will automatically end after 20 Sensitivity Rolls."
+  }
+ ],
+ "pbC2.numbDisabled": [
+  {
+   "b": "Magic",
+   "q": "Be warned; once the Spell ends, the HP Damage, Mana Loss, and Additional Effects from all previous Sensitivity Rolls will be applied at the same time."
+  }
  ]
 }

@@ -215,6 +215,13 @@ function sustainCancel(st, link, why) {
     TABS.forEach(t => {
       const gone = fxList(t).filter(e => e.sus && e.sus.link === s.link);
       t.temps = fxList(t).filter(e => !(e.sus && e.sus.link === s.link));
+      // Don't Feel A Thing, however it ends: what it held back is applied at once
+      gone
+        .filter(e => e.flags && e.flags.numb)
+        .forEach(e => {
+          const r = numbRelease(t, e);
+          if (r) falls.push(tabName(t) + ": " + r);
+        });
       // forcibly undone while it kept them in the air (flags.fallOnLoss: Flight): they fall
       gone
         .filter(e => e.flags && e.flags.fallOnLoss)
@@ -583,7 +590,9 @@ function fxOnHit(part, d) {
   if (st.length) msgs.push(st.map(e => e.name).join(", ") + " ended");
   return [d, msgs.length ? " (" + msgs.join("; ") + ")" : ""];
 }
-// Don't Feel A Thing: hold Sensitivity damage / Mana loss back; release it after 20 Sensitivity Rolls
+// Don't Feel A Thing: hold Sensitivity damage / Mana loss (and the Additional Effects, actions-sens.js) back; the Spell ends after 20
+// Sensitivity Rolls (numbEnd, once that roll's effects are held). However it ends (Canceled, its Trait Disabled, the battle over),
+// everything held is applied at once (numbRelease, from sustainCancel)
 function fxNumb(mana, dmg) {
   const e = fxFlag(ST, "numb");
   if (!e) return "";
@@ -591,15 +600,7 @@ function fxNumb(mana, dmg) {
   e.deferred.hp += dmg;
   e.deferred.mm += mana;
   e.count = (e.count | 0) + 1;
-  if (e.count >= 20) {
-    const D = e.deferred;
-    ST.cur.mm = Math.max(0, ST.cur.mm - D.mm);
-    ST.hp["Main Body"] = Math.max(0, C.hpOf("Main Body") - D.hp);
-    const by = e.sus && tabOf(e.sus.by);
-    if (by) sustainCancel(by, e.sus.link, "20 Sensitivity Rolls");
-    else removeEffect(ST, e.id);
-    return "Don’t Feel A Thing ended: −" + D.mm + " Mana, −" + D.hp + " HP applied at once";
-  }
+  if (e.count >= 20) return "numbed (20/20)";
   e.note =
     "Sensitivity results give PP only (" +
     e.count +
@@ -609,6 +610,45 @@ function fxNumb(mana, dmg) {
     e.deferred.hp +
     " HP)";
   return "numbed (" + e.count + "/20)";
+}
+
+function numbRelease(t, e) {
+  if (!e || e.released || !t.hp) return "";
+  e.released = 1;
+  const D = e.deferred || {},
+    c = computeFor(t),
+    mp = c.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head";
+  t.cur.mm = Math.max(0, (t.cur.mm | 0) - (D.mm | 0));
+  t.hp[mp] = Math.max(0, c.hpOf(mp) - (D.hp | 0));
+  const names = [],
+    prev = ST;
+  ST = t; // addStatus / prompt_ act on the active character
+  try {
+    for (const x of D.fx || []) {
+      if (x.temp) t.temps.push(Object.assign({}, x.temp, { id: uid() }));
+      else if (x.s) addStatus(x.s);
+      else if (x.p) prompt_(x.p[0], x.p[1], x.p[2]);
+      names.push(x.temp ? x.temp.name : x.s || x.p[0]);
+    }
+  } finally {
+    ST = prev;
+  }
+  return (
+    "Don’t Feel A Thing ended: −" +
+    (D.mm | 0) +
+    " Mana, −" +
+    (D.hp | 0) +
+    " HP" +
+    (names.length ? ", " + names.join(", ") : "") +
+    " applied at once"
+  );
+}
+function numbEnd(t, e, why) {
+  const by = e.sus && tabOf(e.sus.by);
+  if (by) return sustainCancel(by, e.sus.link, why) ? "Don’t Feel A Thing ended (" + why + ")" : "";
+  const r = numbRelease(t, e);
+  removeEffect(t, e.id);
+  return r;
 }
 
 // ---- effects panel rows (Status & Temporary Effects card)

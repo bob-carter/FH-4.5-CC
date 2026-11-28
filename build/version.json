@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.149.0",
+  "version": "0.7.150.0",
   "changelog": [
+    {
+      "v": "0.7.150.0",
+      "date": "2026-11-28",
+      "notes": [
+        "Partial build-out 11 (Phase 3, C2 part 1: Disabled entries, and Sustained Spells ending when their Trait is Disabled; Don’t Feel A Thing)",
+        "Disabled Traits and Characteristics now stop their rules as well as leaving the sheet’s numbers: Airhead, an effect that Disables Traits (EMP Ray), Henshin untransformed, Undead / Avatar at 0 Main Body HP, the Mech Suit in Compact Mode and a lost Artifact of Power Disable All Traits; Weakness (and Apparition) the Physical Traits; Magic Null their own Magic Traits; Profane’s Body Shame / Soul Suppression the Body / Soul Characteristics",
+        "Sustained Spells: a Sustained Spell is Canceled when the Trait itself is Disabled (an Enhanced Armory Item’s Trait too), and its 2-Turn wait starts",
+        "Don’t Feel A Thing: the Additional Effects of Sensitivity Roll Results (their penalties, Ahegao, Mindbreak, the follow-up rolls) are held back with the HP Damage and Mana Loss; however the Spell ends (20 Sensitivity Rolls, Canceled, its Trait Disabled, an Orgasm), everything held is applied at once. The 20th roll’s results are held and applied with the rest"
+      ]
+    },
     {
       "v": "0.7.149.0",
       "date": "2026-11-28",

@@ -76,7 +76,8 @@ REG("Artifact of Power", {
         if (!st.artAway.length) delete st.artAway;
       }
       if (!artifactLost(st)) return;
-      if (isMG(st) && isTransformed(st)) formSwitch(st, "base", "Artifact of Power lost");
+      // the raw rule: Magical Girl Transformation (Idios Kosmos) is itself Disabled while the Artifact is lost (C2)
+      if (regRuleRaw(st, "magicalGirl") && isTransformed(st)) formSwitch(st, "base", "Artifact of Power lost");
       if (mechFull(st)) {
         mechRec(st).tier = 0;
         mechSync(st, mechRec(st));

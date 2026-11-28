@@ -1942,8 +1942,8 @@
   ],
   [
    "Enhanced Armory",
-   "Traits granted by the Item, with their own copy for the rules that read the chosen option (an item's Elemental Resistance / Immunity / Absorption); its Sustained Spells Canceled when the Item is Dropped or reaches 0 ID, or Mana runs short.",
-   "Its Sustained Spells Canceled when the Trait is Disabled (Disabled entries, C2); Traits with prerequisites: when the Item or the Character fulfils them, Item Traits not fulfilling Character Creation's, Fling still needing Push & Pull, not for Armory Creation / White Armory Items."
+   "Traits granted by the Item, with their own copy for the rules that read the chosen option (an item's Elemental Resistance / Immunity / Absorption); its Sustained Spells Canceled when the Item is Dropped or reaches 0 ID, Mana runs short, or the Trait is Disabled.",
+   "Traits with prerequisites: when the Item or the Character fulfils them, Item Traits not fulfilling Character Creation's, Fling still needing Push & Pull, not for Armory Creation / White Armory Items."
   ],
   [
    "Stillness",
@@ -2009,11 +2009,6 @@
    "Immoveable",
    "Evasion and Physical actions Disabled; no moving; Direct Damage nullified; Grounded (the flight / jump entries Disabled); Overwhelming Force overridden without being Cancelled.",
    "Its Requires line (Overwhelming Force / Target Must Have Lead Weight) isn’t checked."
-  ],
-  [
-   "Sustained Spells",
-   "Upkeep, and Cancelling on low Mana, a Body Part at 0 HP, Orgasm / Forced Ejaculation and Status Effects.",
-   "Cancelling when the Trait itself is Disabled."
   ],
   [
    "Tsukumogami",
@@ -2104,11 +2099,6 @@
    "Vulnerable (Status Effect)",
    "The Status Effect and its sources.",
    "Its effect: no defending against Lewd or Violate Rolls (except Chastity Barrier)."
-  ],
-  [
-   "Disabled Traits and Characteristics",
-   "Disabled entries leave the sheet's numbers (Weakness: Physical Traits and Base Physical Damage; Profane: Soul Suppression and Body Shame).",
-   "Their rules (registry hooks) keep working while disabled (also under Airhead)."
   ],
   [
    "Item repair",
@@ -2299,11 +2289,6 @@
    "Love Bomb",
    "Its Spell Damage (PP ÷ the tier divisor + SD).",
    "No Pure Elemental Status Effects when Imbued and a Guaranteed Corrupted Elemental Status Effect."
-  ],
-  [
-   "Don’t Feel A Thing",
-   "Sensitivity HP Damage and Mana Loss held back, Pleasure still gained, all applied at once after 20 Sensitivity Rolls.",
-   "The held damage applied when it ends any other way; Additional Effects held back too."
   ],
   [
    "Relentless",

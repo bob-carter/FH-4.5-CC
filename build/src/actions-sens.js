@@ -67,7 +67,16 @@ function sensRollRaw(extra, label) {
     ppNotes.push("Main Body 0 HP: PP gained ×2");
   }
   const sexX = C.flags.sexX || 1;
-  const ignore = superActive() || !!fxFlag(ST, "numb");
+  const numbE = fxFlag(ST, "numb");
+  const ignore = superActive() || !!numbE;
+  // Don't Feel A Thing: the Additional Effects are held back with the damage, applied when the Spell ends (effects.js numbRelease)
+  const hold = numbE && !superActive() ? numbE : null;
+  const holdFx = x => {
+    hold.deferred = hold.deferred || { hp: 0, mm: 0 };
+    (hold.deferred.fx = hold.deferred.fx || []).push(x);
+  };
+  const addS = n => (hold ? holdFx({ s: n }) : addStatus(n)),
+    promptS = (a, b, c) => (hold ? holdFx({ p: [a, b, c] }) : prompt_(a, b, c));
   const genit = ST.id.genitals;
   let row,
     chart = "General",
@@ -188,8 +197,11 @@ function sensRollRaw(extra, label) {
     mods = bcPenalty(mods, total);
     if (lewdHeal && mods)
       mods = Object.fromEntries(Object.entries(mods).map(([k, v]) => [k, typeof v === "number" && v < 0 ? -v : v])); // Lewd Healing: subtractive modifiers become additive
-    if (mods && auto("sensTemp") && !ignore)
-      ST.temps.push(Object.assign({ id: uid(), name, src: "Sensitivity " + total, mods, fromSens: 1 }, o));
+    if (mods && auto("sensTemp") && (!ignore || hold)) {
+      const x = Object.assign({ id: uid(), name, src: "Sensitivity " + total, mods, fromSens: 1 }, o);
+      if (hold) holdFx({ temp: x });
+      else ST.temps.push(x);
+    }
   };
   const name = row[1];
   consumeNext(["SEN"].concat(Object.values(SENKEY)));
@@ -207,19 +219,19 @@ function sensRollRaw(extra, label) {
     if (total >= 41 && total <= 45) T(name, { SEN: 10 }, { next: true });
     if (total >= 46) T(name, { SEN: 15 }, { next: true });
   }
-  if (chart === "Pussy" && !ignore && !bcWombHold(name, total)) {
+  if (chart === "Pussy" && (!ignore || hold) && !bcWombHold(name, total)) {
     if (name === "Intense Orgasm") T(name, { C5: -5 }, { turns: 1 });
     if (name === "Full Body Orgasm") T(name, { C5: -15 }, { turns: 1 });
-    if (name === "Ahegao") addStatus("Ahegao");
-    if (name === "Mindbreak") addStatus("Mindbreak");
+    if (name === "Ahegao") addS("Ahegao");
+    if (name === "Mindbreak") addS("Mindbreak");
     if (name === "Orgasm")
-      prompt_("Orgasm", "Roll another Sensitivity dice.", [{ label: "Roll follow-up", fn: "sensAgain", cls: "alt" }]);
+      promptS("Orgasm", "Roll another Sensitivity dice.", [{ label: "Roll follow-up", fn: "sensAgain", cls: "alt" }]);
     if (name === "Multiple Orgasms")
-      prompt_("Multiple Orgasms", "Roll three Sensitivity dice with a −10 modifier.", [
+      promptS("Multiple Orgasms", "Roll three Sensitivity dice with a −10 modifier.", [
         { label: "Roll 3 × (−10)", fn: "sensThree", cls: "alt" }
       ]);
     if (name === "Squirting Orgasm")
-      prompt_("Squirting Orgasm", "Roll a d50: the number is extra Mana lost.", [
+      promptS("Squirting Orgasm", "Roll a d50: the number is extra Mana lost.", [
         { label: "Roll d50 Mana loss", fn: "squirt", cls: "alt" }
       ]);
     if (/Convulsions|Contraction/.test(name)) effect += " (note for the opponent)";
@@ -251,6 +263,9 @@ function sensRollRaw(extra, label) {
         { label: "No", fn: "ejacNo", arg: -1 }
       ]
     );
+  // Don't Feel A Thing: its 20th Sensitivity Roll ends it, that roll's results held with the rest
+  if (hold && (hold.count | 0) >= 20 && fxList(ST).includes(hold))
+    applied.push(numbEnd(ST, hold, "20 Sensitivity Rolls"));
   if (total >= 56 && chart !== "Cock") {
     ST.orgasms++;
     if (ct) ST.cur.orgBattle = 1;
