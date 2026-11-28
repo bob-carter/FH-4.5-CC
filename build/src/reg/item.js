@@ -322,13 +322,16 @@ REG("Something of Note", {
   // clothing piece (sonSync); Scavenge hands out found things as one
   item: { mode: 1, found: "other" },
   // Scavenger's Dubious Consumable (o.dubious, scavenge): Stuff your Mouth for 1 AP; the rolled effect (dubApply) lasts its d5
-  // turns, and then the Consumable is permanently gone. Force-feeding an opponent with a Violate Roll is by hand
+  // turns, and then the Consumable is permanently gone. Opponents can be force fed with a Violate Roll (forceSend)
+  itemUI: (st, o, i) => (o.dubious ? targetPick(st, o, i, "Feed", "Violate", true) : ""),
   use: {
     avail: o => !!o.dubious,
     cost: { AP: 1 },
     consume: true,
     run(st, o) {
-      const D = o.dubious;
+      const D = o.dubious,
+        t = useTarget(st, o);
+      if (isFoe(st, t)) return forceSend(st, t, { k: "dub", D }, "Force-feed " + itemName(o), false);
       return (
         "eaten: effect " +
         D.e +

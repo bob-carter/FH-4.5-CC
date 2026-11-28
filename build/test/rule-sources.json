@@ -39383,5 +39383,87 @@
    "b": "Items",
    "q": "Combat Spells will be Stored with what Spell Mode they were Cast with and its Damage will be based on the Caster who originally Stored the Spell."
   }
+ ],
+ "pbC3.feedCons": [
+  {
+   "b": "Items",
+   "q": "Opponents can be force fed with a Violate Roll. A Successful Violate Roll can be Challenged with an Oral Struggle Roll as a last ditch effort to prevent having something unwanted jammed down their throat."
+  }
+ ],
+ "pbC3.feedStruggle": [
+  {
+   "b": "Items",
+   "q": "Opponents can be force fed with a Violate Roll. A Successful Violate Roll can be Challenged with an Oral Struggle Roll as a last ditch effort to prevent having something unwanted jammed down their throat."
+  }
+ ],
+ "pbC3.feedPill": [
+  {
+   "b": "Items",
+   "q": "Opponents can be force fed with a Violate Roll. A Successful Violate Roll can be Challenged with an Oral Struggle Roll as a last ditch effort to prevent being drugged."
+  },
+  {
+   "b": "Items",
+   "q": "An Opponent can be forcibly injected with an Attack Roll."
+  }
+ ],
+ "pbC3.injLimb": [
+  {
+   "b": "Items",
+   "q": "Great for emergencies and when you need that hit right now. As long as they have a Limb not Covered by an Armor Piece, it can be administered. Both Benefits and Side Effects are received on the Same Turn the Injectable is administered. They last for 3 Turns."
+  }
+ ],
+ "pbC3.feedDub": [
+  {
+   "b": "Physical",
+   "q": "This Dubious Consumable might be safe to eat. Stuff your Mouth for 1 AP. Opponents can be force fed with a Violate Roll. A Successful Violate Roll can be Challenged with an Oral Struggle Roll as a last ditch effort to prevent having something unwanted jammed down their throat."
+  }
+ ],
+ "pbC3.povidone": [
+  {
+   "b": "Items",
+   "q": "Comes in individual, conveniently wrapped packaging. Reduces Bleed Damage to a Body Part down to 2."
+  }
+ ],
+ "pbC3.oilTurns": [
+  {
+   "b": "Items",
+   "q": "Special Removal Condition: Cleanse / Purify / 10 Turns Has Passed Since Applied"
+  }
+ ],
+ "pbC3.oilCleanse": [
+  {
+   "b": "Items",
+   "q": "Special Removal Condition: Cleanse / Purify / 10 Turns Has Passed Since Applied"
+  }
+ ],
+ "pbC3.apoPhys": [
+  {
+   "b": "Base",
+   "q": "- True Shapeshifter … - Apothecary"
+  }
+ ],
+ "pbC3.revive": [
+  {
+   "b": "Base",
+   "q": "- Heal … - Revive"
+  }
+ ],
+ "pbC3.lewdHeal": [
+  {
+   "b": "Base",
+   "q": "- Soothing Aura … - Lewd Healing"
+  }
+ ],
+ "pbC3.funnel": [
+  {
+   "r": "Funnel Gag: Oral Struggle Rolls Disabled against being force fed Liquid Consumables and Concoctions (its line also holds taking Semen, Milk and Aphrodisiac Fluid orally through the funnel, still a gap)",
+   "d": "2026-11-28"
+  }
+ ],
+ "pbC3.feedApo": [
+  {
+   "r": "Apothecary: a Concoction forcibly poured down the throat of an Opponent with a Violate Roll, Challenged with an Oral Struggle Roll (its line also holds Vials being Equipped, still a gap)",
+   "d": "2026-11-28"
+  }
  ]
 }

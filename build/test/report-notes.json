@@ -1512,8 +1512,8 @@
   ],
   [
    "Funnel Gag",
-   "Blocks Oral Penetration and solid Consumables.",
-   "Forced feeding of liquids, Semen and Milk through the funnel."
+   "Blocks Oral Penetration and solid Consumables; no Oral Struggle Roll against being force fed Liquid Consumables and Concoctions.",
+   "Taking Semen, Milk and Aphrodisiac Fluid orally through the funnel."
   ],
   [
    "Payload Vibrator",
@@ -1522,18 +1522,13 @@
   ],
   [
    "Consumable Connoisseur",
-   "Uses and AP by type and weight; HP / Mana / PP, a Status Effect, and the Lingering stat / roll effects (the last one sets the duration of all); gags block it; fed to a willing ally.",
-   "Lasting (Characteristic) effects, force-feeding an Opponent with Violate, Toxin and Elemental effects, Item Proficiency's AP change; the Lingering Effects beyond Stats and Rolls (Elemental, Sustained Spell, Tainted, Status Effect and Toxin immunity)."
+   "Uses and AP by type and weight; HP / Mana / PP, a Status Effect, and the Lingering stat / roll effects (the last one sets the duration of all); gags block it; fed to a willing ally; force-fed to a Near Opponent with a Violate Roll (Oral Struggle can Challenge it).",
+   "Lasting (Characteristic) effects, Toxin and Elemental effects, Item Proficiency's AP change; the Lingering Effects beyond Stats and Rolls (Elemental, Sustained Spell, Tainted, Status Effect and Toxin immunity)."
   ],
   [
    "Pills & Injectables",
-   "Pill (from next turn, 5 turns, then side effects 5 turns) or Injectable (both now, 3 turns); the effects that are modifiers, flags or Status Effects; Overdosed after Max Total HP ÷ 40 doses and the defeat on another dose; rests reset the count.",
-   "Effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects, +1 AP), Ivermectin's Parasitization, force-feeding / injecting an Opponent; Acetaminophen's Zero HP penalties negated (by hand); Injectables needing a Limb not Covered by an Armor Piece, and forcing one with an Attack Roll."
-  ],
-  [
-   "Povidone-Iodine Wipe",
-   "Use (1 AP, 1 use) on themself or an ally with Bleed.",
-   "Setting the Bleed damage to 2 (Bleed is tracked by hand)."
+   "Pill (from next turn, 5 turns, then side effects 5 turns) or Injectable (both now, 3 turns); the effects that are modifiers, flags or Status Effects; Overdosed after Max Total HP ÷ 40 doses and the defeat on another dose; rests reset the count; force-feeding an Opponent a Pill (Violate) or injecting one (Attack); Injectables need a Limb not Covered by an Armor Piece.",
+   "Effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects, +1 AP), Ivermectin's Parasitization; Acetaminophen's Zero HP penalties negated (by hand)."
   ],
   [
    "Explosive Crash",
@@ -1637,8 +1632,8 @@
   ],
   [
    "Scavenger",
-   "Scavenge rolls each find (its Weight and OD too) and hands it out as an item; a Dubious Consumable is eaten for 1 AP and its Full Effect Table Effect applied for its d5 turns (HP, Mana, PP, stats, Rolls, Status Effects); Junk's Category is rolled, with 1 OD, Held, and Unnecessarily Big, Horribly Smelly, Cursed and Jagged applied.",
-   "Force-feeding an opponent with a Violate Roll; the Dubious Consumable's Elementals (24 ~ 37), Chastity Barrier Roll (21) and Damage Negation (23); Junk: Viscous; the Dubious Shield (Something Sturdy): its d100 Shield Roll, the Limb taking a Quarter of the Damage, breaking past its OD, what it Negates"
+   "Scavenge rolls each find (its Weight and OD too) and hands it out as an item; a Dubious Consumable is eaten for 1 AP (or force-fed to a Near Opponent with a Violate Roll) and its Full Effect Table Effect applied for its d5 turns (HP, Mana, PP, stats, Rolls, Status Effects); Junk's Category is rolled, with 1 OD, Held, and Unnecessarily Big, Horribly Smelly, Cursed and Jagged applied.",
+   "The Dubious Consumable's Elementals (24 ~ 37), Chastity Barrier Roll (21) and Damage Negation (23); Junk: Viscous; the Dubious Shield (Something Sturdy): its d100 Shield Roll, the Limb taking a Quarter of the Damage, breaking past its OD, what it Negates"
   ],
   [
    "Time Shift",
@@ -1782,8 +1777,8 @@
   ],
   [
    "Apothecary",
-   "Vials, Effects per Concoction, Lingering turns and Lasting Rests (Enemies by Category, Upgrades by hand); drinking or feeding an Ally for 1 AP; the Effect table with Milk ×2.",
-   "The two chosen Effects (fixed once chosen, +1 per Upgrade) aren't tracked; force-feeding an Opponent with a Violate Roll (by hand)."
+   "Vials, Effects per Concoction, Lingering turns and Lasting Rests (Enemies by Category, Upgrades by hand); drinking or feeding an Ally for 1 AP; forcing it down a Near Opponent's throat with a Violate Roll (Oral Struggle can Challenge it); the Effect table with Milk ×2.",
+   "The two chosen Effects (fixed once chosen, +1 per Upgrade) aren't tracked; Vials aren't Equipped items."
   ],
   [
    "Exonerate",
@@ -2151,19 +2146,9 @@
    "A Trait that requires other Traits Automatically granting them, free of the Trait Limit."
   ],
   [
-   "Physical Status Effects (removal)",
-   "Removed by True Shapeshifter, Magic Devour (Prodigious Spellslinger boost), Heal, Slow Heal, Soothing Aura, Refresh, Life Drain, Regeneration, Shake It Off, Milk Drink (Demonic boost).",
-   "Apothecary, Revive and Lewd Healing removing them."
-  ],
-  [
    "Special Status Effects (sources)",
    "Max of 3 Turns; the Reactionary Roll in the bottom 20% (ruling 2026-11-27); Stunted from Fatigue and Breath Play, Vulnerable from Heartthrob and Pheromone Attraction, Heartache from Honeyed Words and Hypnagogic Tone, Weakness from Aphrodisiac Breath / Fluid.",
    "Level Drain’s four; Anima’s four (Google Doc 2026-11-27); D.R.A.I.N’s."
-  ],
-  [
-   "Ointments",
-   "Placed with a Lewd Roll, up to three applications, their effects.",
-   "The Special Removal Condition: Cleanse, Purify or 10 Turns since applied."
   ],
   [
    "Multipartite",

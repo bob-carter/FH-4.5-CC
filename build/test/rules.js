@@ -2816,6 +2816,54 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 13 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C3 part 1): force-feeding, Injectables, Ointments, removing Physical Status Effects
+  { const IT=n=>E.find(e=>e.n===n&&e.b==="Item"); const useIt=(st,o)=>{ h.go(st); useItem(st.items.indexOf(o)); const l=st.log[0]||{}; return (l.title||"")+": "+(l.body||""); };
+    const cons=(A,tier,fx)=>{ const o=h.give(A,IT("Consumable Connoisseur"),{tier}); Object.assign(o,{eq:true,fx:fx||"PP",sign:"+"}); return o; };
+    const funnel=X=>{ X.peApplied=(X.peApplied||[]).concat([{id:uid(),key:IT("Funnel Gag").key,part:"Head",str:0,od:0,odMax:0,stage:0,dis:false}]); };
+    const acc=(X,p)=>{ h.go(X); ENC_ACT.incAccept({dataset:{id:p.id}}); };
+    const physN=t=>t.status.filter(s=>(STATUS[s.name]||{}).t==="Physical").length;
+    rule("pbC3.feedCons","Consumable Connoisseur: Opponents can be force fed with a Violate Roll, Challenged with an Oral Struggle Roll; landed, it takes effect on them (spent on the attempt)",()=>{
+      const [A,X]=pair(); const o=cons(A,3); o.to=TAB_ID(X); X.cur.pp=0; useIt(A,o); const p=(X.incoming||[])[0]||{}; const ch=defenseChain(p,computeFor(X),X,true).flat(); const gone=!A.items.includes(o); acc(X,p);
+      return [["VIO","O",["EVA","BAR","STR"],true,true,50],[p.type,p.zone,p.def,ch.includes("STR"),gone,X.cur.pp]]; });
+    rule("pbC3.feedStruggle","Consumable Connoisseur: a Successful Oral Struggle Roll prevents having something unwanted jammed down their throat (with the Mouth Penetrated too)",()=>{
+      const [A,X]=pair(); const o=cons(A,3); o.to=TAB_ID(X); X.cur.pp=0; X.pen.Oral=2; useIt(A,o); const p=(X.incoming||[])[0]||{}; p.done=["EVA","BAR"]; X.manual={STR:500}; h.go(X); ENC_ACT.incDefend({dataset:{id:p.id,k:"STR"}});
+      return [[0,0],[(X.incoming||[]).length,X.cur.pp]]; });
+    rule("pbC3.funnel","Funnel Gag: Oral Struggle Rolls are Disabled against being force fed Liquid Consumables and Concoctions (a Solid one can't get through)",()=>{
+      const [A,X]=pair(); funnel(X); const liq=cons(A,3); liq.to=TAB_ID(X); useIt(A,liq); const p=(X.incoming||[])[0]||{};
+      const sol=cons(A,0); sol.to=TAB_ID(X); X.incoming=[]; useIt(A,sol);
+      return [[["EVA","BAR"],0,true],[p.def,(X.incoming||[]).length,A.items.includes(sol)]]; });
+    rule("pbC3.feedPill","Pills: Opponents can be force fed with a Violate Roll (Oral Struggle can Challenge it); Injectables: an Opponent can be forcibly injected with an Attack Roll",()=>{
+      const [A,X]=pair(); const r0=computeFor(X).rolls.RES.add|0; const pl=h.give(A,IT("Pills & Injectables"),{tier:3,form:"Pill"}); pl.eq=true; pl.to=TAB_ID(X); useIt(A,pl); const p=(X.incoming||[])[0]||{}; const a=[p.type,(p.def||[]).includes("STR")]; acc(X,p); const d1=X.cur.doses|0, b=!!fxNamed(X,"Caffeine");
+      const inj=h.give(A,IT("Pills & Injectables"),{tier:3,form:"Injectable"}); inj.eq=true; inj.to=TAB_ID(X); useIt(A,inj); const q=(X.incoming||[])[0]||{}; const c=q.type; acc(X,q);
+      return [[["VIO",true],1,true,"ATT",2,50],[a,d1,b,c,X.cur.doses|0,(computeFor(X).rolls.RES.add|0)-r0]]; });
+    const armorAll=X=>["L Upper Arm","L Lower Arm","R Upper Arm","R Lower Arm","L Upper Leg","L Lower Leg","R Upper Leg","R Lower Leg"].forEach(cp=>X.clothes.push({id:uid(),name:"Armor "+cp,layer:"Armor",style:"",w:2,parts:{[cp]:{cd:10,max:10}},eq:true,mods:[]}));
+    rule("pbC3.injLimb","Injectables: As long as they have a Limb not Covered by an Armor Piece, it can be administered",()=>{
+      const [A]=pair(); const inj=h.give(A,IT("Pills & Injectables"),{tier:3,form:"Injectable",qty:3}); inj.eq=true; A.simpleCloth=false; A.clothes=A.clothes||[]; armorAll(A); useIt(A,inj); const a=A.cur.doses|0;
+      A.clothes=A.clothes.filter(c=>c.name!=="Armor L Lower Arm"); useIt(A,inj); return [[0,1],[a,A.cur.doses|0]]; });
+    rule("pbC3.feedApo","Apothecary: forcibly pour a Concoction down the throat of an Opponent with a Violate Roll (Oral Struggle can Challenge it; not through a Funnel Gag)",()=>{
+      const [A,X]=pair(); h.give(A,"Apothecary"); h.go(A); commit(); trk(A).vials=3; X.cur.pp=300; const R=REGS.Apothecary.ability; R.use({t:TAB_ID(X),f0:"PP",s0:"-"}); const p=(X.incoming||[])[0]||{}; const a=[trkGet(A,"vials"),p.type,(p.def||[]).includes("STR")]; acc(X,p); const pp=X.cur.pp;
+      funnel(X); h.go(A); R.use({t:TAB_ID(X),f0:"PP",s0:"-"}); const q=(X.incoming||[])[0]||{};
+      return [[[2,"VIO",true],250,["EVA","BAR"]],[a,pp,q.def]]; });
+    rule("pbC3.feedDub","Something Edible: Opponents can be force fed with a Violate Roll (Oral Struggle can Challenge it); landed, its Effect is theirs",()=>{
+      const [A,X]=pair(); const o=h.give(A,IT("Something of Note"),{eq:true,label:"Dubious Consumable",dubious:{e:6,pos:true,m:1,d:4}}); o.to=TAB_ID(X); useIt(A,o); const p=(X.incoming||[])[0]||{}; const gone=!A.items.includes(o); acc(X,p); const e=fxNamed(X,"Dubious Consumable: BPD");
+      return [["VIO",true,true,4],[p.type,(p.def||[]).includes("STR"),gone,e&&e.turns]]; });
+    rule("pbC3.povidone","Povidone-Iodine Wipe: Reduces Bleed Damage to a Body Part down to 2 (the Body Part picked)",()=>{
+      const [A]=pair(); const ps=computeFor(A).parts.map(x=>x.n).filter(n=>n!=="Main Body").slice(0,2); A.status.push({name:"Bleed",turns:null,part:ps[0],dmg:8},{name:"Bleed",turns:null,part:ps[1],dmg:16});
+      const o=h.give(A,IT("Povidone-Iodine Wipe")); o.eq=true; o.part=ps[0]; useIt(A,o); const b=n=>(A.status.find(s=>s.name==="Bleed"&&s.part===n)||{}).dmg; return [[2,16],[b(ps[0]),b(ps[1])]]; });
+    const oil=(X,n)=>{ const r={id:uid(),key:IT(n).key,part:"Main Body",str:0,od:1,odMax:1,stage:0,dis:false}; X.peApplied=(X.peApplied||[]).concat([r]); peEvent(X,r,"placed"); return r; };
+    rule("pbC3.oilTurns","Ointments: Special Removal Condition: 10 Turns Has Passed Since Applied",()=>{
+      const [A,X]=pair(); const t0=X.cur.turn|0; oil(X,"Brainwash Oil"); const n=[]; X.cur.turn=t0+9; auraTurnStart(X,n); const a=(X.peApplied||[]).length; X.cur.turn=t0+10; auraTurnStart(X,n); return [[1,0],[a,(X.peApplied||[]).length]]; });
+    rule("pbC3.oilCleanse","Ointments: Special Removal Condition: Cleanse / Purify",()=>{
+      const [A,X]=pair(); h.go(A); oil(X,"Sedative Oil"); oil(X,"Aphrodisiac Oil"); REGS.Cleanse.spell(X); const a=(X.peApplied||[]).length; oil(X,"Brainwash Oil"); REGS.Purify.spell(X); return [[0,0],[a,(X.peApplied||[]).length]]; });
+    rule("pbC3.revive","Physical Status Effects: Removed during Battle with Revive",()=>{
+      const [A]=pair(); const B=h.mk("Pal","Heroine","Pussy"); h.near(A,B); const arm=computeFor(B).parts.find(p=>/Arm/.test(p.n)).n; B.hp[arm]=0; B.status.push({name:"Broken",turns:null,part:arm},{name:"Bleed",turns:null,part:arm,dmg:2}); h.go(A); REGS.Revive.spell(B);
+      return [[0,1],[physN(B),B.hp[arm]]]; });
+    rule("pbC3.lewdHeal","Physical Status Effects: Removed during Battle with Lewd Healing (one each time it heals)",()=>{
+      const [A]=pair(); h.go(A); A.hp["Main Body"]=5; A.status.push({name:"Concussed",turns:null}); A.cur.lewdHeal=1; A.manual={SEN:500}; h.go(A); sensAs(A,"P",0,"test"); return [[0,true],[physN(A),computeFor(A).hpOf("Main Body")>5]]; });
+    rule("pbC3.apoPhys","Physical Status Effects: Removed during Battle with Apothecary (a Concoction's removing Effect: Bleed on every Body Part, Broken)",()=>{
+      const [A]=pair(); h.give(A,"Apothecary"); h.go(A); commit(); trk(A).vials=3; const ps=computeFor(A).parts.map(x=>x.n).slice(0,2); ps.forEach(n=>A.status.push({name:"Bleed",turns:null,part:n,dmg:2})); A.status.push({name:"Broken",turns:null,part:ps[1]});
+      REGS.Apothecary.ability.use({t:TAB_ID(A),f0:"status",s0:"-",a0:"Bleed",f1:"status",s1:"-",a1:"Broken"}); return [[0],[physN(A)]]; });
+  }
   // ---- partial build-out 12 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C2 part 2): Stop, Grimoire, Singularity
   { const IT=n=>E.find(e=>e.n===n&&e.b==="Item"); const useIt=(st,o)=>{ h.go(st); useItem(st.items.indexOf(o)); const l=st.log[0]||{}; return (l.title||"")+": "+(l.body||""); };
     const stopUp=(A,n)=>{ h.go(A); A.cur.mm=5000; REGS.Stop.ability.use({n:String(n||1)}); h.go(A); };

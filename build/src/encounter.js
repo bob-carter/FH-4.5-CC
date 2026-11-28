@@ -2392,6 +2392,7 @@ const ENC_ACT = {
       if (
         win &&
         hh &&
+        !p.feed &&
         hh in ST.pen &&
         ((ST.pen[hh] | 0) > 0 || (p.intVio && k === "STR")) &&
         (k === "STR" || k === "BAR")

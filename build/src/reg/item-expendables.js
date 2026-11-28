@@ -1,14 +1,73 @@
 // ======================= EXPENDABLES (Item registry plan, phase 3) =======================
 // Used up by their Use button: `use.cost` / `use.consume` can depend on the copy (o); a copy with several uses keeps
-// `o.left`. A target picker (itemUI) lets them be given to a willing ally; force-feeding an Opponent (Violate / Attack Roll,
-// challenged with an Oral Struggle) is applied by hand.
+// `o.left`. A target picker (itemUI) lets them be given to a willing ally, or forced on a Near Opponent (forceSend).
 const useTarget = (st, o) => (o.to && tabOf(o.to)) || st;
-const targetPick = (st, o, i, label) => {
-  const L = TABS.filter(t => t !== st && isAlly(t, st));
-  return L.length
-    ? `<label class="inline">${esc(label || "On")} ${sel(`items.${i}.to`, [["", "themself"]].concat(L.map(t => [TAB_ID(t), tabName(t)])), o.to || "", 'style="width:auto"')}</label>`
+// force: also the Near Opponents ("Violate": force-fed, "Attack": force-injected); noAlly: no allies (a Dubious Consumable)
+const targetPick = (st, o, i, label, force, noAlly) => {
+  const L = noAlly ? [] : TABS.filter(t => t !== st && isAlly(t, st)),
+    F = force ? TABS.filter(t => t !== st && !isAlly(t, st) && rangeBetween(st, t) === "Near") : [];
+  return L.length || F.length
+    ? `<label class="inline">${esc(label || "On")} ${sel(
+        `items.${i}.to`,
+        [["", "themself"]].concat(
+          L.map(t => [TAB_ID(t), tabName(t)]),
+          F.map(t => [TAB_ID(t), tabName(t) + " (force: " + force + " Roll)"])
+        ),
+        o.to || "",
+        'style="width:auto"'
+      )}</label>`
     : "";
 };
+const isFoe = (st, t) => !!t && t !== st && !isAlly(t, st);
+const itemSnap = o => {
+  const c = JSON.parse(JSON.stringify(o));
+  delete c.to;
+  delete c.left;
+  return c;
+};
+// Force-feeding an Opponent (Consumable Connoisseur, Pills, Apothecary, Scavenger's Dubious Consumable): a Violate Roll at the
+// Mouth, Evaded or Barriered as usual and Challenged with an Oral Struggle Roll ("a last ditch effort"; not against a Liquid
+// through a Funnel Gag); a forced Injectable is an Attack Roll. What is fed is spent on the attempt; landed, it is applied to
+// them (Consumable Connoisseur's spellLand, f: what was fed). liquid: a Liquid Consumable or a Concoction
+function forceSend(st, t, f, label, liquid) {
+  if (rangeBetween(st, t) !== "Near") {
+    note(tabName(t) + " must be Near.");
+    return false;
+  }
+  if (!f.inj) {
+    const g = wornRule(t, "noConsumables") || (!liquid && wornRule(t, "noSolid"));
+    if (g) {
+      note(tabName(t) + " can't be fed it (" + g + ").");
+      return false;
+    }
+  }
+  const k = f.inj ? "ATT" : "VIO",
+    r = rollTotal(st, k),
+    fun = !f.inj && liquid && wornRule(t, "funnel");
+  pushIncoming(
+    t,
+    st,
+    Object.assign(
+      { type: k, label, total: r.total, dmg: 0, landBy: "Consumable Connoisseur", feed: f },
+      f.inj ? {} : { zone: "O", part: "Head", def: fun ? ["EVA", "BAR"] : ["EVA", "BAR", "STR"] }
+    )
+  );
+  return (
+    label +
+    " at " +
+    tabName(t) +
+    ": " +
+    RNAME[k] +
+    " Roll " +
+    r.total +
+    (f.inj ? "" : fun ? " (" + fun + ": no Oral Struggle Roll)" : " (an Oral Struggle Roll can Challenge it)")
+  );
+}
+// Injectables: "As long as they have a Limb not Covered by an Armor Piece"
+const injLimb = t =>
+  computeFor(t)
+    .parts.filter(p => /Arm|Leg/.test(p.n))
+    .some(p => !armorCovers(t, p.n));
 // uses left on this copy; the copy is used up when they run out
 const usesOf = (o, n) => {
   if (o.left == null) o.left = sizeUses(ST, o, n); // Size Matters on a character it doesn't suit
@@ -189,8 +248,19 @@ REG("Consumable Connoisseur", {
       consFxUI(o, i, "") +
       (two ? consFxUI(o, i, "2") : "") +
       chk(`items.${i}.chef`, o.chef, "Made by a Gourmet Chef") +
-      `<span class="muted">${usesOf(o, consTier(o).uses)} use(s) left</span>${targetPick(st, o, i, "Feed")}`
+      `<span class="muted">${usesOf(o, consTier(o).uses)} use(s) left</span>${targetPick(st, o, i, "Feed", "Violate")}`
     );
+  },
+  // a force-feeding (forceSend) that landed: ST is the one fed, A the feeder
+  spellLand(p, A) {
+    const f = p.feed || {},
+      by = A || ST;
+    if (f.k === "cons")
+      return "force-fed: " + consApply(by, f.o, ST) + (f.two ? " · " + consApply(by, consSecond(f.o), ST) : "");
+    if (f.k === "pill") return pillDose(by, f.o, ST, f.inj);
+    if (f.k === "apo") return "a Concoction forced down: " + apoDrink(by, f, ST);
+    if (f.k === "dub") return "force-fed: " + dubApply(ST, f.D);
+    return "";
   },
   use: {
     cost: o => {
@@ -209,6 +279,14 @@ REG("Consumable Connoisseur", {
       const t = useTarget(st, o),
         T = consTier(o);
       usesOf(o, T.uses);
+      if (isFoe(st, t))
+        return forceSend(
+          st,
+          t,
+          { k: "cons", o: itemSnap(o), two: consTwo(st, o) },
+          "Force-feed " + itemName(o),
+          !T.solid
+        );
       const g = wornRule(t, "noConsumables") || (T.solid && wornRule(t, "noSolid"));
       if (g) {
         note(tabName(t) + " can't eat or drink it (" + g + ").");
@@ -302,15 +380,27 @@ REG("Pills & Injectables", {
       ],
       o.form || "Pill",
       'style="width:auto"'
-    )}</label>${targetPick(st, o, i, "Give to")}`,
+    )}</label>${targetPick(st, o, i, "Give to", o.form === "Injectable" ? "Attack" : "Violate")}`,
   use: {
     cost: { AP: 1 },
     consume: 1,
     run(st, o) {
       const t = useTarget(st, o),
         name = (tierOf(BYKEY[o.key], o, 1) || ["?"])[0],
-        P = PILLS[name],
         inj = o.form === "Injectable";
+      if (inj && !injLimb(t)) {
+        note(tabName(t) + " has no Limb that isn't Covered by an Armor Piece: the Injectable can't be administered.");
+        return false;
+      }
+      // forced on an Opponent: Violate (a Pill) or Attack (an Injectable)
+      if (isFoe(st, t))
+        return forceSend(
+          st,
+          t,
+          { k: "pill", o: itemSnap(o), inj },
+          (inj ? "Force-inject " : "Force-feed ") + name,
+          false
+        );
       if (!inj) {
         const g = wornRule(t, "noConsumables") || wornRule(t, "noSolid");
         if (g) {
@@ -318,45 +408,7 @@ REG("Pills & Injectables", {
           return false;
         }
       }
-      if (t.status.some(s => s.name === "Overdosed")) {
-        t.hp["Main Body"] = 0;
-        return name + ": " + tabName(t) + " was Overdosed and is Instantly Defeated (Main Body 0 HP)";
-      }
-      const c = computeFor(t),
-        lim = Math.max(1, fl((c.stats.HP || c.totalHPmax) / 40)); // Max Total HP: the HP stat (the v9 ruling)
-      t.cur.doses = (t.cur.doses | 0) + 1;
-      if (P) {
-        if (inj) {
-          pillPart(t, name, P[0], 3);
-          pillPart(t, name, P[1], 3, false, true);
-        } else {
-          pillPart(t, name, P[0], 5, true);
-          (t.cur.pillQ = t.cur.pillQ || []).push({ name, at: (t.cur.turn | 0) + 6 });
-        }
-      }
-      let x =
-        name +
-        (inj ? " injected" : " swallowed") +
-        (t !== st ? " (" + tabName(t) + ")" : "") +
-        " · dose " +
-        t.cur.doses +
-        " of " +
-        lim;
-      // Item Proficiency (Medical Mending): 5% of the recipient's Max Total HP healed / True Damage to the Main Body
-      {
-        const pf = ipState(st),
-          mh = fl((c.totalHPmax || c.stats.HP) * 0.05);
-        if (mh && pf.pro.has("Medical Mending")) x += " · Medical Mending: " + healPart(t, "Main Body", mh);
-        else if (mh && pf.bad.has("Medical Mending")) {
-          trueHit(t, "Main Body", mh, "Medical Mending (skill issue)");
-          x += " · Medical Mending skill issue: " + mh + " True Damage";
-        }
-      }
-      if (t.cur.doses > lim && !t.status.some(s => s.name === "Overdosed")) {
-        t.status.push({ name: "Overdosed", turns: null });
-        x += " · Overdosed";
-      }
-      return x;
+      return pillDose(st, o, t, inj);
     }
   },
   // a swallowed Pill's Side Effects follow its Benefits; doses and Overdosed reset on a rest
@@ -380,6 +432,52 @@ REG("Pills & Injectables", {
     }
   }
 });
+// one dose of o (a Pill or Injectable) taken by t, given by st
+function pillDose(st, o, t, inj) {
+  const name = (tierOf(BYKEY[o.key], o, 1) || ["?"])[0],
+    P = PILLS[name];
+  {
+    if (t.status.some(s => s.name === "Overdosed")) {
+      t.hp["Main Body"] = 0;
+      return name + ": " + tabName(t) + " was Overdosed and is Instantly Defeated (Main Body 0 HP)";
+    }
+    const c = computeFor(t),
+      lim = Math.max(1, fl((c.stats.HP || c.totalHPmax) / 40)); // Max Total HP: the HP stat (the v9 ruling)
+    t.cur.doses = (t.cur.doses | 0) + 1;
+    if (P) {
+      if (inj) {
+        pillPart(t, name, P[0], 3);
+        pillPart(t, name, P[1], 3, false, true);
+      } else {
+        pillPart(t, name, P[0], 5, true);
+        (t.cur.pillQ = t.cur.pillQ || []).push({ name, at: (t.cur.turn | 0) + 6 });
+      }
+    }
+    let x =
+      name +
+      (inj ? " injected" : " swallowed") +
+      (t !== st ? " (" + tabName(t) + ")" : "") +
+      " · dose " +
+      t.cur.doses +
+      " of " +
+      lim;
+    // Item Proficiency (Medical Mending): 5% of the recipient's Max Total HP healed / True Damage to the Main Body
+    {
+      const pf = ipState(st),
+        mh = fl((c.totalHPmax || c.stats.HP) * 0.05);
+      if (mh && pf.pro.has("Medical Mending")) x += " · Medical Mending: " + healPart(t, "Main Body", mh);
+      else if (mh && pf.bad.has("Medical Mending")) {
+        trueHit(t, "Main Body", mh, "Medical Mending (skill issue)");
+        x += " · Medical Mending skill issue: " + mh + " True Damage";
+      }
+    }
+    if (t.cur.doses > lim && !t.status.some(s => s.name === "Overdosed")) {
+      t.status.push({ name: "Overdosed", turns: null });
+      x += " · Overdosed";
+    }
+    return x;
+  }
+}
 
 // ---- Medical supplies (10 = 1 Weight). Dressings are worn; cleansers and treatments are used up.
 const MED = { w: 0.1 };
@@ -1273,13 +1371,24 @@ REG("Povidone-Iodine Wipe", {
     consume: 1,
     run(st, o) {
       const t = useTarget(st, o);
-      const b = t.status.filter(s => s.name === "Bleed").sort((x, y) => (y.dmg | 0) - (x.dmg | 0))[0];
+      const L = t.status.filter(s => s.name === "Bleed"),
+        b = L.find(s => o.part && s.part === o.part) || L.sort((x, y) => (y.dmg | 0) - (x.dmg | 0))[0];
       if (!b) return "no Bleed to clean";
       b.dmg = Math.min(b.dmg | 0 || 2, 2);
       return tabName(t) + "'s Bleed" + (b.part ? " on " + b.part : "") + " reduced to 2 damage";
     }
   },
-  itemUI: (st, o, i) => targetPick(st, o, i)
+  // "Reduces Bleed Damage to a Body Part down to 2": the Bleeding part picked (default: the heaviest)
+  itemUI: (st, o, i) => {
+    const t = useTarget(st, o),
+      B = t.status.filter(s => s.name === "Bleed" && s.part);
+    return (
+      targetPick(st, o, i) +
+      (B.length
+        ? `<label class="inline">Part ${sel(`items.${i}.part`, [["", "the heaviest"]].concat(B.map(s => [s.part, s.part + " (" + (s.dmg | 0 || 2) + ")"])), o.part || "", 'style="width:auto"')}</label>`
+        : "")
+    );
+  }
 });
 REG("Saline Solution Spray", {
   item: MED,

@@ -338,7 +338,17 @@ REG("Revive", {
     });
     const pp = n && t.id.type === "Heroine" && (t.cur.pp | 0) > 500;
     if (pp) t.cur.pp = 500;
-    return tabName(t) + " revived (" + n + " parts at 1 HP" + (pp ? ", PP 500" : "") + ")";
+    const ps = t.status.filter(s => (STATUS[s.name] || {}).t === "Physical");
+    t.status = t.status.filter(s => !ps.includes(s));
+    return (
+      tabName(t) +
+      " revived (" +
+      n +
+      " parts at 1 HP" +
+      (pp ? ", PP 500" : "") +
+      ")" +
+      (ps.length ? " · " + [...new Set(ps.map(s => s.name))].join(", ") + " removed" : "")
+    );
   }
 });
 REG("Rewind", {

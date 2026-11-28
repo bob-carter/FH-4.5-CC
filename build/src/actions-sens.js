@@ -129,6 +129,10 @@ function sensRollRaw(extra, label) {
     ST.hp[mp] = Math.min(C.maxOf(mp), C.hpOf(mp) + hx);
     ST.cur.mm = Math.min(C.stats.MM, ST.cur.mm + mx);
     healTxt = "Lewd Healing: +" + hx + " HP, +" + mx + " Mana instead of damage (×10)";
+    {
+      const i = ST.status.findIndex(x => (STATUS[x.name] || {}).t === "Physical");
+      if (i >= 0) healTxt += ", " + ST.status.splice(i, 1)[0].name + " removed";
+    }
     dmg = 0;
     manaLoss = 0;
   }

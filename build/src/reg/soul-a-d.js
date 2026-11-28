@@ -198,10 +198,6 @@ REG("Apothecary", {
     use: i => {
       const t = tabOf(i.t) || ST,
         o = recOf(ST, "Apothecary") || {};
-      if (!isAlly(t, ST) && t !== ST)
-        note(
-          "Forcing it down an opponent's throat needs a Violate Roll (they may Struggle): roll it, then use this when it lands."
-        );
       const L = [];
       for (let j = 0; j < apoN(ST, 2, o.mixUp); j++)
         if (i["f" + j]) {
@@ -220,11 +216,17 @@ REG("Apothecary", {
         note("Milk in a Concoction needs 25 MJ.");
         return false;
       }
-      if (milk) mjSpend(ST, 25);
-      trkAdd(ST, "vials", -1);
       const lt = apoN(ST, 1, o.turnUp),
         lr = apoN(ST, 1, o.restUp),
         x = milk ? 2 : 1;
+      // "forcibly pour it down the throat of an Opponent with a Violate Roll" (Oral Struggle can Challenge it)
+      const fx = isFoe(ST, t)
+        ? forceSend(ST, t, { k: "apo", L, lt, lr, x, milk }, "Force-feed a Concoction", true)
+        : null;
+      if (fx === false) return false;
+      if (milk) mjSpend(ST, 25);
+      trkAdd(ST, "vials", -1);
+      if (fx) return fx + " (" + trkGet(ST, "vials") + " Vials left)";
       return (
         tabName(t) +
         " drinks a Concoction" +
@@ -242,6 +244,14 @@ REG("Apothecary", {
     }
   }
 });
+// a Concoction (f: its effects L, Lingering turns lt, Lasting rests lr, ×x with Milk) drunk by t, made by by
+function apoDrink(by, f, t) {
+  return (
+    f.L.filter(c => c.fx !== "milk")
+      .map(c => apoApply(by, Object.assign({ x: f.x }, c), t, f.lt, f.lr))
+      .join(" · ") + (f.milk ? milkContact(t, by, true) : "")
+  );
+}
 // Apparition: no Body (data: Body Characteristics, Physical Traits, Mana, BPD, WC off); purely Physical actions (Attack, Grapple,
 // Lewd, Violate without an Elemental imbue) pass through them both ways until they are Made Physical (its toggle); the
 // immunities below; "Can only Cast Anima Imbued Spells"; "Cannot carry Any Items except Soul Fragments or Apparition Tsukumogami";

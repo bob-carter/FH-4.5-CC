@@ -542,7 +542,12 @@ REG("Cleanse", {
     const n = t.temps.length;
     t.temps = t.temps.filter(x => !SANIT_TEMP(x));
     return (
-      tabName(t) + ": " + (st ? st.name + " removed, " : "") + (n - t.temps.length) + " temporary penalties removed"
+      tabName(t) +
+      ": " +
+      (st ? st.name + " removed, " : "") +
+      (n - t.temps.length) +
+      " temporary penalties removed" +
+      oilsOff(t)
     );
   }
 });

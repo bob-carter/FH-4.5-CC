@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.151.0",
+  "version": "0.7.152.0",
   "changelog": [
+    {
+      "v": "0.7.152.0",
+      "date": "2026-11-28",
+      "notes": [
+        "Partial build-out 13 (Phase 3, C3 part 1: force-feeding, Injectables, Ointments, removing Physical Status Effects)",
+        "Force-feeding: a Consumable, a Pill, an Apothecary Concoction or a Dubious Consumable can be given to a Near Opponent (its “Feed” / “Give to” picker, or “who drinks”). It is a Violate Roll at their Mouth: they can Evade it or Barrier it as usual, and Challenge it with an Oral Struggle Roll as a last ditch effort. Landed, it takes effect on them; what was fed is spent on the attempt. A Gag that stops eating or drinking stops it too.",
+        "Funnel Gag: Oral Struggle Rolls are Disabled against being force fed Liquid Consumables and Concoctions.",
+        "Injectables: an Opponent can be forcibly injected with an Attack Roll; an Injectable needs a Limb not Covered by an Armor Piece (for anyone).",
+        "Povidone-Iodine Wipe: pick the Bleeding Body Part to reduce to 2 (the heaviest Bleed by default).",
+        "Ointments (Aphrodisiac, Sedative and Brainwash Oil) are removed by Cleanse or Purify, and wear off 10 Turns after they were applied.",
+        "Revive removes the revived Character’s Physical Status Effects; Lewd Healing removes one each time it heals."
+      ]
+    },
     {
       "v": "0.7.151.0",
       "date": "2026-11-28",

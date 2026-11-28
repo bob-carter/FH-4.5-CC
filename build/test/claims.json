@@ -3364,10 +3364,6 @@
    "s": "built",
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
   },
-  "Base|Physical Status Effects|- Apothecary": {
-   "s": "gap",
-   "why": "Apothecary removing Physical Status Effects during Battle (claim check v49)"
-  },
   "Base|Physical Status Effects|- Magic Devour": {
    "s": "built",
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
@@ -3375,10 +3371,6 @@
   "Base|Physical Status Effects|- Heal": {
    "s": "built",
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
-  },
-  "Base|Physical Status Effects|- Revive": {
-   "s": "gap",
-   "why": "Revive removing Physical Status Effects (claim check v49)"
   },
   "Base|Physical Status Effects|- Auto-Revive": {
    "s": "built",
@@ -3391,10 +3383,6 @@
   "Base|Physical Status Effects|- Soothing Aura": {
    "s": "built",
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
-  },
-  "Base|Physical Status Effects|- Lewd Healing": {
-   "s": "gap",
-   "why": "Lewd Healing removing Physical Status Effects (claim check v49)"
   },
   "Base|Physical Status Effects|- Refresh": {
    "s": "built",
@@ -4822,10 +4810,6 @@
    "s": "built",
    "where": "entry Consumable Connoisseur (its data / registry record)"
   },
-  "Items|Consumable Connoisseur|Opponents can be force fed with a Violate Roll. A Successful Violate Roll can be Challenged with an ": {
-   "s": "gap",
-   "why": "Consumable Connoisseur: force-feeding an Opponent with Violate; Lasting (Characteristic) effects (the partial table)"
-  },
   "Items|Solid|Lasts longer, but requires 2 AP to Eat or Feed a Character.": {
    "s": "built",
    "where": "entry Consumable Connoisseur (its data / registry record)"
@@ -4884,7 +4868,7 @@
   },
   "Items|Only One Effect Per Consumable|Lasting Effects The Turn Duration of the last Consumable will only replace the previous one if they ": {
    "s": "gap",
-   "why": "Consumable Connoisseur: force-feeding an Opponent with Violate; Lasting (Characteristic) effects (the partial table)"
+   "why": "Consumable Connoisseur: Lasting (Characteristic) effects (the partial table)"
   },
   "Items|Explosive Crash|Active | Weight: Varies | OD: 1/1 | Held": {
    "s": "built",
@@ -4990,18 +4974,6 @@
    "s": "built",
    "where": "entry Pills & Injectables (its data / registry record)"
   },
-  "Items|Pills|Opponents can be force fed with a Violate Roll. A Successful Violate Roll can be Challenged with an ": {
-   "s": "gap",
-   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
-  },
-  "Items|Injectables|Great for emergencies and when you need that hit right now. As long as they have a Limb not Covered ": {
-   "s": "gap",
-   "why": "Injectables need a Limb not Covered by an Armor Piece (and an Opponent forcibly injected with an Attack Roll) (claim check v50)"
-  },
-  "Items|Injectables|An Opponent can be forcibly injected with an Attack Roll.": {
-   "s": "gap",
-   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
-  },
   "Items|Limitations & Overdosed|Taking more of the Same Pill or Injectable while it is in effect will restart its Turn Duration. Mul": {
    "s": "built",
    "where": "entry Pills & Injectables (its data / registry record)"
@@ -5016,11 +4988,11 @@
   },
   "Items|Effect Chart|Ashwagandha | Double MR. | Casting Spells will inflict 5 True Damage to the Main Body.": {
    "s": "gap",
-   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
+   "why": "Pills & Injectables: effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Effect Chart|Aspirin | Gives Immunity to Hemokinesis. | -10 Offensive & Reactionary Rolls.": {
    "s": "gap",
-   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
+   "why": "Pills & Injectables: effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Effect Chart|Caffeine | +50 Resistance & Struggle. | All Actions Cost an Extra +1 AP.": {
    "s": "built",
@@ -5028,11 +5000,11 @@
   },
   "Items|Effect Chart|Epimedium | Double All PP Gained. | Making Lewd or Violate Rolls will inflict 5 True Damage to the M": {
    "s": "gap",
-   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
+   "why": "Pills & Injectables: effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Effect Chart|Ferrous Sulfate | Double All HP Recovered. | Changing Position will inflict 5 True Damage to the Mai": {
    "s": "gap",
-   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
+   "why": "Pills & Injectables: effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Effect Chart|Gabapentin | Prevents and Removes Paralyzed. | Cannot Roll against Ahegao.": {
    "s": "built",
@@ -5040,7 +5012,7 @@
   },
   "Items|Effect Chart|Haloperidol | Gives Immunity to Hallucikinesis. | Double Damage from Actions Imbued with Elementals.": {
    "s": "gap",
-   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
+   "why": "Pills & Injectables: effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Effect Chart|Ivermectin | Prevents and Removes Parasitization. | Inflicted with Weakness. Cannot be Removed until": {
    "s": "gap",
@@ -5093,10 +5065,6 @@
   "Items|Povidone-Iodine Wipe|Active | OD: 1/1 | Held | Cost: 1 AP | Number of Uses: 1": {
    "s": "built",
    "where": "Povidone-Iodine Wipe: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
-  "Items|Povidone-Iodine Wipe|Comes in individual, conveniently wrapped packaging. Reduces Bleed Damage to a Body Part down to 2.": {
-   "s": "gap",
-   "why": "Povidone-Iodine Wipe: setting the Bleed damage to 2 (Bleed is tracked by hand) (the partial table)"
   },
   "Items|Saline Solution Spray|Active | OD: 1/1 | Held | Cost: 1 AP | Number of Uses: 5": {
    "s": "built",
@@ -15336,7 +15304,7 @@
   },
   "Items|Funnel Gag|Gulp it down. This interesting Gag has a Funnel attached to the mouthpiece to make the Wearer swallo": {
    "s": "gap",
-   "why": "Funnel Gag: forced feeding of liquids, Semen and Milk through the funnel (the partial table)"
+   "why": "Funnel Gag: taking Semen, Milk and Aphrodisiac Fluid orally through the funnel (Oral Struggle Rolls Disabled against force fed Liquids is built: v0.7.152.0)"
   },
   "Items|Funnel Gag|Prevents Oral Penetration and using Solid Consumables.": {
    "s": "built",
@@ -18728,10 +18696,6 @@
   "Items|Vibrators|All Vibrators can be Toggled On or Off for 1 AP. They must be Toggled On to use their Effect.": {
    "s": "built",
    "where": "Vibrators: toggled for 1 AP; Max Penetration Special forces a Sensitivity Roll every turn (reg/item.js)"
-  },
-  "Items|Ointments|Special Removal Condition: Cleanse / Purify / 10 Turns Has Passed Since Applied": {
-   "s": "gap",
-   "why": "Ointments' Special Removal Condition: Cleanse / Purify / 10 Turns since applied (claim check v49)"
   },
   "Items|Restraints|Important Note: Characters will still be capable of Physically Changing Position if the Restraint is": {
    "s": "built",
@@ -29906,7 +29870,7 @@
   },
   "Soul|How Concoctions Are Used|To use a Concoction, it must be Equipped and the Character must spend 1 AP. Characters can feed Alli": {
    "s": "gap",
-   "why": "Apothecary: drinking (1 AP) and feeding an Ally are built; forcing it down an Opponent's throat with a Violate Roll (and its Oral Struggle challenge) is by hand; Vials aren't Equipped items (claim check v29)"
+   "why": "Apothecary: Vials aren't Equipped items (drinking for 1 AP, feeding an Ally, and forcing one down an Opponent's throat with a Violate Roll and its Oral Struggle challenge are built: v0.7.152.0)"
   },
   "Soul|How Concoctions Are Used|There are Four Ways a Concoction can be applied:": {
    "s": "built",
@@ -42656,10 +42620,6 @@
   "Physical|Something Sturdy|- Toxicology": {
    "s": "gap",
    "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
-  },
-  "Physical|Something Edible|This Dubious Consumable might be safe to eat. Stuff your Mouth for 1 AP. Opponents can be force fed ": {
-   "s": "gap",
-   "why": "Scavenger: force-feeding an opponent with a Violate Roll (and their Oral Struggle Roll) is left to the player; eating it for 1 AP is built (claim check v6, 2026-11-24)"
   },
   "Physical|Something Edible|Roll a 60 Sided Dice to Determine its Effect and a 2 Sided Dice to see if it gives a Positive or Neg": {
    "s": "built",

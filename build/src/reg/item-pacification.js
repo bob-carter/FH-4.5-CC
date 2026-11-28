@@ -329,7 +329,7 @@ REG("Ball Gag", {
   }
 });
 REG("Dildo Gag", { worn: { noOral: 1, noConsumables: 1 } });
-REG("Funnel Gag", { worn: { noOral: 1, noSolid: 1 } });
+REG("Funnel Gag", { worn: { noOral: 1, noSolid: 1, funnel: 1 } });
 REG("Ring Gag", {
   order: 5,
   worn: { noSolid: 1 },
@@ -721,19 +721,42 @@ REG("Leather Bullwhip", {
   }
 });
 
-// ---- Ointments: placed with a Lewd Roll, up to three applications
+// ---- Ointments: placed with a Lewd Roll, up to three applications. Special Removal Condition: Cleanse / Purify (oilsOff, from
+// their Spells) / 10 Turns Has Passed Since Applied (the wearer's turns, counted from the placing: r.at)
+const OIL_TURNS = 10;
+const isOil = r => (BYKEY[r.key] || {}).s === "Ointments";
+const OIL_APPLIED = {
+  placed(w, r) {
+    r.at = w.cur.turn | 0;
+  },
+  turnStart(w, r, by, notes) {
+    if (r.at == null || (w.cur.turn | 0) - r.at < OIL_TURNS) return;
+    w.peApplied = (w.peApplied || []).filter(x => x !== r);
+    notes.push(BYKEY[r.key].n + " wears off (" + OIL_TURNS + " Turns since it was applied)");
+  }
+};
+// Cleanse / Purify on t: every Ointment on them is removed ("" or " · …")
+function oilsOff(t) {
+  const L = (t.peApplied || []).filter(isOil);
+  if (!L.length) return "";
+  t.peApplied = t.peApplied.filter(r => !L.includes(r));
+  return " · " + L.map(r => BYKEY[r.key].n).join(", ") + " removed";
+}
 REG("Aphrodisiac Oil", {
   order: 5,
   stack: 3,
-  applied: {
-    mods(w, r) {
-      const k = Math.max(1, r.stk | 0);
-      return [["SEN_" + peZone(r), 10 * k, "Aphrodisiac Oil" + (k > 1 ? " ×" + k : "")]];
-    }
-  }
+  applied: Object.assign(
+    {
+      mods(w, r) {
+        const k = Math.max(1, r.stk | 0);
+        return [["SEN_" + peZone(r), 10 * k, "Aphrodisiac Oil" + (k > 1 ? " ×" + k : "")]];
+      }
+    },
+    OIL_APPLIED
+  )
 });
-REG("Brainwash Oil", { stack: 3 });
-REG("Sedative Oil", { stack: 3 });
+REG("Brainwash Oil", { order: 5, stack: 3, applied: OIL_APPLIED });
+REG("Sedative Oil", { order: 5, stack: 3, applied: OIL_APPLIED });
 
 // ---- Anal toys
 REG("Anal Beads", {
