@@ -2816,6 +2816,39 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 9 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C1 part 1): item-granted Traits, Blessings and Curses
+  { const onePB10=(g,t)=>{ fresh(); const A=h.mk("V",t||"Heroine",g||"Pussy"); h.go(A); return A; };
+    const IT10b=n=>E.find(e=>e.n===n&&e.b==="Item");
+    const EI10=el=>IMB_ELEM.indexOf(el);
+    const EK=n=>E.find(e=>e.n===n&&(e.b==="Magic"||e.b==="Physical"||e.b==="BCTrait")).key;
+    // an equipped weapon carrying a modification
+    const gear=(A,mod,eq)=>{ const o=h.give(A,IT10b("Weapon User"),{tier:1}); o.eq=eq!==false; o.mods=[mod]; h.go(A); return o; };
+    const hitPB10=(X,el)=>{ h.go(X); const p={imbue:[el+": Pure"],dmg:40,dmgPot:40,type:"ATT"}; elemTakenApply(p); return p.dmg; };
+    rule("pbC1.itemElem","Elemental Immunity: Items Enhanced with this Trait will always possess Immunity to their Chosen Element (an Enhanced Armory item's Elemental Resistance / Immunity read the item's chosen Elemental)",()=>{
+      const go=(mods,eq)=>{ const X=onePB10(); h.give(X,h.entry("Elemental Resistance"),{tier:EI10("Incendium")}); mods.forEach(m=>gear(X,m,eq)); return hitPB10(X,"Incendium"); };
+      const imm={n:"Enhanced Armory",trait:EK("Elemental Immunity"),traitTier:EI10("Incendium")}, immG={n:"Enhanced Armory",trait:EK("Elemental Immunity"),traitTier:EI10("Glacialis")};
+      const res=(()=>{ const X=onePB10(); gear(X,{n:"Enhanced Armory",trait:EK("Elemental Resistance"),traitTier:EI10("Fulgur")}); return hitPB10(X,"Fulgur"); })();
+      return [[20,0,20,20,20],[go([]),go([imm]),go([imm],false),go([immG]),res]]; });
+    rule("pbC1.eaSustain","Enhanced Armory: for Traits that give the wielder a Sustained Spell, it is Canceled when the Character Drops the Item or the Item has its ID reduced to Zero; when Mana is insufficient and cannot afford the Cost",()=>{
+      const cast=()=>{ const A=onePB10(); ACT.startBattle(); const o=gear(A,{n:"Enhanced Armory",trait:EK("Levitation"),traitTier:0}); const id="ea."+o.id+".0"; A.cur.mm=9999; A.cur.ap=9; A.roll.type="TSPELL:"+id; A.roll.vs=TAB_ID(A); A.roll.spTier="Minor"; doCombatRoll(); h.go(A); return [A,o]; };
+      const left=A=>(A.cur.sustain||[]).length;
+      const [A1,o1]=cast(); const s=(A1.cur.sustain||[])[0]||{}; const lev=!!fxNamed(A1,"Levitation"); commit(); const kept=left(A1);
+      o1.dropped=1; commit(); const dropped=[left(A1),!!fxNamed(A1,"Levitation")];
+      const [A2,o2]=cast(); o2.od=0; o2.broken=1; commit(); const zero=left(A2);
+      const [A3]=cast(); A3.cur.mm=0; const n=[]; fxTurnStart(A3,n); const mana=left(A3);
+      return [[true,true,1,[0,false],0,0],[s.item===o1.id,lev,kept,dropped,zero,mana]]; });
+    rule("pbC1.malice","Malice Infused: the Item will inflict whatever Curse is associated with the Trait as long as it is Equipped, at Strength 50; the Curse Strength of the Item takes precedence over the Same Curse upon the Character; visible to everyone as long as the Item is Equipped",()=>{
+      const tr=E.find(e=>e.b==="BCTrait"&&e.g==="Curse Traits"&&E.some(c=>c.b==="Curse"&&c.trait===e.n)), cu=E.find(c=>c.b==="Curse"&&c.trait===tr.n);
+      const A=onePB10(); const o=gear(A,{n:"Malice Infused",trait:tr.key}); commit(); const r=A.bc.find(x=>x.key===cu.key); const a=[!!r,r&&r.str,!!(r&&r.fromItem)]; o.eq=false; commit(); const gone=!A.bc.some(x=>x.key===cu.key);
+      const [B,X]=pair(); const sight=(()=>{ const ob=gear(X,{n:"Malice Infused",trait:tr.key}); commit(); h.give(B,"Curse Sight"); h.go(B); const ui=String(REGS["Curse Sight"].ability.ui()); return ui.includes(cu.n); })();
+      const C=onePB10(); C.bc.push({id:uid(),key:cu.key,str:80,temp:80,loc:"",tier:0,c:{},k:{},v:0}); const oc=gear(C,{n:"Malice Infused",trait:tr.key}); commit(); const own=C.bc.filter(x=>x.key===cu.key); const p=[own.length,own[0].str]; oc.eq=false; commit(); const back=C.bc.find(x=>x.key===cu.key).str;
+      return [[[true,50,true],true,true,[1,50],80],[a,sight,gone,p,back]]; });
+    rule("pbC1.miracle","Miracle Infused: the Item will impart whatever Blessing is associated with the Trait as long as it is Equipped, at Strength 50; the Blessing Strength possessed by the Character takes precedence",()=>{
+      const tr=E.find(e=>e.b==="BCTrait"&&e.g==="Blessing Traits"&&E.some(c=>c.b==="Blessing"&&c.trait===e.n)), bl=E.find(c=>c.b==="Blessing"&&c.trait===tr.n);
+      const A=onePB10(); const o=gear(A,{n:"Miracle Infused",trait:tr.key}); commit(); const r=A.bc.find(x=>x.key===bl.key); const a=[!!r,r&&r.str]; o.eq=false; commit(); const gone=!A.bc.some(x=>x.key===bl.key);
+      const C=onePB10(); C.bc.push({id:uid(),key:bl.key,str:30,temp:30,loc:"",tier:0,c:{},k:{},v:0}); gear(C,{n:"Miracle Infused",trait:tr.key}); commit(); const own=C.bc.filter(x=>x.key===bl.key);
+      return [[[true,50],true,[1,30]],[a,gone,[own.length,own[0].str]]]; });
+  }
   // ---- rulings 2026-11-27, second batch (v0.7.147.0): Multi-Armed, Hibernate (the Doc's Stage table, user 2026-11-28), Elemental Resistance, Magic Devour, Ejaculation Outside, the Flashlight on an Apparition, Clit Play
   { const one10=(g,t)=>{ fresh(); const A=h.mk("V",t||"Heroine",g||"Pussy"); h.go(A); return A; };
     const IT10=n=>E.find(e=>e.n===n&&e.b==="Item");

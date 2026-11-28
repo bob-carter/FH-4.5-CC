@@ -989,6 +989,7 @@ function evaHalfOf(p, k, t) {
 {
   const cm = commit;
   commit = function () {
+    if (typeof itemModSync === "function") TABS.concat(TABS.includes(ST) ? [] : [ST]).forEach(t => itemModSync(t));
     if (REG_N) {
       const lv = new Set();
       Object.values(REGS).forEach(R => {

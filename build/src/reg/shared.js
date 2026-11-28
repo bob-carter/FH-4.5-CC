@@ -1,6 +1,20 @@
 // ======================= REGISTRY: SHARED HELPERS =======================
 // Small helpers several records use. Entry-specific helpers sit above their record in the book files.
-const recOf = (st, n) => st.chars.concat(st.traits).find(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n);
+// the record of entry n the character has: their own copy first, else the copy an equipped item grants (Enhanced Armory,
+// Malice / Miracle Infused, a Tsukumogami Soul: modVirtuals marks it _item), so its passive rules read the item's choices
+let ITEM_REC_IN = false;
+function itemRecList(st, n, all) {
+  if (ITEM_REC_IN || !st || !st.chars || typeof regOwned !== "function") return [];
+  ITEM_REC_IN = true;
+  try {
+    const L = all ? ownedEntries(st).map(x => [x[0], x[1]]) : regOwned(st);
+    return L.filter(([o, e]) => o && o._item && e && e.n === n).map(([o]) => o);
+  } finally {
+    ITEM_REC_IN = false;
+  }
+}
+const recOf = (st, n) =>
+  st.chars.concat(st.traits).find(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n) || itemRecList(st, n)[0];
 // a Fallen Magical Girl: Magical Girl Transformation at its Fallen tier (there is no entry of that name)
 const fallenMG = st => {
   const o = recOf(st, "Magical Girl Transformation");
@@ -139,7 +153,10 @@ function itemEvent(st, o, ev, ...a) {
   if (typeof R[ev] === "function") return regSafe(R, ev, () => R[ev](st, o, ...a));
 }
 const recsOf = (st, n) =>
-  st.chars.concat(st.traits).filter(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n);
+  st.chars
+    .concat(st.traits)
+    .filter(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n)
+    .concat(itemRecList(st, n, true));
 const condLabel = (o, start) => {
   const e = BYKEY[o.key];
   const c = entryConds(e, o, false).find(c => c[0].startsWith(start));

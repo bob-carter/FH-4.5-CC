@@ -136,8 +136,7 @@ const infused = (book, group, what) => ({
   grants(o, m, v, label) {
     if (!m.trait) return;
     v(m.trait, m.traitTier, label + " (" + this.n + ")");
-    const x = E.find(e => e.b === book && e.trait === BYKEY[m.trait]?.n);
-    if (x) v(x.key, 0, label + " (" + this.n + " · Strength 50)");
+    // the associated Curse / Blessing at Strength 50 is placed on the character while equipped (itemModSync)
   },
   grantKeys: traitGrant,
   ui(x) {
@@ -461,6 +460,77 @@ const MOD_ONE = {
   "Artifact of Power": "given Artifact of Power"
 };
 const gearAll = st => (st.items || []).concat(st.clothes || []);
+// On every commit (reg/core.js), for each character (Phase 3, C1):
+//   Enhanced Armory: a Sustained Spell cast from an item's Trait is Canceled when the Character Drops the Item (or loses it) or
+//   its ID reaches Zero (not enough Mana: the usual upkeep; the Trait Disabled waits on Disabled entries, C2)
+//   Malice / Miracle Infused: while equipped, the associated Curse / Blessing is on the character at Strength 50 (a st.bc
+//   record with fromItem). The Malice Item's Strength takes precedence over the Character's own same Curse (it is held at 50,
+//   itemLock, and restored when the item comes off); for the same Blessing the Character's own takes precedence (no copy)
+function itemModSync(st) {
+  if (!st || !st.chars || !st.bc) return;
+  for (const s of (st.cur.sustain || []).slice()) {
+    if (!s.item) continue;
+    const it = (st.items || []).find(x => x.id === s.item);
+    const why =
+      !it || it.dropped
+        ? "its Item was Dropped"
+        : it.broken || (it.od != null && it.od <= 0)
+          ? "its Item's ID reached Zero"
+          : "";
+    if (why) sustainCancel(st, s.link, why);
+  }
+  const want = [];
+  const scan = (o, label) =>
+    (o.mods || []).forEach(m => {
+      if (!m || !m.trait || !BYKEY[m.trait] || (m.n !== "Malice Infused" && m.n !== "Miracle Infused")) return;
+      const book = m.n === "Malice Infused" ? "Curse" : "Blessing",
+        x = E.find(e => e.b === book && e.trait === BYKEY[m.trait].n);
+      if (x) want.push({ key: x.key, from: o.id, book, label });
+    });
+  (st.items || []).filter(itemActive).forEach(o => scan(o, itemName(o)));
+  if (!st.simpleCloth) (st.clothes || []).filter(c => c.eq !== false).forEach(c => scan(c, c.name));
+  const keep = new Set();
+  for (const w of want) {
+    const own = st.bc.find(o => o.key === w.key && !o.fromItem);
+    if (own && w.book === "Blessing") continue; // the Character's own Blessing takes precedence
+    if (own) {
+      if (!own.itemLock) own.preItem = { str: own.str, temp: own.temp };
+      own.itemLock = w.from;
+      own.str = 50;
+      own.temp = 50;
+      keep.add(own);
+      continue;
+    }
+    let r = st.bc.find(o => o.key === w.key && o.fromItem === w.from);
+    if (!r) {
+      const e = BYKEY[w.key];
+      r = {
+        id: uid(),
+        key: w.key,
+        str: 50,
+        temp: 50,
+        loc: "",
+        tier: 0,
+        c: {},
+        k: {},
+        v: e.v ? e.v[1] : 0,
+        fromItem: w.from,
+        fromLabel: w.label
+      };
+      st.bc.push(r);
+    }
+    r.str = 50;
+    if (w.book === "Curse") r.temp = 50; // a Blessing keeps any Temporary loss (it can be Degraded)
+    keep.add(r);
+  }
+  st.bc = st.bc.filter(o => !o.fromItem || keep.has(o));
+  for (const o of st.bc)
+    if (o.itemLock && !keep.has(o)) {
+      if (o.preItem) Object.assign(o, o.preItem);
+      delete o.itemLock;
+      delete o.preItem;
+    }
+}
 const hasModN = (o, n) => (o.mods || []).some(m => m && (m === n || m.n === n));
 function modCreationBlock(st, o, n) {
   if (MOD_ONE[n] && gearAll(st).some(x => x !== o && hasModN(x, n)))

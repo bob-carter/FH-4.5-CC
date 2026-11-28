@@ -160,7 +160,13 @@ function castFx(ts, cost) {
     if (e) out.push(tabName(t));
     else out.push(tabName(t) + " (blocked by Stillness)");
   });
-  if (anySus) (ST.cur.sustain = ST.cur.sustain || []).push({ link, name: ts.name, tier, cost, targets: T.map(TAB_ID) });
+  if (anySus)
+    (ST.cur.sustain = ST.cur.sustain || []).push(
+      Object.assign(
+        { link, name: ts.name, tier, cost, targets: T.map(TAB_ID) },
+        ts.o && ts.o.item ? { item: ts.o.item.id } : {} // cast from an Enhanced Armory item's Trait (itemModSync)
+      )
+    );
   if (ts.name === "Highlight")
     TABS.forEach(t => {
       ["Invisibility", "Stealth"].forEach(n => {

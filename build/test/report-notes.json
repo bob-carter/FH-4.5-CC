@@ -1947,8 +1947,8 @@
   ],
   [
    "Enhanced Armory",
-   "Traits granted by the Item.",
-   "Its Sustained Spells Canceled when the Item is Dropped or reaches 0 ID; also when Mana runs short or the Trait is Disabled. An item's Elemental Absorption (item Traits don't reach passive hooks); Traits with prerequisites: when the Item or the Character fulfils them, Item Traits not fulfilling Character Creation's, Fling still needing Push & Pull, not for Armory Creation / White Armory Items."
+   "Traits granted by the Item, with their own copy for the rules that read the chosen option (an item's Elemental Resistance / Immunity / Absorption); its Sustained Spells Canceled when the Item is Dropped or reaches 0 ID, or Mana runs short.",
+   "Its Sustained Spells Canceled when the Trait is Disabled (Disabled entries, C2); Traits with prerequisites: when the Item or the Character fulfils them, Item Traits not fulfilling Character Creation's, Fling still needing Push & Pull, not for Armory Creation / White Armory Items."
   ],
   [
    "Stillness",
@@ -1992,8 +1992,8 @@
   ],
   [
    "Elemental Immunity",
-   "Immunity to its Elemental (a reduction becomes immunity), Fuzzy Fluff's, Shiny Scales', Plushy Plumage's, Slippery Slime's and Holy's protection upgraded to Negating; the listed sources' Weaknesses kept (ruling 2026-11-27).",
-   "Elemental Imbalance's and Demonic's protection upgraded (Imbalance's Resistance is applied after the Elemental step; Demonic has no reduction in the sheet). An Enhanced Armory item's Elemental Immunity (item Traits don't reach passive hooks)."
+   "Immunity to its Elemental (a reduction becomes immunity), Fuzzy Fluff's, Shiny Scales', Plushy Plumage's, Slippery Slime's and Holy's protection upgraded to Negating; the listed sources' Weaknesses kept (ruling 2026-11-27); an Enhanced Armory item's Elemental Immunity (its chosen Elemental).",
+   "Elemental Imbalance's and Demonic's protection upgraded (Imbalance's Resistance is applied after the Elemental step; Demonic has no reduction in the sheet)."
   ],
   [
    "Struggle",
@@ -2302,13 +2302,8 @@
   ],
   [
    "Miracle Infused",
-   "Its Blessing Trait while Equipped; the Character's own Strength of the same Blessing kept.",
-   "Degrading the Item's Blessing with Curses and turning it into a Malice Item; the Blessing at Strength 50 is not imparted (only its Blessing Trait is granted)."
-  ],
-  [
-   "Malice Infused",
-   "Its Curse Trait while Equipped; Incompatible With Miracle Infused and Sanctified.",
-   "The associated Curse at Strength 50 while Equipped (not inflicted), its Strength taking precedence over the Character's own, and its being visible to everyone."
+   "Its Blessing Trait while Equipped, and the associated Blessing on the character at Strength 50 (the Character's own Strength of the same Blessing kept).",
+   "Degrading the Item's Blessing with Curses (no Resistance Roll for Items) and turning it into a Malice Item."
   ],
   [
    "True Shapeshifter",

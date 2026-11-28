@@ -16314,21 +16314,9 @@
    "s": "flavour",
    "why": "Phase 1 sample 2026-11-15: introduction to how Enhanced Armory Sustained Spells end"
   },
-  "Items|Enhanced Armory|- Mana is insufficient and cannot afford the Cost.": {
-   "s": "gap",
-   "why": "Enhanced Armory: an Enhanced Item's Sustained Spell Canceled when Mana runs short, the Trait is Disabled or the Item is Dropped isn't built (claim check v35)"
-  },
   "Items|Enhanced Armory|- Trait itself is Disabled.": {
    "s": "gap",
    "why": "Enhanced Armory: an Enhanced Item's Sustained Spell Canceled when Mana runs short, the Trait is Disabled or the Item is Dropped isn't built (claim check v35)"
-  },
-  "Items|Enhanced Armory|- The Character Drops the Item.": {
-   "s": "gap",
-   "why": "Enhanced Armory: an Enhanced Item's Sustained Spell Canceled when Mana runs short, the Trait is Disabled or the Item is Dropped isn't built (claim check v35)"
-  },
-  "Items|Enhanced Armory|- Item has its ID reduced to Zero.": {
-   "s": "gap",
-   "why": "Enhanced Armory: a Sustained Spell from an Enhanced Item isn't Canceled when the Item is Dropped or its ID reaches Zero (the Item's own rules for Canceling aren't built) (claim check v34 sample)"
   },
   "Items|Enhanced Armory|Traits with prerequisites can still be used without them as long as they are not dependent on a diff": {
    "s": "gap",
@@ -16357,18 +16345,6 @@
   "Items|Malice Infused|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatib": {
    "s": "built",
    "where": "modification record (reg/mods.js): Malice Infused"
-  },
-  "Items|Malice Infused|Something about their Item feels sinister. Any Weapon, Shield, Apparel, Utility, Pacification Equipm": {
-   "s": "gap",
-   "why": "Malice Infused: the Curse Trait is granted, but the associated Curse at Strength 50 isn't inflicted (the item's virtual Curse never reaches the Curse engine)"
-  },
-  "Items|Malice Infused|If the Character has the Same Curse upon them as the Malice Item, the Curse Strength of the Item wil": {
-   "s": "gap",
-   "why": "Malice Infused: the item's Curse Strength taking precedence over the same Curse on the Character isn't applied (the Character's own Strength is used)"
-  },
-  "Items|Malice Infused|Beware; Curses on Malice Items are visible to everyone as long as the Item is Equipped.": {
-   "s": "gap",
-   "why": "Malice Infused: the item's Curse being visible to everyone needs the Curse itself, which isn't inflicted"
   },
   "Items|Profane|Miasma envelops this Item like a thick blanket. Can be given Two Detrimental Effects that will torme": {
    "s": "built",
@@ -16469,10 +16445,6 @@
   "Items|Miracle Infused|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatib": {
    "s": "built",
    "where": "modification record (reg/mods.js): Miracle Infused"
-  },
-  "Items|Miracle Infused|Something about their Item feels soothing. Any Weapon, Shield, Apparel, Utility, Pacification Equipm": {
-   "s": "gap",
-   "why": "Miracle Infused: the Blessing Trait is granted, but the associated Blessing at Strength 50 isn't imparted (the item's virtual Blessing never reaches the Blessing engine)"
   },
   "Items|Miracle Infused|If the Character has the Same Blessing upon them as the Miracle Item, the Blessing Strength possesse": {
    "s": "built",
@@ -34423,10 +34395,6 @@
   "Magic|Elemental Immunity|- Elemental Resistance": {
    "s": "built",
    "where": "entry Elemental Immunity (its data / registry record)"
-  },
-  "Magic|Elemental Immunity|Items Enhanced with this Trait will always possess Immunity to their Chosen Element.": {
-   "s": "gap",
-   "why": "Elemental Immunity: an Enhanced Armory item's Elemental Immunity gives no Immunity (item Traits reach Reactions and Spells only, not passive hooks) (claim check v37 sample)"
   },
   "Magic|Elemental Absorption|Passive | Can be Chosen Multiple Times. One per Elemental.": {
    "s": "built",

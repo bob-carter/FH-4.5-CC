@@ -237,6 +237,7 @@ function pickOf(list, name) {
 // only: "Gift" for an unequipped item (only a Gift Soul reaches the character); st: its owner (Bestow checks their Characteristics)
 function modVirtuals(o, label, only, st) {
   const out = [];
+  let soulMod = false; // a Tsukumogami Soul (soulKey): its records apply Mastery / Endow / Gift themselves
   const v = (key, tier, via, c) => {
     if (key && BYKEY[key])
       out.push([
@@ -249,7 +250,8 @@ function modVirtuals(o, label, only, st) {
           k: {},
           c: c || {},
           on: true,
-          _via: via
+          _via: via,
+          _item: soulMod ? undefined : 1 // granted by an item's modification (recOf / recsOf read it, reg/shared.js)
         },
         BYKEY[key],
         "virt"
@@ -258,6 +260,7 @@ function modVirtuals(o, label, only, st) {
   for (const m of o.mods || []) {
     if (!m || typeof m === "string") continue;
     const R = MODS[m.n];
+    soulMod = !!(R && R.soulKey);
     if (R && R.grants && (!only || R.soulKey)) R.grants.call(R, o, m, v, label, only, st);
   }
   return out;

@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.147.0",
+  "version": "0.7.148.0",
   "changelog": [
+    {
+      "v": "0.7.148.0",
+      "date": "2026-11-28",
+      "notes": [
+        "Partial build-out 9 (Phase 3, C1 part 1: item-granted Traits, Blessings and Curses)",
+        "A Trait an equipped item grants (Enhanced Armory, Malice / Miracle Infused, a Tsukumogami Soul) now has its own copy for the rules that read the chosen option: an Enhanced item’s Elemental Immunity, Resistance or Absorption protects against its chosen Elemental",
+        "Enhanced Armory: a Sustained Spell cast from the item’s Trait is Canceled when the Character Drops the Item (or loses it) or its ID reaches Zero (not enough Mana: the usual upkeep)",
+        "Malice Infused: while equipped, the associated Curse is on the character at Strength 50 (shown with the other Curses, so everyone sees it); the item’s Strength takes precedence over the same Curse of their own, which returns to its Strength when the item comes off",
+        "Miracle Infused: while equipped, the associated Blessing is on the character at Strength 50; the Character’s own same Blessing takes precedence"
+      ]
+    },
     {
       "v": "0.7.147.0",
       "date": "2026-11-28",

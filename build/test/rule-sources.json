@@ -39163,5 +39163,45 @@
    "b": "Physical",
    "q": "The Character loves to focus their attention on sensitive buds. Lewd Rolls can immediately Target Clits and force their Opponent to make a Clit Sensitivity Roll with a +10 Modifier."
   }
+ ],
+ "pbC1.itemElem": [
+  {
+   "b": "Magic",
+   "q": "Items Enhanced with this Trait will always possess Immunity to their Chosen Element."
+  }
+ ],
+ "pbC1.eaSustain": [
+  {
+   "b": "Items",
+   "q": "- Mana is insufficient and cannot afford the Cost."
+  },
+  {
+   "b": "Items",
+   "q": "- The Character Drops the Item."
+  },
+  {
+   "b": "Items",
+   "q": "- Item has its ID reduced to Zero."
+  }
+ ],
+ "pbC1.malice": [
+  {
+   "b": "Items",
+   "q": "Something about their Item feels sinister. Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something earned during Character Creation can be given a Curse Trait. This will grant the Character One Curse Trait of their choosing. The Item must be Equipped to use the Extra Trait. It will also inflict whatever Curse is associated with the Trait as long as it is Equipped. The Strength of the Curse will always be 50."
+  },
+  {
+   "b": "Items",
+   "q": "If the Character has the Same Curse upon them as the Malice Item, the Curse Strength of the Item will take precedence."
+  },
+  {
+   "b": "Items",
+   "q": "Beware; Curses on Malice Items are visible to everyone as long as the Item is Equipped."
+  }
+ ],
+ "pbC1.miracle": [
+  {
+   "b": "Items",
+   "q": "Something about their Item feels soothing. Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something earned during Character Creation can be given a Blessing Trait. This will grant the Character One Blessing Trait of their choosing. The Item must be Equipped to use the Extra Trait. It will also impart whatever Blessing is associated with the Trait as long as it is Equipped. The Strength of the Blessing will always be 50."
+  }
  ]
 }
