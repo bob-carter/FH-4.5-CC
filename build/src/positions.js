@@ -286,6 +286,7 @@ function moveHeld(st) {
   if (Object.entries(st.bound || {}).some(([p, b]) => b && !boundFree(st, p) && !armRestraint(p)))
     why.push("it is Bound");
   if (Object.values(st.pen || {}).some(v => v > 0)) why.push("it is being Penetrated");
+  if ((st.peApplied || []).some(r => r.env && !r.dis)) why.push("it is shackled to the Environment");
   if (holdsAny(st)) why.push("it is Binding or Penetrating someone");
   return why;
 }

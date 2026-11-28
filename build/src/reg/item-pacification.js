@@ -577,6 +577,14 @@ REG("Handcuffs", {
   order: 5,
   // "Two Arms or Legs can be Restrained Together": two Arms or two Legs
   twoLimb: "pair",
+  // "Can be used to shackle One Arm or Leg to something in the Environment to ensure they cannot Physical Change Position"
+  // (r.env: moveHeld, positions.js; a forced move is blocked too)
+  peUI: (st, r, j) => chk(`peApplied.${j}.env`, r.env, "Shackled to the Environment"),
+  applied: {
+    moveBlock(w, r) {
+      if (r.env && !r.dis) return tabName(w) + " is shackled to the Environment (Handcuffs)";
+    }
+  },
   // "Equipped Protective Gear or Armor on Upper Limbs will prevent Handcuffs from being Placed or Worn" (the Arms)
   placeBlock(T) {
     return armsGuarded(T) ? "Armor or Protective Gear on their Arms prevents Handcuffs" : "";

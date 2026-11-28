@@ -2818,6 +2818,48 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 17 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C4 part 1): R.O.C.K.E.T Restraints, T.I.E.D.U.P, Handcuffs, Multi-Tailed, Serpentine Creature
+  { const IT=n=>E.find(e=>e.n===n&&e.b==="Item"); const useIt=(st,o)=>{ h.go(st); useItem(st.items.indexOf(o)); const l=st.log[0]||{}; return (l.title||"")+": "+(l.body||""); };
+    const RK="R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)", TD="T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)";
+    const far=()=>{ fresh(); const A=h.mk("Gunner","Heroine","Both"), X=h.mk("Foe","Enemy","Both"); [A,X].forEach(t=>{ h.go(t); ACT.startBattle(); t.cur.ap=20; }); return [A,X]; };
+    const load=(A,n,x)=>{ const rk=h.give(A,IT(RK)); rk.eq=true; const b=h.give(A,IT(n),Object.assign({eq:false},x||{})); rk.put=b.id; useIt(A,rk); return [rk,b]; };
+    const launch=(A,X)=>{ h.go(A); return h.roll(A,X,"SR:"+RK,{vsPart:"Left Leg",part:""}); };
+    const bound=X=>Object.keys(X.bound||{}).filter(p=>X.bound[p]).sort();
+    rule("pbC4.rocket","R.O.C.K.E.T: Cost 1 AP to load or launch an Item; Only One Item loaded at a time; once loaded it cannot be Targeted; Cannot Target a Near Character",()=>{
+      const [A,X]=far(); const ap=A.cur.ap; const [rk,b]=load(A,"Rope"); const a=[ap-A.cur.ap,b.stored===rk.id]; const c=h.give(A,IT("Rope"),{eq:false}); rk.put=c.id; const t2=useIt(A,rk);
+      const [B,Y]=pair(); h.give(B,IT(RK),{eq:true}); h.go(B); B.roll.vs=TAB_ID(Y); const sr=SR[RK]; return [[[1,true],true,true],[a,!c.stored,/Near/.test(sr.ok()||"")]]; });
+    rule("pbC4.rocketTwo","R.O.C.K.E.T must be Equipped to Two Limbs",()=>{ const [A]=pair(); const rk=h.give(A,IT(RK),{eq:true}); h.go(A); heldAssign(A,rk); return [[true,"Both Arms"],[bothArmsItem(rk),rk.slot]]; });
+    rule("pbC4.rocketRope","R.O.C.K.E.T: Certain Restraints can pacify Targets from afar: Rope / Steel Chains: Two Legs, All Arms or the Wings",()=>{
+      const go=(n,how)=>{ const [A,X]=far(); const [rk]=load(A,n); rk.rbind=how; const L=launch(A,X); h.accept(X,L); return [(X.peApplied||[]).map(r=>BYKEY[r.key].n),bound(X).filter(p=>/Arm|Leg/.test(p))]; };
+      return [[[["Rope"],["Left Leg","Right Leg"]],[["Steel Chains"],["Left Arm","Right Arm"]]],[go("Rope","Legs"),go("Steel Chains","Arms")]]; });
+    rule("pbC4.rocketNet","R.O.C.K.E.T: a Titanium Carbon Fiber Net binds All; Hardening Glue Any (the part aimed at)",()=>{
+      const [A,X]=far(); load(A,"Titanium Carbon Fiber Net"); h.accept(X,launch(A,X)); const net=bound(X).length===computeFor(X).parts.length;
+      const [B,Y]=far(); load(B,"Hardening Glue"); h.accept(Y,launch(B,Y)); return [[true,["Left Leg"]],[net,bound(Y)]]; });
+    rule("pbC4.rocketMiss","R.O.C.K.E.T: If the Opponent Succeeds, the Pacification Equipment is considered Dropped and will remain at the Position where the Opponent was Targeted",()=>{
+      const [A,X]=far(); load(A,"Rope"); const L=launch(A,X); L[0].total=1; h.go(X); const r0=window.__testRand; window.__testRand=()=>0.99; X.manual={EVA:500}; try { ENC_ACT.incDefend({dataset:{id:L[0].id,k:"EVA"}}); } finally { window.__testRand=r0; }
+      const pile=(ENC.piles||{})[groupOf(X).id]||[]; return [[0,true,false],[(X.incoming||[]).length,pile.some(x=>BYKEY[x.o.key].n==="Rope"&&x.owner===TAB_ID(A)),A.items.some(x=>BYKEY[x.key].n==="Rope")]]; });
+    const beam=(A,X)=>{ const t=h.give(A,IT(TD),{eq:true}); h.go(A); const L=h.roll(A,X,"SR:"+TD,{vsPart:"Left Arm",part:""}); h.accept(X,L); return t; };
+    rule("pbC4.beamPull","T.I.E.D.U.P: those caught can be pulled closer: Distant to Far for 1 AP, Far to Near for 1 AP",()=>{
+      const [A,X]=far(); ENC.rel[relKey(groupOf(A).id,groupOf(X).id)]="Distant"; const t=beam(A,X); const a=rangeBetween(A,X); useIt(A,t); const b=rangeBetween(A,X); useIt(A,t); return [[true,"Distant","Far","Near"],[!!X.bound["Left Arm"],a,b,rangeBetween(A,X)]]; });
+    rule("pbC4.beamOff","T.I.E.D.U.P: If the Character wishes to Target a Different Limb, they must first Disengage the Beam and Fire again",()=>{
+      const [A,X]=far(); const t=beam(A,X); h.go(A); A.roll.type="SR:"+TD; const blk=SR[TD].ok(); t.act="off"; useIt(A,t); return [[true,false,""],[/Disengage/.test(blk),!!X.bound["Left Arm"],SR[TD].ok()]]; });
+    rule("pbC4.beamGhost","T.I.E.D.U.P: The Beam is capable of even Binding Characters under the effects of Incorporeal (a Grapple isn't)",()=>{
+      const [A,X]=far(); addEffect(X,{name:"Incorporeal",src:"t",flags:{immunePhys:1}}); const t=h.give(A,IT(TD),{eq:true}); h.go(A); const L=h.roll(A,X,"SR:"+TD,{vsPart:"Left Arm",part:""}); const n=(X.incoming||[]).length; X.incoming=[];
+      const [B,Y]=pair(); addEffect(Y,{name:"Incorporeal",src:"t",flags:{immunePhys:1}}); h.go(B); h.roll(B,Y,"GRA",{vsPart:"Left Arm"}); return [[1,0],[n,(Y.incoming||[]).length]]; });
+    rule("pbC4.cuffsEnv","Handcuffs: can shackle One Arm or Leg to something in the Environment to ensure they cannot Physically Change Position",()=>{
+      const [A,X]=pair(); const r={id:uid(),key:IT("Handcuffs").key,part:"Left Leg",str:50,od:20,odMax:20,stage:0,dis:false}; X.peApplied=[r]; const a=moveHeld(X).length; r.env=true;
+      return [[0,true,true],[a,moveHeld(X).some(w=>/Environment/.test(w)),!!regFirst("moveBlock",X,"new")]]; });
+    const tails=X=>{ h.give(X,h.entry("Prehensile Tail")); h.give(X,h.entry("Multi-Tailed"),{tier:0}); h.go(X); commit(); return computeFor(X).parts.filter(p=>/Tail/.test(p.n)).map(p=>p.n); };
+    rule("pbC4.tailsDrop","Multi-Tailed: Binding Any Tail will Drop All Held Items from Every Tail",()=>{
+      const [A,X]=pair(); const T=tails(X); const o=h.give(X,IT("Grimoire"),{eq:true}); o.slot=T[2]; h.go(X); A.manual={GRA:500}; X.manual={EVA:-500,BAR:-500}; const L=h.roll(A,X,"GRA",{vsPart:T[0]}); h.accept(X,L);
+      return [[true,true],[!!X.bound[T[0]],!!o.dropped||!X.items.includes(o)]]; });
+    rule("pbC4.tailsTogether","Multi-Tailed: Restraint Pacification Equipment can be used to Bind Every Tail Together",()=>{
+      const [A,X]=pair(); const T=tails(X); const rp=h.give(A,IT("Rope"),{eq:true}); h.go(A); heldAssign(A,rp); A.manual={GRA:500}; X.manual={EVA:-500,BAR:-500}; const L=h.roll(A,X,"GRA",{vsPart:T[0],peUse:rp.id}); h.accept(X,L);
+      return [[9,true],[T.length,T.every(n=>X.bound[n])]]; });
+    rule("pbC4.snake","Serpentine Creature: the Snake Body can only be Bound by Traits, Characteristics, or Rope, Steel Chains and a Titanium Carbon Fiber Net",()=>{
+      const go=n=>{ const [A,X]=pair(); h.give(X,"Serpentine Creature"); h.go(X); commit(); const it=n&&h.give(A,IT(n),{eq:true}); h.go(A); if(it) heldAssign(A,it); A.manual={GRA:500}; X.manual={EVA:-500,BAR:-500}; const L=h.roll(A,X,"GRA",Object.assign({vsPart:"Snake Body"},it?{peUse:it.id}:{})); h.accept(X,L); return !!X.bound["Snake Body"]; };
+      return [[false,true,false],[go(""),go("Rope"),go("Handcuffs")]]; });
+  }
   // ---- partial build-out 16 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C3 part 4): Apothecary's Vials
   { const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
     const apoA=(A,v)=>{ h.give(A,"Apothecary"); h.go(A); commit(); trk(A).vials=v==null?3:v; return recOf(A,"Apothecary"); };

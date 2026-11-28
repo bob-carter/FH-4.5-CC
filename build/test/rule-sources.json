@@ -39677,5 +39677,109 @@
    "r": "Koinos Kosmos Mastery: Apothecary refills One Vial in Battle for 2 AP; with Vials as items, the refilled Vial is the last one used, with its Concoction (an empty Vial when none was used yet, since Concoctions are mixed outside battle)",
    "d": "2026-11-28"
   }
+ ],
+ "pbC4.rocket": [
+  {
+   "b": "Items",
+   "q": "R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster) … A massive cylindrical device that uses kinetic force to launch a Variety of Items at Far and Distant Opponents including that of conventional ammunition such as missiles. Cost 1 AP to load or launch an Item. Only One Item can be loaded at a time. Once an Item has been loaded inside it cannot be Targeted."
+  },
+  {
+   "b": "Items",
+   "q": "A massive cylindrical device that uses kinetic force to launch a Variety of Items at Far and Distant Opponents including that of conventional ammunition such as missiles. Cost 1 AP to load or launch an Item. Only One Item can be loaded at a time. Once an Item has been loaded inside it cannot be Targeted."
+  },
+  {
+   "b": "Items",
+   "q": "Cannot Target Near Character."
+  }
+ ],
+ "pbC4.rocketTwo": [
+  {
+   "b": "Items",
+   "q": "R.O.C.K.E.T must be Equipped to Two Limbs."
+  }
+ ],
+ "pbC4.rocketRope": [
+  {
+   "b": "Items",
+   "q": "Certain Restraint Pacification Equipment can be used to pacify Targets from afar."
+  },
+  {
+   "b": "Items",
+   "q": "Rope | Two Legs / All Arms / Fantastical Wings / Cybernetics: Wings"
+  },
+  {
+   "b": "Items",
+   "q": "Steel Chains | Two Legs / All Arms / Fantastical Wings / Cybernetics: Wings"
+  }
+ ],
+ "pbC4.rocketNet": [
+  {
+   "b": "Items",
+   "q": "Titanium Carbon Fiber Net | All"
+  },
+  {
+   "b": "Items",
+   "q": "Hardening Glue | Any"
+  }
+ ],
+ "pbC4.rocketMiss": [
+  {
+   "b": "Items",
+   "q": "If the Opponent Succeeds, the Pacification Equipment is considered Dropped and will remain at the Position where the Opponent was Targeted."
+  }
+ ],
+ "pbC4.beamPull": [
+  {
+   "b": "Items",
+   "q": "The Beam itself is Invulnerable to Damage and those who have been caught can be pulled closer to the Character. Distant Opponents can be pulled to Far for 1 AP. Likewise, Far Opponents can be pulled to Near for 1 AP as well."
+  }
+ ],
+ "pbC4.beamOff": [
+  {
+   "b": "Items",
+   "q": "If the Character wishes to Target a Different Limb, they must first Disengage the Beam and Fire again."
+  }
+ ],
+ "pbC4.beamGhost": [
+  {
+   "b": "Items",
+   "q": "The Beam is capable of even Binding Apparitions and Characters under the effects of Incorporeal."
+  }
+ ],
+ "pbC4.cuffsEnv": [
+  {
+   "b": "Items",
+   "q": "Prevents idle hands from acting out. Can be used to shackle One Arm or Leg to something in the Environment to ensure they cannot Physical Change Position. Alternatively, Two Arms or Legs can be Restrained Together."
+  }
+ ],
+ "pbC4.tailsDrop": [
+  {
+   "b": "Body",
+   "q": "- Binding Any Tail will temporarily Disable All Actions and Drop All Held Items from Every Tail."
+  }
+ ],
+ "pbC4.tailsTogether": [
+  {
+   "b": "Body",
+   "q": "- Restraint Pacification Equipment can be used to Bind Every Tail Together."
+  }
+ ],
+ "pbC4.snake": [
+  {
+   "b": "Body",
+   "q": "- Snake Body can only be Bound by Traits, Characteristics, or Certain Restraint Pacification Equipment. Below is the Restraint Pacification Equipment that can be used:"
+  },
+  {
+   "b": "Body",
+   "q": "- Snake Body can only be Bound by Traits, Characteristics, or Certain Restraint Pacification Equipment. Below is the Restraint Pacification Equipment that can be used: … - Rope"
+  },
+  {
+   "b": "Body",
+   "q": "- Steel Chains"
+  },
+  {
+   "b": "Body",
+   "q": "- Titanium Carbon Fiber Net"
+  }
  ]
 }

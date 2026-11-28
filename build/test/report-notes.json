@@ -1496,11 +1496,6 @@
    "Triggering Curses on others, and switching off the normal ways of gaining SP."
   ],
   [
-   "Handcuffs",
-   "Placement, Roll Strength, Special Key pairing.",
-   "Shackling a limb to the environment (no position change)."
-  ],
-  [
    "Tentacle Gag",
    "Blocks Oral Penetration and Consumables; an Oral Sensitivity Roll each turn (its Violate).",
    "Its Ejaculation, PP and Balls Characteristic."
@@ -1581,11 +1576,6 @@
    "Protecting dressings from being removed or targeted."
   ],
   [
-   "T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)",
-   "The beam: a Grapple of 70 at any range, Bound Roll Strength 70.",
-   "Pulling the target closer, binding Apparitions / Incorporeal; Disengaging the Beam before Targeting a Different Limb."
-  ],
-  [
    "D.R.A.I.N (Detain Remove Analyze Isolate Negate)",
    "The ray (2 AP, Resistance 70 resists; Mundane immune): Lactating and Milk sprays after Attacks and Spells until the battle ends.",
    "The random Special Status Effects on low rolls; sprays on Orgasm and high Sensitivity Rolls; Additional Hits forcing a Breast Sensitivity Roll."
@@ -1599,11 +1589,6 @@
    "Umbrella",
    "Feather Weight: stays Airborne up to 3 turns after Flight / Vacuum Jump! end, then falls.",
    "Teleportation / Toss! / Jump!; the 0 AP / 0 Mana upkeep; the positioning notes and immunities while Airborne."
-  ],
-  [
-   "R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)",
-   "Load (1 AP), launch at a Far (70) or Distant (50) opponent; Explosives doubled; other Items Extra Physical Damage by weight.",
-   "Launching Restraints."
   ],
   [
    "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)",
@@ -1706,19 +1691,9 @@
    "Every other Improved Soul Characteristic (the Idios Kosmos table: Utility Mage, One Spell Pony, Mana Barrier, Chastity Barrier, Power Inverter, Mana Powered, Prodigious Spellslinger and the rest)."
   ],
   [
-   "Multi-Tailed",
-   "One more Tail per Tail (Immediate / Gradual), each an extra Action; Fluffy, Silky and Healthy stacking.",
-   "A Restraint binding Every Tail together; Binding Any Tail Dropping All Held Items from Every Tail."
-  ],
-  [
    "Minion Recruitment",
    "The Minion (category, HP or MM by the cost, Mastery's doubled stats); what it can't be given: the listed Body and Soul Characteristics, and only One Soul Characteristic.",
    "The Humanoid Characteristics exclusion (Super Giant / Super Mini from Embiggen or Miniaturize allowed); the Traits it can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits); Level / Category-based Characteristics deferring to the Creator; its Items staying in its Inventory."
-  ],
-  [
-   "Serpentine Creature",
-   "The Snake Body (40 HP), its Grapple binding every limb, +10 Escape, its Evasion Penalty when Bound, Lewd on it.",
-   "Only Traits, Characteristics and the listed Restraints (Rope, Steel Chains, Titanium Carbon Fiber Net) can Bind the Snake Body."
   ],
   [
    "Talisman User",

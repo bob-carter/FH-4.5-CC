@@ -1377,6 +1377,7 @@ function sendIncoming(info) {
       // Magic, Elemental: an imbued Physical Attack bypasses Physical immunity "unless the Target also has Immunity to the
       // Elementals being Imbued" (Incorporeal: Terra)
       !(info.imb && info.imb.some(n => !immuneTo(t, n.split(":")[0].trim()))) &&
+      !(info.sr && info.sr.ghost) && // a roll that reaches the Incorporeal (the T.I.E.D.U.P beam)
       fxFlag(t, "immunePhys")
     ) {
       immune.push(tabName(t));
@@ -2052,6 +2053,7 @@ const ENC_ACT = {
       ST.boundBy[p.part] = { by: p.fromId, name: p.from };
       ST.boundBy[p.part].with = p.using || "";
       if (p.noEsc != null) ST.boundBy[p.part].noEsc = p.noEsc;
+      if (p.beam) ST.boundBy[p.part].beam = 1; // a T.I.E.D.U.P beam (Disengage frees it)
       msg =
         p.part +
         " Bound (strength " +

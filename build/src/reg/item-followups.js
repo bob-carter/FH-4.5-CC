@@ -101,13 +101,53 @@ REG("Cufflink", {
     REGS.Cufflink.unequip(st, o);
   }
 });
+// the limbs the beam of st holds: [tab, part]
+const beamHeld = st =>
+  TABS.flatMap(t =>
+    Object.entries(t.boundBy || {})
+      .filter(([p, b]) => b && b.beam && b.by === TAB_ID(st) && (t.bound || {})[p])
+      .map(([p]) => [t, p])
+  );
 REG("T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)", {
   order: 5,
   // the beam: a Grapple of 70 at any range, Bound Roll Strength 70 (pulling closer is rule text)
-  special: { roll: "GRA", anyRange: 1, noMods: 1, label: "T.I.E.D.U.P beam", info: () => ({ bstr: 70, beam: 1 }) },
+  // the beam binds One Limb; "If the Character wishes to Target a Different Limb, they must first Disengage the Beam and Fire
+  // again" (its Use, Disengage); "capable of even Binding Apparitions and Characters under the effects of Incorporeal" (ghost)
+  special: {
+    roll: "GRA",
+    anyRange: 1,
+    noMods: 1,
+    ghost: 1,
+    label: "T.I.E.D.U.P beam",
+    ok: () => (beamHeld(ST).length ? "Disengage the Beam first (its Use) to Target a Different Limb" : ""),
+    info: () => ({ bstr: 70, beam: 1 })
+  },
+  itemUI: (st, o, i) =>
+    beamHeld(st).length
+      ? `<label class="inline">Use ${sel(
+          `items.${i}.act`,
+          [
+            ["pull", "Pull them closer"],
+            ["off", "Disengage the Beam"]
+          ],
+          o.act || "pull",
+          'style="width:auto"'
+        )}</label>`
+      : "",
   use: {
     cost: { AP: 1 },
     run(st, o) {
+      if (o.act === "off") {
+        const L = beamHeld(st);
+        if (!L.length) return "the Beam isn't holding anyone";
+        L.forEach(([t, part]) => {
+          delete t.bound[part];
+          if (t.boundStr) delete t.boundStr[part];
+          delete t.boundBy[part];
+        });
+        o.act = "";
+        return "Beam disengaged: " + L.map(([t, part]) => tabName(t) + "'s " + part).join(", ") + " freed";
+      }
       const L = TABS.filter(
         t =>
           t !== st &&

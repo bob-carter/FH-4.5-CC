@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.155.0",
+  "version": "0.7.156.0",
   "changelog": [
+    {
+      "v": "0.7.156.0",
+      "date": "2026-11-28",
+      "notes": [
+        "Partial build-out 17 (Phase 3, C4 part 1: R.O.C.K.E.T Restraints, T.I.E.D.U.P, Handcuffs, Multi-Tailed, Serpentine Creature)",
+        "R.O.C.K.E.T must be Equipped to Two Limbs (Both Arms). It launches Restraints from afar: Rope and Steel Chains bind Two Legs, All Arms or the Wings (picked on the R.O.C.K.E.T), a Titanium Carbon Fiber Net binds All, Hardening Glue the part aimed at. If the Opponent Evades, the Restraint is Dropped at the Position where they were Targeted.",
+        "T.I.E.D.U.P: its Use can now Disengage the Beam (1 AP), which must be done before Targeting a Different Limb; the Beam also Binds Characters under Incorporeal (Apparitions already could be).",
+        "Handcuffs: “Shackled to the Environment” (a tick on the placed Handcuffs) stops them Physically Changing Position, forced moves too.",
+        "Multi-Tailed: Binding Any Tail Drops All Held Items from Every Tail; a Restraint placed on a Tail Binds Every Tail Together.",
+        "Serpentine Creature: the Snake Body can only be Bound by Traits, Characteristics (a Grapple made with a Tail, Tentacle, Snake Body …), Rope, Steel Chains or a Titanium Carbon Fiber Net."
+      ]
+    },
     {
       "v": "0.7.155.0",
       "date": "2026-11-28",

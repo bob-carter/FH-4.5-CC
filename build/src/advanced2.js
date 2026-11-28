@@ -522,6 +522,16 @@ function peLand(p) {
     if (r && e.s === "Restraints" && C.parts.some(x => x.n === r.part)) {
       ST.bound[r.part] = true;
       (ST.boundBy = ST.boundBy || {})[r.part] = { by: "", name: e.n + " (" + p.from + ")", pe: r.id };
+      // Multi-Tailed: Restraint Pacification Equipment can be used to Bind Every Tail Together
+      if (/Tail/.test(r.part) && !/Snake/.test(r.part) && regRule(ST, "allTailsBound")) {
+        const T = C.parts.filter(x => /Tail/.test(x.n) && !/Snake/.test(x.n)).map(x => x.n);
+        T.forEach(n => {
+          ST.bound[n] = true;
+          ST.boundBy[n] = { by: "", name: e.n + " (" + p.from + ")", pe: r.id };
+        });
+        r.boundParts = T;
+        return txt + " · Every Tail Bound Together by it (" + T.join(", ") + ")" + heldBoundDrop(ST, r.part);
+      }
       const p2 = p.pe.part2;
       if (p2 && p2 !== r.part && C.parts.some(x => x.n === p2) && peTwoOk((REGS[e.n] || {}).twoLimb, r.part, p2)) {
         r.part2 = p2;

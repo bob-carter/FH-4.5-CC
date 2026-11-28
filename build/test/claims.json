@@ -14547,27 +14547,11 @@
    "s": "text",
    "why": "M.A.T.E.D. (Mass Atomization Temporal Euclid Device): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
-  "Items|Move|R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster): no behaviour (Not automated after Item plan phase 5: Loading and launching Items at Far / Distant targets (defence 70 / 50), doubling Explosives.)"
-  },
   "Items|Move|Active | Weight: Cumbersome | Held | OD: 50/50 | Cost: 1 AP": {
    "s": "built",
    "where": "R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster): meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Move|A massive cylindrical device that uses kinetic force to launch a Variety of Items at Far and Distant": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster): no behaviour (Not automated after Item plan phase 5: Loading and launching Items at Far / Distant targets (defence 70 / 50), doubling Explosives.)"
-  },
-  "Items|Move|R.O.C.K.E.T must be Equipped to Two Limbs.": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster): no behaviour (Not automated after Item plan phase 5: Loading and launching Items at Far / Distant targets (defence 70 / 50), doubling Explosives.)"
-  },
   "Items|Move|Opponents can Evade or Defend themselves against the Items lobbed at them using Any Defensive Option": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster): no behaviour (Not automated after Item plan phase 5: Loading and launching Items at Far / Distant targets (defence 70 / 50), doubling Explosives.)"
-  },
-  "Items|Move|Cannot Target Near Character.": {
    "s": "gap",
    "why": "R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster): no behaviour (Not automated after Item plan phase 5: Loading and launching Items at Far / Distant targets (defence 70 / 50), doubling Explosives.)"
   },
@@ -14586,18 +14570,6 @@
   "Items|Miscellaneous|A strange gun-like device capable of producing a Single Particle Beam that can Bind One Limb of Any ": {
    "s": "built",
    "where": "entry T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle) (its data / registry record)"
-  },
-  "Items|Miscellaneous|The Beam itself is Invulnerable to Damage and those who have been caught can be pulled closer to the": {
-   "s": "gap",
-   "why": "T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle): pulling the target closer, binding Apparitions / Incorporeal (the partial table)"
-  },
-  "Items|Miscellaneous|If the Character wishes to Target a Different Limb, they must first Disengage the Beam and Fire agai": {
-   "s": "gap",
-   "why": "T.I.E.D.U.P: Disengaging the Beam before Targeting a Different Limb (claim check v52)"
-  },
-  "Items|Miscellaneous|The Beam is capable of even Binding Apparitions and Characters under the effects of Incorporeal.": {
-   "s": "gap",
-   "why": "T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle): pulling the target closer, binding Apparitions / Incorporeal (the partial table)"
   },
   "Items|Miscellaneous|C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid)": {
    "s": "text",
@@ -15630,10 +15602,6 @@
   "Items|Handcuffs|Passive | Initiated By Grapple | Weight: Light | Wearable: Overwear | Roll Strength: 50 | OD 20/20": {
    "s": "built",
    "where": "Handcuffs: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
-  "Items|Handcuffs|Prevents idle hands from acting out. Can be used to shackle One Arm or Leg to something in the Envir": {
-   "s": "gap",
-   "why": "Handcuffs: shackling a limb to the environment (no position change) (the partial table)"
   },
   "Items|Handcuffs|Equipped Protective Gear or Armor on Upper Limbs will prevent Handcuffs from being Placed or Worn.": {
    "s": "built",
@@ -18445,30 +18413,6 @@
   "Items|Cost: 1 AP|Only One can be Chosen.": {
    "s": "gap",
    "why": "Artificial Lift group rules (1 AP to become Airborne or Grounded, immunities while Airborne, falling when destroyed, restraint-free movement, not with Roller Skates or Jet Boots, one choice) not found in the code; Jetpack, Gravity Drive, Magnetic Rise and Jet Boots have records of their own"
-  },
-  "Items|Restraints|Certain Restraint Pacification Equipment can be used to pacify Targets from afar.": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching Restraints from afar isn't built (the entry has no behaviour)"
-  },
-  "Items|Restraints|Rope | Two Legs / All Arms / Fantastical Wings / Cybernetics: Wings": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching Restraints from afar isn't built (the entry has no behaviour)"
-  },
-  "Items|Restraints|Steel Chains | Two Legs / All Arms / Fantastical Wings / Cybernetics: Wings": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching Restraints from afar isn't built (the entry has no behaviour)"
-  },
-  "Items|Restraints|Titanium Carbon Fiber Net | All": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching Restraints from afar isn't built (the entry has no behaviour)"
-  },
-  "Items|Restraints|Hardening Glue | Any": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching Restraints from afar isn't built (the entry has no behaviour)"
-  },
-  "Items|Restraints|If the Opponent Succeeds, the Pacification Equipment is considered Dropped and will remain at the Po": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching Restraints from afar isn't built (the entry has no behaviour)"
   },
   "Items|Miscellaneous|Any Random Item not listed above can be used to inflict Extra Physical Damage. The Amount is Determi": {
    "s": "built",
@@ -22478,14 +22422,6 @@
    "s": "text",
    "why": "no mechanic to test (claim check v50)"
   },
-  "Body|Multi-Tailed|- Binding Any Tail will temporarily Disable All Actions and Drop All Held Items from Every Tail.": {
-   "s": "gap",
-   "why": "Multi-Tailed: Binding Any Tail Drops All Held Items from Every Tail (Actions of All Tails Disabled: built) (claim check v50)"
-  },
-  "Body|Multi-Tailed|- Restraint Pacification Equipment can be used to Bind Every Tail Together.": {
-   "s": "gap",
-   "why": "Multi-Tailed: a Restraint binding Every Tail together isn't built (one Tail at a time; the partial table)"
-  },
   "Body|Multi-Tailed|Tails given by this Characteristic can be either Immediate or Gradual.": {
    "s": "built",
    "where": "entry Multi-Tailed (its data / registry record)"
@@ -23085,22 +23021,6 @@
   "Body|Serpentine Creature|- +10 Escape (Snake Body Only).": {
    "s": "built",
    "where": "entry Serpentine Creature (its data / registry record)"
-  },
-  "Body|Serpentine Creature|- Snake Body can only be Bound by Traits, Characteristics, or Certain Restraint Pacification Equipme": {
-   "s": "gap",
-   "why": "Serpentine Creature: the Snake Body is Bound like any part; only Traits, Characteristics and the listed Restraints (Rope, Steel Chains, Titanium Carbon Fiber Net) binding it isn't enforced (the partial table)"
-  },
-  "Body|Serpentine Creature|- Rope": {
-   "s": "gap",
-   "why": "Serpentine Creature: the Snake Body is Bound like any part; only Traits, Characteristics and the listed Restraints (Rope, Steel Chains, Titanium Carbon Fiber Net) binding it isn't enforced (the partial table)"
-  },
-  "Body|Serpentine Creature|- Steel Chains": {
-   "s": "gap",
-   "why": "Serpentine Creature: the Snake Body is Bound like any part; only Traits, Characteristics and the listed Restraints (Rope, Steel Chains, Titanium Carbon Fiber Net) binding it isn't enforced (the partial table)"
-  },
-  "Body|Serpentine Creature|- Titanium Carbon Fiber Net": {
-   "s": "gap",
-   "why": "Serpentine Creature: the Snake Body is Bound like any part; only Traits, Characteristics and the listed Restraints (Rope, Steel Chains, Titanium Carbon Fiber Net) binding it isn't enforced (the partial table)"
   },
   "Body|Serpentine Creature|Just like a snake, they can initiate a Grapple Roll with their Snake Body by coiling themselves arou": {
    "s": "built",

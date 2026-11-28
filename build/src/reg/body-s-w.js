@@ -122,6 +122,19 @@ REG("Serpentine Creature", {
   order: 20,
   boostRules: { motoTierDown: 1 },
   rules: { hugAllLimbs: 1 }, // Squeezing Hug binds All Limbs with the Snake Body (encounter.js)
+  // "Snake Body can only be Bound by Traits, Characteristics, or Certain Restraint Pacification Equipment": Rope, Steel Chains,
+  // Titanium Carbon Fiber Net. A Grapple made with a Characteristic's part (a Tail, Tentacle, Snake Body …) or a special counts
+  bindBlock(st, o, p) {
+    if (p.part !== "Snake Body") return;
+    if (p.pe) {
+      const n = (BYKEY[p.pe.key] || {}).n;
+      return ["Rope", "Steel Chains", "Titanium Carbon Fiber Net"].includes(n)
+        ? ""
+        : "The Snake Body can only be Bound by Traits, Characteristics, Rope, Steel Chains or a Titanium Carbon Fiber Net";
+    }
+    if (p.sr || p.ts || p.textSpell || /Tail|Tentacle|Snake|Hair|Tongue|Wing/.test(p.using || "")) return;
+    return "The Snake Body can only be Bound by Traits, Characteristics, Rope, Steel Chains or a Titanium Carbon Fiber Net";
+  },
   special: {
     roll: "GRA",
     part: "Main Body",

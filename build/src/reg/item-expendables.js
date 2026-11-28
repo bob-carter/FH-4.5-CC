@@ -968,8 +968,54 @@ const rocketLoad = st => {
   const r = rocketOf(st);
   return r && r.loaded && st.items.find(x => x.id === r.loaded);
 };
+// Restraints launched from afar: Rope / Steel Chains bind Two Legs, All Arms or the Wings (o.rbind), the Titanium Carbon Fiber Net
+// All, Hardening Glue Any (the part aimed at). Evaded or Defended, it is Dropped at the Position where the Opponent was Targeted
+const ROCKET_PE = {
+  "Rope": "pick",
+  "Steel Chains": "pick",
+  "Titanium Carbon Fiber Net": "all",
+  "Hardening Glue": "any"
+};
+const ROCKET_BIND = { Legs: /Leg/, Arms: /Arm/, Wings: /Wing/ };
+const rocketPE = x => !!x && ROCKET_PE[BYKEY[x.key].n];
+function rocketBind(A, T, x, part, how) {
+  T.items = T.items || [];
+  A.items.push(x);
+  const n = BYKEY[x.key].n,
+    k = ROCKET_PE[n],
+    c = computeFor(T),
+    at =
+      k === "any"
+        ? c.parts.some(p => p.n === part)
+          ? part
+          : "Main Body"
+        : (c.parts.find(p => (k === "all" ? true : ROCKET_BIND[how || "Legs"].test(p.n))) || {}).n;
+  // the Snake Body: only Rope, Steel Chains or the Net (Serpentine Creature)
+  if (!at || (at === "Snake Body" && k === "any")) {
+    A.items.splice(A.items.indexOf(x), 1);
+    return rocketMissDrop(A, T, x, at ? "the Snake Body can't be Bound by it" : "nothing to bind");
+  }
+  const txt = pePlaceOn(A, T, x, { type: "GRA", at, zone: "" }),
+    r = (T.peApplied || [])[(T.peApplied || []).length - 1];
+  if (!r || r.key !== x.key) return txt;
+  if (k !== "any") {
+    peFreeParts(T, r);
+    return txt + " · " + peBindParts(T, r, k === "all" ? /./ : ROCKET_BIND[how || "Legs"]);
+  }
+  return txt;
+}
+// the launched Restraint lies at the Position where the Opponent was Targeted
+function rocketMissDrop(A, T, x, why) {
+  const g = groupOf(T);
+  if (!g) return "";
+  pileOf(g.id).push({ o: Object.assign(x, { eq: false }), owner: TAB_ID(A), why: why || "launched" });
+  return itemName(x) + " lies at " + groupLabel(g);
+}
 REG(ROCKET_N, {
   order: 5,
+  orders: { missed: 20.5 },
+  // "R.O.C.K.E.T must be Equipped to Two Limbs"
+  item: { twoArms: 1 },
   // its launch reaches Far and Distant targets (and only those: the special refuses Near)
   rangeOK(st, o) {
     const sr = curSR();
@@ -979,7 +1025,18 @@ REG(ROCKET_N, {
     const L = st.items.filter(x => x !== o && !x.stored && !x.dropped && BYKEY[x.key]);
     const ld = o.loaded && st.items.find(x => x.id === o.loaded);
     return ld
-      ? `<span class="tiny muted">loaded: ${esc(itemName(ld))} (launch it with the R.O.C.K.E.T roll)</span>`
+      ? `<span class="tiny muted">loaded: ${esc(itemName(ld))} (launch it with the R.O.C.K.E.T roll)</span>` +
+          (rocketPE(ld) === "pick"
+            ? `<label class="inline">Binds ${sel(
+                `items.${i}.rbind`,
+                Object.keys(ROCKET_BIND).map(k => [
+                  k,
+                  k === "Legs" ? "Two Legs" : k === "Arms" ? "All Arms" : "the Wings"
+                ]),
+                o.rbind || "Legs",
+                'style="width:auto"'
+              )}</label>`
+            : "")
       : `<label class="inline">Load ${sel(`items.${i}.put`, [["", "—"]].concat(L.map(x => [x.id, itemName(x)])), o.put || "", 'style="width:auto"')}</label>`;
   },
   use: {
@@ -1006,13 +1063,28 @@ REG(ROCKET_N, {
     dmg: () => {
       const x = rocketLoad(ST);
       if (!x) return 0;
+      if (rocketPE(x)) return 0; // a Restraint pacifies: no damage
       const e = BYKEY[x.key];
       if (e.n === "Explosive Crash") return boomDmg(x) * 2 * demoX(ST);
       return (ROCKET_EPD[itemProps(e, x).w | 0] || 1) * (hasName(ST, "Combat Pragmatist") ? 2 : 1);
     },
     info: () => {
-      const t = ST.roll.vs && tabOf(ST.roll.vs);
-      return { total: t && rangeBetween(ST, t) === "Distant" ? 50 : 70 };
+      const t = ST.roll.vs && tabOf(ST.roll.vs),
+        x = rocketLoad(ST),
+        r = rocketOf(ST);
+      return Object.assign(
+        { total: t && rangeBetween(ST, t) === "Distant" ? 50 : 70 },
+        rocketPE(x) ? { rocketPE: JSON.parse(JSON.stringify(x)), rocketBind: (r && r.rbind) || "Legs" } : {}
+      );
+    },
+    // a launched Restraint that lands: placed on them, binding what it binds
+    land: p => {
+      if (!p.rocketPE) return "";
+      const A = tabOf(p.fromId);
+      if (!A) return "";
+      const x = Object.assign(JSON.parse(JSON.stringify(p.rocketPE)), { eq: true });
+      delete x.stored;
+      return " · " + rocketBind(A, ST, x, p.part, p.rocketBind);
     },
     after: () => {
       const r = rocketOf(ST),
@@ -1021,6 +1093,14 @@ REG(ROCKET_N, {
       delete r.loaded;
       ST.items.splice(ST.items.indexOf(x), 1);
     }
+  },
+  // "If the Opponent Succeeds, the Pacification Equipment is considered Dropped and will remain at the Position where the
+  // Opponent was Targeted"
+  missed(A, o, p, k, T) {
+    if (!p.rocketPE || !T || !firstCopy(A, o)) return;
+    const x = JSON.parse(JSON.stringify(p.rocketPE));
+    delete x.stored;
+    return " · " + rocketMissDrop(A, T, x, "launched, avoided");
   }
 });
 // Umbrella (Feather Weight): stays Airborne after Flight / Vacuum Jump! end (Teleportation, Toss!, Jump! too when they fall the same way)

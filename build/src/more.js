@@ -527,6 +527,12 @@ function heldHitDrop(st, part, keep, zeroOnly) {
     .join("");
 }
 function heldBoundDrop(st, part) {
+  // Multi-Tailed: Binding Any Tail will Drop All Held Items from Every Tail
+  if (/Tail/.test(part || "") && !/Snake/.test(part) && regRule(st, "allTailsBound"))
+    return computeFor(st)
+      .parts.filter(p => /Tail/.test(p.n) && !/Snake/.test(p.n))
+      .flatMap(p => heldOn(st, p.n).map(o => " · " + heldDropOne(st, o, part + " bound")))
+      .join("");
   return heldOn(st, part)
     .map(o => " · " + heldDropOne(st, o, part + " bound"))
     .join("");
