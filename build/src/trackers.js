@@ -169,7 +169,7 @@ const CUM_AT = { Outside: 0, Oral: 1, Ass: 2, Pussy: 3 },
 // CUM_X: the multiplier on the Cum penalties the current Ejaculation leaves (Glutton: ×2, boosted ½), read by the cumInto records
 let CUM_X = 1;
 const cumX = v => Math.floor(v * CUM_X);
-function cumHook(st, willing) {
+function cumHook(st, willing, cause) {
   const out = [];
   let inside = 0;
   const gx = st.cur.cumX;
@@ -200,8 +200,36 @@ function cumHook(st, willing) {
       CUM_X = 1;
     });
   });
-  if (willing && !inside) out.push("Outside: whoever it lands on loses " + CUM_MANA[0] + " Mana unless they Evade");
+  if (willing && !inside) {
+    // Outside (ruling 2026-11-27): it lands on one Near Character of the ejaculator's choice, who loses 25 Mana unless their
+    // Evasion Roll beats the roll that caused the Ejaculation (cause, carried by the Willing prompt's button)
+    const near = TABS.filter(t => t !== st && rangeBetween(st, t) === "Near");
+    if (near.length && st === ST) {
+      prompt_(
+        "Ejaculation Outside",
+        "Who does it land on? They lose " + CUM_MANA[0] + " Mana unless their Evasion Roll beats " + (cause | 0) + ".",
+        near
+          .map(t => ({ label: tabName(t), fn: "ejacOutside", arg: TAB_ID(t) + "|" + (cause | 0) }))
+          .concat([{ label: "Nobody", fn: "none" }])
+      );
+      out.push("Outside: pick who it lands on");
+    } else out.push("Outside: no one Near");
+  }
   return out.length ? " · " + out.join(" · ") : "";
+}
+// an Outside Ejaculation landing on t (from the ejaculator st): an Evasion Roll that beats the causing roll avoids it
+function ejacOutsideOn(st, t, cause) {
+  const need = (cause | 0) + 1;
+  if (rollCheck(t, "EVA", need, "Ejaculation Outside")) return tabName(t) + " Evaded the Semen";
+  const out = [];
+  if (!regFirst("semenGuard", t, "Outside", st) && auto("sensMana")) {
+    const m = Math.min(t.cur.mm | 0, CUM_MANA[0]);
+    t.cur.mm = (t.cur.mm | 0) - m;
+    out.push(tabName(t) + " Mana −" + m + " (Outside)");
+  } else out.push(tabName(t) + ": Semen landed Outside");
+  const b = bcSemen(t, "Outside", st);
+  if (b) out.push(tabName(t) + ": " + b);
+  return out.join(" · ");
 }
 
 // ---- traps on a position (Devious Trap, Rune Trap): triggered when an opponent enters or leaves that group

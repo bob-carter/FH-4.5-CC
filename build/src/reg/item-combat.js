@@ -235,11 +235,24 @@ REG("Professional Camera", {
   }
 });
 REG("Flashlight", {
-  // cancels Umbrakinesis Sustained Spells on Near or Far characters (letting Apparitions be hit physically is rule text)
+  // cancels Umbrakinesis Sustained Spells on Near or Far characters; an Apparition Near or Far is affected by Physical Actions
+  // for 2 Turns (the Flashlight's own line, ruling 2026-11-27; appGhost reads the flag appLit)
   use: {
     cost: { AP: 1 },
     run(st) {
       const out = [];
+      TABS.filter(t => t !== st && rangeBetween(st, t) !== "Distant" && recOf(t, "Apparition")).forEach(t => {
+        const e = fxNamed(t, "Flashlight (Apparition)");
+        if (e) removeEffect(t, e.id);
+        addEffect(t, {
+          name: "Flashlight (Apparition)",
+          src: "Flashlight",
+          turns: 2,
+          flags: { appLit: 1 },
+          note: "Lit by a Flashlight: affected by Physical Actions for 2 Turns"
+        });
+        out.push(tabName(t) + " affected by Physical Actions for 2 Turns");
+      });
       // a Shadow in range is dispersed too (darkDisperse, reg/magic-r-y.js)
       TABS.filter(t => t !== st && rangeBetween(st, t) !== "Distant" && t.cur && t.cur.shadowAP).forEach(t => {
         const d = darkDisperse(t, "Flashlight");

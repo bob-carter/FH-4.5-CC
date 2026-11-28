@@ -14,7 +14,7 @@ X("Serpentine Creature",{"ESC@SNAKE":10},{inc:"Multi-Legged,Prehensile Tail",par
 X("Exotic Meat",{},{req:"cock",t:[["Tying The Knot",{}],["Bumpy Ride (+5 opp. Sens; 2 dmg)",{"VIO@CK":-5}],["Drill Bit (Cock Violate ×2)",{"VIO@CK*":2},{},[],[],{cockDmgX:1}],["Prehensile Worm (Cock Violate ½)",{"VIO@CK/":2}]]});
 
 G("Non-Human","Fantastical",0);
-X("Multi-Armed",{},{v:["Extra arms",2,6],f:{AP:"V",OFF:"-5*V"},inc:"Multi-Tailed: Immediate,Multi-Tentacled,Armless",note:"−1 AP and −10 EVA per bound arm. Opponents gain +5 Offensive per extra arm."});
+X("Multi-Armed",{},{v:["Extra arms",2,6],f:{AP:"V",OFF:"-5*V"},inc:"Multi-Tailed,Multi-Tentacled,Armless",note:"−1 AP and −10 EVA per bound arm. Opponents gain +5 Offensive per extra arm."});
 X("Armless",{},{inc:"Handicapped: Missing Arm,Multi-Armed,Cybernetics: Arm Mod",fl:{noArms:1}});
 X("Multi-Legged",{},{v:["Extra legs",1,8],f:{EVA:"min(12,2*V)"},inc:"Handicapped,Legless,Serpentine Creature",note:"−10 EVA per leg at 0 HP. Evasion disabled if any leg is bound."});
 X("Legless",{},{inc:"Handicapped,Multi-Legged,Serpentine Creature,Cybernetics: Leg Mod,Battle Dancer,Right To Bear Legs,group:Movement",fl:{noLegs:1,evaDice:10}});

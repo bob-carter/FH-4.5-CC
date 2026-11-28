@@ -336,6 +336,25 @@ REG("Lust Aura", {
     }
   }
 });
+// what lets Magic Devour consume this Spell (ruling 2026-11-27: only a Spell the listed protection would stop): Mana Barrier, a
+// Spell they can Barrier; Elemental Resistance / Immunity / Absorption, a Spell imbued with their chosen Elemental; Elemental
+// Affinity, one imbued with the Elemental it makes them Immune to; Elemental Imbalance, one they Resist. Magic Resistant
+// activates it on its own d2 of 1 (reg/soul-i-r.js), not from here
+function devourBy(st, p) {
+  const els = [...new Set((p.imbue || []).map(elemOf))];
+  if (hasName(st, "Mana Barrier") && !p.noBar) return "Mana Barrier";
+  for (const n of ["Elemental Resistance", "Elemental Immunity", "Elemental Absorption"])
+    if (els.some(el => elemPicked(st, n, el))) return n;
+  if (
+    recsOf(st, "Elemental Affinity").some(
+      o => els.includes(IMB_ELEM[o.tier | 0]) && IMB_ELEM[o.tier | 0] !== "Malignus"
+    )
+  )
+    return "Elemental Affinity";
+  if (recOf(st, "Elemental Imbalance") && els.some(el => imbalanceOf(st).res.includes(el)))
+    return "Elemental Imbalance";
+  return "";
+}
 REG("Magic Devour", {
   prompts: {
     devourDrop(n) {
@@ -355,7 +374,7 @@ REG("Magic Devour", {
         hasName(ST, "Elemental Affinity") ||
         hasName(ST, "Elemental Imbalance") ||
         hasName(ST, "Magic Resistant")),
-    when: p => p.type === "SPELL" || !!p.textSpell,
+    when: p => (p.type === "SPELL" || !!p.textSpell) && !!devourBy(ST, p),
     label: "Magic Devour",
     run: p => {
       const corr = (p.imbue || []).some(n => /Corrupted/.test(n)),

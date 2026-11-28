@@ -327,20 +327,22 @@ function hibernateApply(e) {
   const s = e.stage | 0,
     p = -2 * s;
   e.mods = { OFF: p, EVA: p, ESC: p, STR: p, RES: p };
-  if (s >= 3) e.mods["SD/"] = 2;
-  if (s >= 4) e.mods["PD/"] = 2;
+  // the Stage table (Google Doc 2026-11-27; user 2026-11-28): Stage 2 Spell Damage halved, 3 Physical Damage halved, 4 rolls
+  // made twice (lower kept), 5 AP Cost doubled, 6 only Resistance and Sensitivity; lower Stages' penalties persist
+  if (s >= 2) e.mods["SD/"] = 2;
+  if (s >= 3) e.mods["PD/"] = 2;
   e.dis = s >= 6 ? ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR"] : [];
-  if (s >= 5) {
-    e.flags.twice = 1;
-    e.flags.apX = 1;
-  } else {
-    delete e.flags.twice;
-    delete e.flags.apX;
-  }
+  if (s >= 4) e.flags.twice = 1;
+  else delete e.flags.twice;
+  if (s >= 5) e.flags.apX = 1;
+  else delete e.flags.apX;
   e.note =
     "Stage " +
     s +
-    (s >= 5 ? " · rolls made twice, lower kept · AP costs doubled" : "") +
+    (s >= 2 ? " · Spell Damage halved" : "") +
+    (s >= 3 ? " · Physical Damage halved" : "") +
+    (s >= 4 ? " · rolls made twice, lower kept" : "") +
+    (s >= 5 ? " · AP costs doubled" : "") +
     (s >= 6 ? " · only Resistance and Sensitivity" : "");
 }
 function hibernateCheck(total) {

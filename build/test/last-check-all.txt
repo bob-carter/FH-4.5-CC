@@ -1,7 +1,8 @@
-Full check: current v0.7.146.0 against HEAD (587987c)
+Full check: current v0.7.147.0 against HEAD (50c694e)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: identical (477 entries)
-Rules: 2273 / 2273 pass
+Tables: 1 differences (477 entries)
+  RX Magic Devour: differs
+Rules: 2281 / 2281 pass
 Files: 71 / 71 pass
-PASSED in 197 s
+FAILED in 226 s

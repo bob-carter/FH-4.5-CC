@@ -2332,10 +2332,6 @@
    "s": "built",
    "where": "Ejaculation −800 PP, Delay (0 AP), the opponent's penalty by where, the Refractory Period (actions.js)"
   },
-  "Base|Willing Ejaculation|Outside | -25": {
-   "s": "gap",
-   "why": "Willing Ejaculation Outside: the -25 Mana (unless Evaded) is a note, not applied (claim check v49)"
-  },
   "Base|Willing Ejaculation|Oral | -50": {
    "s": "built",
    "where": "Ejaculation −800 PP, Delay (0 AP), the opponent's penalty by where, the Refractory Period (actions.js)"
@@ -11849,10 +11845,6 @@
   "Items|Flashlight|Illuminate the darkness! The bright light by this portable marvel of modern tech can Cancel Umbrakin": {
    "s": "built",
    "where": "entry Flashlight (its data / registry record)"
-  },
-  "Items|Flashlight|A less obvious use is its ability to temporarily allow Apparition Characters to be affected by Physi": {
-   "s": "gap",
-   "why": "Flashlight: Apparitions affected by Physical Actions for 2 turns (the partial table)"
   },
   "Items|Cellphone|Active | Weight: Light | Held | OD: 1/1": {
    "s": "built",
@@ -23325,10 +23317,6 @@
    "s": "built",
    "where": "entry Multi-Armed (its data / registry record)"
   },
-  "Body|Multi-Armed|- Multi-Tailed": {
-   "s": "gap",
-   "why": "Multi-Armed: its list bars Multi-Tailed, but only Multi-Tailed: Immediate is barred (Multi-Tailed's own list names Multi-Armed under Immediate only): ruling question open (claim check v34)"
-  },
   "Body|Multi-Armed|- Multi-Tentacled": {
    "s": "built",
    "where": "entry Multi-Armed (its data / registry record)"
@@ -34412,42 +34400,6 @@
    "s": "built",
    "where": "entry Elemental Resistance (its data / registry record)"
   },
-  "Magic|Elemental Resistance|Elemental Vulnerabilities or Weaknesses earned from the following cannot be Removed with Elemental R": {
-   "s": "gap",
-   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
-  },
-  "Magic|Elemental Resistance|- Fuzzy Fluff": {
-   "s": "gap",
-   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
-  },
-  "Magic|Elemental Resistance|- Shiny Scales": {
-   "s": "gap",
-   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
-  },
-  "Magic|Elemental Resistance|- Plushy Plumage": {
-   "s": "gap",
-   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
-  },
-  "Magic|Elemental Resistance|- Slippery Slime": {
-   "s": "gap",
-   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
-  },
-  "Magic|Elemental Resistance|- Extreme Stretchiness": {
-   "s": "gap",
-   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
-  },
-  "Magic|Elemental Resistance|- Elemental Imbalance": {
-   "s": "gap",
-   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
-  },
-  "Magic|Elemental Resistance|- Holy": {
-   "s": "gap",
-   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
-  },
-  "Magic|Elemental Resistance|- Demonic": {
-   "s": "gap",
-   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
-  },
   "Magic|Elemental Resistance|The Same Elemental cannot have its Damage Halved Multiple Times. Items Enhanced with this Trait will": {
    "s": "built",
    "where": "entry Elemental Resistance (its data / registry record)"
@@ -34460,33 +34412,13 @@
    "s": "built",
    "where": "entry Elemental Immunity (its data / registry record)"
   },
-  "Magic|Elemental Immunity|- Fuzzy Fluff": {
-   "s": "gap",
-   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
-  },
-  "Magic|Elemental Immunity|- Shiny Scales": {
-   "s": "gap",
-   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
-  },
-  "Magic|Elemental Immunity|- Plushy Plumage": {
-   "s": "gap",
-   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
-  },
-  "Magic|Elemental Immunity|- Slippery Slime": {
-   "s": "gap",
-   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
-  },
   "Magic|Elemental Immunity|- Elemental Imbalance": {
    "s": "gap",
-   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
-  },
-  "Magic|Elemental Immunity|- Holy": {
-   "s": "gap",
-   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
+   "why": "Elemental Immunity: Elemental Imbalance's Resistance isn't upgraded to Negating (it is applied in the damage step after the Elemental one, reg/soul-e-h.js damaged) (re-read 2026-11-28)"
   },
   "Magic|Elemental Immunity|- Demonic": {
    "s": "gap",
-   "why": "Elemental Immunity: the listed sources' Weaknesses aren't kept (Immunity overrides them), which the rule says it can't remove: the Open Elemental Resistance ruling question applies (claim check v36)"
+   "why": "Elemental Immunity: Demonic's protection upgraded to Negating: the sheet gives Demonic no Elemental reduction to upgrade (only its Sacratus Weakness, which stays) (re-read 2026-11-28)"
   },
   "Magic|Elemental Immunity|- Elemental Resistance": {
    "s": "built",
@@ -34933,14 +34865,6 @@
    "s": "built",
    "where": "entry Magic Devour (its data / registry record)"
   },
-  "Magic|Passive|- Elemental Affinity (Only Against An Elemental The Character Is Immune To)": {
-   "s": "gap",
-   "why": "Magic Devour: the trigger conditions (Elemental Affinity only against an Elemental they're Immune to, Elemental Imbalance only against one they Resist, Magic Resistance only on a roll of 1) aren't built: any Spell offers it (claim check v44)"
-  },
-  "Magic|Passive|- Elemental Imbalance (Only Against An Elemental The Character Is Resistant To)": {
-   "s": "gap",
-   "why": "Magic Devour: the trigger conditions (Elemental Affinity only against an Elemental they're Immune to, Elemental Imbalance only against one they Resist, Magic Resistance only on a roll of 1) aren't built: any Spell offers it (claim check v44)"
-  },
   "Magic|Passive|- Elemental Resistance #2": {
    "s": "built",
    "where": "entry Magic Devour (its data / registry record)"
@@ -34952,10 +34876,6 @@
   "Magic|Passive|- Elemental Absorption": {
    "s": "built",
    "where": "entry Magic Devour (its data / registry record)"
-  },
-  "Magic|Passive|- Magic Resistance (Must Roll A 1)": {
-   "s": "gap",
-   "why": "Magic Devour: the trigger conditions (Elemental Affinity only against an Elemental they're Immune to, Elemental Imbalance only against one they Resist, Magic Resistance only on a roll of 1) aren't built: any Spell offers it (claim check v44)"
   },
   "Magic|Passive|- Mana Barrier #2": {
    "s": "built",
@@ -37928,22 +37848,6 @@
   "Magic|Corruption Stage: Blemished Or Higher|Stage 1 | Slightly drowsy. | -2 to Offensive, Evasion, Escape, Struggle, and Resistance. Roll Penalt": {
    "s": "built",
    "where": "entry Hibernate (its data / registry record)"
-  },
-  "Magic|Corruption Stage: Blemished Or Higher|Stage 2 | Eyes drooping. | Spell Damage Halved (Rounded Down).": {
-   "s": "gap",
-   "why": "Hibernate: the Stage 2–5 effects apply one Stage later in the sheet (Spell Damage halved from Stage 3, Physical from 4, Rolls twice and AP doubled from 5), pending the Open ruling on the Stage table's alignment (claim check v34)"
-  },
-  "Magic|Corruption Stage: Blemished Or Higher|Stage 3 | Nodding off. | Physical Damage Halved (Rounded Down).": {
-   "s": "gap",
-   "why": "Hibernate: the Stage 2–5 effects apply one Stage later in the sheet (Spell Damage halved from Stage 3, Physical from 4, Rolls twice and AP doubled from 5), pending the Open ruling on the Stage table's alignment (claim check v34)"
-  },
-  "Magic|Corruption Stage: Blemished Or Higher|Stage 4 | Completely exhausted. | All Rolls, with the exception of Sensitivity, are done Twice. Lowe": {
-   "s": "gap",
-   "why": "Hibernate: the Stage 2–5 effects apply one Stage later in the sheet (Spell Damage halved from Stage 3, Physical from 4, Rolls twice and AP doubled from 5), pending the Open ruling on the Stage table's alignment (claim check v34)"
-  },
-  "Magic|Corruption Stage: Blemished Or Higher|Stage 5 | Barely conscious. | AP Cost is Doubled.": {
-   "s": "gap",
-   "why": "Hibernate: the Stage 2–5 effects apply one Stage later in the sheet (Spell Damage halved from Stage 3, Physical from 4, Rolls twice and AP doubled from 5), pending the Open ruling on the Stage table's alignment (claim check v34)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|Stage 6 | Dead asleep. | Can only make Resistance and Sensitivity Rolls. All other Actions Disabled.": {
    "s": "built",
@@ -42516,10 +42420,6 @@
   "Physical|Passive|The Character loves to focus their attention on engorged teats. Lewd Rolls can immediately Target Ni": {
    "s": "built",
    "where": "entry Nipple Play (its data / registry record)"
-  },
-  "Physical|Passive|The Character loves to focus their attention on sensitive buds. Lewd Rolls can immediately Target Cl": {
-   "s": "gap",
-   "why": "Clit Play: the +10 Clit Sensitivity Roll is built, but Lewd Rolls still can't Target the Clit before 150 PP (claim check v48 sample)"
   },
   "Physical|Active|The Character intimately knows how to move their body. Every Successful Violate Roll will allow them": {
    "s": "built",

@@ -995,7 +995,7 @@ const ACT = {
     } else {
       dropWilling(ST);
       {
-        const ch = cumHook(ST, true);
+        const ch = cumHook(ST, true, +(el.dataset.cause || 0));
         if (ch) log("Semen", ch.slice(3));
       }
       {
@@ -1048,7 +1048,7 @@ const ACT = {
           "Willing Ejaculation",
           "Masturbating: roll " + raw + " is in the top 20 %. Ejaculate, or Delay it for 0 AP.",
           [
-            { label: "Ejaculate", fn: "willingEjac", cls: "primary" },
+            { label: "Ejaculate", fn: "willingEjac", cls: "primary", arg: raw }, // arg: the roll that caused it
             { label: "Delay (0 AP)", fn: "willingDelay" }
           ]
         );
@@ -2016,11 +2016,16 @@ Object.assign(PROMPT_FN, EXTRA_PROMPT, {
   }
 });
 Object.assign(PROMPT_FN, {
-  willingEjac() {
-    ACT.ejaculate({ dataset: { k: "Willing" } });
+  willingEjac(cause) {
+    ACT.ejaculate({ dataset: { k: "Willing", cause: cause | 0 } });
   },
   willingDelay() {
     ACT.delayEjac();
+  },
+  ejacOutside(a) {
+    const [id, c] = String(a).split("|"),
+      t = tabOf(id);
+    if (t) log("Ejaculation Outside", ejacOutsideOn(ST, t, +c || 0));
   }
 });
 Object.assign(PROMPT_FN, REACT_FN, {

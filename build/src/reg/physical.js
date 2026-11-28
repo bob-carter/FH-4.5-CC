@@ -565,6 +565,7 @@ REG("Cleave", {
 });
 REG("Clit Play", {
   order: 5,
+  rules: { clitPlay: 1 }, // Lewd Rolls Target Clits at any PP (encounter.js zoneBlock)
   orders: { send: 5.1 },
   send(st, o, P) {
     // Dedicated Warrior (~Perversion~): a +20 Modifier

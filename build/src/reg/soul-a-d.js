@@ -250,7 +250,7 @@ REG("Apothecary", {
 const APP_PHYS = ["ATT", "GRA", "LEW", "VIO"];
 const appGhost = t => {
   const o = recOf(t, "Apparition");
-  return !!o && !(o.c || {})["Made Physical (Milk / Semen / Anima / light)"];
+  return !!o && !(o.c || {})["Made Physical (Milk / Semen / Anima / light)"] && !fxFlag(t, "appLit");
 };
 const APP_MP = "Made Physical (Milk / Semen / Anima / light)";
 const appMakePhys = (st, o, why) => {

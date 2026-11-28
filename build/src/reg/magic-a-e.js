@@ -981,11 +981,36 @@ const elemStatuses = el =>
     .filter(k => k.split(":")[0].trim() === el)
     .map(k => IMBUE[k].status && IMBUE[k].status.n)
     .filter(Boolean);
+// "Elemental Vulnerabilities or Weaknesses earned from the following cannot be Removed with Elemental Resistance" (ruling
+// 2026-11-27): against a Weakness one of them gives that Elemental, Resistance does nothing and the damage stays doubled
+const ER_KEEP = [
+  "Fuzzy Fluff",
+  "Shiny Scales",
+  "Plushy Plumage",
+  "Slippery Slime",
+  "Extreme Stretchiness",
+  "Holy",
+  "Demonic"
+];
+function erKeptWeak(st, el) {
+  for (const n of ER_KEEP) {
+    const o = recOf(st, n),
+      R = REGS[n];
+    if (o && R && typeof R.elemTaken === "function") {
+      const v = R.elemTaken(st, o, el);
+      if (v && v.x > 1) return n;
+    }
+  }
+  if (recOf(st, "Elemental Imbalance") && imbalanceOf(st).vul.includes(el)) return "Elemental Imbalance";
+  return "";
+}
 REG("Elemental Resistance", {
   order: 30,
   elemTaken(st, o, el) {
-    if (elemPicked(st, "Elemental Resistance", el))
-      return { x: 0.5, dmgOnly: 1, txt: "Elemental Resistance: " + el + " ½" };
+    if (!elemPicked(st, "Elemental Resistance", el)) return;
+    const w = erKeptWeak(st, el);
+    if (w) return { x: 1, txt: "Elemental Resistance can't remove " + w + "'s " + el + " Weakness" };
+    return { x: 0.5, dmgOnly: 1, txt: "Elemental Resistance: " + el + " ½" };
   },
   immuneTest(st, o, n, b) {
     return recsOf(st, "Elemental Resistance").some(x => elemStatuses(IMB_ELEM[x.tier | 0]).includes(b));

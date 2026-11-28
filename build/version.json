@@ -1,7 +1,22 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.146.0",
+  "version": "0.7.147.0",
   "changelog": [
+    {
+      "v": "0.7.147.0",
+      "date": "2026-11-28",
+      "notes": [
+        "Rulings of 2026-11-27 (second batch) and Hibernate (2026-11-28)",
+        "Multi-Armed is incompatible with both kinds of Multi-Tailed (Immediate and Gradual)",
+        "Hibernate follows the Doc’s Stage table: Spell Damage halved from Stage 2, Physical Damage from 3, rolls made twice (lower kept) from 4, AP costs doubled from 5, only Resistance and Sensitivity at 6 (each used to come one Stage later)",
+        "Elemental Resistance can’t remove a Weakness from Fuzzy Fluff, Shiny Scales, Plushy Plumage, Slippery Slime, Extreme Stretchiness, Elemental Imbalance, Holy or Demonic: against such a Weakness it does nothing, and the damage stays doubled (it used to cancel it)",
+        "Magic Devour is offered only against a Spell its protection would stop: one they can Mana Barrier, one imbued with their Elemental Resistance / Immunity / Absorption Elemental, the Elemental Affinity makes them Immune to, or one Elemental Imbalance makes them Resist (Magic Resistant still triggers it on its d2 of 1)",
+        "Willing Ejaculation Outside: the ejaculator picks one Near Character it lands on; they lose 25 Mana unless their Evasion Roll beats the roll that caused the Ejaculation (it used to be a note)",
+        "Flashlight: an Apparition Near or Far is affected by Physical Actions for 2 Turns",
+        "Clit Play: Lewd Rolls can Target the Clit at any PP",
+        "Fixed: Elemental Immunity (or Absorption) owned together with an Elemental Weakness (Demonic’s Sacratus ×2, the coats’ ×2) made that imbue’s damage NaN; the upgrade now adds no factor of its own"
+      ]
+    },
     {
       "v": "0.7.146.0",
       "date": "2026-11-27",

@@ -39047,5 +39047,121 @@
    "b": "Magic",
    "q": "86 | -100 Resistance For 1 Turn"
   }
+ ],
+ "r1127b.multiArmed": [
+  {
+   "b": "Body",
+   "q": "- Early Sacrifice Exchange … - Multi-Tailed"
+  }
+ ],
+ "r1127b.hibernate": [
+  {
+   "b": "Magic",
+   "q": "Stage 2 | Eyes drooping. | Spell Damage Halved (Rounded Down)."
+  },
+  {
+   "b": "Magic",
+   "q": "Stage 3 | Nodding off. | Physical Damage Halved (Rounded Down)."
+  },
+  {
+   "b": "Magic",
+   "q": "Stage 4 | Completely exhausted. | All Rolls, with the exception of Sensitivity, are done Twice. Lower Roll is Chosen."
+  },
+  {
+   "b": "Magic",
+   "q": "Stage 5 | Barely conscious. | AP Cost is Doubled."
+  }
+ ],
+ "r1127b.elemRes": [
+  {
+   "b": "Magic",
+   "q": "Elemental Vulnerabilities or Weaknesses earned from the following cannot be Removed with Elemental Resistance."
+  },
+  {
+   "b": "Magic",
+   "q": "- Fuzzy Fluff"
+  },
+  {
+   "b": "Magic",
+   "q": "- Fuzzy Fluff … - Shiny Scales"
+  },
+  {
+   "b": "Magic",
+   "q": "- Plushy Plumage"
+  },
+  {
+   "b": "Magic",
+   "q": "- Slippery Slime"
+  },
+  {
+   "b": "Magic",
+   "q": "- Extreme Stretchiness"
+  },
+  {
+   "b": "Magic",
+   "q": "- Elemental Imbalance"
+  },
+  {
+   "b": "Magic",
+   "q": "- Holy"
+  },
+  {
+   "b": "Magic",
+   "q": "- Holy … - Demonic"
+  }
+ ],
+ "r1127b.elemImm": [
+  {
+   "b": "Magic",
+   "q": "Their Chosen Elemental flows freely through their Body, further strengthening their defenses. The following will have its protection upgraded from Reducing Elemental Damage to outright Negating it. … - Fuzzy Fluff"
+  },
+  {
+   "b": "Magic",
+   "q": "Their Chosen Elemental flows freely through their Body, further strengthening their defenses. The following will have its protection upgraded from Reducing Elemental Damage to outright Negating it. … - Shiny Scales"
+  },
+  {
+   "b": "Magic",
+   "q": "Their Chosen Elemental flows freely through their Body, further strengthening their defenses. The following will have its protection upgraded from Reducing Elemental Damage to outright Negating it. … - Plushy Plumage"
+  },
+  {
+   "b": "Magic",
+   "q": "Their Chosen Elemental flows freely through their Body, further strengthening their defenses. The following will have its protection upgraded from Reducing Elemental Damage to outright Negating it. … - Slippery Slime"
+  },
+  {
+   "b": "Magic",
+   "q": "Their Chosen Elemental flows freely through their Body, further strengthening their defenses. The following will have its protection upgraded from Reducing Elemental Damage to outright Negating it. … - Holy"
+  }
+ ],
+ "r1127b.devour": [
+  {
+   "b": "Magic",
+   "q": "- Elemental Affinity (Only Against An Elemental The Character Is Immune To)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Elemental Imbalance (Only Against An Elemental The Character Is Resistant To)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Magic Resistance (Must Roll A 1)"
+  }
+ ],
+ "r1127b.ejacOutside": [
+  {
+   "b": "Base",
+   "q": "Outside | -25"
+  }
+ ],
+ "r1127b.flashlight": [
+  {
+   "b": "Items",
+   "q": "A less obvious use is its ability to temporarily allow Apparition Characters to be affected by Physical Actions. Lasts 2 Turns. Must be Near or Far."
+  }
+ ],
+ "r1127b.clitPlay": [
+  {
+   "b": "Physical",
+   "q": "The Character loves to focus their attention on sensitive buds. Lewd Rolls can immediately Target Clits and force their Opponent to make a Clit Sensitivity Roll with a +10 Modifier."
+  }
  ]
 }

@@ -556,6 +556,7 @@ function elemCombine(L, brk) {
     imm = false,
     inc = 1;
   L.forEach(v => {
+    if (v.x == null) return; // an upgrade only (Elemental Immunity / Absorption): no factor of its own
     if (v.x === 0) imm = true;
     else if (v.x < 1) red = true;
     else inc *= v.x;
@@ -649,6 +650,8 @@ function zoneBlock(t, type, z) {
   if (t !== ST && (peHeldZone(type) || {}).zone === z) return ""; // a held piece that targets this Zone at once
   // Nipple Play: their Lewd Rolls can immediately Target Nipples
   if (z === "N" && type === "LEW" && t !== ST && regRule(ST, "nipplePlay")) return "";
+  // Clit Play: their Lewd Rolls can immediately Target Clits
+  if (z === "CT" && type === "LEW" && t !== ST && regRule(ST, "clitPlay")) return "";
   const need = z === "N" ? (f.nipT ?? 150) : z === "CT" ? (f.clitT ?? 150) : null;
   return need != null && pp < need ? nm + " can be targeted from " + need + " PP (now " + pp + ")" : "";
 }
@@ -1083,8 +1086,9 @@ function willingChance(A, p) {
       " % for roll " +
       r.n +
       " in a row with it: you can Ejaculate (Willing), or Delay it for 0 AP.",
+    // arg: the roll that caused it (an Outside Ejaculation's Evasion must beat it, ruling 2026-11-27)
     btns: [
-      { label: "Ejaculate", fn: "willingEjac" },
+      { label: "Ejaculate", fn: "willingEjac", arg: p.total | 0 },
       { label: "Delay (0 AP)", fn: "willingDelay" }
     ]
   });
