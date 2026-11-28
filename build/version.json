@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.153.0",
+  "version": "0.7.154.0",
   "changelog": [
+    {
+      "v": "0.7.154.0",
+      "date": "2026-11-28",
+      "notes": [
+        "Partial build-out 15 (Phase 3, C3 part 3: the Dubious Shield, Apothecary's chosen Effects)",
+        "Scavenger's Dubious Shield (Something Sturdy) is a reaction now: against any Offensive Roll but a Curse, Rune Trap or Devious Trap, an Additional d100 Shield Roll; won, it blocks the roll. It can't Negate Damage like a real Shield; Spells and Physical Attacks wear its OD down, and damage past its OD breaks it, though it still protects that time. A Quarter of the Damage (Rounded Down) goes to its Limb (Lower Arm Armor first), and Fulgur's in full unless the Dubious Shield is Imbued with Fulgur (a tick on the item); it is only Dropped when that Limb reaches 0 HP. It Negates Bleed, Severed, Concussed, Elemental Status Effects and Toxicology.",
+        "Apothecary: a Heroine, Villain or Distinguished chooses Two Effects (an Effect's + and − versions count separately; +1 per Effects Upgrade, a new Upgrade field), Enemies by Category. Once chosen they can't be changed; if none are chosen yet, the first Concoction's Effects become the choice, and Concoctions can only use them."
+      ]
+    },
     {
       "v": "0.7.153.0",
       "date": "2026-11-28",

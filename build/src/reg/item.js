@@ -72,16 +72,18 @@ function shieldDie(o) {
 // Shield Mastery: the attacker's roll in the bottom 20% (Dedicated Warrior ~Defense~: 40%) does no damage
 const smBot = (st, p) =>
   hasName(st, "Shield Mastery") && (p.bot || pctOf(p) <= (regRule(st, "dwUpgrades") ? 0.4 : 0.2));
-function shieldTake(o, p, res) {
+// dub: a Dubious Shield (Scavenger): "incapable of Negating Damage like a real Shield", its OD the rolled one, and Fulgur's Full
+// Damage to both it and its Limb unless it is Imbued with Fulgur (o.fulgImb)
+function shieldTake(o, p, res, dub) {
   const ip = itemProps(BYKEY[o.key], o);
   if (p) p.shieldNeg = 1; // its Status Effects the Shield Negates (statusNeg, reg/shared.js)
-  const dnD = shieldDie(o);
+  const dnD = dub ? 0 : shieldDie(o);
   // Shield Mastery: an attacker's roll in the bottom 20% does no damage to the Shield
-  if (smBot(ST, p)) return "blocked with " + itemName(o) + " (Shield Mastery: their low roll does no damage)";
+  if (!dub && smBot(ST, p)) return "blocked with " + itemName(o) + " (Shield Mastery: their low roll does no damage)";
   // Armory Creation: a Materialized Shield imbued with an Elemental Negates Any Damage from the Same Elemental
   if (o.armEl && (p.imbue || []).map(elemOf).includes(o.armEl))
     return "blocked with " + itemName(o) + " (imbued with " + o.armEl + ": the " + o.armEl + " Damage is Negated)";
-  const fulgur = (p.imbue || []).some(n => /^Fulgur/.test(n));
+  const fulgur = (p.imbue || []).some(n => /^Fulgur/.test(n)) && !(dub && o.fulgImb);
   const dn = dnD && !fulgur && dnOn() ? dnRoll("shield", dnD) : 0,
     d = Math.max(0, (p.dmg | 0) - dn),
     out = [];
@@ -89,7 +91,7 @@ function shieldTake(o, p, res) {
   if (dn) out.push("Damage Negation d" + dnD + " = " + dn + dnTag("shield"));
   if (fulgur && dnD) out.push("Fulgur bypasses its Damage Negation");
   if ((d > 0 || p.shatter) && (p.type === "ATT" || p.type === "SPELL")) {
-    const mx = ip.od || 0,
+    const mx = dub ? o.odMax | 0 || o.od | 0 : ip.od || 0,
       cur = o.od ?? mx,
       idl = idealItemHit(o, d, p); // Tsukumogami · Ideal (reg/mods-tsuku.js)
     if (idl.txt) out.push(idl.txt);
@@ -321,9 +323,35 @@ REG("Something of Note", {
   // its owner picks how it is equipped (Held / Wearable / Insertable, sonControls); a worn one shows up as a linked
   // clothing piece (sonSync); Scavenge hands out found things as one
   item: { mode: 1, found: "other" },
+  // Something Sturdy: a Dubious Shield (o.dubShield). Against Any Offensive Roll (not a Curse, as the Shield; not Rune Trap or
+  // Devious Trap): an Additional Shield Roll on a d100. Won, it blocks the roll (shieldTake, dub): no Damage Negation; its OD
+  // worn down by Spells and Physical Attacks, broken past it but still protecting; a Quarter (Rounded Down) to its Limb (Lower
+  // Arm Armor first), Fulgur's Full Damage unless it is Imbued with Fulgur; dropped only at 0 HP on that Limb
+  reaction: {
+    has: () => ST.items.some(o => o.dubShield && o.eq && !o.dropped),
+    when: p =>
+      (OFFR.includes(p.type) || p.type === "SPELL") &&
+      p.type !== "CUR" &&
+      !["Rune Trap", "Devious Trap"].includes(p.sr) &&
+      !(p.pierce && p.pierce.length) &&
+      !p.noShield &&
+      !(p.tried || []).some(x => /^Something of Note/.test(x)),
+    roll: "SHD",
+    label: "Dubious Shield (d100)",
+    win: p => {
+      const L = ST.items.filter(o => o.dubShield && o.eq && !o.dropped),
+        o = L.find(x => slotParts(x.slot).includes(p && p.part)) || L[0];
+      return o ? shieldTake(o, p, null, true) : "";
+    }
+  },
   // Scavenger's Dubious Consumable (o.dubious, scavenge): Stuff your Mouth for 1 AP; the rolled effect (dubApply) lasts its d5
   // turns, and then the Consumable is permanently gone. Opponents can be force fed with a Violate Roll (forceSend)
-  itemUI: (st, o, i) => (o.dubious ? targetPick(st, o, i, "Feed", "Violate", true) : ""),
+  itemUI: (st, o, i) =>
+    o.dubious
+      ? targetPick(st, o, i, "Feed", "Violate", true)
+      : o.dubShield
+        ? chk(`items.${i}.fulgImb`, o.fulgImb, "Imbued with Fulgur (not bypassed by Fulgur)")
+        : "",
   use: {
     avail: o => !!o.dubious,
     cost: { AP: 1 },

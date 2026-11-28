@@ -25,6 +25,16 @@ function apoArgList() {
   return `<datalist id="apoArgs">${[...new Set(L)].map(n => `<option value="${esc(n)}">`).join("")}</datalist>`;
 }
 const apoEntry = n => E.find(e => e.n === n && e.b !== "Item");
+const apoPickN = (st, o) => apoN(st, 2, st.id.type === "Enemy" ? 0 : o.effUp);
+const apoPicks = o =>
+  Object.keys(o || {})
+    .filter(k => /^pick\d+$/.test(k) && o[k])
+    .map(k => o[k]);
+const apoKey = c => c.fx + (c.fx === "milk" ? "" : c.sign === "-" ? "-" : "+");
+const apoKeyTxt = k => {
+  const f = (APO_FX().find(x => x[0] === k.replace(/[+-]$/, "")) || [k, k])[1];
+  return /-$/.test(k) ? "− " + f : /\+$/.test(k) ? "+ " + f : f;
+};
 // what an Apothecary effect does beyond the Consumable ones (t drinks; lt Lingering turns, lr Lasting rests). A Consumable's
 // (c.src "Consumable", Consumable Connoisseur) Lasting Characteristic ends on the Rest its weight sets (c.rest: lastRest)
 function apoApply(st, c, t, lt, lr) {
@@ -198,6 +208,26 @@ REG("Apothecary", {
         n = apoN(ST, 2, o.mixUp),
         ix = ST.chars.indexOf(o);
       let h = pickTab([ST].concat(nearOf(ST)), "who drinks") + apoArgList();
+      // the chosen Effects: fixed once chosen (a picked one shows as text)
+      {
+        const pn = apoPickN(ST, o),
+          opts = APO_FX().flatMap(([k, l]) =>
+            k === "milk"
+              ? [[k, l]]
+              : [
+                  [k + "+", "+ " + l],
+                  [k + "-", "− " + l]
+                ]
+          );
+        h += `<span class="tiny muted">Chosen Effects (${pn})</span> `;
+        for (let j = 0; j < pn; j++)
+          h +=
+            ix >= 0 && o["pick" + j]
+              ? `<span class="chip">${esc(apoKeyTxt(o["pick" + j]))}</span>`
+              : ix >= 0
+                ? sel(`chars.${ix}.pick${j}`, [["", "— choose —"]].concat(opts), "", 'style="width:auto"')
+                : "";
+      }
       for (let j = 0; j < n; j++)
         h +=
           sel(
@@ -218,7 +248,7 @@ REG("Apothecary", {
           `<input class="abil-in s" data-in="a${j}" list="apoArgs" placeholder="roll / status / name" style="width:130px">`;
       // the level-up upgrades (one per Level): Vials, Effects per Concoction, Lingering turns, Lasting Rests
       if (ix >= 0 && ST.id.type !== "Enemy")
-        h += `<span class="tiny muted">Upgrades</span> Vials ${num(`chars.${ix}.vialUp`, o.vialUp | 0, "s", "min=0")} Effects ${num(`chars.${ix}.mixUp`, o.mixUp | 0, "s", "min=0")} Lingering ${num(`chars.${ix}.turnUp`, o.turnUp | 0, "s", "min=0")} Lasting ${num(`chars.${ix}.restUp`, o.restUp | 0, "s", "min=0")}`;
+        h += `<span class="tiny muted">Upgrades</span> Vials ${num(`chars.${ix}.vialUp`, o.vialUp | 0, "s", "min=0")} Effects ${num(`chars.${ix}.effUp`, o.effUp | 0, "s", "min=0")} Combined ${num(`chars.${ix}.mixUp`, o.mixUp | 0, "s", "min=0")} Lingering ${num(`chars.${ix}.turnUp`, o.turnUp | 0, "s", "min=0")} Lasting ${num(`chars.${ix}.restUp`, o.restUp | 0, "s", "min=0")}`;
       return h;
     },
     use: i => {
@@ -237,6 +267,17 @@ REG("Apothecary", {
           });
         }
       if (!L.length) return false;
+      // only the chosen Effects (none chosen yet: this Concoction's become the choice, up to the number allowed)
+      const P = apoPicks(o),
+        add = [...new Set(L.map(apoKey))].filter(k => !P.includes(k));
+      if (P.length + add.length > apoPickN(ST, o)) {
+        note(
+          P.length
+            ? "Not among the chosen Effects: " + add.map(apoKeyTxt).join(", ") + "."
+            : "Only " + apoPickN(ST, o) + " Effects can be chosen."
+        );
+        return false;
+      }
       const milk = L.some(c => c.fx === "milk");
       if (milk && trkGet(ST, "mj") < 25) {
         note("Milk in a Concoction needs 25 MJ.");
@@ -250,6 +291,7 @@ REG("Apothecary", {
         ? forceSend(ST, t, { k: "apo", L, lt, lr, x, milk }, "Force-feed a Concoction", true)
         : null;
       if (fx === false) return false;
+      add.forEach((k, j) => (o["pick" + (P.length + j)] = k)); // fixed once chosen
       if (milk) mjSpend(ST, 25);
       trkAdd(ST, "vials", -1);
       if (fx) return fx + " (" + trkGet(ST, "vials") + " Vials left)";

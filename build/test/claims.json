@@ -29887,7 +29887,7 @@
   },
   "Soul|Heroines, Villains, & Distinguished|Heroines, Villains, and Distinguished start with the choice of Two Effects and can craft a Concoctio": {
    "s": "gap",
-   "why": "Apothecary: the Effects a Heroine has chosen (two at the start, fixed once chosen) aren't tracked: any Effect can be poured; the Combined Effects limit is built (claim check v29)"
+   "why": "Apothecary: the chosen Effects (Two at the start, fixed once chosen) and the Combined limit are built (v0.7.154.0); a Vial's Combination changed only on a Rest isn't (Concoctions are mixed when used; Vials aren't items)"
   },
   "Soul|Enemy Only|For Enemies, the Amount of Effects that can be chosen and used in a Single Concoction is Determined ": {
    "s": "built",
@@ -29996,10 +29996,6 @@
   "Soul|Concoction Effects|Lasting Effects The Turn Duration of the last Consumable will only replace the previous one if they ": {
    "s": "built",
    "where": "entry Apothecary (its data / registry record)"
-  },
-  "Soul|Heroines, Villains, and Distinguished Only|Every Level will grant them the option to choose one of Five Permanent Upgrades; Number of Vials, Ef": {
-   "s": "gap",
-   "why": "Apothecary: the Vials, Combined Effects, Lingering turns and Lasting rests Upgrades are built (numbers set by hand); the Effects a Heroine has chosen (two at the start, +1 per Upgrade, fixed once chosen) aren't tracked: any Effect can be poured (claim check v28 sample)"
   },
   "Soul|Heroines, Villains, and Distinguished Only|+1 Per Upgrade.": {
    "s": "built",
@@ -42506,10 +42502,6 @@
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
   },
-  "Physical|Something Sturdy|This Item would make for a decent Dubious Shield. Against Any Offensive Roll, the Character will be ": {
-   "s": "gap",
-   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
-  },
   "Physical|Something Sturdy|Roll a 6 Sided Dice to Determine its OD.": {
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
@@ -42538,49 +42530,9 @@
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
   },
-  "Physical|Something Sturdy|OD is only reduced by Spell or Physical Attacks. They are incapable of Negating Damage like a real S": {
-   "s": "gap",
-   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
-  },
-  "Physical|Something Sturdy|The Limb the Dubious Shield is Equipped to will receive a Quarter (Rounded Down) of the Damage that ": {
-   "s": "gap",
-   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
-  },
-  "Physical|Something Sturdy|Damage that exceeds its OD will break it, but it will still protect the Character from the Attack.": {
-   "s": "gap",
-   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
-  },
   "Physical|Something Sturdy|Any Limb Equipped with a Dubious Shield cannot be used to perform Offensive Rolls.": {
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
-  },
-  "Physical|Something Sturdy|Rune Trap, and Devious Trap can Bypass Dubious Shields. Fulgur can do Full Damage to both the Dubiou": {
-   "s": "gap",
-   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
-  },
-  "Physical|Something Sturdy|Dubious Shields can Negate the following:": {
-   "s": "gap",
-   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
-  },
-  "Physical|Something Sturdy|- Bleed": {
-   "s": "gap",
-   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
-  },
-  "Physical|Something Sturdy|- Severed": {
-   "s": "gap",
-   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
-  },
-  "Physical|Something Sturdy|- Concussed": {
-   "s": "gap",
-   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
-  },
-  "Physical|Something Sturdy|- All Elemental Status Effects": {
-   "s": "gap",
-   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
-  },
-  "Physical|Something Sturdy|- Toxicology": {
-   "s": "gap",
-   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
   },
   "Physical|Something Edible|Roll a 60 Sided Dice to Determine its Effect and a 2 Sided Dice to see if it gives a Positive or Neg": {
    "s": "built",

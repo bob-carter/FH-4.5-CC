@@ -2816,6 +2816,36 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 15 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C3 part 3): the Dubious Shield, Apothecary's chosen Effects
+  { const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
+    const dub=(A,od,x)=>{ const o=h.give(A,IT("Something of Note"),Object.assign({eq:true,mode:"Held",label:"Dubious Shield",dubShield:1,od,odMax:od},x||{})); h.go(A); const L=shieldLimb(o).limb; return [o,L]; };
+    const hit=(A,X,o)=>{ h.go(X); pushIncoming(A,X,Object.assign({type:"ATT",label:"hit",total:50,dmg:40,part:"Main Body"},o||{})); h.go(A); return A.incoming[A.incoming.length-1]; };
+    const block=(A,p)=>{ const r0=window.__testRand, d0=DN_MODE; window.__testRand=()=>0.99; DN_MODE="off"; try { h.go(A); ACT.incRx({dataset:{id:p.id,n:"Something of Note"}}); } finally { window.__testRand=r0; DN_MODE=d0; } };
+    rule("pbC3c.dubShield","Something Sturdy: Against Any Offensive Roll, an Additional d100 Shield Roll; Succeeding blocks it: no Damage Negation, its OD worn down, a Quarter (Rounded Down) of the Damage to its Limb",()=>{
+      const [A,X]=pair(); const [o,L]=dub(A,100); const hp=computeFor(A).hpOf(L); const p=hit(A,X); const has=/Dubious Shield/.test(rxButtons(p)); block(A,p);
+      return [[true,0,60,10],[has,(A.incoming||[]).length,o.od,hp-computeFor(A).hpOf(L)]]; });
+    rule("pbC3c.dubFulgur","Something Sturdy: Fulgur can do Full Damage to both the Dubious Shield and Limb its Equipped to; Imbuing Fulgur to a Dubious Shield prevents it",()=>{
+      const go=imb=>{ const [A,X]=pair(); const [o,L]=dub(A,100,imb?{fulgImb:true}:{}); const hp=computeFor(A).hpOf(L); const p=hit(A,X,{imbue:["Fulgur: Pure"],dmg:12}); block(A,p); return [o.od,hp-computeFor(A).hpOf(L)]; };
+      return [[[88,12],[88,3]],[go(0),go(1)]]; });
+    rule("pbC3c.dubBreak","Something Sturdy: Damage that exceeds its OD will break it, but it will still protect the Character from the Attack",()=>{
+      const [A,X]=pair(); const [o]=dub(A,10); const mb=computeFor(A).hpOf("Main Body"); const p=hit(A,X); block(A,p); return [[false,0,mb],[A.items.includes(o),(A.incoming||[]).length,computeFor(A).hpOf("Main Body")]]; });
+    rule("pbC3c.dubOD","Something Sturdy: OD is only reduced by Spell or Physical Attacks (a blocked Lewd Roll leaves it)",()=>{
+      const [A,X]=pair(); const [o]=dub(A,100); const p=hit(A,X,{type:"LEW",dmg:0,zone:"P"}); block(A,p); return [[0,100],[(A.incoming||[]).length,o.od]]; });
+    rule("pbC3c.dubDrop","Something Sturdy: They will only Drop their Dubious Shield if the HP of their Limb is Reduced to Zero",()=>{
+      const [A,X]=pair(); const [o,L]=dub(A,100); const p=hit(A,X); block(A,p); const a=!!o.dropped; A.hp[L]=5; const q=hit(A,X); block(A,q); return [[false,true],[a,!!o.dropped]]; });
+    rule("pbC3c.dubBypass","Something Sturdy: Rune Trap and Devious Trap can Bypass Dubious Shields (and a Curse Roll isn't blocked, as with the Shield)",()=>{
+      const [A,X]=pair(); dub(A,100); const R=RX["Something of Note"]; return [[true,false,false,false],[R.when({type:"ATT",tried:[]}),R.when({type:"ATT",sr:"Rune Trap",tried:[]}),R.when({type:"ATT",sr:"Devious Trap",tried:[]}),R.when({type:"CUR",tried:[]})]]; });
+    rule("pbC3c.dubNeg","Something Sturdy: Dubious Shields can Negate Bleed, Severed, Concussed, All Elemental Status Effects and Toxicology",()=>{
+      const [A,X]=pair(); dub(A,100); const p=hit(A,X,{pstat:"Bleed",pstatG:1}); block(A,p);
+      return [[false,true,true,true,true,""],[A.status.some(s=>s.name==="Bleed"),!!statusNeg(A,p,"phys","Bleed"),!!statusNeg(A,p,"phys","Concussed"),!!statusNeg(A,p,"elem","Frigid"),!!statusNeg(A,p,"tox","x"),statusNeg(A,p,"phys","Broken")]]; });
+    const apo=A=>{ h.give(A,"Apothecary"); h.go(A); commit(); trk(A).vials=5; return [recOf(A,"Apothecary"),REGS.Apothecary.ability]; };
+    rule("pbC3c.apoPicks","Apothecary: Heroines start with the choice of Two Effects; Once selected, it cannot be changed (the first Concoction's Effects become the choice)",()=>{
+      const [A]=pair(); const [o,R]=apo(A); A.cur.pp=300; R.use({t:TAB_ID(A),f0:"PP",s0:"-",f1:"HP",s1:"+"}); const p1=apoPicks(o); const v=trkGet(A,"vials"); const r2=R.use({t:TAB_ID(A),f0:"MM",s0:"+"}); const r3=R.use({t:TAB_ID(A),f0:"PP",s0:"+"});
+      return [[["PP-","HP+"],false,false,4,"string"],[p1,r2,r3,trkGet(A,"vials"),typeof R.use({t:TAB_ID(A),f0:"HP",s0:"+"})]]; });
+    rule("pbC3c.apoUpgrade","Apothecary: Every Level grants one of Five Permanent Upgrades; Effects: +1 Per Upgrade (another Effect can be chosen)",()=>{
+      const [A]=pair(); const [o,R]=apo(A); R.use({t:TAB_ID(A),f0:"PP",s0:"-",f1:"HP",s1:"+"}); o.effUp=1; const r=R.use({t:TAB_ID(A),f0:"MM",s0:"+"}); const r2=R.use({t:TAB_ID(A),f0:"WC",s0:"+"});
+      return [["string",["PP-","HP+","MM+"],false],[typeof r,apoPicks(o),r2]]; });
+  }
   // ---- partial build-out 14 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C3 part 2): Consumable Lasting / Lingering effects, the Pills' effects, Junk: Viscous
   { const IT=n=>E.find(e=>e.n===n&&e.b==="Item"); const useIt=(st,o)=>{ h.go(st); useItem(st.items.indexOf(o)); const l=st.log[0]||{}; return (l.title||"")+": "+(l.body||""); };
     const eat=(A,tier,fx,arg,sign)=>{ const o=h.give(A,IT("Consumable Connoisseur"),{tier}); Object.assign(o,{fx,fxArg:arg,sign:sign||"+"}); h.go(A); return consApply(A,o,A); };

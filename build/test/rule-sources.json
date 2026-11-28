@@ -39553,5 +39553,87 @@
    "r": "Consumable Connoisseur: a Lingering Immunity to 1 Specific Toxin, with Toxicology required of the Character or their Allies (its line also holds the Sustained Spell Cast Immediately, still a gap)",
    "d": "2026-11-28"
   }
+ ],
+ "pbC3c.dubShield": [
+  {
+   "b": "Physical",
+   "q": "This Item would make for a decent Dubious Shield. Against Any Offensive Roll, the Character will be capable of making An Additional Roll for their Dubious Shield. This Shield Roll will always be done with a 100 Sided Dice and is classified as a Reactionary Roll. Succeeding this Roll will allow them to use their Dubious Shield to block the incoming Offensive Roll."
+  },
+  {
+   "b": "Physical",
+   "q": "OD is only reduced by Spell or Physical Attacks. They are incapable of Negating Damage like a real Shield."
+  },
+  {
+   "b": "Physical",
+   "q": "The Limb the Dubious Shield is Equipped to will receive a Quarter (Rounded Down) of the Damage that had been inflicted on the Dubious Shield. For Arms, If they have Any Lower Arm Armor Pieces Equipped, the Damage will be absorbed by them. This Damage will not force the Character to Drop their Dubious Shield. They will only Drop their Dubious Shield if the HP of their Limb is Reduced to Zero."
+  }
+ ],
+ "pbC3c.dubFulgur": [
+  {
+   "b": "Physical",
+   "q": "Rune Trap, and Devious Trap can Bypass Dubious Shields. Fulgur can do Full Damage to both the Dubious Shield and Limb its Equipped to. Imbuing Fulgur to a Dubious Shield will prevent it from being Bypassed by Fulgur."
+  }
+ ],
+ "pbC3c.dubBreak": [
+  {
+   "b": "Physical",
+   "q": "Damage that exceeds its OD will break it, but it will still protect the Character from the Attack."
+  }
+ ],
+ "pbC3c.dubOD": [
+  {
+   "b": "Physical",
+   "q": "OD is only reduced by Spell or Physical Attacks. They are incapable of Negating Damage like a real Shield."
+  }
+ ],
+ "pbC3c.dubDrop": [
+  {
+   "b": "Physical",
+   "q": "The Limb the Dubious Shield is Equipped to will receive a Quarter (Rounded Down) of the Damage that had been inflicted on the Dubious Shield. For Arms, If they have Any Lower Arm Armor Pieces Equipped, the Damage will be absorbed by them. This Damage will not force the Character to Drop their Dubious Shield. They will only Drop their Dubious Shield if the HP of their Limb is Reduced to Zero."
+  }
+ ],
+ "pbC3c.dubBypass": [
+  {
+   "b": "Physical",
+   "q": "Rune Trap, and Devious Trap can Bypass Dubious Shields. Fulgur can do Full Damage to both the Dubious Shield and Limb its Equipped to. Imbuing Fulgur to a Dubious Shield will prevent it from being Bypassed by Fulgur."
+  }
+ ],
+ "pbC3c.dubNeg": [
+  {
+   "b": "Physical",
+   "q": "Dubious Shields can Negate the following:"
+  },
+  {
+   "b": "Physical",
+   "q": "- Bleed"
+  },
+  {
+   "b": "Physical",
+   "q": "- Severed"
+  },
+  {
+   "b": "Physical",
+   "q": "- Concussed"
+  },
+  {
+   "b": "Physical",
+   "q": "- All Elemental Status Effects"
+  },
+  {
+   "b": "Physical",
+   "q": "- Toxicology"
+  }
+ ],
+ "pbC3c.apoUpgrade": [
+  {
+   "b": "Soul",
+   "q": "Every Level will grant them the option to choose one of Five Permanent Upgrades; Number of Vials, Effects, The Amount of Effects that can be Combined, Turn Duration of Lingering Effects, and Rest Duration for Lasting Effects."
+  }
+ ],
+ "pbC3c.apoPicks": [
+  {
+   "r": "Apothecary: Heroines, Villains and Distinguished start with the choice of Two Effects (an Effect's positive and negative versions are separate Effects), fixed once chosen; the first Concoction's Effects become the choice (its line also holds a Vial's Combination changed only on a Rest, still a gap)",
+   "d": "2026-11-28"
+  }
  ]
 }

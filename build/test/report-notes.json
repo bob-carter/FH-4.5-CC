@@ -1632,8 +1632,8 @@
   ],
   [
    "Scavenger",
-   "Scavenge rolls each find (its Weight and OD too) and hands it out as an item; a Dubious Consumable is eaten for 1 AP (or force-fed to a Near Opponent with a Violate Roll) and its Full Effect Table Effect applied for its d5 turns (HP, Mana, PP, stats, Rolls, Status Effects); Junk's Category is rolled, with 1 OD, Held, and Viscous, Unnecessarily Big, Horribly Smelly, Cursed and Jagged applied.",
-   "The Dubious Consumable's Elementals (24 ~ 37), Chastity Barrier Roll (21) and Damage Negation (23); the Dubious Shield (Something Sturdy): its d100 Shield Roll, the Limb taking a Quarter of the Damage, breaking past its OD, what it Negates"
+   "Scavenge rolls each find (its Weight and OD too) and hands it out as an item; a Dubious Consumable is eaten for 1 AP (or force-fed to a Near Opponent with a Violate Roll) and its Full Effect Table Effect applied for its d5 turns (HP, Mana, PP, stats, Rolls, Status Effects); Junk's Category is rolled, with 1 OD, Held, and Viscous, Unnecessarily Big, Horribly Smelly, Cursed and Jagged applied; the Dubious Shield: its d100 Shield Roll, no Damage Negation, its OD worn by Spells and Physical Attacks and broken past it, a Quarter of the Damage to its Limb (Fulgur's in full unless Imbued with Fulgur), dropped at 0 HP on the Limb, Rune / Devious Trap bypass, the Negations.",
+   "The Dubious Consumable's Elementals (24 ~ 37), Chastity Barrier Roll (21) and Damage Negation (23)."
   ],
   [
    "Time Shift",
@@ -1777,8 +1777,8 @@
   ],
   [
    "Apothecary",
-   "Vials, Effects per Concoction, Lingering turns and Lasting Rests (Enemies by Category, Upgrades by hand); drinking or feeding an Ally for 1 AP; forcing it down a Near Opponent's throat with a Violate Roll (Oral Struggle can Challenge it); the Effect table with Milk ×2.",
-   "The two chosen Effects (fixed once chosen, +1 per Upgrade) aren't tracked; Vials aren't Equipped items."
+   "Vials, Effects per Concoction, Lingering turns and Lasting Rests (Enemies by Category, Upgrades by hand, Effects among them); the chosen Effects (Two to start, +1 per Upgrade, fixed once chosen: the first Concoction's); drinking or feeding an Ally for 1 AP; forcing it down a Near Opponent's throat with a Violate Roll (Oral Struggle can Challenge it); the Effect table with Milk ×2.",
+   "Vials aren't Equipped items, so a Vial's Combination isn't fixed between Rests, and its spilling when destroyed, coating an Item and the Combat Pragmatist Vial attack aren't built."
   ],
   [
    "Exonerate",
