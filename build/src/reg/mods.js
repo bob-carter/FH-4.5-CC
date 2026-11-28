@@ -460,6 +460,66 @@ const MOD_ONE = {
   "Artifact of Power": "given Artifact of Power"
 };
 const gearAll = st => (st.items || []).concat(st.clothes || []);
+// a Curse Roll that lands on an Item (Phase 3, C1; user 2026-11-28): a Curse picked as for a character (the owner's Favored list,
+// else every Curse) at the roll's Strength, ± Fundamental Force Imbalance's Vehement rows on the item, kept in o.curses
+// [{key, str, by}] (a stronger roll raises it). A Miracle Item's Blessing in the way (the Blessing that counters the Curse) is
+// Degraded as a character's is (−10; it holds while its Strength is still greater than the Curse's); Corrupted, the item becomes a
+// Malice Item with that Curse's Curse Trait
+function itemCurseOn(st, o, p) {
+  const all = E.filter(e => e.b === "Curse");
+  const fav = (st.favored || "")
+    .split(/\n/)
+    .map(s => s.trim())
+    .filter(Boolean)
+    .map(n => all.find(e => e.n.toLowerCase() === n.toLowerCase()))
+    .filter(Boolean);
+  const list = fav.length ? fav : all;
+  const e = list[rnd(list.length) - 1];
+  const str = Math.max(0, (p.total | 0) + (typeof ffiItem === "function" ? ffiItem(o).CSTR : 0));
+  const mm = (o.mods || []).find(m => m && m.n === "Miracle Infused" && m.trait && BYKEY[m.trait]),
+    bl = mm && E.find(b => b.b === "Blessing" && b.trait === BYKEY[mm.trait].n);
+  if (bl && blessingOf(e.n) === bl.n) {
+    const r = st.bc.find(x => x.fromItem === o.id && x.key === bl.key);
+    const cur = r ? bStr(r) : (mm.temp ?? 50);
+    const left = Math.max(0, cur - regReduce("blessingDrop", st, 10, r || { key: bl.key, str: 50, temp: cur }));
+    if (r) r.temp = left;
+    mm.temp = left;
+    if (left > str)
+      return (
+        itemName(o) +
+        ": " +
+        e.n +
+        " (" +
+        str +
+        ") hits its " +
+        bl.n +
+        ": Blessing Strength " +
+        left +
+        " (still above the Curse's)"
+      );
+    const tr = E.find(x => x.b === "BCTrait" && x.n === e.trait);
+    mm.n = "Malice Infused";
+    if (tr) mm.trait = tr.key;
+    delete mm.temp;
+    return itemName(o) + ": its " + bl.n + " is Corrupted into " + e.n + ": it is now a Malice Item";
+  }
+  o.curses = o.curses || [];
+  const old = o.curses.find(c => c.key === e.key);
+  if (old) {
+    if (str > old.str) old.str = str;
+    return itemName(o) + ": " + e.n + (str > old.str ? "" : " (Strength " + old.str + ")") + " on the Item";
+  }
+  o.curses.push({ key: e.key, str, by: p.fromId || "" });
+  return itemName(o) + " Cursed with " + e.n + " (Strength " + str + ")";
+}
+// the Curses on an Item, for its card
+const itemCursesHTML = o =>
+  (o.curses || []).length
+    ? `<div class="small warnline">Cursed: ${o.curses
+        .filter(c => BYKEY[c.key])
+        .map(c => esc(BYKEY[c.key].n) + " (" + c.str + ")")
+        .join(", ")}</div>`
+    : "";
 // On every commit (reg/core.js), for each character (Phase 3, C1):
 //   Enhanced Armory: a Sustained Spell cast from an item's Trait is Canceled when the Character Drops the Item (or loses it) or
 //   its ID reaches Zero (not enough Mana: the usual upkeep; the Trait Disabled waits on Disabled entries, C2)
@@ -479,13 +539,29 @@ function itemModSync(st) {
           : "";
     if (why) sustainCancel(st, s.link, why);
   }
+  // Brilliant Light: Near them, Miasma Infused (Malice Infused) and Damned (Profane) Items are suppressed; an active Pestilence:
+  // Miracle Infused and Blessed (Sanctified) Items (user 2026-11-28). m.supp: the modification's effects are Negated
+  const near = t => t === st || rangeBetween(st, t) === "Near";
+  const lit = TABS.some(t => near(t) && hasName(t, "Brilliant Light")),
+    plague = TABS.some(t => near(t) && fxNamed(t, "Pestilence"));
+  gearAll(st).forEach(o =>
+    (o.mods || []).forEach(m => {
+      if (!m || typeof m !== "object") return;
+      const s =
+        (lit && (m.n === "Malice Infused" || m.n === "Profane")) ||
+        (plague && (m.n === "Miracle Infused" || m.n === "Sanctified"));
+      if (s) m.supp = 1;
+      else delete m.supp;
+    })
+  );
   const want = [];
   const scan = (o, label) =>
     (o.mods || []).forEach(m => {
-      if (!m || !m.trait || !BYKEY[m.trait] || (m.n !== "Malice Infused" && m.n !== "Miracle Infused")) return;
+      if (!m || m.supp || !m.trait || !BYKEY[m.trait] || (m.n !== "Malice Infused" && m.n !== "Miracle Infused"))
+        return;
       const book = m.n === "Malice Infused" ? "Curse" : "Blessing",
         x = E.find(e => e.b === book && e.trait === BYKEY[m.trait].n);
-      if (x) want.push({ key: x.key, from: o.id, book, label });
+      if (x) want.push({ key: x.key, from: o.id, book, label, m });
     });
   (st.items || []).filter(itemActive).forEach(o => scan(o, itemName(o)));
   if (!st.simpleCloth) (st.clothes || []).filter(c => c.eq !== false).forEach(c => scan(c, c.name));
@@ -508,7 +584,7 @@ function itemModSync(st) {
         id: uid(),
         key: w.key,
         str: 50,
-        temp: 50,
+        temp: w.book === "Blessing" && w.m.temp != null ? w.m.temp : 50,
         loc: "",
         tier: 0,
         c: {},
@@ -520,7 +596,10 @@ function itemModSync(st) {
       st.bc.push(r);
     }
     r.str = 50;
-    if (w.book === "Curse") r.temp = 50; // a Blessing keeps any Temporary loss (it can be Degraded)
+    if (w.book === "Curse") r.temp = 50;
+    else if (r.temp != null && r.temp < 50)
+      w.m.temp = r.temp; // a Miracle Item's Blessing keeps its Temporary loss (it can be Degraded)
+    else delete w.m.temp;
     keep.add(r);
   }
   st.bc = st.bc.filter(o => !o.fromItem || keep.has(o));

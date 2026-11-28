@@ -39203,5 +39203,57 @@
    "b": "Items",
    "q": "Something about their Item feels soothing. Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something earned during Character Creation can be given a Blessing Trait. This will grant the Character One Blessing Trait of their choosing. The Item must be Equipped to use the Extra Trait. It will also impart whatever Blessing is associated with the Trait as long as it is Equipped. The Strength of the Blessing will always be 50."
   }
+ ],
+ "pbC1b.miracleDegrade": [
+  {
+   "b": "Items",
+   "q": "Beware; Blessings on Miracle Items can be Temporarily Degraded with Curses in the same way Blessings possessed by a Character can. Unlike Characters, Resistance Rolls cannot be made for Items. If Successfully Corrupted, they transform into a Malice Item."
+  }
+ ],
+ "pbC1b.suppress": [
+  {
+   "b": "Curses",
+   "q": "Their Blessed presence is powerful enough to completely suppress both Miasma Infused and Damned Items, Negating their Effects when they are Near them."
+  },
+  {
+   "b": "Curses",
+   "q": "Their Miasma is powerful enough to completely suppress both Miracle Infused and Blessed Items, Negating their Effects when they are Near them."
+  }
+ ],
+ "pbC1b.gift": [
+  {
+   "b": "Curses",
+   "q": "Embed an Item within their Inventory with One Curse Trait of their choosing, transforming it into a Malice Infused Item. The Character can only choose to embed Curse Traits they already possess or give a matching Curse Trait to a Tsukumogami Item that already has a Curse placed on it."
+  },
+  {
+   "b": "Curses",
+   "q": "Malignus can allow them to Target Items without needing them to be in their possession"
+  }
+ ],
+ "pbC1b.ffi": [
+  {
+   "b": "Soul",
+   "q": "Vehement | -1 to Strength of Any Curse placed on Item. | -1 Curse when Rolled with Item."
+  },
+  {
+   "b": "Soul",
+   "q": "Magic | +1 SD for Spells Cast with Item. | +1 To All Spell Damage Received"
+  },
+  {
+   "b": "Soul",
+   "q": "Vehement | +1 Curse when Rolled with Item. | +1 to Strength of Any Curse placed on Item."
+  }
+ ],
+ "pbC1b.itemCurse": [
+  {
+   "r": "Curses on Items: a Curse Roll can be aimed at an Item and lands on it (Items can't make Resistance Rolls); the Curse is kept on the Item (user's choice, 2026-11-28: add item Curses now)",
+   "d": "2026-11-28"
+  }
+ ],
+ "pbC1b.exonerate": [
+  {
+   "r": "Exonerate removing Curses, Malice Infused and Profane from Items, chosen by the caster (its line also holds Purification and the Attack Roll, still gaps)",
+   "d": "2026-11-28"
+  }
  ]
 }

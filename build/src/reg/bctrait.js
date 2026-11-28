@@ -1404,8 +1404,18 @@ const bcTraitOf = (kind, st) =>
   E.filter(e => e.b === kind)
     .map(e => [e.n, E.find(x => x.b === "BCTrait" && x.n === e.trait)])
     .filter(([, t]) => t);
+// Malicious Gift: "Malignus can allow them to Target Items without needing them to be in their possession"; "give a matching Curse
+// Trait to a Tsukumogami Item that already has a Curse placed on it" (giftMatch: the Curse Traits of the Curses on such Items)
+const giftWide = (st, kind) =>
+  kind === "Blessing" ? boosted(st, "Miraculous Gift") : boosted(st, "Malicious Gift") || hasName(st, "Malignus");
+const giftMatch = o =>
+  hasModN(o, "Tsukumogami")
+    ? (o.curses || [])
+        .map(c => BYKEY[c.key] && E.find(x => x.b === "BCTrait" && x.n === BYKEY[c.key].trait))
+        .filter(Boolean)
+    : [];
 function giftUI(kind) {
-  const wide = kind === "Blessing" ? boosted(ST, "Miraculous Gift") : boosted(ST, "Malicious Gift");
+  const wide = giftWide(ST, kind);
   const L = (wide ? TABS.flatMap(t => t.items) : ST.items).filter(o => BYKEY[o.key]);
   const T = ST.traits.filter(
     o =>
@@ -1414,6 +1424,12 @@ function giftUI(kind) {
       BYKEY[o.key].b === "BCTrait" &&
       E.some(e => e.b === kind && e.trait === BYKEY[o.key].n)
   );
+  if (kind === "Curse")
+    L.forEach(o =>
+      giftMatch(o).forEach(x => {
+        if (!T.some(y => y.key === x.key)) T.push({ key: x.key });
+      })
+    );
   return (
     (L.length
       ? sel(
@@ -1436,6 +1452,25 @@ function giftUI(kind) {
 function giftUse(i, mod) {
   const o = TABS.flatMap(t => t.items).find(x => x.id === i.k);
   if (!o || !i.t) return false;
+  const kind = mod === "Malice Infused" ? "Curse" : "Blessing";
+  if (!giftWide(ST, kind) && !ST.items.includes(o)) {
+    note("That item isn't in their possession.");
+    return false;
+  }
+  // only a Curse Trait they possess, or one matching a Curse on a Tsukumogami Item
+  if (
+    !ST.traits.some(x => x.on !== false && x.key === i.t) &&
+    !(kind === "Curse" && giftMatch(o).some(x => x.key === i.t))
+  ) {
+    note(
+      "Only a " +
+        kind +
+        " Trait they possess" +
+        (kind === "Curse" ? ", or one matching a Curse on a Tsukumogami Item" : "") +
+        "."
+    );
+    return false;
+  }
   if (
     (o.mods || []).some(
       x => x && ["Profane", "Malice Infused", "Sanctified", "Miracle Infused"].includes(x.n) && x.n !== mod

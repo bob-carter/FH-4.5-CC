@@ -90,7 +90,7 @@ function blessedPicks(st) {
   const out = [];
   const add = (o, isCloth, label) =>
     (o.mods || []).forEach(m => {
-      if (!m || !BLESSED_MODS.includes(m.n)) return;
+      if (!m || m.supp || !BLESSED_MODS.includes(m.n)) return;
       [m.e1, m.e2].forEach(
         n => n && out.push({ n, mod: m.n, m, o, isCloth, src: label + " (" + m.n + ": " + n + ")" })
       );

@@ -2,7 +2,7 @@
 // (ITEM-MODS-PROPOSAL.md). An item's original owner: o.owner is set to the character it came from when someone else takes it or picks
 // it up (take.js, a pile); an item without one belongs to whoever has it. Magick Foci and Artifact of Power "Only affect the Original
 // Owner"; a Sentimental Memento "can only be used by the Character themselves".
-const modOn = (o, n) => (o && (o.mods || []).find(m => m && m.n === n)) || null;
+const modOn = (o, n) => (o && (o.mods || []).find(m => m && m.n === n && !m.supp)) || null; // m.supp: suppressed (itemModSync)
 const isOwnerOf = (st, o) => !o.owner || o.owner === TAB_ID(st);
 const ownMods = (st, n) => (st.items || []).filter(o => modOn(o, n) && isOwnerOf(st, o));
 

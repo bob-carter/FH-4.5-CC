@@ -16450,10 +16450,6 @@
    "s": "built",
    "where": "modification record (reg/mods.js): Miracle Infused"
   },
-  "Items|Miracle Infused|Beware; Blessings on Miracle Items can be Temporarily Degraded with Curses in the same way Blessings": {
-   "s": "gap",
-   "why": "Miracle Infused: an Item's Blessing Temporarily Degraded by Curses (no Resistance Roll for Items) and turning into a Malice Item once Corrupted (claim check v52 sample)"
-  },
   "Items|Sanctified|Love radiates from this Item. Can be given Two Beneficial Effects that will aid those Equipped.": {
    "s": "built",
    "where": "modification record (reg/mods.js): Sanctified"
@@ -27466,21 +27462,9 @@
    "s": "built",
    "where": "entry Fundamental Force Imbalance (its data / registry record)"
   },
-  "Soul|Resilience|Vehement | -1 to Strength of Any Curse placed on Item. | -1 Curse when Rolled with Item.": {
-   "s": "gap",
-   "why": "Fundamental Force Imbalance on an Item: the Vehement Resilience / Vulnerability (Curse Strength on the Item, Curse Rolls with it) isn't built (claim check v33)"
-  },
   "Soul|Vulnerability|Physical | +1 EPD | +1 To All Physical Damage Received": {
    "s": "built",
    "where": "entry Fundamental Force Imbalance (its data / registry record)"
-  },
-  "Soul|Vulnerability|Magic | +1 SD for Spells Cast with Item. | +1 To All Spell Damage Received": {
-   "s": "gap",
-   "why": "Fundamental Force Imbalance on an Item: Magic Vulnerability's +1 SD for Spells Cast with the Item isn't built (claim check v33)"
-  },
-  "Soul|Vulnerability|Vehement | +1 Curse when Rolled with Item. | +1 to Strength of Any Curse placed on Item.": {
-   "s": "gap",
-   "why": "Fundamental Force Imbalance on an Item: the Vehement Resilience / Vulnerability (Curse Strength on the Item, Curse Rolls with it) isn't built (claim check v33)"
   },
   "Soul|Henshin A Go Go Baby!|Transform! The Character can switch from an Unpowered State to a Powered State, becoming a whole new": {
    "s": "text",
@@ -39231,7 +39215,7 @@
   },
   "Magic|Corruption Stage: Blessed|A Blessed Spell that Removes One Curse or can perform Purification to transform a Lewd Curse back in": {
    "s": "gap",
-   "why": "Exonerate: Removing One Curse from a willing Character is built; Purification (a Lewd Curse back into its Chaste Blessing), Removing Curses / Malice Infused / Profane from Items, and its Attack Roll against Certain Opponents aren't (claim check v29 sample)"
+   "why": "Exonerate: Removing One Curse from a willing Character and Removing Curses / Malice Infused / Profane from Items are built (v0.7.149.0); Purification (a Lewd Curse back into its Chaste Blessing) and its Attack Roll against Certain Opponents (Challenged with a Resistance or Struggle Roll) aren't"
   },
   "Magic|Corruption Stage: Blessed|Undead | Instantly Defeats Opponents. Necromancy cannot be used to revive them.": {
    "s": "built",
@@ -44405,10 +44389,6 @@
    "s": "built",
    "where": "entry Brilliant Light (its data / registry record)"
   },
-  "Curses|Corruption Stage: Blessed|Their Blessed presence is powerful enough to completely suppress both Miasma Infused and Damned Item": {
-   "s": "gap",
-   "why": "Brilliant Light: suppressing Miasma Infused and Damned Items Near them (claim check v52)"
-  },
   "Curses|Sanctified Article|Active | Neutral Action | Cost: 1 AP": {
    "s": "built",
    "where": "Sanctified Article: meta line (requirements and costs read from it)"
@@ -46093,14 +46073,6 @@
    "s": "built",
    "where": "Malicious Gift: meta line (requirements and costs read from it)"
   },
-  "Curses|Corruption Stage: Sinful Or Higher|Embed an Item within their Inventory with One Curse Trait of their choosing, transforming it into a ": {
-   "s": "gap",
-   "why": "Malicious Gift: giving a matching Curse Trait to a Tsukumogami Item that already has a Curse (claim check v52)"
-  },
-  "Curses|Corruption Stage: Sinful Or Higher|Malignus can allow them to Target Items without needing them to be in their possession": {
-   "s": "gap",
-   "why": "Malicious Gift: Malignus allowing them to Target Items not in their possession (only Demonic's boost widens it) (claim check v52)"
-  },
   "Curses|Active|Can afflict a Second Curse to an Opponent.": {
    "s": "built",
    "where": "entry Twice Blight (its data / registry record)"
@@ -46132,10 +46104,6 @@
   "Curses|Corruption Stage: Damned|A concentrated fog of Miasma continuously emanates from their body. All Near Characters afflicted wi": {
    "s": "built",
    "where": "entry Pestilence (its data / registry record)"
-  },
-  "Curses|Corruption Stage: Damned|Their Miasma is powerful enough to completely suppress both Miracle Infused and Blessed Items, Negat": {
-   "s": "gap",
-   "why": "Pestilence: suppressing Miracle Infused and Blessed Items Near them (claim check v52)"
   },
   "Curses|Profane Article|Active | Neutral Action | Cost: 1 AP": {
    "s": "built",

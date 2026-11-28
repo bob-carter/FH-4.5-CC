@@ -53,6 +53,11 @@ const resTxt = (st, n) => {
 // ---- the item a roll is made with: the Attack's weapon, or the Shield of a Shield Roll (the one shieldFor picks)
 function rollItem(st, key) {
   if (key === "SHD") return st === ST ? shieldFor(null) || null : null;
+  // a Curse Roll made with an item (the composer's "Curse with": roll.curseItem)
+  if (key === "CUR")
+    return (
+      (st.roll && st.roll.curseItem && (st.items || []).find(o => o.id === st.roll.curseItem && itemActive(o))) || null
+    );
   return key === "ATT" ? rollWeapon(st) : null;
 }
 
@@ -114,12 +119,20 @@ function idealItemHit(o, d, p) {
 // Fundamental Force Imbalance on an item: the same rows as the Soul (advanced.js FFI); for an item the Physical / Spell Damage
 // Negation and the extra damage received apply to the damage it takes, BPD is Extra Physical Damage for Attacks with it, Max Total
 // HP is its ID and Max MM its Mana; SD (no Spell is made with an item), Corruption and Resistance have nothing to act on
+// The item's own Vehement and Magic rows (Phase 3, C1): CSTR, the Strength of Any Curse placed on it (Resilience bonus −1, Vulnerability
+// penalty +1 per point); CROLL, Curse Rolls made with it (Resilience penalty −1, Vulnerability bonus +1); SDC, Spell Damage for Spells
+// cast with it (Magic Vulnerability bonus +1: its Enhanced Armory Trait Spells and Spells paid with its Mana; user 2026-11-28)
 function ffiItem(o) {
-  const X = { PDN: 0, SDN: 0, PDR: 0, SDR: 0, BPD: 0, SD: 0, HP: 0, MM: 0 };
+  const X = { PDN: 0, SDN: 0, PDR: 0, SDR: 0, BPD: 0, SD: 0, HP: 0, MM: 0, CSTR: 0, CROLL: 0, SDC: 0 };
   if (!idealOn(o, "Fundamental Force Imbalance")) return X;
   (idealM(o, "Fundamental Force Imbalance").rows || []).forEach(r => {
     const n = r.n | 0;
     if (!n || !FFI[r.b] || !FFI[r.p]) return;
+    if (r.b === "VR") X.CSTR -= n;
+    if (r.p === "VV") X.CSTR += n;
+    if (r.p === "VR") X.CROLL -= n;
+    if (r.b === "VV") X.CROLL += n;
+    if (r.b === "MV") X.SDC += n;
     for (const k in FFI[r.b][2]) if (k in X) X[k] += FFI[r.b][2][k] * n;
     // the Ideal Tsukumogami Item's own penalties: −1 Max Total ID (not −2 HP) and −5 Max Total MM (not −10) per point
     for (const k in FFI[r.p][4]) if (k in X) X[k] += (k === "HP" ? -1 : k === "MM" ? -5 : FFI[r.p][4][k]) * n;
@@ -197,6 +210,24 @@ REG("Tsukumogami", {
     send(st, P) {
       const o = rollItem(st, P && P.type);
       if (o && idealOn(o, "Magic Null")) P.noBar = 1;
+      // Fundamental Force Imbalance (Ideal): Vehement on Curse Rolls with the item; Magic Vulnerability's SD for Spells cast with it
+      if (P && P.type === "CUR" && o) {
+        const c = ffiItem(o).CROLL;
+        if (c) {
+          P.total = Math.max(0, (P.total | 0) + c);
+          P.label += " (" + itemName(o) + " " + (c > 0 ? "+" : "") + c + ")";
+        }
+      }
+      if (P && (P.type === "SPELL" || P.textSpell) && P.dmg != null) {
+        const ts = typeof curTraitSpell === "function" ? curTraitSpell() : null,
+          s = drawSrc(st),
+          it = (ts && ts.o && ts.o.item) || (s && s.kind === "item" ? s.o : null);
+        const sd = it ? ffiItem(it).SDC : 0;
+        if (sd) {
+          P.dmg = (P.dmg | 0) + sd;
+          P.label += " (" + itemName(it) + " +" + sd + " SD)";
+        }
+      }
     },
     // Virtue / Sin Embodiment: only a Blessed / Damned character can equip or carry it
     equipDeny(st, o) {

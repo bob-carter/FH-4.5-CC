@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.148.0",
+  "version": "0.7.149.0",
   "changelog": [
+    {
+      "v": "0.7.149.0",
+      "date": "2026-11-28",
+      "notes": [
+        "Partial build-out 10 (Phase 3, C1 part 2: Curses on Items, and the Item rules of Brilliant Light, Pestilence, Exonerate, Malicious Gift and Fundamental Force Imbalance)",
+        "Curses on Items (user 2026-11-28): a Curse Roll can be aimed at an Item; an Item can't make a Resistance Roll, so it lands; the Curse (picked as for a character) is kept on the Item and shown on its card",
+        "Miracle Infused: a Curse that counters the Item’s Blessing Degrades it (−10 Strength) as a character’s is; Corrupted, the Item becomes a Malice Item with that Curse’s Curse Trait. The Item keeps its lowered Strength when unequipped",
+        "Brilliant Light: Malice Infused (Miasma Infused) and Profane (Damned) Items Near them are suppressed, their effects Negated; an active Pestilence suppresses Miracle Infused and Sanctified (Blessed) Items Near them (user 2026-11-28)",
+        "Exonerate can also Remove Curses, Malice Infused and Profane from the target’s Items (the caster chooses; no willingness needed for Items)",
+        "Malicious Gift: with Malignus they can Target Items not in their possession; a Curse Trait matching a Curse on a Tsukumogami Item can be given to it; otherwise only a Curse Trait they possess",
+        "Fundamental Force Imbalance on an Item (Ideal Tsukumogami): Vehement Resilience −1 / Vulnerability +1 to the Strength of Any Curse placed on it and +1 / −1 to Curse Rolls made with it (the composer’s new “Curse with” pick); Magic Vulnerability +1 SD for its Enhanced Armory Trait Spells and Spells paid with its Mana (user 2026-11-28)"
+      ]
+    },
     {
       "v": "0.7.148.0",
       "date": "2026-11-28",

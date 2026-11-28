@@ -258,7 +258,7 @@ function modVirtuals(o, label, only, st) {
       ]);
   };
   for (const m of o.mods || []) {
-    if (!m || typeof m === "string") continue;
+    if (!m || typeof m === "string" || m.supp) continue;
     const R = MODS[m.n];
     soulMod = !!(R && R.soulKey);
     if (R && R.grants && (!only || R.soulKey)) R.grants.call(R, o, m, v, label, only, st);
@@ -269,7 +269,7 @@ function modVirtuals(o, label, only, st) {
 function modEffects(o, label, isCloth, add, addMods, F) {
   const e = isCloth ? null : BYKEY[o.key];
   for (const m of o.mods || []) {
-    if (!m || typeof m === "string" || m.disabled) continue;
+    if (!m || typeof m === "string" || m.disabled || m.supp) continue;
     const R = MODS[m.n];
     if (R && R.effects) R.effects.call(R, { o, m, e, label, src: label + " · " + m.n, isCloth, add, addMods, F });
   }

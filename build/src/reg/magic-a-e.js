@@ -1276,11 +1276,49 @@ REG("Exchange", {
 REG("Exonerate", {
   // boosted: its Mana cost uses this Spell tier
   boostTier: "Major",
+  prompts: {
+    // "It can also Remove Curses, Malice Infused, and Profane from Items": arg "tab|item|what" (what: a Curse key, or the modification)
+    exonItem(a) {
+      const [tid, iid, ...rest] = String(a).split("|"),
+        what = rest.join("|"), // a Curse key holds a "|" itself ("Curse|Name")
+        t = tabOf(tid),
+        o = t && gearAll(t).find(x => x.id === iid);
+      if (!o) return;
+      if (what === "Malice Infused" || what === "Profane") {
+        const m = (o.mods || []).find(x => x && x.n === what);
+        o.mods = (o.mods || []).filter(x => x !== m);
+        const R = m && MODS[m.n];
+        if (R && typeof R.removed === "function") R.removed(o, m);
+        log("Exonerate", what + " removed from " + itemName(o));
+      } else {
+        const c = (o.curses || []).find(x => x.key === what);
+        o.curses = (o.curses || []).filter(x => x !== c);
+        if (c) log("Exonerate", BYKEY[c.key].n + " removed from " + itemName(o));
+      }
+      commit();
+    }
+  },
   spell: t => {
     const h = sanitizeHit(t, "exonerate");
     if (h) return tabName(t) + h;
+    const I = [];
+    gearAll(t).forEach(o => {
+      (o.curses || []).forEach(c => BYKEY[c.key] && I.push([o, c.key, BYKEY[c.key].n]));
+      (o.mods || []).forEach(m => m && (m.n === "Malice Infused" || m.n === "Profane") && I.push([o, m.n, m.n]));
+    });
+    if (I.length)
+      ST.prompts.push({
+        id: uid(),
+        title: "Exonerate: Items",
+        text: "Remove one of these from " + tabName(t) + "'s Items:",
+        btns: I.map(([o, w, n]) => ({
+          label: n + " from " + itemName(o),
+          fn: "exonItem",
+          arg: TAB_ID(t) + "|" + o.id + "|" + w
+        })).concat([{ label: "None", fn: "none" }])
+      });
     const L = t.bc.map((o, j) => [o, j]).filter(([o]) => BYKEY[o.key] && BYKEY[o.key].b === "Curse");
-    if (!L.length) return tabName(t) + " has no Curses";
+    if (!L.length) return tabName(t) + " has no Curses" + (I.length ? " · choose what to remove from their Items" : "");
     t.prompts.push({
       id: uid(),
       title: "Exonerate",
@@ -1289,7 +1327,7 @@ REG("Exonerate", {
         { label: "Refuse", fn: "none" }
       ])
     });
-    return tabName(t) + " may choose a Curse to remove";
+    return tabName(t) + " may choose a Curse to remove" + (I.length ? " · choose what to remove from their Items" : "");
   }
 });
 REG("Eyes On Me", {

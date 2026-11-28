@@ -731,7 +731,7 @@ function itemGrantedKeys(st) {
   const scan = o =>
     (o.mods || []).forEach(m => {
       if (!m || typeof m === "string") return;
-      if (m.disabled) return;
+      if (m.disabled || m.supp) return;
       const R = MODS[m.n];
       if (!R) return;
       if (R.grantKeys && !only) R.grantKeys(m).forEach(k => out.push(k));

@@ -282,6 +282,7 @@ function bgItemDetail(o, i) {
     itemRec(e).mode ? sonControls(i, o) : "",
     itemUIHTML(o, i),
     gemCtl(o) || "",
+    itemCursesHTML(o),
     entryControls("items", i, o, e)
   ]
     .filter(x => x && x.replace(/<[^>]+>|\s/g, ""))

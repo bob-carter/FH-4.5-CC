@@ -2816,6 +2816,50 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 10 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C1 part 2): Curses on Items (user 2026-11-28), suppression, Exonerate / Malicious Gift on Items, FFI on an Item
+  { const one11=(g,t)=>{ fresh(); const A=h.mk("V",t||"Heroine",g||"Pussy"); h.go(A); return A; };
+    const IT11=n=>E.find(e=>e.n===n&&e.b==="Item");
+    const gear11=(A,mods,eq)=>{ const o=h.give(A,IT11("Weapon User"),{tier:1}); o.eq=eq!==false; o.mods=mods; h.go(A); return o; };
+    const ffiMod=rows=>({n:"Tsukumogami",mode:"Ideal",i1:{rows},soul:(E.find(x=>x.n==="Fundamental Force Imbalance")||{}).key});
+    // a Blessing Trait whose Blessing has a countering Curse (with its own Curse Trait)
+    const pairB=()=>{ for(const bl of E.filter(b=>b.b==="Blessing"&&b.trait)){ const c=E.find(x=>x.b==="Curse"&&blessingOf(x.n)===bl.n&&x.trait&&E.some(t=>t.b==="BCTrait"&&t.n===x.trait)); const tr=E.find(t=>t.b==="BCTrait"&&t.n===bl.trait); if(c&&tr) return {bl,c,tr,ct:E.find(t=>t.b==="BCTrait"&&t.n===c.trait)}; } return null; };
+    const curseTr=()=>E.find(e=>e.b==="BCTrait"&&e.g==="Curse Traits"&&E.some(c=>c.b==="Curse"&&c.trait===e.n));
+    rule("pbC1b.itemCurse","Curses on Items (user 2026-11-28): a Curse Roll can be aimed at an Item; Resistance Rolls cannot be made for Items, so it lands and the Curse stays on the Item (not the Character)",()=>{
+      const [A,X]=pair(); const w=gear11(X,[]); h.go(A); A.manual={CUR:500}; A.cur.ap=9; const L=h.roll(A,X,"CUR",{vsAim:"item",vsItem:w.id}); const p=L[0]||{}; const def=(p.def||[]).length; const n0=X.bc.length; h.go(X); h.accept(X,L);
+      return [[true,0,1,0],[!!p.item,def,(w.curses||[]).length,X.bc.length-n0]]; });
+    rule("pbC1b.miracleDegrade","Miracle Infused: Blessings on Miracle Items can be Temporarily Degraded with Curses in the same way Blessings possessed by a Character can; Unlike Characters, Resistance Rolls cannot be made for Items; If Successfully Corrupted, they transform into a Malice Item",()=>{
+      const P=pairB(); if(!P) return [["a Blessing / Curse pair"],["none found"]];
+      const X=one11(); X.favored=P.c.n; const o=gear11(X,[{n:"Miracle Infused",trait:P.tr.key}]); commit(); const r=()=>X.bc.find(x=>x.fromItem===o.id);
+      const m1=itemCurseOn(X,o,{total:30}); commit(); const hold=[o.mods[0].n,(r()||{}).temp];
+      const m2=itemCurseOn(X,o,{total:45}); commit(); const cor=[o.mods[0].n,o.mods[0].trait===P.ct.key,X.bc.some(x=>x.fromItem===o.id&&BYKEY[x.key].b==="Blessing")];
+      const Y=one11(); Y.favored=P.c.n; const o2=gear11(Y,[{n:"Miracle Infused",trait:P.tr.key}],false); itemCurseOn(Y,o2,{total:5}); o2.eq=true; commit(); const kept=(Y.bc.find(x=>x.fromItem===o2.id)||{}).temp;
+      return [[["Miracle Infused",40],["Malice Infused",true,false],40],[hold,cor,kept]]; });
+    rule("pbC1b.suppress","Brilliant Light: completely suppress both Miasma Infused (Malice Infused) and Damned (Profane) Items, Negating their Effects when they are Near them; Pestilence: Miracle Infused and Blessed (Sanctified) Items (user 2026-11-28)",()=>{
+      const tr=curseTr(), cu=E.find(c=>c.b==="Curse"&&c.trait===tr.n);
+      const [A,X]=pair(); h.give(A,"Brilliant Light"); h.go(A); const o=gear11(X,[{n:"Malice Infused",trait:tr.key}]); commit(); const near=[!X.bc.some(x=>x.key===cu.key),!!o.mods[0].supp,!hasName(X,tr.n)];
+      placeIn(A,"new"); commit(); const far=[X.bc.some(x=>x.key===cu.key),!o.mods[0].supp];
+      const P=pairB(); const [B,Y]=pair(); h.go(B); addEffect(B,{name:"Pestilence",src:"Pestilence"}); const o2=gear11(Y,[{n:"Miracle Infused",trait:P.tr.key}]); commit(); const pe=!Y.bc.some(x=>x.fromItem===o2.id);
+      const san=(()=>{ const [C2,Z]=pair(); h.go(C2); addEffect(C2,{name:"Pestilence",src:"Pestilence"}); const o3=gear11(Z,[{n:"Sanctified",e1:"x",e2:"y"}]); commit(); return [!!o3.mods[0].supp,blessedPicks(Z).length]; })();
+      return [[[true,true,true],[true,true],true,[true,0]],[near,far,pe,san]]; });
+    rule("pbC1b.exonerate","Exonerate: It can also Remove Curses, Malice Infused, and Profane from Items",()=>{
+      const tr=curseTr(); const [A,X]=pair(); const o=gear11(X,[{n:"Malice Infused",trait:tr.key},{n:"Profane",e1:"x",e2:"y"}]); const ck=E.find(c=>c.b==="Curse").key; o.curses=[{key:ck,str:30,by:""}]; commit(); h.go(A); A.prompts=[];
+      REGS.Exonerate.spell(X); const q=(A.prompts||[]).find(x=>x.title==="Exonerate: Items"); const n=q?q.btns.length:0;
+      const fire=w=>{ const b=q.btns.find(x=>String(x.arg).endsWith("|"+w)); REGS.Exonerate.prompts.exonItem(b.arg); };
+      fire(ck); fire("Malice Infused"); fire("Profane"); return [[4,0,0],[n,(o.curses||[]).length,o.mods.length]]; });
+    rule("pbC1b.gift","Malicious Gift: only Curse Traits they already possess, or a matching Curse Trait for a Tsukumogami Item that already has a Curse placed on it; Malignus can allow them to Target Items without needing them to be in their possession",()=>{
+      const tr=curseTr(), other=E.find(e=>e.b==="BCTrait"&&e.g==="Curse Traits"&&e!==tr&&E.some(c=>c.b==="Curse"&&c.trait===e.n)), ocu=E.find(c=>c.b==="Curse"&&c.trait===other.n);
+      const [A,X]=pair(); h.give(A,"Malicious Gift"); h.give(A,tr); h.go(A); const w=gear11(X,[]); h.go(A); const no=REGS["Malicious Gift"].ability.use({k:w.id,t:tr.key});
+      h.give(A,"Malignus"); h.go(A); const yes=REGS["Malicious Gift"].ability.use({k:w.id,t:tr.key});
+      const B=one11(); h.give(B,"Malicious Gift"); const t1=gear11(B,[{n:"Tsukumogami"}]); t1.curses=[{key:ocu.key,str:20,by:""}]; const t2=gear11(B,[{n:"Tsukumogami"}]); h.go(B);
+      const m=REGS["Malicious Gift"].ability.use({k:t1.id,t:other.key}), bad=REGS["Malicious Gift"].ability.use({k:t2.id,t:other.key});
+      return [[false,true,true,false],[!!no,!!yes,!!m,!!bad]]; });
+    rule("pbC1b.ffi","Fundamental Force Imbalance on an Ideal Tsukumogami Item: Vehement Resilience −1 to Strength of Any Curse placed on Item / −1 Curse when Rolled with Item; Vehement Vulnerability +1 Curse when Rolled with Item / +1 to Strength of Any Curse placed on Item; Magic Vulnerability +1 SD for Spells Cast with Item (its Trait Spells, user 2026-11-28)",()=>{
+      const f=rows=>{ const x=ffiItem({mods:[ffiMod(rows)]}); return [x.CSTR,x.CROLL,x.SDC]; };
+      const X=one11(); const o=gear11(X,[ffiMod([{b:"VR",p:"PR",n:3}])]); const cs=(()=>{ itemCurseOn(X,o,{total:30}); return o.curses[0].str; })();
+      const A=one11(); const o2=gear11(A,[ffiMod([{b:"VV",p:"PR",n:2}])]); A.roll.curseItem=o2.id; const P={type:"CUR",total:40,label:""}; REGS.Tsukumogami.always.send(A,P);
+      const sp=E.find(e=>e.b==="Magic"&&/\bSpell\b/.test(e.meta||"")); const B=one11(); const o3=gear11(B,[ffiMod([{b:"MV",p:"PR",n:6}]),{n:"Enhanced Armory",trait:sp.key,traitTier:0}]); B.roll.type="TSPELL:ea."+o3.id+".0"; const Q={type:"ATT",textSpell:sp.n,dmg:10,label:""}; REGS.Tsukumogami.always.send(B,Q);
+      return [[[-3,0,0],[4,0,0],[0,2,0],[0,-5,0],[0,0,6],27,42,16],[f([{b:"VR",p:"PR",n:3}]),f([{b:"PR",p:"VV",n:4}]),f([{b:"VV",p:"PR",n:2}]),f([{b:"PR",p:"VR",n:5}]),f([{b:"MV",p:"PR",n:6}]),cs,P.total,Q.dmg]]; });
+  }
   // ---- partial build-out 9 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C1 part 1): item-granted Traits, Blessings and Curses
   { const onePB10=(g,t)=>{ fresh(); const A=h.mk("V",t||"Heroine",g||"Pussy"); h.go(A); return A; };
     const IT10b=n=>E.find(e=>e.n===n&&e.b==="Item");

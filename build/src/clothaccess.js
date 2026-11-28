@@ -333,7 +333,7 @@ function itemAimList(t) {
 }
 function canAimItem(t) {
   const k = ST.roll.type || "";
-  return !!t && (k === "ATT" || k === "GRA" || k.startsWith("SPELL:")) && itemAimList(t).length > 0;
+  return !!t && (k === "ATT" || k === "GRA" || k === "CUR" || k.startsWith("SPELL:")) && itemAimList(t).length > 0;
 }
 function itemAimControls(t) {
   const R = ST.roll,
@@ -364,6 +364,9 @@ const itemAimDef = P => {
   if (P.item && P.item.dropped) {
     P.def = [];
     P.label += " (Dropped item: no roll)";
+  } else if (P.item && P.type === "CUR") {
+    P.def = []; // "Unlike Characters, Resistance Rolls cannot be made for Items" (Miracle Infused)
+    P.label += " (an Item can't make a Resistance Roll)";
   }
 };
 // the defender accepts a roll aimed at one of their items
@@ -381,6 +384,7 @@ function itemAccept(p) {
     ip = itemProps(e, o);
   const own = R && typeof R.itemHit === "function" ? regSafe(R, "itemHit", () => R.itemHit(ST, o, A, p)) : "";
   if (own && own.done) return own.txt;
+  if (p.type === "CUR") return (own && own.txt ? own.txt + " · " : "") + itemCurseOn(ST, o, p);
   if (p.type === "GRA") {
     const tk = takeByGrapple(ST, A, o); // a Wearable item at 0 ID is taken (take.js)
     if (tk) return (own && own.txt ? own.txt + " · " : "") + tk;

@@ -412,6 +412,17 @@ function bpCompose(s, open, spells, specials, reac) {
         "The weapon you attack with"
       );
   }
+  if (R.type === "CUR") {
+    const W = s.items.filter(i => i.eq && !i.dropped && BYKEY[i.key]);
+    if (W.length)
+      wth += bpSelRow(
+        "Curse with",
+        "curseItem",
+        [["", "No item"]].concat(W.map(i => [i.id, i.label || itemName(i)])),
+        R.curseItem || "",
+        "An item the Curse Roll is made with (Fundamental Force Imbalance on it changes the roll)"
+      );
+  }
   if (OFFR.includes(R.type) || R.type.startsWith("SPELL:")) {
     const U = (S2_PARTS.using || []).map(([v, l]) => [v, l]);
     if (U.length) wth += bpSelRow("Using", "part", U, R.part, "The part you act with");
