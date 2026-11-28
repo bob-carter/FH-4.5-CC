@@ -188,8 +188,9 @@
    "why": "Universal Rolls: what each roll is for (tested with each mechanic)"
   },
   "Base|Universal|Struggle | Delays Penetration. Removes Physical and Special Status Effects.": {
-   "s": "gap",
-   "why": "Struggle: Removing Physical Status Effects already inflicted isn't built (Struggle only resists them as they land; Special ones: once per turn above 50) (claim check v36 sample)"
+   "s": "ruling",
+   "r": "Struggle against Physical Status Effects only prevents them as they land (a Successful Struggle Roll against the Attack Roll that Triggered it, Base Mechanics); it doesn't remove ones already inflicted. Special Status Effects are ended with it (above 50, once per turn).",
+   "d": "2026-11-28"
   },
   "Base|Universal|Resistance | Prevents Curses. Removes Elemental, Special, and Various other Negative Effects.": {
    "s": "text",
@@ -4842,18 +4843,6 @@
    "s": "built",
    "where": "entry Consumable Connoisseur (its data / registry record)"
   },
-  "Items|Both|Light | 1 | Removed upon a Short Rest.": {
-   "s": "gap",
-   "why": "Consumable Connoisseur: Lasting Effects (Light removed on a Short Rest, Heavy indefinitely) aren't built (claim check v33)"
-  },
-  "Items|Both|Medium | 2 | Removed upon a Long Rest.": {
-   "s": "gap",
-   "why": "Consumable Connoisseur: Lasting Effects and their Rest durations (Short Rest / Long Rest / indefinitely by weight) aren't built (the partial table)"
-  },
-  "Items|Both|Heavy | 4 | Lasts indefinitely.": {
-   "s": "gap",
-   "why": "Consumable Connoisseur: Lasting Effects (Light removed on a Short Rest, Heavy indefinitely) aren't built (claim check v33)"
-  },
   "Items|Both|Below is a List of Effects that a Consumable may have. All Effects has Multiple Versions. Each Versi": {
    "s": "text",
    "why": "Consumable Connoisseur: a heading for the Effects list (each Version counts as one Effect)"
@@ -4864,11 +4853,11 @@
   },
   "Items|Only One Effect Per Consumable|Lingering Effects Stat, Damage, and Roll Effects can be Stacked. The Turn Duration of the last Consu": {
    "s": "gap",
-   "why": "Consumable Connoisseur: the Lingering Effects beyond Stats and Rolls (Elemental, Sustained Spell, Tainted, Status Effect and Toxin immunity) aren't built (claim check v33)"
+   "why": "Consumable Connoisseur: the Sustained Spell Lingering Effect makes their next Spell free of Mana (Apothecary's), not Cast Immediately upon Consuming; the other Lingering Effects are built (v0.7.153.0)"
   },
   "Items|Only One Effect Per Consumable|Lasting Effects The Turn Duration of the last Consumable will only replace the previous one if they ": {
    "s": "gap",
-   "why": "Consumable Connoisseur: Lasting (Characteristic) effects (the partial table)"
+   "why": "Consumable Connoisseur: Lasting Characteristics: gaining, Main replacing the Same Category's, Lead / Feather Weight and the Rest durations are built (v0.7.153.0); choosing what a Secondary replaces past the Max, the prerequisites, the Subcategory replacements (Bestial, Multi, Missing Limb) and a removed Tentacle Main taking its Secondaries aren't"
   },
   "Items|Explosive Crash|Active | Weight: Varies | OD: 1/1 | Held": {
    "s": "built",
@@ -4982,37 +4971,13 @@
    "s": "built",
    "where": "entry Pills & Injectables (its data / registry record)"
   },
-  "Items|Effect Chart|Acetaminophen | Negate Zero HP Penalties for Arms, Legs, and Head. | Eating or drinking Consumables ": {
-   "s": "gap",
-   "why": "Pills & Injectables: Acetaminophen's Zero HP penalties negated is by hand (claim check v35)"
-  },
-  "Items|Effect Chart|Ashwagandha | Double MR. | Casting Spells will inflict 5 True Damage to the Main Body.": {
-   "s": "gap",
-   "why": "Pills & Injectables: effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
-  },
-  "Items|Effect Chart|Aspirin | Gives Immunity to Hemokinesis. | -10 Offensive & Reactionary Rolls.": {
-   "s": "gap",
-   "why": "Pills & Injectables: effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
-  },
   "Items|Effect Chart|Caffeine | +50 Resistance & Struggle. | All Actions Cost an Extra +1 AP.": {
    "s": "built",
    "where": "entry Pills & Injectables (its data / registry record)"
   },
-  "Items|Effect Chart|Epimedium | Double All PP Gained. | Making Lewd or Violate Rolls will inflict 5 True Damage to the M": {
-   "s": "gap",
-   "why": "Pills & Injectables: effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
-  },
-  "Items|Effect Chart|Ferrous Sulfate | Double All HP Recovered. | Changing Position will inflict 5 True Damage to the Mai": {
-   "s": "gap",
-   "why": "Pills & Injectables: effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
-  },
   "Items|Effect Chart|Gabapentin | Prevents and Removes Paralyzed. | Cannot Roll against Ahegao.": {
    "s": "built",
    "where": "entry Pills & Injectables (its data / registry record)"
-  },
-  "Items|Effect Chart|Haloperidol | Gives Immunity to Hallucikinesis. | Double Damage from Actions Imbued with Elementals.": {
-   "s": "gap",
-   "why": "Pills & Injectables: effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Effect Chart|Ivermectin | Prevents and Removes Parasitization. | Inflicted with Weakness. Cannot be Removed until": {
    "s": "gap",
@@ -5025,10 +4990,6 @@
   "Items|Effect Chart|Morphine | Prevents Defeat and Negates Physical Status Effects. | All Damage inflicted is Doubled.": {
    "s": "built",
    "where": "entry Pills & Injectables (its data / registry record)"
-  },
-  "Items|Effect Chart|Paroxetine | Prevent PP Gain and Mindbreak. | All Sensitivity Rolls are made with a 100 Sided Dice.": {
-   "s": "gap",
-   "why": "Paroxetine: preventing PP Gain and Mindbreak is by hand (claim check v50)"
   },
   "Items|Adhesive Bandages|Passive | Body Adornment | OD: 1/1 | Wearable | Cost: 1 AP": {
    "s": "built",
@@ -43164,10 +43125,6 @@
   "Physical|Junk|This Item is Unique in the worst way possible. All Junk has 1 OD and is considered a Held Item. Thei": {
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
-  },
-  "Physical|Full Effect Table|Useless Does nothing but take up space. Viscous AP Cost for Equipping, Unequipping, and Dropping Ite": {
-   "s": "gap",
-   "why": "Scavenger: Junk's effects (Viscous, Horribly Smelly, Unnecessarily Big, Cursed, Jagged) aren't applied; Junk is a label (the partial table)"
   },
   "Physical|Roll Table|1 | Useless": {
    "s": "built",

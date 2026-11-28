@@ -1522,13 +1522,13 @@
   ],
   [
    "Consumable Connoisseur",
-   "Uses and AP by type and weight; HP / Mana / PP, a Status Effect, and the Lingering stat / roll effects (the last one sets the duration of all); gags block it; fed to a willing ally; force-fed to a Near Opponent with a Violate Roll (Oral Struggle can Challenge it).",
-   "Lasting (Characteristic) effects, Toxin and Elemental effects, Item Proficiency's AP change; the Lingering Effects beyond Stats and Rolls (Elemental, Sustained Spell, Tainted, Status Effect and Toxin immunity)."
+   "Uses and AP by type and weight; HP / Mana / PP, a Status Effect, and the Lingering stat / roll effects, Elemental, Tainted Trait, Status Effect and Toxin immunity (the last one sets the duration of all); Lasting Characteristics (gain, a Main replacing the Same Category's, Lead / Feather Weight) removed on a Short Rest (Light), a Long Rest (Medium) or never (Heavy); gags block it; fed to a willing ally; force-fed to a Near Opponent with a Violate Roll (Oral Struggle can Challenge it).",
+   "The Sustained Spell Lingering Effect Cast Immediately (it makes their next Spell free of Mana); Lasting: choosing what a Secondary replaces past the Max, prerequisites, Subcategory replacements (Bestial, Multi, Missing Limb), a removed Tentacle Main taking its Secondaries; the Single-Turn Toxin effect; Item Proficiency's AP change."
   ],
   [
    "Pills & Injectables",
-   "Pill (from next turn, 5 turns, then side effects 5 turns) or Injectable (both now, 3 turns); the effects that are modifiers, flags or Status Effects; Overdosed after Max Total HP ÷ 40 doses and the defeat on another dose; rests reset the count; force-feeding an Opponent a Pill (Violate) or injecting one (Attack); Injectables need a Limb not Covered by an Armor Piece.",
-   "Effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects, +1 AP), Ivermectin's Parasitization; Acetaminophen's Zero HP penalties negated (by hand)."
+   "Pill (from next turn, 5 turns, then side effects 5 turns) or Injectable (both now, 3 turns); the chart’s Benefits and Side Effects (modifiers, flags, Status Effects, immunity to a Magic group, doubled PP / HP gain, the True Damage side effects, Zero HP penalties negated, no PP gain); Overdosed after Max Total HP ÷ 40 doses and the defeat on another dose; rests reset the count; force-feeding an Opponent a Pill (Violate) or injecting one (Attack); Injectables need a Limb not Covered by an Armor Piece.",
+   "Caffeine's +1 AP for All Actions and Gabapentin's Cannot Roll against Ahegao (notes); Ivermectin's Parasitization (no Parasitization in the sheet)."
   ],
   [
    "Explosive Crash",
@@ -1632,8 +1632,8 @@
   ],
   [
    "Scavenger",
-   "Scavenge rolls each find (its Weight and OD too) and hands it out as an item; a Dubious Consumable is eaten for 1 AP (or force-fed to a Near Opponent with a Violate Roll) and its Full Effect Table Effect applied for its d5 turns (HP, Mana, PP, stats, Rolls, Status Effects); Junk's Category is rolled, with 1 OD, Held, and Unnecessarily Big, Horribly Smelly, Cursed and Jagged applied.",
-   "The Dubious Consumable's Elementals (24 ~ 37), Chastity Barrier Roll (21) and Damage Negation (23); Junk: Viscous; the Dubious Shield (Something Sturdy): its d100 Shield Roll, the Limb taking a Quarter of the Damage, breaking past its OD, what it Negates"
+   "Scavenge rolls each find (its Weight and OD too) and hands it out as an item; a Dubious Consumable is eaten for 1 AP (or force-fed to a Near Opponent with a Violate Roll) and its Full Effect Table Effect applied for its d5 turns (HP, Mana, PP, stats, Rolls, Status Effects); Junk's Category is rolled, with 1 OD, Held, and Viscous, Unnecessarily Big, Horribly Smelly, Cursed and Jagged applied.",
+   "The Dubious Consumable's Elementals (24 ~ 37), Chastity Barrier Roll (21) and Damage Negation (23); the Dubious Shield (Something Sturdy): its d100 Shield Roll, the Limb taking a Quarter of the Damage, breaking past its OD, what it Negates"
   ],
   [
    "Time Shift",
@@ -1974,11 +1974,6 @@
    "Elemental Immunity",
    "Immunity to its Elemental (a reduction becomes immunity), Fuzzy Fluff's, Shiny Scales', Plushy Plumage's, Slippery Slime's and Holy's protection upgraded to Negating; the listed sources' Weaknesses kept (ruling 2026-11-27); an Enhanced Armory item's Elemental Immunity (its chosen Elemental).",
    "Elemental Imbalance's and Demonic's protection upgraded (Imbalance's Resistance is applied after the Elemental step; Demonic has no reduction in the sheet)."
-  ],
-  [
-   "Struggle",
-   "Delaying Penetration; resisting Physical Status Effects as they land; ending Special ones (above 50, once per turn).",
-   "Removing Physical Status Effects already inflicted."
   ],
   [
    "Lewd Healing",

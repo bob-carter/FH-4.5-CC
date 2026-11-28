@@ -99,9 +99,19 @@ function sensRollRaw(extra, label) {
   }
   const bcMid = bcSensMid(total, zone, chart, label);
   if (!(zone === "N" || zone === "CT")) delete ST.cur.bloomX;
-  let pp = ST.cur.sensNoPP
-    ? 0
-    : fl(PLEASURE[zone][b] * ppF * pm * (+R.ppMult || 1) * sexX * (ST.cur.sensMul ?? 1) * (ST.cur.ppX || 1));
+  let pp =
+    ST.cur.sensNoPP || fxFlag(ST, "noPPGain") // Paroxetine: Prevent PP Gain
+      ? 0
+      : fl(
+          PLEASURE[zone][b] *
+            ppF *
+            pm *
+            (+R.ppMult || 1) *
+            sexX *
+            (ST.cur.sensMul ?? 1) *
+            (ST.cur.ppX || 1) *
+            (fxFlag(ST, "ppX2") ? 2 : 1)
+        );
   // Reckless Desire (Pussy) / Drill Bit (Cock): Damage and Mana Loss from that zone's Sensitivity Rolls doubled
   const zoneX = (zone === "P" && C.flags.pussyDmgX) || (zone === "CK" && C.flags.cockDmgX) ? 2 : 1;
   let manaLoss = fl(mana * pm * sexX * zoneX);

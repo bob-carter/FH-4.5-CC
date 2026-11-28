@@ -105,13 +105,23 @@ const CONS_FX = [
   ["PDR", "Physical Damage Received (10)"],
   ["SDR", "Spell Damage Received (10)"],
   ["roll", "One roll (4)"],
+  ["elem", "An Elemental (Lingering)"],
+  ["spell", "A Sustained Spell (Lingering)"],
+  ["taint", "A Tainted Trait (Lingering)"],
+  ["immune", "Immunity to a Status Effect (Lingering)"],
+  ["toxImm", "Immunity to a Toxin (Lingering, Toxicology)"],
+  ["char", "A Characteristic (Lasting)"],
   ["other", "Other (rule text)"]
 ];
+// the effects applied as Apothecary's are (apoApply); a Characteristic's Lasting Effect ends on the Rest its weight sets
+const CONS_APO = ["elem", "spell", "taint", "immune", "char"];
+const LAST_REST = { Light: "short", Medium: "long", Heavy: "never" };
 const CONS_AMT = { WC: 6, CORR: 5, BPD: 4, SD: 4, PDR: 10, SDR: 10, roll: 4 };
 const consTier = o => {
   const t = tierOf(BYKEY[o.key], o, 1) || [""];
-  const m = t[0].match(/^(\w+).*?(\d+) uses?, (\d+) turns?/) || [];
-  return { solid: m[1] !== "Liquid", uses: +m[2] || 1, turns: +m[3] || 1 };
+  const m = t[0].match(/^(\w+).*?(\d+) uses?, (\d+) turns?/) || [],
+    w = (t[0].match(/Light|Medium|Heavy/) || ["Light"])[0];
+  return { solid: m[1] !== "Liquid", uses: +m[2] || 1, turns: +m[3] || 1, rest: LAST_REST[w] };
 };
 // lt: the Lingering turns when they don't come from the item's tier (Apothecary)
 // o.x multiplies every amount (Apothecary's Milk); o.apo: from an Apothecary Concoction (consumed Status Effects behave differently)
@@ -167,6 +177,7 @@ function consApply(st, o, t, lt) {
     return (up ? "+" : "−") + Math.abs(s * a) + " Mana";
   }
   if (fx === "PP") {
+    if (s > 0 && fxFlag(t, "noPPGain")) return "no PP gained (" + fxFlag(t, "noPPGain").name + ")";
     t.cur.pp = Math.max(0, Math.min(c.ppMax, t.cur.pp + s * 50));
     return (up ? "+" : "−") + Math.abs(s * 50) + " PP";
   }
@@ -185,9 +196,36 @@ function consApply(st, o, t, lt) {
   if (fx === "other") return "apply its effect from the rule text";
   const k = fx === "roll" ? o.fxArg || "ATT" : fx,
     turns = lt || consTier(o).turns;
-  fxList(t)
-    .filter(x => x.src === "Consumable")
-    .forEach(x => (x.turns = turns));
+  // The Turn Duration of the last Consumable will always replace the previous one (all Lingering Effect Consumables)
+  if (fx !== "char")
+    fxList(t)
+      .filter(x => x.src === "Consumable")
+      .forEach(x => (x.turns = turns));
+  if (!o.apo && CONS_APO.includes(fx)) {
+    if (fx !== "char") return apoApply(st, Object.assign({}, o, { src: "Consumable" }), t, turns, 0);
+    const rest = consTier(o).rest,
+      r = apoApply(st, Object.assign({}, o, { src: "Consumable", rest }), t, turns, 0);
+    // a Lasting Effect replaces the previous one's duration only within the Same Characteristic Category
+    const e = BYKEY[(apoEntry(o.fxArg || "") || {}).key];
+    if (e)
+      t.chars.forEach(x => {
+        if (x.consRest && BYKEY[x.key] && BYKEY[x.key].g === e.g) x.consRest = rest;
+      });
+    return r;
+  }
+  if (!o.apo && fx === "toxImm") {
+    const n = o.fxArg || TOX[0];
+    // Toxicology is required: Only Toxins possessed by the Character or their Allies can be used
+    if (![st, t].concat(TABS.filter(x => isAlly(x, t))).some(x => hasName(x, "Toxicology")))
+      return "needs Toxicology (the Character or an Ally)";
+    if ((o.sign || "+") === "-") {
+      const had = fxList(t).filter(e => (e.immune || []).includes("Toxin: " + n));
+      had.forEach(e => (e.immune = e.immune.filter(x => x !== "Toxin: " + n)));
+      return had.length ? "immunity to " + n + " removed" : "no immunity to " + n + " to remove";
+    }
+    addEffect(t, { name: "Consumable: immune to " + n, src: "Consumable", immune: ["Toxin: " + n], turns });
+    return "immune to " + n + " for " + turns + " turn" + (turns > 1 ? "s" : "");
+  }
   rollFx(
     t,
     "Consumable: " + (fx === "roll" ? RNAME[k] : k) + " " + (up ? "+" : "−") + Math.abs(s * CONS_AMT[fx]),
@@ -235,9 +273,13 @@ function consFxUI(o, i, k) {
           o["fxArg" + k] || "ATT",
           'style="width:auto"'
         )
-      : fx === "status"
+      : fx === "status" || fx === "immune"
         ? sel(pre + "fxArg" + k, Object.keys(STATUS), o["fxArg" + k] || "Bleed", 'style="width:auto"')
-        : ""
+        : fx === "toxImm"
+          ? sel(pre + "fxArg" + k, TOX, o["fxArg" + k] || TOX[0], 'style="width:auto"')
+          : CONS_APO.includes(fx)
+            ? `<input class="s" data-bind="${pre}fxArg${k}" value="${esc(o["fxArg" + k] || "")}" list="apoArgs" placeholder="name" style="width:130px">${apoArgList()}`
+            : ""
   }`;
 }
 REG("Consumable Connoisseur", {
@@ -303,27 +345,27 @@ REG("Consumable Connoisseur", {
 // Overdosed after more than Max Total HP ÷ 40 doses between rests; a dose while Overdosed defeats them.
 const PILLS = {
   "Acetaminophen": [
-    { note: "Zero HP penalties of Arms, Legs and Head negated (apply by hand)" },
+    { flags: { limbZeroOK: 1 }, note: "Zero HP penalties of Arms, Legs and Head negated" },
     { flags: { noConsume: 1 }, note: "Consumables and Concoctions do nothing" }
   ],
   "Ashwagandha": [
     { mods: { "MR*": 2 }, note: "MR doubled" },
-    { note: "Casting a Spell: 5 True Damage to the Main Body (apply by hand)" }
+    { flags: { pillCast: 5 }, note: "Casting a Spell: 5 True Damage to the Main Body" }
   ],
-  "Aspirin": [{ note: "Immune to Hemokinesis (apply by hand)" }, { mods: { OFF: -10, REACT: -10 } }],
+  "Aspirin": [{ immuneG: "Hemokinesis", note: "Immune to Hemokinesis" }, { mods: { OFF: -10, REACT: -10 } }],
   "Caffeine": [{ mods: { RES: 50, STR: 50 } }, { note: "Every action costs +1 AP (apply by hand)" }],
   "Epimedium": [
-    { note: "PP gained doubled (apply by hand)" },
-    { note: "Lewd or Violate Rolls: 5 True Damage to the Main Body (apply by hand)" }
+    { flags: { ppX2: 1 }, note: "PP gained doubled" },
+    { flags: { pillLV: 5 }, note: "Lewd or Violate Rolls: 5 True Damage to the Main Body" }
   ],
   "Ferrous Sulfate": [
-    { note: "HP recovered doubled (apply by hand)" },
-    { note: "Changing position: 5 True Damage to the Main Body (apply by hand)" }
+    { flags: { healX2: 1 }, note: "HP recovered doubled" },
+    { flags: { pillMove: 5 }, note: "Changing position: 5 True Damage to the Main Body" }
   ],
   "Gabapentin": [{ clear: ["Paralyzed"], note: "Paralyzed prevented" }, { note: "Can't roll against Ahegao" }],
   "Haloperidol": [
-    { note: "Immune to Hallucikinesis (apply by hand)" },
-    { note: "Double damage from Elemental-imbued actions (apply by hand)" }
+    { immuneG: "Hallucikinesis", note: "Immune to Hallucikinesis" },
+    { flags: { elemX2: 1 }, note: "Double damage from Elemental-imbued actions" }
   ],
   "Ivermectin": [{ note: "Parasitization prevented and removed (apply by hand)" }, { status: "Weakness" }],
   "Medroxyprogesterone": [{ note: "Can't be impregnated" }, { status: "Stunted" }],
@@ -336,7 +378,11 @@ const PILLS = {
     { flags: { dmgTakenX: 2 }, note: "All damage taken doubled" }
   ],
   "Paroxetine": [
-    { note: "No PP gained, Mindbreak prevented (apply by hand)" },
+    {
+      flags: { noPPGain: 1 },
+      immune: ["Mindbreak"],
+      note: "No PP gained (Sensitivity Rolls, Consumables), Mindbreak prevented"
+    },
     { dice: { SEN: 100 }, note: "Sensitivity Rolls on a d100" }
   ]
 };
@@ -352,6 +398,11 @@ function pillPart(t, name, def, turns, next, side) {
       Object.keys(STATUS).filter(n => STATUS[n].t === "Physical")
     );
     delete d.clearPhys;
+  }
+  // Immunity to a Magic group (Aspirin: Hemokinesis, Haloperidol: Hallucikinesis): every Trait of it
+  if (d.immuneG) {
+    d.immune = E.filter(e => e.b === "Magic" && e.g === d.immuneG).map(e => e.n);
+    delete d.immuneG;
   }
   const st = d.status;
   delete d.status;
@@ -411,8 +462,28 @@ REG("Pills & Injectables", {
       return pillDose(st, o, t, inj);
     }
   },
-  // a swallowed Pill's Side Effects follow its Benefits; doses and Overdosed reset on a rest
+  // a swallowed Pill's Side Effects follow its Benefits; doses and Overdosed reset on a rest. The True Damage Side Effects
+  // (Ashwagandha: Casting Spells, Epimedium: Lewd or Violate Rolls, Ferrous Sulfate: Changing Position); Haloperidol's ×2 from
+  // Elemental-imbued actions
   always: {
+    castPaid(st) {
+      const t = pillHurt(st, "pillCast", "casting a Spell");
+      if (t) st.log.unshift({ title: "Side effect", body: t, turn: st.cur.turn, t: Date.now() });
+    },
+    offensiveRoll(st, key) {
+      if (key === "LEW" || key === "VIO") {
+        const t = pillHurt(st, "pillLV", key === "LEW" ? "a Lewd Roll" : "a Violate Roll");
+        if (t) return " · " + t;
+      }
+    },
+    moved(st) {
+      const t = pillHurt(st, "pillMove", "changing position");
+      if (t) st.log.unshift({ title: "Side effect", body: t, turn: st.cur.turn, t: Date.now() });
+    },
+    elemTaken(st, el) {
+      const e = fxFlag(st, "elemX2");
+      if (e) return { x: 2, txt: e.name + ": " + el + " damage ×2" };
+    },
     turnStart(st, notes) {
       const Q = st.cur.pillQ || [];
       if (!Q.length) return;
@@ -432,6 +503,14 @@ REG("Pills & Injectables", {
     }
   }
 });
+// a Pill's True Damage Side Effect (flag k: its amount) on st
+function pillHurt(st, k, why) {
+  const e = fxFlag(st, k);
+  if (!e) return "";
+  const n = e.flags[k] | 0;
+  trueHit(st, "Main Body", n, e.name);
+  return e.name + ": " + n + " True Damage to the Main Body (" + why + ")";
+}
 // one dose of o (a Pill or Injectable) taken by t, given by st
 function pillDose(st, o, t, inj) {
   const name = (tierOf(BYKEY[o.key], o, 1) || ["?"])[0],

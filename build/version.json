@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.152.0",
+  "version": "0.7.153.0",
   "changelog": [
+    {
+      "v": "0.7.153.0",
+      "date": "2026-11-28",
+      "notes": [
+        "Partial build-out 14 (Phase 3, C3 part 2: Consumables’ Lingering and Lasting effects, the Pills’ effects, Junk: Viscous)",
+        "Consumables can now have the Lingering Effects Elemental, Tainted Trait, Sustained Spell (their next Spell free of Mana, as Apothecary’s), Immunity to a Status Effect and Immunity to a Toxin (Toxicology needed by the Character or an Ally); the last Consumable’s Turn Duration replaces the previous ones.",
+        "Consumables’ Lasting Characteristic effects: gain one (a Main replaces the one in the Same Category; Lead and Feather Weight replace each other) or remove one; Light ones end on a Short Rest, Medium on a Long Rest, Heavy last indefinitely; a new one in the Same Category sets the duration of the others.",
+        "Pills & Injectables now apply what was by hand: Acetaminophen negates the Zero HP Penalties of Arms, Legs and Head; Ashwagandha’s Side Effect deals 5 True Damage to the Main Body for Casting a Spell, Epimedium’s for Lewd or Violate Rolls, Ferrous Sulfate’s for Changing Position; Aspirin gives Immunity to Hemokinesis, Haloperidol to Hallucikinesis (with Double Damage from Elemental-imbued actions); Epimedium doubles PP gained, Ferrous Sulfate HP recovered; Paroxetine prevents PP gain and Mindbreak.",
+        "Junk: Viscous doubles the AP cost of Equipping, Unequipping and picking up Items.",
+        "Ruling: Struggle only prevents Physical Status Effects as they land; it doesn’t remove ones already inflicted."
+      ]
+    },
     {
       "v": "0.7.152.0",
       "date": "2026-11-28",

@@ -39465,5 +39465,93 @@
    "r": "Apothecary: a Concoction forcibly poured down the throat of an Opponent with a Violate Roll, Challenged with an Oral Struggle Roll (its line also holds Vials being Equipped, still a gap)",
    "d": "2026-11-28"
   }
+ ],
+ "pbC3b.lastLight": [
+  {
+   "b": "Items",
+   "q": "Light | 1 | Removed upon a Short Rest."
+  }
+ ],
+ "pbC3b.lastMedium": [
+  {
+   "b": "Items",
+   "q": "Medium | 2 | Removed upon a Long Rest."
+  }
+ ],
+ "pbC3b.lastHeavy": [
+  {
+   "b": "Items",
+   "q": "Heavy | 4 | Lasts indefinitely."
+  }
+ ],
+ "pbC3b.acetaminophen": [
+  {
+   "b": "Items",
+   "q": "Acetaminophen | Negate Zero HP Penalties for Arms, Legs, and Head. | Eating or drinking Consumables or Concoctions does nothing."
+  }
+ ],
+ "pbC3b.ashwagandha": [
+  {
+   "b": "Items",
+   "q": "Ashwagandha | Double MR. | Casting Spells will inflict 5 True Damage to the Main Body."
+  }
+ ],
+ "pbC3b.immuneG": [
+  {
+   "b": "Items",
+   "q": "Aspirin | Gives Immunity to Hemokinesis. | -10 Offensive & Reactionary Rolls."
+  },
+  {
+   "b": "Items",
+   "q": "Haloperidol | Gives Immunity to Hallucikinesis. | Double Damage from Actions Imbued with Elementals."
+  }
+ ],
+ "pbC3b.epimedium": [
+  {
+   "b": "Items",
+   "q": "Epimedium | Double All PP Gained. | Making Lewd or Violate Rolls will inflict 5 True Damage to the Main Body."
+  }
+ ],
+ "pbC3b.ferrous": [
+  {
+   "b": "Items",
+   "q": "Ferrous Sulfate | Double All HP Recovered. | Changing Position will inflict 5 True Damage to the Main Body."
+  }
+ ],
+ "pbC3b.haloperidol": [
+  {
+   "b": "Items",
+   "q": "Haloperidol | Gives Immunity to Hallucikinesis. | Double Damage from Actions Imbued with Elementals."
+  }
+ ],
+ "pbC3b.paroxetine": [
+  {
+   "b": "Items",
+   "q": "Paroxetine | Prevent PP Gain and Mindbreak. | All Sensitivity Rolls are made with a 100 Sided Dice."
+  }
+ ],
+ "pbC3b.viscous": [
+  {
+   "b": "Physical",
+   "q": "Useless Does nothing but take up space. Viscous AP Cost for Equipping, Unequipping, and Dropping Items is Doubled. Horribly Smelly Take 2 True Damage to Head Every Turn. Unnecessarily Big WC is Halved (Rounded Down). Cursed All Opponents can use 100 Sided Dice Curse Rolls against Character. Jagged Will inflict a Garrented Bleed on the Body Part it is Equipped to. Does not affect Character if they are Immune."
+  }
+ ],
+ "pbC3b.lastWeight": [
+  {
+   "r": "Consumable Connoisseur: Lasting Effects: Weight Fantastical Characteristic: Lead will Replace Feather and vice versa, back when the Lasting Effect ends (its line also holds the Secondary choice, prerequisites and Subcategory replacements, still gaps)",
+   "d": "2026-11-28"
+  }
+ ],
+ "pbC3b.linger": [
+  {
+   "r": "Consumable Connoisseur: the Lingering Elemental, Tainted Trait and Status Effect immunity, and the last Consumable's Turn Duration replacing the previous one (its line also holds the Sustained Spell Cast Immediately, still a gap)",
+   "d": "2026-11-28"
+  }
+ ],
+ "pbC3b.toxImm": [
+  {
+   "r": "Consumable Connoisseur: a Lingering Immunity to 1 Specific Toxin, with Toxicology required of the Character or their Allies (its line also holds the Sustained Spell Cast Immediately, still a gap)",
+   "d": "2026-11-28"
+  }
  ]
 }

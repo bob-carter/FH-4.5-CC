@@ -870,10 +870,11 @@ const ACT = {
       log("Quick Retrieval", "+1 AP (Dedicated Warrior)");
     }
     if (auto("equipAP") && ST.cur.inBattle && !regRule(ST, "quickRetrieval")) {
-      const c = regRule(ST, "quickDraw") ? 0 : 1;
+      const c =
+        (regRule(ST, "quickDraw") ? 0 : 1) * (typeof junkOn === "function" && junkOn(ST, "Viscous").length ? 2 : 1); // Junk: Viscous
       if (c) {
         ST.cur.ap = Math.max(0, ST.cur.ap - neutralAP(ST, c)[0]);
-        log("Picked up " + (o.label || BYKEY[o.key].n), "−1 AP");
+        log("Picked up " + (o.label || BYKEY[o.key].n), "−" + c + " AP");
       }
     }
     commit();

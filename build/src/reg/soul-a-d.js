@@ -25,13 +25,16 @@ function apoArgList() {
   return `<datalist id="apoArgs">${[...new Set(L)].map(n => `<option value="${esc(n)}">`).join("")}</datalist>`;
 }
 const apoEntry = n => E.find(e => e.n === n && e.b !== "Item");
-// what an Apothecary effect does beyond the Consumable ones (t drinks; lt Lingering turns, lr Lasting rests)
+// what an Apothecary effect does beyond the Consumable ones (t drinks; lt Lingering turns, lr Lasting rests). A Consumable's
+// (c.src "Consumable", Consumable Connoisseur) Lasting Characteristic ends on the Rest its weight sets (c.rest: lastRest)
 function apoApply(st, c, t, lt, lr) {
   const up = c.sign !== "-",
-    n = c.fxArg || "";
+    n = c.fxArg || "",
+    src = c.src || "Apothecary",
+    pre = src === "Consumable" ? "Consumable: " : "Concoction: ";
   if (c.fx === "immune") {
     if (up) {
-      addEffect(t, { name: "Concoction: immune to " + n, src: "Apothecary", immune: [n], turns: lt });
+      addEffect(t, { name: pre + "immune to " + n, src, immune: [n], turns: lt });
       return "immune to " + n + " for " + lt + " turn" + (lt > 1 ? "s" : "");
     }
     const had = fxList(t).filter(e => (e.immune || []).includes(n));
@@ -62,17 +65,17 @@ function apoApply(st, c, t, lt, lr) {
         k: {},
         c: {},
         on: true,
-        copied: "Apothecary",
+        copied: src,
         free: true
       });
-      addEffect(t, { name: "Concoction: " + e.n, src: "Apothecary", turns: lt, flags: { apoTrait: e.key } });
+      addEffect(t, { name: pre + e.n, src, turns: lt, flags: { apoTrait: e.key } });
       return e.n + " for " + lt + " turn" + (lt > 1 ? "s" : "");
     }
     const o = t.traits.find(x => x.key === e.key && x.on !== false);
     if (!o) return "no " + e.n + " to remove";
     o.on = false;
     o.apoOff = 1;
-    addEffect(t, { name: "Concoction: no " + e.n, src: "Apothecary", turns: lt, flags: { apoRestore: e.key } });
+    addEffect(t, { name: pre + "no " + e.n, src, turns: lt, flags: { apoRestore: e.key } });
     return e.n + " removed for " + lt + " turn" + (lt > 1 ? "s" : "");
   }
   if (c.fx === "char") {
@@ -80,10 +83,14 @@ function apoApply(st, c, t, lt, lr) {
     if (!e || e.b !== "Body") return "choose a Body Characteristic";
     if (up) {
       if (hasName(t, e.n)) return tabName(t) + " already has " + e.n;
+      // Lead and Feather Weight replace each other (Weight Fantastical Characteristic)
+      const WT = ["Lead Weight", "Feather Weight"];
       const rep =
         e.s === "Main"
           ? t.chars.find(x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].g === e.g && BYKEY[x.key].s === "Main")
-          : null;
+          : WT.includes(e.n)
+            ? t.chars.find(x => x.on !== false && BYKEY[x.key] && WT.includes(BYKEY[x.key].n))
+            : null;
       const id = uid();
       if (rep) {
         rep.on = false;
@@ -99,21 +106,46 @@ function apoApply(st, c, t, lt, lr) {
         k: {},
         c: {},
         on: true,
-        copied: "Apothecary",
-        apoRests: lr
+        copied: src,
+        ...(c.rest ? { consRest: c.rest } : { apoRests: lr })
       });
-      return (
-        e.n + (rep ? " (replacing " + BYKEY[rep.key].n + ")" : "") + " until " + lr + " Rest" + (lr > 1 ? "s" : "")
-      );
+      return e.n + (rep ? " (replacing " + BYKEY[rep.key].n + ")" : "") + " " + lastTxt(c, lr);
     }
     const o = t.chars.find(x => x.key === e.key && x.on !== false);
     if (!o) return "no " + e.n + " to remove";
     o.on = false;
     o.apoOff = 1;
-    o.apoRests = lr;
-    return e.n + " removed until " + lr + " Rest" + (lr > 1 ? "s" : "");
+    if (c.rest) o.consRest = c.rest;
+    else o.apoRests = lr;
+    return e.n + " removed " + lastTxt(c, lr);
   }
   return consApply(st, Object.assign({ apo: 1 }, c), t, lt);
+}
+const lastTxt = (c, lr) =>
+  c.rest === "never"
+    ? "(lasts indefinitely)"
+    : c.rest
+      ? "until a " + (c.rest === "short" ? "Short" : "Long") + " Rest"
+      : "until " + lr + " Rest" + (lr > 1 ? "s" : "");
+// a Lasting Characteristic from a Concoction or a Consumable wears off (o: its record on t, or the one it switched off)
+function lastEnd(st, o, out) {
+  delete o.apoRests;
+  delete o.consRest;
+  if (o.copied === "Apothecary" || o.copied === "Consumable") {
+    st.chars = st.chars.filter(x => x !== o);
+    st.chars.forEach(x => {
+      if (x.apoBy === o.id) {
+        x.on = true;
+        delete x.apoOff;
+        delete x.apoBy;
+      }
+    });
+    out.push(BYKEY[o.key].n + " (" + (o.copied === "Consumable" ? "Consumable" : "Concoction") + ") wears off");
+  } else {
+    o.on = true;
+    delete o.apoOff;
+    out.push(BYKEY[o.key].n + " returns");
+  }
 }
 REG("Apothecary", {
   order: 20,
@@ -129,7 +161,11 @@ REG("Apothecary", {
   always: {
     turnStart(st) {
       st.traits = st.traits.filter(
-        o => !(o.copied === "Apothecary" && !fxList(st).some(e => e.flags && e.flags.apoTrait === o.key))
+        o =>
+          !(
+            (o.copied === "Apothecary" || o.copied === "Consumable") &&
+            !fxList(st).some(e => e.flags && e.flags.apoTrait === o.key)
+          )
       );
       st.traits.forEach(o => {
         if (o.apoOff && !fxList(st).some(e => e.flags && e.flags.apoRestore === o.key)) {
@@ -138,30 +174,20 @@ REG("Apothecary", {
         }
       });
     },
-    rest(st) {
+    rest(st, kind) {
       const out = [];
       st.chars.slice().forEach(o => {
+        // a Consumable's Lasting Effect: Light, removed upon a Short Rest (a Long Rest too); Medium, upon a Long Rest; Heavy: indefinitely
+        if (o.consRest) {
+          if (o.consRest === "short" || (o.consRest === "long" && kind === "long")) lastEnd(st, o, out);
+          return;
+        }
         if (o.apoRests == null) return;
         o.apoRests--;
         if (o.apoRests > 0) return;
-        delete o.apoRests;
-        if (o.copied === "Apothecary") {
-          st.chars = st.chars.filter(x => x !== o);
-          st.chars.forEach(x => {
-            if (x.apoBy === o.id) {
-              x.on = true;
-              delete x.apoOff;
-              delete x.apoBy;
-            }
-          });
-          out.push(BYKEY[o.key].n + " (Concoction) wears off");
-        } else {
-          o.on = true;
-          delete o.apoOff;
-          out.push(BYKEY[o.key].n + " returns");
-        }
+        lastEnd(st, o, out);
       });
-      return out.length ? "Apothecary: " + out.join(", ") : "";
+      return out.length ? "Lasting Effects: " + out.join(", ") : "";
     }
   },
   ability: {

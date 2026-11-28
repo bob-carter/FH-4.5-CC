@@ -2816,6 +2816,46 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 14 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C3 part 2): Consumable Lasting / Lingering effects, the Pills' effects, Junk: Viscous
+  { const IT=n=>E.find(e=>e.n===n&&e.b==="Item"); const useIt=(st,o)=>{ h.go(st); useItem(st.items.indexOf(o)); const l=st.log[0]||{}; return (l.title||"")+": "+(l.body||""); };
+    const eat=(A,tier,fx,arg,sign)=>{ const o=h.give(A,IT("Consumable Connoisseur"),{tier}); Object.assign(o,{fx,fxArg:arg,sign:sign||"+"}); h.go(A); return consApply(A,o,A); };
+    const lead=A=>hasName(A,"Lead Weight");
+    rule("pbC3b.lastLight","Consumable Connoisseur: a Light Consumable's Lasting Effect is Removed upon a Short Rest",()=>{
+      const [A]=pair(); eat(A,0,"char","Lead Weight"); const a=lead(A); h.go(A); bcRest(A,"short"); return [[true,false],[a,lead(A)]]; });
+    rule("pbC3b.lastMedium","Consumable Connoisseur: a Medium Consumable's Lasting Effect is Removed upon a Long Rest (not a Short Rest)",()=>{
+      const [A]=pair(); eat(A,1,"char","Lead Weight"); h.go(A); bcRest(A,"short"); const a=lead(A); bcRest(A,"long"); return [[true,false],[a,lead(A)]]; });
+    rule("pbC3b.lastHeavy","Consumable Connoisseur: a Heavy Consumable's Lasting Effect Lasts indefinitely",()=>{
+      const [A]=pair(); eat(A,5,"char","Lead Weight"); h.go(A); bcRest(A,"short"); bcRest(A,"long"); return [[true],[lead(A)]]; });
+    rule("pbC3b.lastWeight","Consumable Connoisseur: Weight Fantastical Characteristic: Lead will Replace Feather and vice versa (back when the Lasting Effect ends)",()=>{
+      const [A]=pair(); h.give(A,"Feather Weight"); eat(A,0,"char","Lead Weight"); const a=[lead(A),hasName(A,"Feather Weight")]; h.go(A); bcRest(A,"short"); return [[[true,false],[false,true]],[a,[lead(A),hasName(A,"Feather Weight")]]]; });
+    rule("pbC3b.linger","Consumable Connoisseur: Lingering Effects (Status Effect immunity, a Tainted Trait, an Elemental): the Turn Duration of the last Consumable always replaces the previous one",()=>{
+      const [A]=pair(); const ta=E.find(e=>e.b==="BCTrait"&&e.s==="Tainted").n; eat(A,0,"immune","Frigid"); eat(A,0,"taint",ta); eat(A,0,"elem","Incendium: Pure"); const a=[!!immuneTo(A,"Frigid"),hasName(A,ta),hasName(A,"Incendium: Pure")];
+      eat(A,3,"WC"); const L=fxList(A).filter(x=>x.src==="Consumable").map(x=>x.turns); return [[[true,true,true],true],[a,L.length>=4&&L.every(t=>t===2)]]; });
+    rule("pbC3b.toxImm","Consumable Connoisseur: Toxin: Gives Immunity to 1 Specific Toxin; Toxicology is required (the Character or their Allies)",()=>{
+      const [A,X]=pair(); const no=eat(A,0,"toxImm",TOX[0]); h.give(A,"Toxicology"); eat(A,0,"toxImm",TOX[0]); const r=toxApply(A,X,TOX[0],50);
+      return [[true,true,false],[/Toxicology/.test(no),/immune/.test(r),!!fxNamed(A,"Toxin: "+TOX[0])]]; });
+    const pill=(A,tier)=>{ const p=h.give(A,IT("Pills & Injectables"),{tier,form:"Injectable"}); p.eq=true; useIt(A,p); };
+    const mb=A=>computeFor(A).hpOf("Main Body");
+    rule("pbC3b.acetaminophen","Acetaminophen: Negate Zero HP Penalties for Arms, Legs, and Head",()=>{
+      const [A]=pair(); A.hp.Head=0; const a=computeFor(A).rolls.ATT.add|0; pill(A,0); return [[20],[(computeFor(A).rolls.ATT.add|0)-a]]; });
+    rule("pbC3b.ashwagandha","Ashwagandha: Casting Spells will inflict 5 True Damage to the Main Body",()=>{
+      const [A]=pair(); pill(A,1); const m=mb(A); h.go(A); talismanUse("Minor"); return [[5],[m-mb(A)]]; });
+    const g1=g=>E.find(e=>e.b==="Magic"&&e.g===g).n;
+    rule("pbC3b.immuneG","Aspirin: Gives Immunity to Hemokinesis; Haloperidol: Gives Immunity to Hallucikinesis",()=>{
+      const [A]=pair(); const a=[!!immuneTo(A,g1("Hemokinesis")),!!immuneTo(A,g1("Hallucikinesis"))]; pill(A,2); pill(A,7); return [[[false,false],[true,true]],[a,[!!immuneTo(A,g1("Hemokinesis")),!!immuneTo(A,g1("Hallucikinesis"))]]]; });
+    rule("pbC3b.epimedium","Epimedium: Double All PP Gained; Making Lewd or Violate Rolls will inflict 5 True Damage to the Main Body",()=>{
+      const go=on=>{ const [A]=pair(); if(on) pill(A,4); A.manual={SEN:500}; A.cur.pp=0; h.go(A); sensAs(A,"P",0,"t"); const pp=A.cur.pp; const m=mb(A); h.go(A); const tx=regText(regFire("offensiveRoll",A,"VIO")); return [pp,m-mb(A),!!tx]; };
+      const a=go(0), b=go(1); return [[true,true,[0,false],[5,true]],[a[0]>0,b[0]===Math.min(computeFor(pair()[0]).ppMax,2*a[0]),a.slice(1),b.slice(1)]]; });
+    rule("pbC3b.ferrous","Ferrous Sulfate: Double All HP Recovered; Changing Position will inflict 5 True Damage to the Main Body",()=>{
+      const [A]=pair(); const a=blessedF(A,"Loved Existence"); pill(A,5); const b=blessedF(A,"Loved Existence"); const m=mb(A); posChanged(A,true); return [[1,2,5],[a,b,m-mb(A)]]; });
+    rule("pbC3b.haloperidol","Haloperidol: Double Damage from Actions Imbued with Elementals",()=>{
+      const [A,X]=pair(); pill(X,7); h.go(X); const p={type:"ATT",dmg:10,imbue:["Incendium: Pure"],label:"a"}; elemTakenApply(p); return [[20],[p.dmg]]; });
+    rule("pbC3b.paroxetine","Paroxetine: Prevent PP Gain and Mindbreak",()=>{
+      const [A]=pair(); pill(A,11); A.manual={SEN:500}; A.cur.pp=0; h.go(A); sensAs(A,"P",0,"t"); return [[0,true],[A.cur.pp,!!immuneTo(A,"Mindbreak")]]; });
+    rule("pbC3b.viscous","Junk: Viscous: AP Cost for Equipping and Unequipping Items is Doubled",()=>{
+      const [A]=pair(); const j=h.give(A,IT("Something of Note"),{eq:false,label:"Junk",junk:"Viscous"}); const o=h.give(A,IT("Grimoire"),{eq:false}); h.go(A); A.cur.ap=9; o.eq=true; afterBind("items."+A.items.indexOf(o)+".eq",true); const a=9-A.cur.ap;
+      A.items=A.items.filter(x=>x!==j); A.cur.ap=9; o.eq=false; afterBind("items."+A.items.indexOf(o)+".eq",false); return [[2,1],[a,9-A.cur.ap]]; });
+  }
   // ---- partial build-out 13 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C3 part 1): force-feeding, Injectables, Ointments, removing Physical Status Effects
   { const IT=n=>E.find(e=>e.n===n&&e.b==="Item"); const useIt=(st,o)=>{ h.go(st); useItem(st.items.indexOf(o)); const l=st.log[0]||{}; return (l.title||"")+": "+(l.body||""); };
     const cons=(A,tier,fx)=>{ const o=h.give(A,IT("Consumable Connoisseur"),{tier}); Object.assign(o,{eq:true,fx:fx||"PP",sign:"+"}); return o; };

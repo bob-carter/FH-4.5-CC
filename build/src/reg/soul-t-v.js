@@ -78,6 +78,8 @@ function toxApply(t, by, n, total) {
   {
     const im = immuneTo(t, "Toxicology");
     if (im) return tabName(t) + " is immune to Toxicology (" + im + ")";
+    const it = fxList(t).find(e => (e.immune || []).includes("Toxin: " + n));
+    if (it) return tabName(t) + " is immune to " + n + " (" + it.name + ")";
   }
   const nm = "Toxin: " + n;
   const old = fxNamed(t, nm);

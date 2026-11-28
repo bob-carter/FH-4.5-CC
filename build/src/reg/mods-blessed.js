@@ -105,7 +105,10 @@ const blessedN = (st, n) => blessedOn(st, n).length;
 const blessedF = (st, up, down) => {
   // every HP recovery passes through "Loved Existence": Chronic Wound (noHeal) rejects all of it
   if (up === "Loved Existence" && st && typeof fxFlag === "function" && fxFlag(st, "noHeal")) return 0;
-  const u = up ? blessedN(st, up) : 0,
+  // Ferrous Sulfate (Pills & Injectables): Double All HP Recovered
+  const u =
+      (up ? blessedN(st, up) : 0) +
+      (up === "Loved Existence" && st && typeof fxFlag === "function" && fxFlag(st, "healX2") ? 1 : 0),
     d = down ? blessedN(st, down) : 0;
   return u || d ? factorOf(2 * u, 2 * d) : 1;
 };

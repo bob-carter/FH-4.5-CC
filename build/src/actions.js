@@ -272,6 +272,7 @@ function afterBind(path, val) {
       if (cl && !val && regRule(ST, "quickChange") && regRule(ST, "dwUpgrades")) c = 0; // Dedicated Warrior (~Style~): Unequipping Clothing Cost 0 AP
       if (!cl && val && slowLoader(ST, ST.items[+m[2]])) c++; // Reload: Slow Loader
       c = Math.max(0, c);
+      if (!cl && typeof junkOn === "function" && junkOn(ST, "Viscous").length) c *= 2; // Junk: Viscous
       if (c) {
         ST.cur.ap = Math.max(0, ST.cur.ap - neutralAP(ST, c)[0]); // Neutral Action: Strenuous / Worthwhile Effort
         log(

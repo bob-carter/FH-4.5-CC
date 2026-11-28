@@ -1,7 +1,7 @@
-Full check: current v0.7.152.0 against HEAD (f90234f)
+Full check: current v0.7.153.0 against HEAD (160efbe)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
 Tables: identical (477 entries)
-Rules: 2322 / 2322 pass
+Rules: 2336 / 2336 pass
 Files: 71 / 71 pass
-PASSED in 201 s
+PASSED in 260 s
