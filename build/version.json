@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.154.0",
+  "version": "0.7.155.0",
   "changelog": [
+    {
+      "v": "0.7.155.0",
+      "date": "2026-11-28",
+      "notes": [
+        "Partial build-out 16 (Phase 3, C3 part 4: Apothecary’s Vials)",
+        "Apothecary: Concoctions are carried in Vials now, a Unique Item (Feathery, 1 OD). The ability (“Fill a Vial”) mixes a Concoction into an empty Vial outside battle; in battle, a filled Vial is Equipped and used for 1 AP (its picker): drunk, fed to an Ally, forced down a Near Opponent’s throat with a Violate Roll, or applied to an Item.",
+        "A coated Item applies the Concoction to the Targeted Character on every Successful Action with it that involves Physical Contact, for the Concoction’s Lingering Turns. A Vial Destroyed by an Attack spills its Concoction on its holder. With Combat Pragmatist, attacking with the Vial itself applies it and Destroys the Vial.",
+        "A Rest refills the empty Vials (the filled ones count toward the Vials); Mastery’s refill in battle brings back the last Vial used, with its Concoction."
+      ]
+    },
     {
       "v": "0.7.154.0",
       "date": "2026-11-28",

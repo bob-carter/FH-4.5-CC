@@ -624,7 +624,21 @@ REG("Combat Pragmatist", {
           : '<input disabled value="no items">'
       }</div>`;
     },
-    dmg: x => cpItemDmg(ST.items.find(i => i.id === ST.roll.srItem))
+    dmg: x => cpItemDmg(ST.items.find(i => i.id === ST.roll.srItem)),
+    // Apothecary: "Characters with Combat Pragmatist can apply its Effects by Attacking Opponents with the Vial itself. This will
+    // Destroy the Vial in the process though"
+    info: () => {
+      const v = ST.items.find(i => i.id === ST.roll.srItem && i.vial);
+      return v ? { cpVial: v.vial } : {};
+    },
+    after: () => {
+      const i = ST.items.findIndex(x => x.id === ST.roll.srItem && x.vial);
+      if (i >= 0) ST.items.splice(i, 1);
+    },
+    land: p =>
+      p.cpVial
+        ? " · the Vial breaks on them: " + apoDrink(tabOf(p.cpVial.by) || tabOf(p.fromId) || ST, p.cpVial, ST)
+        : ""
   }
 });
 // Combat Pragmatist: an Item used to hit (or thrown with Think Fast): BPD + twice its Weight, × the Physical Damage factor

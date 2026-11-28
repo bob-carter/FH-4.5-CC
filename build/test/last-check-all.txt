@@ -1,10 +1,9 @@
-Full check: current v0.7.154.0 against HEAD (3c30552)
+Full check: current v0.7.155.0 against HEAD (de9e133)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 3 differences (477 entries)
+Tables: 2 differences (478 entries)
   ABIL Apothecary: differs
-  RX : key order differs
-  RX Something of Note: added
-Rules: 2345 / 2345 pass
+  SR Combat Pragmatist: differs
+Rules: 2352 / 2352 pass
 Files: 71 / 71 pass
-FAILED in 249 s
+FAILED in 260 s

@@ -161,10 +161,10 @@ REG("Apothecary", {
   order: 20,
   trackers: [["vials", "Vials (Apothecary)", ["Apothecary"]]],
   rest(st, o) {
-    const n = apoN(st, 3, o.vialUp);
+    const n = Math.max(0, apoN(st, 3, o.vialUp) - vialsOf(st).length);
     if (trkGet(st, "vials") < n) {
       trk(st).vials = n;
-      return "Apothecary: Vials refilled (" + n + ")";
+      return "Apothecary: Vials refilled (" + n + " empty to fill)";
     }
   },
   // Lingering Elemental / Tainted Traits end with their effect; Lasting Characteristics count down by Rests (whoever drank them)
@@ -200,14 +200,22 @@ REG("Apothecary", {
       return out.length ? "Lasting Effects: " + out.join(", ") : "";
     }
   },
+  // Concoctions are made outside battle (a Vial's Combination can be changed every Rest): the ability fills an empty Vial, a
+  // Unique Item (Feathery, 1 OD) used like an Item (Something of Note's use: drink, feed an Ally, force it on an Opponent, coat an
+  // Item; reg/item.js)
   ability: {
-    cost: { AP: 1 },
-    ok: () => (trkGet(ST, "vials") > 0 ? "" : "No Vials left (refill on a Rest)"),
+    name: "Fill a Vial",
+    ok: () =>
+      ST.cur.inBattle
+        ? "Concoctions are made outside battle (on a Rest): Equip a filled Vial and use it"
+        : trkGet(ST, "vials") > 0
+          ? ""
+          : "No empty Vials left (refilled on a Rest)",
     ui: () => {
       const o = recOf(ST, "Apothecary") || {},
         n = apoN(ST, 2, o.mixUp),
         ix = ST.chars.indexOf(o);
-      let h = pickTab([ST].concat(nearOf(ST)), "who drinks") + apoArgList();
+      let h = apoArgList();
       // the chosen Effects: fixed once chosen (a picked one shows as text)
       {
         const pn = apoPickN(ST, o),
@@ -252,8 +260,7 @@ REG("Apothecary", {
       return h;
     },
     use: i => {
-      const t = tabOf(i.t) || ST,
-        o = recOf(ST, "Apothecary") || {};
+      const o = recOf(ST, "Apothecary") || {};
       const L = [];
       for (let j = 0; j < apoN(ST, 2, o.mixUp); j++)
         if (i["f" + j]) {
@@ -286,32 +293,41 @@ REG("Apothecary", {
       const lt = apoN(ST, 1, o.turnUp),
         lr = apoN(ST, 1, o.restUp),
         x = milk ? 2 : 1;
-      // "forcibly pour it down the throat of an Opponent with a Violate Roll" (Oral Struggle can Challenge it)
-      const fx = isFoe(ST, t)
-        ? forceSend(ST, t, { k: "apo", L, lt, lr, x, milk }, "Force-feed a Concoction", true)
-        : null;
-      if (fx === false) return false;
       add.forEach((k, j) => (o["pick" + (P.length + j)] = k)); // fixed once chosen
       if (milk) mjSpend(ST, 25);
       trkAdd(ST, "vials", -1);
-      if (fx) return fx + " (" + trkGet(ST, "vials") + " Vials left)";
+      const f = { L, lt, lr, x, milk, by: TAB_ID(ST) };
+      vialMake(ST, f);
       return (
-        tabName(t) +
-        " drinks a Concoction" +
+        "Filled a Vial: " +
+        vialLabel(f) +
         (milk ? " (with Milk: ×2)" : "") +
-        ": " +
-        L.filter(c => c.fx !== "milk")
-          .map(c => apoApply(ST, Object.assign({ x }, c), t, lt, lr))
-          .join(" · ") +
-        " (" +
+        " · " +
         trkGet(ST, "vials") +
-        " Vials left)" +
-        tribute(t, ST) +
-        (milk ? milkContact(t, ST, true) : "")
+        " empty Vials left (Equip a Vial to use it: 1 AP)"
       );
     }
   }
 });
+// Vials: a Unique Item (Feathery, 1 OD) holding a Concoction (o.vial: f, by its maker's id); Something of Note's records
+const vialsOf = st => (st.items || []).filter(o => o.vial && o.vial.by === TAB_ID(st));
+const vialLabel = f =>
+  "Vial: " +
+  f.L.map(c =>
+    c.fx === "milk"
+      ? "Milk"
+      : apoKeyTxt(apoKey(c)) + (c.fxArg && c.fx !== "char" ? " " + c.fxArg : c.fxArg ? " " + c.fxArg : "")
+  ).join(" + ");
+function vialMake(st, f) {
+  return giveItem(st, itemFor("other"), vialLabel(f), {
+    eq: false,
+    wSet: "Feathery",
+    od: 1,
+    odMax: 1,
+    mode: "Held",
+    vial: f
+  });
+}
 // a Concoction (f: its effects L, Lingering turns lt, Lasting rests lr, ×x with Milk) drunk by t, made by by
 function apoDrink(by, f, t) {
   return (

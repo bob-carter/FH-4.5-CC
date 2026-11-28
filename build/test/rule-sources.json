@@ -39635,5 +39635,47 @@
    "r": "Apothecary: Heroines, Villains and Distinguished start with the choice of Two Effects (an Effect's positive and negative versions are separate Effects), fixed once chosen; the first Concoction's Effects become the choice (its line also holds a Vial's Combination changed only on a Rest, still a gap)",
    "d": "2026-11-28"
   }
+ ],
+ "pbC3d.vialFill": [
+  {
+   "b": "Soul",
+   "q": "To use a Concoction, it must be Equipped and the Character must spend 1 AP. Characters can feed Allies with 1 AP or forcibly pour it down the throat of an Opponent with a Violate Roll. A Successful Violate Roll can be Challenged with an Oral Struggle Roll as a last ditch effort to prevent having something unwanted jammed down their throat."
+  }
+ ],
+ "pbC3d.vialFeed": [
+  {
+   "b": "Soul",
+   "q": "To use a Concoction, it must be Equipped and the Character must spend 1 AP. Characters can feed Allies with 1 AP or forcibly pour it down the throat of an Opponent with a Violate Roll. A Successful Violate Roll can be Challenged with an Oral Struggle Roll as a last ditch effort to prevent having something unwanted jammed down their throat."
+  }
+ ],
+ "pbC3d.vialSpill": [
+  {
+   "b": "Soul",
+   "q": "2. If Destroyed by an Attack while in the possession of a Character, the contents will spill and apply their Effects on to them."
+  }
+ ],
+ "pbC3d.vialCoat": [
+  {
+   "b": "Soul",
+   "q": "3. Apply it to an Item. Every Successful Action with said Item that involves Physical Contact will apply the Effects of the Concoction onto the Targeted Character. The Number of Turns the Item can apply the Effects before the Concoction becomes unusable is Based on Turn Duration of the Concoction."
+  }
+ ],
+ "pbC3d.vialCP": [
+  {
+   "b": "Soul",
+   "q": "4. Characters with Combat Pragmatist can apply its Effects by Attacking Opponents with the Vial itself. This will Destroy the Vial in the process though."
+  }
+ ],
+ "pbC3d.vialRest": [
+  {
+   "b": "Soul",
+   "q": "Heroines, Villains, and Distinguished start with the choice of Two Effects and can craft a Concoction with up to Two Combined Effects. Once a Character has selected what Effects they want, it cannot be changed. However, what Combination of Effects a Particular Concoction has within a Vial can be changed every time they have a Successful Short Rest or Long Rest. All Vials are refilled anytime the Character Successful Short Rest or Long Rest."
+  }
+ ],
+ "pbC3d.vialMastery": [
+  {
+   "r": "Koinos Kosmos Mastery: Apothecary refills One Vial in Battle for 2 AP; with Vials as items, the refilled Vial is the last one used, with its Concoction (an empty Vial when none was used yet, since Concoctions are mixed outside battle)",
+   "d": "2026-11-28"
+  }
  ]
 }

@@ -181,8 +181,15 @@ REG("Koinos Kosmos", {
         if (ST.cur.ap < 2) return note("Needs 2 AP.");
         ST.cur.ap -= 2;
       }
-      trkAdd(ST, "vials", 1);
-      log("Apothecary (Mastery)", "Refilled a Vial (" + trkGet(ST, "vials") + "/" + n + ")");
+      // the last Vial used up comes back with its Concoction; with none used yet, an empty Vial
+      if (o.lastVial) vialMake(ST, o.lastVial);
+      else trkAdd(ST, "vials", 1);
+      log(
+        "Apothecary (Mastery)",
+        o.lastVial
+          ? "Refilled a Vial: " + vialLabel(o.lastVial)
+          : "Refilled a Vial (" + trkGet(ST, "vials") + "/" + n + ")"
+      );
       commit();
     },
     koTal() {

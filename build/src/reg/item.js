@@ -283,16 +283,65 @@ function dubApply(st, D) {
   return n + " inflicted";
 }
 const junkOn = (st, j) => (st.items || []).filter(o => o.junk === j && !o.dropped);
+// Apothecary's Vial (o.vial): "To use a Concoction, it must be Equipped and the Character must spend 1 AP": drunk, fed to an Ally,
+// forced down a Near Opponent's throat with a Violate Roll (forceSend), or applied to an Item (o.coatOn: its coat lasts the
+// Concoction's Lingering Turns, and every Successful Action with it that involves Physical Contact applies the Concoction to the
+// Targeted Character: always.landed below). The Vial is used up (the maker's Apothecary keeps it as lastVial for the Mastery refill)
+function vialUse(st, o) {
+  const f = o.vial,
+    by = tabOf(f.by) || st,
+    rec = recOf(by, "Apothecary");
+  const c = o.coatOn && st.items.find(x => x.id === o.coatOn);
+  let out;
+  if (c) {
+    c.coat = { f, left: f.lt | 0 || 1 };
+    out = itemName(c) + " coated with the Concoction (" + c.coat.left + " Turn" + (c.coat.left > 1 ? "s" : "") + ")";
+  } else {
+    const t = useTarget(st, o);
+    if (isFoe(st, t)) out = forceSend(st, t, Object.assign({ k: "apo" }, f), "Force-feed a Concoction", true);
+    else
+      out =
+        (t === st ? "drunk" : "fed to " + tabName(t)) +
+        (f.milk ? " (with Milk: ×2)" : "") +
+        ": " +
+        apoDrink(by, f, t) +
+        tribute(t, st);
+    if (out === false) return false;
+  }
+  if (rec) rec.lastVial = f;
+  return out;
+}
 REG("Something of Note", {
   order: 5,
   orders: { "always.block": 5.03 },
+  // a Vial Destroyed by an Attack while in the possession of a Character spills: its Concoction is applied to them
+  destroyed(st, o) {
+    if (!o.vial) return;
+    const by = tabOf(o.vial.by) || st,
+      i = st.items.indexOf(o);
+    if (i >= 0) st.items.splice(i, 1);
+    return "the Vial spills on " + tabName(st) + ": " + apoDrink(by, o.vial, st);
+  },
   always: {
+    // a coated Item: a Successful Physical Action with it applies the Concoction to the Targeted Character
+    landed(A, T, p) {
+      if (!T || !hitIsPhys(p)) return;
+      const R = A.roll || {},
+        c = (A.items || []).find(x => x.coat && !x.dropped && (x.id === R.weapon || x.id === R.srItem));
+      if (!c) return;
+      return "Concoction on " + itemName(c) + ": " + apoDrink(tabOf(c.coat.f.by) || A, c.coat.f, T);
+    },
     // Junk: Unnecessarily Big halves WC (rounded down)
     mods(st) {
       if (junkOn(st, "Unnecessarily Big").length) return [["WC/", 2, "Junk: Unnecessarily Big"]];
     },
-    // Horribly Smelly: 2 True Damage to the Head every turn
+    // Horribly Smelly: 2 True Damage to the Head every turn; a coated Item's Concoction lasts its Turns
     turnStart(st, notes) {
+      for (const c of st.items || [])
+        if (c.coat && --c.coat.left <= 0) {
+          delete c.coat;
+          notes.push(itemName(c) + ": the Concoction on it is unusable now");
+        }
       const n = junkOn(st, "Horribly Smelly").length,
         c = computeFor(st);
       if (!n || !c.parts.some(p => p.n === "Head")) return;
@@ -347,16 +396,22 @@ REG("Something of Note", {
   // Scavenger's Dubious Consumable (o.dubious, scavenge): Stuff your Mouth for 1 AP; the rolled effect (dubApply) lasts its d5
   // turns, and then the Consumable is permanently gone. Opponents can be force fed with a Violate Roll (forceSend)
   itemUI: (st, o, i) =>
-    o.dubious
-      ? targetPick(st, o, i, "Feed", "Violate", true)
-      : o.dubShield
-        ? chk(`items.${i}.fulgImb`, o.fulgImb, "Imbued with Fulgur (not bypassed by Fulgur)")
-        : "",
+    o.vial
+      ? targetPick(st, o, i, "Drink / feed", "Violate") +
+        (o.coatOn !== undefined || st.items.some(x => x !== o && !x.vial && !x.dropped)
+          ? `<label class="inline">or coat ${sel(`items.${i}.coatOn`, [["", "— no Item —"]].concat(st.items.filter(x => x !== o && !x.vial && !x.dropped).map(x => [x.id, itemName(x)])), o.coatOn || "", 'style="width:auto"')}</label>`
+          : "")
+      : o.dubious
+        ? targetPick(st, o, i, "Feed", "Violate", true)
+        : o.dubShield
+          ? chk(`items.${i}.fulgImb`, o.fulgImb, "Imbued with Fulgur (not bypassed by Fulgur)")
+          : "",
   use: {
-    avail: o => !!o.dubious,
+    avail: o => !!o.dubious || !!o.vial,
     cost: { AP: 1 },
     consume: true,
     run(st, o) {
+      if (o.vial) return vialUse(st, o);
       const D = o.dubious,
         t = useTarget(st, o);
       if (isFoe(st, t)) return forceSend(st, t, { k: "dub", D }, "Force-feed " + itemName(o), false);

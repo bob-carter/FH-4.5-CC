@@ -143,6 +143,8 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
   // ---- Pacification Equipment (Items book, Item registry plan phase 2): placed on X by A unless noted
   const I=n=>h.entry(n,"Item");
   const pair=()=>{ fresh(); const A=h.mk("Placer","Heroine","Both"), X=h.mk("Wearer","Enemy","Both"); h.near(A,X); [A,X].forEach(t=>{ h.go(t); ACT.startBattle(); t.cur.ap=9; }); return [A,X]; };
+  // Apothecary (v0.7.155.0): the ability fills a Vial (outside battle); the Vial is Equipped and used (1 AP) on i.t
+  const apoUseT=(A,i)=>{ h.go(A); const r=REGS.Apothecary.ability.use(i); if(r===false) return false; const v=A.items[A.items.length-1]; v.eq=true; v.to=i.t&&i.t!==TAB_ID(A)?i.t:""; h.go(A); const n=A.items.length; useItem(A.items.indexOf(v)); return A.items.length<n?((A.log[0]||{}).body||""):false; };
   const place=(A,X,n,o)=>{ X.ui.pePick=Object.assign({key:I(n).key,by:TAB_ID(A)},o||{}); h.go(X); ACT.peAdd(); return X.peApplied[X.peApplied.length-1]; };
   const rule=(id,text,f)=>try_(id,text,()=>{ const [exp,got]=f(); eq(id,text,exp,got); });
   rule("item.pe.offer","Pacification Equipment Initiated By Grapple can be placed after the Grapple lands (offer), and then belongs to the wearer's row",()=>{ const [A,X]=pair(); h.give(A,I("Ball Gag")); h.hit(A,X,"GRA",{vsPart:"Head"}); const p=(A.prompts||[]).find(p=>p.title==="Place equipment"); h.go(A); if(p) PROMPT_FN.pePlace(p.btns[0].arg); return [["Ball Gag","Oral",0],[...(X.peApplied||[]).map(r=>BYKEY[r.key].n),(X.peApplied[0]||{}).part,A.items.length]]; });
@@ -1752,7 +1754,7 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v29.holy","Holy: a Blessed being with an affinity for the listed Traits; because of their Blessed existence they cannot use Malignus or All Curse Traits; Incompatible with Demonic",()=>{ const L=String(h.entry("Holy").inc).split(","); return [[true,true,true,true],[!!TRAIT_BOOSTS.Holy,L.includes("Malignus"),L.includes("group:Curse Traits"),L.includes("Demonic")]]; });
     // Apothecary
     rule("v29.apoTables","Apothecary: Vials (Heroines 3; Enemies Lowly 3 … Lord 7), Effects per Concoction (2; 2 … 6), Lingering turns (1; 1 … 5), Lasting Rests (1; 1 … 5); +1 Per Upgrade (Vials 3, Effects Per Vial 2, Effect Combinations 2, Lasting / Lingering Duration 1)",()=>{ const [A,X]=pair(); const H=[apoN(A,3,0),apoN(A,2,0),apoN(A,1,0),apoN(A,1,0)], U=[apoN(A,3,1),apoN(A,2,1),apoN(A,1,1)]; const L=CAT.map(c=>{ X.enemy.cat=c; return [apoN(X,3,0),apoN(X,2,0),apoN(X,1,0)]; }); return [[[3,2,1,1],[4,3,2],[[3,2,1],[4,3,2],[5,4,3],[6,5,4],[7,6,5]]],[H,U,L]]; });
-    rule("v29.apoUse","Apothecary: using a Concoction costs 1 AP; Allies can be fed; Drinking applies its Effects; the Same Effect can be used Multiple Times; each Effect has a Positive and Negative Version; Milk (25 MJ) Doubles All Effects",()=>{ const [A]=pair(); h.give(A,"Apothecary"); h.go(A); commit(); trk(A).vials=3; A.cur.pp=300; const R=REGS.Apothecary.ability; const t1=R.use({t:TAB_ID(A),f0:"PP",s0:"-",f1:"PP",s1:"-"}); const pp1=A.cur.pp; trk(A).mj=30; A.cur.pp=300; R.use({t:TAB_ID(A),f0:"PP",s0:"-",f1:"milk"}); return [[{AP:1},200,200,1,5],[R.cost,pp1,A.cur.pp,trk(A).vials,trk(A).mj]]; });
+    rule("v29.apoUse","Apothecary: using a Concoction costs 1 AP; Allies can be fed; Drinking applies its Effects; the Same Effect can be used Multiple Times; each Effect has a Positive and Negative Version; Milk (25 MJ) Doubles All Effects",()=>{ const [A]=pair(); h.give(A,"Apothecary"); h.go(A); commit(); trk(A).vials=3; A.cur.pp=300; const t1=apoUseT(A,{t:TAB_ID(A),f0:"PP",s0:"-",f1:"PP",s1:"-"}); const pp1=A.cur.pp; trk(A).mj=30; A.cur.pp=300; apoUseT(A,{t:TAB_ID(A),f0:"PP",s0:"-",f1:"milk"}); return [[{AP:1},200,200,1,5],[REGS["Something of Note"].use.cost,pp1,A.cur.pp,trk(A).vials,trk(A).mj]]; });
     rule("v29.apoEffects","Concoction Effects: Single-Turn (HP 20% of Max Total HP, Mana 20%, PP 50); Lingering (Stat, Damage and Roll Effects stack; the last one's Turn Duration replaces the previous); Lasting (a Humanoid Main Characteristic gained or replaced until they have Rested)",()=>{ const [A]=pair(); h.go(A); A.cur.mm=0; const c=computeFor(A); apoApply(A,{fx:"MM",sign:"+"},A,1,1); const mm=A.cur.mm; apoApply(A,{fx:"BPD",sign:"+"},A,1,1); apoApply(A,{fx:"SD",sign:"+"},A,3,1); const T=fxList(A).filter(e=>e.src==="Consumable").map(e=>e.turns); const e=E.find(x=>x.b==="Body"&&x.g==="Form"&&x.s==="Main"&&!hasName(A,x.n)); apoApply(A,{fx:"char",sign:"+",fxArg:e.n},A,1,1); const had=hasName(A,e.n); REGS.Apothecary.always.rest(A); return [[Math.floor((c.stats.MM|0)*0.2),[3,3],true,false],[mm,T,had,A.chars.some(o=>o.key===e.key)]]; });
     // Animalistic (a Curse)
     const anim=(pp,bands)=>{ const [A,X]=pair(); const e=E.find(x=>x.b==="Curse"&&x.n==="Animalistic"); const o={id:uid(),key:e.key,str:999,temp:999,loc:"Head",c:{},k:{},s:{bands:bands||{}}}; X.bc.push(o); X.cur.pp=pp; X.manual={RES:-500}; h.go(X); return [A,X,o]; };
@@ -2816,6 +2818,33 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 16 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C3 part 4): Apothecary's Vials
+  { const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
+    const apoA=(A,v)=>{ h.give(A,"Apothecary"); h.go(A); commit(); trk(A).vials=v==null?3:v; return recOf(A,"Apothecary"); };
+    const fill=(A,i)=>{ const b=A.cur.inBattle; A.cur.inBattle=false; h.go(A); const r=REGS.Apothecary.ability.use(i); A.cur.inBattle=b; return r===false?null:A.items[A.items.length-1]; };
+    const useV=(A,v,to)=>{ v.eq=true; v.to=to?TAB_ID(to):""; h.go(A); useItem(A.items.indexOf(v)); };
+    rule("pbC3d.vialFill","Apothecary: Concoctions are carried in Vials (a Unique Item, Feathery, 1 OD) made outside battle; To use one, it must be Equipped and the Character must spend 1 AP",()=>{
+      const [A]=pair(); apoA(A); h.go(A); const inB=REGS.Apothecary.ability.ok(); const v=fill(A,{f0:"PP",s0:"-"}); A.cur.pp=300; A.cur.ap=9; v.eq=false; h.go(A); useItem(A.items.indexOf(v)); const a=[A.cur.pp,A.items.includes(v)];
+      useV(A,v); return [[true,"Feathery",1,1,2,[300,true],250,8,false],[/outside battle/.test(inB),v.wSet,v.od,!!v.unique|0,trkGet(A,"vials"),a,A.cur.pp,A.cur.ap,A.items.includes(v)]]; });
+    rule("pbC3d.vialFeed","Apothecary: Characters can feed Allies with 1 AP or forcibly pour it down the throat of an Opponent with a Violate Roll",()=>{
+      const [A,X]=pair(); const B=h.mk("Pal","Heroine","Pussy"); h.near(A,B); apoA(A); const v=fill(A,{f0:"PP",s0:"-"}); B.cur.pp=300; useV(A,v,B); const w=fill(A,{f0:"PP",s0:"-"}); useV(A,w,X); const p=(X.incoming||[])[0]||{};
+      return [[250,"VIO",true],[B.cur.pp,p.type,(p.def||[]).includes("STR")]]; });
+    rule("pbC3d.vialSpill","Apothecary: If Destroyed by an Attack while in the possession of a Character, the contents will spill and apply their Effects on to them",()=>{
+      const [A,X]=pair(); apoA(A); const v=fill(A,{f0:"PP",s0:"-"}); A.cur.pp=300; h.go(X); pushIncoming(A,X,{type:"ATT",label:"hit",total:50,dmg:5,item:{id:v.id,name:itemName(v)}}); h.go(A); ENC_ACT.incAccept({dataset:{id:A.incoming[A.incoming.length-1].id}});
+      return [[false,250],[A.items.includes(v),A.cur.pp]]; });
+    rule("pbC3d.vialCoat","Apothecary: Apply it to an Item: Every Successful Action with said Item that involves Physical Contact will apply the Effects of the Concoction onto the Targeted Character, for the Concoction's Turn Duration",()=>{
+      const [A,X]=pair(); apoA(A); const w=h.give(A,IT("Grimoire"),{eq:true}); const v=fill(A,{f0:"PP",s0:"+"}); v.coatOn=w.id; useV(A,v); const c=!!w.coat; X.cur.pp=0; A.roll.weapon=w.id;
+      h.go(A); pushIncoming(X,A,{type:"ATT",label:"hit",total:50,dmg:5,part:"Main Body"}); h.go(X); ENC_ACT.incAccept({dataset:{id:X.incoming[X.incoming.length-1].id}}); const pp=X.cur.pp; h.go(A); const n=[]; auraTurnStart(A,n);
+      return [[true,50,false],[c,pp,!!w.coat]]; });
+    rule("pbC3d.vialCP","Apothecary: Characters with Combat Pragmatist can apply its Effects by Attacking Opponents with the Vial itself; This will Destroy the Vial",()=>{
+      const [A,X]=pair(); h.give(A,"Combat Pragmatist"); apoA(A); const v=fill(A,{f0:"PP",s0:"+"}); X.cur.pp=0; A.manual={ATT:500}; X.manual={EVA:-500,BAR:-500}; const L=h.roll(A,X,"SR:Combat Pragmatist",{srItem:v.id}); const gone=!A.items.includes(v); h.accept(X,L);
+      return [[true,true,50],[!!(L[0]&&L[0].cpVial),gone,X.cur.pp]]; });
+    rule("pbC3d.vialRest","Apothecary: All Vials are refilled anytime the Character has a Successful Short Rest or Long Rest (those still filled count toward them); the Combination is changed then",()=>{
+      const [A]=pair(); const o=apoA(A,3); fill(A,{f0:"PP",s0:"-"}); trk(A).vials=0; h.go(A); REGS.Apothecary.rest(A,o); return [[2,1],[trkGet(A,"vials"),A.items.filter(x=>x.vial).length]]; });
+    rule("pbC3d.vialMastery","Mastery: Apothecary refills One Vial in Battle for 2 AP (the last one used, with its Concoction)",()=>{
+      const [A]=pair(); const o=apoA(A); const v=fill(A,{f0:"PP",s0:"-"}); useV(A,v); h.go(A); A.cur.ap=5; const lv=!!o.lastVial; ACT.koVial(); const w=A.items.find(x=>x.vial);
+      return [[true,true,"Vial: − PP (50)"],[lv,!!w,w&&w.label]]; });
+  }
   // ---- partial build-out 15 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C3 part 3): the Dubious Shield, Apothecary's chosen Effects
   { const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
     const dub=(A,od,x)=>{ const o=h.give(A,IT("Something of Note"),Object.assign({eq:true,mode:"Held",label:"Dubious Shield",dubShield:1,od,odMax:od},x||{})); h.go(A); const L=shieldLimb(o).limb; return [o,L]; };
@@ -2840,10 +2869,10 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       return [[false,true,true,true,true,""],[A.status.some(s=>s.name==="Bleed"),!!statusNeg(A,p,"phys","Bleed"),!!statusNeg(A,p,"phys","Concussed"),!!statusNeg(A,p,"elem","Frigid"),!!statusNeg(A,p,"tox","x"),statusNeg(A,p,"phys","Broken")]]; });
     const apo=A=>{ h.give(A,"Apothecary"); h.go(A); commit(); trk(A).vials=5; return [recOf(A,"Apothecary"),REGS.Apothecary.ability]; };
     rule("pbC3c.apoPicks","Apothecary: Heroines start with the choice of Two Effects; Once selected, it cannot be changed (the first Concoction's Effects become the choice)",()=>{
-      const [A]=pair(); const [o,R]=apo(A); A.cur.pp=300; R.use({t:TAB_ID(A),f0:"PP",s0:"-",f1:"HP",s1:"+"}); const p1=apoPicks(o); const v=trkGet(A,"vials"); const r2=R.use({t:TAB_ID(A),f0:"MM",s0:"+"}); const r3=R.use({t:TAB_ID(A),f0:"PP",s0:"+"});
-      return [[["PP-","HP+"],false,false,4,"string"],[p1,r2,r3,trkGet(A,"vials"),typeof R.use({t:TAB_ID(A),f0:"HP",s0:"+"})]]; });
+      const [A]=pair(); const [o,R]=apo(A); A.cur.pp=300; apoUseT(A,{t:TAB_ID(A),f0:"PP",s0:"-",f1:"HP",s1:"+"}); const p1=apoPicks(o); const v=trkGet(A,"vials"); const r2=apoUseT(A,{t:TAB_ID(A),f0:"MM",s0:"+"}); const r3=apoUseT(A,{t:TAB_ID(A),f0:"PP",s0:"+"});
+      return [[["PP-","HP+"],false,false,4,"string"],[p1,r2,r3,trkGet(A,"vials"),typeof apoUseT(A,{t:TAB_ID(A),f0:"HP",s0:"+"})]]; });
     rule("pbC3c.apoUpgrade","Apothecary: Every Level grants one of Five Permanent Upgrades; Effects: +1 Per Upgrade (another Effect can be chosen)",()=>{
-      const [A]=pair(); const [o,R]=apo(A); R.use({t:TAB_ID(A),f0:"PP",s0:"-",f1:"HP",s1:"+"}); o.effUp=1; const r=R.use({t:TAB_ID(A),f0:"MM",s0:"+"}); const r2=R.use({t:TAB_ID(A),f0:"WC",s0:"+"});
+      const [A]=pair(); const [o,R]=apo(A); apoUseT(A,{t:TAB_ID(A),f0:"PP",s0:"-",f1:"HP",s1:"+"}); o.effUp=1; const r=apoUseT(A,{t:TAB_ID(A),f0:"MM",s0:"+"}); const r2=apoUseT(A,{t:TAB_ID(A),f0:"WC",s0:"+"});
       return [["string",["PP-","HP+","MM+"],false],[typeof r,apoPicks(o),r2]]; });
   }
   // ---- partial build-out 14 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C3 part 2): Consumable Lasting / Lingering effects, the Pills' effects, Junk: Viscous
@@ -2911,8 +2940,8 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       const [A]=pair(); const inj=h.give(A,IT("Pills & Injectables"),{tier:3,form:"Injectable",qty:3}); inj.eq=true; A.simpleCloth=false; A.clothes=A.clothes||[]; armorAll(A); useIt(A,inj); const a=A.cur.doses|0;
       A.clothes=A.clothes.filter(c=>c.name!=="Armor L Lower Arm"); useIt(A,inj); return [[0,1],[a,A.cur.doses|0]]; });
     rule("pbC3.feedApo","Apothecary: forcibly pour a Concoction down the throat of an Opponent with a Violate Roll (Oral Struggle can Challenge it; not through a Funnel Gag)",()=>{
-      const [A,X]=pair(); h.give(A,"Apothecary"); h.go(A); commit(); trk(A).vials=3; X.cur.pp=300; const R=REGS.Apothecary.ability; R.use({t:TAB_ID(X),f0:"PP",s0:"-"}); const p=(X.incoming||[])[0]||{}; const a=[trkGet(A,"vials"),p.type,(p.def||[]).includes("STR")]; acc(X,p); const pp=X.cur.pp;
-      funnel(X); h.go(A); R.use({t:TAB_ID(X),f0:"PP",s0:"-"}); const q=(X.incoming||[])[0]||{};
+      const [A,X]=pair(); h.give(A,"Apothecary"); h.go(A); commit(); trk(A).vials=3; X.cur.pp=300; apoUseT(A,{t:TAB_ID(X),f0:"PP",s0:"-"}); const p=(X.incoming||[])[0]||{}; const a=[trkGet(A,"vials"),p.type,(p.def||[]).includes("STR")]; acc(X,p); const pp=X.cur.pp;
+      funnel(X); h.go(A); apoUseT(A,{t:TAB_ID(X),f0:"PP",s0:"-"}); const q=(X.incoming||[])[0]||{};
       return [[[2,"VIO",true],250,["EVA","BAR"]],[a,pp,q.def]]; });
     rule("pbC3.feedDub","Something Edible: Opponents can be force fed with a Violate Roll (Oral Struggle can Challenge it); landed, its Effect is theirs",()=>{
       const [A,X]=pair(); const o=h.give(A,IT("Something of Note"),{eq:true,label:"Dubious Consumable",dubious:{e:6,pos:true,m:1,d:4}}); o.to=TAB_ID(X); useIt(A,o); const p=(X.incoming||[])[0]||{}; const gone=!A.items.includes(o); acc(X,p); const e=fxNamed(X,"Dubious Consumable: BPD");
@@ -2932,7 +2961,7 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       const [A]=pair(); h.go(A); A.hp["Main Body"]=5; A.status.push({name:"Concussed",turns:null}); A.cur.lewdHeal=1; A.manual={SEN:500}; h.go(A); sensAs(A,"P",0,"test"); return [[0,true],[physN(A),computeFor(A).hpOf("Main Body")>5]]; });
     rule("pbC3.apoPhys","Physical Status Effects: Removed during Battle with Apothecary (a Concoction's removing Effect: Bleed on every Body Part, Broken)",()=>{
       const [A]=pair(); h.give(A,"Apothecary"); h.go(A); commit(); trk(A).vials=3; const ps=computeFor(A).parts.map(x=>x.n).slice(0,2); ps.forEach(n=>A.status.push({name:"Bleed",turns:null,part:n,dmg:2})); A.status.push({name:"Broken",turns:null,part:ps[1]});
-      REGS.Apothecary.ability.use({t:TAB_ID(A),f0:"status",s0:"-",a0:"Bleed",f1:"status",s1:"-",a1:"Broken"}); return [[0],[physN(A)]]; });
+      apoUseT(A,{t:TAB_ID(A),f0:"status",s0:"-",a0:"Bleed",f1:"status",s1:"-",a1:"Broken"}); return [[0],[physN(A)]]; });
   }
   // ---- partial build-out 12 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C2 part 2): Stop, Grimoire, Singularity
   { const IT=n=>E.find(e=>e.n===n&&e.b==="Item"); const useIt=(st,o)=>{ h.go(st); useItem(st.items.indexOf(o)); const l=st.log[0]||{}; return (l.title||"")+": "+(l.body||""); };

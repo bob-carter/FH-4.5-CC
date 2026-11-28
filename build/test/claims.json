@@ -29829,10 +29829,6 @@
    "s": "built",
    "where": "entry Apothecary (its data / registry record)"
   },
-  "Soul|How Concoctions Are Used|To use a Concoction, it must be Equipped and the Character must spend 1 AP. Characters can feed Alli": {
-   "s": "gap",
-   "why": "Apothecary: Vials aren't Equipped items (drinking for 1 AP, feeding an Ally, and forcing one down an Opponent's throat with a Violate Roll and its Oral Struggle challenge are built: v0.7.152.0)"
-  },
   "Soul|How Concoctions Are Used|There are Four Ways a Concoction can be applied:": {
    "s": "built",
    "where": "entry Apothecary (its data / registry record)"
@@ -29840,18 +29836,6 @@
   "Soul|How Concoctions Are Used|1. Drink it. This will apply the Effects of the Concoction onto the Character.": {
    "s": "built",
    "where": "entry Apothecary (its data / registry record)"
-  },
-  "Soul|How Concoctions Are Used|2. If Destroyed by an Attack while in the possession of a Character, the contents will spill and app": {
-   "s": "gap",
-   "why": "Apothecary: only drinking is built: a Vial spilling when destroyed, coating an Item and attacking with the Vial (Combat Pragmatist) aren't (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|How Concoctions Are Used|3. Apply it to an Item. Every Successful Action with said Item that involves Physical Contact will a": {
-   "s": "gap",
-   "why": "Apothecary: only drinking is built: a Vial spilling when destroyed, coating an Item and attacking with the Vial (Combat Pragmatist) aren't (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|How Concoctions Are Used|4. Characters with Combat Pragmatist can apply its Effects by Attacking Opponents with the Vial itse": {
-   "s": "gap",
-   "why": "Apothecary: only drinking is built: a Vial spilling when destroyed, coating an Item and attacking with the Vial (Combat Pragmatist) aren't (Soul read claim by claim, 2026-10-29)"
   },
   "Soul|Heroines, Villains, & Distinguished|Heroines, Villains, and Distinguished start with Three Vials.": {
    "s": "built",
@@ -29884,10 +29868,6 @@
   "Soul|Concoction Effect Limit|There are a large variety of Effects that can be crafted and poured into a Vial. A Vial can hold a C": {
    "s": "built",
    "where": "entry Apothecary (its data / registry record)"
-  },
-  "Soul|Heroines, Villains, & Distinguished|Heroines, Villains, and Distinguished start with the choice of Two Effects and can craft a Concoctio": {
-   "s": "gap",
-   "why": "Apothecary: the chosen Effects (Two at the start, fixed once chosen) and the Combined limit are built (v0.7.154.0); a Vial's Combination changed only on a Rest isn't (Concoctions are mixed when used; Vials aren't items)"
   },
   "Soul|Enemy Only|For Enemies, the Amount of Effects that can be chosen and used in a Single Concoction is Determined ": {
    "s": "built",
