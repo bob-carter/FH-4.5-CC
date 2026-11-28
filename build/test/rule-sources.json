@@ -39781,5 +39781,23 @@
    "b": "Body",
    "q": "- Titanium Carbon Fiber Net"
   }
+ ],
+ "pbC4b.chainsAim": [
+  {
+   "b": "Items",
+   "q": "Evasion Disabled | Restrain All Limbs. … Those who are more skilled can lasso Near and Far Characters. Can be used to Bind One Limb of a Near Character or Target Far Character and pull them Near for 1 AP. While Binding them, the Character can still perform Evasion Rolls, but the Rope attached to them can be Targeted."
+  }
+ ],
+ "pbC4b.whipAim": [
+  {
+   "b": "Items",
+   "q": "Can be used to Bind One Limb of a Near Character or Target Far Character and pull them Near for 1 AP. While Binding them, the Character can still perform Evasion Rolls, but the Leather Bullwhip attached to them can be Targeted."
+  }
+ ],
+ "pbC4b.pullBack": [
+  {
+   "b": "Items",
+   "q": "Evasion Disabled | Restrain All Limbs. … Those who are more skilled can lasso Near and Far Characters. Can be used to Bind One Limb of a Near Character or Target Far Character and pull them Near for 1 AP. While Binding them, the Character can still perform Evasion Rolls, but the Rope attached to them can be Targeted. … Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. Target can pull them instead for 1 AP if their BPD is Equal or Greater then theirs."
+  }
  ]
 }

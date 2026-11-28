@@ -15695,14 +15695,6 @@
    "s": "built",
    "where": "item.js Steel Chains: ropeApplied (limbs bound by condition) and lassoUse (Items read claim by claim, 2026-10-29)"
   },
-  "Items|Steel Chains|Those who are more skilled can lasso Near and Far Characters. Can be used to Bind One Limb of a Near": {
-   "s": "gap",
-   "why": "Steel Chains: the Chains attached to the Bound Character can be Targeted (an applied item isn't in the item targets) (claim check v52)"
-  },
-  "Items|Steel Chains|Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. ": {
-   "s": "gap",
-   "why": "Steel Chains: a Target with Equal or Greater BPD pulling them instead for 1 AP is only a note, not an action (the Knock Down and Lead Weight parts are built) (claim check v46 sample)"
-  },
   "Items|Bodysack|Active & Passive | Initiated By Grapple | Weight: Heavy | Wearable: Over Adornment | Roll Strength: ": {
    "s": "built",
    "where": "Bodysack: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -15822,10 +15814,6 @@
   "Items|Lewd|-50 Lewd when used, but if it connects, the Opponent will be forced to make Three Sensitivity Rolls ": {
    "s": "built",
    "where": "entry Leather Bullwhip (its data / registry record)"
-  },
-  "Items|Grapple|Can be used to Bind One Limb of a Near Character or Target Far Character and pull them Near for 1 AP": {
-   "s": "gap",
-   "why": "Leather Bullwhip: the Bullwhip attached to the Bound Character can be Targeted (an applied item isn't in the item targets) (claim check v52)"
   },
   "Items|Grapple|Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters.": {
    "s": "built",

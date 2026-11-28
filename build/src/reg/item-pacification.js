@@ -700,6 +700,7 @@ REG("Cat O' Nine Tails Flogger", {
 });
 REG("Leather Bullwhip", {
   order: 5,
+  tether: true,
   itemUI: (st, o, i) => lassoUI(st, o, i),
   use: { cost: { AP: 1 }, run: (st, o) => lassoUse(st, o) },
   applied: {

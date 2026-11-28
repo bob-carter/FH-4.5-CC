@@ -490,7 +490,9 @@ REG("Bodysack", {
 });
 // Rope and Steel Chains: with any Arm or Leg already Bound, or with Evasion disabled, they restrain every Arm and Leg (Evasion
 // disabled); otherwise the limb they are placed on. The lasso (Use, 1 AP): bind one limb of a Near character, or pull a Far one
-// Near with Knock Down (not Lead Weight; one with BPD at least theirs may pull back instead)
+// Near with Knock Down (not Lead Weight). Rope and Steel Chains (pullBack): a Target whose BPD is Equal or Greater chooses to be
+// pulled or to pull them instead for 1 AP (t.pullBack, pullChoice). tether: the piece attached to the Bound character can be
+// Targeted (clothaccess.js itemAimList, tetherHit)
 const ROPE_LIMB = /Arm|Leg/;
 const ropeApplied = nm => ({
   // Steel Chains on a character whose Evasion is Disabled: All Limbs (Tails, Tentacles, Wings, a Snake Body too), not only Arms and Legs
@@ -538,9 +540,26 @@ function lassoUse(st, o) {
   }
   if (rg !== "Far") return tabName(t) + " is too far";
   if (hasName(t, "Lead Weight")) return tabName(t) + " (Lead Weight) can't be pulled";
-  if ((computeFor(t).stats.BPD | 0) >= (computeFor(st).stats.BPD | 0))
-    note(tabName(t) + "'s BPD is at least theirs: they may pull " + tabName(st) + " instead (1 AP).");
-  const g = groupOf(st);
+  const R = REGS[BYKEY[o.key].n];
+  if (
+    R &&
+    R.pullBack &&
+    !hasName(st, "Lead Weight") &&
+    (computeFor(t).stats.BPD | 0) >= (computeFor(st).stats.BPD | 0)
+  ) {
+    t.pullBack = { by: TAB_ID(st), n: BYKEY[o.key].n };
+    return (
+      tabName(t) +
+      "'s BPD is Equal or Greater: they choose to be pulled Near or to pull " +
+      tabName(st) +
+      " instead (1 AP)"
+    );
+  }
+  return lassoPull(st, t);
+}
+// the pull: t is moved to by's Position, Knock Down unless Immune
+function lassoPull(by, t) {
+  const g = groupOf(by);
   if (g) placeIn(t, g.id);
   let kd = "";
   if (!immuneTo(t, "Knock Down") && !t.status.some(s => s.name === "Knock Down")) {
@@ -550,14 +569,52 @@ function lassoUse(st, o) {
   }
   return tabName(t) + " pulled Near" + kd;
 }
+// the Target of a Far lasso with BPD Equal or Greater: be pulled (back false) or pull the lasso's user instead (1 AP)
+function pullChoice(st, back) {
+  const pb = st.pullBack,
+    A = pb && tabOf(pb.by);
+  if (!pb) return "";
+  if (!A || rangeBetween(st, A) !== "Far") {
+    delete st.pullBack;
+    commit();
+    return "";
+  }
+  if (back) {
+    if ((st.cur.ap | 0) < 1) {
+      note(tabName(st) + " needs 1 AP.");
+      return "";
+    }
+    st.cur.ap -= 1;
+  }
+  delete st.pullBack;
+  const t = back ? lassoPull(st, A) : lassoPull(A, st);
+  (st.log = st.log || []).unshift({
+    title: pb.n + (back ? ": pulled back" : ": pulled"),
+    body: t + (back ? " (instead, −1 AP)" : ""),
+    turn: st.cur.turn,
+    t: Date.now()
+  });
+  commit();
+  return t;
+}
+function pullBackHTML() {
+  const pb = ST.pullBack,
+    A = pb && tabOf(pb.by);
+  if (!A || rangeBetween(ST, A) !== "Far") return "";
+  return `<div class="prompt"><b>${esc(tabName(A))}</b>'s <b>${esc(pb.n)}</b> caught you from Far away. Your BPD is Equal or Greater than theirs: be pulled Near, or pull them instead (1 AP).<div class="flex" style="margin-top:6px"><button class="sm primary" data-a="pullLet">Be pulled Near</button><button class="sm" data-a="pullBack">Pull ${esc(tabName(A))} instead (1 AP)</button></div></div>`;
+}
 REG("Rope", {
   order: 5,
+  pullBack: true,
+  tether: true,
   itemUI: lassoUI,
   use: { cost: { AP: 1 }, run: (st, o) => lassoUse(st, o) },
   applied: ropeApplied("Rope")
 });
 REG("Steel Chains", {
   order: 5,
+  pullBack: true,
+  tether: true,
   mods(st, o) {
     return [["GRA", -20, "Steel Chains (unwieldy)"]];
   },

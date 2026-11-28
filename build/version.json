@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.156.0",
+  "version": "0.7.157.0",
   "changelog": [
+    {
+      "v": "0.7.157.0",
+      "date": "2026-11-28",
+      "notes": [
+        "Partial build-out 18 (Phase 3, C4 part 2: attached Rope, Steel Chains and Leather Bullwhip as targets; pulling back)",
+        "Rope, Steel Chains and a Leather Bullwhip attached to a Bound Character can be Targeted (the Item aim list, at the penalty of the Body Part they are on). An Attack lowers the piece's OD; at 0 it is Destroyed and comes off, freeing what it bound.",
+        "Rope and Steel Chains: a Far Target whose BPD is Equal or Greater than the user's chooses to be pulled Near or to pull the user instead for 1 AP (a prompt in their Reactions card). The Leather Bullwhip still always pulls."
+      ]
+    },
     {
       "v": "0.7.156.0",
       "date": "2026-11-28",

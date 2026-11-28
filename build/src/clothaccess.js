@@ -321,6 +321,15 @@ function itemAimList(t) {
         unique: !!o.unique && !!o.eq
       };
     });
+  tethersOn(t).forEach(r => {
+    const pt = computeFor(t).parts.find(p => p.n === r.part);
+    L.push({
+      id: "pe:" + r.id,
+      label: BYKEY[r.key].n + (r.odMax ? " (" + r.od + "/" + r.odMax + " OD)" : "") + " · attached to the " + r.part,
+      pen: pt ? +(pt.pen || 0) : 0,
+      dropped: false
+    });
+  });
   const all = REG_N ? L.concat(...regFire("itemTargets", t).filter(Array.isArray)) : L,
     s = ipState(t);
   if (s.pro.has("Unique") || s.bad.has("Unique"))
@@ -330,6 +339,34 @@ function itemAimList(t) {
       if (s.bad.has("Unique")) x.pen += fl((computeFor(ST).stats.SP | 0) / 2);
     });
   return all;
+}
+// a piece attached to them that can be Targeted (a record's tether: Rope, Steel Chains, the Leather Bullwhip), while it holds
+function tethersOn(t) {
+  return (t.peApplied || []).filter(
+    r => !r.dis && BYKEY[r.key] && (REGS[BYKEY[r.key].n] || {}).tether && (r.odMax ? r.od > 0 : true)
+  );
+}
+// a roll aimed at the attached piece: an Attack lowers its OD; at 0 it is Destroyed and comes off (the limbs it bound are freed)
+function tetherHit(st, p) {
+  const id = ((p.item || {}).id || "").slice(3),
+    j = (st.peApplied || []).findIndex(r => r.id === id),
+    r = st.peApplied[j];
+  if (!r) return (p.item || {}).name + " is no longer there";
+  const n = BYKEY[r.key].n;
+  if (p.type !== "ATT" && p.type !== "SPELL")
+    return p.type === "GRA" ? "Grapple on the attached " + n + ": no effect" : n + ": no effect";
+  if (!r.odMax) return n + " (attached) has no OD";
+  const x = (p.imbue || []).reduce((m, k) => m * ((IMBUE[k] && IMBUE[k].itemX) || 1), 1),
+    d = fl((p.dmg | 0) * x),
+    was = r.od | 0;
+  r.od = Math.max(0, was - d);
+  let t = n + " (attached) −" + d + " OD" + (x !== 1 ? " (×" + x + ")" : "") + " (" + r.od + "/" + r.odMax + ")";
+  if (r.od <= 0) {
+    st.peApplied.splice(j, 1);
+    peEvent(st, r, "removed");
+    t += " · Destroyed: it comes off the " + r.part + peOff(st, r);
+  }
+  return t;
 }
 function canAimItem(t) {
   const k = ST.roll.type || "";
@@ -377,6 +414,7 @@ function itemAccept(p) {
     const t = REG_N && regFirst("itemTargetHit", ST, p, A);
     if (t) return t;
   }
+  if (/^pe:/.test(k.id || "")) return tetherHit(ST, p);
   const o = ST.items.find(x => x.id === k.id) || pileFind(ST, k.id);
   if (!o) return k.name + " is no longer there";
   const e = BYKEY[o.key],

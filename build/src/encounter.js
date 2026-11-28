@@ -195,7 +195,7 @@ function sensQHTML() {
 }
 function renderIncoming() {
   const L = ST.incoming || [],
-    HH = heldHTML();
+    HH = heldHTML() + pullBackHTML();
   if (!L.length)
     return (ST.sensQ || []).length || HH
       ? `<div class="card incoming" data-j="inc"><h4>⚔ Reactions for ${esc(tabName(ST))}</h4>${HH}${sensQHTML()}</div>`
@@ -1627,6 +1627,12 @@ function defKinds(p) {
   return L;
 }
 const ENC_ACT = {
+  pullLet() {
+    pullChoice(ST, false);
+  },
+  pullBack() {
+    pullChoice(ST, true);
+  },
   tabGo(el, ev) {
     if (ev && ev.target.closest(".x")) return;
     const s = TABS[+el.dataset.i];
