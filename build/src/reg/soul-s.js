@@ -266,9 +266,11 @@ REG("Shinobi No Jutsu", {
       L.forEach(l => {
         ST.bound[l] = true;
         ST.boundStr[l] = 80;
-        ST.boundBy[l] = { by: p.fromId, name: "Gooey Bomb" };
+        ST.boundBy[l] = { by: p.fromId, name: "Gooey Bomb", od: 100, odMax: 100, brittle: 1 }; // OD 100/100 For Each Bound Limb (a Target: gooHit)
       });
-      return "Gooey Bomb: " + (L.join(", ") || "nothing") + " Bound (Escape 80+ frees one limb)";
+      return (
+        "Gooey Bomb: " + (L.join(", ") || "nothing") + " Bound (Escape 80+ frees one limb; the goo has 100 OD on each)"
+      );
     }
     if (n === "Sonic Grenade") {
       if (!hasName(ST, "Animal Ears")) return "Sonic Grenade: no Animal Ears, no effect";

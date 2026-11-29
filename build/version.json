@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.157.0",
+  "version": "0.7.158.0",
   "changelog": [
+    {
+      "v": "0.7.158.0",
+      "date": "2026-11-29",
+      "notes": [
+        "Partial build-out 19 (Phase 3F, F1 part 1: restraints, applied pieces and Bound Limbs)",
+        "Vulnerable: the character can't defend against Lewd or Violate Rolls. Whoever Grapples an Opponent with their Arms can't Evade that Opponent's Offensive Rolls until they Release them (a Grappling Tentacle can't Evade rolls aimed at it).",
+        "A Bound Tail, Wondrous Wings or Hair can't be freed with an Escape Roll. Clothing can't be Equipped or Unequipped while a Limb is Bound.",
+        "Removing Pacification Equipment that isn't a Restraint costs 1 AP in battle; once it comes off, the wearer chooses to Keep, Equip, Drop or Destroy it. Damage past a layered Restraint's OD passes to the next one on the Limb.",
+        "Gooey Bomb: the goo has 100 OD on each Bound Limb and can be Targeted; a Glacialis-imbued Attack destroys it. Adhesive Surgical Tape: Opponents can't Target or Remove the wearer's Dressings."
+      ]
+    },
     {
       "v": "0.7.157.0",
       "date": "2026-11-28",

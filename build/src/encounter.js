@@ -44,6 +44,16 @@ const hpLeftTxt = (st, part) => {
   const c = computeFor(st);
   return " (" + (c.hpOf(part) | 0) + " / " + (c.maxOf(part) | 0) + " HP left)";
 };
+// Options After Being Bound: an Opponent's Offensive Rolls made while they are Bound can't be Evaded by the one who Grappled them
+// with their Arms (unless they Release them); a Tentacle or Hair Tendril Grappling can't Evade a roll aimed at it
+function bindsWithArms(tst, p) {
+  if (!tst || !p || !p.fromId || typeof holdsOf !== "function") return false;
+  return holdsOf(tst).bind.some(x => {
+    if (TAB_ID(x.t) !== p.fromId) return false;
+    const w = ((x.t.boundBy || {})[x.limb] || {}).with || "";
+    return /Arm|Hand/.test(w) || (!!w && /Tentacle|Tendril/.test(w) && p.part === w);
+  });
+}
 function defenseChain(p, tC, tst, all) {
   const has = k => (tC.dice[k] | 0) > 0 && !tC.dice.disabled.has(k);
   let chain;
@@ -105,7 +115,7 @@ function defenseChain(p, tC, tst, all) {
           .join("|")
       )
       .filter(Boolean);
-  if (p.undodge)
+  if (p.undodge || bindsWithArms(tst, p))
     chain = chain
       .map(g =>
         g
@@ -114,6 +124,8 @@ function defenseChain(p, tC, tst, all) {
           .join("|")
       )
       .filter(Boolean);
+  // Vulnerable (Special Status Effect): no defending against Lewd or Violate Rolls (Chastity Barrier is its own reaction)
+  if ((p.type === "LEW" || p.type === "VIO") && (tst.status || []).some(s => s.name === "Vulnerable")) chain = [];
   const done = p.done || [];
   if (all)
     return chain

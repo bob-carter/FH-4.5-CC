@@ -259,6 +259,29 @@ function peOff(st, r) {
   pileOf(g.id).push({ o, owner: tabOf(r.by) ? r.by : "", why: "came off " + tabName(st) });
   return " · on the ground in " + groupLabel(g);
 }
+// Placement & Removal: Once Unequipped, the Character can choose to Keep, Equip, Drop, or Destroy it for No Additional AP Cost. The
+// piece goes to the ground (peOff) and the wearer is asked: Keep / Equip take it back from the pile, Destroy removes it
+function peOffPick(st, r) {
+  const t = peOff(st, r),
+    g = t && groupOf(st),
+    x = g && pileOf(g.id)[pileOf(g.id).length - 1];
+  if (!x) return t;
+  const n = itemName(x.o),
+    arg = { id: x.o.id };
+  st.prompts = st.prompts || [];
+  st.prompts.push({
+    id: uid(),
+    title: n + " came off",
+    text: "Keep, Equip, Drop or Destroy the " + n + " (no AP)?",
+    btns: [
+      { label: "Keep", fn: "peKeep", arg: Object.assign({ how: "keep" }, arg), cls: "primary" },
+      { label: "Equip", fn: "peKeep", arg: Object.assign({ how: "equip" }, arg) },
+      { label: "Drop", fn: "none" },
+      { label: "Destroy", fn: "peKeep", arg: Object.assign({ how: "destroy" }, arg) }
+    ]
+  });
+  return t + " · Keep / Equip / Drop / Destroy? (prompt)";
+}
 // Insertable Items (Items: Insertable): the Orifice an Item goes in (its "Insertable: Pussy / Ass / Oral" line; "Pussy Or Ass": the
 // first), its zone letter. To Equip or Unequip one the Orifice must be Exposed; Only One Insertable per Orifice; one in a Covered
 // Orifice can't be Targeted (itemNoAim)

@@ -269,6 +269,7 @@ const ITEM_AIM_PEN = -20;
 const itemNoAim = (st, o) => {
   const n = itemRec(BYKEY[o.key]).noAim;
   if (sizeNoAim(st, o)) return true; // Size Matters: an unsuitable Shrunken item can't be targeted
+  if (typeof tapeGuards === "function" && tapeGuards(st, o)) return true; // Adhesive Surgical Tape over a Dressing
   // an Insertable in a Covered Orifice can't be Targeted
   if (
     o.eq &&
@@ -330,6 +331,16 @@ function itemAimList(t) {
       dropped: false
     });
   });
+  gooOn(t).forEach(l => {
+    const b = t.boundBy[l],
+      pt = computeFor(t).parts.find(p => p.n === l);
+    L.push({
+      id: "goo:" + l,
+      label: b.name + " (" + b.od + "/" + b.odMax + " OD) · on the " + l,
+      pen: pt ? +(pt.pen || 0) : 0,
+      dropped: false
+    });
+  });
   const all = REG_N ? L.concat(...regFire("itemTargets", t).filter(Array.isArray)) : L,
     s = ipState(t);
   if (s.pro.has("Unique") || s.bad.has("Unique"))
@@ -365,6 +376,43 @@ function tetherHit(st, p) {
     st.peApplied.splice(j, 1);
     peEvent(st, r, "removed");
     t += " · Destroyed: it comes off the " + r.part + peOff(st, r);
+    // Layering: Damage to one Restraint that exceeds its OD transfers to the next one on the Same Limb
+    let left = d - was;
+    while (left > 0) {
+      const nx = tethersOn(st).find(y => y.part === r.part && y.odMax && BYKEY[y.key].s === "Restraints");
+      if (!nx) break;
+      const w2 = nx.od | 0;
+      nx.od = Math.max(0, w2 - left);
+      t += " · " + BYKEY[nx.key].n + " −" + Math.min(left, w2) + " OD (layered, " + nx.od + "/" + nx.odMax + ")";
+      left -= w2;
+      if (nx.od <= 0) {
+        st.peApplied.splice(st.peApplied.indexOf(nx), 1);
+        peEvent(st, nx, "removed");
+        t += " · Destroyed" + peOff(st, nx);
+      }
+    }
+  }
+  return t;
+}
+// a binding with its own OD held in boundBy (the Gooey Bomb's goo: 100 OD for each Bound Limb): a Target until it breaks; an Attack
+// or Spell lowers it, one Imbued with Glacialis destroys it (brittle); at 0 the Limb is freed
+function gooOn(t) {
+  return Object.keys(t.boundBy || {}).filter(l => t.bound[l] && ((t.boundBy[l] || {}).od | 0) > 0);
+}
+function gooHit(st, p) {
+  const l = ((p.item || {}).id || "").slice(4),
+    b = (st.boundBy || {})[l];
+  if (!b || !st.bound[l] || !(b.od > 0)) return (p.item || {}).name + " is no longer there";
+  if (p.type !== "ATT" && p.type !== "SPELL") return b.name + " on the " + l + ": no effect";
+  const ice = b.brittle && (p.imbue || []).includes("Glacialis"),
+    d = ice ? b.od : fl((p.dmg | 0) * (p.imbue || []).reduce((m, k) => m * ((IMBUE[k] && IMBUE[k].itemX) || 1), 1));
+  b.od = Math.max(0, (b.od | 0) - d);
+  let t = b.name + " on the " + l + (ice ? ": Glacialis shatters it" : " −" + d + " OD (" + b.od + "/" + b.odMax + ")");
+  if (b.od <= 0) {
+    st.bound[l] = false;
+    if (st.boundStr) delete st.boundStr[l];
+    delete st.boundBy[l];
+    t += " · " + l + " freed";
   }
   return t;
 }
@@ -415,6 +463,7 @@ function itemAccept(p) {
     if (t) return t;
   }
   if (/^pe:/.test(k.id || "")) return tetherHit(ST, p);
+  if (/^goo:/.test(k.id || "")) return gooHit(ST, p);
   const o = ST.items.find(x => x.id === k.id) || pileFind(ST, k.id);
   if (!o) return k.name + " is no longer there";
   const e = BYKEY[o.key],

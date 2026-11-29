@@ -1571,11 +1571,6 @@
    "Scanner; X-Ray's double damage to Armor, Shields and Wall; Thermal's blinding by fire / flash and not seeing Undead."
   ],
   [
-   "Adhesive Surgical Tape",
-   "Compression Wrap and Rolled Gauze last through Short Rests while it is worn.",
-   "Protecting dressings from being removed or targeted."
-  ],
-  [
    "D.R.A.I.N (Detain Remove Analyze Isolate Negate)",
    "The ray (2 AP, Resistance 70 resists; Mundane immune): Lactating and Milk sprays after Attacks and Spells until the battle ends.",
    "The random Special Status Effects on low rolls; sprays on Orgasm and high Sensitivity Rolls; Additional Hits forcing a Breast Sensitivity Roll."
@@ -1742,8 +1737,8 @@
   ],
   [
    "Shinobi No Jutsu",
-   "Loadout and Uses (Enemies by Category, +1 every two Levels), Traps (laid on their Position, sprung Near / leaving, the Evasion Rolls), Caltrops, Ball Bearings, Noise Maker (Near characters), Explosive Powder, Disruption (an Attack Roll at a Group), Flashbang, Pulse Grenade (Tech bodies, Cybernetics), Gooey Bomb, Sonic Grenade, Smoke Bomb, Fake Threat, Firecracker, Glitter Bomb (2 AP to remove), −20 Attack and Grapple.",
-   "A laid Trap's OD (aiming at it); the Pulse Grenade on Power Armor, Battery Bitch and Items; the Gooey Bomb's 100 OD per Limb and Glacialis-imbued Attacks breaking it; the Loadout changed only at a Long Rest; Its Specialized Equipment as Items (Held, OD 1/1)."
+   "Loadout and Uses (Enemies by Category, +1 every two Levels), Traps (laid on their Position, sprung Near / leaving, the Evasion Rolls), Caltrops, Ball Bearings, Noise Maker (Near characters), Explosive Powder, Disruption (an Attack Roll at a Group), Flashbang, Pulse Grenade (Tech bodies, Cybernetics), Gooey Bomb, Sonic Grenade, Smoke Bomb, Fake Threat, Firecracker, Glitter Bomb (2 AP to remove), −20 Attack and Grapple; the Gooey Bomb's goo (100 OD on each Bound Limb, a Target; Glacialis-imbued Attacks destroy it).",
+   "A laid Trap's OD (aiming at it); the Pulse Grenade on Power Armor, Battery Bitch and Items; the Loadout changed only at a Long Rest; Its Specialized Equipment as Items (Held, OD 1/1)."
   ],
   [
    "Animalistic",
@@ -1826,11 +1821,6 @@
    "The Caster adding, changing or removing the target's Body Characteristics (only noted on the effect)."
   ],
   [
-   "Rapunzel",
-   "2000 Hair Mana; the Hair stores Mana (excess past Max Mana, filling and absorbing for 0 AP, 1 AP with Energy Blast / Dedicated Warrior, Casting from it); the Hair Evasion penalties; Bound Hair Disables Evasion; Bald’s incompatibilities.",
-   "Bound Hair can’t be freed with an Escape Roll."
-  ],
-  [
    "Super Mode Transformation",
    "The d100 and doubling, 0 AP toggle, uses per battle, Status Effects removed, Sensitivity results ignored, the Aftermath; Enduring Attacks during Penetration while it is active.",
    "The One Extra Trait while Active (and More Traits every 2 Uses)."
@@ -1887,8 +1877,8 @@
   ],
   [
    "Prehensile Tail",
-   "The Tail body part and its Tail AP (lost while Bound or at 0 HP); Serpentine Creature incompatibility.",
-   "The Tail types' effects (Muscular, Thin, Milking Organ, Bouncy, Mesmerizing, Desirable, Talented); Escape not freeing it and Evasion Disabled; the Tail's +20 Evasion."
+   "The Tail body part and its Tail AP (lost while Bound or at 0 HP); Serpentine Creature incompatibility; a Bound Tail can't be freed with an Escape Roll and Disables Evasion.",
+   "The Tail types' effects (Muscular, Thin, Milking Organ, Bouncy, Mesmerizing, Desirable, Talented); the Tail's +20 Evasion."
   ],
   [
    "Multi-Headed",
@@ -1971,11 +1961,6 @@
    "Removing it and replacing it with Popped Throat Barrier when Oral Virginity is lost."
   ],
   [
-   "Options After Being Bound",
-   "Release + Evasion offered while holding.",
-   "An Opponent Bound with their Arms can't be Evaded unless they Release them (Evasion is still offered); Releasing a Grapple regaining Evasion (Binding doesn't Disable it; Penetrating with a Cock does)."
-  ],
-  [
    "Nosey Snout",
    "Smelling the unseen; immunity to the hiding and blinding effects.",
    "Its susceptibilities to scents (On Your Knees, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, Aphrodisiac Oil …)."
@@ -2047,8 +2032,8 @@
   ],
   [
    "Vulnerable (Status Effect)",
-   "The Status Effect and its sources.",
-   "Its effect: no defending against Lewd or Violate Rolls (except Chastity Barrier)."
+   "The Status Effect and its sources; no defending against Lewd or Violate Rolls (Chastity Barrier is its own reaction).",
+   "Anima and Level Drain inflicting it (Base Mechanics' list of sources)."
   ],
   [
    "Item repair",
@@ -2062,8 +2047,8 @@
   ],
   [
    "Bound Non-Human parts",
-   "AP, Evasion and the actions each bound part loses.",
-   "The Escape Roll column: no Escape Roll for a bound Prehensile Tail, Multi-Tailed or Wondrous Wings; Hair: Tangled: −1 AP for each Bound Hair Tendril."
+   "AP, Evasion and the actions each bound part loses; no Escape Roll for a Bound Prehensile Tail, Multi-Tailed Tail or Wondrous Wings.",
+   "Hair: Tangled: −1 AP for each Bound Hair Tendril."
   ],
   [
    "Elemental Status Effects",

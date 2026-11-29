@@ -2685,10 +2685,6 @@
    "s": "built",
    "where": "freeing a limb: Escape against Bound Roll Strength 50 + BPD difference, per limb, or the binding appendage at 0 HP (encounter.js, holds.js)"
   },
-  "Base|Options After Being Bound|Any Offensive Rolls made by an Opponent while they are Bound cannot be evaded by the Character if th": {
-   "s": "gap",
-   "why": "Options After Being Bound: an Opponent they Bound with their Arms can still be Evaded (Evasion is offered; Release + Evasion is only an extra option) (claim check v38 sample)"
-  },
   "Base|Options After Being Bound|If Two Arms, Legs, or Tentacles have been Successfully Bound by the Same Character, they can choose ": {
    "s": "built",
    "where": "holds.js bindTogether, freeLimb"
@@ -2821,10 +2817,6 @@
    "s": "built",
    "where": "Bound non-human parts: Multi-Armed, Multi-Legged, Multi-Headed, Horny, Tails, Tongue, Wings, Snake Body, Tentacles (engine.js)"
   },
-  "Base|Escape Roll|No. | No. | Yes.": {
-   "s": "gap",
-   "why": "Bound Non-Human parts: the Escape Roll column (No for Prehensile Tail, Multi-Tailed and Wondrous Wings) isn't enforced (claim check v46)"
-  },
   "Base|Escape Roll|Wondrous Wings | Serpentine Creature | Tentacle & Multi-Tentacle": {
    "s": "text",
    "why": "A table heading (Wondrous Wings, Serpentine Creature, Tentacle)"
@@ -2836,10 +2828,6 @@
   "Base|Evasion|Disabled only if Bound by a Character. | Disabled. | Disabled only for Bound Tentacle.": {
    "s": "built",
    "where": "Bound non-human parts: Multi-Armed, Multi-Legged, Multi-Headed, Horny, Tails, Tongue, Wings, Snake Body, Tentacles (engine.js)"
-  },
-  "Base|Escape Roll|No. | Yes. | Yes.": {
-   "s": "gap",
-   "why": "Bound Non-Human parts: the Escape Roll column (No for Prehensile Tail, Multi-Tailed and Wondrous Wings) isn't enforced (claim check v46)"
   },
   "Base|Special Note For Airborne Characters|In the event an Airborne Character has Any of their Body Parts Successfully Grappled by a Character ": {
    "s": "gap",
@@ -3060,10 +3048,6 @@
   "Base|Challenge|Characters have Four Options when faced against Actions Targeting them while Binding Limbs or during": {
    "s": "text",
    "why": "no mechanic to test (claim check v49)"
-  },
-  "Base|Release|The Character voluntarily ends their Grapple or Penetration, regaining their ability to make Evasion": {
-   "s": "gap",
-   "why": "Release: Binding or Penetrating doesn't Disable Evasion, so Releasing doesn't regain it (the Evasion Bonus is built) (claim check v49)"
   },
   "Base|Release|1 Limb | +5": {
    "s": "built",
@@ -3540,10 +3524,6 @@
   "Base|Stunted|- Breath Play": {
    "s": "built",
    "where": "the Special Status Effects on a bottom-20 % failed Reactionary Roll (hooks.js specialChance, engine.js STATUS)"
-  },
-  "Base|Vulnerable|Makes the Body more susceptible to perversion. Prevents the Opponent from defending against Lewd or ": {
-   "s": "gap",
-   "why": "Vulnerable has no effect: Lewd and Violate Rolls can still be defended against (claim check v46)"
   },
   "Base|Vulnerable|- Level Drain": {
    "s": "gap",
@@ -5002,10 +4982,6 @@
   "Items|Adhesive Surgical Tape|Passive | Body Adornment | OD: 1/1 | Wearable | Cost: 1 AP": {
    "s": "built",
    "where": "Adhesive Surgical Tape: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
-  "Items|Adhesive Surgical Tape|Provides extra protection to Dressings and prevents them from being Removed or Targeted by Opponents": {
-   "s": "gap",
-   "why": "Adhesive Surgical Tape: protecting dressings from being removed or targeted (the partial table)"
   },
   "Items|Compression Wrap|Passive | Body Adornment | OD: 10/10 | Wearable | Cost: 2 AP": {
    "s": "built",
@@ -17482,10 +17458,6 @@
    "s": "built",
    "where": "one piece of each Wearable Type per body part, each part with its own CD (itemmods.js clothConflict)"
   },
-  "Items|Clothing|Both Equipping and Unequipping Clothing requires the Character to spend 2 AP and not have Any Limbs ": {
-   "s": "gap",
-   "why": "Clothing: Equipping and Unequipping costs 2 AP, but having a Bound Limb doesn't stop it (claim check v47)"
-  },
   "Items|Clothing|Clothing can be quite restrictive to love making. The Higher the Total Max CD of All Equipped Clothi": {
    "s": "built",
    "where": "Total Max CD ÷ 30 = Lewd & Violate penalty (engine.js)"
@@ -18494,21 +18466,9 @@
    "s": "built",
    "where": "Pacification Equipment: placed with a Grapple without Evasion Disabled; restraints come off on a successful Escape (actions.js peEscape; item.pe.offer, pile.pe)"
   },
-  "Items|Placement & Removal|Once Unequipped, the Character can choose to Keep, Equip, Drop, or Destroy it for No Additional AP C": {
-   "s": "gap",
-   "why": "Pacification Equipment that comes off always drops to the ground: the Keep / Equip / Drop / Destroy choice isn't offered (random sample of built claims, 2026-10-29)"
-  },
   "Items|Layering|For Restraint Pacification Equipment, they can be layered onto the Same Limb. All Escape Rolls for e": {
    "s": "gap",
    "why": "layered Restraints (every Escape needed; damage past one's OD carries to the next) aren't handled"
-  },
-  "Items|Layering|When layered, any Damage done to one Restraint Pacification Equipment that exceeds its OD will trans": {
-   "s": "gap",
-   "why": "layered Restraints (every Escape needed; damage past one's OD carries to the next) aren't handled"
-  },
-  "Items|Violate|Pacification Equipment initiated by a Violate Roll can be delayed with a Struggle Roll or interrupte": {
-   "s": "gap",
-   "why": "Violate-placed Pacification Equipment: removing it costs no AP (the rule says Unequipped for 1 AP) (claim check v47 sample)"
   },
   "Items|Gags|Must Target the Head to Place. Only One Gag can be Placed on or Equipped to the Head at one time. Al": {
    "s": "built",
@@ -19945,10 +19905,6 @@
   "Body|(Choose No More than One)|Rapunzel | 2000 Mana": {
    "s": "built",
    "where": "entry Rapunzel (its data / registry record)"
-  },
-  "Body|(Choose No More than One)|Beware; their Hair can be Targeted by Grapple Rolls. If Bound, their Hair cannot be freed with an Es": {
-   "s": "gap",
-   "why": "Rapunzel: Bound Hair can't be freed with an Escape Roll isn't enforced (Evasion Disabled is) (claim check v32)"
   },
   "Body|(Choose No More than One)|Bald | 0": {
    "s": "built",
@@ -22381,10 +22337,6 @@
   "Body|Any|Swift | +10 Evasion (Tail Only).": {
    "s": "built",
    "where": "entry Prehensile Tail (its data / registry record)"
-  },
-  "Body|Any|Beware; the Additional Action is temporarily lost if their Tail is Bound by a Grapple Roll or is Red": {
-   "s": "gap",
-   "why": "Prehensile Tail: a Bound Tail can't be freed with an Escape Roll and Disables Evasion isn't built (its AP is lost) (claim check v34)"
   },
   "Body|Any|Their Tail can be Targeted with Lewd Rolls, forcing them to make Sensitivity Rolls. Thankfully, thei": {
    "s": "gap",
@@ -30213,17 +30165,9 @@
    "s": "gap",
    "why": "Shinobi No Jutsu: left as rule text (its code comment): aiming at a sprung Trap, Caltrops' Toxin below 50, restarting after a Pulse Grenade, the Sonic Grenade against Incendium Spells, changing Position while Threatened / Surrounded, Smoke Bomb's block on Neutral Spells / Physical Traits (Soul read claim by claim, 2026-10-29)"
   },
-  "Soul|Gooey Bomb|Held | OD: 1/1 (When Used: OD 100/100 For Each Bound Limb)": {
-   "s": "gap",
-   "why": "Gooey Bomb: the 100 OD of each Bound Limb's goo isn't kept (an Escape Roll of 80 frees one) (claim check v28)"
-  },
   "Soul|Gooey Bomb|A massive, sticky explosion that covers those caught in it with a strange substance that Binds All L": {
    "s": "built",
    "where": "entry Shinobi No Jutsu (its data / registry record)"
-  },
-  "Soul|Gooey Bomb|As amazing as it is at restraining, it does have one fatal flaw; it becomes extremely brittle when e": {
-   "s": "gap",
-   "why": "Gooey Bomb: Glacialis lets a Trapped Character break free at once (built); Attacks Imbued with Glacialis destroying the Bindings they Target aren't (claim check v28)"
   },
   "Soul|Sonic Grenade|Held | OD: 1/1": {
    "s": "gap",

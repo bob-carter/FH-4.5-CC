@@ -2818,6 +2818,50 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 19 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F1 part 1): Vulnerable, Options After Being Bound, Escape Roll limits, Clothing and Bound Limbs, removing Pacification Equipment, Layering, the Gooey Bomb's goo, Adhesive Surgical Tape
+  { const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
+    const dc=(t,p,all)=>defenseChain(p,computeFor(t),t,all);
+    rule("pbF1.vulnerable","Vulnerable: Prevents the Opponent from defending against Lewd or Violate Rolls",()=>{
+      const [A,X]=pair(); h.go(X); const f=TAB_ID(A); const c0=dc(X,{type:"LEW",zone:"P",fromId:f}).length; X.status.push({name:"Vulnerable",turns:3});
+      return [[true,0,0,true],[c0>0,dc(X,{type:"LEW",zone:"P",fromId:f}).length,dc(X,{type:"VIO",zone:"P",fromId:f}).length,dc(X,{type:"ATT",part:"Main Body",fromId:f}).length>0]]; });
+    rule("pbF1.armsBind","Options After Being Bound: Any Offensive Rolls made by an Opponent while they are Bound cannot be evaded by the Character if they had Grappled them using their Arms unless they choose to Release them (Releasing regains their ability to make Evasion Rolls, with a Bonus to Evasion by the Limbs they Bound); for Tentacles, Evasion is Disabled only for the Tentacle performing the Grappling",()=>{
+      const [A,X]=pair(); X.bound["Left Arm"]=true; X.boundStr={"Left Arm":50}; X.boundBy={"Left Arm":{by:TAB_ID(A),name:"Placer",with:"Right Arm"}};
+      const has=part=>dc(A,{type:"ATT",part,fromId:TAB_ID(X)},true).flat().includes("EVA");
+      const a=has("Main Body"); X.boundBy["Left Arm"].with="Tentacle 1"; const b=has("Main Body"), c=has("Tentacle 1");
+      X.boundBy["Left Arm"].with="Right Arm"; h.go(A); const bo=releaseBonus(A); releaseAll(A); const d=has("Main Body");
+      return [[false,true,false,5,true,false],[a,b,c,bo,d,!!X.bound["Left Arm"]]]; });
+    rule("pbF1.escNoFree","Escape Roll: a Bound Prehensile Tail, Multi-Tailed Tail or Wondrous Wings can't be freed with an Escape Roll (Beast Tongue, Serpentine Creature and Tentacles can); Bound Hair cannot be freed with an Escape Roll",()=>{
+      const [A,X]=pair(); h.give(X,"Prehensile Tail"); h.go(X); const tail=computeFor(X).parts.find(p=>/Tail/.test(p.n)); X.bound[tail.n]=true; X.boundStr={[tail.n]:10};
+      const r=escapeRoll(tail.n); const lg=(X.log||[])[0]||{};
+      return [[true,null,"✕ Escape",true,true,"","",""],[!!tail,r,lg.title,!!escNoFree(X,"Wings"),!!escNoFree(X,"Hair"),escNoFree(X,"Tentacle 1"),escNoFree(X,"Snake Body"),escNoFree(X,"Tongue")]]; });
+    rule("pbF1.clothBound","Clothing: Both Equipping and Unequipping Clothing requires the Character to spend 2 AP and not have Any Limbs Bound",()=>{
+      const [A,X]=pair(); h.go(X); X.clothes.push({id:uid(),name:"Coat",layer:"Outerwear",style:"",w:1,parts:{Chest:{cd:5,max:5}},eq:true,mods:[]}); const p="clothes."+(X.clothes.length-1)+".eq";
+      X.bound["Left Arm"]=true; X.boundStr={"Left Arm":50}; X.cur.ap=5; setPath(p,false); afterBind(p,false); const a=X.clothes[X.clothes.length-1].eq, ap1=X.cur.ap;
+      X.bound["Left Arm"]=false; setPath(p,false); afterBind(p,false);
+      return [[true,5,false,3],[a,ap1,X.clothes[X.clothes.length-1].eq,X.cur.ap]]; });
+    rule("pbF1.peOff","Placement & Removal: anything Placed that isn't a Restraint is Unequipped for AP (one Placed by a Violate Roll stays until Unequipped for 1 AP); once Unequipped, the Character can choose to Keep, Equip, Drop, or Destroy it for No Additional AP Cost",()=>{
+      const go=(n,part,how)=>{ const [A,X]=pair(); X.peApplied=[{id:uid(),key:IT(n).key,part,str:1,by:TAB_ID(A)}]; h.go(X); X.cur.ap=5; X.prompts=[];
+        ACT.peRm({dataset:{j:0}}); const pr=(X.prompts||[]).find(q=>/came off/.test(q.title)); const g=groupOf(X), P=(ENC.piles||{})[g.id]||[]; const onG=P.some(x=>BYKEY[x.o.key].n===n);
+        if(how&&pr){ const b=pr.btns.find(x=>x.label===how); if(b.fn!=="none") PROMPT_FN[b.fn](b.arg); }
+        return [5-X.cur.ap,!!pr&&pr.btns.map(b=>b.label).join("/"),onG,X.items.some(o=>BYKEY[o.key].n===n),((ENC.piles||{})[g.id]||[]).some(x=>BYKEY[x.o.key].n===n)]; };
+      const vib=E.find(e=>e.b==="Item"&&e.s==="Vibrators").n;
+      const z=(()=>{ const [A,X]=pair(); X.peApplied=[{id:uid(),key:IT("Ball Gag").key,part:"Head",str:1,by:TAB_ID(A)}]; h.go(X); X.cur.ap=0; ACT.peRm({dataset:{j:0}}); return X.peApplied.length; })();
+      return [[[1,"Keep/Equip/Drop/Destroy",true,true,false],[1,"Keep/Equip/Drop/Destroy",true,false,false],[0,"Keep/Equip/Drop/Destroy",true,false,true],[1,"Keep/Equip/Drop/Destroy",true,false,true],1],
+        [go("Ball Gag","Head","Keep"),go("Ball Gag","Head","Destroy"),go("Rope","Left Arm","Drop"),go(vib,"Pussy",""),z]]; });
+    rule("pbF1.layer","Layering: When layered, any Damage done to one Restraint Pacification Equipment that exceeds its OD will transfer to the next one",()=>{
+      const [A,X]=pair(); const R=()=>({id:uid(),key:IT("Rope").key,part:"Left Arm",str:30,by:TAB_ID(A),od:10,odMax:10}); const r1=R(), r2=R(); X.peApplied=[r1,r2]; X.bound["Left Arm"]=true;
+      h.go(A); const L=h.roll(A,X,"ATT",{vsAim:"item",vsItem:"pe:"+r1.id,part:"Left Arm"}); L[0].dmg=15; h.accept(X,L);
+      return [[1,5,true],[X.peApplied.length,(X.peApplied[0]||{}).od,X.peApplied[0]===r2]]; });
+    rule("pbF1.gooey","Gooey Bomb: OD 100/100 For Each Bound Limb; Attacks Imbued Glacialis will automatically destroy Any Bindings Targeted by them",()=>{
+      const SJ=()=>REGS["Shinobi No Jutsu"]; const [A,X]=pair(); h.give(A,"Shinobi No Jutsu").load=[]; h.go(X); SJ().spellLand({shin:"Gooey Bomb",from:"A",fromId:TAB_ID(A)});
+      const L=computeFor(X).parts.filter(p=>/Arm|Leg/.test(p.n)).map(p=>p.n), l=L[0]; const od0=L.map(x=>X.boundBy[x].od); const aim=itemAimList(X).some(x=>x.id==="goo:"+l);
+      h.go(A); const I=h.roll(A,X,"ATT",{vsAim:"item",vsItem:"goo:"+l,part:l}); I[0].dmg=30; h.accept(X,I); const od1=X.boundBy[l].od;
+      const l2=L[1]; h.go(X); const t=gooHit(X,{type:"ATT",dmg:1,imbue:["Glacialis"],item:{id:"goo:"+l2}});
+      return [[L.map(()=>100),true,70,true,false,true],[od0,aim,od1,/Glacialis/.test(t),!!X.bound[l2],!!X.bound[l]]]; });
+    rule("pbF1.tape","Adhesive Surgical Tape: Provides extra protection to Dressings and prevents them from being Removed or Targeted by Opponents",()=>{
+      const [A,X]=pair(); const w=h.give(X,IT("Compression Wrap")); h.go(X); const a0=itemAimList(X).some(x=>x.id===w.id), t0=takeBlock(X,w); h.give(X,IT("Adhesive Surgical Tape"));
+      return [[true,"",false,true],[a0,t0,itemAimList(X).some(x=>x.id===w.id),!!takeBlock(X,w)]]; });
+  }
   // ---- partial build-out 18 (PARTIAL-BUILDOUT-PLAN.md, Phase 3, C4 part 2): attached Rope, Steel Chains, Leather Bullwhip as targets; pulling back
   { const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
     const tie=n=>{ const [A,X]=pair(); [A,X].forEach(t=>{ h.go(t); ACT.startBattle(); t.cur.ap=20; }); const o=h.give(A,IT(n),{eq:false}); h.go(A); o.to=TAB_ID(X); lassoUse(A,o); const r=(X.peApplied||[])[0]; return [A,X,r]; };

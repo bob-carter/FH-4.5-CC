@@ -241,6 +241,16 @@ function afterBind(path, val) {
     }
   }
   {
+    // Clothing: Equipping and Unequipping needs the Character not to have Any Limbs Bound
+    const m = path.match(/^clothes\.(\d+)\.eq$/),
+      b = m ? boundLimbs(ST) : [];
+    if (b.length && ST.clothes[+m[1]]) {
+      ST.clothes[+m[1]].eq = !val;
+      note("Clothing can't be " + (val ? "Equipped" : "Unequipped") + " while a Limb is Bound (" + b.join(", ") + ").");
+      return;
+    }
+  }
+  {
     const m = path.match(/^(items|clothes)\.(\d+)\.eq$/);
     if (m && auto("equipAP") && ST.cur.inBattle) {
       const cl = m[1] === "clothes";
@@ -415,6 +425,14 @@ function doCombatRoll() {
     return;
   }
   if ((type === "ESC" || (type === "RES" && R._escRes)) && !R._peEsc && R.part && ST.bound[R.part]) {
+    {
+      const nf = escNoFree(ST, R.part);
+      if (nf) {
+        log("✕ Escape", nf);
+        commit();
+        return;
+      }
+    }
     const bb = (ST.boundBy || {})[R.part],
       gb = bb && bb.noEsc != null && tabOf(bb.by);
     if (gb && gb.cur.turn === bb.noEsc) {

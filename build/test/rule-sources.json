@@ -39799,5 +39799,77 @@
    "b": "Items",
    "q": "Evasion Disabled | Restrain All Limbs. … Those who are more skilled can lasso Near and Far Characters. Can be used to Bind One Limb of a Near Character or Target Far Character and pull them Near for 1 AP. While Binding them, the Character can still perform Evasion Rolls, but the Rope attached to them can be Targeted. … Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. Target can pull them instead for 1 AP if their BPD is Equal or Greater then theirs."
   }
+ ],
+ "pbF1.vulnerable": [
+  {
+   "b": "Base",
+   "q": "Makes the Body more susceptible to perversion. Prevents the Opponent from defending against Lewd or Violate Rolls. Does not affect Chastity Barrier."
+  }
+ ],
+ "pbF1.armsBind": [
+  {
+   "b": "Base",
+   "q": "Any Offensive Rolls made by an Opponent while they are Bound cannot be evaded by the Character if they had Grappled them using their Arms unless they choose to Release them. For Tentacles and Hair Tendrils, Evasion is Disabled only for the Tentacle or Hair Tendril currently performing the Grappling."
+  },
+  {
+   "b": "Base",
+   "q": "The Character voluntarily ends their Grapple or Penetration, regaining their ability to make Evasion Rolls in exchange for resetting their progress. They will receive a Bonus to Evasion depending on how many Limbs they Bound and which Penetration Stage they had reached before Releasing the Opponent."
+  }
+ ],
+ "pbF1.escNoFree": [
+  {
+   "b": "Base",
+   "q": "No. | No. | Yes."
+  },
+  {
+   "b": "Base",
+   "q": "No. | Yes. | Yes."
+  },
+  {
+   "b": "Body",
+   "q": "Beware; their Hair can be Targeted by Grapple Rolls. If Bound, their Hair cannot be freed with an Escape Roll and Evasion will be Disabled. Each Hair Length has its own Evasion Penalty when Targeted. The longer the Hair, the bigger the Penalty."
+  },
+  {
+   "b": "Body",
+   "q": "Beware; the Additional Action is temporarily lost if their Tail is Bound by a Grapple Roll or is Reduced to Zero HP. Cannot be freed with an Escape Roll and Evasion for Character is Disabled."
+  }
+ ],
+ "pbF1.clothBound": [
+  {
+   "b": "Items",
+   "q": "Both Equipping and Unequipping Clothing requires the Character to spend 2 AP and not have Any Limbs Bound."
+  }
+ ],
+ "pbF1.peOff": [
+  {
+   "b": "Items",
+   "q": "Once Unequipped, the Character can choose to Keep, Equip, Drop, or Destroy it for No Additional AP Cost."
+  },
+  {
+   "b": "Items",
+   "q": "Pacification Equipment initiated by a Violate Roll can be delayed with a Struggle Roll or interrupted with an Attack to the Character similar to a normal Violate Roll. Once it has reached its Max Penetration, it will stay inside or on them until Unequipped for 1 AP."
+  }
+ ],
+ "pbF1.layer": [
+  {
+   "b": "Items",
+   "q": "When layered, any Damage done to one Restraint Pacification Equipment that exceeds its OD will transfer to the next one."
+  }
+ ],
+ "pbF1.gooey": [
+  {
+   "b": "Soul",
+   "q": "Held | OD: 1/1 (When Used: OD 100/100 For Each Bound Limb)"
+  },
+  {
+   "b": "Soul",
+   "q": "As amazing as it is at restraining, it does have one fatal flaw; it becomes extremely brittle when exposed to sub-zero temperatures. Trapped Characters with Glacialis can break free immediately and Attacks Imbued Glacialis will automatically destroy Any Bindings Targeted by them."
+  }
+ ],
+ "pbF1.tape": [
+  {
+   "b": "Items",
+   "q": "Provides extra protection to Dressings and prevents them from being Removed or Targeted by Opponents. Allows the Effects of Compression Wraps and Rolled Gauzes to last through Short Rests."
+  }
  ]
 }

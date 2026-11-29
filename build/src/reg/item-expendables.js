@@ -1477,8 +1477,21 @@ REG("Adhesive Bandages", {
 });
 REG("Adhesive Surgical Tape", {
   item: MED,
-  note: "Worn: Compression Wrap and Rolled Gauze last through Short Rests (their records check for it); protecting dressings from being removed or targeted is rule text."
+  note: "Worn: Compression Wrap and Rolled Gauze last through Short Rests (their records check for it); equipped Dressings can't be Removed or Targeted by Opponents (tapeGuards)."
 });
+// Adhesive Surgical Tape: its holder's equipped Dressings (Adhesive Bandages, Compression Wrap, Rolled Gauze) can't be Removed or
+// Targeted by Opponents (itemNoAim, takeBlock)
+const DRESSINGS = ["Adhesive Bandages", "Compression Wrap", "Rolled Gauze"];
+function tapeGuards(st, o) {
+  return !!(
+    o &&
+    o.eq &&
+    !o.dropped &&
+    BYKEY[o.key] &&
+    DRESSINGS.includes(BYKEY[o.key].n) &&
+    hasItem(st, "Adhesive Surgical Tape")
+  );
+}
 REG("Compression Wrap", {
   order: 5,
   item: MED,

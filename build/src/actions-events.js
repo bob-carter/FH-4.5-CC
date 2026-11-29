@@ -1658,7 +1658,25 @@ function escLimbUsed(st, part) {
   return ((st.cur || {}).escTry || {})[part] === st.cur.turn;
 }
 // the Escape button for a Bound limb: greyed out once tried this turn
+// Escape Roll (Bound Non-Human parts): a Bound Prehensile Tail, any Tail of Multi-Tailed, Wondrous Wings or Hair can't be freed with
+// an Escape Roll (a Beast Tongue, a Snake Body and Tentacles can)
+function escNoFree(st, part) {
+  if (/Tail/.test(part) && !/Snake/.test(part)) return "A Bound Tail can't be freed with an Escape Roll";
+  if (/^Wings?$/.test(part)) return "Bound Wings can't be freed with an Escape Roll";
+  if (part === "Hair") return "Bound Hair can't be freed with an Escape Roll";
+  return "";
+}
+// the Limbs (Arms, Legs, Tails, Tentacles, Wings) Bound now
+function boundLimbs(st) {
+  return Object.keys(st.bound || {}).filter(
+    p => st.bound[p] && /Arm|Leg|Tail|Tentacle|Wing|Hand|Foot/.test(p) && !boundFree(st, p)
+  );
+}
 function escBtnAttr(st, part) {
+  {
+    const nf = escNoFree(st, part);
+    if (nf) return ' disabled title="' + nf + '"';
+  }
   return escLimbUsed(st, part) && ((st.boundStr || {})[part] | 0) > 0
     ? ' disabled title="Escape already tried for this limb this turn"'
     : ' title="Escape Roll for this limb (once per turn)"';
@@ -1695,6 +1713,30 @@ function unbindIfFree(part) {
   if (!still && !((ST.boundStr || {})[part] > 0)) ST.bound[part] = false;
 }
 Object.assign(PROMPT_FN, {
+  peKeep(a) {
+    const g = a && groupOf(ST),
+      P = g && pileOf(g.id),
+      i = P ? P.findIndex(x => x.o.id === a.id) : -1;
+    if (i < 0) return note("It is no longer on the ground.");
+    const o = P[i].o;
+    P.splice(i, 1);
+    if (a.how === "destroy") return log("Destroyed " + itemName(o), "it came off " + tabName(ST));
+    o.eq = false;
+    ST.items.push(o);
+    let t = "kept in the inventory";
+    if (a.how === "equip") {
+      o.eq = true;
+      const h = typeof heldAssign === "function" ? heldAssign(ST, o) : "";
+      if (h) {
+        o.eq = false;
+        t += " (" + h + ")";
+      } else {
+        t = "equipped";
+        itemEvent(ST, o, "equip");
+      }
+    }
+    log(itemName(o) + ": " + t, "no AP");
+  },
   landedYes(a) {
     if (!a) return;
     const t = landedHooks(ST, null, a, a.dmg | 0);
@@ -1799,12 +1841,23 @@ Object.assign(ACT, {
       note("Locked with a Special Key: unlock it first (or Escape).");
       return;
     }
+    const e = BYKEY[r.key];
+    // Placement & Removal: anything Placed that isn't a Restraint is Unequipped for AP like any other Item (one Placed by a
+    // Violate Roll stays inside or on them until Unequipped for 1 AP)
+    let ap = "";
+    if (e && e.s !== "Restraints" && ST.cur.inBattle && auto("equipAP")) {
+      if ((ST.cur.ap | 0) < 1) {
+        note("Unequipping " + e.n + " costs 1 AP.");
+        return;
+      }
+      ST.cur.ap -= 1;
+      ap = " · −1 AP";
+    }
     ST.peApplied.splice(+el.dataset.j, 1);
     peEvent(ST, r, "removed");
-    const e = BYKEY[r.key];
     const h = r.part === "Mouth" ? "Oral" : r.part;
     if (e && peMeta(e).hole && h in ST.pen) ST.pen[h] = 0;
-    log("Pacification Equipment removed", (e ? e.n : "?") + " from " + r.part + peOff(ST, r));
+    log("Pacification Equipment removed", (e ? e.n : "?") + " from " + r.part + ap + peOffPick(ST, r));
     commit();
   },
   peEscape(el) {
@@ -1862,7 +1915,7 @@ Object.assign(ACT, {
             str +
             ": removed (no AP needed)" +
             // applied.escGone: always Destroyed by a Successful Escape (Hardening Glue), not left on the ground
-            (((REGS[e.n] || {}).applied || {}).escGone ? " · destroyed" : peOff(ST, r)) +
+            (((REGS[e.n] || {}).applied || {}).escGone ? " · destroyed" : peOffPick(ST, r)) +
             (ST.bound[r.part] ? ". Untick Bound on " + r.part + " if nothing else holds it" : "")
         );
       } else {
