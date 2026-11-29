@@ -1493,7 +1493,10 @@ function doCombatRoll() {
       TH = tb && tabOf(tb.by);
     // Tight Hold: one more successful Escape (Dedicated Warrior ~Restrain~: Three in all)
     const thN = TH && regRule(TH, "tightHold") ? (regRule(TH, "dwUpgrades") ? 2 : 1) : 0;
-    if (total >= bs && thN && ((ST.cur.tight || {})[R.part] | 0) < thN) {
+    if (total >= bs && tb && tb.need > 1 && (tb.hits | 0) + 1 < tb.need) {
+      tb.hits = (tb.hits | 0) + 1;
+      dmgTxt += " · " + tb.name + ": " + (tb.need - tb.hits) + " more Successful Escape Roll needed";
+    } else if (total >= bs && thN && ((ST.cur.tight || {})[R.part] | 0) < thN) {
       const n = ((ST.cur.tight = ST.cur.tight || {})[R.part] = ((ST.cur.tight || {})[R.part] | 0) + 1);
       dmgTxt +=
         " · Tight Hold: " + (thN - n + 1) + " more successful Escape" + (thN - n + 1 > 1 ? "s" : "") + " needed";
@@ -1504,6 +1507,11 @@ function doCombatRoll() {
       if (ST.cur.tight) delete ST.cur.tight[R.part];
       ST.bound[R.part] = false;
       delete ST.boundStr[R.part];
+      if (tb && tb.glob) {
+        const gi = ST.items.findIndex(x => x.id === tb.glob);
+        if (gi >= 0) ST.items.splice(gi, 1);
+        dmgTxt += " · the Clingy Glob is removed";
+      }
       if (ST.boundBy) delete ST.boundBy[R.part];
       dmgTxt += " · vs Bound Roll Strength " + bs + ": " + R.part + " freed";
     } else {

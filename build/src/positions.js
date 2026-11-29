@@ -68,8 +68,10 @@ function pileFind(st, id) {
   return pileOwn(st).find(o => o.id === id) || null;
 }
 // Pick up / Take: 1 AP in battle (none with Quick Retrieval or Quick Draw); free outside battle
+// Gooey Trap: Any Dropped Items on the Same Position as the Trap are sticky and require Double AP to pick up
 const pileCost = st =>
-  st.cur.inBattle && auto("equipAP") && !regRule(st, "quickRetrieval") && !regRule(st, "quickDraw") ? 1 : 0;
+  (st.cur.inBattle && auto("equipAP") && !regRule(st, "quickRetrieval") && !regRule(st, "quickDraw") ? 1 : 0) *
+  (typeof gooeyAt === "function" && gooeyAt(st) ? 2 : 1);
 // a battle ends for st: their items on the ground come back (unequipped); items whose owner left the encounter are gone
 function pileBattleEnd(st) {
   const back = [];

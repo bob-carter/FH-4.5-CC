@@ -562,9 +562,11 @@ function pillDose(st, o, t, inj) {
 const MED = { w: 0.1 };
 // Suction Cups: attached (2 AP, Nipples Exposed) they collect the Milk Lactation releases; a Grapple aimed at them detaches them and
 // forces a Nipple Sensitivity Roll
-const STORE_MAX = [4, 8, 16, 32];
+const STORE_MAX = [4, 8, 16, 32],
+  STORE_AIM = [-10, 0, 10, 20]; // the bigger the Max Weight Limit, the easier it is to Target: Pouch −10 … Backpack +20
 REG("Extra Storage", {
   order: 5,
+  aimPen: (t, o) => STORE_AIM[o.tier | 0] | 0,
   itemUI: (st, o, i) => {
     const L = st.items.filter(
       x => x !== o && !x.stored && !x.dropped && BYKEY[x.key] && BYKEY[x.key].n !== "Extra Storage"

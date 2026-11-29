@@ -316,6 +316,17 @@ REG("Something of Note", {
   orders: { "always.block": 5.03 },
   // a Vial Destroyed by an Attack while in the possession of a Character spills: its Concoction is applied to them
   destroyed(st, o) {
+    if (o.goop && o.goop.stuck) {
+      const l = o.goop.stuck,
+        i = st.items.indexOf(o);
+      if (i >= 0) st.items.splice(i, 1);
+      if (((st.boundBy || {})[l] || {}).glob === o.id) {
+        st.bound[l] = false;
+        if (st.boundStr) delete st.boundStr[l];
+        delete st.boundBy[l];
+      }
+      return "the Clingy Glob is Destroyed: the " + l + " is freed";
+    }
     if (!o.vial) return;
     const by = tabOf(o.vial.by) || st,
       i = st.items.indexOf(o);
@@ -396,21 +407,25 @@ REG("Something of Note", {
   // Scavenger's Dubious Consumable (o.dubious, scavenge): Stuff your Mouth for 1 AP; the rolled effect (dubApply) lasts its d5
   // turns, and then the Consumable is permanently gone. Opponents can be force fed with a Violate Roll (forceSend)
   itemUI: (st, o, i) =>
-    o.vial
-      ? targetPick(st, o, i, "Drink / feed", "Violate") +
-        (o.coatOn !== undefined || st.items.some(x => x !== o && !x.vial && !x.dropped)
-          ? `<label class="inline">or coat ${sel(`items.${i}.coatOn`, [["", "— no Item —"]].concat(st.items.filter(x => x !== o && !x.vial && !x.dropped).map(x => [x.id, itemName(x)])), o.coatOn || "", 'style="width:auto"')}</label>`
-          : "")
-      : o.dubious
-        ? targetPick(st, o, i, "Feed", "Violate", true)
-        : o.dubShield
-          ? chk(`items.${i}.fulgImb`, o.fulgImb, "Imbued with Fulgur (not bypassed by Fulgur)")
-          : "",
+    o.goop && !o.goop.stuck
+      ? goopUI(st, o, i)
+      : o.vial
+        ? targetPick(st, o, i, "Drink / feed", "Violate") +
+          (o.coatOn !== undefined || st.items.some(x => x !== o && !x.vial && !x.dropped)
+            ? `<label class="inline">or coat ${sel(`items.${i}.coatOn`, [["", "— no Item —"]].concat(st.items.filter(x => x !== o && !x.vial && !x.dropped).map(x => [x.id, itemName(x)])), o.coatOn || "", 'style="width:auto"')}</label>`
+            : "")
+        : o.dubious
+          ? targetPick(st, o, i, "Feed", "Violate", true)
+          : o.dubShield
+            ? chk(`items.${i}.fulgImb`, o.fulgImb, "Imbued with Fulgur (not bypassed by Fulgur)")
+            : "",
   use: {
-    avail: o => !!o.dubious || !!o.vial,
-    cost: { AP: 1 },
-    consume: true,
+    avail: o => !!o.dubious || !!o.vial || (!!o.goop && !o.goop.stuck && !o.goop.out),
+    cost: o => (o.goop ? goopCost(o) : { AP: 1 }),
+    // a goop Item is used up when the Trap is Dropped or the Glob thrown (the Rope stays in hand)
+    consume: o => !o.goop || !!o.goop.gone || !!o.goop.thrown,
     run(st, o) {
+      if (o.goop) return goopUse(st, o);
       if (o.vial) return vialUse(st, o);
       const D = o.dubious,
         t = useTarget(st, o);

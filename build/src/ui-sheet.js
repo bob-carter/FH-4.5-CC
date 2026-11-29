@@ -403,6 +403,7 @@ function uiEnv(o) {
     PP: ST.cur.pp,
     PPT: pptier(ST.cur.pp),
     HAIRCUR: ST.cur.hair | 0,
+    TENDB: tendrilsBound(ST),
     CDLOST: Math.max(0, C.cd.max - C.cd.cur),
     EXPOSED: C.cov.idolExposed,
     COVERED: C.cov.idolCovered,

@@ -210,12 +210,32 @@ function cumHook(st, willing, cause) {
         "Who does it land on? They lose " + CUM_MANA[0] + " Mana unless their Evasion Roll beats " + (cause | 0) + ".",
         near
           .map(t => ({ label: tabName(t), fn: "ejacOutside", arg: TAB_ID(t) + "|" + (cause | 0) }))
+          .concat(
+            near
+              .filter(t => wornRule(t, "funnel"))
+              .map(t => ({ label: "Into " + tabName(t) + "'s Funnel Gag", fn: "ejacFunnel", arg: TAB_ID(t) }))
+          )
           .concat([{ label: "Nobody", fn: "none" }])
       );
       out.push("Outside: pick who it lands on");
     } else out.push("Outside: no one Near");
   }
   return out.length ? " · " + out.join(" · ") : "";
+}
+// Funnel Gag: the Wearer can intake Semen orally through the Funnel (from the ejaculator st): Oral, as if it was inside the Mouth
+// (the cumInto calls, 50 Mana unless guarded, the receiver's semen calls); no Evasion Roll
+function ejacFunnel(st, t) {
+  const g = wornRule(t, "funnel");
+  if (!g) return tabName(t) + " wears no Funnel Gag";
+  const out = regFire("cumInto", st, t, "Oral").filter(x => typeof x === "string");
+  if (!regFirst("semenGuard", t, "Oral", st) && auto("sensMana")) {
+    const m = Math.min(t.cur.mm | 0, CUM_MANA[CUM_AT.Oral]);
+    t.cur.mm = (t.cur.mm | 0) - m;
+    out.push(tabName(t) + " Mana −" + m + " (Oral, through the " + g + ")");
+  } else out.push(tabName(t) + ": Semen swallowed through the " + g);
+  const b = bcSemen(t, "Oral", st);
+  if (b) out.push(tabName(t) + ": " + b);
+  return out.join(" · ");
 }
 // an Outside Ejaculation landing on t (from the ejaculator st): an Evasion Roll that beats the causing roll avoids it
 function ejacOutsideOn(st, t, cause) {
@@ -244,6 +264,7 @@ function trapCheck(st, fromG, toG) {
     const O = tabOf(tr.owner);
     if (!O || O === st || (isAlly(O, st) && !tr.allies)) return;
     if (tr.group !== fromG && tr.group !== toG) return;
+    if (tr.gooey) return; // the Gooey Trap stalls them at the Beginning of Every Turn (Sticky Goop's turnStart)
     if (regFirst("trapImmune", st, tr) || (fxFlag(st, "airborne") && tr.kind === "Rune Trap") || litAll()) return;
     if (tr.keep) tr.sprung = 1;
     else ENC.traps = ENC.traps.filter(x => x !== tr); // tr.keep: it stays on its Position

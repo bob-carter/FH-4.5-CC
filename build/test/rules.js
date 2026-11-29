@@ -1754,7 +1754,7 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v29.holy","Holy: a Blessed being with an affinity for the listed Traits; because of their Blessed existence they cannot use Malignus or All Curse Traits; Incompatible with Demonic",()=>{ const L=String(h.entry("Holy").inc).split(","); return [[true,true,true,true],[!!TRAIT_BOOSTS.Holy,L.includes("Malignus"),L.includes("group:Curse Traits"),L.includes("Demonic")]]; });
     // Apothecary
     rule("v29.apoTables","Apothecary: Vials (Heroines 3; Enemies Lowly 3 … Lord 7), Effects per Concoction (2; 2 … 6), Lingering turns (1; 1 … 5), Lasting Rests (1; 1 … 5); +1 Per Upgrade (Vials 3, Effects Per Vial 2, Effect Combinations 2, Lasting / Lingering Duration 1)",()=>{ const [A,X]=pair(); const H=[apoN(A,3,0),apoN(A,2,0),apoN(A,1,0),apoN(A,1,0)], U=[apoN(A,3,1),apoN(A,2,1),apoN(A,1,1)]; const L=CAT.map(c=>{ X.enemy.cat=c; return [apoN(X,3,0),apoN(X,2,0),apoN(X,1,0)]; }); return [[[3,2,1,1],[4,3,2],[[3,2,1],[4,3,2],[5,4,3],[6,5,4],[7,6,5]]],[H,U,L]]; });
-    rule("v29.apoUse","Apothecary: using a Concoction costs 1 AP; Allies can be fed; Drinking applies its Effects; the Same Effect can be used Multiple Times; each Effect has a Positive and Negative Version; Milk (25 MJ) Doubles All Effects",()=>{ const [A]=pair(); h.give(A,"Apothecary"); h.go(A); commit(); trk(A).vials=3; A.cur.pp=300; const t1=apoUseT(A,{t:TAB_ID(A),f0:"PP",s0:"-",f1:"PP",s1:"-"}); const pp1=A.cur.pp; trk(A).mj=30; A.cur.pp=300; apoUseT(A,{t:TAB_ID(A),f0:"PP",s0:"-",f1:"milk"}); return [[{AP:1},200,200,1,5],[REGS["Something of Note"].use.cost,pp1,A.cur.pp,trk(A).vials,trk(A).mj]]; });
+    rule("v29.apoUse","Apothecary: using a Concoction costs 1 AP; Allies can be fed; Drinking applies its Effects; the Same Effect can be used Multiple Times; each Effect has a Positive and Negative Version; Milk (25 MJ) Doubles All Effects",()=>{ const [A]=pair(); h.give(A,"Apothecary"); h.go(A); commit(); trk(A).vials=3; A.cur.pp=300; const t1=apoUseT(A,{t:TAB_ID(A),f0:"PP",s0:"-",f1:"PP",s1:"-"}); const pp1=A.cur.pp; trk(A).mj=30; A.cur.pp=300; apoUseT(A,{t:TAB_ID(A),f0:"PP",s0:"-",f1:"milk"}); return [[{AP:1},200,200,1,5],[itemUseCost(REGS["Something of Note"].use,{}),pp1,A.cur.pp,trk(A).vials,trk(A).mj]]; });
     rule("v29.apoEffects","Concoction Effects: Single-Turn (HP 20% of Max Total HP, Mana 20%, PP 50); Lingering (Stat, Damage and Roll Effects stack; the last one's Turn Duration replaces the previous); Lasting (a Humanoid Main Characteristic gained or replaced until they have Rested)",()=>{ const [A]=pair(); h.go(A); A.cur.mm=0; const c=computeFor(A); apoApply(A,{fx:"MM",sign:"+"},A,1,1); const mm=A.cur.mm; apoApply(A,{fx:"BPD",sign:"+"},A,1,1); apoApply(A,{fx:"SD",sign:"+"},A,3,1); const T=fxList(A).filter(e=>e.src==="Consumable").map(e=>e.turns); const e=E.find(x=>x.b==="Body"&&x.g==="Form"&&x.s==="Main"&&!hasName(A,x.n)); apoApply(A,{fx:"char",sign:"+",fxArg:e.n},A,1,1); const had=hasName(A,e.n); REGS.Apothecary.always.rest(A); return [[Math.floor((c.stats.MM|0)*0.2),[3,3],true,false],[mm,T,had,A.chars.some(o=>o.key===e.key)]]; });
     // Animalistic (a Curse)
     const anim=(pp,bands)=>{ const [A,X]=pair(); const e=E.find(x=>x.b==="Curse"&&x.n==="Animalistic"); const o={id:uid(),key:e.key,str:999,temp:999,loc:"Head",c:{},k:{},s:{bands:bands||{}}}; X.bc.push(o); X.cur.pp=pp; X.manual={RES:-500}; h.go(X); return [A,X,o]; };
@@ -2045,7 +2045,7 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     // Ambush
     rule("v33.ambush","Ambush: One Extra AP on their Current Turn (when they change Position to Near Opponents by the listed means: applied by hand); Once per Opponent per Turn (pb1.ambush), not once per turn in all",()=>{ const A=one33(); h.give(A,"Ambush"); h.go(A); ACT.startBattle(); A.cur.ap=3; const U=REGS.Ambush.ability; U.use(); return [[4,null],[A.cur.ap,U.once||null]]; });
     // Sticky Goop
-    rule("v33.goop","Sticky Goop: Three Unique Items, Sticky Rope, Clingy Glob and Gooey Trap, used with Grapple Rolls",()=>{ const A=one33(); h.give(A,"Sticky Goop"); h.go(A); REGS["Sticky Goop"].ability.use(); return [[true,true,true],["Sticky Rope","Clingy Glob","Gooey Trap"].map(n=>A.items.some(o=>(o.label||"").startsWith(n)))]; });
+    rule("v33.goop","Sticky Goop: Three Unique Items, Sticky Rope, Clingy Glob and Gooey Trap, used with Grapple Rolls",()=>{ const A=one33(); h.give(A,"Sticky Goop"); h.go(A); ["rope","glob","trap"].forEach(k=>REGS["Sticky Goop"].ability.use({k,n:"1"})); return [[true,true,true],["Sticky Rope","Clingy Glob","Gooey Trap"].map(n=>A.items.some(o=>(o.label||"").startsWith(n)))]; });
     // Lesser Key
     rule("v33.lesserKey","Lesser Key: The 72 Ars Goetia Demons, 1. Bael … 72. Andromalius, in order",()=>[[72,"Bael","Agares","Vassago","Purson","Shan","Andromalius","Andras","Dantalion"],[LESSER_KEY_D.length,LESSER_KEY_D[0],LESSER_KEY_D[1],LESSER_KEY_D[2],LESSER_KEY_D[19],LESSER_KEY_D[43],LESSER_KEY_D[71],LESSER_KEY_D[62],LESSER_KEY_D[70]]]);
     // Consumable Connoisseur
@@ -2818,6 +2818,78 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 20 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F1 part 2): Sticky Goop (Sticky Rope, Clingy Glob, Gooey Trap), Extra Storage's sizes, the Funnel Gag's fluids, Tangled Hair Tendrils, Layering's escapes
+  { const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
+    const dc=(t,p,all)=>defenseChain(p,computeFor(t),t,all);
+    const SN=()=>REGS["Something of Note"], SG=()=>REGS["Sticky Goop"];
+    const away=(A,X,rg)=>{ const n=splitOff(X); ENC.rel[relKey(n.id,groupOf(A).id)]=rg; encNormalize(); };
+    const mkGoop=(A,k,n)=>{ h.go(A); const r=SG().ability.use({k,n:String(n)}); return [r,A.items[A.items.length-1]]; };
+    const land=(A,X,o)=>{ h.go(A); const n=(X.incoming||[]).length; const r=SN().use.run(A,o); const L=(X.incoming||[]).slice(n); h.accept(X,L); return [r,L]; };
+    rule("pbF2.goopMake","Sticky Goop: All Sticky Goop Items have OD Directly Equivalent to the Amount of HP the Character is willing to spend (a Minimum Cost of 1 HP); Those who possess Sticky Goop are Immune to all its Effects",()=>{
+      const [A,X]=pair(); h.give(A,"Sticky Goop"); h.go(A); const hp0=computeFor(A).hpOf("Main Body");
+      const z=SG().ability.use({k:"rope",n:"0"}); const [,o]=mkGoop(A,"glob",7);
+      const im=(()=>{ h.give(X,"Sticky Goop"); o.to=TAB_ID(X); o.limb="Left Arm"; const [,L]=land(A,X,o); return [L.length,!!X.bound["Left Arm"],/Immune/.test((X.log||[])[0].body)]; })();
+      return [[false,7,7,hp0-7,"Medium",[1,false,true]],[z,o.od,o.odMax,computeFor(A).hpOf("Main Body"),o.wSet,im]]; });
+    rule("pbF2.rope","Sticky Rope: Target Far or Distant Characters if used on the Same Turn it was created; If Successful, the Character can pull them closer (Distant to Far 1 AP, Far to Near 2 AP); the Rope attached can be Targeted without any need to Roll; Pulling inflicts Knock Down; Cannot pull Lead Weight Characters; the Target can pull them instead for 1 AP if their BPD is Equal or Greater",()=>{
+      const [A,X]=pair(); h.give(A,"Sticky Goop"); const [,o]=mkGoop(A,"rope",6); away(A,X,"Far"); o.to=TAB_ID(X);
+      const old=(()=>{ o.goop.made=A.cur.turn-1; h.go(A); const r=SN().use.run(A,o); o.goop.made=A.cur.turn; return r; })();
+      land(A,X,o); const aim=itemAimList(X).find(x=>x.id==="goopr:"+o.id)||{};
+      h.go(A); const c2=goopCost(o).AP; const pr=SN().use.run(A,o); const pb=!!X.pullBack;
+      h.go(X); pullChoice(X,false); const nearNow=rangeBetween(A,X), kd=X.status.some(s=>s.name==="Knock Down");
+      // Distant: 1 AP, pulled to Far (the user's BPD is greater: no choice)
+      const [B,Y]=pair(); h.give(B,"Sticky Goop"); const [,q]=mkGoop(B,"rope",3); away(B,Y,"Distant"); q.to=TAB_ID(Y); land(B,Y,q);
+      h.go(B); const c1=goopCost(q).AP; const bpd=computeFor(Y).stats.BPD|0; const sv=computeFor; computeFor=t=>{ const c=sv(t); return t===B?Object.assign({},c,{stats:Object.assign({},c.stats,{BPD:bpd+5})}):c; };
+      let fr; try{ fr=SN().use.run(B,q); } finally { computeFor=sv; }
+      const lw=(()=>{ h.give(Y,"Lead Weight"); h.go(B); return SN().use.run(B,q); })();
+      return [[false,true,0,true,2,true,"Near",true,1,"Far",true],[old,!!o.goop.on,aim.pen,aim.dropped,c2,pb,nearNow,kd,c1,rangeBetween(B,Y)+(/pulled Far/.test(fr)?"":"?"),/Lead Weight/.test(lw)]]; });
+    rule("pbF2.ropeEscape","Sticky Rope: Opponents can Remove the Rope off them by making a Successful Escape Roll against the Original Grapple Roll; Once per Turn to Remove All Ropes attached to them, Dropping them; an Attack on the attached Rope lowers its OD",()=>{
+      const [A,X]=pair(); h.give(A,"Sticky Goop"); const [,o]=mkGoop(A,"rope",8); o.to=TAB_ID(X); land(A,X,o);
+      const pr=(X.prompts||[]).some(q=>q.goopRope);
+      h.go(A); const I=h.roll(A,X,"ATT",{vsAim:"item",vsItem:"goopr:"+o.id,part:"Main Body"}); I[0].dmg=3; h.accept(X,I); const od=o.od;
+      X.goopRope[0].str=999; h.go(X); const f1=goopRopeEscape(X); const f2=(()=>{ X.goopRope[0].str=0; return goopRopeEscape(X); })();
+      X.cur.ropeEsc=-1; const ok=goopRopeEscape(X); const P=pileOf(groupOf(X).id);
+      return [[true,5,true,"Once per Turn",true,false,true],[pr,od,/holds/.test(f1),f2,/Removed/.test(ok),A.items.includes(o),P.some(x=>x.o===o)]]; });
+    rule("pbF2.glob","Clingy Glob: launched at Near, Far and Distant Opponents (on the Same Turn it was created) to restrain Limbs; it adds its Weight onto the Character it is stuck to; Two Successful Escape Rolls against the Original Grapple Roll to remove it (Once per Turn for Each Stuck Limb), or destroy it",()=>{
+      const [A,X]=pair(); h.give(A,"Sticky Goop"); const [,o]=mkGoop(A,"glob",5); away(A,X,"Distant"); o.to=TAB_ID(X); o.limb="Left Arm";
+      const w0=compute(X).weight; land(A,X,o); const w1=compute(X).weight, onX=X.items.some(x=>x.id===o.id&&!x.dropped), b=!!X.bound["Left Arm"];
+      X.boundStr["Left Arm"]=1; h.go(X); escapeRoll("Left Arm"); const b1=!!X.bound["Left Arm"]; X.cur.escTry={}; h.go(X); escapeRoll("Left Arm");
+      const b2=!!X.bound["Left Arm"], gone=!X.items.some(x=>x.id===o.id);
+      const [,g]=mkGoop(A,"glob",4); g.to=TAB_ID(X); g.limb="Right Arm"; land(A,X,g); h.near(A,X); h.go(A); const I=h.roll(A,X,"ATT",{vsAim:"item",vsItem:g.id,part:"Right Arm"}); I[0].dmg=10; h.accept(X,I);
+      return [[true,true,WEIGHTS.Medium,true,false,true,false],[onX,b,w1-w0,b1,b2,gone,!!X.bound["Right Arm"]]]; });
+    rule("pbF2.trap","Gooey Trap: Dropped at their Position; Triggered Every Turn the Opponent is on the Same Position: an Escape Roll against the Strength of the Trap (their Grapple Roll) at the Beginning of Every Turn, failing Disables changing Positions and Evasion Rolls; Dropped Items on its Position require Double AP to pick up; Adding Multiple Traps at the Same Position will do Nothing",()=>{
+      const [A,X]=pair(); h.give(A,"Sticky Goop"); const [,o]=mkGoop(A,"trap",4); h.go(A); SN().use.run(A,o);
+      const tr=(ENC.traps||[]).filter(t=>t.gooey); const [,o2]=mkGoop(A,"trap",2); h.go(A); const r2=SN().use.run(A,o2);
+      tr[0].str=999; h.go(X); const N=[]; regFire("turnStart",X,N); const c=compute(X); const stuck=c.dice.disabled.has("EVA"), nm=!!noMoveFx(X);
+      const pc=[pileCost(X),pileCost(A)];
+      tr[0].str=0; h.go(X); regFire("turnStart",X,[]); const free=!compute(X).dice.disabled.has("EVA");
+      return [[1,true,"Gooey Trap",true,true,[2,1],true],[tr.length,/Nothing/.test(r2),o.wSet==="Heavy"?"Gooey Trap":"",stuck,nm,pc,free]]; });
+    rule("pbF2.storage","Extra Storage: Pouch OD 5/5, -10 Attack When Targeted; Satchel OD 10/10, No Attack Penalty; Purse OD 20/20, +10 Attack; Backpack OD 40/40, +20 Attack",()=>{
+      const [A,X]=pair(); const L=[0,1,2,3].map(t=>h.give(X,IT("Extra Storage"),{tier:t,eq:false})); h.go(X);
+      const aim=itemAimList(X);
+      return [[[5,10,20,40],[-30,-20,-10,0]],[L.map(o=>itemProps(BYKEY[o.key],o).od),L.map(o=>aim.find(x=>x.id===o.id).pen)]]; });
+    rule("pbF2.funnel","Funnel Gag: They can also intake Semen, Milk, and Aphrodisiac Fluid orally thanks to the Funnel",()=>{
+      const run=gag=>{ const [A,X]=pair(); X.peApplied=[{id:uid(),key:IT(gag).key,part:"Head",str:1,by:TAB_ID(A)}];
+        X.cur.mm=200; const s=ejacFunnel(A,X), mm=X.cur.mm;
+        h.give(A,"Nurse"); trkAdd(A,"mj",3); h.go(A); const mk=REGS.Nurse.ability.use({t:TAB_ID(X),n:1});
+        h.go(X); REGS["Aphrodisiac Fluid"].special.land({zone:"O",total:30,from:"Placer",fromId:TAB_ID(A)});
+        return [mm,typeof mk==="string",!!fxNamed(X,"Aphrodisiac Fluid (Oral)"),!!fxNamed(X,"Aphrodisiac Fluid")]; };
+      return [[[150,true,true,true],[200,false,false,true]],[run("Funnel Gag"),run("Ball Gag")]]; });
+    rule("pbF2.tangled","Tangled: Tangled Hair can be Targeted with Attacks (its Mana Reduced by Double the Damage); Only the Hair Tendrils can be Bound, -1 Additional AP per Bound Hair Tendril, only the Bound Hair Tendril has its Evasion Disabled; Severed can instantly Destroy Any Hair Tendril, Reducing its Mana by 250",()=>{
+      const [A,X]=pair(); h.give(X,"Rapunzel"); h.give(X,"Tangled"); X.cur.hair=750; h.go(X); const ap0=computeFor(X).stats.AP;
+      const g=()=>{ const L=h.roll(A,X,"GRA",{vsPart:"Hair Tendrils"}); L.forEach(p=>p.part="Hair Tendrils"); h.accept(X,L); };
+      g(); const ap1=computeFor(X).stats.AP; g(); const ap2=computeFor(X).stats.AP;
+      const f=TAB_ID(A), ev=part=>dc(X,{type:"ATT",part,fromId:f},true).flat().includes("EVA");
+      const hb=REGS.Tangled.bindBlock(X,null,{part:"Hair"});
+      const I=h.roll(A,X,"ATT",{vsPart:"Hair Tendrils"}); I.forEach(p=>{p.part="Hair Tendrils"; p.dmg=20;}); h.accept(X,I); const hair=X.cur.hair;
+      h.go(X); const sv=physStatusLand({pstat:"Severed",statusSure:1,part:"Hair Tendrils",total:50});
+      return [[1,2,false,true,true,710,460,1],[ap0-ap1,ap0-ap2,ev("Hair Tendrils"),ev("Main Body"),/only the Hair Tendrils/.test(hb),hair,X.cur.hair,tendrilsBound(X)]]; });
+    rule("pbF2.layer","Layering: Restraint Pacification Equipment can be layered onto the Same Limb; All Escape Rolls for each Restraint must be Successful to Remove all of them from the Limb",()=>{
+      const [A,X]=pair(); const R=()=>({id:uid(),key:IT("Rope").key,part:"Left Arm",str:1,by:TAB_ID(A),boundParts:["Left Arm"]});
+      X.peApplied=[R(),R()]; X.bound["Left Arm"]=true; h.go(X); ACT.peEscape({dataset:{j:0}}); const a=[X.peApplied.length,!!X.bound["Left Arm"]];
+      h.go(X); ACT.peEscape({dataset:{j:0}});
+      return [[[1,true],[0,false]],[a,[X.peApplied.length,!!X.bound["Left Arm"]]]]; });
+  }
+
   // ---- partial build-out 19 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F1 part 1): Vulnerable, Options After Being Bound, Escape Roll limits, Clothing and Bound Limbs, removing Pacification Equipment, Layering, the Gooey Bomb's goo, Adhesive Surgical Tape
   { const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
     const dc=(t,p,all)=>defenseChain(p,computeFor(t),t,all);

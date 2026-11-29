@@ -1,7 +1,8 @@
-Full check: current v0.7.158.0 against HEAD (8c3d322)
+Full check: current v0.7.159.0 against HEAD (3656e66)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: identical (478 entries)
-Rules: 2375 / 2375 pass
+Tables: 1 differences (478 entries)
+  ABIL Sticky Goop: differs
+Rules: 2384 / 2384 pass
 Files: 71 / 71 pass
-PASSED in 231 s
+FAILED in 263 s

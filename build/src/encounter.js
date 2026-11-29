@@ -115,7 +115,7 @@ function defenseChain(p, tC, tst, all) {
           .join("|")
       )
       .filter(Boolean);
-  if (p.undodge || bindsWithArms(tst, p))
+  if (p.undodge || bindsWithArms(tst, p) || (p.part === "Hair Tendrils" && tendrilsBound(tst)))
     chain = chain
       .map(g =>
         g

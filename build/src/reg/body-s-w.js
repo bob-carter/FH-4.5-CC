@@ -659,8 +659,33 @@ REG("Swift Form", {
   rules: { swiftForm: 1 }
 });
 REG("Tangled", {
-  // a bound Hair only disables that tendril: Evasion stays
-  rules: { tangledHair: 1 }
+  order: 5,
+  // a bound Hair only disables that tendril: Evasion stays (a roll aimed at a Bound Hair Tendril can't be Evaded: defenseChain)
+  rules: { tangledHair: 1 },
+  orders: { damaged: 30 },
+  // Only the Hair Tendrils can be Bound: a Grapple on the Bound "Hair Tendrils" binds one more of them (st.tendrilB, −1 AP each:
+  // the AP formula's TENDB), up to the Tendrils their Hair Mana gives (One per 250)
+  bindBlock(st, o, p) {
+    if (p.part === "Hair") return "Tangled: only the Hair Tendrils can be Bound";
+    if (p.part !== "Hair Tendrils") return;
+    if (p._tend) return p._tend; // asked again for the same roll (incAccept checks, then reads the text)
+    if (!st.bound["Hair Tendrils"]) {
+      delete st.tendrilB;
+      return;
+    }
+    const n = fl((st.cur.hair | 0) / 250),
+      b = tendrilsBound(st);
+    if (b >= n) return "every Hair Tendril is already Bound (" + b + ")";
+    st.tendrilB = b + 1;
+    return (p._tend = "another Hair Tendril Bound (" + st.tendrilB + " of " + n + ", −1 AP each)");
+  },
+  // Tangled Hair can be Targeted with Attacks: its Mana is Reduced by Double the Damage inflicted on it
+  damaged(st, o, r, p, part) {
+    if (part !== "Hair Tendrils" || !(r.d > 0) || (p.type !== "ATT" && p.type !== "SPELL")) return r;
+    const was = st.cur.hair | 0;
+    st.cur.hair = Math.max(0, was - 2 * r.d);
+    return { d: 0, txt: r.txt + "Tangled Hair: Mana −" + (was - st.cur.hair) + " (Double the " + r.d + " Damage) · " };
+  }
 });
 REG("Tentacle Abomination", {
   order: 0, // explicit since v0.7.41.0: the default it always ran at

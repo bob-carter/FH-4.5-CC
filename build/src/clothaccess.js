@@ -296,6 +296,11 @@ function aimItemName(t) {
   const x = t && ST.roll.vsItem && itemAimList(t).find(y => y.id === ST.roll.vsItem);
   return x ? x.label.replace(/ \(\d+\/\d+ OD\).*$/, "").replace(/ · .*$/, "") : "";
 }
+// a record's own modifier to Attacks Targeting the item (aimPen: Extra Storage's size)
+const aimPenOf = (t, o) => {
+  const R = REGS[BYKEY[o.key].n];
+  return R && typeof R.aimPen === "function" ? R.aimPen(t, o) | 0 : 0;
+};
 function itemAimList(t) {
   const G = pileOwn(t);
   const L = (t.items || [])
@@ -315,9 +320,9 @@ function itemAimList(t) {
         // Dropped: no roll needed (no penalty); Equipped: the Same Penalty As The Body Part It Is Equipped To; Unequipped: −20
         pen: dr
           ? 0
-          : o.eq && o.slot && computeFor(t).parts.some(p => p.n === o.slot)
-            ? +(computeFor(t).parts.find(p => p.n === o.slot).pen || 0)
-            : ITEM_AIM_PEN,
+          : (o.eq && o.slot && computeFor(t).parts.some(p => p.n === o.slot)
+              ? +(computeFor(t).parts.find(p => p.n === o.slot).pen || 0)
+              : ITEM_AIM_PEN) + aimPenOf(t, o),
         dropped: dr,
         unique: !!o.unique && !!o.eq
       };

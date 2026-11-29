@@ -862,6 +862,8 @@ function itemProps(e, o) {
 // Hair can be Grappled / Bound when the character has Hair (any Hair Characteristic except Bald); Prehensile Hair can also act
 const hasHair = st =>
   st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === "Hair" && BYKEY[o.key].n !== "Bald");
+// Tangled: how many Hair Tendrils are Bound (st.tendrilB counts the Grapples on the Bound "Hair Tendrils" part)
+const tendrilsBound = st => ((st.bound || {})["Hair Tendrils"] ? Math.max(1, st.tendrilB | 0) : 0);
 const hairActs = st => ["Prehensile Ponytail", "Prehensile Twintail", "Tangled"].some(n => hasName(st, n));
 // AP that only one body part can spend; lost(st, matching parts, hpOf) returns why it is unavailable ("" = usable)
 const apPartLost = (st, P, hpOf, need) => {
@@ -1596,6 +1598,7 @@ function compute(st) {
     PP: PP,
     PPT: pptier(PP),
     HAIRCUR: st.cur.hair | 0,
+    TENDB: tendrilsBound(st),
     CDLOST: Math.max(0, cdMaxTotal - cdCurTotal),
     EXPOSED: exposedInfo.idolExposed,
     COVERED: exposedInfo.idolCovered,

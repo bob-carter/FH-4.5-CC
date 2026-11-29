@@ -734,6 +734,13 @@ REG("Nurse", {
       const t = tabOf(i.t) || ST,
         n = Math.min(+i.n || 0, trkGet(ST, "mj"));
       if (n < 1) return false;
+      {
+        const g = wornRule(t, "noConsumables");
+        if (g) {
+          note(tabName(t) + " can't drink Milk through the " + g + " (a Funnel Gag lets them).");
+          return false;
+        }
+      }
       if (!isAlly(t, ST) && t !== ST) {
         note("Feeding an opponent needs an Attack or Lewd Roll: roll it, then use Nurse when it lands.");
       }

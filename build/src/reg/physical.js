@@ -166,7 +166,8 @@ REG("Aphrodisiac Fluid", {
           p.total +
           "+"
       });
-      if (p.zone === "O")
+      const gag = p.zone === "O" && wornRule(ST, "noConsumables");
+      if (p.zone === "O" && !gag)
         addEffect(ST, {
           name: "Aphrodisiac Fluid (Oral)",
           src: p.from,
@@ -175,7 +176,11 @@ REG("Aphrodisiac Fluid", {
           note: "Lewd / Violate force Oral Sensitivity Rolls this battle"
         });
       const w = specialOnHit(ST, "Weakness", "Aphrodisiac Fluid", p); // Base Mechanics: Weakness (ruling 2026-11-27)
-      return "Aphrodisiac Fluid absorbed" + (p.zone === "O" ? " (Oral)" : "") + (w ? " · " + w : "");
+      return (
+        "Aphrodisiac Fluid absorbed" +
+        (p.zone === "O" ? (gag ? " (not Orally: the " + gag + " blocks it)" : " (Oral)") : "") +
+        (w ? " · " + w : "")
+      );
     }
   }
 });
@@ -2800,13 +2805,322 @@ REG("Sticky Fingers", {
     }
   }
 });
+// Sticky Goop: the ability spends HP (a Minimum of 1) to create a Sticky Rope, Clingy Glob or Gooey Trap: a Something of Note
+// (o.goop = {k, by, made: the turn}) whose OD is the HP spent, Automatically Equipped. Each is used with a Grapple Roll (goopUse):
+// the Rope and the Glob reach Far and Distant Opponents on the Same Turn they were created (Near after that); the Trap is Dropped at
+// the user's Position. Those who possess Sticky Goop are Immune to all its Effects (goopImmune). Left as rule text: aiming the Rope
+// or the Glob at Items, the stickiness of a goop Item someone else Equips
+const GOOP = { rope: "Sticky Rope", glob: "Clingy Glob", trap: "Gooey Trap" };
+const GOOP_LIMB = /Arm|Leg|Tail|Tentacle|Wing|Snake Body/;
+const goopImmune = t => !!t && hasName(t, "Sticky Goop");
+// the Gooey Trap on st's Position (not theirs, not if they are Immune)
+const gooeyAt = st => {
+  const g = groupOf(st);
+  return (
+    (!!g &&
+      !goopImmune(st) &&
+      (ENC.traps || []).find(tr => tr.gooey && tr.group === g.id && tr.owner !== TAB_ID(st))) ||
+    null
+  );
+};
+const goopRopeOf = A => (A.items || []).find(o => o.goop && o.goop.k === "rope" && o.goop.on && !o.dropped);
+function goopUI(st, o, i) {
+  const G = o.goop,
+    T = G.on && tabOf(G.on);
+  if (G.k === "trap")
+    return `<span class="tiny muted">Drop it at your Position (Grapple Roll: the Trap's Strength)</span>`;
+  if (G.k === "rope" && T)
+    return `<span class="tiny muted">stuck to ${esc(tabName(T))} (${esc(rangeBetween(st, T))}): Use to pull them (Distant to Far 1 AP, Far to Near 2 AP)</span>`;
+  const far = G.made === st.cur.turn,
+    L = TABS.filter(t => foeOf(t, st) && (far || rangeBetween(st, t) === "Near"));
+  if (!L.length)
+    return `<span class="tiny muted">no Opponent in reach${far ? "" : " (Near only after the turn it was made)"}</span>`;
+  const to = L.some(t => TAB_ID(t) === o.to) ? o.to : TAB_ID(L[0]),
+    t = tabOf(to);
+  let h = `<label class="inline">At ${sel(
+    `items.${i}.to`,
+    L.map(x => [TAB_ID(x), tabName(x) + " (" + rangeBetween(st, x) + ")"]),
+    to,
+    'style="width:auto"'
+  )}</label>`;
+  if (G.k === "glob") {
+    const P = computeFor(t)
+      .parts.filter(p => GOOP_LIMB.test(p.n) && !t.bound[p.n])
+      .map(p => p.n);
+    h += P.length
+      ? `<label class="inline">on ${sel(
+          `items.${i}.limb`,
+          P.map(n => [n, n]),
+          P.includes(o.limb) ? o.limb : P[0],
+          'style="width:auto"'
+        )}</label>`
+      : `<span class="tiny muted">no free Limb</span>`;
+  }
+  return h;
+}
+// the AP: a Grapple 1; pulling with the Rope Distant to Far 1, Far to Near 2
+function goopCost(o) {
+  const T = o.goop.k === "rope" && o.goop.on && tabOf(o.goop.on);
+  return { AP: T && rangeBetween(ST, T) === "Far" ? 2 : 1 };
+}
+function goopUse(st, o) {
+  const G = o.goop;
+  if (G.k === "rope" && G.on) return goopPull(st, o);
+  if (G.k === "trap") {
+    const g = groupOf(st);
+    if (!g) return "no Position to Drop it at";
+    if ((ENC.traps || []).some(tr => tr.gooey && tr.group === g.id))
+      return "a Gooey Trap is already at this Position: Adding Multiple Traps at the Same Position will do Nothing";
+    const r = rollTotal(st, "GRA");
+    placeTrap("Gooey Trap", { gooey: 1, str: r.total, od: o.od, keep: 1 });
+    G.gone = 1;
+    return "Gooey Trap Dropped at " + groupLabel(g) + " (Strength " + r.total + ", Grapple Roll)";
+  }
+  const t = o.to && tabOf(o.to);
+  if (!t || t === st || !foeOf(t, st)) {
+    note("Pick who to throw it at.");
+    return false;
+  }
+  const rg = rangeBetween(st, t);
+  if (rg !== "Near" && G.made !== st.cur.turn) {
+    note("Far or Distant only on the Same Turn it was created.");
+    return false;
+  }
+  let part = "Main Body";
+  if (G.k === "glob") {
+    part = o.limb && computeFor(t).parts.some(p => p.n === o.limb) ? o.limb : "";
+    if (!part || t.bound[part]) {
+      note("Pick a free Limb.");
+      return false;
+    }
+  }
+  if (G.k === "rope" && goopRopeOf(st)) return "Only One Sticky Rope at a time";
+  const r = rollTotal(st, "GRA");
+  pushIncoming(t, st, {
+    type: "GRA",
+    label: GOOP[G.k] + " (Sticky Goop)",
+    total: r.total,
+    bstr: r.total,
+    part,
+    landBy: "Sticky Goop",
+    goop: { k: G.k, id: o.id }
+  });
+  if (G.k === "glob") {
+    G.thrown = 1;
+    o.eq = false;
+  } else G.out = TAB_ID(t);
+  return GOOP[G.k] + " at " + tabName(t) + " (" + rg + "): Grapple Roll " + r.total;
+}
+// pulling the Rope's Target one range closer: Knock Down unless Immune, never a Lead Weight character; a Target whose BPD is
+// Equal or Greater chooses to be pulled or to pull the user instead for 1 AP (t.pullBack, pullChoice)
+function goopPull(st, o) {
+  const t = tabOf(o.goop.on);
+  if (!t) {
+    delete o.goop.on;
+    return "the Rope's Target is gone";
+  }
+  const rg = rangeBetween(st, t);
+  if (rg === "Near") return tabName(t) + " is already Near";
+  if (hasName(t, "Lead Weight")) return tabName(t) + " (Lead Weight) can't be pulled";
+  if (!hasName(st, "Lead Weight") && (computeFor(t).stats.BPD | 0) >= (computeFor(st).stats.BPD | 0)) {
+    t.pullBack = { by: TAB_ID(st), n: "Sticky Rope", from: rg };
+    return (
+      tabName(t) + "'s BPD is Equal or Greater: they choose to be pulled or to pull " + tabName(st) + " instead (1 AP)"
+    );
+  }
+  return rg === "Distant" ? goopPullFar(st, t) : lassoPull(st, t);
+}
+// Distant to Far: t leaves for a Position Far from by's, Knock Down unless Immune
+function goopPullFar(by, t) {
+  const g = groupOf(by),
+    n = splitOff(t);
+  if (g && n) ENC.rel[relKey(n.id, g.id)] = "Far";
+  encNormalize();
+  let kd = "";
+  if (!immuneTo(t, "Knock Down") && !t.status.some(s => s.name === "Knock Down")) {
+    t.status.push({ name: "Knock Down", turns: (STATUS["Knock Down"] || {}).turns ?? null });
+    statusHook(t, "Knock Down");
+    kd = ", Knock Down";
+  }
+  return tabName(t) + " pulled Far" + kd;
+}
+// the Target removes the Rope: an Escape Roll against the Original Grapple Roll, Once per Turn, Removes All Ropes (Dropped at
+// their Position)
+function goopRopeEscape(st) {
+  const L = st.goopRope || [];
+  if (!L.length) return "";
+  if (st.cur.ropeEsc === st.cur.turn) return "Once per Turn";
+  st.cur.ropeEsc = st.cur.turn;
+  const r = rollTotal(st, "ESC").total,
+    need = Math.max(...L.map(x => x.str | 0));
+  if (r < need) return "Escape " + r + " vs " + need + ": the Sticky Rope holds";
+  L.forEach(x => {
+    const A = tabOf(x.by),
+      o = A && (A.items || []).find(y => y.id === x.id);
+    if (!o) return;
+    delete o.goop.on;
+    delete o.goop.out;
+    A.items.splice(A.items.indexOf(o), 1);
+    o.eq = false;
+    const g = groupOf(st);
+    if (g) pileOf(g.id).push({ o, owner: TAB_ID(A) });
+  });
+  delete st.goopRope;
+  return "Escape " + r + " vs " + need + ": every Sticky Rope Removed and Dropped";
+}
+function goopRopePrompt(st) {
+  if (!(st.goopRope || []).length || (st.prompts || []).some(q => q.goopRope)) return;
+  (st.prompts = st.prompts || []).push({
+    id: uid(),
+    goopRope: 1,
+    title: "Sticky Rope",
+    text:
+      "A Sticky Rope is stuck to you. An Escape Roll against the Original Grapple Roll (" +
+      Math.max(...st.goopRope.map(x => x.str | 0)) +
+      ") Removes All Ropes, Once per Turn.",
+    btns: [
+      { label: "Roll Escape", fn: "goopRopeEsc", cls: "primary" },
+      { label: "Not now", fn: "none" }
+    ]
+  });
+}
 REG("Sticky Goop", {
+  order: 5,
   ability: {
-    use: () => {
-      ["Sticky Rope", "Clingy Glob", "Gooey Trap"].forEach(n =>
-        giveItem(ST, "Something of Note", n + " (Sticky Goop, Grapple only)", { eq: false })
+    ui: () =>
+      sel("", Object.entries(GOOP), "rope", 'class="abil-in" data-in="k" style="width:auto"') +
+      numIn("HP (= its OD)", 1),
+    use: i => {
+      const k = GOOP[i.k] ? i.k : "rope",
+        n = +i.n | 0,
+        hp = computeFor(ST).hpOf("Main Body");
+      if (n < 1) {
+        note("A Minimum Cost of 1 HP is needed to create a Sticky Goop Item.");
+        return false;
+      }
+      if (n >= hp) {
+        note("Not enough HP (Main Body " + hp + ").");
+        return false;
+      }
+      ST.hp["Main Body"] = hp - n;
+      giveItem(ST, "Something of Note", GOOP[k] + " (Sticky Goop)", { eq: true });
+      const o = ST.items[ST.items.length - 1];
+      o.goop = { k, by: TAB_ID(ST), made: ST.cur.turn };
+      o.od = o.odMax = n;
+      if (k !== "rope") o.wSet = k === "glob" ? "Medium" : "Heavy";
+      const h = heldAssign(ST, o);
+      if (h) o.eq = false;
+      return (
+        GOOP[k] + " created: " + n + " HP spent, OD " + n + "/" + n + (h ? " (carried: " + h + ")" : " (Equipped)")
       );
-      return "Sticky Rope, Clingy Glob and Gooey Trap created";
+    }
+  },
+  // the Grapple Roll landed (ST = the Target): the Rope sticks to them (st.goopRope; the user's copy knows who: o.goop.on); the
+  // Glob restrains the Limb (it moves onto them, its Weight theirs, Equipped to that Limb: Two Successful Escape Rolls against the
+  // Original Grapple Roll to remove it, or Destroy it)
+  spellLand(p, A) {
+    const G = p.goop || {},
+      o = A && (A.items || []).find(x => x.id === G.id);
+    if (!o) return "the " + (GOOP[G.k] || "Sticky Goop") + " is gone";
+    if (goopImmune(ST)) {
+      if (G.k === "glob") A.items.splice(A.items.indexOf(o), 1);
+      else delete o.goop.out;
+      return tabName(ST) + " possesses Sticky Goop: Immune to all its Effects";
+    }
+    if (G.k === "rope") {
+      o.goop.on = TAB_ID(ST);
+      delete o.goop.out;
+      (ST.goopRope = ST.goopRope || []).push({ by: TAB_ID(A), id: o.id, str: p.total | 0 });
+      goopRopePrompt(ST);
+      return (
+        "Sticky Rope stuck to " +
+        tabName(ST) +
+        ": it can be Targeted without a Roll; Escape Roll " +
+        (p.total | 0) +
+        "+ to Remove it"
+      );
+    }
+    const l = p.part;
+    if (!GOOP_LIMB.test(l || "") || ST.bound[l]) return "Clingy Glob: the " + l + " can't be restrained";
+    A.items.splice(A.items.indexOf(o), 1);
+    o.eq = true;
+    o.slot = l;
+    o.goop = { k: "glob", by: TAB_ID(A), stuck: l };
+    ST.items.push(o);
+    ST.bound[l] = true;
+    (ST.boundStr = ST.boundStr || {})[l] = p.total | 0;
+    (ST.boundBy = ST.boundBy || {})[l] = {
+      by: "",
+      name: "Clingy Glob (" + p.from + ")",
+      with: "Clingy Glob",
+      glob: o.id,
+      need: 2
+    };
+    return (
+      "Clingy Glob stuck to the " +
+      l +
+      " (Two Successful Escape Rolls of " +
+      (p.total | 0) +
+      "+ or Destroy it; no New Items Equipped there)"
+    );
+  },
+  always: {
+    // the Rope stuck to them can be Targeted without any need to Roll
+    itemTargets(st) {
+      return (st.goopRope || []).map(x => {
+        const A = tabOf(x.by),
+          o = A && (A.items || []).find(y => y.id === x.id);
+        return {
+          id: "goopr:" + x.id,
+          label:
+            "Sticky Rope (" +
+            tabName(A || st) +
+            ")" +
+            (o ? " (" + o.od + "/" + o.odMax + " OD)" : "") +
+            " · stuck to them",
+          pen: 0,
+          dropped: true
+        };
+      });
+    },
+    itemTargetHit(st, p) {
+      const k = (p.item || {}).id || "";
+      if (!/^goopr:/.test(k)) return;
+      const id = k.slice(6),
+        x = (st.goopRope || []).find(y => y.id === id),
+        A = x && tabOf(x.by),
+        o = A && (A.items || []).find(y => y.id === id);
+      if (!o) return "the Sticky Rope is no longer there";
+      if (p.type !== "ATT" && p.type !== "SPELL") return "Sticky Rope: no effect";
+      const d = fl((p.dmg | 0) * (p.imbue || []).reduce((m, n) => m * ((IMBUE[n] && IMBUE[n].itemX) || 1), 1));
+      o.od = Math.max(0, (o.od | 0) - d);
+      if (o.od > 0) return "Sticky Rope −" + d + " OD (" + o.od + "/" + o.odMax + ")";
+      st.goopRope = st.goopRope.filter(y => y !== x);
+      A.items.splice(A.items.indexOf(o), 1);
+      return "Sticky Rope −" + d + " OD: Destroyed";
+    },
+    // the Gooey Trap: Every Turn on its Position, an Escape Roll against its Strength at the Beginning of the Turn; failed, no
+    // changing Positions (without Spells) and no Evasion Rolls until the next one
+    turnStart(st, notes) {
+      goopRopePrompt(st);
+      const e = fxNamed(st, "Gooey Trap");
+      if (e) removeEffect(st, e.id);
+      const tr = gooeyAt(st),
+        O = tr && tabOf(tr.owner);
+      if (!tr || !O || isAlly(O, st)) return;
+      const r = rollTotal(st, "ESC").total;
+      if (r >= (tr.str | 0)) {
+        notes.push("Gooey Trap: Escape " + r + " vs " + tr.str + ": not stalled");
+        return;
+      }
+      addEffect(st, {
+        name: "Gooey Trap",
+        src: tr.ownerName,
+        dis: ["EVA"],
+        flags: { noMove: 1, battleOnly: 1 },
+        note: "Stuck in the Gooey Trap: no changing Positions (without Spells) or Evasion Rolls this turn"
+      });
+      notes.push("Gooey Trap: Escape " + r + " vs " + tr.str + ": stuck (no moving, no Evasion this turn)");
     }
   }
 });

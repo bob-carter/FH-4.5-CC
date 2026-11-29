@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.158.0",
+  "version": "0.7.159.0",
   "changelog": [
+    {
+      "v": "0.7.159.0",
+      "date": "2026-11-29",
+      "notes": [
+        "Partial build-out 20 (Phase 3F, F1 part 2: Sticky Goop, Extra Storage, the Funnel Gag, Tangled Hair, Layering)",
+        "Sticky Goop: spend HP (at least 1) to create a Sticky Rope, Clingy Glob or Gooey Trap with that much OD; those who possess Sticky Goop are Immune to it. The Rope and the Glob reach Far and Distant Opponents on the turn they were made.",
+        "Sticky Rope: pull its Target closer (Distant to Far 1 AP, Far to Near 2 AP) with Knock Down, never a Lead Weight character; a Target with Equal or Greater BPD can pull you instead. It can be Targeted without a Roll; an Escape Roll against the Grapple Roll removes every Rope, Once per Turn.",
+        "Clingy Glob: restrains a Limb and adds its Weight; Two Successful Escape Rolls or Destroying it frees the Limb. Gooey Trap: an Escape Roll against its Strength at the start of every turn on its Position, or no moving and no Evasion; Dropped Items there cost Double AP to pick up; one Trap per Position.",
+        "Extra Storage: the Attack modifier against each size (Pouch −10, Satchel 0, Purse +10, Backpack +20). Funnel Gag: Semen (an Outside Ejaculation into the Funnel), Milk Jugs and Aphrodisiac Fluid go in orally; gags that block Consumables stop Milk and the Fluid's Oral effect.",
+        "Tangled: −1 AP per Bound Hair Tendril (only the Tendrils can be Bound, a roll at a Bound one can't be Evaded); Attacks on the Tendrils drain Double the Damage in Hair Mana; Severed destroys a Tendril (−250 Mana). Layering: a Limb stays Bound until every layered Restraint on it is escaped."
+      ]
+    },
     {
       "v": "0.7.158.0",
       "date": "2026-11-29",

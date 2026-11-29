@@ -39871,5 +39871,107 @@
    "b": "Items",
    "q": "Provides extra protection to Dressings and prevents them from being Removed or Targeted by Opponents. Allows the Effects of Compression Wraps and Rolled Gauzes to last through Short Rests."
   }
+ ],
+ "pbF2.goopMake": [
+  {
+   "b": "Physical",
+   "q": "Those who possess Sticky Goop are Immune to all its Effects."
+  },
+  {
+   "b": "Physical",
+   "q": "All Sticky Goop Items have OD. How much OD they have is Directly Equivalent to the Amount of HP the Character is willing to spend. A Minimum Cost of 1 HP is needed to create a Sticky Goop Item."
+  }
+ ],
+ "pbF2.rope": [
+  {
+   "b": "Physical",
+   "q": "- Distant to Far: 1 AP"
+  },
+  {
+   "b": "Physical",
+   "q": "- Far to Near: 2 AP"
+  },
+  {
+   "b": "Physical",
+   "q": "Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. Target can pull them instead for 1 AP if their BPD is Equal or Greater then theirs."
+  }
+ ],
+ "pbF2.ropeEscape": [
+  {
+   "b": "Physical",
+   "q": "Opponents can Remove the Rope off them by making a Successful Escape Roll against the Original Grapple Roll. This Roll can be done Once per Turn to Remove All Ropes attached to them, Dropping them. If the Rope is Dropped, but was Successfully stuck to a Character or Item and hasn’t been Removed, it will always remain Near whatever it was attached to and can be Equipped again."
+  }
+ ],
+ "pbF2.glob": [
+  {
+   "b": "Physical",
+   "q": "Weight: Medium | Held"
+  }
+ ],
+ "pbF2.trap": [
+  {
+   "b": "Physical",
+   "q": "Weight: Heavy | Held"
+  },
+  {
+   "b": "Physical",
+   "q": "A Character can Drop this web of stickiness to stall anyone unfortunate enough to step into it. This Trap will be Triggered Every Turn the Opponent is on the Same Position as the Trap. Any Dropped Items on the Same Position as the Trap will be sticky and require Double AP to pick up."
+  },
+  {
+   "b": "Physical",
+   "q": "Any Trap placed will be given its own Position to keep track of it. Adding Multiple Traps at the Same Position will do Nothing."
+  },
+  {
+   "b": "Physical",
+   "q": "The Strength of the Trap is Determined by their Grapple Roll when Dropping it. While the Opponent is inside the Trap, they will need to make an Escape Roll against the Strength of the Trap at the Beginning of Every Turn. Failing this Roll will Disable their ability to change Positions without Spells or make Evasion Rolls."
+  }
+ ],
+ "pbF2.storage": [
+  {
+   "b": "Items",
+   "q": "OD: 5/5 | Max Weight Limit: 4 | -10 Attack When Targeted"
+  },
+  {
+   "b": "Items",
+   "q": "OD: 10/10 | Max Weight Limit: 8 | No Attack Penalty When Targeted"
+  },
+  {
+   "b": "Items",
+   "q": "OD: 20/20 | Max Weight Limit: 16 | +10 Attack When Targeted"
+  },
+  {
+   "b": "Items",
+   "q": "OD: 40/40 | Max Weight Limit: 32 | +20 Attack When Targeted"
+  }
+ ],
+ "pbF2.funnel": [
+  {
+   "b": "Items",
+   "q": "Gulp it down. This interesting Gag has a Funnel attached to the mouthpiece to make the Wearer swallow whatever liquid is poured down their throat. Oral Struggle Rolls are Disabled against being force fed Liquid Consumables and Concoctions.They can also intake Semen, Milk, and Aphrodisiac Fluid orally thanks to the Funnel."
+  }
+ ],
+ "pbF2.tangled": [
+  {
+   "b": "Body",
+   "q": "Tangled Hair can be Targeted with Attacks. Its Mana will be Reduced Equivalent to Double the Damage inflicted on it."
+  },
+  {
+   "b": "Body",
+   "q": "Only the Hair Tendrils can be Bound. -1 Additional AP per Bound Hail Tendril. When Bound, only the Bound Hair Tendril will have its Evasion Disabled."
+  },
+  {
+   "b": "Body",
+   "q": "Severed can instantly Destroy Any Hair Tendril, Reducing its Mana by 250."
+  },
+  {
+   "b": "Base",
+   "q": "Hair: Tangled | -1 For Each Hair Tendril."
+  }
+ ],
+ "pbF2.layer": [
+  {
+   "b": "Items",
+   "q": "For Restraint Pacification Equipment, they can be layered onto the Same Limb. All Escape Rolls for each Restraint Pacification Equipment must be Successful to Remove all of them from the Limb they are Binding. This does not require Simultaneous Successful Rolls. Once a Roll for a particular Restraint Pacification Equipment has Succeeded, they no longer have to make Rolls for it. The exact conditions for removal depends on what category the Equipment belongs to."
+  }
  ]
 }

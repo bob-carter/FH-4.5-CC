@@ -2080,6 +2080,13 @@ Object.assign(PROMPT_FN, {
     const [id, c] = String(a).split("|"),
       t = tabOf(id);
     if (t) log("Ejaculation Outside", ejacOutsideOn(ST, t, +c || 0));
+  },
+  goopRopeEsc() {
+    log("Sticky Rope: Escape", goopRopeEscape(ST) || "no Rope stuck to them");
+  },
+  ejacFunnel(a) {
+    const t = tabOf(a);
+    if (t) log("Ejaculation into the Funnel Gag", ejacFunnel(ST, t));
   }
 });
 Object.assign(PROMPT_FN, REACT_FN, {

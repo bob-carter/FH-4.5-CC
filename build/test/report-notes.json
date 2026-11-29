@@ -1506,11 +1506,6 @@
    "Violate Rolls against it and with the wearer's Head; Exotic / Cursed Dildo properties."
   ],
   [
-   "Funnel Gag",
-   "Blocks Oral Penetration and solid Consumables; no Oral Struggle Roll against being force fed Liquid Consumables and Concoctions.",
-   "Taking Semen, Milk and Aphrodisiac Fluid orally through the funnel."
-  ],
-  [
    "Payload Vibrator",
    "Remote / switched on like the other vibrators; counts its three injections on the wearer's Orgasms.",
    "The injected Semen's Balls Characteristic (applied by hand)."
@@ -1544,11 +1539,6 @@
    "Hat",
    "Tier modifiers and toggles; Tin Foil: immune to Pathokinesis and Telepathy.",
    "Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand)."
-  ],
-  [
-   "Extra Storage",
-   "Tier picks the size.",
-   "Stored Items' weight halved, their protection, and the size's Attack modifier when targeted."
   ],
   [
    "Unrefined Gemstone",
@@ -1707,8 +1697,8 @@
   ],
   [
    "Sticky Goop",
-   "Creating its Sticky Rope, Clingy Glob and Gooey Trap (as found items, Grapple only).",
-   "What each of them does (Sticky Rope, Clingy Glob, Gooey Trap), their OD from HP, and the owner being Immune to all its Effects."
+   "Creating the Sticky Rope, Clingy Glob and Gooey Trap for HP (their OD, a Minimum of 1), the owner Immune; the Rope (Far / Distant on the turn it was made, the pull and its AP, Knock Down, Lead Weight, the pull-back, Targeted without a Roll, the Escape), the Glob (a Limb restrained, its Weight, Two Escapes or Destroyed), the Trap (its Strength, the Escape each turn, no moving or Evasion, Double AP to pick up, one per Position).",
+   "Aiming the Sticky Rope or the Clingy Glob at Items (gooping them); a goop Item sticking to someone else who Equips it (an Escape Roll of 50+ to Unequip it)."
   ],
   [
    "Right To Bear Legs",
@@ -2044,11 +2034,6 @@
    "Taking Clothing",
    "Clothing presets with their groups' rules (Coat's covered-part immunities, Dresses' Genitalia penalty, Shorts' storage, Protective Gear, the Detachable pieces' 1 AP).",
    "Taking an Opponent's Clothing in battle, and so every group's Take limit (Coat, Shirts, Pants, Dresses, Robe …); Equipping Clothing with a Bound Limb isn't stopped."
-  ],
-  [
-   "Bound Non-Human parts",
-   "AP, Evasion and the actions each bound part loses; no Escape Roll for a Bound Prehensile Tail, Multi-Tailed Tail or Wondrous Wings.",
-   "Hair: Tangled: −1 AP for each Bound Hair Tendril."
   ],
   [
    "Elemental Status Effects",

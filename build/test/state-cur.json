@@ -1277,6 +1277,11 @@
    ],
    "note": "the turn Jump! was used with Dedicated Warrior: its Physical Offensive Roll is 0 AP"
   },
+  "ropeEsc": {
+   "lifetime": "saved",
+   "cleared": [],
+   "note": "Sticky Goop: the turn the Escape Roll against the Sticky Rope was made (Once per Turn)"
+  },
   "escTry": {
    "lifetime": "saved",
    "cleared": [],

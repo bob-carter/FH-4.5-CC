@@ -719,7 +719,7 @@ const physPartOk = (n, part) =>
     : n === "Broken"
       ? /Arm|Leg/.test(part)
       : n === "Severed"
-        ? /Tail|Tentacle|Tongue/.test(part)
+        ? /Tail|Tentacle|Tongue|Hair Tendril/.test(part)
         : n === "Knock Down"
           ? part === "Main Body"
           : true;
@@ -781,6 +781,18 @@ function physStatusLand(p) {
     ST.status.push({ name: "Bleed", turns: null, part, dmg: 2 });
     statusHook(ST, "Bleed");
     return " · Bleed on " + part + " (−2 HP at the end of their turn, doubling)";
+  }
+  // Tangled: Severed instantly Destroys a Hair Tendril, Reducing its Mana by 250
+  if (n === "Severed" && part === "Hair Tendrils") {
+    const was = ST.cur.hair | 0;
+    ST.cur.hair = Math.max(0, was - 250);
+    if (ST.bound["Hair Tendrils"] && (ST.tendrilB | 0) > 1) ST.tendrilB--;
+    else if (ST.bound["Hair Tendrils"]) {
+      ST.bound["Hair Tendrils"] = false;
+      if (ST.boundStr) delete ST.boundStr["Hair Tendrils"];
+      if (ST.boundBy) delete ST.boundBy["Hair Tendrils"];
+    }
+    return " · a Hair Tendril Severed: Hair Mana −" + (was - ST.cur.hair) + " (" + ST.cur.hair + ")";
   }
   if (n === "Severed") {
     ST.hp[part] = 0;

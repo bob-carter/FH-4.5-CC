@@ -2773,10 +2773,6 @@
    "s": "built",
    "where": "AP and actions while Bound: halved AP, Arms / Battle Dancer / Horny / Ponytail / Twintail / Tangled (engine.js)"
   },
-  "Base|Both Arms & Legs|Hair: Tangled | -1 For Each Hair Tendril.": {
-   "s": "gap",
-   "why": "Hair: Tangled: -1 AP for each Bound Hair Tendril (claim check v49)"
-  },
   "Base|AP|-10 for Each Arm Bound.": {
    "s": "built",
    "where": "Bound non-human parts: Multi-Armed, Multi-Legged, Multi-Headed, Horny, Tails, Tongue, Wings, Snake Body, Tentacles (engine.js)"
@@ -11095,22 +11091,6 @@
    "s": "built",
    "where": "entry Extra Storage (its data / registry record)"
   },
-  "Items|Pouch|OD: 5/5 | Max Weight Limit: 4 | -10 Attack When Targeted": {
-   "s": "gap",
-   "why": "Extra Storage: the size's Attack modifier when the Storage Item is targeted isn't applied (its OD and Max Weight are)"
-  },
-  "Items|Satchel|OD: 10/10 | Max Weight Limit: 8 | No Attack Penalty When Targeted": {
-   "s": "gap",
-   "why": "Extra Storage: the size's Attack modifier when the Storage Item is targeted isn't applied (its OD and Max Weight are)"
-  },
-  "Items|Purse|OD: 20/20 | Max Weight Limit: 16 | +10 Attack When Targeted": {
-   "s": "gap",
-   "why": "Extra Storage: the size's Attack modifier when the Storage Item is targeted isn't applied (its OD and Max Weight are)"
-  },
-  "Items|Backpack|OD: 40/40 | Max Weight Limit: 32 | +20 Attack When Targeted": {
-   "s": "gap",
-   "why": "Extra Storage: the size's Attack modifier when the Storage Item is targeted isn't applied (its OD and Max Weight are)"
-  },
   "Items|Tie|Passive | Overwear | Weight: Feathery | OD: 5/5": {
    "s": "built",
    "where": "Tie: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -15211,10 +15191,6 @@
    "s": "built",
    "where": "Funnel Gag: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Funnel Gag|Gulp it down. This interesting Gag has a Funnel attached to the mouthpiece to make the Wearer swallo": {
-   "s": "gap",
-   "why": "Funnel Gag: taking Semen, Milk and Aphrodisiac Fluid orally through the funnel (Oral Struggle Rolls Disabled against force fed Liquids is built: v0.7.152.0)"
-  },
   "Items|Funnel Gag|Prevents Oral Penetration and using Solid Consumables.": {
    "s": "built",
    "where": "entry Funnel Gag (its data / registry record)"
@@ -18466,10 +18442,6 @@
    "s": "built",
    "where": "Pacification Equipment: placed with a Grapple without Evasion Disabled; restraints come off on a successful Escape (actions.js peEscape; item.pe.offer, pile.pe)"
   },
-  "Items|Layering|For Restraint Pacification Equipment, they can be layered onto the Same Limb. All Escape Rolls for e": {
-   "s": "gap",
-   "why": "layered Restraints (every Escape needed; damage past one's OD carries to the next) aren't handled"
-  },
   "Items|Gags|Must Target the Head to Place. Only One Gag can be Placed on or Equipped to the Head at one time. Al": {
    "s": "built",
    "where": "Gags prevent the listed voice actions (reg/item.js)"
@@ -20041,18 +20013,6 @@
   "Body|Requires Rapunzel|Their Hair behaves as if it was sentient, slithering through the air with frightening speed and grac": {
    "s": "built",
    "where": "entry Tangled (its data / registry record)"
-  },
-  "Body|Requires Rapunzel|Tangled Hair can be Targeted with Attacks. Its Mana will be Reduced Equivalent to Double the Damage ": {
-   "s": "gap",
-   "why": "Tangled: a hit Hair Tendril doesn't lose Mana (double the damage), a bound tendril doesn't cost its AP, Severed doesn't destroy a tendril (−250 Mana) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Requires Rapunzel|Only the Hair Tendrils can be Bound. -1 Additional AP per Bound Hail Tendril. When Bound, only the B": {
-   "s": "gap",
-   "why": "Tangled: a hit Hair Tendril doesn't lose Mana (double the damage), a bound tendril doesn't cost its AP, Severed doesn't destroy a tendril (−250 Mana) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Requires Rapunzel|Severed can instantly Destroy Any Hair Tendril, Reducing its Mana by 250.": {
-   "s": "gap",
-   "why": "Tangled: a hit Hair Tendril doesn't lose Mana (double the damage), a bound tendril doesn't cost its AP, Severed doesn't destroy a tendril (−250 Mana) (Body read claim by claim, 2026-10-29)"
   },
   "Body|Requires Rapunzel|Incompatible with Blank Slate: Hair, Afro, Ponytail, and Twintail.": {
    "s": "built",
@@ -41930,57 +41890,13 @@
    "s": "built",
    "where": "entry Sticky Goop (its data / registry record)"
   },
-  "Physical|Active|Those who possess Sticky Goop are Immune to all its Effects.": {
-   "s": "gap",
-   "why": "Sticky Goop: its Sticky Rope, Clingy Glob and Gooey Trap are plain found items; their effects and the owner's immunity aren't built (the partial table)"
-  },
-  "Physical|Active|All Sticky Goop Items have OD. How much OD they have is Directly Equivalent to the Amount of HP the ": {
-   "s": "gap",
-   "why": "Sticky Goop: the Items' OD from the HP spent isn't built (claim check v33)"
-  },
   "Physical|Sticky Rope|Allows Character to Target Far or Distant both Characters and Items if used on the Same Turn it was ": {
    "s": "gap",
    "why": "Sticky Goop: Sticky Rope (Far / Distant Grapple, pulling for 1 / 2 AP, Knock Down, Escape against it) isn't built (claim check v33)"
   },
-  "Physical|Sticky Rope|- Distant to Far: 1 AP": {
-   "s": "gap",
-   "why": "Sticky Goop: Sticky Rope (Far / Distant Grapple, pulling for 1 / 2 AP, Knock Down, Escape against it) isn't built (claim check v33)"
-  },
-  "Physical|Sticky Rope|- Far to Near: 2 AP": {
-   "s": "gap",
-   "why": "Sticky Goop: Sticky Rope (Far / Distant Grapple, pulling for 1 / 2 AP, Knock Down, Escape against it) isn't built (claim check v33)"
-  },
-  "Physical|Sticky Rope|Opponents can Remove the Rope off them by making a Successful Escape Roll against the Original Grapp": {
-   "s": "gap",
-   "why": "Sticky Goop: Sticky Rope (Far / Distant Grapple, pulling for 1 / 2 AP, Knock Down, Escape against it) isn't built (claim check v33)"
-  },
-  "Physical|Sticky Rope|Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. ": {
-   "s": "gap",
-   "why": "Sticky Goop: Sticky Rope (Far / Distant Grapple, pulling for 1 / 2 AP, Knock Down, Escape against it) isn't built (claim check v33)"
-  },
-  "Physical|Clingy Glob|Weight: Medium | Held": {
-   "s": "gap",
-   "why": "Sticky Goop: Clingy Glob (Medium, Held; launched at any range, its Weight added to what it sticks to) isn't built (claim check v33)"
-  },
   "Physical|Clingy Glob|A ball of adhesive that can be launched at Near, Far, and Distant Opponents to restrain Limbs or Ite": {
    "s": "gap",
    "why": "Sticky Goop: Clingy Glob (Medium, Held; launched at any range, its Weight added to what it sticks to) isn't built (claim check v33)"
-  },
-  "Physical|Gooey Trap|Weight: Heavy | Held": {
-   "s": "gap",
-   "why": "Sticky Goop: Gooey Trap (Heavy, Held; a Trap Triggered every Turn, sticky Dropped Items, Escape against its Grapple Roll) isn't built (claim check v33)"
-  },
-  "Physical|Gooey Trap|A Character can Drop this web of stickiness to stall anyone unfortunate enough to step into it. This": {
-   "s": "gap",
-   "why": "Sticky Goop: Gooey Trap (Heavy, Held; a Trap Triggered every Turn, sticky Dropped Items, Escape against its Grapple Roll) isn't built (claim check v33)"
-  },
-  "Physical|Gooey Trap|Any Trap placed will be given its own Position to keep track of it. Adding Multiple Traps at the Sam": {
-   "s": "gap",
-   "why": "Sticky Goop: Gooey Trap (Heavy, Held; a Trap Triggered every Turn, sticky Dropped Items, Escape against its Grapple Roll) isn't built (claim check v33)"
-  },
-  "Physical|Gooey Trap|The Strength of the Trap is Determined by their Grapple Roll when Dropping it. While the Opponent is": {
-   "s": "gap",
-   "why": "Sticky Goop: Gooey Trap (Heavy, Held; a Trap Triggered every Turn, sticky Dropped Items, Escape against its Grapple Roll) isn't built (claim check v33)"
   },
   "Physical|Active|The Character can avoid making a Sensitivity Roll with a Successful Struggle Roll. In order for it t": {
    "s": "built",

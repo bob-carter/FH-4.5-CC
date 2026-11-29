@@ -297,6 +297,8 @@ function peBindParts(w, r, re) {
 }
 function peFreeParts(w, r) {
   (r.boundParts || []).forEach(p => {
+    // Layering: All Escape Rolls for each layered Restraint must be Successful to free the Limb
+    if ((w.peApplied || []).some(y => y !== r && !y.dis && (y.boundParts || []).includes(p))) return;
     delete w.bound[p];
     if (w.boundStr) delete w.boundStr[p];
   });
@@ -574,7 +576,7 @@ function pullChoice(st, back) {
   const pb = st.pullBack,
     A = pb && tabOf(pb.by);
   if (!pb) return "";
-  if (!A || rangeBetween(st, A) !== "Far") {
+  if (!A || rangeBetween(st, A) !== (pb.from || "Far")) {
     delete st.pullBack;
     commit();
     return "";
@@ -587,7 +589,8 @@ function pullChoice(st, back) {
     st.cur.ap -= 1;
   }
   delete st.pullBack;
-  const t = back ? lassoPull(st, A) : lassoPull(A, st);
+  const pull = pb.from === "Distant" ? goopPullFar : lassoPull, // Sticky Rope from Distant: to Far
+    t = back ? pull(st, A) : pull(A, st);
   (st.log = st.log || []).unshift({
     title: pb.n + (back ? ": pulled back" : ": pulled"),
     body: t + (back ? " (instead, −1 AP)" : ""),
@@ -600,8 +603,9 @@ function pullChoice(st, back) {
 function pullBackHTML() {
   const pb = ST.pullBack,
     A = pb && tabOf(pb.by);
-  if (!A || rangeBetween(ST, A) !== "Far") return "";
-  return `<div class="prompt"><b>${esc(tabName(A))}</b>'s <b>${esc(pb.n)}</b> caught you from Far away. Your BPD is Equal or Greater than theirs: be pulled Near, or pull them instead (1 AP).<div class="flex" style="margin-top:6px"><button class="sm primary" data-a="pullLet">Be pulled Near</button><button class="sm" data-a="pullBack">Pull ${esc(tabName(A))} instead (1 AP)</button></div></div>`;
+  if (!A || rangeBetween(ST, A) !== (pb.from || "Far")) return "";
+  const to = pb.from === "Distant" ? "Far" : "Near";
+  return `<div class="prompt"><b>${esc(tabName(A))}</b>'s <b>${esc(pb.n)}</b> caught you from ${pb.from === "Distant" ? "Distant" : "Far"} away. Your BPD is Equal or Greater than theirs: be pulled ${to}, or pull them instead (1 AP).<div class="flex" style="margin-top:6px"><button class="sm primary" data-a="pullLet">Be pulled ${to}</button><button class="sm" data-a="pullBack">Pull ${esc(tabName(A))} instead (1 AP)</button></div></div>`;
 }
 REG("Rope", {
   order: 5,

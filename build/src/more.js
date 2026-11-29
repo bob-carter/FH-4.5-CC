@@ -399,7 +399,7 @@ function armPairs(c) {
 }
 const isHeldItem = o => {
   const e = o && BYKEY[o.key];
-  return !!(e && itemProps(e, o).held) && !isAmmo(o);
+  return !!(e && itemProps(e, o).held) && !isAmmo(o) && !(o.goop && o.goop.stuck); // a Clingy Glob stuck to a Limb holds it, not the other way
 };
 // Special Ammo is Equipped to a Ranged Weapon, not held in a limb (Items, Special Ammo: "To use Ammo, it must be Equipped to a
 // Ranged Weapon"): o.load is that weapon's id; it is unloaded (unequipped) when the weapon is dropped or unequipped
