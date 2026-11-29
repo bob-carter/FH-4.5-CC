@@ -1616,11 +1616,6 @@
    "Doubling the Semen Mana Loss, the Impregnation Roll Bonus and the listed Balls Secondaries."
   ],
   [
-   "Gravity Well",
-   "Its targets can’t change their Position; they are Grounded (Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! Disabled, no Airborne).",
-   "Drawing everyone and the Dropped Items to the Spell’s Position."
-  ],
-  [
    "Singularity",
    "While the Gravity Well’s caster has it on, Trait Spells of Chronokinesis / Spatiokinesis cast as Neutral Spells or rolled are delayed by the caster’s distance from the Well (Near 6, Far 4, Distant 2 Turns).",
    "Chronokinesis / Spatiokinesis Spells used as an Ability or a Reaction (Stop, Border Crossing, Reverse, Teleportation’s dodge, Portal Creation, Reroute) aren’t delayed."
@@ -1749,11 +1744,6 @@
    "Refined Automatonic Pacification Equipment (R.A.P.E)",
    "Mana Battery (MM, MR 0, shutdown at 0 Mana), the Power Source halving, Stationary / Legs / Wheels, Object form's allowed rolls (Traits still usable), one Equipment per part, immunities incl. Equipping Items.",
    "Propulsion's automatic Levitation / Flight and its disabling on a hit (a button); an Integrated Equipment's function on a Creature's Body Part; an Object's no Ejaculation; others Equipping an Object and using its Traits."
-  ],
-  [
-   "Push & Pull",
-   "Pull a Character to the Caster’s Position (an Airborne one Grounded for 1 Turn); Push one Far from the Caster; an AOE cast moves Multiple Characters within a Group (a pushed Group stays together).",
-   "Pushing a Character Near another Character."
   ],
   [
    "Combo Craft",
@@ -1931,11 +1921,6 @@
    "Healslut raising it to ×20; Making themselves Roll for Sensitivity (only an Ally's Lewd or Violate triggers it)."
   ],
   [
-   "Defeated (Key Terms)",
-   "Defeat detected and read by other rules (Starry, Siphoning, corruption, take).",
-   "A Defeated character's Actions aren't disabled."
-  ],
-  [
    "Immoveable",
    "Evasion and Physical actions Disabled; no moving; Direct Damage nullified; Grounded (the flight / jump entries Disabled); Overwhelming Force overridden without being Cancelled.",
    "Its Requires line (Overwhelming Force / Target Must Have Lead Weight) isn’t checked."
@@ -2016,11 +2001,6 @@
    "Handicapped (Missing Arm / Leg) removing the part."
   ],
   [
-   "Enemy Territory rest roll",
-   "Results 1-4 and 8.",
-   "Results 5-7: two Limbs Bound, Enemies with Stealth, AP halved on the first turn."
-  ],
-  [
    "Vulnerable (Status Effect)",
    "The Status Effect and its sources; no defending against Lewd or Violate Rolls (Chastity Barrier is its own reaction).",
    "Anima and Level Drain inflicting it (Base Mechanics' list of sources)."
@@ -2071,11 +2051,6 @@
    "Several Body Parts of one Character (Dense, Whirlwind Dance with a Musical item) are still one roll."
   ],
   [
-   "Enemy required Traits",
-   "Enemy Trait limits by Category.",
-   "A Trait that requires other Traits Automatically granting them, free of the Trait Limit."
-  ],
-  [
    "Special Status Effects (sources)",
    "Max of 3 Turns; the Reactionary Roll in the bottom 20% (ruling 2026-11-27); Stunted from Fatigue and Breath Play, Vulnerable from Heartthrob and Pheromone Attraction, Heartache from Honeyed Words and Hypnagogic Tone, Weakness from Aphrodisiac Breath / Fluid.",
    "Level Drain’s four; Anima’s four (Google Doc 2026-11-27); D.R.A.I.N’s."
@@ -2099,11 +2074,6 @@
    "False Doll",
    "Decoys against Single-Target rolls (d(Dolls + 1)), moving freely while Threatened.",
    "Dolls as separate Characters (Position, Group Dynamics, shared AP); the AOE roll; not usable while Hidden."
-  ],
-  [
-   "Honeyed Words",
-   "The Curse Roll against Resistance, once a turn, Voice blocks; Airborne targets Grounded for 1 Turn; not usable on a Character incapable of Changing Position.",
-   "The forced move on their Next Turn (a note)."
   ],
   [
    "Severed",

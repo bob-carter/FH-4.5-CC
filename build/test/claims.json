@@ -276,10 +276,6 @@
    "s": "text",
    "why": "Key Terms: a definition used by other rules (tested with them)"
   },
-  "Base|Key Terms|Defeated | Character can no longer make Any Action.": {
-   "s": "gap",
-   "why": "Defeated: a Defeated character can still make Actions (Defeat is shown and read by other rules, but no Action is disabled) (claim check v37 sample)"
-  },
   "Base|Key Terms|Disabled | Character can no longer make a Specific Action.": {
    "s": "text",
    "why": "Key Terms: a definition used by other rules (tested with them)"
@@ -599,10 +595,6 @@
   "Base|Enemy Categories|Lord | Very Strong | 9": {
    "s": "built",
    "where": "engine.js ENEMY traits"
-  },
-  "Base|Enemy Categories|Picking a Trait that requires Additional Traits to use will Automatically grant the Enemy those Addi": {
-   "s": "gap",
-   "why": "Enemies picking a Trait that requires other Traits aren't granted those Traits automatically (free of their Trait Limit) (claim check v49)"
   },
   "Base|Enemy Default Stats|Lowly | Decided by GM | 20 | 1000 | 20 | 1": {
    "s": "built",
@@ -1736,18 +1728,6 @@
   "Base|Enemy Territory|4 | Immediately discovered. | Characters are forced into a Battle.": {
    "s": "built",
    "where": "rest danger levels: One-Off Threat, Hostile Surroundings, Enemy Territory rolls (actions.js restRoll)"
-  },
-  "Base|Enemy Territory|5 | Opportunist Enemies restrain Characters. | Characters start Battle with Two Limbs Bound.": {
-   "s": "gap",
-   "why": "Enemy Territory rest roll 5-7 are only logged: the two Bound limbs, the Enemies' Stealth and the halved first-turn AP aren't applied (claim check v46)"
-  },
-  "Base|Enemy Territory|6 | Sneaky Enemies blindside Characters. | Enemies start Battle with Stealth.": {
-   "s": "gap",
-   "why": "Enemy Territory rest roll 5-7 are only logged: the two Bound limbs, the Enemies' Stealth and the halved first-turn AP aren't applied (claim check v46)"
-  },
-  "Base|Enemy Territory|7 | Aggressive Enemies jump Characters before they can properly react. | AP for Characters is Halved": {
-   "s": "gap",
-   "why": "Enemy Territory rest roll 5-7 are only logged: the two Bound limbs, the Enemies' Stealth and the halved first-turn AP aren't applied (claim check v46)"
   },
   "Base|Enemy Territory|8 | Prepared Enemies use their knowledge on the Characters to get the upper hand. | Enemy Offensive,": {
    "s": "built",
@@ -35098,17 +35078,9 @@
    "s": "built",
    "where": "entry Push & Pull (its data / registry record)"
   },
-  "Magic|Push & Pull|Push can be used to Position a Character Near another Character. They must be Near the Character for": {
-   "s": "gap",
-   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
-  },
   "Magic|Push & Pull|Ex: #2": {
    "s": "flavour",
    "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
-  },
-  "Magic|Push & Pull|- 4. Caster uses Push on Character A and places them Near Character B.": {
-   "s": "gap",
-   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
   },
   "Magic|Push & Pull|- Group 1 #4": {
    "s": "gap",
@@ -36658,10 +36630,6 @@
    "s": "built",
    "where": "Gravity Well: meta line (requirements and costs read from it)"
   },
-  "Magic|Gravity Well|Forcibly draw in Everyone and All Dropped Items to the Same Position as the Position the Spell was C": {
-   "s": "gap",
-   "why": "Gravity Well: main effect missing: the Spell only stops its targets from moving (noMove); drawing Everyone and the Dropped Items to the Spell's Position is left to the player (claim check v4, 2026-11-24)"
-  },
   "Magic|Event Horizon|Active | Neutral Action | AP Cost: 1 | Requires Gravity Well | Increases Spell Tier Of Gravity Well ": {
    "s": "built",
    "where": "row check (rows.js): fixed"
@@ -37373,10 +37341,6 @@
   "Magic|Corruption Stage: Perverse Or Higher|Active | Curse Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn #2": {
    "s": "built",
    "where": "Honeyed Words: meta line (requirements and costs read from it)"
-  },
-  "Magic|Corruption Stage: Perverse Or Higher|Their Voice can be used to magically compel an Opponent to move Near them. The Opponent will need to": {
-   "s": "gap",
-   "why": "Honeyed Words: the forced move Near them on their Next Turn is a note (claim check v50)"
   },
   "Magic|Corruption Stage: Sinful Or Higher|Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn": {
    "s": "built",

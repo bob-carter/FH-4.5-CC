@@ -294,6 +294,10 @@ function moveHeld(st) {
 }
 // a costed move by st relative to target group tg
 async function moveTo(st, tg, to) {
+  if (defeatGate(st)) {
+    note(defeatGate(st) + ".");
+    return;
+  }
   if (st.cur.inBattle && neutralOff(st)) {
     note(tabName(st) + ": " + neutralOff(st) + ".");
     return;

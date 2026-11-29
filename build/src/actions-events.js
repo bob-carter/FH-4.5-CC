@@ -170,6 +170,10 @@ const ACT = {
       const L = bcBattleStart(ST);
       if (L.length) log("Blessings & Curses", L.join(" · "));
     }
+    {
+      const x = terrStart(ST);
+      if (x) log("Enemy Territory", x);
+    }
     log("Battle started", C.flags.startPP ? "Primal Desire: +" + C.flags.startPP + " PP" : "");
     gemLustPrompt("Battle start");
     commit();
@@ -1691,6 +1695,40 @@ function peMultiEscape(st, part) {
     if (need > 1) return { n: e.n, need };
   }
   return null;
+}
+// Enemy Territory results 5–7 on the Battle's start (st is one of ENC.terr.ids): 5 Two Limbs Bound (Strength 50: Arms first, then
+// Legs), 6 Stealth, 7 AP Halved (Rounded Down) on the First Turn
+function terrStart(st) {
+  const T = ENC.terr,
+    id = TAB_ID(st);
+  if (!T || !(T.ids || []).includes(id)) return "";
+  T.ids = T.ids.filter(x => x !== id);
+  if (!T.ids.length) delete ENC.terr;
+  if (T.r === 5) {
+    const L = computeFor(st)
+      .parts.filter(p => /Arm|Leg/.test(p.n) && !st.bound[p.n])
+      .sort((a, b) => /Arm/.test(b.n) - /Arm/.test(a.n))
+      .slice(0, 2)
+      .map(p => p.n);
+    L.forEach(p => {
+      st.bound[p] = true;
+      (st.boundStr = st.boundStr || {})[p] = 50;
+      (st.boundBy = st.boundBy || {})[p] = { by: "", name: "Opportunist Enemies" };
+    });
+    return "Opportunist Enemies: " + (L.length ? L.join(" and ") + " Bound (Strength 50)" : "no Limb to Bind");
+  }
+  if (T.r === 6) {
+    addEffect(st, {
+      name: "Stealth",
+      src: "Enemy Territory",
+      unique: 1,
+      flags: { stealth: 1, endOnAttack: 1, endOnHit: 1, freeMove: 1 },
+      note: "Opponents use d10 for Offensive and Evasion against them; ends when hit or after an Offensive Roll"
+    });
+    return "Sneaky Enemies: starts the Battle with Stealth";
+  }
+  st.cur.ap = fl((st.cur.ap | 0) / 2);
+  return "Aggressive Enemies: AP Halved on the First Turn (" + st.cur.ap + ")";
 }
 function escapeRoll(part) {
   const R = ST.roll;

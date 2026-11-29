@@ -587,6 +587,27 @@ REG("Gravity Shift", {
   }
 });
 REG("Gravity Well", {
+  order: 5,
+  spellCast(st, o, name) {
+    if (name !== "Gravity Well") return;
+    const g = groupOf(st);
+    if (!g) return;
+    const moved = TABS.filter(t => t !== st && groupOf(t) !== g && !magicImmune(t, name, false));
+    moved.forEach(t => placeIn(t, g.id));
+    let n = 0;
+    for (const id of Object.keys(ENC.piles || {}))
+      if (id !== g.id && ENC.piles[id].length) {
+        n += ENC.piles[id].length;
+        pileOf(g.id).push(...ENC.piles[id]);
+        ENC.piles[id] = [];
+      }
+    encNormalize();
+    log(
+      "Gravity Well",
+      (moved.length ? moved.map(tabName).join(", ") + " drawn in" : "no one to draw in") +
+        (n ? " · " + n + " Dropped Item" + (n > 1 ? "s" : "") + " drawn in" : "")
+    );
+  },
   // drags down All Airborne Characters and forcibly Grounds them (flags.ground: the flight / jump Traits Disabled, reg/tech.js)
   spellFx: () => ({
     flags: { noMove: 1, ground: 1 },
@@ -949,6 +970,7 @@ REG("Honeyed Words", {
         name: "Honeyed Words",
         src: p.from,
         turns: n,
+        flags: { hwBy: p.fromId },
         note:
           "Must move Near " +
           p.from +
@@ -969,6 +991,21 @@ REG("Honeyed Words", {
   },
   // Codependency: their Resistance Roll against it is halved
   always: {
+    // at the Beginning of their Turn: moved Near the caster (the move's AP spent), unless something stops them moving
+    turnStart(st, notes) {
+      const e = fxNamed(st, "Honeyed Words"),
+        A = e && e.flags && tabOf(e.flags.hwBy);
+      if (!A || rangeBetween(st, A) === "Near" || rangeBetween(st, A) === "Self") return;
+      const why = moveHeld(st).concat(noMoveFx(st) ? [noMoveFx(st).name] : []);
+      if (why.length) {
+        notes.push("Honeyed Words: can't move Near " + tabName(A) + " (" + why.join(", ") + ")");
+        return;
+      }
+      const c = MOVE_COST[rangeBetween(st, A) + ">Near"] || 1;
+      placeIn(st, groupOf(A).id);
+      st.cur.ap = Math.max(0, (st.cur.ap | 0) - c);
+      notes.push("Honeyed Words: moved Near " + tabName(A) + " (−" + c + " AP)");
+    },
     defendResult(st, win, p, k, c) {
       if (k !== "RES" || p.sr !== "Honeyed Words" || !c || !hasName(st, "Codependency")) return;
       const t = fl(c.total / 2);

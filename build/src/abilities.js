@@ -551,6 +551,10 @@ function abilitiesHTML() {
   return `<div class="card abilities abilwide" data-j="abil" style="margin-bottom:12px">${ab}${tg}</div>`;
 }
 function useAbility(n, inputs) {
+  if (defeatGate(ST)) {
+    note(defeatGate(ST) + ".");
+    return;
+  }
   const row = abilEntries().find(([e]) => e.n === n);
   if (!row) return;
   const [e, A] = row;

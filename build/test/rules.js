@@ -2818,6 +2818,40 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 21 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F2 part 1): Defeated, Enemy Territory 5–7, Enemy required Traits, Push Near another Character, Gravity Well's draw, Honeyed Words' move
+  { const tsCast=(A,n,o)=>{ let r=A.traits.find(x=>BYKEY[x.key].n===n); if(!r) r=h.give(A,n); A.cur.mm=9999; A.cur.ap=9; h.go(A); return h.roll(A,null,"TSPELL:"+r.id,o||{}); };
+    const away=(A,X,rg)=>{ const n=splitOff(X); ENC.rel[relKey(n.id,groupOf(A).id)]=rg; encNormalize(); };
+    rule("pbMv1.defeated","Defeated: Character can no longer make Any Action",()=>{
+      const [A,X]=pair(); h.go(X); const a=h.roll(X,A,"ATT").length; X.hp["Main Body"]=0; h.go(X);
+      const b=h.roll(X,A,"ATT").length, lg=(X.log||[])[0].title; h.give(X,"Stealth"); h.go(X); const n0=fxList(X).length; useAbility("Stealth",{});
+      return [[1,0,"✕ Defeated",true,0],[a,b,lg,!!defeatGate(X),fxList(X).length-n0]]; });
+    rule("pbMv1.terr","Enemy Territory: 5 Opportunist Enemies restrain Characters (Characters start Battle with Two Limbs Bound); 6 Sneaky Enemies blindside Characters (Enemies start Battle with Stealth); 7 Aggressive Enemies jump Characters (AP for Characters is Halved (Rounded Down) on their First Turn in Battle)",()=>{
+      const run=r=>{ fresh(); const A=h.mk("Hero","Heroine","Pussy"), X=h.mk("Foe","Enemy","Both"); h.near(A,X); h.go(A); const sv=window.__testRand; window.__testRand=()=>(r-0.5)/8; try{ PROMPT_FN.restRoll(8); } finally { window.__testRand=sv; }
+        [A,X].forEach(t=>{ h.go(t); ACT.startBattle(); }); return [Object.keys(A.bound).filter(p=>A.bound[p]).sort(),!!fxFlag(X,"stealth"),!!fxFlag(A,"stealth"),A.cur.ap,computeFor(A).stats.AP,!ENC.terr]; };
+      const a5=run(5), a6=run(6), a7=run(7);
+      return [[["Left Arm","Right Arm"],false,true,true,true],[a5[0],a5[1],a6[1],a7[3]===Math.floor(a7[4]/2),a5[5]&&a6[5]&&a7[5]]]; });
+    rule("pbMv1.enemyReq","Enemy Categories: Picking a Trait that requires Additional Traits to use will Automatically grant the Enemy those Additional Traits without cost to their Trait Limit",()=>{
+      const [A,X]=pair(); const o=h.give(X,"Toss!"); h.go(X); commit(); const g=X.traits.find(x=>BYKEY[x.key].n==="Shove!")||{};
+      const used=computeFor(X).tpUsed; X.traits=X.traits.filter(x=>x!==o); commit(); const gone=!X.traits.some(x=>BYKEY[x.key].n==="Shove!");
+      h.give(A,"Toss!"); h.go(A); commit();
+      return [[true,"Toss!",1,true,false],[!!g.free,g.reqBy,used,gone,A.traits.some(x=>BYKEY[x.key].n==="Shove!")]]; });
+    rule("pbMv1.pushNear","Push & Pull: Push can be used to Position a Character Near another Character; They must be Near the Character for this to be possible; This cannot be done with Pull",()=>{
+      const [A,X]=pair(); const B=h.mk("Other","Enemy","Both"); h.go(B); ACT.startBattle(); h.near(A,B); away(A,B,"Distant"); h.give(A,"Polemokinesis",{k:{0:1}});
+      tsCast(A,"Push & Pull",{vs:TAB_ID(X),ppNear:TAB_ID(B)}); const a=[rangeBetween(X,B),rangeBetween(A,X)];
+      const [C2,Y]=pair(); const D=h.mk("Third","Enemy","Both"); h.go(D); ACT.startBattle(); h.near(C2,D); away(C2,Y,"Far"); away(C2,D,"Distant");
+      tsCast(C2,"Push & Pull",{vs:TAB_ID(Y),ppNear:TAB_ID(D)}); const b=[rangeBetween(C2,Y),rangeBetween(Y,D)];
+      return [[["Near","Distant"],["Near","Distant"]],[a,b]]; });
+    rule("pbMv1.gravity","Gravity Well: Forcibly draw in Everyone and All Dropped Items to the Same Position as the Position the Spell was Cast on",()=>{
+      const [A,X]=pair(); const Y=h.mk("Far One","Enemy","Both"); h.go(Y); ACT.startBattle(); h.near(A,Y); away(A,X,"Far"); away(A,Y,"Distant");
+      const it={id:uid(),key:E.find(e=>e.n==="Rope"&&e.b==="Item").key,qty:1,eq:false}; pileOf(groupOf(X).id).push({o:it,owner:TAB_ID(X)});
+      tsCast(A,"Gravity Well",{});
+      return [["Near","Near",true],[rangeBetween(A,X),rangeBetween(A,Y),pileOf(groupOf(A).id).some(x=>x.o.id===it.id)]]; });
+    rule("pbMv1.honeyed","Honeyed Words: the Opponent is compelled to Change Position Near the user on their Next Turn",()=>{
+      const [A,X]=pair(); away(A,X,"Far"); addEffect(X,{name:"Honeyed Words",src:"Placer",turns:1,flags:{hwBy:TAB_ID(A)}}); X.cur.ap=5; h.go(X); const N=[]; regFire("turnStart",X,N); const r1=rangeBetween(A,X), ap1=X.cur.ap;
+      const [B,Y]=pair(); away(B,Y,"Far"); addEffect(Y,{name:"Honeyed Words",src:"Placer",turns:1,flags:{hwBy:TAB_ID(B)}}); Y.bound["Left Leg"]=true; h.go(Y); regFire("turnStart",Y,[]);
+      return [["Near",4,"Far"],[r1,ap1,rangeBetween(B,Y)]]; });
+  }
+
   // ---- partial build-out 20 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F1 part 2): Sticky Goop (Sticky Rope, Clingy Glob, Gooey Trap), Extra Storage's sizes, the Funnel Gag's fluids, Tangled Hair Tendrils, Layering's escapes
   { const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
     const dc=(t,p,all)=>defenseChain(p,computeFor(t),t,all);

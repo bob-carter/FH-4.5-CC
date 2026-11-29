@@ -706,6 +706,13 @@ const PROMPT_FN = {
     // 4: discovered (Enemy Territory) / stumbled upon (Hostile Surroundings): Characters are forced into a Battle
     if (ST.cur.repaired && r <= 2) ST.cur.repaired.danger = r; // the rest roll (Dedicated Warrior's Short Rest crafting: restCraft)
     if (r === 4 && !ST.cur.inBattle) ACT.startBattle();
+    // Enemy Territory, 5–7: when the Battle starts, the Characters start with Two Limbs Bound (5) or Halved AP on their First Turn
+    // (7); the Enemies start with Stealth (6) (ENC.terr: the result and who it is for, applied by terrStart)
+    if (n !== 4 && r >= 5 && r <= 7)
+      ENC.terr = {
+        r,
+        ids: TABS.filter(t => (r === 6) === (t.id.type === "Enemy")).map(TAB_ID)
+      };
     // Enemy Territory, 8: Prepared Enemies: Enemy Offensive, Evasion, Escape, Struggle and Resistance +20 for the Remainder of the Battle
     if (n !== 4 && r === 8)
       TABS.filter(t => t.id.type === "Enemy").forEach(t =>

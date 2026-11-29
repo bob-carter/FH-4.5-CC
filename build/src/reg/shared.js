@@ -474,6 +474,9 @@ const defeatedNow = st => {
   if (!sC.parts.some(p => p.n === "Main Body") || sC.hpOf("Main Body") > 0) return false;
   return st.id.type !== "Heroine" || (st.cur.pp | 0) >= 1000 || (st.ejac && st.ejac.refractory > 0);
 };
+// Key Terms, Defeated: Character can no longer make Any Action (in battle)
+const defeatGate = st =>
+  st && st.cur && st.cur.inBattle && defeatedNow(st) ? tabName(st) + " is Defeated: no Actions" : "";
 const swapChar = (st, from, to, why) => {
   const o = st.chars.find(x => BYKEY[x.key] && BYKEY[x.key].n === from);
   const e = E.find(x => x.n === to && x.b === "Body");

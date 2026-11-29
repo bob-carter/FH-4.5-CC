@@ -1230,8 +1230,18 @@ function groundFor(t, src) {
 // one AOE Push sends the whole Group to the same new Position (PP_PUSH: this cast's destination)
 let PP_PUSH = null;
 REG("Push & Pull", {
+  order: 5,
   // "either a Single Character or Multiple Characters within a Group": an AOE cast moves every one of them (spellMulti)
   spellMulti: 1,
+  // Push can be used to Position a Character Near another Character (not with Pull): the one picked (roll.ppNear)
+  rollUI(st, o, rtype, ts, R) {
+    if (!ts || ts.name !== "Push & Pull") return;
+    const t = R.vs && tabOf(R.vs);
+    if (!t || groupOf(t) !== groupOf(st)) return;
+    const L = TABS.filter(x => x !== st && x !== t && groupOf(x) !== groupOf(st));
+    if (!L.length) return;
+    return `<div><label>Push Near</label>${sel("roll.ppNear", [["", "— Far from you —"]].concat(L.map(x => [TAB_ID(x), tabName(x)])), R.ppNear || "")}</div>`;
+  },
   spellOk: t =>
     holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0)
       ? "can't move a Bound / Penetrated character or one Binding / Penetrating"
@@ -1241,6 +1251,11 @@ REG("Push & Pull", {
       return "can't move a Bound / Penetrated character or one holding someone";
     const same = groupOf(t) === groupOf(ST),
       k = TAB_ID(ST) + ":" + ST.cur.turn + ":" + (ST.log || []).length;
+    const B = same && ST.roll.ppNear && tabOf(ST.roll.ppNear);
+    if (B && B !== t && B !== ST && groupOf(B) && groupOf(B) !== groupOf(ST)) {
+      placeIn(t, groupOf(B).id);
+      return tabName(t) + " pushed Near " + tabName(B);
+    }
     placeIn(
       t,
       same

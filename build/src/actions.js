@@ -38,6 +38,7 @@ function apFollow(st) {
 function commit() {
   advHooks();
   sonSync(ST);
+  TABS.forEach(enemyReqGrant);
   TABS.forEach(armorSplit);
   TABS.forEach(heldSweep);
   TABS.forEach(gemSweep);
@@ -50,6 +51,45 @@ function commit() {
   render();
   syncWalkStep();
   betaAfterCommit(); // beta.js: in Solo, Enemies answer what reached them when the Table setup says so
+}
+// Enemy Categories: Picking a Trait that requires Additional Traits to use will Automatically grant the Enemy those Additional Traits
+// without cost to their Trait Limit (o.free, o.reqBy). Only a requirement naming one Trait is granted (a choice is left to the GM);
+// a granted Trait goes when nothing that requires it is left
+function enemyReqGrant(st) {
+  if (!st || st.id.type !== "Enemy" || !st.traits) return;
+  const TB = new Set(["Physical", "Magic"]);
+  st.traits = st.traits.filter(
+    o => !o.reqBy || st.traits.some(x => x !== o && x.on !== false && BYKEY[x.key] && BYKEY[x.key].n === o.reqBy)
+  );
+  for (let n = 0; n < 5; n++) {
+    let add = 0;
+    st.traits.slice().forEach(o => {
+      const e = o.on !== false && BYKEY[o.key];
+      if (!e || !e.req || !TB.has(e.b)) return;
+      e.req.split("&").forEach(part => {
+        if (!reqUnmet(st, { req: part, g: e.g })) return;
+        const L = part
+          .split("|")
+          .map(a => E.find(x => x.n === a.trim() && TB.has(x.b)))
+          .filter(Boolean);
+        if (L.length !== 1 || st.traits.some(x => x.key === L[0].key)) return;
+        st.traits.push({
+          id: uid(),
+          key: L[0].key,
+          tier: 0,
+          tier2: 0,
+          v: 0,
+          k: {},
+          c: {},
+          on: true,
+          free: true,
+          reqBy: e.n
+        });
+        add++;
+      });
+    });
+    if (!add) break;
+  }
 }
 function log(title, body, mods, cls) {
   ST.log.unshift({ title, body, mods, cls, turn: ST.cur.turn, t: Date.now() });
@@ -418,6 +458,11 @@ function doCombatRoll() {
       commit();
       return;
     }
+  }
+  if ((OFFR.includes(key) || spell || curTraitSpell()) && defeatGate(ST)) {
+    log("✕ Defeated", defeatGate(ST));
+    commit();
+    return;
   }
   if (ST.cur.conserveTurn === ST.cur.turn && ["ATT", "ESC", "STR"].includes(key) && !spell) {
     log("✕ Conserve", "No Attack, Escape or Struggle Rolls this turn (Conserve)");

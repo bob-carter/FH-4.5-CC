@@ -39973,5 +39973,53 @@
    "b": "Items",
    "q": "For Restraint Pacification Equipment, they can be layered onto the Same Limb. All Escape Rolls for each Restraint Pacification Equipment must be Successful to Remove all of them from the Limb they are Binding. This does not require Simultaneous Successful Rolls. Once a Roll for a particular Restraint Pacification Equipment has Succeeded, they no longer have to make Rolls for it. The exact conditions for removal depends on what category the Equipment belongs to."
   }
+ ],
+ "pbMv1.defeated": [
+  {
+   "b": "Base",
+   "q": "Defeated | Character can no longer make Any Action."
+  }
+ ],
+ "pbMv1.terr": [
+  {
+   "b": "Base",
+   "q": "5 | Opportunist Enemies restrain Characters. | Characters start Battle with Two Limbs Bound."
+  },
+  {
+   "b": "Base",
+   "q": "6 | Sneaky Enemies blindside Characters. | Enemies start Battle with Stealth."
+  },
+  {
+   "b": "Base",
+   "q": "7 | Aggressive Enemies jump Characters before they can properly react. | AP for Characters is Halved (Rounded Down) on their First Turn in Battle."
+  }
+ ],
+ "pbMv1.enemyReq": [
+  {
+   "b": "Base",
+   "q": "Picking a Trait that requires Additional Traits to use will Automatically grant the Enemy those Additional Traits without cost to their Trait Limit."
+  }
+ ],
+ "pbMv1.pushNear": [
+  {
+   "b": "Magic",
+   "q": "Push can be used to Position a Character Near another Character. They must be Near the Character for this to be possible. This cannot be done with Pull."
+  },
+  {
+   "b": "Magic",
+   "q": "- 4. Caster uses Push on Character A and places them Near Character B."
+  }
+ ],
+ "pbMv1.gravity": [
+  {
+   "b": "Magic",
+   "q": "Forcibly draw in Everyone and All Dropped Items to the Same Position as the Position the Spell was Cast on. While Active, this Spell will continuously pull everyone to that Position, nullifying all attempts to Change their Position."
+  }
+ ],
+ "pbMv1.honeyed": [
+  {
+   "b": "Magic",
+   "q": "Their Voice can be used to magically compel an Opponent to move Near them. The Opponent will need to make a Resistance Roll against their Curse Roll. A Failed Roll will force them to change their Position on their Next Turn."
+  }
  ]
 }

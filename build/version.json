@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.159.0",
+  "version": "0.7.160.0",
   "changelog": [
+    {
+      "v": "0.7.160.0",
+      "date": "2026-11-29",
+      "notes": [
+        "Partial build-out 21 (Phase 3F, F2 part 1: Defeated, Enemy Territory, Enemy Traits, Push & Pull, Gravity Well, Honeyed Words)",
+        "Defeated: a Defeated character can't make Offensive Rolls, cast Trait Spells, use abilities or items, or move in battle.",
+        "Enemy Territory results 5–7 now happen when the Battle starts: the Characters start with Two Limbs Bound (5) or Halved AP on their First Turn (7); the Enemies start with Stealth (6).",
+        "Enemies: a Trait that requires another Trait grants it, free of the Trait Limit (and it goes when the Trait that required it goes).",
+        "Push & Pull: Push can place a Near Character Near another character you pick. Gravity Well draws everyone and the Dropped Items to its Position. Honeyed Words moves its Target Near the user at the start of their next turn (the move's AP spent; not when they can't move)."
+      ]
+    },
     {
       "v": "0.7.159.0",
       "date": "2026-11-29",

@@ -449,6 +449,10 @@ function useItem(i) {
     e = o && BYKEY[o.key],
     R = e && REGS[e.n];
   if (!R || !R.use || (R.use.avail && !R.use.avail(o)) || !o.eq || o.dropped || o.stored) return;
+  if (defeatGate(ST)) {
+    note(defeatGate(ST) + ".");
+    return;
+  }
   {
     const sb = silenceBlock(ST, e.n); // Silence (reg/shared.js)
     if (sb) {

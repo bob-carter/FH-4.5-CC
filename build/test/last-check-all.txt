@@ -1,8 +1,14 @@
-Full check: current v0.7.159.0 against HEAD (3656e66)
+Full check: current v0.7.160.0 against HEAD (c6f4aff)
 Goldens: 2441 / 2441 match
-Interactions: 26 / 26 match
-Tables: 1 differences (478 entries)
-  ABIL Sticky Goop: differs
-Rules: 2384 / 2384 pass
+Interactions: 19 / 26 match
+  landed traits: setup state, hits state, defeat state, single sheet state, turn state
+  damage chain: setup state, hits state, cocoon on state, defended state, turn state
+  misc hooks: setup state, statuses state, buttons state, traps and charges state, voice state
+  body rules: setup state, sheets state, bound state, rolls state log, turn state log
+  action rules: setup state, equip state, rolls state, statuses and ejaculation state, rests state
+  incoming rules: setup state, tentacle rolls state, accept rules state, defences state, restraint state
+  boost rules: setup state, values state, attacks state, mana aura state, evasion state
+Tables: identical (478 entries)
+Rules: 2390 / 2390 pass
 Files: 71 / 71 pass
-FAILED in 263 s
+FAILED in 223 s
