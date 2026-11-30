@@ -1921,11 +1921,6 @@
    "Healslut raising it to ×20; Making themselves Roll for Sensitivity (only an Ally's Lewd or Violate triggers it)."
   ],
   [
-   "Immoveable",
-   "Evasion and Physical actions Disabled; no moving; Direct Damage nullified; Grounded (the flight / jump entries Disabled); Overwhelming Force overridden without being Cancelled.",
-   "Its Requires line (Overwhelming Force / Target Must Have Lead Weight) isn’t checked."
-  ],
-  [
    "Tsukumogami",
    "Bestow / Endow / Gift granting the Soul; a Bestowed Soul incompatible with the Character’s Characteristics refused.",
    "Some Souls’ specifics: Ideal Spellbound; Mastery (Clothing Powered, Master of One); Endow (Dedicated Warrior, Apothecary, Talisman User, Item Proficiency, Habitual Defense, Tainted, Otherworldly Entity, Master of One, Early Sacrifice Exchange); Gift (Transformative Mech Suit, Inked)."
@@ -1976,19 +1971,9 @@
    "Nothing stops a Character from moving Near an Airborne one; A Grapple by a Character who can't stay Airborne: both Evasion Disabled, the Grappler kept Airborne by the grip."
   ],
   [
-   "Enemy Horde Group Dynamics",
-   "Harmonized / Outnumber Offensive bonus and Surrounded Evasion / Barrier / Shield penalties by Unit Size.",
-   "The Harmonized Movement column (+2 to +24 by Unit Size)."
-  ],
-  [
    "Gags (Items)",
    "Blocking Oral Penetration and Consumables; the Voice actions, Bite Down and the listed Specials while gagged.",
    "Autosuggestion, Command and Task while gagged; Custom Acoustikinesis Spells while gagged (Custom Spells are by hand)."
-  ],
-  [
-   "Threatened / Surrounded movement",
-   "The Group Dynamic and a warning before moving.",
-   "Moving Ending Their Turn, the Escape Roll before moving, the Challenge by Near Opponents' Offensive Rolls, staying in place and being hit on a failure."
   ],
   [
    "Wearable Items",
@@ -2067,8 +2052,8 @@
   ],
   [
    "Wordless Connection",
-   "Voice actions through the bond while Silenced or with the Mouth Penetrated.",
-   "Ignoring the targets' Earplugs and Shan: No Evil (Hearing)."
+   "Voice actions through the bond while Silenced or with the Mouth Penetrated; the listed voice actions at Any Distance toward those in the bond; ignoring the targets' Earplugs.",
+   "Ignoring Shan: No Evil (Hearing), which isn't built (Seal: Shan's Authority)."
   ],
   [
    "False Doll",

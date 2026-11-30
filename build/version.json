@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.160.0",
+  "version": "0.7.161.0",
   "changelog": [
+    {
+      "v": "0.7.161.0",
+      "date": "2026-11-30",
+      "notes": [
+        "Partial build-out 22 (Phase 3F, F2 part 2: Threatened / Surrounded moves, the Horde's Movement bonus, Wordless Connection, Immoveable)",
+        "Threatened / Surrounded: trying to Change Position ends the turn and makes an Escape Roll. The Near Opponents get a prompt to Challenge it with an Offensive Roll of their choice (Threatened 1; Surrounded the difference between the sides, up to 6; near a Horde 2 / 4 / 6) or let them go. A Challenge that beats the Escape lands with no defence and the mover stays; otherwise they move.",
+        "Enemy Hordes: moving with its members gives the Harmonized Movement bonus by Unit Size (+2 Team … +24 Army Region) on its next Attack.",
+        "Wordless Connection: the listed voice actions reach any distance toward those in a Magical Bond with you, and their Earplugs don't stop them.",
+        "Immoveable: needs the caster's Overwhelming Force or a Target with Lead Weight (ruling 2026-11-30)."
+      ]
+    },
     {
       "v": "0.7.160.0",
       "date": "2026-11-29",

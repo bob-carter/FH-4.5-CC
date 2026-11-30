@@ -24,6 +24,40 @@ const tpBondsOf = st =>
   tpLinks().flatMap(L => L.bonds.filter(b => b.members.includes(TAB_ID(st))).map(b => ({ L, b })));
 // in a Magical Bond: Wordless Connection's words reach their mind (voiceBlock: Silence, a penetrated Mouth, Earplugs)
 const telepathic = st => tpBondsOf(st).length > 0;
+// a and b share a Magical Bond
+const tpShared = (a, b) => !!a && !!b && a !== b && tpBondsOf(a).some(x => x.b.members.includes(TAB_ID(b)));
+// Wordless Connection: Allows the following to be used at Any Distance (toward those they share a Magical Bond with), and ignores
+// Earplugs (the immunity Earwear gives against them)
+const WC_ANY = [
+  "Sticks & Stones",
+  "Come Get Some",
+  "Ventriloquist",
+  "Attack Order",
+  "Draconic Spirit: Debilitating Roar",
+  "Hypnotic Suggestion",
+  "Honeyed Words",
+  "Hypnagogic Tone",
+  "Help Me",
+  "Command",
+  "Task",
+  "Triggered"
+];
+const wcReach = (st, n) => {
+  if (!WC_ANY.includes(n)) return false;
+  const T = rollTargets().filter(t => t !== st);
+  return T.length > 0 && T.every(t => tpShared(st, t));
+};
+const wcHears = (src, a, b, n) => src === "Earwear" && WC_ANY.includes(n) && tpShared(a, b);
+// while an action heard through the bond runs: the effects it adds pass Earplugs too (the addEffect wrapper, reg/core.js)
+let WC_PASS = 0;
+function wcRun(f) {
+  WC_PASS++;
+  try {
+    return f();
+  } finally {
+    WC_PASS--;
+  }
+}
 const tpNames = L => L.map(id => tabName(tabOf(id) || { id: { name: "?" } })).join(", ") || "no one";
 const tpInRange = (L, a) => L.freq >= a[1] && L.freq <= a[2];
 const stageAtLeast = (st, s) => STAGE_ORDER.indexOf(computeFor(st).stage) >= STAGE_ORDER.indexOf(s);

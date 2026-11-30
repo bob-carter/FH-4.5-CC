@@ -1295,6 +1295,10 @@ REG("Ideal Self", {
 });
 REG("Immoveable", {
   order: 5,
+  spellOk: t =>
+    hasName(ST, "Overwhelming Force") || hasName(t, "Lead Weight")
+      ? ""
+      : "Requires Overwhelming Force, or a Target with Lead Weight",
   always: {
     tempMods(st, m, t) {
       if (t && t.name === "Overwhelming Force" && fxList(st).some(e => (e.overrides || []).includes(t.name))) return {};

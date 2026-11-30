@@ -480,8 +480,8 @@ const REG_ORDER = {
       const l = S.land;
       S.land = function (p) {
         const src = immuneTo(ST, n);
-        if (src) return immuneTxt(ST, n, src);
-        return l.apply(this, arguments);
+        if (src && !wcHears(src, tabOf(p && p.fromId), ST, n)) return immuneTxt(ST, n, src);
+        return src ? wcRun(() => l.apply(this, arguments)) : l.apply(this, arguments);
       };
     }
   }
@@ -489,8 +489,8 @@ const REG_ORDER = {
     const f = SPELL_FX[n];
     SPELL_FX[n] = function (t) {
       const src = immuneTo(t, n);
-      if (src) return immuneTxt(t, n, src);
-      return f.apply(this, arguments);
+      if (src && !wcHears(src, ST, t, n)) return immuneTxt(t, n, src);
+      return src ? wcRun(() => f.apply(this, arguments)) : f.apply(this, arguments);
     };
   }
   for (const n in ABIL) {
@@ -500,11 +500,11 @@ const REG_ORDER = {
     A.use = function (i) {
       const t = i && i.t && tabOf(i.t);
       const src = t && t !== ST ? immuneTo(t, n) : "";
-      if (src) {
+      if (src && !wcHears(src, ST, t, n)) {
         note(immuneTxt(t, n, src) + ".");
         return false;
       }
-      return u.apply(this, arguments);
+      return src ? wcRun(() => u.apply(this, arguments)) : u.apply(this, arguments);
     };
   }
   // records reacting to another entry's special roll (onSpecial: on the target, onSpecialUsed: on the user) or Spell effect (onSpell: on the target)

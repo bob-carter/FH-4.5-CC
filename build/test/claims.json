@@ -3869,14 +3869,6 @@
    "s": "built",
    "where": "Group Modifiers and movement for Harmonized, Threatened, Outnumber, Surrounded (positions.js)"
   },
-  "Base|Movement|Characters cannot freely Change Positions. Any attempt to Change Positions will End Their Turn and b": {
-   "s": "gap",
-   "why": "Threatened / Surrounded movement: moving only shows a warning; it doesn't End the Turn or get Challenged by the Opponent (claim check v46)"
-  },
-  "Base|Movement|Moving Characters will be forced to make an Escape Roll before they Post. This Roll can be Challenge": {
-   "s": "gap",
-   "why": "Threatened movement: moving only shows a warning; there is no Escape Roll, no Challenge by a Near Opponent's Offensive Roll, and a failure doesn't keep them in place (claim check v45 sample)"
-  },
   "Base|Group Modifiers|No Bonuses or Penalties for Characters.": {
    "s": "built",
    "where": "Group Modifiers and movement for Harmonized, Threatened, Outnumber, Surrounded (positions.js)"
@@ -3892,14 +3884,6 @@
   "Base|Movement|If the Characters and their Allies attempting to Change Positions Outnumber their Opponents, they ca": {
    "s": "built",
    "where": "Group Modifiers and movement for Harmonized, Threatened, Outnumber, Surrounded (positions.js)"
-  },
-  "Base|Movement|If the Characters and their Allies attempting to Change Positions are Surrounded, any attempt to Cha": {
-   "s": "gap",
-   "why": "Threatened / Surrounded movement: moving only shows a warning; it doesn't End the Turn or get Challenged by the Opponent (claim check v46)"
-  },
-  "Base|Movement|Moving Characters will be forced to make an Escape Roll. This Roll can be Challenged by Multiple Nea": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Moving while Threatened / Surrounded only warns: the Escape Roll, the challenging rolls (the number difference, max 6), staying in place and being hit on a failure are by hand"
   },
   "Base|Group Modifiers|Characters gain +1 for All Offensive Rolls Per Ally when they Outnumber their Opponents and -1 for A": {
    "s": "built",
@@ -4082,54 +4066,6 @@
   "Base|Group Dynamics|Whether Outnumber or Surrounded is used is Determined by the Member Number of the Enemy Hoard compar": {
    "s": "built",
    "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
-  },
-  "Base|Harmonized|Team | +2 | +1": {
-   "s": "gap",
-   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
-  },
-  "Base|Harmonized|Squad | +4 | +2": {
-   "s": "gap",
-   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
-  },
-  "Base|Harmonized|Section | +6 | +3": {
-   "s": "gap",
-   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
-  },
-  "Base|Harmonized|Platoon | +8 | +4": {
-   "s": "gap",
-   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
-  },
-  "Base|Harmonized|Company | +10 | +5": {
-   "s": "gap",
-   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
-  },
-  "Base|Harmonized|Battalion | +12 | +6": {
-   "s": "gap",
-   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
-  },
-  "Base|Harmonized|Brigade | +14 | +7": {
-   "s": "gap",
-   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
-  },
-  "Base|Harmonized|Division | +16 | +8": {
-   "s": "gap",
-   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
-  },
-  "Base|Harmonized|Corps | +18 | +9": {
-   "s": "gap",
-   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
-  },
-  "Base|Harmonized|Field Army | +20 | +10": {
-   "s": "gap",
-   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
-  },
-  "Base|Harmonized|Army Group | +22 | +11": {
-   "s": "gap",
-   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
-  },
-  "Base|Harmonized|Army Region | +24 | +12": {
-   "s": "gap",
-   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
   },
   "Base|(Only Applies To Enemy Hoard)|Team | +1": {
    "s": "built",
@@ -34774,61 +34710,9 @@
    "s": "built",
    "where": "entry Phantom Armor (its data / registry record)"
   },
-  "Magic|Wordless Connection|- Sticks & Stones": {
-   "s": "gap",
-   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
-  },
-  "Magic|Wordless Connection|- Come Get Some": {
-   "s": "gap",
-   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
-  },
-  "Magic|Wordless Connection|- Ventriloquist": {
-   "s": "gap",
-   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
-  },
-  "Magic|Wordless Connection|- Attack Order": {
-   "s": "gap",
-   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
-  },
-  "Magic|Wordless Connection|- Draconic Spirit: Debilitating Roar": {
-   "s": "gap",
-   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
-  },
-  "Magic|Wordless Connection|- Hypnotic Suggestion": {
-   "s": "gap",
-   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
-  },
-  "Magic|Wordless Connection|- Honeyed Words": {
-   "s": "gap",
-   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
-  },
-  "Magic|Wordless Connection|- Hypnagogic Tone": {
-   "s": "gap",
-   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
-  },
-  "Magic|Wordless Connection|- Help Me": {
-   "s": "gap",
-   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
-  },
-  "Magic|Wordless Connection|- Command": {
-   "s": "gap",
-   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
-  },
-  "Magic|Wordless Connection|- Task": {
-   "s": "gap",
-   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
-  },
-  "Magic|Wordless Connection|- Triggered": {
-   "s": "gap",
-   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
-  },
   "Magic|Wordless Connection|Because the words are transmitted directly into the minds of others, this makes them useable while t": {
    "s": "built",
    "where": "entry Wordless Connection (its data / registry record)"
-  },
-  "Magic|Wordless Connection|- Earplugs": {
-   "s": "gap",
-   "why": "Wordless Connection ignoring Earplugs (their immunity still stops it) (claim check v50)"
   },
   "Magic|Wordless Connection|- Shan: No Evil | Hearing": {
    "s": "gap",
@@ -36561,10 +36445,6 @@
   "Magic|Weightless|- Weight Capacity is Quartered (Rounded Down).": {
    "s": "built",
    "where": "entry Weightless (its data / registry record)"
-  },
-  "Magic|Immoveable|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental | Requires": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Overwhelming Force / Target Must Have Lead Weight"
   },
   "Magic|Immoveable|Immensely strengthens the Effects of Lead Weight.": {
    "s": "built",
@@ -46613,10 +46493,6 @@
   "Curses|Blessing Manifestation|Once a Blessing has been given, another one cannot be given until they have a Long Rest.": {
    "s": "text",
    "why": "narrative (user decision 2026-11-01): blessing another character, its conditions (Near, a Heroine / Distinguished / Villain bestower, no Curse Counterpart, 1 AP) and one Blessing given per Long Rest are handled at the table; Blessings are added by hand on the receiver"
-  },
-  "Magic|Wordless Connection|Allows the following to be used at Any Distance:": {
-   "s": "gap",
-   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
   },
   "Magic|Empathy Sponge|Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordles": {
    "s": "built",

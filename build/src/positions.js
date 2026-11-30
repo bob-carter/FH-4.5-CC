@@ -131,7 +131,7 @@ function groupDyn(st) {
         : aw > ow
           ? "Outnumber"
           : "Surrounded";
-  return { dyn, allies, opps, g, hordeOpp: mem.filter(s => !isAlly(s, st) && isHorde(s)) };
+  return { dyn, allies, opps, g, aw, ow, hordeOpp: mem.filter(s => !isAlly(s, st) && isHorde(s)) };
 }
 // Group Modifiers: Harmonized / Outnumber +1 Offensive per ally; Surrounded −1 Evasion & Barrier per opponent
 function encMods(st) {
@@ -247,6 +247,21 @@ function movedTogether(st, g, tg, to) {
     .map(m => tabOf(m.who))
     .filter(t => isAlly(t, st) && (to === "Near" ? groupOf(t) === groupOf(st) : relOf(groupOf(t), tg) === to));
   MOVE_LOG.push({ who: me, from, dest });
+  if (isHorde(st) && !mates.length) {
+    const u = computeFor(st).horde || hordeUnit(st.enemy.members),
+      v = 2 * (u.idx | 0);
+    const e = fxNamed(st, "Moved together");
+    if (e) removeEffect(st, e.id);
+    if (v)
+      addEffect(st, {
+        name: "Moved together",
+        src: "Group movement",
+        mods: { ATT: v },
+        flags: { nextAttack: 1 },
+        note: "+" + v + " to the next Attack (Harmonized Movement: " + u.name + ")"
+      });
+    return v ? " · Harmonized Movement (" + u.name + "): +" + v + " to the next Attack" : "";
+  }
   if (!mates.length) return "";
   const k = mates.length;
   [st].concat(mates).forEach(t => {
@@ -408,16 +423,12 @@ async function moveTo(st, tg, to) {
     ))
   )
     return;
-  if (to === "Near") {
-    if (g) g.members = g.members.filter(m => m !== TAB_ID(st));
-    tg.members.push(TAB_ID(st));
-  } else {
-    const n = splitOff(st);
-    if (tg !== g) ENC.rel[relKey(n.id, tg.id)] = to;
-    else ENC.rel[relKey(n.id, g.id)] = to;
-  }
   st.cur.ap = Math.max(0, st.cur.ap - neutralAP(st, cost)[0]); // Neutral Action: Strenuous / Worthwhile Effort
-  encNormalize();
+  if ((challenged || hz) && st.cur.inBattle && moveChalStart(st, g, tg, to, d, hz)) {
+    commit();
+    return;
+  }
+  moveApply(st, g, tg, to);
   const mt = movedTogether(st, g, tg, to);
   st.log.unshift({
     title: "Moved " + to,
@@ -433,6 +444,98 @@ async function moveTo(st, tg, to) {
     t: Date.now()
   });
   commit();
+}
+// the move itself: Near joins tg; Far / Distant leaves into a group of its own at that range
+function moveApply(st, g, tg, to) {
+  if (to === "Near") {
+    if (g) g.members = g.members.filter(m => m !== TAB_ID(st));
+    tg.members.push(TAB_ID(st));
+  } else {
+    const n = splitOff(st);
+    if (tg !== g) ENC.rel[relKey(n.id, tg.id)] = to;
+    else ENC.rel[relKey(n.id, g.id)] = to;
+  }
+  encNormalize();
+}
+// Threatened / Surrounded (Base Mechanics, Group Dynamics): any attempt to Change Positions Ends Their Turn and is Challenged. The
+// Moving Character makes an Escape Roll before they move; Near Opponents can Challenge it with Any Offensive Roll of their choosing
+// (Threatened: one; Surrounded: the Number Difference between the sides, up to Six; near a Horde: 2 / 4 / 6 by its Unit Size). A
+// Challenge that beats the Escape Roll lands as Successfully Targeted (no defence) and the Character remains where they are; with
+// none beating it, they move. st.moveChal = {gid, to, esc, n, asked, made, beat}; the Challenges are prompts (moveChal / moveChalNo)
+function moveChalStart(st, g, tg, to, d, hz) {
+  const asked = (g ? g.members.map(tabOf) : []).filter(t => t && t !== st && !isAlly(t, st));
+  if (!asked.length) return false;
+  const n = hz || (d.dyn === "Threatened" ? 1 : Math.min(6, Math.max(1, (d.ow | 0) - (d.aw | 0))));
+  const esc = rollTotal(st, "ESC").total;
+  st.cur.ap = 0; // Any attempt to Change Positions will End Their Turn
+  st.moveChal = { id: uid(), gid: tg.id, to, esc, n, asked: asked.map(TAB_ID), made: 0, done: [], beat: [] };
+  asked.forEach(t =>
+    (t.prompts = t.prompts || []).push({
+      id: uid(),
+      chal: st.moveChal.id,
+      title: "Challenge " + tabName(st) + "'s move",
+      text:
+        tabName(st) +
+        " is trying to Change Position (" +
+        to +
+        ") with an Escape Roll of " +
+        esc +
+        ". Challenge it with an Offensive Roll of your choosing (" +
+        n +
+        " Challenge" +
+        (n > 1 ? "s" : "") +
+        " allowed): beating it keeps them there and the roll lands.",
+      btns: OFFR.map(k => ({ label: RNAME[k] || k, fn: "moveChal", arg: TAB_ID(st) + "|" + k, cls: "primary" })).concat(
+        [{ label: "Let them go", fn: "moveChalNo", arg: TAB_ID(st) }]
+      )
+    })
+  );
+  st.log.unshift({
+    title: "Move challenged",
+    body:
+      d.dyn +
+      (hz ? " (a Horde)" : "") +
+      ": Escape Roll " +
+      esc +
+      " · up to " +
+      n +
+      " Challenge" +
+      (n > 1 ? "s" : "") +
+      " from " +
+      asked.map(tabName).join(", ") +
+      " · the turn ends",
+    turn: st.cur.turn,
+    t: Date.now()
+  });
+  return true;
+}
+// a Challenge answered (by ST, an Opponent of mover m): resolved once every one asked has answered or the Challenges allowed are made
+function moveChalEnd(m) {
+  const C = m.moveChal;
+  if (!C) return "";
+  const drop = () => TABS.forEach(t => (t.prompts = (t.prompts || []).filter(q => q.chal !== C.id)));
+  if (C.beat.length) {
+    delete m.moveChal;
+    drop();
+    const t =
+      tabName(m) +
+      " remains where they are (" +
+      C.beat.map(id => tabName(tabOf(id))).join(", ") +
+      " beat the Escape Roll " +
+      C.esc +
+      ")";
+    m.log.unshift({ title: "Move failed", body: t, turn: m.cur.turn, t: Date.now() });
+    return t;
+  }
+  if (C.made < C.n && C.done.length < C.asked.length) return "";
+  delete m.moveChal;
+  drop();
+  const tg = ENC.groups.find(x => x.id === C.gid);
+  if (!tg) return tabName(m) + ": the Position they were moving to is gone";
+  moveApply(m, groupOf(m), tg, C.to);
+  const t = tabName(m) + " moved " + C.to + " (Escape Roll " + C.esc + " held)";
+  m.log.unshift({ title: "Moved " + C.to, body: "challenged: " + t, turn: m.cur.turn, t: Date.now() });
+  return t;
 }
 // a group's pile: the active character's group lists each item with Pick up / Take; other groups one line
 function pileCardHTML(g) {

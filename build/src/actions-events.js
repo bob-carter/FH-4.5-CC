@@ -2119,6 +2119,48 @@ Object.assign(PROMPT_FN, {
       t = tabOf(id);
     if (t) log("Ejaculation Outside", ejacOutsideOn(ST, t, +c || 0));
   },
+  // a Challenge to a Threatened / Surrounded move: ST makes the Offensive Roll (k) at the mover; beating the Escape Roll, it lands
+  // Successfully Targeted (no defence)
+  moveChal(a) {
+    const [id, k] = String(a).split("|"),
+      m = tabOf(id),
+      C = m && m.moveChal;
+    if (!C || !C.asked.includes(TAB_ID(ST)) || C.done.includes(TAB_ID(ST))) return note("Nothing to Challenge.");
+    if (C.made >= C.n) return note("Every Challenge allowed has been made.");
+    const R = ST.roll,
+      n0 = (m.incoming || []).length;
+    Object.assign(R, { type: k, vs: id, vsPart: "Main Body", vsZone: R.vsZone || "P" });
+    doCombatRoll();
+    const P = (m.incoming || []).slice(n0).find(p => p.fromId === TAB_ID(ST));
+    if (!P) return;
+    C.made++;
+    C.done.push(TAB_ID(ST));
+    const won = m.id.type === "Enemy" ? C.esc > P.total : C.esc >= P.total;
+    if (!won) {
+      P.def = [];
+      P.label += " (Challenge: Successfully Targeted)";
+      C.beat.push(TAB_ID(ST));
+    }
+    log(
+      "Challenge",
+      RNAME[k] +
+        " " +
+        P.total +
+        " vs Escape " +
+        C.esc +
+        (won ? ": held" : ": beaten") +
+        (x => (x ? " · " + x : ""))(moveChalEnd(m))
+    );
+    commit();
+  },
+  moveChalNo(id) {
+    const m = tabOf(id),
+      C = m && m.moveChal;
+    if (!C) return;
+    if (!C.done.includes(TAB_ID(ST))) C.done.push(TAB_ID(ST));
+    log("Challenge", "Let " + tabName(m) + " go" + (x => (x ? " · " + x : ""))(moveChalEnd(m)));
+    commit();
+  },
   goopRopeEsc() {
     log("Sticky Rope: Escape", goopRopeEscape(ST) || "no Rope stuck to them");
   },

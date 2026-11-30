@@ -40021,5 +40021,139 @@
    "b": "Magic",
    "q": "Their Voice can be used to magically compel an Opponent to move Near them. The Opponent will need to make a Resistance Roll against their Curse Roll. A Failed Roll will force them to change their Position on their Next Turn."
   }
+ ],
+ "pbMv2.immoveable": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental | Requires Overwhelming Force / Target Must Have Lead Weight"
+  }
+ ],
+ "pbMv2.wordless": [
+  {
+   "b": "Magic",
+   "q": "Allows the following to be used at Any Distance:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Sticks & Stones"
+  },
+  {
+   "b": "Magic",
+   "q": "- Come Get Some"
+  },
+  {
+   "b": "Magic",
+   "q": "- Ventriloquist"
+  },
+  {
+   "b": "Magic",
+   "q": "- Attack Order"
+  },
+  {
+   "b": "Magic",
+   "q": "- Draconic Spirit: Debilitating Roar"
+  },
+  {
+   "b": "Magic",
+   "q": "- Hypnotic Suggestion"
+  },
+  {
+   "b": "Magic",
+   "q": "- Honeyed Words"
+  },
+  {
+   "b": "Magic",
+   "q": "- Hypnagogic Tone"
+  },
+  {
+   "b": "Magic",
+   "q": "- Help Me"
+  },
+  {
+   "b": "Magic",
+   "q": "- Command"
+  },
+  {
+   "b": "Magic",
+   "q": "- Task"
+  },
+  {
+   "b": "Magic",
+   "q": "- Triggered"
+  },
+  {
+   "b": "Magic",
+   "q": "- Earplugs"
+  }
+ ],
+ "pbMv2.threatened": [
+  {
+   "b": "Base",
+   "q": "Characters cannot freely Change Positions. Any attempt to Change Positions will End Their Turn and be Challenged by their Opponent."
+  },
+  {
+   "b": "Base",
+   "q": "Moving Characters will be forced to make an Escape Roll before they Post. This Roll can be Challenged by Any Near Opponent with Any Offensive Roll of their choosing. A Successful Roll will Change their Position. A Failed Roll will force the Character to remain where they are and be Successfully Targeted by the Offensive Roll."
+  }
+ ],
+ "pbMv2.surrounded": [
+  {
+   "b": "Base",
+   "q": "If the Characters and their Allies attempting to Change Positions are Surrounded, any attempt to Change Positions will End Their Turn and be Challenged by their Opponent."
+  },
+  {
+   "b": "Base",
+   "q": "Moving Characters will be forced to make an Escape Roll. This Roll can be Challenged by Multiple Near Opponents with Any Offensive Roll of their choosing. The Number of Challenging Offensive Rolls is Equivalent to the Number Difference between Characters and Opponents up to a Max of Six Rolls. A Successful Roll against all of them will Change their Position. A Failed Roll against any of them will force the Character to remain where they are and be Successfully Targeted by their Rolls."
+  }
+ ],
+ "pbMv2.hordeMove": [
+  {
+   "b": "Base",
+   "q": "Team | +2 | +1"
+  },
+  {
+   "b": "Base",
+   "q": "Squad | +4 | +2"
+  },
+  {
+   "b": "Base",
+   "q": "Section | +6 | +3"
+  },
+  {
+   "b": "Base",
+   "q": "Platoon | +8 | +4"
+  },
+  {
+   "b": "Base",
+   "q": "Company | +10 | +5"
+  },
+  {
+   "b": "Base",
+   "q": "Battalion | +12 | +6"
+  },
+  {
+   "b": "Base",
+   "q": "Brigade | +14 | +7"
+  },
+  {
+   "b": "Base",
+   "q": "Division | +16 | +8"
+  },
+  {
+   "b": "Base",
+   "q": "Corps | +18 | +9"
+  },
+  {
+   "b": "Base",
+   "q": "Field Army | +20 | +10"
+  },
+  {
+   "b": "Base",
+   "q": "Army Group | +22 | +11"
+  },
+  {
+   "b": "Base",
+   "q": "Army Region | +24 | +12"
+  }
  ]
 }

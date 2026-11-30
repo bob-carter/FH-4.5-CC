@@ -67,22 +67,40 @@ window.RULES=async(h)=>{
   return out; };
 // checks that need awaits (moves) run here
 window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,expect,got)=>out.push({id,rule,expect:S(expect),got:S(got),pass:S(expect)===S(got)}); const fresh=()=>{ TABS.length=0; ENC={groups:[],rel:{}}; };
+  // a Threatened / Surrounded move waits on its Challenges (v0.7.161.0): every Opponent asked lets them go
+  const letGo=A=>{ if(A.moveChal) A.moveChal.asked.slice().forEach(id=>{ h.go(tabOf(id)); PROMPT_FN.moveChalNo(TAB_ID(A)); }); h.go(A); };
+  // partial build-out 22 (Phase 3F, F2 part 2): the Threatened / Surrounded move Challenged, the Horde's Harmonized Movement (awaited)
+  { const away=(A,X,rg)=>{ const n=splitOff(X); ENC.rel[relKey(n.id,groupOf(A).id)]=rg; encNormalize(); };
+    const setup=async (k,esc,opp)=>{ fresh(); const A=h.mk("Mover","Heroine","Pussy"), L=[]; for(let i=0;i<(opp||1);i++){ const X=h.mk("Foe"+i,"Enemy","Cock"); h.near(A,X); L.push(X); }
+      [A].concat(L).forEach(t=>{ h.go(t); ACT.startBattle(); t.cur.ap=9; }); h.go(A); await moveTo(A,groupOf(L[0]),"Far"); const C=A.moveChal||{};
+      const st=[rangeBetween(A,L[0]),A.cur.ap,C.n,L.every(X=>(X.prompts||[]).some(q=>q.chal===C.id))];
+      if(esc!=null) C.esc=esc; const X=L[0], n0=(A.incoming||[]).length; h.go(X);
+      if(k==="no") L.forEach(Y=>{ h.go(Y); PROMPT_FN.moveChalNo(TAB_ID(A)); }); else PROMPT_FN.moveChal(TAB_ID(A)+"|"+k);
+      const P=(A.incoming||[]).slice(n0)[0]; return st.concat([rangeBetween(A,X),!!A.moveChal,P?S(P.def):"none",(X.prompts||[]).some(q=>q.chal===C.id)]); };
+    eq("pbMv2.threatened","Threatened: Any attempt to Change Positions will End Their Turn and be Challenged by their Opponent; Moving Characters will be forced to make an Escape Roll before they Post, Challenged by Any Near Opponent with Any Offensive Roll of their choosing; A Successful Roll will Change their Position; A Failed Roll will force the Character to remain where they are and be Successfully Targeted by the Offensive Roll",
+      [["Near",0,1,true,"Near",false,"[]",false],["Near",0,1,true,"Far",false,"none",false],["Near",0,1,true,"Far",false,"none",false]],
+      [await setup("ATT",-999),await setup("ATT",9999).then(r=>(r[6]=r[6]==="none"||!/\[\]/.test(r[6])?"none":r[6],r)),await setup("no")]);
+    const sur=await setup("no",null,3);
+    eq("pbMv2.surrounded","Surrounded: any attempt to Change Positions will End Their Turn and be Challenged; the Number of Challenging Offensive Rolls is Equivalent to the Number Difference between Characters and Opponents up to a Max of Six; A Successful Roll against all of them will Change their Position",[0,2,"Far"],[sur[1],sur[2],sur[4]]);
+    const hm=async m=>{ fresh(); const H=h.mk("Horde","Enemy","Both"); H.enemy.horde=true; H.enemy.members=m; const X=h.mk("Hero","Heroine","Pussy"); away(H,X,"Far"); [H,X].forEach(t=>{ h.go(t); ACT.startBattle(); t.cur.ap=9; }); h.go(H); await moveTo(H,groupOf(X),"Near"); const e=fxNamed(H,"Moved together"); return e?e.mods.ATT:0; };
+    eq("pbMv2.hordeMove","Harmonized (Enemy Horde Management): the Movement bonus by Unit Size: Team +2, Squad +4, Section +6, Platoon +8, Company +10, Battalion +12, Brigade +14, Division +16, Corps +18, Field Army +20, Army Group +22, Army Region +24",[2,4,8,10,24],[await hm(4),await hm(12),await hm(40),await hm(100),await hm(600000)]); }
   // claim check v54: Lost In The Crowd and Off With Their Head moves, the Magical Girl's in-battle transformation, Generous Split (awaited)
-  { const mvL54=async(lc,two)=>{ fresh(); const A=h.mk("Mover","Heroine","Pussy"), X=h.mk("Foe","Enemy","Cock"), Y=h.mk("Foe2","Enemy","Cock"); h.near(A,X); if(two) h.near(A,Y); if(lc) h.give(A,h.entry("Lost In The Crowd")); h.go(A); ACT.startBattle(); A.cur.ap=9; await moveTo(A,groupOf(X),"Far"); const m=(A.log||[]).find(e=>/^Moved/.test(e.title)); return [rangeBetween(A,X),/challenged/.test((m||{}).body||"")]; };
+  { const mvL54=async(lc,two)=>{ fresh(); const A=h.mk("Mover","Heroine","Pussy"), X=h.mk("Foe","Enemy","Cock"), Y=h.mk("Foe2","Enemy","Cock"); h.near(A,X); if(two) h.near(A,Y); if(lc) h.give(A,h.entry("Lost In The Crowd")); h.go(A); ACT.startBattle(); A.cur.ap=9; await moveTo(A,groupOf(X),"Far"); letGo(A); const m=(A.log||[]).find(e=>/^Moved/.test(e.title)); return [rangeBetween(A,X),/challenged/.test((m||{}).body||"")]; };
     eq("v54.lostCrowdMove","Lost In The Crowd: Changing their Position while Surrounded is quite easy (free while Surrounded; Threatened still challenged)",[["Far",true],["Far",false],["Far",true]],[await mvL54(0,1),await mvL54(1,1),await mvL54(1,0)]);
-    const mvO54=async ow=>{ fresh(); const A=h.mk("Head","Heroine","Pussy"), X=h.mk("Foe","Enemy","Cock"); h.near(A,X); if(ow) h.give(A,h.entry("Off With Their Head")); h.go(A); ACT.startBattle(); A.cur.ap=9; await moveTo(A,groupOf(X),"Far"); return [rangeBetween(A,X),9-A.cur.ap]; };
+    const mvO54=async ow=>{ fresh(); const A=h.mk("Head","Heroine","Pussy"), X=h.mk("Friend","Heroine","Pussy"); h.near(A,X); if(ow) h.give(A,h.entry("Off With Their Head")); h.go(A); ACT.startBattle(); A.cur.ap=9; await moveTo(A,groupOf(X),"Far"); return [rangeBetween(A,X),9-A.cur.ap]; };
     eq("v54.offHeadMove","Off With Their Head: they can Physically Change Position with no issues or magical assistance (the same AP as anyone)",[["Far",1],["Far",1]],[await mvO54(0),await mvO54(1)]);
     const mg54=async inB=>{ fresh(); const A=h.mk("MG","Heroine","Pussy"); h.give(A,h.entry("Henshin A Go Go Baby!")); h.give(A,h.entry("Magical Girl Transformation")); h.go(A); if(inB) ACT.startBattle(); A.cur.mm=500; const F=formsOf(A); F.list.push({id:"mg",name:"Magical Girl State"}); h.go(A); const pr=ACT.formGo({dataset:{id:"mg"}}); const txt=(document.getElementById("modal")||{}).textContent||""; await pr; return /only transform during a successful Short or Long Rest/.test(txt); };
     eq("v54.mgRest","Magical Girl Transformation: Can only Transform into a Magical Girl during a Successful Short Rest or Long Rest (a warning in Battle)",[true,false],[await mg54(1),await mg54(0)]);
     const gs54=gs=>{ fresh(); const A=h.mk("Giver","Heroine","Pussy"); if(gs) h.give(A,h.entry("Generous Split")); h.go(A); const L=E.filter(e=>e.b==="Blessing"); ST.ui.pick_bc={sel:L[0].key,sel2:gs?L[1].key:"",str:50,loc:"Head"}; ACT.addBC(); return A.bc.filter(o=>BYKEY[o.key].b==="Blessing").map(o=>o.str); };
     eq("v54.genSplit","Generous Split: bequest Two Blessings at Once for the Cost of One, splitting the Blessing Strength in Half between them (the second pick is offered with the Trait)",[[25,25],[50]],[gs54(1),gs54(0)]); }
   // claim check v53: Stealth moves freely while Threatened / Surrounded (a move, awaited)
-  { const mv53=async st=>{ fresh(); const A=h.mk("Mover","Heroine","Pussy"), X=h.mk("Foe","Enemy","Cock"), Y=h.mk("Foe2","Enemy","Cock"); h.near(A,X); h.near(A,Y); h.go(A); ACT.startBattle(); if(st) addEffect(A,{name:"Stealth",src:"Stealth",unique:1,flags:{stealth:1,endOnAttack:1,endOnHit:1,freeMove:1}}); A.cur.ap=9; await moveTo(A,groupOf(X),"Far"); const m=(A.log||[]).find(e=>/^Moved/.test(e.title)); return [rangeBetween(A,X),/challenged/.test((m||{}).body||"")]; };
+  { const mv53=async st=>{ fresh(); const A=h.mk("Mover","Heroine","Pussy"), X=h.mk("Foe","Enemy","Cock"), Y=h.mk("Foe2","Enemy","Cock"); h.near(A,X); h.near(A,Y); h.go(A); ACT.startBattle(); if(st) addEffect(A,{name:"Stealth",src:"Stealth",unique:1,flags:{stealth:1,endOnAttack:1,endOnHit:1,freeMove:1}}); A.cur.ap=9; await moveTo(A,groupOf(X),"Far"); letGo(A); const m=(A.log||[]).find(e=>/^Moved/.test(e.title)); return [rangeBetween(A,X),/challenged/.test((m||{}).body||"")]; };
     eq("v53.stealthMove","Stealth: Can freely Change Position while Threatened or Surrounded",[["Far",true],["Far",false]],[await mv53(0),await mv53(1)]); }
   // claim check v52 sample (seed 55461): Pheromone Attraction (a move, awaited)
-  { const mv52=async(ph,res)=>{ fresh(); const A=h.mk("Mover","Heroine","Pussy"), X=h.mk("Foe","Enemy","Cock"); h.near(A,X); if(ph) h.give(X,h.entry("Pheromone Attraction")); A.manual={RES:res}; h.go(A); ACT.startBattle(); A.cur.ap=9; await moveTo(A,groupOf(X),"Far"); return rangeBetween(A,X); };
+  { const mv52=async(ph,res)=>{ fresh(); const A=h.mk("Mover","Heroine","Pussy"), X=h.mk("Foe","Enemy","Cock"); h.near(A,X); if(ph) h.give(X,h.entry("Pheromone Attraction")); A.manual={RES:res}; h.go(A); ACT.startBattle(); A.cur.ap=9; await moveTo(A,groupOf(X),"Far"); letGo(A); return rangeBetween(A,X); };
     eq("s52.pheromone","Pheromone Attraction: All Near Opponents must make a Resistance Roll of 50 Or Greater before they can change their Position",["Far","Near","Far"],[await mv52(0,-500),await mv52(1,-500),await mv52(1,500)]); }
-  { fresh(); const A=h.mk("Mover","Heroine","Pussy"), X=h.mk("Foe","Enemy","Cock"); h.near(A,X); h.go(A); ACT.startBattle(); A.cur.ap=9; await moveTo(A,groupOf(X),"Far"); const far=rangeBetween(A,X), ap1=9-A.cur.ap; h.go(A); Object.assign(A.roll,{type:"ATT",vs:TAB_ID(X)}); const blk=!!rangeBlock("ATT",null);
+  // pos.*: an ally, so the move is not Challenged (v0.7.161.0)
+  { fresh(); const A=h.mk("Mover","Heroine","Pussy"), X=h.mk("Friend","Heroine","Pussy"); h.near(A,X); h.go(A); ACT.startBattle(); A.cur.ap=9; await moveTo(A,groupOf(X),"Far"); const far=rangeBetween(A,X), ap1=9-A.cur.ap; h.go(A); Object.assign(A.roll,{type:"ATT",vs:TAB_ID(X)}); const blk=!!rangeBlock("ATT",null);
     A.cur.ap=9; await moveTo(A,groupOf(X)||{id:"x",members:[TAB_ID(X)]},"Near"); const near=rangeBetween(A,X); A.cur.ap=9; await moveTo(A,groupOf(X),"Distant"); const ap2=9-A.cur.ap;
     eq("pos.moves","Changing Position: Near → Far costs 1 AP; Near → Distant 2 AP in one turn (p.86)",["Far",1,"Near","Distant",2],[far,ap1,near,rangeBetween(A,X),ap2]);
     eq("pos.physical","Far / Distant: Physical Offensive Rolls are disabled (p.85)",true,blk);
@@ -2818,6 +2836,22 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 22 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F2 part 2): Immoveable's Requires, Wordless Connection's reach
+  { const away=(A,X,rg)=>{ const n=splitOff(X); ENC.rel[relKey(n.id,groupOf(A).id)]=rg; encNormalize(); };
+    const bond=(A,X)=>{ ENC.links=[{id:uid(),by:TAB_ID(A),freq:20,tier:"Minor",type:"Single",bonds:[{id:uid(),members:[TAB_ID(A),TAB_ID(X)],roles:{},kinds:{},on:{},firm:[]}]}]; };
+    rule("pbMv2.immoveable","Immoveable: Requires Overwhelming Force / Target Must Have Lead Weight (the caster's Overwhelming Force, or a Target with Lead Weight: user's ruling 2026-11-30)",()=>{
+      const [A,X]=pair(); h.go(A); const ok=()=>REGS.Immoveable.spellOk(X);
+      const a=ok(); h.give(X,"Lead Weight"); h.go(A); const b=ok(); const [B,Y]=pair(); h.give(B,"Overwhelming Force"); h.go(B); const c=REGS.Immoveable.spellOk(Y);
+      return [[true,"",""],[/Requires Overwhelming Force/.test(a),b,c]]; });
+    rule("pbMv2.wordless","Wordless Connection: Allows the following to be used at Any Distance (Sticks & Stones, Come Get Some, Ventriloquist, Attack Order, Draconic Spirit: Debilitating Roar, Hypnotic Suggestion, Honeyed Words, Hypnagogic Tone, Help Me, Command, Task, Triggered) and allows them to ignore Earplugs",()=>{
+      const [A,X]=pair(); away(A,X,"Distant"); h.go(A); A.roll.vs=TAB_ID(X); const r0=wcReach(A,"Honeyed Words"); bond(A,X); h.go(A); A.roll.vs=TAB_ID(X);
+      const r1=WC_ANY.map(n=>wcReach(A,n)).every(Boolean), r2=wcReach(A,"Fling");
+      h.near(A,X); h.give(X,E.find(e=>e.n==="Earwear"&&e.b==="Item"),{tier:0}); h.go(X);
+      const land=()=>{ h.go(X); return SR["Honeyed Words"].land({fromId:TAB_ID(A),from:"Placer",total:50,sr:"Honeyed Words"}); };
+      const a=land(); const hasA=!!fxNamed(X,"Honeyed Words"); ENC.links=[]; (X.temps||[]).length=0; const b=land();
+      return [[false,true,false,false,true,true],[r0,r1,r2,/immune/.test(a),hasA,/immune/.test(b)]]; });
+  }
+
   // ---- partial build-out 21 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F2 part 1): Defeated, Enemy Territory 5–7, Enemy required Traits, Push Near another Character, Gravity Well's draw, Honeyed Words' move
   { const tsCast=(A,n,o)=>{ let r=A.traits.find(x=>BYKEY[x.key].n===n); if(!r) r=h.give(A,n); A.cur.mm=9999; A.cur.ap=9; h.go(A); return h.roll(A,null,"TSPELL:"+r.id,o||{}); };
     const away=(A,X,rg)=>{ const n=splitOff(X); ENC.rel[relKey(n.id,groupOf(A).id)]=rg; encNormalize(); };

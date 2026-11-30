@@ -1271,6 +1271,7 @@ function evaHalfOf(p, k, t) {
     let src = IMMUNE_FX.includes(b) || (def && def.sus && def.sus.by !== TAB_ID(st)) ? immuneTo(st, b) : "";
     // an immunity the same Spell's own effect gave them doesn't stop its Sustained part (Magnificent Miniaturize: Super Mini)
     if (src && fxList(st).some(e => e.name === n && (e.grant || []).includes(src))) src = "";
+    if (src && WC_PASS && src === "Earwear") src = ""; // heard through Wordless Connection (reg/telepathy.js wcHears)
     if (src) {
       (st.log = st.log || []).unshift({
         title: "Immune",

@@ -868,7 +868,8 @@ function doCombatRoll() {
     }
   }
   {
-    const blk = sr && sr.anyRange ? "" : rangeBlock(key, spell || ts);
+    const blk =
+      (sr && sr.anyRange) || wcReach(ST, (sr && sr.name) || (ts && ts.name) || "") ? "" : rangeBlock(key, spell || ts);
     if (blk) {
       log("✕ " + blk, "Move Near first (Encounter & Positions), or use Sharpshooter / a Spell.");
       return;
