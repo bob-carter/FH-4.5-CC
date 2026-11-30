@@ -2836,6 +2836,26 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 23 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F2 part 3): S.U.C.C's hold on the Incorporeal, Stillness' list and exemptions
+  { const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
+    const succ=st=>{ const o=h.give(st,IT("S.U.C.C (Supernatural Unit Concavity Creator)")); o.succOn=true; return o; };
+    rule("pbMv3.succ","S.U.C.C: Any Apparitions or Characters under the effects of Incorporeal Near S.U.C.C will find themselves unable to Change Positions and vulnerable to Physical Actions as long as the Device is Active; Sustained Spells will not be drawn in if they had been originally Cast outside the influence of SUCC",()=>{
+      const [A,X]=pair(); addEffect(X,{name:"Incorporeal",src:"Incorporeal",sus:{by:TAB_ID(X),link:"l1"},flags:{immunePhys:1}}); const atk=()=>{ X.incoming=[]; return h.roll(A,X,"ATT").length; };
+      const a0=atk(), m0=moveHeld(X).length; const o=succ(A); const a1=atk(), m1=moveHeld(X).some(w=>/S\.U\.C\.C/.test(w)), kept=!!fxNamed(X,"Incorporeal"), drawn=!!magicImmune(X,"Shield",false);
+      o.succOn=false; const a2=atk();
+      const [B,Y]=pair(); h.give(Y,"Apparition"); h.go(Y); const g0=appGhost(Y); succ(B); const g1=appGhost(Y), m2=moveHeld(Y).some(w=>/S\.U\.C\.C/.test(w));
+      return [[0,0,1,true,true,true,0,true,false,true],[a0,m0,a1,m1,kept,drawn,a2,g0,g1,m2]]; });
+    rule("pbMv3.stillness","Stillness: preemptively prevents Negative Effects from Apothecary, Effects From Semen, Enthrallment and Ointments; Does not prevent Curses from being placed on them nor Roll Penalties caused by Curses or Characteristics",()=>{
+      const [A,X]=pair(); addEffect(X,Object.assign({name:"Stillness",src:"Stillness"},REGS.Stillness.spellFx()));
+      const pen=(name,src)=>!!addEffect(X,{name,src,mods:{ATT:-5}});
+      const p=[pen("Penalty","Foo"),pen("Curse penalty","Curse: Lust"),pen("Lead Weight","Lead Weight")];
+      const ap=[apoApply(A,{sign:"-",fx:"PP",src:"Apothecary"},X,3,3),apoApply(A,{sign:"+",fx:"PP",src:"Apothecary"},X,3,3)];
+      const sem=bcSemen(X,"Oral",A), en=!!immuneTo(X,"Honeyed Words");
+      const oil=E.find(e=>e.b==="Item"&&e.s==="Ointments"); const ob=h.give(A,oil); h.go(A); const pl=pePlaceOn(A,X,ob,{type:"LEW",zone:"P"});
+      const [B,Y]=pair(); addEffect(Y,{name:"Chlorhexidine",src:"Chlorhexidine Solution Spray",turns:3,flags:{stillness:1}}); const ch=!!addEffect(Y,{name:"Curse penalty",src:"Curse: Lust",mods:{ATT:-5}});
+      return [[[false,true,true],true,false,"Stillness: no Effects From Semen",true,true,false],[p,/Stillness/.test(ap[0]),/Stillness/.test(ap[1]),sem,en,/Stillness prevents Ointments/.test(pl),ch]]; });
+  }
+
   // ---- partial build-out 22 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F2 part 2): Immoveable's Requires, Wordless Connection's reach
   { const away=(A,X,rg)=>{ const n=splitOff(X); ENC.rel[relKey(n.id,groupOf(A).id)]=rg; encNormalize(); };
     const bond=(A,X)=>{ ENC.links=[{id:uid(),by:TAB_ID(A),freq:20,tier:"Minor",type:"Single",bonds:[{id:uid(),members:[TAB_ID(A),TAB_ID(X)],roles:{},kinds:{},on:{},firm:[]}]}]; };

@@ -181,7 +181,8 @@ function cumHook(st, willing, cause) {
       if (!b || b.by !== TAB_ID(st)) return;
       CUM_X = gx && gx.t === TAB_ID(t) ? gx.x : 1;
       try {
-        out.push(...regFire("cumInto", st, t, hole).filter(x => typeof x === "string"));
+        if (stillOn(t)) out.push(tabName(t) + ": Stillness (no Effects From Semen)");
+        else out.push(...regFire("cumInto", st, t, hole).filter(x => typeof x === "string"));
       } finally {
         if (CUM_X !== 1) out.push("Glutton: Cum penalties ×" + CUM_X);
       }
@@ -227,7 +228,9 @@ function cumHook(st, willing, cause) {
 function ejacFunnel(st, t) {
   const g = wornRule(t, "funnel");
   if (!g) return tabName(t) + " wears no Funnel Gag";
-  const out = regFire("cumInto", st, t, "Oral").filter(x => typeof x === "string");
+  const out = stillOn(t)
+    ? [tabName(t) + ": Stillness (no Effects From Semen)"]
+    : regFire("cumInto", st, t, "Oral").filter(x => typeof x === "string");
   if (!regFirst("semenGuard", t, "Oral", st) && auto("sensMana")) {
     const m = Math.min(t.cur.mm | 0, CUM_MANA[CUM_AT.Oral]);
     t.cur.mm = (t.cur.mm | 0) - m;

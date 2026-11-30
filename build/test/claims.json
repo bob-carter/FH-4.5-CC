@@ -38642,10 +38642,6 @@
    "s": "built",
    "where": "entry Stillness (its data / registry record)"
   },
-  "Magic|Corruption Stage: Blessed|- Negative Effects from Apothecary": {
-   "s": "gap",
-   "why": "Stillness: preventing Negative Effects from Apothecary, Effects From Semen, Enthrallment and Ointments isn't built (claim check v35)"
-  },
   "Magic|Corruption Stage: Blessed|- Sabnock: Strange Illness #3": {
    "s": "gap",
    "why": "Stillness: preventing Sabnock: Strange Illness isn't built (claim check v35)"
@@ -38654,25 +38650,9 @@
    "s": "built",
    "where": "entry Stillness (its data / registry record)"
   },
-  "Magic|Corruption Stage: Blessed|- Effects From Semen": {
-   "s": "gap",
-   "why": "Stillness: preventing Negative Effects from Apothecary, Effects From Semen, Enthrallment and Ointments isn't built (claim check v35)"
-  },
-  "Magic|Corruption Stage: Blessed|- Enthrallment": {
-   "s": "gap",
-   "why": "Stillness: preventing Negative Effects from Apothecary, Effects From Semen, Enthrallment and Ointments isn't built (claim check v35)"
-  },
-  "Magic|Corruption Stage: Blessed|- Ointments": {
-   "s": "gap",
-   "why": "Stillness: preventing Negative Effects from Apothecary, Effects From Semen, Enthrallment and Ointments isn't built (claim check v35)"
-  },
   "Magic|Corruption Stage: Blessed|- Effects of Profane Items": {
    "s": "gap",
    "why": "hand sample 2026-10-29: Stillness doesn't suppress the effects of Profane Items (it only blocks new penalties, Status Effects and toxins)"
-  },
-  "Magic|Corruption Stage: Blessed|Does not prevent Curses from being placed on them nor Roll Penalties caused by Curses or Characteris": {
-   "s": "gap",
-   "why": "Stillness: it blocks every new negative roll modifier, Curse- and Characteristic-caused ones included (the rule exempts them) (claim check v35)"
   },
   "Magic|Purge|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any | Requires Cleans": {
    "s": "built",

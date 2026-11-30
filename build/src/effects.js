@@ -26,9 +26,22 @@ const fxNamed = (st, n) => fxList(st).find(t => t.name === n);
 // Action Negation (Base Mechanics): Neutral Actions Disabled for 1 Turn (Abilities, Changing Position, Equipping, Item actions,
 // Neutral Spells): why st can't take one now, or ""
 const neutralOff = st => (fxFlag(st, "noNeutral") ? "Neutral Actions are Disabled this Turn (Action Negation)" : "");
+// Stillness itself (not Chlorhexidine's flag): on st now
+const stillOn = st => {
+  const s = fxFlag(st, "stillness");
+  return !!s && s.name === "Stillness";
+};
+// Stillness: Does not prevent ... Roll Penalties caused by Curses or Characteristics (the effect's source or name is one)
+function stillExempt(st, e) {
+  if (!stillOn(st)) return false;
+  if (/Curse/i.test(e.src || "")) return true;
+  const x = E.find(z => (z.n === e.name || z.n === e.src) && z.b !== "Item");
+  return !!x && ["Curse", "Body", "Soul"].includes(x.b);
+}
 function addEffect(st, def) {
   const e = Object.assign({ id: uid(), name: "Effect", src: "", mods: {}, turns: null }, def);
-  if (fxFlag(st, "stillness") && e.mods && Object.values(e.mods).some(v => +v < 0) && !e.sus) return null; // Stillness blocks new penalties
+  if (fxFlag(st, "stillness") && e.mods && Object.values(e.mods).some(v => +v < 0) && !e.sus && !stillExempt(st, e))
+    return null; // Stillness blocks new penalties
   if (e.unique) {
     const old = fxNamed(st, e.name);
     if (old) fxEnd(st, old, "replaced");

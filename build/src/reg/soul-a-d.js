@@ -42,6 +42,7 @@ function apoApply(st, c, t, lt, lr) {
     n = c.fxArg || "",
     src = c.src || "Apothecary",
     pre = src === "Consumable" ? "Consumable: " : "Concoction: ";
+  if (!up && src === "Apothecary" && stillOn(t)) return "Stillness: the Negative Effect is prevented";
   if (c.fx === "immune") {
     if (up) {
       addEffect(t, { name: pre + "immune to " + n, src, immune: [n], turns: lt });
@@ -344,7 +345,12 @@ function apoDrink(by, f, t) {
 const APP_PHYS = ["ATT", "GRA", "LEW", "VIO"];
 const appGhost = t => {
   const o = recOf(t, "Apparition");
-  return !!o && !(o.c || {})["Made Physical (Milk / Semen / Anima / light)"] && !fxFlag(t, "appLit");
+  return (
+    !!o &&
+    !(o.c || {})["Made Physical (Milk / Semen / Anima / light)"] &&
+    !fxFlag(t, "appLit") &&
+    !(typeof succNear === "function" && succNear(t)) // S.U.C.C: vulnerable to Physical Actions while Near the active Device
+  );
 };
 const APP_MP = "Made Physical (Milk / Semen / Anima / light)";
 const appMakePhys = (st, o, why) => {

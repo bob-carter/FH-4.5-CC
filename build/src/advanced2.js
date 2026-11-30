@@ -340,6 +340,8 @@ function pePlaceOn(A, T, o, a) {
     const pb = REGS[BYKEY[o.key].n] && REGS[BYKEY[o.key].n].placeBlock; // a record's own placing condition (Handcuffs)
     const pbx = typeof pb === "function" ? pb(T, o, a) : "";
     if (pbx) return itemName(o) + " can't be placed: " + pbx;
+    if (BYKEY[o.key].s === "Ointments" && stillOn(T))
+      return itemName(o) + " can't be placed: Stillness prevents Ointments";
     const bw = bwHeadBlock(T, BYKEY[o.key]);
     if (bw) return "Brainwashing Headphones can't be placed: " + bw;
     // Headwear and Collars on the Head, One Collar, Chastity Device, a Special Key's lock (reg/item-pacification.js); an

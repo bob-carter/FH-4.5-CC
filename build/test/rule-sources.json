@@ -40155,5 +40155,37 @@
    "b": "Base",
    "q": "Army Region | +24 | +12"
   }
+ ],
+ "pbMv3.succ": [
+  {
+   "b": "Items",
+   "q": "Any Apparitions or Characters under the effects of Incorporeal Near S.U.C.C will find themselves unable to Change Positions and vulnerable to Physical Actions as long as the Device is Active."
+  },
+  {
+   "b": "Items",
+   "q": "Sustained Spells will not be drawn in if they had been originally Cast outside the influence of SUCC."
+  }
+ ],
+ "pbMv3.stillness": [
+  {
+   "b": "Magic",
+   "q": "- Negative Effects from Apothecary"
+  },
+  {
+   "b": "Magic",
+   "q": "- Effects From Semen"
+  },
+  {
+   "b": "Magic",
+   "q": "- Effects From Semen … - Enthrallment"
+  },
+  {
+   "b": "Magic",
+   "q": "- Ointments"
+  },
+  {
+   "b": "Magic",
+   "q": "Does not prevent Curses from being placed on them nor Roll Penalties caused by Curses or Characteristics."
+  }
  ]
 }

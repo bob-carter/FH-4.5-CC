@@ -949,6 +949,9 @@ const succNear = t =>
         (h === t || rangeBetween(h, t) === "Near")
     )
   );
+// Any Apparitions or Characters under the effects of Incorporeal Near the active S.U.C.C: unable to Change Positions, vulnerable to
+// Physical Actions (appGhost, sendIncoming, moveHeld). Sustained Spells Cast before it was active stay (only new casts are drawn in)
+const succHolds = t => succNear(t) && (!!recOf(t, "Apparition") || !!fxNamed(t, "Incorporeal"));
 REG("S.U.C.C (Supernatural Unit Concavity Creator)", {
   order: 5,
   itemUI: (st, o) => `<span class="tiny muted">${o.succOn ? "active" : "off"}</span>`,

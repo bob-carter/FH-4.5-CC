@@ -1390,6 +1390,7 @@ function sendIncoming(info) {
       // Elementals being Imbued" (Incorporeal: Terra)
       !(info.imb && info.imb.some(n => !immuneTo(t, n.split(":")[0].trim()))) &&
       !(info.sr && info.sr.ghost) && // a roll that reaches the Incorporeal (the T.I.E.D.U.P beam)
+      !succHolds(t) && // S.U.C.C: Incorporeal Near the active Device are vulnerable to Physical Actions
       fxFlag(t, "immunePhys")
     ) {
       immune.push(tabName(t));

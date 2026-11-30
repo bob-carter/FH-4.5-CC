@@ -304,6 +304,7 @@ function moveHeld(st) {
     why.push("it is Bound");
   if (Object.values(st.pen || {}).some(v => v > 0)) why.push("it is being Penetrated");
   if ((st.peApplied || []).some(r => r.env && !r.dis)) why.push("it is shackled to the Environment");
+  if (typeof succHolds === "function" && succHolds(st)) why.push("the S.U.C.C holds it in place");
   if (holdsAny(st)) why.push("it is Binding or Penetrating someone");
   return why;
 }

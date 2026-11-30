@@ -966,6 +966,7 @@ function peStr(r) {
 // layer first; ejaculating (forced or willing): ejac
 function bcSemen(t, hole, A) {
   if (!REG_N) return "";
+  if (stillOn(t)) return "Stillness: no Effects From Semen";
   const guard = !!regFirst("semenGuard", t, hole, A),
     out = [];
   ["@in", "@out"].forEach(lv => {

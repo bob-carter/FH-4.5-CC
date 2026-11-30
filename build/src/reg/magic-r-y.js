@@ -1025,10 +1025,15 @@ REG("Stillness", {
   boostTier: "Moderate",
   spellFx: () => ({
     flags: { stillness: 1 },
+    // Enthrallment: every Enthrallment Trait; Negative Effects from Apothecary, Effects From Semen and Ointments are checked where they
+    // apply (apoApply, bcSemen / cumHook, pePlaceOn: stillOn)
     immune: Object.keys(STATUS)
       .filter(n => /Elemental|Special/.test(STATUS[n].t || ""))
-      .concat(["Toxicology"]),
-    note: "Elemental / Special Status Effects, toxins and new roll penalties can't be applied"
+      .concat(
+        ["Toxicology"],
+        E.filter(e => e.g === "Enthrallment" && e.b !== "Item").map(e => e.n)
+      ),
+    note: "Elemental / Special Status Effects, Toxicology, Apothecary's Negative Effects, Effects From Semen, Enthrallment, Ointments and new roll penalties (not those from Curses or Characteristics) can't affect them"
   })
 });
 // Magic, Stop: "The following cannot be Activated while Stop is Active": Iron Bell, All Enthrallment Traits, Obedience Collar,
