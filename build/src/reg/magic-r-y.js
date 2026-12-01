@@ -425,12 +425,15 @@ REG("Sacratus", {
     maxStage: "Blemished",
     send: { noBar: 1, noEvaBonus: 1 },
     status: { n: "Dazzled", at: "Head" },
-    land: (p, d) => "Sacratus: Evasion bonuses and Barriers ignored" + (unholy(ST) ? " · damage doubled" : "")
+    land: (p, d) =>
+      "Sacratus: Evasion bonuses and Barriers ignored" +
+      (unholy(ST) && !elemPicked(ST, "Elemental Immunity", "Sacratus") ? " · damage doubled" : "")
   },
   // imbued hits on a Fallen Magical Girl, Undead or Demonic deal double damage (×3 for a Sacratus user with Holy)
   always: {
     damaged(st, r, p) {
-      if ((p.imbue || []).includes("Sacratus") && unholy(st)) {
+      // Elemental Immunity (Sacratus) cancels the Weakness (user ruling 2026-12-01)
+      if ((p.imbue || []).includes("Sacratus") && unholy(st) && !elemPicked(st, "Elemental Immunity", "Sacratus")) {
         const A2 = tabOf(p.fromId);
         const again =
           A2 && boosted(A2, "Sacratus") && A2.traits.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Sacratus");
@@ -441,9 +444,10 @@ REG("Sacratus", {
           r.txt += "Sacratus: Undead, Demonic and Fallen Magical Girl: Instantly Defeated · ";
           return r;
         }
-        const x = und === 1 ? 4 : again ? 3 : 2;
-        r.d *= x;
-        r.txt += "Sacratus ×" + x + " · ";
+        const x = und === 1 ? 4 : again ? 3 : 2,
+          dem = hasName(st, "Demonic") ? 2 : 1; // Demonic's own Weakness already doubled it (its elemTaken)
+        if (x / dem !== 1) r.d = fl((r.d * x) / dem);
+        r.txt += "Sacratus ×" + x + (dem > 1 ? " (with Demonic's ×2)" : "") + " · ";
       }
       return r;
     }

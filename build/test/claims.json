@@ -33965,14 +33965,6 @@
    "s": "built",
    "where": "entry Elemental Immunity (its data / registry record)"
   },
-  "Magic|Elemental Immunity|- Elemental Imbalance": {
-   "s": "gap",
-   "why": "Elemental Immunity: Elemental Imbalance's Resistance isn't upgraded to Negating (it is applied in the damage step after the Elemental one, reg/soul-e-h.js damaged) (re-read 2026-11-28)"
-  },
-  "Magic|Elemental Immunity|- Demonic": {
-   "s": "gap",
-   "why": "Elemental Immunity: Demonic's protection upgraded to Negating: the sheet gives Demonic no Elemental reduction to upgrade (only its Sacratus Weakness, which stays) (re-read 2026-11-28)"
-  },
   "Magic|Elemental Immunity|- Elemental Resistance": {
    "s": "built",
    "where": "entry Elemental Immunity (its data / registry record)"

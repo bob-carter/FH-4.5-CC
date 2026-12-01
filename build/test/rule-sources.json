@@ -40187,5 +40187,25 @@
    "b": "Magic",
    "q": "Does not prevent Curses from being placed on them nor Roll Penalties caused by Curses or Characteristics."
   }
+ ],
+ "pbEI.coats": [
+  {
+   "b": "Magic",
+   "q": "The following will have its protection upgraded from Reducing Elemental Damage to outright Negating it. … - Elemental Imbalance"
+  },
+  {
+   "r": "Elemental Immunity cancels any Weakness to its chosen Elemental, whatever the source (Elemental Imbalance's Vulnerabilities, Demonic: Sacratus, the Bestial coats); Elemental Resistance still does not.",
+   "d": "2026-12-01"
+  }
+ ],
+ "pbEI.demonic": [
+  {
+   "b": "Magic",
+   "q": "The following will have its protection upgraded from Reducing Elemental Damage to outright Negating it. … - Demonic"
+  },
+  {
+   "r": "Elemental Immunity cancels any Weakness to its chosen Elemental, whatever the source (Elemental Imbalance's Vulnerabilities, Demonic: Sacratus, the Bestial coats); Elemental Resistance still does not.",
+   "d": "2026-12-01"
+  }
  ]
 }

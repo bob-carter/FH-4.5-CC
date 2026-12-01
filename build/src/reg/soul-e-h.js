@@ -89,7 +89,8 @@ REG("Elemental Imbalance", {
           r.d = fl(r.d / 2);
           r.txt += el + " Resistance ½ · ";
         }
-        if (ib.vul.includes(el)) {
+        // Elemental Immunity to it cancels the Vulnerability (user ruling 2026-12-01)
+        if (ib.vul.includes(el) && !elemPicked(st, "Elemental Immunity", el)) {
           r.d *= 2;
           r.txt += el + " Vulnerability ×2 · ";
         }

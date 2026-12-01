@@ -807,7 +807,8 @@ function imbalanceOf(st) {
 REG("Demonic", {
   order: 30,
   immune: ["Stop"], // Characters can be Immune to Stop with Demonic (Magic, Stop)
-  // Sacratus damage against them doubled, Curse Rolls against them halved
+  // Sacratus damage against them doubled (a Weakness: Elemental Immunity to Sacratus cancels it, Elemental Resistance can't), Curse
+  // Rolls against them halved. The Sacratus record adds only what Undead / Fallen Magical Girl bring on top (×4 in all until v0.7.163.0)
   elemTaken(st, o, el) {
     if (el === "Sacratus") return { x: 2, dmgOnly: 1, txt: "Demonic: Sacratus ×2" };
   },

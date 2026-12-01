@@ -576,6 +576,9 @@ function elemCombine(L, brk) {
   });
   const up = k => L.some(v => v.up === k);
   if (red && up("neg")) imm = true;
+  // Elemental Immunity cancels any Weakness to its chosen Elemental (Fuzzy Fluff, Shiny Scales, Plushy Plumage, Slippery Slime,
+  // Elemental Imbalance, Holy, Demonic …: user ruling 2026-12-01); Elemental Resistance still does not
+  if (up("neg")) inc = 1;
   const abs = imm && up("abs");
   if (brk) return imm ? { f: abs ? 0.25 : 0.5 } : { f: inc };
   if (imm) return { f: 0, abs };

@@ -1,8 +1,9 @@
-Full check: current v0.7.162.0 against HEAD (fc3aedb)
+Full check: current v0.7.163.0 against HEAD (23bf713)
 Goldens: 2441 / 2441 match
-Interactions: 26 / 26 match
+Interactions: 25 / 26 match
+  damage chain: hits log
 Tables: 1 differences (478 entries)
-  FX_DEFS Stillness: differs
-Rules: 2397 / 2397 pass
+  IMBUE Sacratus: differs
+Rules: 2399 / 2399 pass
 Files: 71 / 71 pass
-FAILED in 228 s
+FAILED in 230 s
