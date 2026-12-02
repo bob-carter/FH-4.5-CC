@@ -47,6 +47,7 @@ const hpLeftTxt = (st, part) => {
 // Options After Being Bound: an Opponent's Offensive Rolls made while they are Bound can't be Evaded by the one who Grappled them
 // with their Arms (unless they Release them); a Tentacle or Hair Tendril Grappling can't Evade a roll aimed at it
 function bindsWithArms(tst, p) {
+  if (isHordeT(tst)) return false; // an Enemy Horde continues to make other Actions unhindered while Binding
   if (!tst || !p || !p.fromId || typeof holdsOf !== "function") return false;
   return holdsOf(tst).bind.some(x => {
     if (TAB_ID(x.t) !== p.fromId) return false;
@@ -282,6 +283,12 @@ function rollTargetsRaw() {
     const M = g.members
       .map(tabOf)
       .filter(s => s && s !== ST && ((mode === "group" && !(curSR() || {}).boostAoe) || !isAlly(s, ST)));
+    // an Enemy Horde: AOE Actions can affect Multiple Groups at Once as long as they are Far from them (2 / 3 / 4 Groups)
+    if (mode === "group" && isHordeT(ST) && R.hGroups)
+      ENC.groups
+        .filter(x => x !== g && R.hGroups[x.id] && relOf(groupOf(ST), x) === "Far" && relOf(groupOf(ST), g) === "Far")
+        .slice(0, (HORDE_AOE[hordeU(ST).size] || 2) - 1)
+        .forEach(x => x.members.map(tabOf).forEach(s => s && s !== ST && !M.includes(s) && M.push(s)));
     // Large Explosive: the characters Far from the group too
     if (mode === "group" && (curSR() || {}).aoe === "groupFar")
       TABS.forEach(s => {
@@ -299,6 +306,15 @@ function rollTargetsRaw() {
     return M;
   }
   const t = R.vs && tabOf(R.vs);
+  // an Enemy Horde: Single-Target Actions can affect Multiple Characters within a Group (Team 1 … Army Region 12)
+  if (t && t !== ST && isHordeT(ST) && R.hMore) {
+    const g = groupOf(t),
+      more = hordeOn(R.hMore, 99)
+        .map(tabOf)
+        .filter(x => x && x !== t && x !== ST && groupOf(x) === g)
+        .slice(0, (hordeU(ST).idx | 0) - 1);
+    return [t].concat(more);
+  }
   return t && (t !== ST || isSpellRoll()) ? [t] : [];
 }
 // Spells (Combat Spells and Magic Trait Spells) may target the caster, e.g. to buff themselves
@@ -400,6 +416,86 @@ function graRollNow() {
   const sr = R.type.startsWith("SR:") ? curSR() : null;
   return !!(sr && !sr.part && srKey(sr) === "GRA");
 }
+// an Enemy Horde's roll setup: more Characters in the Group (Single-Target), more Far Groups (AOE), more Body Parts / Zones / Curses
+function hordeControls(mode) {
+  const R = ST.roll,
+    u = hordeU(ST),
+    box = (path, m, L, max, lbl) =>
+      L.length
+        ? `<div style="flex-basis:100%"><label>${esc(lbl)} (${u.name}: up to ${max})</label><div class="flex small" style="flex-wrap:wrap;gap:8px">${L.map(([k, n]) => chk(path + "." + k, !!(m || {})[k], n)).join("")}</div></div>`
+        : "";
+  let h = "";
+  const t = mode === "single" && R.vs && tabOf(R.vs);
+  if (t && t !== ST && OFFR.includes(R.type) && (u.idx | 0) > 1) {
+    const L = (groupOf(t) ? groupOf(t).members : []).map(tabOf).filter(x => x && x !== t && x !== ST);
+    h += box(
+      "roll.hMore",
+      R.hMore,
+      L.map(x => [TAB_ID(x), tabName(x)]),
+      (u.idx | 0) - 1,
+      "Also against (Single-Target)"
+    );
+  }
+  if (mode === "group") {
+    const g = ENC.groups.find(x => x.id === R.vsGroup),
+      L = ENC.groups.filter(x => x !== g && relOf(groupOf(ST), x) === "Far");
+    if (g && relOf(groupOf(ST), g) === "Far")
+      h += box(
+        "roll.hGroups",
+        R.hGroups,
+        L.map(x => [x.id, groupLabel(x)]),
+        (HORDE_AOE[u.size] || 2) - 1,
+        "Also the Far groups (AOE)"
+      );
+  }
+  if (t && !R.peUse) {
+    const tC = computeFor(t);
+    if (R.type === "GRA")
+      h += box(
+        "roll.hParts",
+        R.hParts,
+        tC.parts.filter(p => p.n !== R.vsPart && !t.bound[p.n] && p.n !== "Main Body").map(p => [p.n, p.n]),
+        2 * u.idx,
+        "Also Bind"
+      );
+    if (R.type === "VIO")
+      h += box(
+        "roll.hZones",
+        R.hZones,
+        [
+          ["O", "Oral"],
+          ["P", "Pussy"],
+          ["A", "Ass"]
+        ].filter(([z]) => z !== (R.vsZone || "P")),
+        2 * u.idx,
+        "Also Penetrate"
+      );
+    if (R.type === "LEW")
+      h += box(
+        "roll.hZones",
+        R.hZones,
+        [
+          ["O", "Oral"],
+          ["P", "Pussy"],
+          ["A", "Ass"],
+          ["CK", "Cock"],
+          ["B", "Breasts"],
+          ["N", "Nipples"],
+          ["CT", "Clit"],
+          ["NE", "Non-Erotic"]
+        ].filter(([z]) => z !== (R.vsZone || "P") && !zoneBlock(t, "LEW", z)),
+        (HORDE_LEW[u.size] || 2) - 1,
+        "Also the zones"
+      );
+    if (R.type === "CUR")
+      h += `<div><label>More Curses at once (${u.name})</label>${sel(
+        "roll.hCurses",
+        Array.from({ length: (HORDE_CUR[u.size] || 1) + 1 }, (x, i) => [i, i ? "+" + i : "none"]),
+        +R.hCurses || 0
+      )}</div>`;
+  }
+  return h;
+}
 function vsControls() {
   const R = ST.roll;
   const others = TABS.filter(s => s !== ST);
@@ -415,6 +511,11 @@ function vsControls() {
   const key0 = OFFR.includes(R.type) ? R.type : srK;
   const offensive = !!key0 || spell || R.type.startsWith("TSPELL:");
   let h = `<div class="row" style="margin-top:8px">`;
+  if ((mode === "omni" || mode === "group") && rollTargets().some(isHordeT)) {
+    const H = rollTargets().find(isHordeT),
+      P = computeFor(H).parts.map(p => [p.n, p.n]);
+    h += `<div><label>Body part on the Horde</label>${sel("roll.hAoePart", P, R.hAoePart || "Main Body")}</div>`;
+  }
   if (mode === "omni")
     h += `<div><label>Targets</label><input value="Omni: everyone${R.omniSelf ? "" : " except " + esc(tabName(ST))} (Main Body)" disabled></div><div class="shrink"><label>&nbsp;</label>${chk("roll.omniSelf", R.omniSelf, "Include yourself")}</div>`;
   else if (mode === "near") {
@@ -447,6 +548,7 @@ function vsControls() {
       ),
       R.vs || ""
     )}</div>`;
+  if (isHordeT(ST)) h += hordeControls(mode);
   if ((R.type === "ATT" || srWhirl()) && regRule(ST, "whirlwind"))
     h += `<div class="shrink"><label>&nbsp;</label>${chk("roll.whirl", R.whirl, "Whirlwind Dance (AOE, 2 AP)")}</div>`;
   const T = rollTargets();
@@ -1113,6 +1215,55 @@ function willingChance(A, p) {
 // a Horde and a roll's reach (Base Mechanics, Reaction Against …): Status Effects from Dense Single-Target (Small only), AOE (Small / Medium),
 // Omni (all); non-damaging effects: never Single-Target, AOE Small / Medium, Omni all
 const isHordeT = t => !!(t && t.id && t.id.type === "Enemy" && t.enemy && t.enemy.horde);
+// a Horde's Unit Size now (the Unit Size drops with its HP: hordeDown) and what it changes (Enemy Horde Management):
+// Single-Target reaches up to idx Characters within a Group; AOE up to 2 / 3 / 4 Groups (the others Far from it); Lewd reaches
+// 2 / 4 / 8 Body Parts per Character at once; Grapple / Violate Bind or Penetrate up to 2 × idx Additional Body Parts and up to idx
+// Characters at a time; Curse +1 / +2 / +3 Curses at once
+const hordeU = t => computeFor(t).horde || hordeUnit(t.enemy.members | 0);
+const HORDE_AOE = { Small: 2, Medium: 3, Large: 4 },
+  HORDE_LEW = { Small: 2, Medium: 4, Large: 8 },
+  HORDE_CUR = { Small: 1, Medium: 2, Large: 3 };
+const hordeOn = (m, max) =>
+  Object.keys(m || {})
+    .filter(k => m[k])
+    .slice(0, Math.max(0, max));
+// the extra copies a Horde's plain Grapple / Violate / Lewd / Curse sends to t besides P (not when an Item, a Special or a Spell
+// already reaches Multiple Body Parts: "this Bonus will not apply")
+function hordeExtras(P, t) {
+  const R = ST.roll;
+  if (!isHordeT(ST) || P.multi || R.peUse || !OFFR.includes(R.type) || R.type !== P.type) return [];
+  const u = hordeU(ST),
+    tC = computeFor(t),
+    cp = (o, lbl) =>
+      Object.assign({}, P, { id: uid(), done: [], tried: [] }, o, { label: P.label + " (Horde: " + lbl + ")" });
+  if (P.type === "GRA")
+    return hordeOn(R.hParts, 2 * u.idx)
+      .filter(n => n !== P.part && tC.parts.some(x => x.n === n) && !t.bound[n])
+      .map(n => cp({ part: n }, "also the " + n));
+  if (P.type === "VIO")
+    return hordeOn(R.hZones, 2 * u.idx)
+      .filter(z => z !== P.zone && ["O", "P", "A"].includes(z))
+      .map(z => cp({ zone: z }, "also " + (ZONENAME[z] || z)));
+  if (P.type === "LEW")
+    return hordeOn(R.hZones, (HORDE_LEW[u.size] || 2) - 1)
+      .filter(z => z !== P.zone)
+      .map(z => cp({ zone: z, part: lewdPart(tC, z) }, "also " + (ZONENAME[z] || z)));
+  if (P.type === "CUR")
+    return Array.from({ length: Math.min(+R.hCurses || 0, HORDE_CUR[u.size] || 1) }, (x, i) =>
+      cp({}, "Curse " + (i + 2))
+    );
+  return [];
+}
+// a Horde's Grapple / Violate on a Character it doesn't hold yet, once it holds its limit of Characters
+function hordeHoldFull(t, type) {
+  if (!isHordeT(ST) || (type !== "GRA" && type !== "VIO")) return "";
+  const h = holdsOf(ST),
+    held = new Set(h.bind.map(x => x.t).concat(h.pen.map(x => x.t)));
+  const n = hordeU(ST).idx | 0;
+  return !held.has(t) && held.size >= n
+    ? "the Horde already holds " + held.size + " Characters (its limit, " + hordeU(ST).name + ")"
+    : "";
+}
 function hordeReach(t, p, kind) {
   if (!isHordeT(t)) return true;
   const size = (computeFor(t).horde || {}).size || "Small";
@@ -1140,7 +1291,9 @@ function buildPayload(info, type, t, multi, tC) {
       info.sr && info.sr.part
         ? info.sr.part
         : multi
-          ? "Main Body"
+          ? isHordeT(t) && R.hAoePart && tC.parts.some(x => x.n === R.hAoePart)
+            ? R.hAoePart
+            : "Main Body"
           : R.type === "LEW" || (info.sr && !info.sr.spell && srKey(info.sr) === "LEW")
             ? lewdPart(tC, (info.sr && info.sr.zone) || R.vsZone || "P")
             : R.vsPart || "Main Body"
@@ -1415,8 +1568,16 @@ function sendIncoming(info) {
       immune.push(tabName(t) + " (a Horde: non-damaging effects need AOE or Omni)");
       return;
     }
+    {
+      const hf = hordeHoldFull(t, type);
+      if (hf) {
+        immune.push(tabName(t) + " (" + hf + ")");
+        return;
+      }
+    }
     const k = sentK++,
       P = buildPayload(infoFor(k), type, t, multi, tC);
+    if (multi && rollMode() === "omni") P.omni = 1;
     if (k > 0 && k < nR) rollsTxt.push(tabName(t) + " " + P.total);
     if (grp) P.grp = grp;
     if (conc > 1) {
@@ -1439,6 +1600,7 @@ function sendIncoming(info) {
       return;
     }
     (t.incoming = t.incoming || []).push(P);
+    hordeExtras(P, t).forEach(x => t.incoming.push(x));
     if (info.counter && P.undodge && autoHit(t, P)) autoN++;
     else autoReact(t, P);
   });
@@ -1948,6 +2110,15 @@ const ENC_ACT = {
         const md = moreDamage(p, part, d);
         d = md.d;
         msg += md.txt;
+      }
+      // AOE and Omni Attacks against an Enemy Horde: Damage multiplied by its Unit Size (AOE ×1 … ×12, Omni ×2 … ×24)
+      if (isHordeT(ST) && p.multi && d > 0) {
+        const u = hordeU(ST),
+          x = (p.omni ? 2 : 1) * (u.idx | 0);
+        if (x > 1) {
+          d *= x;
+          msg += "(" + (p.omni ? "Omni" : "AOE") + " against a " + u.name + " Horde ×" + x + ") ";
+        }
       }
       if (isHordeT(ST) && !p.multi && !p.multiParts) {
         const one = fl(C.maxOf(part) / Math.max(1, ST.enemy.members | 0));

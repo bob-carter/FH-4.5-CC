@@ -791,7 +791,7 @@ function endTurn() {
   ST.cur.sensThisTurn = 0;
   ST.cur.discount = 0;
   // outside battle, Pleasure goes down 10 every Post (Base Mechanics, Pleasure Reduction)
-  if (!ST.cur.inBattle && auto("turnOther") && (ST.cur.pp | 0) > 0) {
+  if (!ST.cur.inBattle && auto("turnOther") && (ST.cur.pp | 0) > 0 && !badgeOn(ST, "Hot & Bothered")) {
     const b = ST.cur.pp;
     ST.cur.pp = Math.max(0, b - 10);
     notes.push("Outside battle: PP " + b + " → " + ST.cur.pp);

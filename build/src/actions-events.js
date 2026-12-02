@@ -974,7 +974,9 @@ const ACT = {
         .filter(Boolean)
         .join("\n")
     );
-    if (rm && ok) ST.bc = ST.bc.filter(x => x !== o);
+    if (rm && ok && e.b === "Curse" && badgeOn(ST, "Forever Marked"))
+      log("Forever Marked (Challenge Badge)", e.n + " can't be Removed");
+    else if (rm && ok) ST.bc = ST.bc.filter(x => x !== o);
     commit();
   },
   awardEP() {

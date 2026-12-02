@@ -2152,7 +2152,7 @@ function computeDice(st, C, F, S) {
         why["fx" + t.id] = t.name + ": d" + t.dice[k];
       }
   });
-  if (typeof cockPenetrating === "function" && TABS.includes(st) && cockPenetrating(st).length) {
+  if (typeof cockPenetrating === "function" && TABS.includes(st) && !isHordeT(st) && cockPenetrating(st).length) {
     dis.add("EVA");
     why.pen = "Penetrating with a Cock: Evasion disabled";
   }

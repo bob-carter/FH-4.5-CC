@@ -87,4 +87,4 @@ X("Leather Bullwhip",{},{c:[["Using (−50 Lewd)",{LEW:-50},1]]});
 G("Narrative","Something",0);
 X("Something of Note",{},{t:WT.map(([n,w],i)=>[n+" (W"+w+", OD "+(10<<i)+")",{},{},[],[],{w:w,od:10<<i}])});
 G("Narrative","Challenge Badges",0);
-X("Challenge Badge",{},{t:[["Stay Pure",{}],["Hot & Bothered",{}],["Bred",{}],["Forever Marked",{}],["Broken Forevermore",{}],["Squirm",{}]],note:"Squirm: add the extra Sensitivity penalty for the chosen body part in the manual modifier column."});
+X("Challenge Badge",{},{t:[["Stay Pure",{}],["Hot & Bothered",{}],["Bred",{}],["Forever Marked",{}],["Broken Forevermore",{}],["Squirm",{}]],note:"Once Equipped, a Badge can't be Removed. Squirm: pick the zone and the penalty on the item."});

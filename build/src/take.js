@@ -8,6 +8,7 @@ const indelible = o => blessedHas(o, "Indelible"); // a Sanctified pick (reg/mod
 // why o can't be taken from st now ("" = it can)
 function takeBlock(st, o) {
   if (itemIs(o, "fixed")) return itemName(o) + " can't be Dropped, Taken or Given"; // item.fixed: Fake Nails
+  if (o.eq && isBadge(o)) return "A Challenge Badge can't be interacted with once Equipped";
   if (o.paIn) return itemName(o) + " is integrated into Power Armor: it can't be taken";
   if (typeof tapeGuards === "function" && tapeGuards(st, o))
     return itemName(o) + " is held by Adhesive Surgical Tape: it can't be Removed";

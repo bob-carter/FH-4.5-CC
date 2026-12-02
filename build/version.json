@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.163.0",
+  "version": "0.7.164.0",
   "changelog": [
+    {
+      "v": "0.7.164.0",
+      "date": "2026-12-02",
+      "notes": [
+        "Partial build-out 24 (Phase 3F, F2 part 4: the Enemy Horde's rules, Challenge Badge)",
+        "Enemy Hordes: a Single-Target action can reach more Characters in the target's Group (Team 1 … Army Region 12) and an AOE more Far Groups (Small 2, Medium 3, Large 4), picked in the roll setup. Lewd reaches more Zones at once (2 / 4 / 8), Grapple and Violate more Body Parts (+2 … +24), Curse more Curses (+1 / +2 / +3).",
+        "Enemy Hordes hold at most as many Characters as their Unit Size allows (Team 1 … Army Region 12), and keep acting freely while Binding or Penetrating. AOE and Omni Attacks against a Horde can aim at any Body Part and deal damage × its Unit Size (AOE ×1 … ×12, Omni ×2 … ×24).",
+        "Challenge Badge: once Equipped it can't be Removed, Taken or Targeted. Stay Pure: each Virginity lost cuts Max MM (Oral 20%, Ass 40%, Pussy / Cock 60%). Hot & Bothered: no Pleasure drop between Battles until a Rest. Bred: Impregnation is a permanent Defeat. Forever Marked: Lewd Curses can't be Removed. Broken Forevermore: a degraded Chastity Barrier can't be Repaired. Squirm: pick a zone and a Sensitivity penalty on the Badge."
+      ]
+    },
     {
       "v": "0.7.163.0",
       "date": "2026-12-01",

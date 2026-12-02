@@ -2836,6 +2836,48 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 24 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F2 part 4): the Enemy Horde's targeting and Offensive Roll differences, the AOE / Omni multiplier, Challenge Badge
+  { const away=(A,X,rg)=>{ const n=splitOff(X); ENC.rel[relKey(n.id,groupOf(A).id)]=rg; encNormalize(); };
+    const horde=m=>{ fresh(); const H=h.mk("Horde","Enemy","Both"); H.enemy.horde=true; H.enemy.members=m; const L=[0,1,2,3].map(i=>{ const X=h.mk("Hero"+i,"Heroine","Pussy"); h.near(H,X); return X; }); [H].concat(L).forEach(t=>{ h.go(t); ACT.startBattle(); t.cur.ap=9; }); h.go(H); return [H].concat(L); };
+    const got=(L,H)=>L.map(X=>(X.incoming||[]).filter(p=>p.fromId===TAB_ID(H)).length);
+    rule("pbHd.single","Enemy Hoard Targeting Mechanics: Single-Target Actions can affect Multiple Characters within a Group (Team 1, Squad 2, Section 3, Platoon 4 … Army Region 12)",()=>{
+      const run=m=>{ const [H,X,Y,Z,W]=horde(m); h.roll(H,X,"ATT",{hMore:{[TAB_ID(Y)]:true,[TAB_ID(Z)]:true,[TAB_ID(W)]:true}}); return got([X,Y,Z,W],H); };
+      return [[[1,0,0,0],[1,1,0,0],[1,1,1,0],[1,1,1,1]],[run(4),run(12),run(20),run(40)]]; });
+    rule("pbHd.aoe","Enemy Hoard Targeting Mechanics: AOE Actions can affect Multiple Groups at Once as long as they are Far from them (Small 2, Medium 3, Large 4)",()=>{
+      const run=m=>{ const [H,X,Y,Z,W]=horde(m); [X,Y,Z,W].forEach(t=>away(H,t,"Far")); h.go(H); Object.assign(H.roll,{type:"SPELL:Minor",spType:"AOE",vsGroup:groupOf(X).id,hGroups:{[groupOf(Y).id]:true,[groupOf(Z).id]:true,[groupOf(W).id]:true}}); return rollTargets().length; };
+      return [[2,3,4],[run(40),run(100),run(30000)]]; });
+    rule("pbHd.parts","Offensive Roll Differences: Lewd (Body Parts Targeted at Once: Small 2, Medium 4, Large 8); Grapple & Violate (Additional Body Parts Bound or Penetrated: Team +2 … Army Region +24); Curse (Additional Curses at Once: Small +1, Medium +2, Large +3)",()=>{
+      const n=(m,type,o)=>{ const [H,X]=horde(m); h.roll(H,X,type,o); return got([X],H)[0]; };
+      const gra={vsPart:"Left Arm",hParts:{"Right Arm":true,"Left Leg":true,"Right Leg":true}}, vio={vsZone:"P",hZones:{O:true,A:true}}, lew={vsZone:"P",hZones:{O:true,A:true,B:true,N:true,CT:true,NE:true}};
+      return [[3,4,3,2,4,2,4],[n(4,"GRA",gra),n(12,"GRA",gra),n(4,"VIO",vio),n(4,"LEW",lew),n(100,"LEW",lew),n(4,"CUR",{hCurses:3}),n(30000,"CUR",{hCurses:3})]]; });
+    rule("pbHd.hold","Grapple & Violate: An Enemy Hoard can continue to make other Actions unhindered while Bounding and Penetrating, but there is a limit to how many Characters can be Bound or Penetrated by them at a time (Team 1 … Army Region 12)",()=>{
+      const [H,X,Y]=horde(4); X.bound["Left Arm"]=true; X.boundBy={"Left Arm":{by:TAB_ID(H),name:"Horde",with:"Right Arm"}}; X.boundStr={"Left Arm":50};
+      h.roll(H,Y,"GRA",{vsPart:"Left Arm"}); h.roll(H,X,"GRA",{vsPart:"Right Arm"});
+      const [H2,A,B]=horde(12); A.bound["Left Arm"]=true; A.boundBy={"Left Arm":{by:TAB_ID(H2),name:"Horde"}}; A.boundStr={"Left Arm":50}; h.roll(H2,B,"GRA",{vsPart:"Left Arm"});
+      return [[0,1,1,false,false],[got([Y],H)[0],got([X],H)[0],got([B],H2)[0],moveHeld(H).some(w=>/Binding/.test(w)),bindsWithArms(H,{fromId:TAB_ID(X),part:"Main Body"})]]; });
+    rule("pbHd.aoeDmg","AOE & Omni: AOE and Omni Attacks can Target Any Body Part and will have their Damage multiplied based on the Unit Size of the Enemy Hoard (AOE Team x1 … Army Region x12, Omni x2 … x24)",()=>{
+      const hit=(m,omni)=>{ fresh(); const H=h.mk("Horde","Enemy","Both"); H.enemy.horde=true; H.enemy.members=m; H.enemy.hp=100000; const A=h.mk("Caster","Heroine","Pussy"); h.near(A,H); h.go(H); const hp0=computeFor(H).hpOf("Main Body");
+        H.incoming=[{id:uid(),fromId:TAB_ID(A),from:"A",type:"SPELL",label:"t",total:50,dmg:10,part:"Main Body",multi:true,omni:omni?1:0,done:[],tried:[]}]; ACT.incAccept({dataset:{id:H.incoming[0].id}}); return hp0-computeFor(H).hpOf("Main Body"); };
+      const part=(()=>{ fresh(); const H=h.mk("Horde","Enemy","Both"); H.enemy.horde=true; H.enemy.members=30; const A=h.mk("Caster","Heroine","Pussy"); h.go(A); A.roll.hAoePart="Left Arm"; return buildPayload({label:"x",total:10,dmg:5},"SPELL",H,true,computeFor(H)).part; })();
+      return [[10,40,80,120,"Left Arm"],[hit(4,0),hit(30,0),hit(30,1),hit(600000,0),part]]; });
+    const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
+    const badge=(st,i)=>{ const o=h.give(st,IT("Challenge Badge"),{tier:i,eq:false}); h.go(st); const k=st.items.indexOf(o); setPath("items."+k+".eq",true); afterBind("items."+k+".eq",true); commit(); return o; };
+    rule("pbCB.permanent","Challenge Badge: Badges cannot be interacted with in any way during the Roleplay; Once Equipped, they cannot be Removed; Their Effect is Permanent",()=>{
+      fresh(); const A=h.mk("Daredevil","Heroine","Pussy"); const o=badge(A,1); const k=A.items.indexOf(o); setPath("items."+k+".eq",false); afterBind("items."+k+".eq",false);
+      return [[true,true,false],[o.eq,!!takeBlock(A,o),itemAimList(A).some(x=>x.id===o.id)]]; });
+    rule("pbCB.stayPure","Stay Pure: Losing a Virginity will result in a Permanent Loss of their Max MM (Oral 20%, Ass 40%, Pussy / Cock 60%)",()=>{
+      fresh(); const A=h.mk("Daredevil","Heroine","Pussy"); badge(A,0); const mm0=compute(A).stats.MM; const lose=n=>{ A.chars.push({id:uid(),key:E.find(e=>e.n===n&&e.b==="Body").key,tier:0,tier2:0,v:0,k:{},c:{},on:true}); h.go(A); commit(); return compute(A).stats.MM; };
+      const a=lose("Popped Throat Barrier"), b=lose("Deflowered");
+      return [[Math.floor(mm0*0.8),Math.floor(mm0*0.8*0.4)],[Math.floor(a),Math.floor(b)]]; });
+    rule("pbCB.others","Challenge Badge: Hot & Bothered (Pleasure does not decrease in between Battles until Rest); Bred (Impregnation is a Permanent Defeat); Forever Marked (Lewd Curses cannot be Removed); Broken Forevermore (Once their Chastity Barrier has been Broken, it can never be Restored); Squirm (Give Any Body Part an Extra Sensitivity Roll Penalty of Any Amount)",()=>{
+      const pp=b=>{ fresh(); const A=h.mk("D","Heroine","Pussy"); if(b) badge(A,1); h.go(A); A.cur.pp=100; endTurn(); return A.cur.pp; };
+      const bred=b=>{ fresh(); const A=h.mk("D","Heroine","Pussy"); if(b) badge(A,2); A.preg=Object.assign(A.preg||{},{stage:1}); h.go(A); return defeatedNow(A); };
+      const mark=b=>{ fresh(); const A=h.mk("D","Heroine","Pussy"); if(b) badge(A,3); const c=h.give(A,E.find(e=>e.b==="Curse")); h.go(A); EXTRA_PROMPT.bcRemove(c.id); return A.bc.includes(c); };
+      const brk=b=>{ fresh(); const A=h.mk("D","Heroine","Pussy"); if(b) badge(A,4); const o=h.give(A,"Chastity Barrier"); o.fails=1; A.cur.mm=5000; h.go(A); return REGS["Chastity Barrier"].ability.ok(); };
+      const sq=()=>{ fresh(); const A=h.mk("D","Heroine","Pussy"); const o=badge(A,5); const s0=((compute(A).sen||{}).SEN_P||{add:0}).add; o.sqZone="P"; o.sqPen=7; h.go(A); return s0-((compute(A).sen||{}).SEN_P||{add:0}).add; };
+      return [[100,90,true,false,true,false,true,"",7],[pp(1),pp(0),bred(1),bred(0),mark(1),mark(0),/Broken Forevermore/.test(brk(1)),brk(0),sq()]]; });
+  }
+
   // ---- ruling 2026-12-01: Elemental Immunity cancels any Weakness to its chosen Elemental; Sacratus doubled once against Demonic
   { const EL=n=>IMB_ELEM.indexOf(n);
     const hit=(gv,el)=>{ const [A,X]=pair(); gv.forEach(([n,o])=>h.give(X,n,o)); h.go(X); const hp0=computeFor(X).hpOf("Main Body"); X.incoming=[{id:uid(),fromId:TAB_ID(A),from:"A",type:"ATT",label:"t",total:50,dmg:10,part:"Main Body",imbue:[el],done:[],tried:[]}]; ACT.incAccept({dataset:{id:X.incoming[0].id}}); return hp0-computeFor(X).hpOf("Main Body"); };

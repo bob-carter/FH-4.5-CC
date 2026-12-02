@@ -311,6 +311,93 @@ function vialUse(st, o) {
   if (rec) rec.lastVial = f;
   return out;
 }
+// Challenge Badge (a Self-Imposed Challenge): once Equipped it can't be Removed or interacted with (the unequip is refused, takeBlock,
+// never aimed at). Each Badge's Restriction: Stay Pure (a Virginity lost while it is worn: Max MM −20% Oral, −40% Ass, −60% Pussy /
+// Cock, each loss a factor on what is left), Hot & Bothered (no Pleasure decrease outside battle until a Rest), Bred (Impregnation:
+// Defeated for good), Forever Marked (Lewd Curses can't be Removed), Broken Forevermore (a Chastity Barrier that has degraded can't be
+// Repaired), Squirm (an Extra Sensitivity Roll Penalty of Any Amount on the Body Part picked)
+const BADGES = ["Stay Pure", "Hot & Bothered", "Bred", "Forever Marked", "Broken Forevermore", "Squirm"];
+const isBadge = o => !!o && !!BYKEY[o.key] && BYKEY[o.key].n === "Challenge Badge";
+const badgesOf = st => (st.items || []).filter(o => isBadge(o) && o.eq && !o.dropped);
+const badgeOn = (st, n) => !!st && badgesOf(st).some(o => BADGES[o.tier | 0] === n);
+const VIRG_LOST = {
+  "Popped Throat Barrier": ["Oral", 20],
+  "Forbidden Pleasure": ["Ass", 40],
+  "Deflowered": ["Pussy", 60],
+  "Stud": ["Cock", 60]
+};
+const SQUIRM_Z = [
+  ["O", "Oral"],
+  ["P", "Pussy"],
+  ["A", "Ass"],
+  ["CK", "Cock"],
+  ["B", "Breasts"],
+  ["N", "Nipples"],
+  ["CT", "Clit"],
+  ["NE", "Non-Erotic"]
+];
+REG("Challenge Badge", {
+  order: 30,
+  item: { noAim: (st, o) => !!o.eq },
+  itemUI: (st, o, i) => {
+    const b = BADGES[o.tier | 0];
+    if (b === "Squirm")
+      return (
+        `<label class="inline">Squirm on ${sel(`items.${i}.sqZone`, [["", "— pick —"]].concat(SQUIRM_Z), o.sqZone || "", 'style="width:auto"')}</label>` +
+        `<label class="inline">penalty ${num(`items.${i}.sqPen`, o.sqPen | 0, "xs")}</label>`
+      );
+    if (b === "Stay Pure" && (o.vLost || []).length)
+      return `<span class="tiny muted">Max MM lost to: ${esc(o.vLost.map(n => VIRG_LOST[n][0] + " " + VIRG_LOST[n][1] + "%").join(", "))}</span>`;
+    return "";
+  },
+  // Stay Pure: the Virginities lost after it was Equipped (o.vBase: those already lost then)
+  sync(st, o) {
+    if (!o.eq || BADGES[o.tier | 0] !== "Stay Pure") return;
+    const now = st.chars
+      .filter(x => x.on !== false && BYKEY[x.key] && VIRG_LOST[BYKEY[x.key].n])
+      .map(x => BYKEY[x.key].n);
+    if (!o.vBase) {
+      o.vBase = now;
+      o.vLost = [];
+      return;
+    }
+    now.forEach(n => {
+      if (o.vBase.includes(n) || (o.vLost || []).includes(n)) return;
+      (o.vLost = o.vLost || []).push(n);
+      (st.log = st.log || []).unshift({
+        title: "Stay Pure (Challenge Badge)",
+        body: VIRG_LOST[n][0] + " Virginity lost: Max MM −" + VIRG_LOST[n][1] + "% for good",
+        turn: st.cur.turn,
+        t: Date.now()
+      });
+    });
+  },
+  mods(st, o) {
+    if (!o.eq) return;
+    const b = BADGES[o.tier | 0],
+      L = [];
+    if (b === "Stay Pure" && (o.vLost || []).length) {
+      const f = o.vLost.reduce((m, n) => m * (1 - VIRG_LOST[n][1] / 100), 1);
+      L.push([
+        "MM*",
+        f,
+        "Stay Pure: Max MM ×" + Math.round(f * 100) / 100 + " (" + o.vLost.map(n => VIRG_LOST[n][0]).join(", ") + ")"
+      ]);
+    }
+    if (b === "Squirm" && o.sqZone && Math.abs(+o.sqPen || 0))
+      L.push(["SEN_" + o.sqZone, -Math.abs(+o.sqPen | 0), "Squirm (Challenge Badge)"]);
+    return L;
+  },
+  // Bred: Impregnation is a Permanent Defeat
+  defeatAt(st, o) {
+    if (
+      o.eq &&
+      BADGES[o.tier | 0] === "Bred" &&
+      (st.status.some(s => s.name === "Pregnant") || (st.preg && (st.preg.stage | 0) > 0))
+    )
+      return "yes";
+  }
+});
 REG("Something of Note", {
   order: 5,
   orders: { "always.block": 5.03 },

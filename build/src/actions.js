@@ -229,7 +229,9 @@ function afterBind(path, val) {
     // Unequipping an Insertable: the Orifice must be Exposed
     const m = path.match(/^items\.(\d+)\.eq$/),
       o = m && !val ? ST.items[+m[1]] : null,
-      w = o && insEquipBlock(ST, o, false);
+      w =
+        (o && isBadge(o) ? "A Challenge Badge can't be Removed once Equipped" : "") ||
+        (o && insEquipBlock(ST, o, false));
     if (w) {
       o.eq = true;
       note(w);

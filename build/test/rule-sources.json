@@ -40207,5 +40207,281 @@
    "r": "Elemental Immunity cancels any Weakness to its chosen Elemental, whatever the source (Elemental Imbalance's Vulnerabilities, Demonic: Sacratus, the Bestial coats); Elemental Resistance still does not.",
    "d": "2026-12-01"
   }
+ ],
+ "pbHd.single": [
+  {
+   "b": "Base",
+   "q": "Unit Size changes how Single-Target and AOE perform when used by an Enemy Hoard on other Characters. Omni will behave as normal."
+  },
+  {
+   "b": "Base",
+   "q": "Single-Target Actions can affect Multiple Characters within a Group."
+  },
+  {
+   "b": "Base",
+   "q": "Team | 1"
+  },
+  {
+   "b": "Base",
+   "q": "Squad | 2"
+  },
+  {
+   "b": "Base",
+   "q": "Section | 3"
+  },
+  {
+   "b": "Base",
+   "q": "Platoon | 4"
+  },
+  {
+   "b": "Base",
+   "q": "Platoon | 4 … Company | 5"
+  },
+  {
+   "b": "Base",
+   "q": "Battalion | 6"
+  },
+  {
+   "b": "Base",
+   "q": "Brigade | 7"
+  },
+  {
+   "b": "Base",
+   "q": "Division | 8"
+  },
+  {
+   "b": "Base",
+   "q": "Corps | 9"
+  },
+  {
+   "b": "Base",
+   "q": "Field Army | 10"
+  },
+  {
+   "b": "Base",
+   "q": "Army Group | 11"
+  },
+  {
+   "b": "Base",
+   "q": "Army Region | 12"
+  }
+ ],
+ "pbHd.aoe": [
+  {
+   "b": "Base",
+   "q": "AOE Actions can affect Multiple Groups at Once as long as they are Far from them."
+  },
+  {
+   "b": "Base",
+   "q": "AOE Actions can affect Multiple Groups at Once as long as they are Far from them. … Small | 2"
+  },
+  {
+   "b": "Base",
+   "q": "Medium | 3"
+  },
+  {
+   "b": "Base",
+   "q": "Large | 4"
+  }
+ ],
+ "pbHd.parts": [
+  {
+   "b": "Base",
+   "q": "Unit Size changes how Lewd, Grapple, Violate, and Curse perform when used by an Enemy Hoard."
+  },
+  {
+   "b": "Base",
+   "q": "The Number of Different Body Parts that can be Targeted at Once per Character is Increased."
+  },
+  {
+   "b": "Base",
+   "q": "The Number of Different Body Parts that can be Targeted at Once per Character is Increased. … Small | 2"
+  },
+  {
+   "b": "Base",
+   "q": "The Number of Different Body Parts that can be Targeted at Once per Character is Increased. … Medium | 4"
+  },
+  {
+   "b": "Base",
+   "q": "Large | 8"
+  },
+  {
+   "b": "Base",
+   "q": "The Number of Additional Body Parts that can be Bound or Penetrated at Once is Increased. For Characteristics, Traits, or Items that allow Multiple Body Parts to be Bound, this Bonus will not apply."
+  },
+  {
+   "b": "Base",
+   "q": "Team | +2 | 1"
+  },
+  {
+   "b": "Base",
+   "q": "Squad | +4 | 2"
+  },
+  {
+   "b": "Base",
+   "q": "Section | +6 | 3"
+  },
+  {
+   "b": "Base",
+   "q": "Platoon | +8 | 4"
+  },
+  {
+   "b": "Base",
+   "q": "Company | +10 | 5"
+  },
+  {
+   "b": "Base",
+   "q": "Battalion | +12 | 6"
+  },
+  {
+   "b": "Base",
+   "q": "Brigade | +14 | 7"
+  },
+  {
+   "b": "Base",
+   "q": "Division | +16 | 8"
+  },
+  {
+   "b": "Base",
+   "q": "Corps | +18 | 9"
+  },
+  {
+   "b": "Base",
+   "q": "Field Army | +20 | 10"
+  },
+  {
+   "b": "Base",
+   "q": "Army Group | +22 | 11"
+  },
+  {
+   "b": "Base",
+   "q": "Army Region | +24 | 12"
+  },
+  {
+   "b": "Base",
+   "q": "The Number of Additional Curses that can be Targeted at Once is Increased."
+  },
+  {
+   "b": "Base",
+   "q": "Small | +1"
+  },
+  {
+   "b": "Base",
+   "q": "Medium | +2"
+  },
+  {
+   "b": "Base",
+   "q": "Large | +3"
+  }
+ ],
+ "pbHd.hold": [
+  {
+   "b": "Base",
+   "q": "An Enemy Hoard can continue to make other Actions unhindered while Bounding and Penetrating, but there is a limit to how many Characters can be Bound or Penetrated by them at a time."
+  }
+ ],
+ "pbHd.aoeDmg": [
+  {
+   "b": "Base",
+   "q": "AOE and Omni Attacks can Target Any Body Part and will have their Damage multiplied based on the Unit Size of the Enemy Hoard."
+  },
+  {
+   "b": "Base",
+   "q": "Team | x1 | x2"
+  },
+  {
+   "b": "Base",
+   "q": "Squad | x2 | x4"
+  },
+  {
+   "b": "Base",
+   "q": "Section | x3 | x6"
+  },
+  {
+   "b": "Base",
+   "q": "Platoon | x4 | x8"
+  },
+  {
+   "b": "Base",
+   "q": "Company | x5 | x10"
+  },
+  {
+   "b": "Base",
+   "q": "Battalion | x6 | x12"
+  },
+  {
+   "b": "Base",
+   "q": "Brigade | x7 | x14"
+  },
+  {
+   "b": "Base",
+   "q": "Division | x8 | x16"
+  },
+  {
+   "b": "Base",
+   "q": "Corps | x9 | x18"
+  },
+  {
+   "b": "Base",
+   "q": "Field Army | x10 | x20"
+  },
+  {
+   "b": "Base",
+   "q": "Army Group | x11 | x22"
+  },
+  {
+   "b": "Base",
+   "q": "Army Region | x12 | x24"
+  }
+ ],
+ "pbCB.permanent": [
+  {
+   "b": "Items",
+   "q": "For those daredevils who wish to increase the danger of their adventure, Equip Any Number of these Badges to place a Restriction onto your Character. The existence of a Badge will not be acknowledged within the Roleplay. They exist purely to provide a Self-Imposed Challenge for the Player to overcome."
+  },
+  {
+   "b": "Items",
+   "q": "Badges cannot be interacted with in any way during the Roleplay. Once Equipped, they cannot be Removed. Their Effect is Permanent. Think carefully before Equipping."
+  }
+ ],
+ "pbCB.stayPure": [
+  {
+   "b": "Items",
+   "q": "Losing a Virginity will result in a Permanent Loss of their Max MM."
+  },
+  {
+   "b": "Items",
+   "q": "Oral | 20%"
+  },
+  {
+   "b": "Items",
+   "q": "Ass | 40%"
+  },
+  {
+   "b": "Items",
+   "q": "Pussy / Cock | 60%"
+  }
+ ],
+ "pbCB.others": [
+  {
+   "b": "Items",
+   "q": "Pleasure does not decrease in between Battles until Rest."
+  },
+  {
+   "b": "Items",
+   "q": "Impregnation is a Permanent Defeat."
+  },
+  {
+   "b": "Items",
+   "q": "Lewd Curses cannot be Removed."
+  },
+  {
+   "b": "Items",
+   "q": "Once their Chastity Barrier has been Broken, it can never be Restored."
+  },
+  {
+   "b": "Items",
+   "q": "Give Any Body Part an Extra Sensitivity Roll Penalty. The Penalty can be of Any Amount."
+  }
  ]
 }

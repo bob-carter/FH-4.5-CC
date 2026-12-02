@@ -652,6 +652,7 @@ REG("Chastity Barrier", {
       if (ST.cur.inBattle) return "Only outside battle";
       if (!f) return "Not degraded";
       if (f >= 5) return "Destroyed: it can't be repaired";
+      if (badgeOn(ST, "Broken Forevermore")) return "Broken Forevermore (Challenge Badge): it can never be Restored";
       return manaHave(ST) < f * 100 ? "Needs " + f * 100 + " Mana" : "";
     },
     use: () => {

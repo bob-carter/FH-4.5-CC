@@ -292,7 +292,7 @@ function curseLanded(p) {
   const A = tabOf(p.fromId);
   const by = p.fromId;
   const mine = ST.bc.filter(o => o.by === by && BYKEY[o.key] && BYKEY[o.key].b === "Curse");
-  const limit = A ? regReduce("curseLimit", A, 1, ST) : 1;
+  const limit = (A ? regReduce("curseLimit", A, 1, ST) : 1) + (A && isHordeT(A) ? HORDE_CUR[hordeU(A).size] || 1 : 0); // an Enemy Horde: Additional Curses at Once
   if (mine.length >= limit) {
     const o = mine[rnd(mine.length) - 1];
     // Friend Shaped (curseStrX): an Activation by Malignus at half the Curse's Strength (its Resistance Roll gains the other half)
@@ -391,6 +391,8 @@ Object.assign(EXTRA_PROMPT, {
   bcRemove(id) {
     const o = ST.bc.find(x => x.id === id);
     if (!o) return;
+    if (BYKEY[o.key] && BYKEY[o.key].b === "Curse" && badgeOn(ST, "Forever Marked"))
+      return log("Forever Marked (Challenge Badge)", BYKEY[o.key].n + " can't be Removed");
     ST.bc = ST.bc.filter(x => x !== o);
     log("Exonerate", BYKEY[o.key].n + " removed");
   },
