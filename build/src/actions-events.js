@@ -2117,9 +2117,9 @@ Object.assign(PROMPT_FN, {
     ACT.delayEjac();
   },
   ejacOutside(a) {
-    const [id, c] = String(a).split("|"),
+    const [id, c, legs] = String(a).split("|"),
       t = tabOf(id);
-    if (t) log("Ejaculation Outside", ejacOutsideOn(ST, t, +c || 0));
+    if (t) log("Ejaculation Outside", ejacOutsideOn(ST, t, +c || 0, legs === "legs"));
   },
   // a Challenge to a Threatened / Surrounded move: ST makes the Offensive Roll (k) at the mover; beating the Escape Roll, it lands
   // Successfully Targeted (no defence)

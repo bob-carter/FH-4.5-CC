@@ -1449,8 +1449,25 @@ REG("Exotic Meat", {
 REG("Extra Quiet", {
   rules: { extraQuiet: 1 }
 });
+// Extra Thick Load: Semen landing on the Legs gives −5 Evasion, Stacked, Automatically Removed at the end of Battle (user ruling
+// 2026-12-02: the Legs are Targeted by an Outside Ejaculation aimed at them)
+function thickLoadLegs(st, t) {
+  const e = fxNamed(t, "Extra Thick Load");
+  if (e) {
+    e.mods.EVA = (e.mods.EVA | 0) - 5;
+    e.note = "Sticky Legs: " + e.mods.EVA + " Evasion until the end of Battle";
+  } else
+    addEffect(t, {
+      name: "Extra Thick Load",
+      src: tabName(st),
+      mods: { EVA: -5 },
+      flags: { battleOnly: 1 },
+      note: "Sticky Legs: −5 Evasion until the end of Battle"
+    });
+  return tabName(t) + ": Extra Thick Load on the Legs (" + fxNamed(t, "Extra Thick Load").mods.EVA + " Evasion)";
+}
 REG("Extra Thick Load", {
-  rules: { refractoryPlus: 1 }
+  rules: { refractoryPlus: 1, thickLegs: 1 }
 });
 REG("Extra Tight Pussy", {
   order: 30,

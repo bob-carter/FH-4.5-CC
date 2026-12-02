@@ -40569,5 +40569,15 @@
    "b": "Base",
    "q": "If Destroyed or Damaged, Items can be repaired by spending Mana Equivalent to the Amount of ID Lost or with the following Traits:"
   }
+ ],
+ "pbETL.legs": [
+  {
+   "b": "Body",
+   "q": "Really gooey and sticky. +10 for Impregnation. The stickiness is also great at slowing down Opponents, giving them -5 Evasion if their Legs are Targeted. Can be Stacked."
+  },
+  {
+   "b": "Body",
+   "q": "Evasion Penalty Automatically Removed at the end of Battle."
+  }
  ]
 }

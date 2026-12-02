@@ -1,1 +1,1 @@
-{"total":2441,"match":2439,"bad":[{"id":"Item:Fragrant Mixture|H","step":"use it","i":14,"what":["state","log"],"err":"","was":""},{"id":"Item:Fragrant Mixture|E","step":"use it","i":14,"what":["state","log"],"err":"","was":""}],"fresh":[],"gone":[]}
+{"total":2441,"match":2441,"bad":[],"fresh":[],"gone":[]}

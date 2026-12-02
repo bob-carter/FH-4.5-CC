@@ -21778,14 +21778,6 @@
    "s": "built",
    "where": "entry White Projectile (its data / registry record)"
   },
-  "Body|Extra Thick Load|Really gooey and sticky. +10 for Impregnation. The stickiness is also great at slowing down Opponent": {
-   "s": "gap",
-   "why": "Extra Thick Load: the -5 Evasion (stacking, until the battle ends) when the Semen lands on their Legs isn't applied (only Impregnation +10 and the Refractory turn) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Extra Thick Load|Evasion Penalty Automatically Removed at the end of Battle.": {
-   "s": "gap",
-   "why": "Extra Thick Load: the -5 Evasion (stacking, until the battle ends) when the Semen lands on their Legs isn't applied (only Impregnation +10 and the Refractory turn) (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Extra Thick Load|Increases Refractory Period by 1 Turn.": {
    "s": "built",
    "where": "entry Extra Thick Load (its data / registry record)"

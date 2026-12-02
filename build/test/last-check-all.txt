@@ -1,8 +1,7 @@
-Full check: current v0.7.165.0 against HEAD (47fd99d)
-Goldens: 2439 / 2441 match; 2 differ: Item:Fragrant Mixture|H (use it: state/log), Item:Fragrant Mixture|E (use it: state/log)
+Full check: current v0.7.166.0 against HEAD (6ef79ce)
+Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 1 differences (478 entries)
-  RX Kegel Expert: differs
-Rules: 2414 / 2414 pass
+Tables: identical (478 entries)
+Rules: 2415 / 2415 pass
 Files: 71 / 71 pass
-FAILED in 200 s
+PASSED in 200 s

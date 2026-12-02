@@ -2836,6 +2836,14 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- ruling 2026-12-02: Extra Thick Load's −5 Evasion when its Semen lands Outside on the Legs (stacked, gone at the end of Battle)
+  rule("pbETL.legs","Extra Thick Load: The stickiness is also great at slowing down Opponents, giving them -5 Evasion if their Legs are Targeted (an Outside Ejaculation aimed at the Legs: user ruling 2026-12-02). Can be Stacked. Evasion Penalty Automatically Removed at the end of Battle",()=>{
+    const [A,X]=pair(); h.give(A,"Extra Thick Load"); h.go(A); const sv=window.__testRand; window.__testRand=()=>0.001;
+    let a,b,c; try{ ejacOutsideOn(A,X,999,true); a=(fxNamed(X,"Extra Thick Load")||{mods:{}}).mods.EVA; ejacOutsideOn(A,X,999,true); b=fxNamed(X,"Extra Thick Load").mods.EVA; ejacOutsideOn(A,X,999,false); c=fxNamed(X,"Extra Thick Load").mods.EVA; } finally { window.__testRand=sv; }
+    const [B,Y]=pair(); h.go(B); ejacOutsideOn(B,Y,999,true); const none=!fxNamed(Y,"Extra Thick Load");
+    h.go(X); ACT.endBattle(); const gone=!fxNamed(X,"Extra Thick Load");
+    return [[-5,-10,-10,true,true],[a,b,c,none,gone]]; });
+
   // ---- partial build-out 25 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F3 part 1): Caffeine, Gabapentin, Kegel Expert, Animal Babble, Nosey Snout's scents, Fragrant Mixture, item repair by Mana
   { const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
     rule("pbOH.caffeine","Caffeine (side effect): All Actions Cost an Extra +1 AP",()=>{
