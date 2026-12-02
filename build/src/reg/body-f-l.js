@@ -451,6 +451,7 @@ REG("Multi-Tentacled", {
 });
 // Nosey Snout: smells the unseen (rule seesHidden: no d10 against Invisible / Stealth targets, except scentless ones) and
 // isn't affected by the hiding / blinding effects below. Left as rule text: its weaknesses to scents (Oils, Pheromones …)
+const noseyOn = st => !!st && hasName(st, "Nosey Snout") && !fxFlag(st, "noseyOff");
 REG("Nosey Snout", {
   rules: { seesHidden: 1 },
   boostRules: { noseAll: 1 }, // Draconic Spirit boost: scentless characters aren't immune to the nose
@@ -778,7 +779,19 @@ REG("Kegel Expert", {
       const A = tabOf(p.fromId);
       return A ? hitTab(A, penetrator(p), C.stats.BPD) : "";
     },
-    lose: "the two Sensitivity Rolls from failing give double PP"
+    lose: "the two Sensitivity Rolls from failing give double PP; Any Cock or Tentacle Ejaculates",
+    loseFx: p => {
+      p.doubleSens = 1;
+      p.ppX = (p.ppX || 1) * 2;
+      const A = tabOf(p.fromId);
+      if (A && /Cock|Tentacle/.test(p.using || "Cock"))
+        A.prompts.push({
+          id: uid(),
+          title: "Kegel Expert",
+          text: tabName(ST) + "'s Pussy squeezes too hard: you Ejaculate.",
+          btns: [{ label: "Forced Ejaculation", fn: "ejacForced", arg: -1, cls: "primary" }]
+        });
+    }
   }
 });
 REG("Kiss Addiction", {

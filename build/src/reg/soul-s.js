@@ -306,6 +306,8 @@ REG("Shinobi No Jutsu", {
   always: {
     raw(st, r, dice, type) {
       const g = fxFlag(st, "glitter");
+      if (g && OFFR.includes(type) && dice && noseyOn(st))
+        return [0, "Glitter Bomb on a Nosey Snout: All Offensive Rolls Will Fail"];
       if (g && OFFR.includes(type) && dice && r > 0.8 * dice)
         return [0, "Glitter Bomb: a top-20% roll, sneezing, it fails"];
     }

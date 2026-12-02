@@ -120,7 +120,7 @@ REG("Aphrodisiac Breath", {
       const n = Math.min(4, (ST.cur.aphroBreath | 0) + 1);
       ST.cur.aphroBreath = n;
       const bx = tabOf(p.fromId) && regRule(tabOf(p.fromId), "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Perversion~): Doubled
-      const pp = 10 * n * bx,
+      const pp = 10 * n * bx * (noseyOn(ST) ? 2 : 1), // Nosey Snout: PP Gained Doubled
         sb = 5 * n * bx;
       ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + pp);
       addEffect(ST, {

@@ -758,14 +758,36 @@ REG("Aphrodisiac Oil", {
     {
       mods(w, r) {
         const k = Math.max(1, r.stk | 0);
-        return [["SEN_" + peZone(r), 10 * k, "Aphrodisiac Oil" + (k > 1 ? " ×" + k : "")]];
+        return [["SEN_" + peZone(r), 10 * k, "Aphrodisiac Oil" + (k > 1 ? " ×" + k : "")]].concat(
+          noseyOn(w) ? [["SEN", 15, "Aphrodisiac Oil (Nosey Snout)"]] : []
+        );
       }
     },
     OIL_APPLIED
   )
 });
-REG("Brainwash Oil", { order: 5, stack: 3, applied: OIL_APPLIED });
-REG("Sedative Oil", { order: 5, stack: 3, applied: OIL_APPLIED });
+// Nosey Snout is more susceptible: Brainwash Oil −15 Resistance, Sedative Oil −15 Escape and Struggle
+REG("Brainwash Oil", {
+  order: 5,
+  stack: 3,
+  applied: Object.assign({ mods: w => (noseyOn(w) ? [["RES", -15, "Brainwash Oil (Nosey Snout)"]] : []) }, OIL_APPLIED)
+});
+REG("Sedative Oil", {
+  order: 5,
+  stack: 3,
+  applied: Object.assign(
+    {
+      mods: w =>
+        noseyOn(w)
+          ? [
+              ["ESC", -15, "Sedative Oil (Nosey Snout)"],
+              ["STR", -15, "Sedative Oil (Nosey Snout)"]
+            ]
+          : []
+    },
+    OIL_APPLIED
+  )
+});
 
 // ---- Anal toys
 REG("Anal Beads", {

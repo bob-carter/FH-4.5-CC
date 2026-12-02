@@ -1471,7 +1471,9 @@ function doCombatRoll() {
   }
   if (counter) dmgTxt += " · " + (R.counter.kind === "parry" ? "Parry counter" : "Counter Dodge") + " (no AP)";
   if (OFFR.includes(key) && R.autoAP !== false && auto("actAP") && !counter && ST.cur.ap > 0) {
-    let w = sr && sr.noAP ? 0 : sr && sr.cost && sr.cost.AP != null ? sr.cost.AP : apCostOf(spell, ts);
+    let w =
+      (sr && sr.noAP ? 0 : sr && sr.cost && sr.cost.AP != null ? sr.cost.AP : apCostOf(spell, ts)) +
+      babbleAP(ST, (sr && sr.name) || (ts && ts.name) || ""); // Animal Babble
     if (cmb > 1) w *= cmb; // each Combined Action pays its AP; extras (spreading the cheeks, slipping inside) once
     {
       const T0 = rollTargets()[0];
@@ -1911,7 +1913,10 @@ const cmbOK = st => !!cmbKey(st);
 const cmbN = st => (cmbOK(st) ? Math.max(1, Math.min(20, st.roll.acts | 0 || 1)) : 1);
 // the AP one Action of the roll costs (a special's own AP cost, else the roll's)
 function rollAPBase(sr, spell, ts) {
-  return sr && sr.noAP ? 0 : sr && sr.cost && sr.cost.AP != null ? sr.cost.AP : apCostOf(spell, ts);
+  return (
+    (sr && sr.noAP ? 0 : sr && sr.cost && sr.cost.AP != null ? sr.cost.AP : apCostOf(spell, ts)) +
+    babbleAP(ST, (sr && sr.name) || (ts && ts.name) || "")
+  );
 }
 function cmbText(k, n) {
   const x = n - 1;

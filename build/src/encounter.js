@@ -878,7 +878,12 @@ function elemStatus(p) {
       return;
     }
     const r =
-      !sure && !computeFor(ST).dice.disabled.has("RES") && computeFor(ST).dice.RES ? rollTotal(ST, "RES") : null;
+      !sure &&
+      !(s.n === "Ahegao" && fxFlag(ST, "noAhegaoRoll")) && // Gabapentin's side effect: Cannot Roll against Ahegao
+      !computeFor(ST).dice.disabled.has("RES") &&
+      computeFor(ST).dice.RES
+        ? rollTotal(ST, "RES")
+        : null;
     if (r && (ST.id.type === "Enemy" ? r.total > str : r.total >= str)) {
       out += " · " + s.n + " resisted (Resistance " + r.total + " vs " + str + ")";
       return;

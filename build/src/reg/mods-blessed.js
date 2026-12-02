@@ -159,8 +159,9 @@ let EXHIL_PENDING = null;
 function neutralAP(st, c) {
   const up = blessedN(st, "Strenuous Effort"),
     dn = Math.max(0, blessedN(st, "Worthwhile Effort") - turnUses(st, "worthUsed"));
-  let w = c + up,
-    t = up ? "Strenuous Effort +" + up : "";
+  const caf = c > 0 && fxFlag(st, "apPlus") ? 1 : 0; // Caffeine's side effect: All Actions Cost an Extra +1 AP
+  let w = c + up + caf,
+    t = [up ? "Strenuous Effort +" + up : "", caf ? "Caffeine +1" : ""].filter(Boolean).join(", ");
   if (dn && w > 0) {
     w--;
     turnUse(st, "worthUsed");

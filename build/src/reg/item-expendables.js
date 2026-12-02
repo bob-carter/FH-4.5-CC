@@ -353,7 +353,7 @@ const PILLS = {
     { flags: { pillCast: 5 }, note: "Casting a Spell: 5 True Damage to the Main Body" }
   ],
   "Aspirin": [{ immuneG: "Hemokinesis", note: "Immune to Hemokinesis" }, { mods: { OFF: -10, REACT: -10 } }],
-  "Caffeine": [{ mods: { RES: 50, STR: 50 } }, { note: "Every action costs +1 AP (apply by hand)" }],
+  "Caffeine": [{ mods: { RES: 50, STR: 50 } }, { flags: { apPlus: 1 }, note: "Every action costs +1 AP" }],
   "Epimedium": [
     { flags: { ppX2: 1 }, note: "PP gained doubled" },
     { flags: { pillLV: 5 }, note: "Lewd or Violate Rolls: 5 True Damage to the Main Body" }
@@ -362,7 +362,10 @@ const PILLS = {
     { flags: { healX2: 1 }, note: "HP recovered doubled" },
     { flags: { pillMove: 5 }, note: "Changing position: 5 True Damage to the Main Body" }
   ],
-  "Gabapentin": [{ clear: ["Paralyzed"], note: "Paralyzed prevented" }, { note: "Can't roll against Ahegao" }],
+  "Gabapentin": [
+    { clear: ["Paralyzed"], note: "Paralyzed prevented" },
+    { flags: { noAhegaoRoll: 1 }, note: "Can't roll against Ahegao" }
+  ],
   "Haloperidol": [
     { immuneG: "Hallucikinesis", note: "Immune to Hallucikinesis" },
     { flags: { elemX2: 1 }, note: "Double damage from Elemental-imbued actions" }
@@ -558,6 +561,50 @@ function pillDose(st, o, t, inj) {
   }
 }
 
+REG("Fragrant Mixture", {
+  order: 5,
+  itemUI: (st, o, i) => {
+    const L = TABS.filter(t => t !== st && rangeBetween(st, t) === "Near");
+    return L.length
+      ? `<label class="inline">On ${sel(`items.${i}.to`, [["", "themself"]].concat(L.map(t => [TAB_ID(t), tabName(t) + (hasName(t, "Nosey Snout") ? " (Nosey Snout)" : "")])), o.to || "", 'style="width:auto"')}</label>`
+      : "";
+  },
+  use: {
+    cost: { AP: 2 },
+    consume: true,
+    run(st, o) {
+      const t = useTarget(st, o);
+      if (t !== st) {
+        if (!hasName(t, "Nosey Snout")) return "sprayed on " + tabName(t) + " (no Nosey Snout to Disable)";
+        addEffect(t, {
+          name: "Fragrant Mixture (Nosey Snout Disabled)",
+          src: tabName(st),
+          turns: 10,
+          flags: { noseyOff: 1 },
+          note: "Nosey Snout Disabled for 10 Turns"
+        });
+        return "sprayed on " + tabName(t) + ": Nosey Snout Disabled for 10 Turns";
+      }
+      addEffect(st, {
+        name: "Fragrant Mixture",
+        src: "Fragrant Mixture",
+        unique: 1,
+        turns: 10,
+        mods: { LEW: 5 },
+        flags: { fragrant: 1 },
+        note: "+5 Lewd; −10 Evasion against those with Nosey Snout (10 Turns)"
+      });
+      return "+5 Lewd for 10 Turns; −10 Evasion against Nosey Snout";
+    }
+  },
+  always: {
+    defendResult(st, win, p, k, c) {
+      if (k !== "EVA" || !c || !fxFlag(st, "fragrant") || !noseyOn(tabOf(p.fromId))) return;
+      const t = c.total - 10;
+      return st.id.type === "Enemy" ? t > p.total : t >= p.total;
+    }
+  }
+});
 // ---- Medical supplies (10 = 1 Weight). Dressings are worn; cleansers and treatments are used up.
 const MED = { w: 0.1 };
 // Suction Cups: attached (2 AP, Nipples Exposed) they collect the Milk Lactation releases; a Grapple aimed at them detaches them and

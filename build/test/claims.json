@@ -1516,10 +1516,6 @@
    "s": "built",
    "where": "wearable layers, one piece per layer per body part, and the next layer reached at 0 CD (clothaccess.js)"
   },
-  "Base|Body Adornments|If Destroyed or Damaged, Items can be repaired by spending Mana Equivalent to the Amount of ID Lost ": {
-   "s": "gap",
-   "why": "Body Adornments: repairing by spending Mana equal to the ID lost isn't built (the Repair ability rolls the item's ID die) (claim check v46)"
-  },
   "Base|Body Adornments|- Blacksmith": {
    "s": "built",
    "where": "repairs at a rest for Mana or with Blacksmith / Handyman / Tinker (actions.js, reg)"
@@ -11339,14 +11335,6 @@
    "s": "built",
    "where": "Fragrant Mixture: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Fragrant Mixture|Aren't you smelling nice? Apply this pleasant scent to gain a +5 Lewd Bonus for 10 Turns. Those with": {
-   "s": "gap",
-   "why": "Fragrant Mixture: only the +5 Lewd toggle exists: the −10 Evasion against Nosey Snout, disabling Nosey Snout and doubling a Summoned Demon's turns aren't applied (Items read claim by claim, 2026-10-29)"
-  },
-  "Items|Fragrant Mixture|Spraying directly on a Character with Nosey Snout will Disable said Characteristic for 10 Turns.": {
-   "s": "gap",
-   "why": "Fragrant Mixture: only the +5 Lewd toggle exists: the −10 Evasion against Nosey Snout, disabling Nosey Snout and doubling a Summoned Demon's turns aren't applied (Items read claim by claim, 2026-10-29)"
-  },
   "Items|Fragrant Mixture|Has the curious effect of lengthening the Turn Limit of Demons that are Summoned with a Seal of Ars ": {
    "s": "gap",
    "why": "Fragrant Mixture: only the +5 Lewd toggle exists: the −10 Evasion against Nosey Snout, disabling Nosey Snout and doubling a Summoned Demon's turns aren't applied (Items read claim by claim, 2026-10-29)"
@@ -17093,10 +17081,6 @@
    "s": "built",
    "where": "items as targets: ID, the penalty Equipped / Unequipped −20 / Dropped no roll, a Reactionary Roll for one's items (clothaccess.js itemAimList)"
   },
-  "Items|Item Durability (ID) & Repair|If Destroyed or Damaged, Items can be repaired by spending Mana Equivalent to the Amount of ID Lost.": {
-   "s": "gap",
-   "why": "Item repair: spending Mana equal to the ID lost isn't built (the Repair ability rolls the item's ID die; it is limited to a Short or Long Rest) (claim check v46)"
-  },
   "Items|Item Durability (ID) & Repair|Alternatively, they can use the following Traits:": {
    "s": "built",
    "where": "repair for Mana at a rest, or with the listed Traits (actions.js, reg)"
@@ -20914,10 +20898,6 @@
    "s": "built",
    "where": "entry Kegel Expert (its data / registry record)"
   },
-  "Body|Kegel Expert|A Failed Roll will Double the Pleasure gained from the Two Sensitivity Roll earned by Failing the Ch": {
-   "s": "gap",
-   "why": "Kegel Expert: a failed challenge doesn't make the Cock / Tentacle Ejaculate (only the doubled Pleasure; Bite Down has the prompt) (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Squeeze|Cost: 1 AP | Requires Simply Tight, Extra Tight Pussy, or Vice Grip": {
    "s": "built",
    "where": "entry Squeeze (its data / registry record)"
@@ -22453,42 +22433,6 @@
   "Body|Nosey Snout|- Apparition": {
    "s": "built",
    "where": "entry Nosey Snout (its data / registry record)"
-  },
-  "Body|Nosey Snout|Their sensitivity to scents does make them more susceptible to the following:": {
-   "s": "gap",
-   "why": "Nosey Snout: its susceptibilities to scents (On Your Knees, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, Aphrodisiac Oil …) are rule text only (claim check v40 sample)"
-  },
-  "Body|Nosey Snout|- On Your Knees For Your Queen | Need Resistance Roll of 70 Or Greater": {
-   "s": "gap",
-   "why": "Nosey Snout: its weaknesses to scents (On Your Knees 70, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, the Oils) are left as rule text (its code comment) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Nosey Snout|- On Your Knees for Your King | Need Resistance Roll of 70 Or Greater": {
-   "s": "gap",
-   "why": "Nosey Snout: its weaknesses to scents (On Your Knees 70, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, the Oils) are left as rule text (its code comment) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Nosey Snout|- Shinobi No Jutsu: Glitter Bomb | All Offensive Rolls Will Fail": {
-   "s": "gap",
-   "why": "Nosey Snout: its weaknesses to scents (On Your Knees 70, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, the Oils) are left as rule text (its code comment) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Nosey Snout|- Aphrodisiac Breath | PP Gained Doubled": {
-   "s": "gap",
-   "why": "Nosey Snout: its weaknesses to scents (On Your Knees 70, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, the Oils) are left as rule text (its code comment) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Nosey Snout|- Pheromone Attraction | Need Resistance Roll of 70 Or Greater": {
-   "s": "gap",
-   "why": "Nosey Snout: its weaknesses to scents (On Your Knees 70, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, the Oils) are left as rule text (its code comment) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Nosey Snout|- Aphrodisiac Oil | +15 Sensitivity": {
-   "s": "gap",
-   "why": "Nosey Snout: its weaknesses to scents (On Your Knees 70, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, the Oils) are left as rule text (its code comment) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Nosey Snout|- Sedative Oil | -15 Escape and Struggle": {
-   "s": "gap",
-   "why": "Nosey Snout: its weaknesses to scents (On Your Knees 70, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, the Oils) are left as rule text (its code comment) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Nosey Snout|- Brainwash Oil | -15 Resistance": {
-   "s": "gap",
-   "why": "Nosey Snout: its weaknesses to scents (On Your Knees 70, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, the Oils) are left as rule text (its code comment) (Body read claim by claim, 2026-10-29)"
   },
   "Body|Nosey Snout|If used with Blind Savant, the Dice Size Penalty against Far and Distant Opponents is Removed due to": {
    "s": "built",
@@ -45053,14 +44997,6 @@
   "Curses|Animal Babble (≥50 PP)|50 ~ 99 PP | N/A": {
    "s": "built",
    "where": "entry Animalistic (its data / registry record)"
-  },
-  "Curses|Animal Babble (≥50 PP)|100 ~ 299 PP | +1 AP Cost": {
-   "s": "gap",
-   "why": "Animalistic, Animal Babble: the +1 AP Cost on voice actions at 100 ~ 299 PP isn't built (only Disabled at 600+ is) (claim check v29)"
-  },
-  "Curses|Animal Babble (≥50 PP)|300 ~ 599 PP | +2 AP Cost": {
-   "s": "gap",
-   "why": "Animalistic, Animal Babble: the +2 AP Cost on voice actions at 300 ~ 599 PP isn't built (claim check v29)"
   },
   "Curses|Animal Babble (≥50 PP)|600 ~ +1000 PP | Disabled": {
    "s": "built",

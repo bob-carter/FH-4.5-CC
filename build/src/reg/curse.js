@@ -4,6 +4,29 @@ function animalBabble() {
   if (hasName(ST, "A Little Beastly") && ST.cur.pp >= 50) return ""; // Animal Whisper: the Animal Speak penalties no longer apply
   return a && (bcS(a).bands || {})[600] && ST.cur.pp >= 600 ? "Animal Babble: can't speak" : "";
 }
+// Animal Babble's AP Cost on the voice actions it lists: +1 at 100 ~ 299 PP, +2 at 300 ~ 599 PP (Disabled at 600: animalBabble)
+const BABBLE_AP_LIST = [
+  "Sticks & Stones",
+  "Come Get Some",
+  "Attack Order",
+  "Hypnotic Suggestion",
+  "Honeyed Words",
+  "Help Me",
+  "Autosuggestion",
+  "Command",
+  "Task",
+  "Triggered",
+  "Incantation",
+  "Purson: Enochian",
+  "Ronove: Dictate"
+];
+function babbleAP(st, n) {
+  if (!st || !BABBLE_AP_LIST.includes(n)) return 0;
+  const a = cOn(st, "Animalistic");
+  if (!a || !(bcS(a).bands || {})[50] || (hasName(st, "A Little Beastly") && st.cur.pp >= 50)) return 0;
+  const pp = st.cur.pp | 0;
+  return pp >= 300 && pp < 600 ? 2 : pp >= 100 && pp < 600 ? 1 : 0;
+}
 // ======================= REGISTRY: Curses =======================
 // One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
 REG("Animalistic", {

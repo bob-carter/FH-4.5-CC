@@ -318,6 +318,7 @@ function apCostOf(spell, ts) {
   if (ST.cur.discount) {
     w = Math.max(0, w - ST.cur.discount);
   }
+  if (fxFlag(ST, "apPlus")) w += 1; // Caffeine's side effect: All Actions Cost an Extra +1 AP
   return w;
 }
 function clearSpellFlags() {
@@ -565,6 +566,7 @@ function useAbility(n, inputs) {
     return;
   }
   const c = abilCost(e, A);
+  if (babbleAP(ST, e.n)) c.AP = (c.AP | 0) + babbleAP(ST, e.n); // Animal Babble on a voice ability
   if (auto("abilityCost")) {
     if ((c.AP | 0) > ST.cur.ap) {
       note(e.n + " needs " + c.AP + " AP.");

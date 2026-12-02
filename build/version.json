@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.164.0",
+  "version": "0.7.165.0",
   "changelog": [
+    {
+      "v": "0.7.165.0",
+      "date": "2026-12-02",
+      "notes": [
+        "Partial build-out 25 (Phase 3F, F3 part 1: one-hook fixes)",
+        "Caffeine's side effect: every action costs +1 AP. Gabapentin's side effect: no Resistance Roll against Ahegao. Kegel Expert: a failed Challenge doubles the two Sensitivity Rolls' Pleasure and makes the Cock or Tentacle Ejaculate.",
+        "Animal Babble: the voice actions it lists cost +1 AP at 100 ~ 299 PP and +2 AP at 300 ~ 599 PP.",
+        "Nosey Snout: On Your Knees and Pheromone Attraction need Resistance 70; a Glitter Bomb makes all their Offensive Rolls fail; Aphrodisiac Breath's PP doubled; Aphrodisiac Oil +15 Sensitivity, Sedative Oil −15 Escape and Struggle, Brainwash Oil −15 Resistance.",
+        "Fragrant Mixture (2 AP): +5 Lewd for 10 Turns and −10 Evasion against Nosey Snout; sprayed on someone with Nosey Snout, it Disables it for 10 Turns. Items can be repaired with Mana (the OD lost) during a Rest: a Repair button on the item."
+      ]
+    },
     {
       "v": "0.7.164.0",
       "date": "2026-12-02",

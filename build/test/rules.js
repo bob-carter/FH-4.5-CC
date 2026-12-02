@@ -2836,6 +2836,39 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 25 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F3 part 1): Caffeine, Gabapentin, Kegel Expert, Animal Babble, Nosey Snout's scents, Fragrant Mixture, item repair by Mana
+  { const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
+    rule("pbOH.caffeine","Caffeine (side effect): All Actions Cost an Extra +1 AP",()=>{
+      const [A]=pair(); h.go(A); const r0=apCostOf(null,null), n0=neutralAP(A,1)[0]; addEffect(A,{name:"Caffeine (side effect)",src:"Pills & Injectables",turns:5,flags:{apPlus:1}}); h.go(A);
+      return [[1,1,2,2,true],[r0,n0,apCostOf(null,null),neutralAP(A,1)[0],!!PILLS.Caffeine[1].flags.apPlus]]; });
+    rule("pbOH.gabapentin","Gabapentin (side effect): Cannot Roll against Ahegao",()=>{
+      const k=Object.keys(IMBUE).find(x=>IMBUE[x].status&&IMBUE[x].status.n==="Ahegao");
+      const run=f=>{ const [A,X]=pair(); if(f) addEffect(X,{name:"Gabapentin (side effect)",src:"Pills & Injectables",turns:5,flags:{noAhegaoRoll:1}}); h.go(X); return elemStatus({imbue:[k],top:1,total:1,part:"Head",type:"ATT"}); };
+      return [[true,true],[/Ahegao inflicted/.test(run(1)),/Ahegao resisted/.test(run(0))]]; });
+    rule("pbOH.kegel","Kegel Expert: A Failed Roll will Double the Pleasure gained from the Two Sensitivity Roll earned by Failing the Challenge and accidentally cause Any Cock or Tentacle to Ejaculate",()=>{
+      const [A,X]=pair(); h.go(X); const p={fromId:TAB_ID(A),using:"Cock",type:"VIO",zone:"P"}; REGS["Kegel Expert"].reaction.loseFx(p);
+      return [[1,2,true],[p.doubleSens,p.ppX,(A.prompts||[]).some(q=>q.title==="Kegel Expert"&&q.btns[0].fn==="ejacForced")]]; });
+    rule("pbOH.babble","Animal Babble: the listed voice actions (Sticks & Stones … Ronove: Dictate) cost +1 AP at 100 ~ 299 PP and +2 AP at 300 ~ 599 PP",()=>{
+      const [A,X]=pair(); const o=h.give(X,"Animalistic"); o.s={bands:{50:1}}; const at=pp=>{ X.cur.pp=pp; return babbleAP(X,"Honeyed Words"); };
+      return [[0,1,2,0,0],[at(60),at(150),at(350),at(700),(X.cur.pp=150,babbleAP(X,"Fling"))]]; });
+    rule("pbOH.nosey","Nosey Snout: more susceptible to On Your Knees For Your Queen / King and Pheromone Attraction (Resistance 70 Or Greater), Shinobi No Jutsu: Glitter Bomb (All Offensive Rolls Will Fail), Aphrodisiac Breath (PP Gained Doubled), Aphrodisiac Oil (+15 Sensitivity), Sedative Oil (−15 Escape and Struggle), Brainwash Oil (−15 Resistance)",()=>{
+      const breath=n=>{ const [A,X]=pair(); if(n) h.give(X,"Nosey Snout"); h.go(X); X.cur.pp=0; REGS["Aphrodisiac Breath"].special.land({from:"A",fromId:TAB_ID(A),zone:"P"}); return X.cur.pp; };
+      const [A,X]=pair(); h.give(X,"Nosey Snout"); h.go(X); addEffect(X,{name:"Glitter Bomb",src:"A",flags:{glitter:1}}); const gl=REGS["Shinobi No Jutsu"].always.raw(X,1,100,"ATT");
+      const oils=[(REGS["Brainwash Oil"].applied.mods(X)||[]).map(m=>m[0]+m[1]).join(),(REGS["Sedative Oil"].applied.mods(X)||[]).map(m=>m[0]+m[1]).join(),REGS["Aphrodisiac Oil"].applied.mods(X,{stk:1,part:"Pussy"}).some(m=>m[0]==="SEN"&&m[1]===15)];
+      let need=0; const sv=resCheck; resCheck=(s,n)=>{ need=n; return true; }; try{ const [B,Y]=pair(); h.give(B,"Nosey Snout"); Y.id.genitals="Pussy"; h.give(Y,"On Your Knees For Your Queen"); h.go(B); REGS["On Your Knees For Your Queen"].always.actGate(B,"ATT",null,null,[Y]); } finally { resCheck=sv; }
+      const [C2,Z]=pair(); h.go(Z); const gl0=REGS["Shinobi No Jutsu"].always.raw(Z,1,100,"ATT");
+      return [[0,20,10,"RES-15","ESC-15,STR-15",true,70,undefined],[gl&&gl[0],breath(1),breath(0),oils[0],oils[1],oils[2],need,gl0]]; });
+    rule("pbOH.fragrant","Fragrant Mixture: a +5 Lewd Bonus for 10 Turns; -10 Evasion against those with Nosey Snout; Spraying directly on a Character with Nosey Snout will Disable said Characteristic for 10 Turns",()=>{
+      const [A,X]=pair(); h.give(X,"Nosey Snout"); const o=h.give(A,IT("Fragrant Mixture")); h.go(A); REGS["Fragrant Mixture"].use.run(A,o); const e=fxNamed(A,"Fragrant Mixture")||{};
+      const dr=REGS["Fragrant Mixture"].always.defendResult(A,true,{fromId:TAB_ID(X),total:50},"EVA",{total:55});
+      const o2=h.give(A,IT("Fragrant Mixture")); o2.to=TAB_ID(X); REGS["Fragrant Mixture"].use.run(A,o2);
+      return [[5,10,false,false],[(e.mods||{}).LEW,e.turns,dr,noseyOn(X)]]; });
+    rule("pbOH.repair","Item Durability (ID) & Repair: If Destroyed or Damaged, Items can be repaired by spending Mana Equivalent to the Amount of ID Lost; This can only be done during a Successful Short Rest or Long Rest",()=>{
+      fresh(); const A=h.mk("Fixer","Heroine","Pussy"); const o=h.give(A,IT("Rope")); const mx=itemProps(BYKEY[o.key],o).od; o.od=1; A.cur.mm=500; h.go(A);
+      const a=itemManaFix(A,o); A.cur.repaired={}; const b=itemManaFix(A,o);
+      return [[true,mx,500-(mx-1)],[/only during/.test(a),o.od,A.cur.mm]]; });
+  }
+
   // ---- partial build-out 24 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F2 part 4): the Enemy Horde's targeting and Offensive Roll differences, the AOE / Omni multiplier, Challenge Badge
   { const away=(A,X,rg)=>{ const n=splitOff(X); ENC.rel[relKey(n.id,groupOf(A).id)]=rg; encNormalize(); };
     const horde=m=>{ fresh(); const H=h.mk("Horde","Enemy","Both"); H.enemy.horde=true; H.enemy.members=m; const L=[0,1,2,3].map(i=>{ const X=h.mk("Hero"+i,"Heroine","Pussy"); h.near(H,X); return X; }); [H].concat(L).forEach(t=>{ h.go(t); ACT.startBattle(); t.cur.ap=9; }); h.go(H); return [H].concat(L); };

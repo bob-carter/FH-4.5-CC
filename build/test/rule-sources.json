@@ -40483,5 +40483,91 @@
    "b": "Items",
    "q": "Give Any Body Part an Extra Sensitivity Roll Penalty. The Penalty can be of Any Amount."
   }
+ ],
+ "pbOH.caffeine": [
+  {
+   "b": "Items",
+   "q": "Caffeine | +50 Resistance & Struggle. | All Actions Cost an Extra +1 AP."
+  }
+ ],
+ "pbOH.gabapentin": [
+  {
+   "b": "Items",
+   "q": "Gabapentin | Prevents and Removes Paralyzed. | Cannot Roll against Ahegao."
+  }
+ ],
+ "pbOH.kegel": [
+  {
+   "b": "Body",
+   "q": "A Failed Roll will Double the Pleasure gained from the Two Sensitivity Roll earned by Failing the Challenge and accidentally cause Any Cock or Tentacle to Ejaculate."
+  }
+ ],
+ "pbOH.babble": [
+  {
+   "b": "Curses",
+   "q": "100 ~ 299 PP | +1 AP Cost"
+  },
+  {
+   "b": "Curses",
+   "q": "300 ~ 599 PP | +2 AP Cost"
+  }
+ ],
+ "pbOH.nosey": [
+  {
+   "b": "Body",
+   "q": "Their sensitivity to scents does make them more susceptible to the following:"
+  },
+  {
+   "b": "Body",
+   "q": "- On Your Knees For Your Queen | Need Resistance Roll of 70 Or Greater"
+  },
+  {
+   "b": "Body",
+   "q": "- On Your Knees for Your King | Need Resistance Roll of 70 Or Greater"
+  },
+  {
+   "b": "Body",
+   "q": "- Shinobi No Jutsu: Glitter Bomb | All Offensive Rolls Will Fail"
+  },
+  {
+   "b": "Body",
+   "q": "- Aphrodisiac Breath | PP Gained Doubled"
+  },
+  {
+   "b": "Body",
+   "q": "- Pheromone Attraction | Need Resistance Roll of 70 Or Greater"
+  },
+  {
+   "b": "Body",
+   "q": "- Aphrodisiac Oil | +15 Sensitivity"
+  },
+  {
+   "b": "Body",
+   "q": "- Sedative Oil | -15 Escape and Struggle"
+  },
+  {
+   "b": "Body",
+   "q": "- Brainwash Oil | -15 Resistance"
+  }
+ ],
+ "pbOH.fragrant": [
+  {
+   "b": "Items",
+   "q": "Aren’t you smelling nice? Apply this pleasant scent to gain a +5 Lewd Bonus for 10 Turns. Those with Nosey Snout are quite sensitive to the smell. The strong scent will make avoiding those with Nosey Snout harder, giving them -10 Evasion against them."
+  },
+  {
+   "b": "Items",
+   "q": "Spraying directly on a Character with Nosey Snout will Disable said Characteristic for 10 Turns."
+  }
+ ],
+ "pbOH.repair": [
+  {
+   "b": "Items",
+   "q": "If Destroyed or Damaged, Items can be repaired by spending Mana Equivalent to the Amount of ID Lost. This can only be done during a Successful Short Rest or Long Rest."
+  },
+  {
+   "b": "Base",
+   "q": "If Destroyed or Damaged, Items can be repaired by spending Mana Equivalent to the Amount of ID Lost or with the following Traits:"
+  }
  ]
 }

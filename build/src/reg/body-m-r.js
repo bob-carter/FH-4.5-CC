@@ -333,7 +333,8 @@ REG("On Your Knees for Your King", {
           key !== "LEW" &&
           key !== "VIO"
         ) {
-          if (!resCheck(st, 50, "On Your Knees"))
+          if (!resCheck(st, noseyOn(st) ? 70 : 50, "On Your Knees"))
+            // Nosey Snout: 70 Or Greater
             return (
               "On Your Knees: failed Resistance — must Lewd or Violate " +
               tabName(t) +
@@ -363,7 +364,8 @@ REG("On Your Knees For Your Queen", {
           key !== "LEW" &&
           key !== "VIO"
         ) {
-          if (!resCheck(st, 50, "On Your Knees"))
+          if (!resCheck(st, noseyOn(st) ? 70 : 50, "On Your Knees"))
+            // Nosey Snout: 70 Or Greater
             return (
               "On Your Knees: failed Resistance — must Lewd or Violate " +
               tabName(t) +

@@ -413,7 +413,7 @@ function itemsDashHTML() {
               : where
                 ? `<span class="tiny muted">${esc(where)}</span>`
                 : ""
-      }<span class="itctl">${itemUseBtn(o, i)}${gemCtl(o)}${ip.od ? `<label class="inline tiny" title="Object Durability">OD ${num(`items.${i}.od`, od, "xs")}<span class="muted">/${ip.od}</span></label>` : ""}${o.paIn ? `<button class="sm ${o.eq ? "primary" : ""}" data-a="paItemTog" data-id="${o.id}" title="Toggle it On or Off (1 AP in battle; one On per Power Armor piece)">${o.eq ? "On" : "Off"}</button>` : o.dropped ? `<span class="warnline tiny">dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>` : o.stored ? storedHTML(o, i) : chk(`items.${i}.eq`, o.eq, "Equip") + (o.eq && e.g === "Apparel" ? "" : `<button class="sm" data-a="dropOwn" data-i="${i}" data-tip="Put it on the ground at your Position (0 AP). Anyone there can pick it up.">Drop</button>`)}</span>${itemUIHTML(o, i)}</div>`;
+      }<span class="itctl">${itemUseBtn(o, i)}${manaFixBtn(o, i)}${gemCtl(o)}${ip.od ? `<label class="inline tiny" title="Object Durability">OD ${num(`items.${i}.od`, od, "xs")}<span class="muted">/${ip.od}</span></label>` : ""}${o.paIn ? `<button class="sm ${o.eq ? "primary" : ""}" data-a="paItemTog" data-id="${o.id}" title="Toggle it On or Off (1 AP in battle; one On per Power Armor piece)">${o.eq ? "On" : "Off"}</button>` : o.dropped ? `<span class="warnline tiny">dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>` : o.stored ? storedHTML(o, i) : chk(`items.${i}.eq`, o.eq, "Equip") + (o.eq && e.g === "Apparel" ? "" : `<button class="sm" data-a="dropOwn" data-i="${i}" data-tip="Put it on the ground at your Position (0 AP). Anyone there can pick it up.">Drop</button>`)}</span>${itemUIHTML(o, i)}</div>`;
     });
   const over = C.weight > C.stats.WC;
   return `<div class="card itemsdash" data-j="items"><h4>Items <span class="r tiny ${over ? "warnline" : "muted"}">weight ${C.weight} / ${C.stats.WC}${over ? " · over capacity" : ""}</span></h4>${hostGemRow()}${rows.join("")}${pileHere()}</div>`;
@@ -444,6 +444,30 @@ function storedHTML(o, i) {
 // Use: cost (with "Abilities spend their cost"), the record's effect ("by hand": only logged), then consumption (quantity or OD)
 // Item Proficiency on use: Something (proficient: again this turn for 0 AP; skill issue: double AP), Ordinary (proficient: +2 SP;
 // skill issue: a d2, on a 2 it fails and its ID drops to 0)
+// Item Durability & Repair: If Destroyed or Damaged, Items can be repaired by spending Mana Equivalent to the Amount of ID Lost, during a
+// Successful Short Rest or Long Rest (cur.repaired: set by a rest, cleared by the next battle)
+function manaFixCost(o) {
+  const e = o && BYKEY[o.key],
+    mx = e ? itemProps(e, o).od : null;
+  if (!mx || o.od == null || o.od >= mx) return 0;
+  return mx - o.od;
+}
+function manaFixBtn(o, i) {
+  const c = manaFixCost(o);
+  return c && ST.cur.repaired && !ST.cur.inBattle
+    ? `<button class="sm" data-a="itemManaFix" data-i="${i}" title="Repair with Mana (during a rest)">Repair (${c} Mana)</button>`
+    : "";
+}
+function itemManaFix(st, o) {
+  const c = manaFixCost(o);
+  if (!c) return "nothing to repair";
+  if (!st.cur.repaired || st.cur.inBattle) return "only during a Successful Short Rest or Long Rest";
+  if (manaHave(st) < c) return "needs " + c + " Mana";
+  manaSpend(st, c);
+  o.od = itemProps(BYKEY[o.key], o).od;
+  delete o.broken;
+  return itemName(o) + " repaired for " + c + " Mana";
+}
 function useItem(i) {
   const o = ST.items[i],
     e = o && BYKEY[o.key],
@@ -503,7 +527,7 @@ function useItem(i) {
     ipx = " · Ordinary proficiency: +2 SP";
   }
   if (auto("abilityCost")) {
-    if (c.AP) ST.cur.ap -= c.AP;
+    if (c.AP) ST.cur.ap -= c.AP + (fxFlag(ST, "apPlus") ? 1 : 0); // Caffeine: +1 AP
     if (c.MM) manaSpend(ST, c.MM);
     if (c.SP) ST.cur.sp = Math.max(0, ST.cur.sp - c.SP);
   }
@@ -531,6 +555,12 @@ function useItem(i) {
   commit();
 }
 const ITEM_ACT = {
+  itemManaFix(el) {
+    const o = ST.items[+el.dataset.i];
+    if (!o) return;
+    log("Repair (Mana)", itemManaFix(ST, o));
+    commit();
+  },
   useItem(el) {
     useItem(+el.dataset.i);
   }
