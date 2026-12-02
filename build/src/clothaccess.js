@@ -279,9 +279,11 @@ const itemNoAim = (st, o) => {
     zoneCovered(st, INS_Z[insHoleOf(o)])
   )
     return true;
-  // Hidden Stash: Unequipped Items of Weight 1 or Lighter (2 with Dedicated Warrior) are hidden from Opponents
+  // Hidden Stash: Unequipped Items of Weight 1 or Lighter (2 with Dedicated Warrior) are hidden from Opponents (not from a
+  // Truth Seeker: rule truthSeer)
   if (
     !o.eq &&
+    !regRule(ST, "truthSeer") &&
     regRule(st, "hiddenStash") &&
     BYKEY[o.key] &&
     itemProps(BYKEY[o.key], o).w <= (regRule(st, "dwUpgrades") ? 2 : 1)
@@ -302,10 +304,11 @@ const aimPenOf = (t, o) => {
   return R && typeof R.aimPen === "function" ? R.aimPen(t, o) | 0 : 0;
 };
 function itemAimList(t) {
-  const G = pileOwn(t);
+  const G = pileOwn(t),
+    seer = t !== ST && regRule(ST, "truthSeer"); // Truth Seeker: Hidden Compartment and the storages are ignored
   const L = (t.items || [])
     .concat(G)
-    .filter(o => BYKEY[o.key] && !o.hidden && !o.stored && !itemNoAim(t, o))
+    .filter(o => BYKEY[o.key] && (seer || (!o.hidden && !o.stored)) && !itemNoAim(t, o))
     .map(o => {
       const ip = itemProps(BYKEY[o.key], o),
         od = o.od ?? ip.od,

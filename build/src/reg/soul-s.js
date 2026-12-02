@@ -27,12 +27,55 @@ const shinUp = (st, o, k) => {
     load = Math.min(o.upLoad | 0, n);
   return k === "load" ? load : Math.min(o.upUses | 0, n - load);
 };
+// Heroines, Villains and Distinguished: the Loadout is set once it has gone into a Battle (o.loadSet) and changes only during a Long
+// Rest (cur.repaired._long, until the next Battle); Enemies aren't limited
+const shinLocked = (st, o) => st.id.type !== "Enemy" && !!o.loadSet && !(st.cur.repaired || {})._long;
 const shinMax = (st, o, k) => (st.id.type === "Enemy" ? CAT.indexOf(st.enemy.cat) + 3 : 3 + shinUp(st, o, k));
 const SHIN_TECH = [
   "Metallic Frame",
   "Refined Automatonic Pacification Equipment (R.A.P.E)",
   "Transformative Mech Suit"
 ];
+// Pulse Grenade: the items it shuts down (Power Armor, a Cellphone, an Audio Recorder, All High Tech Items)
+const pulseTech = o => {
+  const e = BYKEY[o.key];
+  return !!e && (e.s === "High Tech" || /^(Cellphone|Audio Recorder)/.test(e.n) || /Power Armor/.test(itemName(o)));
+};
+// Restarting (1 AP; the Restart button on the effect): the Tech comes back after a 1 Turn Cooldown; a Metallic Frame, R.A.P.E,
+// Transformative Mech Suit or Tool Character makes no Actions for that Turn, Cybernetics only lose their Mod Effects during it
+function techRestart(st, i) {
+  const e = st.temps[i];
+  if (!e || !(e.flags && e.flags.restart)) return;
+  if (st.cur.inBattle && auto("abilityCost")) {
+    if ((st.cur.ap | 0) < 1) {
+      log(e.name, "Restarting needs 1 AP");
+      return;
+    }
+    st.cur.ap -= 1;
+  }
+  const frame = (e.dis || []).length > 0,
+    pa = !!e.flags.techOff;
+  st.temps.splice(i, 1);
+  (st.items || []).forEach(o => {
+    if (!o.pulseOff) return;
+    delete o.pulseOff;
+    o.empOff = st.cur.turn | 0; // usable again once this Turn has passed (EMP Ray's turnStart clears it)
+  });
+  addEffect(st, {
+    name: "Restarting",
+    src: e.name,
+    turns: 1,
+    dis: frame ? ALL_ROLLS : [],
+    flags: Object.assign({ pulse: 1 }, pa ? { techOff: 1 } : {}),
+    note: frame ? "Restarted: no Actions for 1 Turn" : "Restarted: the Tech is back after a 1 Turn Cooldown"
+  });
+  log(e.name, "Restarted" + (st.cur.inBattle ? " (−1 AP)" : "") + ": 1 Turn of Cooldown");
+}
+// Specialized Equipment is Held: using one needs an Arm (or Tentacle) that isn't Bound
+const shinHand = st => {
+  const L = computeFor(st).parts.filter(p => /Arm|Tentacle/.test(p.n));
+  return !L.length || L.some(p => !st.bound[p.n]);
+};
 function shinLegs(st, f) {
   return computeFor(st)
     .parts.filter(p => /Leg/.test(p.n))
@@ -49,12 +92,18 @@ REG("Shinobi No Jutsu", {
       if (!o) return "";
       const ix = ST.chars.indexOf(o),
         n = shinMax(ST, o, "load"),
-        L = (o.load = (o.load || []).slice(0, n));
+        L = (o.load = (o.load || []).slice(0, n)),
+        lock = shinLocked(ST, o);
       while (L.length < n) L.push("");
       let h =
-        `<span class="tiny muted">Loadout</span>` +
+        `<span class="tiny muted">Loadout${lock ? " (changed at a Long Rest)" : ""}</span>` +
         L.map((x, j) =>
-          sel(`chars.${ix}.load.${j}`, [["", "—"]].concat(Object.keys(SHIN)), x, 'style="width:auto"')
+          sel(
+            `chars.${ix}.load.${j}`,
+            [["", "—"]].concat(Object.keys(SHIN)),
+            x,
+            'style="width:auto"' + (lock ? " disabled" : "")
+          )
         ).join("");
       const use = L.filter(Boolean);
       h += use.length
@@ -85,6 +134,10 @@ REG("Shinobi No Jutsu", {
         n = i.k,
         S = SHIN[n];
       if (!o || !S) return false;
+      if (!shinHand(ST)) {
+        note("Specialized Equipment is Held: it needs an Arm that isn't Bound.");
+        return false;
+      }
       o.used = o.used || {};
       if ((o.used[n] | 0) >= shinMax(ST, o, "uses")) {
         note("No " + n + " uses left (refilled on a Rest).");
@@ -127,7 +180,9 @@ REG("Shinobi No Jutsu", {
         out = "Smoke Bomb: " + T.map(tabName).join(", ") + " in the smoke (1 turn)";
       } else if (n === "Fake Threat") {
         ST.cur.fakeThreat = 1;
-        const T = TABS.filter(t => t !== ST && !isAlly(t, ST) && rangeBetween(ST, t) === "Near");
+        const T = TABS.filter(
+          t => t !== ST && !isAlly(t, ST) && rangeBetween(ST, t) === "Near" && !immuneTo(t, "Fake Threat") // Blind Savant: Immune
+        );
         T.forEach(t => {
           t.cur.ap = fl((t.cur.ap | 0) / 2);
         });
@@ -170,6 +225,7 @@ REG("Shinobi No Jutsu", {
   spellLand(p) {
     const n = p.shin,
       im = s => immuneTo(ST, s);
+    if (n && im(n)) return n + ": " + tabName(ST) + " is immune"; // Blind Savant: Flashbang (and any listed by name)
     if (n === "Caltrops")
       return (
         "Caltrops: " +
@@ -241,19 +297,35 @@ REG("Shinobi No Jutsu", {
       );
     }
     if (n === "Pulse Grenade") {
-      const frame = SHIN_TECH.some(x => hasName(ST, x)) || ownsAny(ST, ["Tool Conversion: Robotification"]),
-        cy = computeFor(ST).cyber && computeFor(ST).cyber.parts.size;
-      if (!frame && !cy) return "Pulse Grenade: no Tech affected (Items: by hand)";
+      // Tool Conversion: Battery Bitch (the sheet has no Tool Forms: owning Tool Conversion stands for it) makes a Tool Character
+      const frame = SHIN_TECH.some(x => hasName(ST, x)) || hasName(ST, "Tool Conversion"),
+        pa = paPieces(ST).length > 0,
+        cy = computeFor(ST).cyber && computeFor(ST).cyber.parts.size,
+        its = (ST.items || []).filter(o => pulseTech(o) && !o.pulseOff);
+      if (!frame && !pa && !cy && !its.length) return "Pulse Grenade: no Tech affected";
+      its.forEach(o => (o.pulseOff = 1));
       addEffect(ST, {
         name: "Pulse Grenade",
         src: p.from,
         dis: frame ? ALL_ROLLS : [],
-        flags: { pulse: 1 },
+        flags: Object.assign({ pulse: 1, restart: 1 }, frame || pa ? { techOff: 1 } : {}),
         note:
-          (frame ? "No actions but Restarting" : "Cybernetic Mod Effects disabled") +
-          " until Restarted (1 AP, then 1 turn of cooldown); High Tech Items stop too"
+          (frame ? "No actions but Restarting" : cy ? "Cybernetic Mod Effects disabled" : "Tech disabled") +
+          (pa ? ", Power Armor deactivated" : "") +
+          (its.length ? ", " + its.map(itemName).join(", ") + " off" : "") +
+          " until Restarted (1 AP, then 1 Turn of cooldown)"
       });
-      return "Pulse Grenade: " + (frame ? "Tech body shut down" : "Cybernetic Mods disabled") + " until Restarted";
+      return (
+        "Pulse Grenade: " +
+        [
+          frame ? "Tech body shut down" : cy ? "Cybernetic Mods disabled" : "",
+          pa ? "Power Armor deactivated" : "",
+          its.length ? its.map(itemName).join(", ") + " shut down" : ""
+        ]
+          .filter(Boolean)
+          .join(", ") +
+        " until Restarted"
+      );
     }
     if (n === "Gooey Bomb") {
       if (ST.traits.some(o => o.on !== false && BYKEY[o.key] && /^Glacialis/.test(BYKEY[o.key].n)))
@@ -317,6 +389,9 @@ REG("Shinobi No Jutsu", {
       o.used = {};
       return "Shinobi No Jutsu: Specialized Equipment uses refilled";
     }
+  },
+  battleStart(st, o) {
+    if ((o.load || []).some(Boolean)) o.loadSet = 1;
   },
   battleEnd(st) {
     delete st.cur.fakeThreat;

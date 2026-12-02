@@ -29,6 +29,30 @@ function specialChance(st, n, src) {
 }
 // the same for a roll that landed after its target failed to contest it: p.defBot is set when the last failed Reactionary Roll
 // was in the bottom 20% of its dice (encounter.js incDefend); a roll accepted without contest has no Reactionary Roll
+// Level Drain (a Successful Drain) and Anima (a Top 20% roll): the attacker A picks One Special Status Effect to inflict on T
+const SPECIAL_FOUR = ["Heartache", "Stunted", "Vulnerable", "Weakness"];
+function specialPick(A, T, src) {
+  if (!A || !T) return "";
+  const L = SPECIAL_FOUR.filter(n => !immuneTo(T, n));
+  if (!L.length) return "";
+  (A.prompts = A.prompts || []).push({
+    id: uid(),
+    title: src,
+    text: src + ": inflict One Special Status Effect of your choice on " + tabName(T) + " (3 Turns).",
+    btns: L.map(n => ({ label: n, fn: "specPick", arg: TAB_ID(T) + "|" + n + "|" + src })).concat([
+      { label: "None", fn: "none" }
+    ])
+  });
+  return src + ": a Special Status Effect for " + tabName(T) + " to pick";
+}
+// a Special Status Effect put on (or back to 3 Turns if they already have it)
+function specialSet(t, n) {
+  if (immuneTo(t, n)) return tabName(t) + " is immune to " + n;
+  const s = t.status.find(x => x.name === n);
+  if (s) s.turns = 3;
+  else statusOn(t, n);
+  return tabName(t) + ": " + n + (s ? " (back to 3 Turns)" : " (3 Turns)");
+}
 function specialOnHit(st, n, src, p) {
   if (!p || !p.defBot || st.status.some(s => s.name === n) || immuneTo(st, n)) return "";
   statusOn(st, n);

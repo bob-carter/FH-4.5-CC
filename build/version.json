@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.166.0",
+  "version": "0.7.167.0",
   "changelog": [
+    {
+      "v": "0.7.167.0",
+      "date": "2026-12-02",
+      "notes": [
+        "Partial build-out 26 (Phase 3F, F3 part 2: the rest of F3)",
+        "Cleanse negates one Equipped Profane Item for 1 Turn, Purify all of them for 3 Turns; Stillness makes them immune to Profane Items.",
+        "Pulse Grenade: it also shuts down Power Armor, Tool characters, Cellphones, Audio Recorders and High Tech Items; a Restart button (1 AP, then a 1-Turn Cooldown; Tech bodies make no actions for that Turn).",
+        "Incantation: the Spell takes effect on the next Turn; taking damage or an Oral Lewd interrupts it. Singularity also delays Chronokinesis / Spatiokinesis abilities (Stop, Border Crossing …); their reactions can't be used while delayed.",
+        "Level Drain (each Drain) and Anima (a top-20% roll) let the attacker pick a Special Status Effect. D.R.A.I.N: a random Special Status Effect on bottom-60% rolls, Milk sprayed on a 51+ Sensitivity Roll, a Breast Sensitivity Roll (−10) on another hit, immune without Breasts (a new switch on the character).",
+        "Shinobi No Jutsu: Specialized Equipment needs a free Arm; the Loadout changes only at a Long Rest. Blacksmith / Handyman / Tinker repair only their own item categories. Mana Barrier needs 100 Mana (50 with Energy Efficient Barrier).",
+        "Silk Hiding Steel keeps a Ranged Weapon's EPD (a Melee one's with Sharpshooter). Vassago's summoner can target hidden and stored Items. Blind Savant: Flashbang, Fake Threat, Smoke Bomb and Bael don't affect them. Bodysack's Barrier Burst cost 100 / 200. Special Ammo's Era; Energy Ammo still Equipped is thrown away on a Rest. A Consumable's Sustained Spell is cast at once for free."
+      ]
+    },
     {
       "v": "0.7.166.0",
       "date": "2026-12-02",

@@ -3477,17 +3477,9 @@
    "s": "built",
    "where": "the Special Status Effects on a bottom-20 % failed Reactionary Roll (hooks.js specialChance, engine.js STATUS)"
   },
-  "Base|Heartache|- Level Drain": {
-   "s": "gap",
-   "why": "Level Drain inflicting Heartache (claim check v49)"
-  },
   "Base|Stunted|Disrupts the flow of Mana. Prevents the Opponent from Recovering Mana.": {
    "s": "built",
    "where": "the Special Status Effects on a bottom-20 % failed Reactionary Roll (hooks.js specialChance, engine.js STATUS)"
-  },
-  "Base|Stunted|- Level Drain": {
-   "s": "gap",
-   "why": "Level Drain inflicting Stunted (claim check v49)"
   },
   "Base|Stunted|- Fatigue": {
    "s": "built",
@@ -3497,21 +3489,9 @@
    "s": "built",
    "where": "the Special Status Effects on a bottom-20 % failed Reactionary Roll (hooks.js specialChance, engine.js STATUS)"
   },
-  "Base|Vulnerable|- Level Drain": {
-   "s": "gap",
-   "why": "Level Drain inflicting Vulnerable (claim check v49)"
-  },
   "Base|Vulnerable|- Heartthrob": {
    "s": "built",
    "where": "the Special Status Effects on a bottom-20 % failed Reactionary Roll (hooks.js specialChance, engine.js STATUS)"
-  },
-  "Base|Weakness|- Level Drain": {
-   "s": "gap",
-   "why": "Level Drain inflicting Weakness (claim check v49)"
-  },
-  "Base|Weakness|D.R.A.I.N is also capable of inflicting Special Status Effects.": {
-   "s": "gap",
-   "why": "D.R.A.I.N inflicting Special Status Effects (claim check v49)"
   },
   "Base|Relative Character Position|The Position of Characters is an important factor in battle. There are Three Distinct Positions Char": {
    "s": "text",
@@ -4738,10 +4718,6 @@
   "Items|Only One Effect Per Consumable|Single-Turn Effects HP, Mana, and PP Effects can be Stacked. HP Restore or Reduce (Rounded Down) 20%": {
    "s": "built",
    "where": "entry Consumable Connoisseur (its data / registry record)"
-  },
-  "Items|Only One Effect Per Consumable|Lingering Effects Stat, Damage, and Roll Effects can be Stacked. The Turn Duration of the last Consu": {
-   "s": "gap",
-   "why": "Consumable Connoisseur: the Sustained Spell Lingering Effect makes their next Spell free of Mana (Apothecary's), not Cast Immediately upon Consuming; the other Lingering Effects are built (v0.7.153.0)"
   },
   "Items|Only One Effect Per Consumable|Lasting Effects The Turn Duration of the last Consumable will only replace the previous one if they ": {
    "s": "gap",
@@ -12575,26 +12551,6 @@
    "s": "built",
    "where": "Seal record: Seal: Vassago (Truth Seeker)"
   },
-  "Items|Authority: Truth Seeker|- Hidden Compartment": {
-   "s": "gap",
-   "why": "Vassago: its immunity list leaves out Hidden Compartment, Extra Storage, Hyperspace Cube, Inter-Dimensional Storage and Hidden Stash (Items read claim by claim, 2026-10-29)"
-  },
-  "Items|Authority: Truth Seeker|- Extra Storage": {
-   "s": "gap",
-   "why": "Vassago: its immunity list leaves out Hidden Compartment, Extra Storage, Hyperspace Cube, Inter-Dimensional Storage and Hidden Stash (Items read claim by claim, 2026-10-29)"
-  },
-  "Items|Authority: Truth Seeker|- Hyperspace Cube": {
-   "s": "gap",
-   "why": "Vassago: its immunity list leaves out Hidden Compartment, Extra Storage, Hyperspace Cube, Inter-Dimensional Storage and Hidden Stash (Items read claim by claim, 2026-10-29)"
-  },
-  "Items|Authority: Truth Seeker|- Inter-Dimensional Storage": {
-   "s": "gap",
-   "why": "Vassago: its immunity list leaves out Hidden Compartment, Extra Storage, Hyperspace Cube, Inter-Dimensional Storage and Hidden Stash (Items read claim by claim, 2026-10-29)"
-  },
-  "Items|Authority: Truth Seeker|- Hidden Stash": {
-   "s": "gap",
-   "why": "Vassago: its immunity list leaves out Hidden Compartment, Extra Storage, Hyperspace Cube, Inter-Dimensional Storage and Hidden Stash (Items read claim by claim, 2026-10-29)"
-  },
   "Items|Authority: Truth Seeker|- Bael: True Invisibility": {
    "s": "built",
    "where": "Seal record: Seal: Vassago (Truth Seeker)"
@@ -14663,26 +14619,6 @@
    "s": "built",
    "where": "entry D.R.A.I.N (Detain Remove Analyze Isolate Negate) (its data / registry record)"
   },
-  "Items|Milk Rifle|Orgasm | Any Sensitivity Roll, both Natural and Modified, 51 or Higher.": {
-   "s": "gap",
-   "why": "D.R.A.I.N (Detain Remove Analyze Isolate Negate): sprays on Orgasm; the random Special Status Effects on low rolls (the partial table)"
-  },
-  "Items|Milk Rifle|Additional Hits From DRAIN | Roll a Breast Sensitivity Roll with a -10 Modifier.": {
-   "s": "gap",
-   "why": "D.R.A.I.N: Additional Hits forcing a Breast Sensitivity Roll aren't built (claim check v35)"
-  },
-  "Items|Milk Rifle|Every Offensive, Evasion, Struggle, Barrier, and Shield Roll made by the Opponent has a Chance to in": {
-   "s": "gap",
-   "why": "D.R.A.I.N (Detain Remove Analyze Isolate Negate): sprays on Orgasm; the random Special Status Effects on low rolls (the partial table)"
-  },
-  "Items|4. Weakness|Rolling a Special Status Effect she already has will reset its 3 Turn Duration.": {
-   "s": "gap",
-   "why": "D.R.A.I.N: the random Special Status Effects (and resetting a 3 Turn Duration) are rule text (claim check v35)"
-  },
-  "Items|4. Weakness|Opponents with Mundane or don't possess Breasts are Immune.": {
-   "s": "gap",
-   "why": "D.R.A.I.N (Detain Remove Analyze Isolate Negate): only Mundane is immune: Opponents without Breasts aren't (Items read claim by claim, 2026-10-29)"
-  },
   "Items|4. Weakness|Can target Near, Far, & Distant Opponents. The effect lasts until the End of Battle.": {
    "s": "built",
    "where": "entry D.R.A.I.N (Detain Remove Analyze Isolate Negate) (its data / registry record)"
@@ -15555,10 +15491,6 @@
    "s": "built",
    "where": "Bodysack: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Bodysack|Stuff a Character inside and carry them away. It can be either thrown over their Top Half or slipped": {
-   "s": "gap",
-   "why": "Bodysack: spending 2 AP to force the rest of them inside, Completely Binding All Body Parts and Equipping it (rule text) (claim check v52)"
-  },
   "Items|Bodysack|Certain Body Parts will be Bound Depending on whether they start with the Top or Bottom Half.": {
    "s": "built",
    "where": "entry Bodysack (its data / registry record)"
@@ -15602,10 +15534,6 @@
   "Items|Bodysack|Regardless of which is picked, the Character being sacked needs to make Simultaneous Successful Esca": {
    "s": "built",
    "where": "item.js Bodysack peActions \"Stuff in fully (2 AP)\" and escNeed (2 / 4 Escapes) (Items read claim by claim, 2026-10-29)"
-  },
-  "Items|Bodysack|The Mana Cost with Barrier Burst would be 100 at Half and 200 when Equipped.": {
-   "s": "gap",
-   "why": "claim sample 2026-11-24: Barrier Burst doesn't act on equipment, so its Mana cost against the Bodysack isn't applied"
   },
   "Items|Titanium Carbon Fiber Net|Built for extreme conditions and abuse. Can be used to restrain All Limbs at Once by Targeting the M": {
    "s": "built",
@@ -18750,10 +18678,6 @@
    "s": "built",
    "where": "entry Silk Hiding Steel (its data / registry record)"
   },
-  "Body|Requires Dainty, Delicate, or Porcelain Doll|The only exception is the EPD from Ranged Weapons, Melee Weapons if the Character possesses Sharpsho": {
-   "s": "gap",
-   "why": "Silk Hiding Steel: the EPD exceptions (Ranged Weapons, Melee Weapons with Sharpshooter, Explosives, R.O.C.K.E.T) aren't applied: pdFixed sets EPD to 0, so a weapon's EPD is lost too (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Requires Dainty, Delicate, or Porcelain Doll|Cannot inflict Any Status Effects that the Opponent is Immune to. Must have access to the appropriat": {
    "s": "built",
    "where": "entry Silk Hiding Steel (its data / registry record)"
@@ -19406,17 +19330,9 @@
    "s": "built",
    "where": "entry Incantation (its data / registry record)"
   },
-  "Body|Incantation|- Incantation Spells take time to complete and the effects are delayed to their Next Turn.": {
-   "s": "gap",
-   "why": "Incantation: the Spell's effect isn't delayed to their next turn and taking damage / an Oral Lewd doesn't interrupt it (only the note says so) (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Incantation|- Incantation cannot be used if their Mouth is being Penetrated.": {
    "s": "built",
    "where": "entry Incantation (its data / registry record)"
-  },
-  "Body|Incantation|- Incantation can be interrupted by Taking Damage or Successful Lewd Rolls that Target Oral.": {
-   "s": "gap",
-   "why": "Incantation: the Spell's effect isn't delayed to their next turn and taking damage / an Oral Lewd doesn't interrupt it (only the note says so) (Body read claim by claim, 2026-10-29)"
   },
   "Body|Seductive Whisper|Passive | Requires Honeyed, Singsong, or Silvery": {
    "s": "built",
@@ -20157,14 +20073,6 @@
   "Body|Blind Savant|- Stalker Tentacle": {
    "s": "built",
    "where": "entry Blind Savant (its data / registry record)"
-  },
-  "Body|Blind Savant|- Shinobi No Jutsu: Smoke bomb | Flashbang | Fake Threat": {
-   "s": "gap",
-   "why": "Blind Savant: Smoke Bomb / Flashbang and Bael have no code path for the immunity (the partial table)"
-  },
-  "Body|Blind Savant|- Bael: True Invisibility": {
-   "s": "gap",
-   "why": "Blind Savant: Smoke Bomb / Flashbang and Bael have no code path for the immunity (the partial table)"
   },
   "Body|Blind Savant|- Void": {
    "s": "built",
@@ -29861,10 +29769,6 @@
    "s": "built",
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
-  "Soul|Flashbang|Held | OD: 1/1": {
-   "s": "gap",
-   "why": "Shinobi No Jutsu's Specialized Equipment isn't an Item on the sheet: Held, OD 1/1 (claim check v50)"
-  },
   "Soul|Flashbang|Can temporarily dazzle Characters with a bright flash of light and deafening noise. This will force ": {
    "s": "built",
    "where": "entry Shinobi No Jutsu (its data / registry record)"
@@ -29937,10 +29841,6 @@
    "s": "built",
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
-  "Soul|Pulse Grenade|- Power Armor": {
-   "s": "gap",
-   "why": "Pulse Grenade: Power Armor isn't shut down (claim check v28)"
-  },
   "Soul|Pulse Grenade|- Tool Conversion: War Trophy (Robotification Only)": {
    "s": "built",
    "where": "entry Shinobi No Jutsu (its data / registry record)"
@@ -29948,22 +29848,6 @@
   "Soul|Pulse Grenade|- Tool Conversion: Perverse Palladium (Robotification Only)": {
    "s": "built",
    "where": "fixed 2026-10-29"
-  },
-  "Soul|Pulse Grenade|- Tool Conversion: Battery Bitch": {
-   "s": "gap",
-   "why": "Pulse Grenade: Tool Conversion: Battery Bitch isn't shut down (claim check v28)"
-  },
-  "Soul|Pulse Grenade|- Cellphone": {
-   "s": "gap",
-   "why": "Pulse Grenade: a Cellphone isn't disabled (Items by hand) (claim check v28)"
-  },
-  "Soul|Pulse Grenade|- Audio Recorder": {
-   "s": "gap",
-   "why": "Pulse Grenade: an Audio Recorder isn't disabled (Items by hand) (claim check v28)"
-  },
-  "Soul|Pulse Grenade|- All High Tech Items": {
-   "s": "gap",
-   "why": "Pulse Grenade: High Tech Items aren't disabled (by hand) (claim check v28)"
   },
   "Soul|Pulse Grenade|Metallic Frame, R.A.P.E, Transformative Mech Suit, or Tool Characters will be prevented from making ": {
    "s": "built",
@@ -29973,17 +29857,9 @@
    "s": "built",
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
-  "Soul|Pulse Grenade|To Enable those affected, they must be Restarted. This will Cost 1 AP and cause a 1 Turn Cooldown be": {
-   "s": "gap",
-   "why": "Shinobi No Jutsu: left as rule text (its code comment): aiming at a sprung Trap, Caltrops' Toxin below 50, restarting after a Pulse Grenade, the Sonic Grenade against Incendium Spells, changing Position while Threatened / Surrounded, Smoke Bomb's block on Neutral Spells / Physical Traits (Soul read claim by claim, 2026-10-29)"
-  },
   "Soul|Gooey Bomb|A massive, sticky explosion that covers those caught in it with a strange substance that Binds All L": {
    "s": "built",
    "where": "entry Shinobi No Jutsu (its data / registry record)"
-  },
-  "Soul|Sonic Grenade|Held | OD: 1/1": {
-   "s": "gap",
-   "why": "Shinobi No Jutsu's Specialized Equipment isn't an Item on the sheet: Held, OD 1/1 (claim check v50)"
   },
   "Soul|Sonic Grenade|Emits a high pitched sound not audible to normal humans, but very disruptive to those with Animal Ea": {
    "s": "built",
@@ -30037,10 +29913,6 @@
    "s": "built",
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
-  "Soul|Glitter Bomb|Held | OD: 1/1": {
-   "s": "gap",
-   "why": "Shinobi No Jutsu's Specialized Equipment isn't an Item on the sheet: Held, OD 1/1 (claim check v50)"
-  },
   "Soul|Glitter Bomb|Creates a rainbow colored mess that covers All Near Opponents. All that glitter and powder can cause": {
    "s": "built",
    "where": "entry Shinobi No Jutsu (its data / registry record)"
@@ -30056,10 +29928,6 @@
   "Soul|Glitter Bomb|Characters are free to choose Any Specialized Equipment they want, but only a Limited Number can be ": {
    "s": "built",
    "where": "entry Shinobi No Jutsu (its data / registry record)"
-  },
-  "Soul|Heroines, Villains, and Distinguished Only|The Default Loadout allows them to hold Three Different Specialized Equipment. They can change their": {
-   "s": "gap",
-   "why": "Shinobi No Jutsu: the Loadout can be changed at any time, not only at a Long Rest (claim check v28)"
   },
   "Soul|Heroines, Villains, and Distinguished Only|The Same Specialized Equipment can be used repeatedly as long as they have Uses left. The Default Nu": {
    "s": "built",
@@ -33248,10 +33116,6 @@
   "Soul|Idios Kosmos|- Skip To Koinos Kosmos": {
    "s": "skip",
    "why": "contents list"
-  },
-  "Soul|Mana Barrier|The Character can create a protective shell of Mana to block Offensive Rolls. This grants them the a": {
-   "s": "gap",
-   "why": "Mana Barrier: a Barrier Roll is allowed below the 100 Mana minimum (tested at 50 Mana) (random sample of built claims, 2026-10-29)"
   },
   "Soul|Mana Barrier|A Barrier Roll cannot be made if the Character is made incapable of Casting Spells.": {
    "s": "built",
@@ -36458,10 +36322,6 @@
    "s": "built",
    "where": "row check (rows.js): fixed"
   },
-  "Magic|Singularity|Chronokinesis and Spatiokinesis Spells will behave strangely while Gravity Well is Active. All Spell": {
-   "s": "gap",
-   "why": "Singularity: Trait Spells cast as Neutral Spells or rolled are delayed (v0.7.151.0: cur.singQ, held rolls); used as an Ability or a Reaction (Stop, Border Crossing, Reverse, Teleportation's dodge, Portal Creation, Reroute) they aren't"
-  },
   "Magic|Spaghettification|Active | Neutral Action | AP Cost: 1 | Requires Event Horizon & Singularity": {
    "s": "built",
    "where": "row check (rows.js): fixed"
@@ -38482,10 +38342,6 @@
    "s": "built",
    "where": "entry Cleanse (its data / registry record)"
   },
-  "Magic|Corruption Stage: Blessed|- Negates the Effects of One Equipped Profane Item. (Lasts 1 Turn)": {
-   "s": "gap",
-   "why": "Cleanse: negating an equipped Profane Item for 1 turn isn't applied (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
   "Magic|Corruption Stage: Blessed|Can be used with an Attack Roll against Certain Opponents and Challenged with a Resistance or Strugg": {
    "s": "built",
    "where": "entry Cleanse (its data / registry record)"
@@ -38530,10 +38386,6 @@
    "s": "built",
    "where": "entry Purify (its data / registry record)"
   },
-  "Magic|Corruption Stage: Blessed|- Negates the Effects of All Equipped Profane Items. (Lasts 3 Turns)": {
-   "s": "gap",
-   "why": "Purify: negating equipped Profane Items for 3 turns isn't applied (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
   "Magic|Corruption Stage: Blessed|Can be used with an Attack Roll against Certain Opponents and Challenged with a Resistance or Strugg #2": {
    "s": "built",
    "where": "entry Purify (its data / registry record)"
@@ -38577,10 +38429,6 @@
   "Magic|Corruption Stage: Blessed|- Temporary Roll Penalties Earned During Battle #3": {
    "s": "built",
    "where": "entry Stillness (its data / registry record)"
-  },
-  "Magic|Corruption Stage: Blessed|- Effects of Profane Items": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Stillness doesn't suppress the effects of Profane Items (it only blocks new penalties, Status Effects and toxins)"
   },
   "Magic|Purge|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any | Requires Cleans": {
    "s": "built",
@@ -38787,10 +38635,6 @@
    "where": "entry Anima (its data / registry record)"
   },
   "Magic|Imbued Barriers & Shields|Anima Mana Barriers will Always Succeed regardless of Roll. Anima Shields are Invulnerable. They Cos": {
-   "s": "gap",
-   "why": "Anima: Imbued Mana Barriers always succeeding, Invulnerable Shields at 5 Max HP per Attack, and their Special Status Effect on a Top 20% roll aren't built (the partial table)"
-  },
-  "Magic|Imbued Barriers & Shields|Can inflict Any One Special Status Effect of Choice on Opponents if they Roll within the Top Twenty ": {
    "s": "gap",
    "why": "Anima: Imbued Mana Barriers always succeeding, Invulnerable Shields at 5 Max HP per Attack, and their Special Status Effect on a Top 20% roll aren't built (the partial table)"
   },
@@ -46809,22 +46653,6 @@
   "Base|Dice Size Percentage Chance|There are a number of Characteristics and Traits that Active Effects upon Rolling within a Certain P": {
    "s": "text",
    "why": "no mechanic to test (claim check v49)"
-  },
-  "Base|Heartache|- Anima": {
-   "s": "gap",
-   "why": "Anima as a source of Heartache (Base Mechanics' Special Status Effects, Google Doc of 2026-11-27) isn't built: see the Anima row"
-  },
-  "Base|Stunted|- Anima": {
-   "s": "gap",
-   "why": "Anima as a source of Stunted (Base Mechanics' Special Status Effects, Google Doc of 2026-11-27) isn't built: see the Anima row"
-  },
-  "Base|Vulnerable|- Anima": {
-   "s": "gap",
-   "why": "Anima as a source of Vulnerable (Base Mechanics' Special Status Effects, Google Doc of 2026-11-27) isn't built: see the Anima row"
-  },
-  "Base|Weakness|- Anima": {
-   "s": "gap",
-   "why": "Anima as a source of Weakness (Base Mechanics' Special Status Effects, Google Doc of 2026-11-27) isn't built: see the Anima row"
   },
   "Magic|Skip To Next Trait|56 | Temporarily Gain One Trait Of Choice For The Remainder Of Battle": {
    "s": "gap",

@@ -37,6 +37,33 @@ const apoKeyTxt = k => {
 };
 // what an Apothecary effect does beyond the Consumable ones (t drinks; lt Lingering turns, lr Lasting rests). A Consumable's
 // (c.src "Consumable", Consumable Connoisseur) Lasting Characteristic ends on the Rest its weight sets (c.rest: lastRest)
+function consSpellNow(t, n, lt) {
+  const e = E.find(x => x.n === n && x.b === "Magic" && /Sustained Spell/.test(x.meta || ""));
+  if (!e) return "";
+  const o = t.traits.find(x => x.on !== false && x.key === e.key) || { id: "cons:" + e.key, key: e.key },
+    ts = traitSpell(o);
+  if (!ts) return "";
+  const prev = ST,
+    prevC = C,
+    R = t.roll,
+    keep = { type: R.type, vs: R.vs, spType: R.spType },
+    fc = t.cur.freeCast;
+  ST = t;
+  C = compute(t);
+  try {
+    R.type = "TSPELL:" + o.id;
+    R.vs = TAB_ID(t);
+    R.spType = "Single";
+    t.cur.freeCast = { turns: Math.max(1, lt | 0) }; // no upkeep: it lasts the Lingering Turns
+    return n + " Cast Immediately (no Mana or AP, " + Math.max(1, lt | 0) + " Turns)" + (spellFx(ts) + castFx(ts, 0));
+  } finally {
+    if (fc) t.cur.freeCast = fc;
+    else delete t.cur.freeCast;
+    Object.assign(R, keep);
+    ST = prev;
+    C = prevC;
+  }
+}
 function apoApply(st, c, t, lt, lr) {
   const up = c.sign !== "-",
     n = c.fxArg || "",
@@ -54,6 +81,9 @@ function apoApply(st, c, t, lt, lr) {
   }
   if (c.fx === "spell") {
     if (up) {
+      // a Consumable's Sustained Spell: Cast Immediately upon Consuming, no Mana or Additional AP, for its Lingering Turns
+      const now = src === "Consumable" ? consSpellNow(t, n, lt) : "";
+      if (now) return now;
       t.cur.freeMana = 1;
       return "their next Spell (" + (n || "a Sustained Spell") + ") is cast at once with no Mana";
     }

@@ -318,6 +318,11 @@ const ACT = {
     if (s && s.name === "Pregnant") ST.preg.stage = 0;
     commit();
   },
+  // Restarting Tech a Pulse Grenade shut down (reg/soul-s.js)
+  fxRestart(el) {
+    techRestart(ST, +el.dataset.i);
+    commit();
+  },
   rmTemp(el) {
     // an effect with rmAP costs that many AP to remove during battle (Lipstick Marks: 1 AP)
     const e = ST.temps[+el.dataset.i];
@@ -2115,6 +2120,12 @@ Object.assign(PROMPT_FN, {
   },
   willingDelay() {
     ACT.delayEjac();
+  },
+  // Level Drain / Anima: the Special Status Effect picked (hooks.js specialPick)
+  specPick(a) {
+    const [id, n, src] = String(a).split("|"),
+      t = tabOf(id);
+    if (t) log(src || "Special Status Effect", specialSet(t, n));
   },
   ejacOutside(a) {
     const [id, c, legs] = String(a).split("|"),

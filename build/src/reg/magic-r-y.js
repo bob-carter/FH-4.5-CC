@@ -138,7 +138,7 @@ REG("Reroute", {
   orders: { missed: 20.02 },
   // with Portal Creation: a Spell or ranged attack that was evaded can be sent back
   missed(A, o, p, k, T) {
-    if ((p.type === "SPELL" || isRanged(p)) && hasName(A, "Portal Creation"))
+    if ((p.type === "SPELL" || isRanged(p)) && hasName(A, "Portal Creation") && !singDelay(A, "Reroute"))
       A.prompts.push({
         id: uid(),
         title: "Reroute",
@@ -675,6 +675,14 @@ REG("Slow", {
   })
 });
 REG("Singularity", {
+  order: 5,
+  // a Chronokinesis / Spatiokinesis Spell used as a Reaction (Teleportation's dodge, Reverse, Portal Creation): its effects would come
+  // Turns after the roll it answers, so it can't answer it
+  always: {
+    rxBlock(st, n) {
+      return singDelay(st, n) ? "Singularity: delayed" : null;
+    }
+  },
   ability: {
     cost: { AP: 1 },
     toggle: () => !!fxNamed(ST, "Singularity"),
@@ -708,6 +716,16 @@ function singDelay(st, name) {
     r = st === at ? "Near" : rangeBetween(st, at);
   return SING_DELAY[r] || 6;
 }
+// an Ability delayed by Singularity (abilities.js useAbility): its inputs are kept, singRun uses it then
+function singHold(n, inputs, d) {
+  (ST.cur.singQ = ST.cur.singQ || []).push({
+    abil: n,
+    inputs: Object.assign({}, inputs || {}),
+    at: ST.cur.turn + d,
+    name: n
+  });
+  return "Singularity: its effects are delayed " + d + " Turns (to Turn " + (ST.cur.turn + d) + ")";
+}
 // the delayed Neutral Spells (cur.singQ, actions.js) take effect at the start of the caster's Turn they were delayed to
 function singRun(st, notes) {
   const Q = st.cur.singQ || [],
@@ -723,14 +741,25 @@ function singRun(st, notes) {
   st.cur.singRun = 1;
   try {
     for (const q of due) {
+      if (q.abil) {
+        const row = abilEntries().find(([e]) => e.n === q.abil),
+          A = row && row[1],
+          r = A && A.use ? A.use(q.inputs || {}) : "apply the effect from its rule text";
+        notes.push(q.name + " takes effect (Singularity): " + (r === false ? "nothing happens" : r));
+        continue;
+      }
       R.type = q.type;
       R.vs = q.vs;
       if (q.spType) R.spType = q.spType;
       const ts = curTraitSpell();
       notes.push(
         ts
-          ? q.name + " takes effect (Singularity)" + (spellFx(ts) + castFx(ts, q.cost))
-          : q.name + " (Singularity): the Spell is gone"
+          ? q.name +
+              " takes effect (" +
+              (q.incant ? "Incantation" : "Singularity") +
+              ")" +
+              (spellFx(ts) + castFx(ts, q.cost))
+          : q.name + " (" + (q.incant ? "Incantation" : "Singularity") + "): the Spell is gone"
       );
     }
   } finally {

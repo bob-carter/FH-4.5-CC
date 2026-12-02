@@ -36,7 +36,15 @@ REG("Amplify", {
   }
 });
 REG("Anima", {
+  order: 5,
   magicPierce: true,
+  // an Anima Imbued roll within the Top Twenty Percent of their Dice: Any One Special Status Effect of Choice on the Opponent
+  landed(A, o, T, p) {
+    if (p && p.anima && p.top && T && T !== A) {
+      const s = specialPick(A, T, "Anima");
+      if (s) return " · " + s;
+    }
+  },
   ability: {
     ok: () =>
       ST.cur.ap < (hasName(ST, "Inner Flow") ? 1 : 2) && auto("abilityCost")
@@ -547,6 +555,7 @@ REG("Cleanse", {
       (st ? st.name + " removed, " : "") +
       (n - t.temps.length) +
       " temporary penalties removed" +
+      profNegate(t, false) +
       oilsOff(t)
     );
   }

@@ -27,7 +27,8 @@ REG("Seal: Bael (True Invisibility)", {
   rules: { freeMove: st => demonOf(st) === sealFull("Bael") }, // moves freely while Threatened / Surrounded
   // opponents the summoner targets defend with Evasion / Shield / Barrier on a d10
   send(st, o, P, t) {
-    if (sealOn(st, o) && t && sealHits(t, o)) P.defDice = Object.assign({}, P.defDice, { EVA: 10, SHD: 10, BAR: 10 });
+    if (sealOn(st, o) && t && sealHits(t, o) && !immuneTo(t, "Bael"))
+      P.defDice = Object.assign({}, P.defDice, { EVA: 10, SHD: 10, BAR: 10 }); // Blind Savant's immunity names "Bael"
   },
   // True Invisibility: nobody can target the summoner
   always: {
@@ -40,6 +41,7 @@ REG("Seal: Bael (True Invisibility)", {
           demonOf(t) === sealFull("Bael") &&
           !hasItem(st, sealFull("Bael")) &&
           !immuneTo(st, sealFull("Bael")) &&
+          !immuneTo(st, "Bael") && // Blind Savant: Immune to Bael: True Invisibility
           !cursedSeen(st, t)
       );
       if (T) return ["True Invisibility", tabName(T) + " can't be targeted (Bael)"];
@@ -48,6 +50,8 @@ REG("Seal: Bael (True Invisibility)", {
 });
 REG("Seal: Vassago (Truth Seeker)", {
   order: 5,
+  // the hidden and stored Items can be Targeted (clothaccess.js itemAimList, itemNoAim)
+  rules: { truthSeer: st => demonOf(st) === sealFull("Vassago") },
   immuneTest(st, o, n) {
     return (
       sealOn(st, o) &&

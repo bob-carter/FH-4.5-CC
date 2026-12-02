@@ -40579,5 +40579,199 @@
    "b": "Body",
    "q": "Evasion Penalty Automatically Removed at the end of Battle."
   }
+ ],
+ "pbF3.profane": [
+  {
+   "b": "Magic",
+   "q": "- Negates the Effects of One Equipped Profane Item. (Lasts 1 Turn)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Negates the Effects of All Equipped Profane Items. (Lasts 3 Turns)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Effects of Profane Items"
+  }
+ ],
+ "pbF3.pulse": [
+  {
+   "b": "Soul",
+   "q": "- Power Armor"
+  },
+  {
+   "b": "Soul",
+   "q": "- Tool Conversion: Battery Bitch"
+  },
+  {
+   "b": "Soul",
+   "q": "- Cellphone"
+  },
+  {
+   "b": "Soul",
+   "q": "- Audio Recorder"
+  },
+  {
+   "b": "Soul",
+   "q": "- All High Tech Items"
+  },
+  {
+   "b": "Soul",
+   "q": "To Enable those affected, they must be Restarted. This will Cost 1 AP and cause a 1 Turn Cooldown before the Affected Tech can be used again. Metallic Frame, R.A.P.E, and Transformative Mech Suit Characters will be prevented from making Any Actions for 1 Turn upon Restarting. It is less devastating for those who only use Cybernetics, only Disabling Mod Effects during the Cooldown."
+  }
+ ],
+ "pbF3.incant": [
+  {
+   "b": "Body",
+   "q": "- Incantation Spells take time to complete and the effects are delayed to their Next Turn."
+  },
+  {
+   "b": "Body",
+   "q": "- Incantation can be interrupted by Taking Damage or Successful Lewd Rolls that Target Oral."
+  }
+ ],
+ "pbF3.singAbil": [
+  {
+   "b": "Magic",
+   "q": "Chronokinesis and Spatiokinesis Spells will behave strangely while Gravity Well is Active. All Spell Effects will be Delayed by a Set Number of Turns depending on where the Caster was relative to Gravity Well when they had originally Cast their Spell."
+  }
+ ],
+ "pbF3.special": [
+  {
+   "b": "Base",
+   "q": "Prevents the Opponent from Using Mana. … - Anima … - Level Drain"
+  },
+  {
+   "b": "Base",
+   "q": "Prevents the Opponent from Recovering Mana. … - Anima … - Level Drain"
+  },
+  {
+   "b": "Base",
+   "q": "Does not affect Chastity Barrier. … - Anima … - Level Drain"
+  },
+  {
+   "b": "Base",
+   "q": "reducing their Base Physical Damage to Zero. … - Anima … - Level Drain"
+  },
+  {
+   "b": "Base",
+   "q": "D.R.A.I.N is also capable of inflicting Special Status Effects."
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Any One Special Status Effect of Choice on Opponents if they Roll within the Top Twenty Percent of their Dice Size."
+  },
+  {
+   "b": "Items",
+   "q": "Every Offensive, Evasion, Struggle, Barrier, and Shield Roll made by the Opponent has a Chance to inflict a Random Special Status Effect on themselves. This can occur if they Roll within the Bottom Sixty Percent of their Dice. Which Special Status Effect is inflicted is Determined by a 4 Sided Dice."
+  }
+ ],
+ "pbF3.drain": [
+  {
+   "b": "Items",
+   "q": "Orgasm | Any Sensitivity Roll, both Natural and Modified, 51 or Higher."
+  },
+  {
+   "b": "Items",
+   "q": "Additional Hits From DRAIN | Roll a Breast Sensitivity Roll with a -10 Modifier."
+  },
+  {
+   "b": "Items",
+   "q": "Rolling a Special Status Effect she already has will reset its 3 Turn Duration."
+  },
+  {
+   "b": "Items",
+   "q": "Opponents with Mundane or don’t possess Breasts are Immune."
+  }
+ ],
+ "pbF3.shinobi": [
+  {
+   "b": "Soul",
+   "q": "The Default Loadout allows them to hold Three Different Specialized Equipment. They can change their Loadout whenever they have a Long Rest."
+  },
+  {
+   "b": "Soul",
+   "q": "All Disruption Items are disposable and are Destroyed upon use. … Held | OD: 1/1"
+  },
+  {
+   "b": "Soul",
+   "q": "As amazing as it is at restraining, it does have one fatal flaw … Held | OD: 1/1"
+  },
+  {
+   "b": "Soul",
+   "q": "The Firecracker is Destroyed upon use. … Held | OD: 1/1"
+  }
+ ],
+ "pbF3.repair": [
+  {
+   "b": "Physical",
+   "q": "Can Only be used Once Per Item during a Successful Short Rest or Long Rest. … Can Only be used Once Per Item during a Successful Short Rest or Long Rest. … Can Only be used Once Per Item during a Successful Short Rest or Long Rest."
+  }
+ ],
+ "pbF3.barrier": [
+  {
+   "b": "Soul",
+   "q": "The Character can create a protective shell of Mana to block Offensive Rolls. This grants them the ability to make Barrier Rolls that can be used after a Failed Evasion Roll or while Bound / Penetrated. The Character will always Roll a 100 Sided Dice and must have a minimum of 100 Mana to initiate the Roll, unless stated otherwise. The Amount of Mana spent on a Barrier Roll is Equivalent to the Number Rolled."
+  }
+ ],
+ "pbF3.silk": [
+  {
+   "b": "Body",
+   "q": "The only exception is the EPD from Ranged Weapons, Melee Weapons if the Character possesses Sharpshooter, Explosives, and Items shot with R.O.C.K.E.T."
+  }
+ ],
+ "pbF3.vassago": [
+  {
+   "b": "Items",
+   "q": "- Hidden Compartment"
+  },
+  {
+   "b": "Items",
+   "q": "- Extra Storage"
+  },
+  {
+   "b": "Items",
+   "q": "- Hyperspace Cube"
+  },
+  {
+   "b": "Items",
+   "q": "- Inter-Dimensional Storage"
+  },
+  {
+   "b": "Items",
+   "q": "- Hidden Stash"
+  }
+ ],
+ "pbF3.blind": [
+  {
+   "b": "Body",
+   "q": "- Shinobi No Jutsu: Smoke bomb | Flashbang | Fake Threat"
+  },
+  {
+   "b": "Body",
+   "q": "- Bael: True Invisibility"
+  }
+ ],
+ "pbF3.bodysack": [
+  {
+   "b": "Items",
+   "q": "Stuff a Character inside and carry them away. It can be either thrown over their Top Half or slipped underneath to engulf their Bottom Half. If that proves Succussful, they can spend 2 AP to force the rest of them inside, Completely Binding All Body Parts and Equipping it to the Character."
+  },
+  {
+   "b": "Items",
+   "q": "The Mana Cost with Barrier Burst would be 100 at Half and 200 when Equipped."
+  }
+ ],
+ "pbF3.ammo": [
+  {
+   "b": "Items",
+   "q": "Each individual piece of Ammo is considered an Item. To use Ammo, it must be Equipped to a Ranged Weapon. This can be done preemptively before Battle. Ammo can be Equipped directly to an Equipped Ranged Weapon during Battle. While Equipped to a Ranged Weapon, Ammo cannot be Targeted."
+  }
+ ],
+ "pbF3.consSpell": [
+  {
+   "b": "Items",
+   "q": "Lingering Effects Stat, Damage, and Roll Effects can be Stacked. The Turn Duration of the last Consumable will always replace the previous one. This applies to all Lingering Effect Consumables. WC Increase or Decrease by 6. Corruption Increase or Decrease by 5. Base Physical Damage Increase or Decrease by 4. Spell Damage Increase or Decrease by 4. Physical Damage Received Increase or Decrease by 10. Spell Damage Received Increase or Decrease by 10. Offensive Roll Increase or Decrease One Specific Roll by 4. Reactionary Roll Increase or Decrease One Specific Roll by 4. Elemental Gives or Removes 1 Pure or Corrupted Elemental. Sustained Spell Actives or Disables 1 Sustained Spell on Character. Does not Cost Mana or Additional AP and is Cast Immediately upon Consuming. Tainted Gives or Removes 1 Tainted Trait. Status Effect Gives or Removes Immunity to 1 Specific Status Effect on Character. Toxin Gives or Removes Immunity to 1 Specific Toxin on Character. Toxicology is required to apply this Effect. Only Toxins possessed by the Character or their Allies can be used."
+  }
  ]
 }

@@ -1451,7 +1451,7 @@ function heldSync() {
         P.stopped = 1;
         P.noShield = 1;
         P.label += " (held by Stop)";
-      } else P.label += " (delayed by Singularity)";
+      } else P.label += h.incant ? " (Incantation)" : " (delayed by Singularity)";
       (t.incoming = t.incoming || []).push(P);
     });
     t.log.unshift({
@@ -1494,7 +1494,9 @@ function sendIncoming(info) {
     sentK = 0;
   const held = [],
     sgTs = curTraitSpell(),
-    sgD = sgTs && !ST.cur.singRun && typeof singDelay === "function" ? singDelay(ST, sgTs.name) : 0;
+    sgS = sgTs && !ST.cur.singRun && typeof singDelay === "function" ? singDelay(ST, sgTs.name) : 0,
+    incD = !sgS && sgTs && typeof incantDelay === "function" ? incantDelay(ST) : 0, // Incantation: to their Next Turn
+    sgD = sgS || incD;
   // Action Order (Base Mechanics): Actions that Target Multiple Characters "can be either done with a Single Roll or up to a Max of
   // Six Rolls" (roll.nRolls): the targets after the first each get their own roll, up to that many; any further share the first
   const nR = multi && info.sep ? Math.min(6, Math.max(1, +R.nRolls || 1)) : 1,
@@ -1600,8 +1602,15 @@ function sendIncoming(info) {
     // effects wait a Set Number of Turns
     const fz = typeof stopBy === "function" ? stopBy(t) : null;
     if (fz || sgD) {
-      holdIn(t, P, fz ? { stop: TAB_ID(fz) } : { by: TAB_ID(ST), at: ST.cur.turn + sgD });
-      held.push(tabName(t) + (fz ? " (time is stopped)" : " (Singularity: " + sgD + " Turns)"));
+      holdIn(
+        t,
+        P,
+        fz ? { stop: TAB_ID(fz) } : Object.assign({ by: TAB_ID(ST), at: ST.cur.turn + sgD }, incD ? { incant: 1 } : {})
+      );
+      held.push(
+        tabName(t) +
+          (fz ? " (time is stopped)" : incD ? " (Incantation: next Turn)" : " (Singularity: " + sgD + " Turns)")
+      );
       return;
     }
     (t.incoming = t.incoming || []).push(P);
@@ -1698,7 +1707,8 @@ function levelDrainTxt(p) {
   if (A2 && regRule(A2, "levelDrain") && !p.gentle && !p.noSens && !resCheck(ST, ST.roll.lastS.total, "Level Drain")) {
     ST.lvl.level = Math.max(1, ST.lvl.level - 1);
     ST.cur.drained = (ST.cur.drained | 0) + 1;
-    return " · Level Drain: −1 Level (restored after battle)";
+    const sp = specialPick(A2, ST, "Level Drain"); // Each Successful use: One Special Status Effect of their choosing
+    return " · Level Drain: −1 Level (restored after battle)" + (sp ? " · " + sp : "");
   }
   return "";
 }

@@ -323,6 +323,7 @@ function apCostOf(spell, ts) {
 }
 function clearSpellFlags() {
   if (ST.cur.motionless) ST.cur.motionlessLast = ST.cur.turn;
+  if (ST.cur.incant) ST.cur.incantCast = ST.cur.turn; // Incantation: this Turn's Spell is delayed (incantDelay)
   delete ST.cur.motionless;
   delete ST.cur.incant;
   delete ST.cur.fatigue;
@@ -407,6 +408,7 @@ function repairable() {
   const noTech = ipState(ST).bad.has("High Tech");
   return ST.items
     .filter(o => BYKEY[o.key] && !(noTech && BYKEY[o.key].s === "High Tech"))
+    .filter(o => typeof repairCatOk !== "function" || repairCatOk(ST, BYKEY[o.key])) // each Trait's own categories
     .map(o => [o, itemProps(BYKEY[o.key], o).od])
     .filter(([o, mx]) => mx && (o.od ?? mx) < mx);
 }
@@ -581,7 +583,13 @@ function useAbility(n, inputs) {
       return;
     }
   }
-  const res = A && A.use ? A.use(inputs || {}) : "used (apply the effect from its rule text)";
+  // Singularity: a Chronokinesis / Spatiokinesis Spell used as an Ability: paid now, its effects on the Turn it is delayed to
+  const sgA = !ST.cur.singRun && typeof singDelay === "function" ? singDelay(ST, e.n) : 0;
+  const res = sgA
+    ? singHold(e.n, inputs, sgA)
+    : A && A.use
+      ? A.use(inputs || {})
+      : "used (apply the effect from its rule text)";
   if (res === false) return;
   metaUsed(ST, e);
   {

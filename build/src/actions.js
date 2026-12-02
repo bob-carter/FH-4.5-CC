@@ -770,19 +770,29 @@ function doCombatRoll() {
       ST.cur.discount = 0;
     }
     // Singularity: a Chronokinesis / Spatiokinesis Spell's effects are delayed (paid now; singRun applies them on that Turn)
-    const sgD = !ST.cur.singRun && typeof singDelay === "function" ? singDelay(ST, ts.name) : 0;
+    // Incantation: the effects are delayed to their Next Turn (the same queue)
+    const sgS = !ST.cur.singRun && typeof singDelay === "function" ? singDelay(ST, ts.name) : 0,
+      incD = !sgS && !ST.cur.singRun && ST.cur.incant ? 1 : 0,
+      sgD = sgS || incD;
     if (sgD)
-      (ST.cur.singQ = ST.cur.singQ || []).push({
-        type: R.type,
-        vs: R.vs || "",
-        spType: R.spType || "",
-        at: ST.cur.turn + sgD,
-        name: ts.name,
-        cost: c
-      });
-    const fx = sgD
-      ? " · Singularity: its effects are delayed " + sgD + " Turns (to Turn " + (ST.cur.turn + sgD) + ")"
-      : spellFx(ts) + castFx(ts, c);
+      (ST.cur.singQ = ST.cur.singQ || []).push(
+        Object.assign(
+          {
+            type: R.type,
+            vs: R.vs || "",
+            spType: R.spType || "",
+            at: ST.cur.turn + sgD,
+            name: ts.name,
+            cost: c
+          },
+          incD ? { incant: 1 } : {}
+        )
+      );
+    const fx = incD
+      ? " · Incantation: its effects come on their Next Turn (Damage or an Oral Lewd interrupts it)"
+      : sgD
+        ? " · Singularity: its effects are delayed " + sgD + " Turns (to Turn " + (ST.cur.turn + sgD) + ")"
+        : spellFx(ts) + castFx(ts, c);
     talismanUse(tsTier(ts));
     clearSpellFlags();
     ST.cur.actedTurn = ST.cur.turn;
@@ -1267,7 +1277,13 @@ function doCombatRoll() {
         lines.push("Disposable Weapon: EPD ×" + dx + ", weapon broken");
       }
     }
-    const pe = R.part ? C.g("EPD", "PART:" + R.part).add : 0;
+    // Silk Hiding Steel (pdFixed): no Extra Physical Damage, except a Ranged Weapon's (a Melee Weapon's with Sharpshooter: rule
+    // anyRange); Explosives and Items shot with R.O.C.K.E.T carry their own damage
+    if (C.flags && C.flags.pdFixed) {
+      const w = R.weapon && !R.breathless && weps.find(o => o.id === R.weapon);
+      epd = w && (/^Ranged/.test((tierOf(BYKEY[w.key], w, 2) || [""])[0]) || regRule(ST, "anyRange")) ? itemEPD(w) : 0;
+    }
+    const pe = R.part && !(C.flags && C.flags.pdFixed) ? C.g("EPD", "PART:" + R.part).add : 0;
     if (pe) epd += pe;
     let dmg = spell ? spell.dmg : fl((s.BPD + epd) * C.pdFactor);
     const md = R.spMode || "Normal";

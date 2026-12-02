@@ -265,7 +265,39 @@ function sealedMiasma(st, row) {
 }
 
 // ---- Profane: Stuck (the wearer can't unequip it) / Sanctified: Indelible (nobody else can make them lose it)
-const blessedHas = (o, n) => (o.mods || []).some(m => m && BLESSED_MODS.includes(m.n) && [m.e1, m.e2].includes(n));
+const blessedHas = (o, n) =>
+  (o.mods || []).some(m => m && !m.supp && BLESSED_MODS.includes(m.n) && [m.e1, m.e2].includes(n)); // m.supp: Negated (itemModSync)
+// Cleanse (all false: One Equipped Profane Item, 1 Turn) / Purify (all: All of them, 3 Turns): their Effects are Negated (itemModSync
+// reads flags.profNeg)
+function profNegate(t, all) {
+  const L = (t.items || [])
+    .filter(o => itemActive(o))
+    .concat(t.simpleCloth ? [] : (t.clothes || []).filter(c => c.eq !== false))
+    .filter(o => (o.mods || []).some(m => m && m.n === "Profane"));
+  const done = new Set(fxList(t).flatMap(e => (e.flags && Array.isArray(e.flags.profNeg) ? e.flags.profNeg : [])));
+  const pick = all ? L : L.filter(o => !done.has(o.id)).slice(0, 1);
+  if (!pick.length) return "";
+  const nm = o => (t.items.includes(o) ? itemName(o) : o.name);
+  addEffect(t, {
+    name: all ? "Profane Items Negated (Purify)" : "Profane Item Negated (Cleanse): " + nm(pick[0]),
+    src: all ? "Purify" : "Cleanse",
+    turns: all ? 3 : 1,
+    flags: { profNeg: all ? "all" : pick.map(o => o.id) },
+    note:
+      (all ? "Every Equipped Profane Item's Effects are Negated" : nm(pick[0]) + "'s Profane Effects are Negated") +
+      " (" +
+      (all ? 3 : 1) +
+      " Turn" +
+      (all ? "s" : "") +
+      ")"
+  });
+  return (
+    ", " +
+    (all ? "every Equipped Profane Item" : nm(pick[0]) + " (Profane)") +
+    " Negated for " +
+    (all ? "3 Turns" : "1 Turn")
+  );
+}
 const stuckOn = o => !!o && blessedHas(o, "Stuck") && (o.eq || o.eq === undefined);
 
 // ---- damage between the item and its body part: Mutual Destruction (damage to the item also hits the part, unreduced) and Noble

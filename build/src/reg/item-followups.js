@@ -185,8 +185,12 @@ REG("D.R.A.I.N (Detain Remove Analyze Isolate Negate)", {
       const t = tabOf(o.to) || TABS.find(x => x !== st && !isAlly(x, st));
       if (!t) return false;
       if (hasName(t, "Mundane")) return tabName(t) + " is immune (Mundane)";
+      if (t.id.noBreasts) return tabName(t) + " is immune (no Breasts)";
       const r = rollTotal(t, "RES");
       if (r.total >= 70) return tabName(t) + " resists (Resistance " + r.total + ")";
+      // Additional Hits From DRAIN: a Breast Sensitivity Roll with a −10 Modifier
+      if (fxNamed(t, "D.R.A.I.N"))
+        return tabName(t) + " is hit again (Resistance " + r.total + "): " + sensAs(t, "B", -10, "D.R.A.I.N");
       lactCause(t, "D.R.A.I.N");
       addEffect(t, {
         name: "D.R.A.I.N",
@@ -203,8 +207,25 @@ REG("D.R.A.I.N (Detain Remove Analyze Isolate Negate)", {
     afterRoll(st, res) {
       if (!fxNamed(st, "D.R.A.I.N")) return;
       const t = st.roll.type || "";
+      // Every Offensive, Evasion, Struggle, Barrier and Shield Roll within the Bottom Sixty Percent of their Dice: a Random Special
+      // Status Effect on themselves (d4: Heartache, Stunted, Vulnerable, Weakness; one they have goes back to 3 Turns)
+      if (OFFR.concat(["EVA", "STR", "BAR", "SHD"]).includes(t) && res && res.raw != null) {
+        const d = computeFor(st).dice[t] || 100;
+        if (res.raw <= fl(d * 0.6)) {
+          const k = rnd(4);
+          log("D.R.A.I.N", "d4 = " + k + ": " + specialSet(st, SPECIAL_FOUR[k - 1]));
+        }
+      }
       if (t.startsWith("SPELL") || t.startsWith("TSPELL")) log("D.R.A.I.N", sensAs(st, "N", -10, "D.R.A.I.N"));
       else if (["ATT", "GRA", "LEW", "VIO"].includes(t)) log("D.R.A.I.N", sensAs(st, "B", -10, "D.R.A.I.N"));
+    },
+    // Orgasm: Any Sensitivity Roll, both Natural and Modified, 51 or Higher sprays Milk (a Breast / Nipple one already sprays)
+    sensPost(st, res) {
+      if (!fxNamed(st, "D.R.A.I.N") || !res || /^(B|N)$/.test(st.roll.zone || "")) return;
+      if ((res.total | 0) >= 51 || (res.raw | 0) >= 51) {
+        const x = lactSpray(st, computeFor(st));
+        if (x) log("D.R.A.I.N", "Orgasm (51+): " + x);
+      }
     },
     battleEnd(st) {
       const e = fxNamed(st, "D.R.A.I.N");
@@ -450,6 +471,7 @@ REG("Titanium Carbon Fiber Net", {
 });
 REG("Bodysack", {
   order: 5,
+  burstCost: r => (r.full ? 200 : 100), // The Mana Cost with Barrier Burst would be 100 at Half and 200 when Equipped
   // over the top half (Head, Arms, Wings, Horns) or the bottom half (Legs, Snake Body, Tails); stuffing them in fully is rule text
   peUI: (st, r, j) =>
     `<label class="inline">Half ${sel(

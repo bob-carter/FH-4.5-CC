@@ -449,7 +449,8 @@ function fxDiceVs(key, dice) {
   if (T.length !== 1) return [dice, ""];
   const t = T[0];
   if (fxFlag(t, "marked")) return [100, "Marked target: d100"];
-  if (fxFlag(t, "smoke") && !litAll() && !cursedSeen(ST, t)) return [10, "In the smoke: d10"];
+  if (fxFlag(t, "smoke") && !litAll() && !cursedSeen(ST, t) && !immuneTo(ST, "Smoke Bomb"))
+    return [10, "In the smoke: d10"]; // an attacker Immune to Smoke Bomb (Blind Savant) rolls as usual
   // Padded Paws against Blind Savant / Animal Ears Near: two dice tiers down
   if (
     (fxFlag(t, "stealth") || fxFlag(t, "invisible") || fxFlag(t, "smoke")) &&
@@ -695,6 +696,9 @@ function fxDuration(t, i) {
   return t.next ? "next roll" : t.turns == null ? "until removed" : num(`temps.${i}.turns`, t.turns, "s") + " turns";
 }
 function fxButtons(t, i) {
+  // Restarting after a Pulse Grenade (reg/soul-s.js techRestart)
+  if (t.flags && t.flags.restart)
+    return `<button class="sm alt" data-a="fxRestart" data-i="${i}" title="Restart: 1 AP, then 1 Turn of Cooldown">Restart</button><button class="sm danger" data-a="rmTemp" data-i="${i}">✕</button>`;
   return t.sus
     ? `<button class="sm danger" data-a="fxCancel" data-by="${esc(t.sus.by)}" data-link="${esc(t.sus.link)}" title="Cancel the Spell for everyone it affects">Cancel</button>`
     : `<button class="sm danger" data-a="rmTemp" data-i="${i}">✕</button>`;

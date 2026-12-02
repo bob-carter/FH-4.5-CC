@@ -549,6 +549,11 @@
     "use"
    ]
   },
+  "incantCast": {
+   "lifetime": "saved",
+   "note": "Incantation: the Turn its Spell was cast (delayed to the next Turn)",
+   "cleared": []
+  },
   "incantTurn": {
    "lifetime": "saved",
    "cleared": []

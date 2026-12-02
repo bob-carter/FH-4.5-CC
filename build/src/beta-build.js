@@ -59,7 +59,7 @@ function bbIdentity() {
     <label>Name ${txt("id.name", ST.id.name)}</label><label>Player ${txt("id.player", ST.id.player)}</label></div></div>
    <div class="bblbl">Character type</div><div class="bbchips">${types.map(([v, s]) => bbChip("id.type", v, v, t === v, s)).join("")}</div>
    <div class="bblbl">Genitals <span class="muted">· chooses the Sensitivity chart${hasHenshin(ST) ? " · " + esc(formName(ST)) + " only" : ""}</span></div><div class="bbchips">${gen.map(([v, s]) => bbChip("id.genitals", v, v, ST.id.genitals === v, s)).join("")}</div>
-   <div class="bbtoggles">${t === "Villain" || t === "Distinguished" ? chk("id.heroineDice", ST.id.heroineDice, "Use the Heroine dice rules") : ""}${chk("id.curseApp", !!ST.id.curseApp, "Curse Application: offer a Curse Roll after a top-20% Attack, Lewd or Violate lands")}</div>`;
+   <div class="bbtoggles">${t === "Villain" || t === "Distinguished" ? chk("id.heroineDice", ST.id.heroineDice, "Use the Heroine dice rules") : ""}${chk("id.curseApp", !!ST.id.curseApp, "Curse Application: offer a Curse Roll after a top-20% Attack, Lewd or Violate lands")}${chk("id.noBreasts", !!ST.id.noBreasts, "No Breasts (immune to effects that need them)")}</div>`;
   if (isE) {
     const ec = ENEMY[ST.enemy.cat] || ENEMY.Devil,
       u = hordeUnit(ST.enemy.members || 1);

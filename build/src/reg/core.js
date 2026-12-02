@@ -668,6 +668,7 @@ function itemActive(o) {
     !o.stored &&
     !o.paStop &&
     o.empOff == null &&
+    !o.pulseOff && // shut down by a Pulse Grenade until Restarted (reg/soul-s.js)
     !(o.broken && !(o.od > 0)) &&
     BYKEY[o.key]
   ); // paStop: integrated into Power Armor that can't use it now (reg/tech.js)
@@ -955,7 +956,7 @@ function peEvent(st, r, ev) {
 function peBurstCost(r) {
   const e = BYKEY[r.key],
     R = e && REGS[e.n];
-  return R && R.burstCost != null ? R.burstCost : r.str | 0;
+  return R && R.burstCost != null ? (typeof R.burstCost === "function" ? R.burstCost(r) : R.burstCost) : r.str | 0;
 }
 function peStr(r) {
   const e = BYKEY[r.key],

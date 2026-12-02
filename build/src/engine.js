@@ -2116,6 +2116,27 @@ function computeDice(st, C, F, S) {
       why.barBound = "Every limb is bound: no Barrier Rolls (Barrier Burst still works)";
     }
   }
+  // "must have a minimum of 100 Mana to initiate the Roll, unless stated otherwise": the Barrier Dice in Mana (Energy Efficient
+  // Barrier: 50); not when it is paid another way (Anima, a Pay With source) or Mana isn't spent automatically
+  if (
+    D.BAR &&
+    mode !== "SP" &&
+    !st.cur.anima &&
+    auto("barrierMana") &&
+    !(
+      st.ui &&
+      st.ui.payWith &&
+      typeof PAY_SRC !== "undefined" &&
+      PAY_SRC[st.ui.payWith] &&
+      hasName(st, PAY_SRC[st.ui.payWith])
+    ) &&
+    typeof manaHave === "function" &&
+    typeof mbMin === "function" &&
+    manaHave(st) < mbMin(st)
+  ) {
+    why.barMana = "Mana Barrier needs " + mbMin(st) + " Mana to initiate the Roll (has " + manaHave(st) + ")";
+    D.BAR = 0;
+  }
   D.SHD = 100;
   // Popularity Contest (dice mode SP): the Shield and Mana Barrier Dice use the Current SP too
   if (mode === "SP" && st.cur.sp > 0) {

@@ -544,12 +544,18 @@ function itemModSync(st) {
   const near = t => t === st || rangeBetween(st, t) === "Near";
   const lit = TABS.some(t => near(t) && hasName(t, "Brilliant Light")),
     plague = TABS.some(t => near(t) && fxNamed(t, "Pestilence"));
+  // Cleanse / Purify: One / All Equipped Profane Items Negated for 1 / 3 Turns (flags.profNeg: item ids or "all"); Stillness: Immune
+  // to the Effects of Profane Items
+  const neg = fxList(st).filter(e => e.flags && e.flags.profNeg),
+    still = typeof stillOn === "function" && stillOn(st);
+  const profNeg = o => still || neg.some(e => e.flags.profNeg === "all" || [].concat(e.flags.profNeg).includes(o.id));
   gearAll(st).forEach(o =>
     (o.mods || []).forEach(m => {
       if (!m || typeof m !== "object") return;
       const s =
         (lit && (m.n === "Malice Infused" || m.n === "Profane")) ||
-        (plague && (m.n === "Miracle Infused" || m.n === "Sanctified"));
+        (plague && (m.n === "Miracle Infused" || m.n === "Sanctified")) ||
+        (m.n === "Profane" && profNeg(o));
       if (s) m.supp = 1;
       else delete m.supp;
     })

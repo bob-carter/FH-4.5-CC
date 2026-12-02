@@ -1210,7 +1210,8 @@ REG("Purify", {
     const n0 = t.status.length + t.temps.length;
     t.status = t.status.filter(s => !SANIT_STATUS(s.name));
     t.temps = t.temps.filter(x => !SANIT_TEMP(x));
-    return tabName(t) + ": " + (n0 - t.status.length - t.temps.length) + " effects removed" + oilsOff(t);
+    const n1 = n0 - t.status.length - t.temps.length;
+    return tabName(t) + ": " + n1 + " effects removed" + profNegate(t, true) + oilsOff(t);
   }
 });
 // Grounded for 1 Turn (a Pull, Honeyed Words): only an Airborne character; flags.ground while it lasts

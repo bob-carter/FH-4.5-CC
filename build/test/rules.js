@@ -2836,6 +2836,88 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v53.helpMeNear","Help Me: Opponent must be Near",()=>{ const go=near=>{ const [A,X]=pair(); h.give(A,"Help Me"); if(!near){ placeIn(X,"new"); encNormalize(); } h.go(A); A.cur.ap=9; return R53([0.5],()=>h.roll(A,X,"SR:Help Me")).length; }; return [[1,0],[go(1),go(0)]]; });
     rule("v53.castByMaterial","Cast By Material: All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice",()=>{ const [A,X]=pair(); h.give(A,"Cast By Material"); h.give(A,"Polemokinesis",{k:{0:1}}); h.give(A,IT53("Shield Bearer"),{eq:true,od:500}); A.cur.pp=600; h.go(A); A.ui.payWith="ID"; A.cur.ap=9; R53([0.5],()=>h.roll(A,X,"SPELL:Minor",{spTier:"Minor"})); return [true,/^d100 /.test((A.roll.lastC||{}).calc||"")]; });
   }
+  // ---- partial build-out 26 (PARTIAL-BUILDOUT-PLAN.md, Phase 3F, F3 part 2): Profane vs Cleanse / Purify / Stillness, the Pulse Grenade, Incantation, Singularity, Special Status sources, D.R.A.I.N, Shinobi, repairs, Mana Barrier, Silk Hiding Steel, Vassago, Blind Savant, Bodysack, Special Ammo, Consumable Connoisseur
+  { const IT=n=>E.find(e=>e.n===n&&e.b==="Item"), DRN="D.R.A.I.N (Detain Remove Analyze Isolate Negate)";
+    const SJ=()=>REGS["Shinobi No Jutsu"], shin=(load,extra)=>{ const [A,X]=pair(); (extra||[]).forEach(n=>h.give(A,n)); const o=h.give(A,"Shinobi No Jutsu"); o.load=load||[]; h.go(A); return [A,X,o]; };
+    const sland=(t,n)=>{ h.go(t); return SJ().spellLand({shin:n,from:"A",fromId:""}); };
+    const negT=X=>(fxList(X).find(e=>e.flags&&e.flags.profNeg)||{}).turns;
+    rule("pbF3.profane","Cleanse: Negates the Effects of One Equipped Profane Item (Lasts 1 Turn); Purify: Negates the Effects of All Equipped Profane Items (Lasts 3 Turns); Stillness: Immune to the Effects of Profane Items",()=>{
+      const mk=()=>{ const [A,X]=pair(); [0,1].forEach(()=>{ const o=h.give(X,IT("Leather Bullwhip"),{eq:true}); o.mods=[{n:"Profane",e1:"Pained Existence",e2:"Cracked Basin"}]; }); h.go(X); return [A,X]; };
+      const n=X=>{ itemModSync(X); return blessedN(X,"Pained Existence"); };
+      let [A,X]=mk(); const n0=n(X); h.go(A); REGS.Cleanse.spell(X); const n1=n(X), t1=negT(X); h.go(A); REGS.Cleanse.spell(X); const n1b=n(X);
+      [A,X]=mk(); h.go(A); REGS.Purify.spell(X); const n2=n(X), t2=negT(X);
+      [A,X]=mk(); addEffect(X,{name:"Stillness",src:"Stillness",flags:{stillness:1}}); const n3=n(X);
+      return [[2,1,1,0,0,3,0],[n0,n1,t1,n1b,n2,t2,n3]]; });
+    rule("pbF3.pulse","Pulse Grenade: Power Armor, Tool Conversion: Battery Bitch, Cellphone, Audio Recorder and All High Tech Items cease functioning; To Enable those affected, they must be Restarted: 1 AP and a 1 Turn Cooldown before the Affected Tech can be used again; Metallic Frame, R.A.P.E and Transformative Mech Suit (and Tool) Characters make no Actions for 1 Turn upon Restarting",()=>{
+      const [A,X]=shin(); const L=[IT("Cellphone"),IT("Audio Recorder"),IT("EMP Ray")].map(e=>h.give(X,e,{eq:true}));
+      X.clothes.push({id:uid(),name:"PA",layer:"Armor",style:"",w:0,parts:{Chest:{cd:30,max:30}},eq:true,mods:[{n:"Power Armor Upgrade",battery:""}]});
+      X.temps=[]; sland(X,"Pulse Grenade"); const e=fxNamed(X,"Pulse Grenade")||{flags:{}}; const off=L.map(itemActive);
+      h.go(X); X.cur.ap=3; techRestart(X,X.temps.indexOf(e)); const r=fxNamed(X,"Restarting")||{}; const cd=L.map(itemActive), ap=X.cur.ap;
+      X.cur.turn++; REGS["EMP Ray"].always.turnStart(X); const back=L.map(itemActive);
+      const [B,Y]=shin(); h.give(Y,"Tool Conversion"); Y.temps=[]; sland(Y,"Pulse Grenade"); const f=fxNamed(Y,"Pulse Grenade")||{}; h.go(Y); Y.cur.ap=3; techRestart(Y,Y.temps.indexOf(f)); const g=fxNamed(Y,"Restarting")||{};
+      return [[[false,false,false],1,true,[false,false,false],2,true,[true,true,true],true,true,1],[off,e.flags.techOff,!!e.flags.restart,cd,ap,!!r.name,back,(f.dis||[]).length>0,(g.dis||[]).length>0,g.turns]]; });
+    rule("pbF3.incant","Incantation: Incantation Spells take time to complete and the effects are delayed to their Next Turn; Incantation can be interrupted by Taking Damage or Successful Lewd Rolls that Target Oral",()=>{
+      const cast=(n,extra)=>{ const [A,X]=pair(); h.give(A,"Incantation"); const o=h.give(A,n); h.go(A); A.cur.mm=5000; A.cur.ap=9; A.cur.incant=1; Object.assign(A.roll,{type:"TSPELL:"+o.id,vs:TAB_ID(X)},extra||{}); doCombatRoll(); return [A,X]; };
+      let [A,X]=cast("Teleportation"); const g0=groupOf(X)===groupOf(A), q=(A.cur.singQ||[]).filter(x=>x.incant).length; A.cur.turn++; singRun(A,[]); const g1=groupOf(X)===groupOf(A);
+      [A,X]=cast("Teleportation"); const t=REGS.Incantation.hurt(A,null,{},"Main Body",5); const q2=(A.cur.singQ||[]).length;
+      [A,X]=cast("Time Shift",{override:true,ovr:50}); const hd=[(X.incoming||[]).length,(X.heldIn||[]).filter(x=>x.incant).length]; const nv=REGS.Incantation.lewdHit(A,null,{type:"LEW",zone:"P"}); const t2=REGS.Incantation.lewdHit(A,null,{type:"LEW",zone:"O"});
+      return [[true,1,false,true,0,[0,1],undefined,true,0],[g0,q,g1,/interrupted/.test(t),q2,hd,nv,/interrupted/.test(t2),(X.heldIn||[]).length]]; });
+    const well=(W,X)=>{ h.give(W,"Gravity Well"); W.cur.sustain=[{link:"gw",name:"Gravity Well",tier:"Major",cost:50,targets:[TAB_ID(X)]}]; addEffect(X,{name:"Gravity Well",src:"W",sus:{link:"gw",by:TAB_ID(W),byName:tabName(W),spell:"Gravity Well",tier:"Major",cost:50},flags:{noMove:1,ground:1}}); addEffect(W,{name:"Singularity",src:"Gravity Well",flags:{singularity:1}}); };
+    rule("pbF3.singAbil","Singularity: Chronokinesis and Spatiokinesis Spells used as an Ability (Stop) are Delayed by the same Set Number of Turns; used as a Reaction (Teleportation's dodge, Reroute) their effects would come after the roll they answer, so they can't be used",()=>{
+      fresh(); const W=h.mk("Well","Enemy","Both"), X=h.mk("Foe","Enemy","Both"), A=h.mk("Mage","Heroine","Pussy"); h.near(W,X); well(W,X); encNormalize();
+      ["Stop","Teleportation","Portal Creation","Reroute"].forEach(n=>h.give(A,n)); h.go(A); A.cur.mm=5000; A.cur.ap=9; const d=singDelay(A,"Stop"); useAbility("Stop",{}); const s0=!!fxNamed(A,"Stop"), q=(A.cur.singQ||[]).filter(x=>x.abil==="Stop").length; A.cur.turn+=d; singRun(A,[]); const s1=!!fxNamed(A,"Stop");
+      h.go(A); const blk=!!regFirst("rxBlock",A,"Teleportation",{type:"ATT"}); A.prompts=[]; REGS.Reroute.missed(A,null,{type:"SPELL",label:"S",total:50},"EVA",X); const p1=A.prompts.length;
+      W.cur.sustain=[]; const blk2=!!regFirst("rxBlock",A,"Teleportation",{type:"ATT"}); REGS.Reroute.missed(A,null,{type:"SPELL",label:"S",total:50},"EVA",X);
+      return [[false,1,true,true,0,false,1],[s0,q,s1,blk,p1,blk2,A.prompts.length]]; });
+    rule("pbF3.special","Special Status Effects (Heartache, Stunted, Vulnerable, Weakness): given by Anima and Level Drain (Level Drain: Each Successful use can allow the Character to inflict One Special Status Effect of their choosing; Anima: Any One Special Status Effect of Choice on Opponents if they Roll within the Top Twenty Percent of their Dice Size); D.R.A.I.N is also capable of inflicting Special Status Effects",()=>{
+      const [A,X]=pair(); h.give(A,"Level Drain"); h.go(X); X.roll.lastS={total:80}; X.lvl.level=3; const sv=resCheck; resCheck=()=>false; let t; try{ t=levelDrainTxt({fromId:TAB_ID(A)}); } finally{ resCheck=sv; }
+      const pr=(A.prompts||[]).find(q=>q.title==="Level Drain")||{btns:[]}; h.go(A); PROMPT_FN.specPick(pr.btns[2].arg); const v=X.status.some(s=>s.name==="Vulnerable");
+      const [B,Y]=pair(); const o=h.give(B,"Anima"); h.go(B); const a0=REGS.Anima.landed(B,o,Y,{anima:1,top:0}); const a1=REGS.Anima.landed(B,o,Y,{anima:1,top:1}); const pa=(B.prompts||[]).find(q=>q.title==="Anima")||{btns:[]};
+      const dr=raw=>{ const [C2,Z]=pair(); addEffect(Z,{name:"D.R.A.I.N",src:"C",flags:{drain:1}}); h.go(Z); Z.roll.type="EVA"; const d=computeFor(Z).dice.EVA; const s=window.__testRand; window.__testRand=()=>0.6; try{ REGS[DRN].always.afterRoll(Z,{raw:Math.floor(d*0.6)+raw}); } finally{ window.__testRand=s; } return Z.status.map(x=>x.name).filter(n=>["Heartache","Stunted","Vulnerable","Weakness"].includes(n)); };
+      return [[2,true,4,true,undefined,true,4,1,0],[X.lvl.level,/Level Drain: a Special Status/.test(t),pr.btns.length-1,v,a0,/Anima/.test(a1||""),pa.btns.length-1,dr(0).length,dr(1).length]]; });
+    rule("pbF3.drain","D.R.A.I.N: Orgasm: Any Sensitivity Roll, both Natural and Modified, 51 or Higher sprays Milk; Additional Hits From DRAIN: a Breast Sensitivity Roll with a -10 Modifier; Rolling a Special Status Effect she already has will reset its 3 Turn Duration; Opponents with Mundane or don't possess Breasts are Immune",()=>{
+      const D=REGS[DRN]; const [A,X]=pair(); const o=h.give(A,IT(DRN)); o.to=TAB_ID(X); X.id.noBreasts=true; h.go(A); const nb=D.use.run(A,o);
+      X.id.noBreasts=false; const sv=rollTotal; rollTotal=()=>({total:1}); let r1,r2; try{ r1=D.use.run(A,o); X.prompts=[]; r2=D.use.run(A,o); } finally{ rollTotal=sv; }
+      const sens=(X.prompts||[]).some(q=>q.title==="D.R.A.I.N"&&/Breast/.test(q.text)&&/[-−]10/.test(q.text));
+      h.go(X); X.roll.zone="P"; X.log=[]; D.always.sensPost(X,{total:40}); const lo=X.log.length; D.always.sensPost(X,{total:55}); const hi=X.log.length&&X.log[0].title==="D.R.A.I.N"&&/Orgasm/.test(X.log[0].body);
+      X.status=[{name:"Stunted",turns:1}]; specialSet(X,"Stunted");
+      return [[true,true,true,true,0,true,3],[/no Breasts/.test(nb),/drained/.test(r1||""),/hit again/.test(r2||""),sens,lo,!!hi,X.status[0].turns]]; });
+    rule("pbF3.shinobi","Shinobi No Jutsu: Specialized Equipment is Held (it can't be used without an Arm that isn't Bound); The Default Loadout: they can change their Loadout whenever they have a Long Rest",()=>{
+      const [A,X,o]=shin(["Fake Threat"]); computeFor(A).parts.filter(p=>/Arm/.test(p.n)).forEach(p=>A.bound[p.n]=true); h.go(A); const u0=SJ().ability.use({k:"Fake Threat"});
+      A.bound={}; h.go(A); const u1=SJ().ability.use({k:"Fake Threat"});
+      const l00=shinLocked(A,o); SJ().battleStart(A,o); const l0=shinLocked(A,o); A.cur.repaired={_long:1}; const l1=shinLocked(A,o); A.cur.repaired={}; const l2=shinLocked(A,o);
+      return [[false,true,false,true,false,true],[u0!==false,typeof u1==="string",l00,l0,l1,l2]]; });
+    rule("pbF3.repair","Blacksmith repairs Weapons and Shields; Handyman Apparel, Ordinary, Pacification Equipment and Something; Tinker High Tech: each repair Roll reaches its own Trait's items",()=>{
+      const go=tr=>{ fresh(); const A=h.mk("Fixer","Heroine","Pussy"); h.give(A,tr); [E.find(e=>e.b==="Item"&&e.s==="Weapons"),IT("Rope"),IT("Audio Recorder"),IT("Jetpack")].forEach(e=>{ const x=h.give(A,e); x.od=Math.max(0,itemProps(BYKEY[x.key],x).od-1); }); h.go(A); return repairable().map(([x])=>BYKEY[x.key].s).sort().join(); };
+      return [["Weapons","Ordinary,Restraints","High Tech"],[go("Blacksmith"),go("Handyman"),go("Tinker")]]; });
+    rule("pbF3.barrier","Mana Barrier: The Character will always Roll a 100 Sided Dice and must have a minimum of 100 Mana to initiate the Roll, unless stated otherwise",()=>{
+      const [A,X]=pair(); h.give(X,"Mana Barrier"); h.go(X); X.cur.mm=150; const a=compute(X).dice.BAR; X.cur.mm=100; const b=compute(X).dice.BAR; X.cur.mm=99; const c=compute(X).dice.BAR; return [[100,100,0],[a,b,c]]; });
+    rule("pbF3.silk","Silk Hiding Steel: The only exception is the EPD from Ranged Weapons, Melee Weapons if the Character possesses Sharpshooter (Explosives and Items shot with R.O.C.K.E.T carry their own damage)",()=>{
+      const go=(ranged,sharp)=>{ const [A,X]=pair(); h.give(A,"Silk Hiding Steel"); if(sharp) h.give(A,"Sharpshooter"); const w=h.give(A,E.find(e=>e.b==="Item"&&e.s==="Weapons"),{eq:true}); w.tier=0; for(let k=0;k<12;k++){ w.tier2=k; if((ranged?/^Ranged/:/^Melee/).test((tierOf(BYKEY[w.key],w,2)||[""])[0])) break; } h.go(A); const L=h.roll(A,X,"ATT",{weapon:w.id,part:"Main Body"}); return (L[0]||{}).dmg; };
+      const m=go(false,false); return [[4,0,4],[go(true,false)-m,m-m,go(false,true)-m]]; });
+    rule("pbF3.vassago","Vassago (Truth Seeker): The Summoner will be able to Ignore the Effects of Hidden Compartment, Extra Storage, Hyperspace Cube, Inter-Dimensional Storage and Hidden Stash (those Items can be Targeted)",()=>{
+      const [A,X]=pair(); const a=h.give(X,IT("Rope")); a.hidden=1; const b=h.give(X,IT("Leather Bullwhip")); b.stored="box"; h.go(A); const ids=()=>itemAimList(X).map(x=>x.id);
+      const before=[ids().includes(a.id),ids().includes(b.id)]; const sv=regRule; regRule=(st,k)=>k==="truthSeer"&&st===A?true:sv(st,k); let after; try{ after=[ids().includes(a.id),ids().includes(b.id)]; } finally{ regRule=sv; }
+      return [[[false,false],[true,true],true],[before,after,!!REGS["Seal: Vassago (Truth Seeker)"].rules.truthSeer]]; });
+    rule("pbF3.blind","Blind Savant: Immune to Shinobi No Jutsu: Smoke Bomb, Flashbang, Fake Threat and Bael: True Invisibility",()=>{
+      const [A,X,o]=shin(["Fake Threat"]); h.give(X,"Blind Savant"); h.go(A); X.cur.ap=8; SJ().ability.use({k:"Fake Threat"}); const ap=X.cur.ap;
+      X.temps=[]; sland(X,"Flashbang"); const fb=!!fxNamed(X,"Flashbang");
+      addEffect(A,{name:"Smoke Bomb",src:"A",turns:1,flags:{smoke:1}}); h.go(X); X.roll.type="ATT"; X.roll.vs=TAB_ID(A); const dv=fxDiceVs("ATT",100)[0];
+      return [[8,false,100,"Blind Savant"],[ap,fb,dv,immuneTo(X,"Bael")]]; });
+    rule("pbF3.bodysack","Bodysack: If that proves Successful, they can spend 2 AP to force the rest of them inside, Completely Binding All Body Parts and Equipping it to the Character; The Mana Cost with Barrier Burst would be 100 at Half and 200 when Equipped",()=>{
+      const [A,X]=pair(); const e=IT("Bodysack"); const r={id:uid(),key:e.key,by:TAB_ID(A),half:"Top",str:50,part:"Main Body"}; (X.peApplied=X.peApplied||[]).push(r); h.go(X); peEvent(X,r,"placed"); const half=peBurstCost(r), b0=Object.keys(X.bound).filter(k=>X.bound[k]).length;
+      A.cur.ap=5; const t=REGS.Bodysack.peActions["Stuff in fully (2 AP)"](X,r); const all=computeFor(X).parts.every(p=>X.bound[p.n]);
+      return [[100,true,true,3,200,4],[half,b0>0,all,A.cur.ap,peBurstCost(r),REGS.Bodysack.applied.escNeed(X,r)]]; });
+    rule("pbF3.ammo","Special Ammo (Energy): Any Ammo still Equipped in the Weapon will become useless and need to be thrown away any time they have a Rest",()=>{
+      const [A,X]=pair(); const a=h.give(A,IT("Special Ammo"),{eq:true}); a.era="Energy"; const b=h.give(A,IT("Special Ammo"),{eq:true}); b.era="Modern"; const c=h.give(A,IT("Special Ammo")); c.era="Energy"; c.eq=false; h.go(A);
+      const t=REGS["Special Ammo"].rest(A,a); REGS["Special Ammo"].rest(A,b); REGS["Special Ammo"].rest(A,c);
+      return [[true,false,true,true],[/thrown away/.test(t||""),A.items.includes(a),A.items.includes(b),A.items.includes(c)]]; });
+    rule("pbF3.consSpell","Consumable Connoisseur: Sustained Spell: Activates 1 Sustained Spell on Character. Does not Cost Mana or Additional AP and is Cast Immediately upon Consuming",()=>{
+      const susT=E.find(e=>e.b==="Magic"&&/Sustained Spell/.test(e.meta||"")&&/\bSpell\b/.test(e.meta||"")&&FX_DEFS[e.n]&&/Neutral/.test(e.meta||"")&&!/Requires/.test(e.meta||"")&&/Single-Target/.test(e.meta||""));
+      const [A,X]=pair(); h.go(A); A.cur.mm=300; const ap=A.cur.ap; const t=apoApply(A,{fx:"spell",fxArg:susT.n,src:"Consumable"},A,3);
+      const s=(A.cur.sustain||[]).find(x=>x.name===susT.n)||{};
+      return [[true,true,300,ap,2],[/Cast Immediately/.test(t),fxList(A).some(e=>e.name===susT.n),A.cur.mm,A.cur.ap,s.paid]]; });
+  }
   // ---- ruling 2026-12-02: Extra Thick Load's −5 Evasion when its Semen lands Outside on the Legs (stacked, gone at the end of Battle)
   rule("pbETL.legs","Extra Thick Load: The stickiness is also great at slowing down Opponents, giving them -5 Evasion if their Legs are Targeted (an Outside Ejaculation aimed at the Legs: user ruling 2026-12-02). Can be Stacked. Evasion Penalty Automatically Removed at the end of Battle",()=>{
     const [A,X]=pair(); h.give(A,"Extra Thick Load"); h.go(A); const sv=window.__testRand; window.__testRand=()=>0.001;

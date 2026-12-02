@@ -682,8 +682,28 @@ REG("Horny", {
   },
   apOnly: { label: "Horns", re: /^Horns$/, lost: (st, P, h) => (headBound(st) ? "Head Bound" : apPartLost(st, P, h)) } // Bound table: Head Bound disables Horny
 });
+// Incantation: the Spell spoken this Turn (cur.incantCast) takes effect on their Next Turn (singQ / heldIn entries marked incant);
+// Taking Damage or a Successful Lewd Roll that Targets Oral interrupts it: the Spell is lost
+const incantDelay = st => (st.cur.incantCast === st.cur.turn && !st.cur.singRun ? 1 : 0);
+function incantBreak(st, why) {
+  let n = (st.cur.singQ || []).filter(q => q.incant).length;
+  if (st.cur.singQ) st.cur.singQ = st.cur.singQ.filter(q => !q.incant);
+  TABS.forEach(t => {
+    const L = t.heldIn || [],
+      k = L.filter(h => h.incant && h.by === TAB_ID(st));
+    n += k.length;
+    if (k.length) t.heldIn = L.filter(h => !k.includes(h));
+  });
+  return n ? " · Incantation interrupted (" + why + "): the Spell is lost" : "";
+}
 REG("Incantation", {
   order: 10,
+  hurt(st, o, p, part, d) {
+    if (d > 0) return incantBreak(st, "Damage");
+  },
+  lewdHit(st, o, p) {
+    if (p && p.type === "LEW" && p.zone === "O") return incantBreak(st, "an Oral Lewd");
+  },
   // on the turn of an Incantation, no other Spells
   castBlock(st) {
     if (st.cur.incantTurn === st.cur.turn && !st.cur.incant)

@@ -1481,11 +1481,6 @@
    "The claimed-ally protection (Enthrallment, Command, Task, the listed equipment) and protecting against Curse effects / equipment."
   ],
   [
-   "Blind Savant",
-   "Immunity list, dice two / three tiers lower against Far / Distant, ignores unseen and Marked.",
-   "Immunities only apply where the listed thing has a code path (Smoke Bomb / Flashbang / Bael have none)."
-  ],
-  [
    "Otherworldly Entity",
    "Summon / dismiss, d200, infinite HP and Mana, True Damage, turn limit, the summoner's penalties.",
    "Its Traits (TP ÷ 2) are picked by hand on its tab; \"any Spell Tier\" isn't enforced."
@@ -1512,8 +1507,8 @@
   ],
   [
    "Consumable Connoisseur",
-   "Uses and AP by type and weight; HP / Mana / PP, a Status Effect, and the Lingering stat / roll effects, Elemental, Tainted Trait, Status Effect and Toxin immunity (the last one sets the duration of all); Lasting Characteristics (gain, a Main replacing the Same Category's, Lead / Feather Weight) removed on a Short Rest (Light), a Long Rest (Medium) or never (Heavy); gags block it; fed to a willing ally; force-fed to a Near Opponent with a Violate Roll (Oral Struggle can Challenge it).",
-   "The Sustained Spell Lingering Effect Cast Immediately (it makes their next Spell free of Mana); Lasting: choosing what a Secondary replaces past the Max, prerequisites, Subcategory replacements (Bestial, Multi, Missing Limb), a removed Tentacle Main taking its Secondaries; the Single-Turn Toxin effect; Item Proficiency's AP change."
+   "Uses and AP by type and weight; HP / Mana / PP, a Status Effect, and the Lingering stat / roll effects, Elemental, Tainted Trait, Status Effect and Toxin immunity (the last one sets the duration of all); Lasting Characteristics (gain, a Main replacing the Same Category's, Lead / Feather Weight) removed on a Short Rest (Light), a Long Rest (Medium) or never (Heavy); gags block it; fed to a willing ally; force-fed to a Near Opponent with a Violate Roll (Oral Struggle can Challenge it); the Sustained Spell Lingering Effect Cast Immediately (no Mana or AP, for its Lingering Turns).",
+   "Lasting: choosing what a Secondary replaces past the Max, prerequisites, Subcategory replacements (Bestial, Multi, Missing Limb), a removed Tentacle Main taking its Secondaries; the Single-Turn Toxin effect; Item Proficiency's AP change."
   ],
   [
    "Pills & Injectables",
@@ -1527,8 +1522,8 @@
   ],
   [
    "Special Ammo",
-   "Its EPD counts only while a Ranged Weapon is equipped; one is used up with each ranged weapon Attack.",
-   "Era (equip AP, how many fit), its Trait or Elemental, emptied on a rest."
+   "Its EPD counts only while a Ranged Weapon is equipped; one is used up with each ranged weapon Attack; its Era picked on the item, Energy Ammo still Equipped thrown away on a Rest.",
+   "Era (the equip AP, how many fit, matching the Weapon's Era), its Trait or Elemental."
   ],
   [
    "Earwear",
@@ -1559,11 +1554,6 @@
    "Augmented Reality Visor",
    "Use (1 AP) switches mode; Aim Assist; Thermal (unaffected by stealth / invisibility); X-Ray (Broken and Concussed).",
    "Scanner; X-Ray's double damage to Armor, Shields and Wall; Thermal's blinding by fire / flash and not seeing Undead."
-  ],
-  [
-   "D.R.A.I.N (Detain Remove Analyze Isolate Negate)",
-   "The ray (2 AP, Resistance 70 resists; Mundane immune): Lactating and Milk sprays after Attacks and Spells until the battle ends.",
-   "The random Special Status Effects on low rolls; sprays on Orgasm and high Sensitivity Rolls; Additional Hits forcing a Breast Sensitivity Roll."
   ],
   [
    "Musical Instrument",
@@ -1609,11 +1599,6 @@
    "Overflow",
    "The ability spends the 200 PP.",
    "Doubling the Semen Mana Loss, the Impregnation Roll Bonus and the listed Balls Secondaries."
-  ],
-  [
-   "Singularity",
-   "While the Gravity Well’s caster has it on, Trait Spells of Chronokinesis / Spatiokinesis cast as Neutral Spells or rolled are delayed by the caster’s distance from the Well (Near 6, Far 4, Distant 2 Turns).",
-   "Chronokinesis / Spatiokinesis Spells used as an Ability or a Reaction (Stop, Border Crossing, Reverse, Teleportation’s dodge, Portal Creation, Reroute) aren’t delayed."
   ],
   [
    "Reverse Shadow Puppetry",
@@ -1682,8 +1667,8 @@
   ],
   [
    "Anima",
-   "Paying with Max HP; Anima imbues on Attacks and Spells.",
-   "Imbued Mana Barriers always succeeding, Invulnerable Shields costing 5 Max HP per Attack, and their Special Status Effect on a Top 20% roll; the Max HP loss from Sexual Damage of Sensitivity Rolls."
+   "Paying with Max HP; Anima imbues on Attacks and Spells; a Top 20% Imbued roll inflicts One Special Status Effect of Choice.",
+   "Imbued Mana Barriers always succeeding, Invulnerable Shields costing 5 Max HP per Attack; the Max HP loss from Sexual Damage of Sensitivity Rolls."
   ],
   [
    "Sticky Goop",
@@ -1717,8 +1702,8 @@
   ],
   [
    "Shinobi No Jutsu",
-   "Loadout and Uses (Enemies by Category, +1 every two Levels), Traps (laid on their Position, sprung Near / leaving, the Evasion Rolls), Caltrops, Ball Bearings, Noise Maker (Near characters), Explosive Powder, Disruption (an Attack Roll at a Group), Flashbang, Pulse Grenade (Tech bodies, Cybernetics), Gooey Bomb, Sonic Grenade, Smoke Bomb, Fake Threat, Firecracker, Glitter Bomb (2 AP to remove), −20 Attack and Grapple; the Gooey Bomb's goo (100 OD on each Bound Limb, a Target; Glacialis-imbued Attacks destroy it).",
-   "A laid Trap's OD (aiming at it); the Pulse Grenade on Power Armor, Battery Bitch and Items; the Loadout changed only at a Long Rest; Its Specialized Equipment as Items (Held, OD 1/1)."
+   "Loadout and Uses (Enemies by Category, +1 every two Levels), Traps (laid on their Position, sprung Near / leaving, the Evasion Rolls), Caltrops, Ball Bearings, Noise Maker (Near characters), Explosive Powder, Disruption (an Attack Roll at a Group), Flashbang, Pulse Grenade (Tech bodies, Cybernetics), Gooey Bomb, Sonic Grenade, Smoke Bomb, Fake Threat, Firecracker, Glitter Bomb (2 AP to remove), −20 Attack and Grapple; the Gooey Bomb's goo (100 OD on each Bound Limb, a Target; Glacialis-imbued Attacks destroy it); the Pulse Grenade on Power Armor, Battery Bitch (any Tool Conversion), Cellphones, Audio Recorders and High Tech Items, and Restarting (1 AP, 1 Turn Cooldown); the Loadout changed only at a Long Rest; Specialized Equipment Held (an unbound Arm).",
+   "A laid Trap's OD (aiming at it)."
   ],
   [
    "Animalistic",
@@ -1812,8 +1797,8 @@
   ],
   [
    "Level Drain",
-   "An Opponent made to Orgasm loses 1 Level unless their Resistance beats that Sensitivity Roll.",
-   "The Level's Stat Bonuses and Traits, the Drainer's EP, the Enemy keeping them, return on Defeat and the Max of Five, the Enemy table (Max HP / Mana Loss, a Trait every second Drain); Inflicting Heartache, Stunted, Vulnerable and Weakness (Base Mechanics' Special Status Effects)."
+   "An Opponent made to Orgasm loses 1 Level unless their Resistance beats that Sensitivity Roll; One Special Status Effect of their choosing with each Successful Drain.",
+   "The Level's Stat Bonuses and Traits, the Drainer's EP, the Enemy keeping them, return on Defeat and the Max of Five, the Enemy table (Max HP / Mana Loss, a Trait every second Drain)."
   ],
   [
    "False Shapeshifter",
@@ -1867,8 +1852,8 @@
   ],
   [
    "Stillness",
-   "Elemental and Special Status Effects, Toxicology, Apothecary's Negative Effects, Effects From Semen, Enthrallment, Ointments and new roll penalties prevented; penalties caused by Curses or Characteristics still apply.",
-   "Sabnock: Strange Illness (Seal: Sabnock's Authority, not built) and the Effects of Profane Items."
+   "Elemental and Special Status Effects, Toxicology, Apothecary's Negative Effects, Effects From Semen, Enthrallment, Ointments and new roll penalties prevented; penalties caused by Curses or Characteristics still apply; Immune to the Effects of Profane Items.",
+   "Sabnock: Strange Illness (Seal: Sabnock's Authority, not built)."
   ],
   [
    "Divine Healer",
@@ -1971,11 +1956,6 @@
    "Handicapped (Missing Arm / Leg) removing the part."
   ],
   [
-   "Vulnerable (Status Effect)",
-   "The Status Effect and its sources; no defending against Lewd or Violate Rolls (Chastity Barrier is its own reaction).",
-   "Anima and Level Drain inflicting it (Base Mechanics' list of sources)."
-  ],
-  [
    "Taking Clothing",
    "Clothing presets with their groups' rules (Coat's covered-part immunities, Dresses' Genitalia penalty, Shorts' storage, Protective Gear, the Detachable pieces' 1 AP).",
    "Taking an Opponent's Clothing in battle, and so every group's Take limit (Coat, Shirts, Pants, Dresses, Robe …); Equipping Clothing with a Bound Limb isn't stopped."
@@ -2014,11 +1994,6 @@
    "Multiple Rolls (Action Order)",
    "Actions on several Characters (AOE, Omni, a Group): a Single Roll or up to Six Rolls (the Rolls choice on the roll panel; the targets after the first get their own roll, any past the sixth share the first).",
    "Several Body Parts of one Character (Dense, Whirlwind Dance with a Musical item) are still one roll."
-  ],
-  [
-   "Special Status Effects (sources)",
-   "Max of 3 Turns; the Reactionary Roll in the bottom 20% (ruling 2026-11-27); Stunted from Fatigue and Breath Play, Vulnerable from Heartthrob and Pheromone Attraction, Heartache from Honeyed Words and Hypnagogic Tone, Weakness from Aphrodisiac Breath / Fluid.",
-   "Level Drain’s four; Anima’s four (Google Doc 2026-11-27); D.R.A.I.N’s."
   ],
   [
    "Multipartite",
@@ -2081,19 +2056,14 @@
    "Undoing Berith: All That Glitters (Seal: Berith isn't built)."
   ],
   [
-   "Bodysack",
-   "Placing it over the top or bottom half.",
-   "Spending 2 AP to force the rest inside, Completely Binding All Body Parts and Equipping it."
-  ],
-  [
    "Dress Malfunction",
    "Displacing clothing with a Lewd Roll (not Armor Pieces); fixed for 1 AP.",
    "Stealing from a Hidden Compartment with Sticky Fingers."
   ],
   [
    "Blacksmith / Handyman / Tinker",
-   "The repair roll (Max Total ID), Once Per Item at a Successful Rest.",
-   "Each Trait's own item categories (any of them repairs any damaged item)."
+   "The repair roll (Max Total ID), Once Per Item at a Successful Rest; each Trait's own item categories (Blacksmith Weapons and Shields, Handyman Apparel / Ordinary / Pacification Equipment / Something items, Tinker High Tech).",
+   "Blacksmith's Armor Pieces, Handyman's Clothing, and Tinker's Metallic Frame, Cybernetic Body Parts, R.A.P.E, Mech Suit and Power Armor (the repair Roll reaches Items only)."
   ],
   [
    "Untouched Flower / Unstretched",

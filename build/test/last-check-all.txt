@@ -1,7 +1,9 @@
-Full check: current v0.7.166.0 against HEAD (6ef79ce)
+Full check: current v0.7.167.0 against HEAD (e4b60fe)
 Goldens: 2441 / 2441 match
-Interactions: 26 / 26 match
-Tables: identical (478 entries)
-Rules: 2415 / 2415 pass
+Interactions: 25 / 26 match
+  body rules: setup state, sheets state log, bound state log, rolls state, turn state log
+Tables: 1 differences (478 entries)
+  ABIL Shinobi No Jutsu: differs
+Rules: 2430 / 2430 pass
 Files: 71 / 71 pass
-PASSED in 200 s
+FAILED in 200 s

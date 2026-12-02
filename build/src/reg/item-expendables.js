@@ -685,6 +685,9 @@ const REPAIR_TOOL = {
   },
   "Universal Screwdriver": { trait: "Tinker", item: e => /High Tech/.test(e.s || "") }
 };
+// Blacksmith (Weapons, Shields), Handyman (Apparel, Ordinary, Pacification Equipment, Something), Tinker (High Tech): a repair Roll
+// reaches the item categories of the Traits the Character has (their tools' lists above)
+const repairCatOk = (st, e) => Object.values(REPAIR_TOOL).some(T => T.item && hasName(st, T.trait) && T.item(e));
 const repairTargets = (st, n) => {
   const R = REPAIR_TOOL[n],
     L = [];
@@ -1867,9 +1870,26 @@ REG("Special Ammo", {
   },
   // proficient: a volley (o.volley Ammo) from one Attack, each adding its EPD
   itemUI: (st, o, i) =>
-    ipState(st).pro.has("Special Ammo")
+    `<label class="inline">Era ${sel(
+      `items.${i}.era`,
+      [
+        ["Antiquated", "Antiquated"],
+        ["Modern", "Modern"],
+        ["Energy", "Energy"]
+      ],
+      o.era || "Antiquated",
+      'style="width:auto"'
+    )}</label>` +
+    (ipState(st).pro.has("Special Ammo")
       ? `<label class="inline">Per Attack ${num(`items.${i}.volley`, o.volley || 1, "s", 'min="1"')}</label>`
-      : "",
+      : ""),
+  // Energy: Any Ammo still Equipped in the Weapon will become useless and need to be thrown away any time they have a Rest
+  rest(st, o) {
+    if (o.era !== "Energy" || !o.eq) return;
+    const i = st.items.indexOf(o);
+    if (i >= 0) st.items.splice(i, 1);
+    return "Special Ammo (Energy) still Equipped is useless after the Rest: thrown away";
+  },
   preRoll(st, o) {
     const n = Math.min(o.volley | 0, o.qty || 1);
     st.temps = st.temps.filter(t => t.name !== "Special Ammo volley");
