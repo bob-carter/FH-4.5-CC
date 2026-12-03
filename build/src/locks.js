@@ -59,7 +59,10 @@ function reqUnmet(st, e, unlock) {
           .some(a =>
             REQ_SPECIAL[a]
               ? REQ_SPECIAL[a](st)
-              : reqFx(st, a) || hasName(st, a) || metaHas(st, a) || (un && isMainOf(a, e.g))
+              : reqFx(st, a) ||
+                (hasName(st, a) && !(typeof reqItemOnly === "function" && reqItemOnly(st, a))) ||
+                metaHas(st, a) ||
+                (un && isMainOf(a, e.g))
           )
     );
 }

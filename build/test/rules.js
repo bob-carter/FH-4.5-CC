@@ -2918,6 +2918,37 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       const s=(A.cur.sustain||[]).find(x=>x.name===susT.n)||{};
       return [[true,true,300,ap,2],[/Cast Immediately/.test(t),fxList(A).some(e=>e.name===susT.n),A.cur.mm,A.cur.ap,s.paid]]; });
   }
+  // ---- Airborne fixes, Enhanced Armory prerequisites, Artificial Lift and the approach rule (v0.7.168.0)
+  { const ITa=n=>E.find(e=>e.b==="Item"&&e.n===n), TRa=n=>E.find(e=>e.n===n&&e.b!=="Item");
+    const airOf=t=>t.status.some(s=>s.name==="Airborne");
+    rule("pbAir.vacuum","Vacuum Jump!: their tenaciousness has allowed them to remain Airborne (the Airborne status, read by Jetpack's +2 AP for Position Change while Airborne); landing Grounds them",()=>{
+      const [A]=pair(); h.give(A,TRa("Vacuum Jump!")); const jp=h.give(A,ITa("Jetpack")); jp.eq=true; h.go(A); const a=airOf(A); REGS["Vacuum Jump!"].ability.use(); h.go(A); const b=airOf(A), m=REGS.Jetpack.moveCost(A,jp,3); REGS["Vacuum Jump!"].ability.use(); h.go(A);
+      return [[false,true,1,false],[a,b,m,airOf(A)]]; });
+    rule("pbAir.liftUse","Artificial Lift: 1 AP to become Airborne or Grounded; Immunity to Knock Down and the Traps while Airborne; Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position; Can freely Change Position while Threatened or Surrounded",()=>{
+      const [A]=pair(); const o=h.give(A,ITa("Gravity Drive")); o.eq=true; h.go(A); const R0=REGS["Gravity Drive"].use; const r1=R0.run(A,o); h.go(A);
+      const up=[airOf(A),!!immuneTo(A,"Knock Down"),!!immuneTo(A,"Rune Trap"),restraintFree(A),!!fxFlag(A,"freeMove"),R0.cost.AP]; const r2=R0.run(A,o); h.go(A);
+      return [[true,true,true,true,true,1,false,false],up.concat([airOf(A),!!immuneTo(A,"Knock Down")])]; });
+    rule("pbAir.liftFall","Artificial Lift: If their Item is Destroyed or Disabled while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Knock Down",()=>{
+      const [A]=pair(); const o=h.give(A,ITa("Jetpack")); o.eq=true; h.go(A); REGS.Jetpack.use.run(A,o); h.go(A); const c=computeFor(A), hp=c.hpOf("Main Body"), d=Math.ceil(c.totalHPmax*0.2);
+      o.od=0; o.broken=1; commit(); h.go(A); return [[false,true,Math.max(0,hp-d)],[airOf(A),A.status.some(s=>s.name==="Knock Down"),computeFor(A).hpOf("Main Body")]]; });
+    rule("pbAir.liftOne","Artificial Lift: Only One can be Chosen; Cannot be Equipped if they are already wearing Roller Skates or Jet Boots",()=>{
+      const [A]=pair(); const a=h.give(A,ITa("Jetpack")); a.eq=true; const b=h.give(A,ITa("Magnetic Rise")); h.go(A); const w1=REGS["Magnetic Rise"].equipBlock(A,b);
+      a.eq=false; const rs=h.give(A,ITa("Roller Skates")); rs.eq=true; h.go(A); const w2=REGS["Magnetic Rise"].equipBlock(A,b); rs.eq=false; h.go(A);
+      return [[true,true,""],[/Only One/.test(w1),/Roller Skates/.test(w2),REGS["Magnetic Rise"].equipBlock(A,b)]]; });
+    rule("pbAir.approach","Airborne: Unless they approach, it is not possible for Any Character to get Near them under normal means (a Grounded character can't move Near; an Airborne one can)",()=>{
+      const [A,X]=pair(); placeIn(X,"new"); encNormalize(); A.status.push({name:"Airborne",turns:null}); X.cur.ap=9; h.go(X); const N=[]; const sv=dlg; dlg=m=>{ N.push(String(m)); return Promise.resolve(true); };
+      try{ moveTo(X,groupOf(A),"Near"); } finally{ dlg=sv; } const blocked=rangeBetween(X,A)!=="Near"&&N.some(s=>/Airborne: unless they approach/.test(s));
+      const M=[]; X.status.push({name:"Airborne",turns:null}); dlg=m=>{ M.push(String(m)); return Promise.resolve(true); }; try{ moveTo(X,groupOf(A),"Near"); } finally{ dlg=sv; }
+      return [[true,false],[blocked,M.some(s=>/Airborne: unless they approach/.test(s))]]; });
+    rule("pbAir.fling","Enhanced Armory: An Enhanced Item with Fling cannot be used without Push & Pull as its effect is limited to Push & Pull itself",()=>{
+      const [A,X]=pair(); const w=h.give(A,ITa("Weapon User"),{eq:true}); w.mods=[{n:"Enhanced Armory",trait:TRa("Fling").key}]; h.go(A); const a=REGS.Fling.spellOk(X);
+      h.give(A,E.find(e=>e.n==="Push & Pull"&&e.b==="Magic")); h.go(A); return [[true,""],[/needs Push & Pull/.test(a),REGS.Fling.spellOk(X)]]; });
+    rule("pbAir.reqItem","Enhanced Armory: Traits from Items cannot be used to fulfil the prerequisite of Traits earned from Character Creation or Level Ups",()=>{
+      const [A]=pair(); const pp=E.find(e=>e.n==="Push & Pull"&&e.b==="Magic"); const w=h.give(A,ITa("Weapon User"),{eq:true}); w.mods=[{n:"Enhanced Armory",trait:TRa("Unseen Hand").key}]; h.give(A,pp); h.go(A);
+      const a=reqCheck(pp).includes("Requires Unseen Hand"), has=hasName(A,"Unseen Hand"); h.give(A,TRa("Unseen Hand")); h.go(A); return [[true,true,false],[a,has,reqCheck(pp).includes("Requires Unseen Hand")]]; });
+    rule("pbAir.armory","Enhanced Armory: Does not apply to Items made with Armory Creation and White Armory (a materialized or milk-made Item can't be Enhanced)",()=>{
+      const [A]=pair(); const w=h.give(A,ITa("Weapon User"),{eq:true}); const a=enhanceable(w); w.vanish=1; const v=enhanceable(w); delete w.vanish; w.milkMade=1; return [[true,false,false],[a,v,enhanceable(w)]]; });
+  }
   // ---- ruling 2026-12-02: Extra Thick Load's −5 Evasion when its Semen lands Outside on the Legs (stacked, gone at the end of Battle)
   rule("pbETL.legs","Extra Thick Load: The stickiness is also great at slowing down Opponents, giving them -5 Evasion if their Legs are Targeted (an Outside Ejaculation aimed at the Legs: user ruling 2026-12-02). Can be Stacked. Evasion Penalty Automatically Removed at the end of Battle",()=>{
     const [A,X]=pair(); h.give(A,"Extra Thick Load"); h.go(A); const sv=window.__testRand; window.__testRand=()=>0.001;
@@ -3717,7 +3748,7 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("pb2.nitroRape","Nitro Charge with R.A.P.E: All PP increases caused by them are Doubled",()=>{ const [A,X]=pair(); h.give(A,h.entry("Refined Automatonic Pacification Equipment (R.A.P.E)","Body")); h.give(A,h.entry("Nitro Charge","Physical")); h.go(A); const P={type:"LEW"}; REGS["Nitro Charge"].send(A,{},P,X); const a=P.ppX||1; addEffect(A,{name:"Nitro Charge",src:"Nitro Charge"}); const Q={type:"VIO"}; REGS["Nitro Charge"].send(A,{},Q,X); return [[1,2],[a,Q.ppX||1]]; });
     rule("pb2.quickShot","Quick Shot: the Willing Ejaculation table (1 Roll top 20 %, 2 Rolls 40 %, 3 Rolls 60 %, 4 Rolls 80 %, 5 Rolls 100 %)",()=>{ const go=qs=>{ const [A,X]=pair(); if(qs) h.give(A,h.entry("Quick Shot","Body")); h.go(A); const out=[]; for(let n=1;n<=5;n++){ A.cur.ejacRun={part:"Cock",n:n-1}; A.prompts=[]; const p={using:"Cock",rawDice:100,rawRoll:41}; willingChance(A,p); out.push(A.prompts.some(x=>x.kind==="willing")); } return out; }; return [[[false,false,true,true,true],[false,false,false,false,true]],[go(true),go(false)]]; });
     rule("pb2.drillBit","Exotic Meat · Drill Bit: All Damage and Mana Loss from Cock Sensitivity Rolls are Doubled",()=>{ const run=t=>{ const A=onePB2("Cock"); h.give(A,h.entry("Exotic Meat","Body"),{tier:t}); h.go(A); A.cur.mm=1000; const mm=A.cur.mm, hp=compute(A).hpOf("Main Body"); h.sens(A,"CK",69,"test",{sovr:true,sovrD:1}); return hp-compute(A).hpOf("Main Body"); }; const a=run(0), b=run(2); return [[true,true],[a>0&&b===2*a,String(sensRollRaw).includes("fl(mana * pm * sexX * zoneX)")]]; });
-    rule("pb2.flingPush","Fling: Follows the same rules as Push & Pull (no Bound / Penetrated Character, nor one Binding / Penetrating)",()=>{ const [A,X]=pair(); const a=REGS.Fling.spellOk(X); X.bound={"Left Arm":true}; return [["",true],[a,/Bound/.test(REGS.Fling.spellOk(X))]]; });
+    rule("pb2.flingPush","Fling: Follows the same rules as Push & Pull (no Bound / Penetrated Character, nor one Binding / Penetrating)",()=>{ const [A,X]=pair(); h.give(A,E.find(e=>e.n==="Push & Pull"&&e.b==="Magic")); h.go(A); const a=REGS.Fling.spellOk(X); X.bound={"Left Arm":true}; return [["",true],[a,/Bound/.test(REGS.Fling.spellOk(X))]]; });
   }
   // ---- partial build-out 1 (PARTIAL-BUILDOUT-PLAN.md, Phase 0 and Phase 1 part 1): Endure, Headless, incompatibilities and requirements, once per Opponent per Turn, overrides
   { const onePB=(g,t)=>{ fresh(); const A=h.mk("V",t||"Heroine",g||"Pussy"); h.go(A); return A; };

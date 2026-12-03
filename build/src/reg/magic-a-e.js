@@ -1138,6 +1138,7 @@ REG("Enfeeble", {
 // the items Enhancement can Imprint: a Weapon, Shield, Apparel, Utility, Pacification Equipment or Something
 const enhanceable = o => {
   const e = BYKEY[o.key] || {};
+  if (o.vanish || o.milkMade) return false; // Enhanced Armory: not for Items made with Armory Creation and White Armoury
   return (
     /^(Weapons|Shields|Ordinary|Supernatural|High Tech|Something)$/.test(e.s || "") ||
     e.g === "Apparel" ||

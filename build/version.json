@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.167.0",
+  "version": "0.7.168.0",
   "changelog": [
+    {
+      "v": "0.7.168.0",
+      "date": "2026-12-03",
+      "notes": [
+        "Airborne, Artificial Lift and Enhanced Armory (the user's check of 2026-12-03)",
+        "Fix: Vacuum Jump! now makes the character Airborne, so Jet Boots, the Jetpack, Gravity Drive, Magnetic Rise, Sky Dancer and Legless see it.",
+        "Artificial Lift (Jetpack, Gravity Drive, Magnetic Rise, Jet Boots): a Use button (1 AP) to become Airborne or Grounded; while Airborne, immune to Knock Down and the Traps, Restraints don't disable Evasion or movement, free movement while Threatened / Surrounded; the item Destroyed or Disabled in the air: the fall (20% of Max Total HP to every part, Knock Down). Only one can be worn, and not with Roller Skates.",
+        "Airborne: a Grounded character can't move Near an Airborne one (become Airborne first, Jump!, or be Pulled).",
+        "Enhanced Armory: an item's Fling needs Push & Pull; Traits from Items don't meet the prerequisites of the character's own Traits; Armory Creation and White Armoury items can't be Enhanced."
+      ]
+    },
     {
       "v": "0.7.167.0",
       "date": "2026-12-02",

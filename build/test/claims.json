@@ -252,10 +252,6 @@
    "s": "built",
    "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
   },
-  "Base|Key Terms|Airborne | Take to the air. Unless they approach, it is not possible for Any Character to get Near t": {
-   "s": "gap",
-   "why": "Key Terms: Airborne: nothing stops a Character from moving Near an Airborne one (claim check v45)"
-  },
   "Base|Key Terms|Grounded | Feet firmly planted. All Characters are Grounded by Default and can be approached.": {
    "s": "built",
    "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
@@ -15959,10 +15955,6 @@
    "s": "flavour",
    "why": "Phase 1 sample 2026-11-15: introduction to how Enhanced Armory Sustained Spells end"
   },
-  "Items|Enhanced Armory|Traits with prerequisites can still be used without them as long as they are not dependent on a diff": {
-   "s": "gap",
-   "why": "Enhanced Armory: Traits with prerequisites (when the Item or the Character fulfils them; Item Traits not fulfilling those of Character Creation) (claim check v50)"
-  },
   "Items|Enhanced Armory|Ex:": {
    "s": "flavour",
    "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
@@ -15971,17 +15963,9 @@
    "s": "built",
    "where": "modification record (reg/mods.js): Enhanced Armory"
   },
-  "Items|Enhanced Armory|- An Enhanced Item with Fling cannot be used without Push & Pull as its effect is limited to Push & ": {
-   "s": "gap",
-   "why": "Enhanced Armory: an Enhanced Fling still needs Push & Pull (prerequisites aren't checked) (claim check v50)"
-  },
   "Items|Enhanced Armory|Beware; Opponents can use the Extra Trait as well if they manage to steal their Enhanced Item and Eq": {
    "s": "built",
    "where": "modification record (reg/mods.js): Enhanced Armory"
-  },
-  "Items|Enhanced Armory|Does not apply to Items made with Armory Creation and White Armory.": {
-   "s": "gap",
-   "why": "Enhanced Armory's prerequisite rule not applying to Armory Creation and White Armory Items (claim check v50)"
   },
   "Items|Malice Infused|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatib": {
    "s": "built",
@@ -18129,54 +18113,6 @@
   "Items|High Tech|- Pacification Equipment": {
    "s": "skip",
    "why": "contents list"
-  },
-  "Items|Cost: 1 AP|The power of Flight, now made portable. 1 AP to become Airborne or Grounded.": {
-   "s": "gap",
-   "why": "Artificial Lift group rules (1 AP to become Airborne or Grounded, immunities while Airborne, falling when destroyed, restraint-free movement, not with Roller Skates or Jet Boots, one choice) not found in the code; Jetpack, Gravity Drive, Magnetic Rise and Jet Boots have records of their own"
-  },
-  "Items|Cost: 1 AP|Immunity to the following while Airborne:": {
-   "s": "gap",
-   "why": "Artificial Lift group rules (1 AP to become Airborne or Grounded, immunities while Airborne, falling when destroyed, restraint-free movement, not with Roller Skates or Jet Boots, one choice) not found in the code; Jetpack, Gravity Drive, Magnetic Rise and Jet Boots have records of their own"
-  },
-  "Items|Cost: 1 AP|- Knock Down": {
-   "s": "gap",
-   "why": "Artificial Lift group rules (1 AP to become Airborne or Grounded, immunities while Airborne, falling when destroyed, restraint-free movement, not with Roller Skates or Jet Boots, one choice) not found in the code; Jetpack, Gravity Drive, Magnetic Rise and Jet Boots have records of their own"
-  },
-  "Items|Cost: 1 AP|- Shinobi No Jutsu: Traps": {
-   "s": "gap",
-   "why": "Artificial Lift group rules (1 AP to become Airborne or Grounded, immunities while Airborne, falling when destroyed, restraint-free movement, not with Roller Skates or Jet Boots, one choice) not found in the code; Jetpack, Gravity Drive, Magnetic Rise and Jet Boots have records of their own"
-  },
-  "Items|Cost: 1 AP|- Rune Trap": {
-   "s": "gap",
-   "why": "Artificial Lift group rules (1 AP to become Airborne or Grounded, immunities while Airborne, falling when destroyed, restraint-free movement, not with Roller Skates or Jet Boots, one choice) not found in the code; Jetpack, Gravity Drive, Magnetic Rise and Jet Boots have records of their own"
-  },
-  "Items|Cost: 1 AP|- Sticky Goop: Gooey Trap": {
-   "s": "gap",
-   "why": "Artificial Lift group rules (1 AP to become Airborne or Grounded, immunities while Airborne, falling when destroyed, restraint-free movement, not with Roller Skates or Jet Boots, one choice) not found in the code; Jetpack, Gravity Drive, Magnetic Rise and Jet Boots have records of their own"
-  },
-  "Items|Cost: 1 AP|- Devious Trap": {
-   "s": "gap",
-   "why": "Artificial Lift group rules (1 AP to become Airborne or Grounded, immunities while Airborne, falling when destroyed, restraint-free movement, not with Roller Skates or Jet Boots, one choice) not found in the code; Jetpack, Gravity Drive, Magnetic Rise and Jet Boots have records of their own"
-  },
-  "Items|Cost: 1 AP|- Earthquake": {
-   "s": "gap",
-   "why": "Artificial Lift group rules (1 AP to become Airborne or Grounded, immunities while Airborne, falling when destroyed, restraint-free movement, not with Roller Skates or Jet Boots, one choice) not found in the code; Jetpack, Gravity Drive, Magnetic Rise and Jet Boots have records of their own"
-  },
-  "Items|Cost: 1 AP|If their Item is Destroyed or Disabled by an Opponent while they are Airborne, the Character will fa": {
-   "s": "gap",
-   "why": "Artificial Lift group rules (1 AP to become Airborne or Grounded, immunities while Airborne, falling when destroyed, restraint-free movement, not with Roller Skates or Jet Boots, one choice) not found in the code; Jetpack, Gravity Drive, Magnetic Rise and Jet Boots have records of their own"
-  },
-  "Items|Cost: 1 AP|Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Cha": {
-   "s": "gap",
-   "why": "Artificial Lift group rules (1 AP to become Airborne or Grounded, immunities while Airborne, falling when destroyed, restraint-free movement, not with Roller Skates or Jet Boots, one choice) not found in the code; Jetpack, Gravity Drive, Magnetic Rise and Jet Boots have records of their own"
-  },
-  "Items|Cost: 1 AP|Each Item below has its own Additional Effect. Cannot be Equipped if they are already wearing Roller": {
-   "s": "gap",
-   "why": "Artificial Lift group rules (1 AP to become Airborne or Grounded, immunities while Airborne, falling when destroyed, restraint-free movement, not with Roller Skates or Jet Boots, one choice) not found in the code; Jetpack, Gravity Drive, Magnetic Rise and Jet Boots have records of their own"
-  },
-  "Items|Cost: 1 AP|Only One can be Chosen.": {
-   "s": "gap",
-   "why": "Artificial Lift group rules (1 AP to become Airborne or Grounded, immunities while Airborne, falling when destroyed, restraint-free movement, not with Roller Skates or Jet Boots, one choice) not found in the code; Jetpack, Gravity Drive, Magnetic Rise and Jet Boots have records of their own"
   },
   "Items|Miscellaneous|Any Random Item not listed above can be used to inflict Extra Physical Damage. The Amount is Determi": {
    "s": "built",

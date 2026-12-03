@@ -3460,6 +3460,8 @@ REG("Vacuum Jump!", {
       const o = fxNamed(ST, "Airborne (Vacuum Jump!)");
       if (o) {
         removeEffect(ST, o.id);
+        if (!fxList(ST).some(e => e.flags && e.flags.airborne))
+          ST.status = ST.status.filter(s => !(s.name === "Airborne" && s.src === "Vacuum Jump!"));
         return "Landed";
       }
       addEffect(ST, {
@@ -3470,6 +3472,8 @@ REG("Vacuum Jump!", {
         immune: ["Knock Down", "Rune Trap", "Gooey Trap", "Devious Trap", "Earthquake", "P.R.I.S.O.N"],
         note: "Immune to Knock Down, traps, Rune Trap, Gooey Trap and Earthquake; 1 AP per turn; ends if a Leg is Bound or at 0 HP"
       });
+      if (!ST.status.some(s => s.name === "Airborne"))
+        ST.status.push({ name: "Airborne", turns: null, src: "Vacuum Jump!" });
       return "Airborne";
     }
   }

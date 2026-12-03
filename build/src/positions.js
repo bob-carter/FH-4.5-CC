@@ -375,6 +375,20 @@ async function moveTo(st, tg, to) {
     !(fm === "surrounded" && d.dyn !== "Surrounded"); // rule freeMove (or an effect's freeMove flag): moves freely while Threatened / Surrounded ("legs": not with a leg Bound or at 0 HP; "surrounded": only while Surrounded)
   const challenged =
     !free && (d.dyn === "Threatened" || d.dyn === "Surrounded") && (from === "Near" || g.members.length > 1);
+  if (to === "Near" && !isAirborne(st)) {
+    // a Grounded character can't walk Near an Airborne one (they become Airborne first, Jump!, or are Pulled / Teleported)
+    const up = TABS.filter(t => t !== st && groupOf(t) === tg && isAirborne(t));
+    if (up.length) {
+      note(
+        up.map(tabName).join(", ") +
+          (up.length > 1 ? " are" : " is") +
+          " Airborne: unless they approach, " +
+          tabName(st) +
+          " can't get Near them by normal means (become Airborne first, Jump!, or a Pull)."
+      );
+      return;
+    }
+  }
   if (to === "Near") {
     const rp = repelPartner(st, tg);
     if (rp) {

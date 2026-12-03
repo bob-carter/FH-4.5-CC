@@ -122,6 +122,21 @@ MOD("Gemstone Accessory", {
       x.m.gem || "Feathery"
     ) + x.desc("Stored Mana adds to the Item Mana pool in the Combat Dashboard; it does not affect Mana Powered dice.")
 });
+// Enhanced Armory: "Traits from Items cannot be used to fulfil the prerequisite of Traits earned from Character Creation or Level
+// Ups": true when name n comes only from an Enhanced Armory item's Trait (reqUnmet, locks.js)
+function reqItemOnly(st, n) {
+  const M = [];
+  (st.items || []).forEach(o =>
+    (o.mods || []).forEach(m => m && m.n === "Enhanced Armory" && !m.disabled && M.push(m))
+  );
+  if (!M.length || !M.some(m => [m.trait, m.trait2].some(k => BYKEY[k] && BYKEY[k].n === n))) return false;
+  M.forEach(m => (m.disabled = 1));
+  try {
+    return !hasName(st, n);
+  } finally {
+    M.forEach(m => delete m.disabled);
+  }
+}
 MOD("Enhanced Armory", {
   grants(o, m, v, label) {
     v(m.trait, m.traitTier, label + " (Enhanced Armory)");

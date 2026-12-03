@@ -16,9 +16,10 @@ REG("Animal Gear", {
 REG("Jetpack", {
   order: 5,
   // +2 AP for changing position while Airborne (read as the move costing 2 AP less); not for Winged characters
-  equipBlock(st) {
-    return hasName(st, "Wondrous Wings") ? "A Jetpack can't be worn by Winged characters" : "";
+  equipBlock(st, o) {
+    return hasName(st, "Wondrous Wings") ? "A Jetpack can't be worn by Winged characters" : liftEquipBlock(st, o);
   },
+  use: LIFT_USE,
   moveCost(st, o, c) {
     return airborne(st) ? Math.max(0, c - 2) : c;
   }

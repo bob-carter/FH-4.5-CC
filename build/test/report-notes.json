@@ -1846,11 +1846,6 @@
    "Each Head's own Main Characteristics; the Extra Bonuses for Certain Characteristics."
   ],
   [
-   "Enhanced Armory",
-   "Traits granted by the Item, with their own copy for the rules that read the chosen option (an item's Elemental Resistance / Immunity / Absorption); its Sustained Spells Canceled when the Item is Dropped or reaches 0 ID, Mana runs short, or the Trait is Disabled.",
-   "Traits with prerequisites: when the Item or the Character fulfils them, Item Traits not fulfilling Character Creation's, Fling still needing Push & Pull, not for Armory Creation / White Armory Items."
-  ],
-  [
    "Stillness",
    "Elemental and Special Status Effects, Toxicology, Apothecary's Negative Effects, Effects From Semen, Enthrallment, Ointments and new roll penalties prevented; penalties caused by Curses or Characteristics still apply; Immune to the Effects of Profane Items.",
    "Sabnock: Strange Illness (Seal: Sabnock's Authority, not built)."
@@ -1937,8 +1932,8 @@
   ],
   [
    "Airborne (Key Terms)",
-   "Airborne as a status.",
-   "Nothing stops a Character from moving Near an Airborne one; A Grapple by a Character who can't stay Airborne: both Evasion Disabled, the Grappler kept Airborne by the grip."
+   "Airborne as a status (any effect keeping them in the air gives it: Flight, Vacuum Jump!, Artificial Lift); a Grounded Character can't move Near an Airborne one (they must become Airborne, Jump!, or be Pulled / Teleported).",
+   "A Grapple by a Character who can't stay Airborne: both Evasion Disabled, the Grappler kept Airborne by the grip."
   ],
   [
    "Gags (Items)",

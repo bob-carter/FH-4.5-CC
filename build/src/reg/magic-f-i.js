@@ -196,6 +196,8 @@ REG("Fixed", {
     note: "Rolls other than ATT/LEW/GRA/VIO/CUR/EVA/ESC/STR/RES/Sensitivity always roll the maximum"
   })
 });
+// the effects whose Airborne status ends with them (Flight's own ends at its turn start, below)
+const AIR_FX_SRC = ["Vacuum Jump!", "Artificial Lift"];
 REG("Flight", {
   order: 5,
   // Airborne, an extra Evasion Roll after a failed one, the trap / Knock Down immunities, free movement; overrides Levitation
@@ -215,8 +217,15 @@ REG("Flight", {
       if (!st.status) return;
       if (groundedFx(st)) {
         if (st.status.some(s => s.name === "Airborne")) st.status = st.status.filter(s => s.name !== "Airborne");
-      } else if (fxNamed(st, "Flight") && !st.status.some(s => s.name === "Airborne"))
-        st.status.push({ name: "Airborne", turns: null, src: "Flight" });
+      } else {
+        // any effect keeping them in the air (Flight, Vacuum Jump!, Artificial Lift) gives the Airborne status that "while
+        // Airborne" entries read (Jet Boots, Jetpack, Gravity Drive, Magnetic Rise, Sky Dancer, Legless); it ends with the effect
+        const fx = fxList(st).find(e => e.flags && e.flags.airborne);
+        if (fx && !st.status.some(s => s.name === "Airborne"))
+          st.status.push({ name: "Airborne", turns: null, src: fxNamed(st, "Flight") ? "Flight" : fx.src || fx.name });
+        if (!fx && st.status.some(s => s.name === "Airborne" && AIR_FX_SRC.includes(s.src)))
+          st.status = st.status.filter(s => !(s.name === "Airborne" && AIR_FX_SRC.includes(s.src)));
+      }
     },
     turnStart(st, notes) {
       if (!fxNamed(st, "Flight") && st.status.some(s => s.name === "Airborne" && s.src === "Flight")) {
@@ -240,7 +249,10 @@ REG("Flight", {
 REG("Fling", {
   order: 30,
   // Follows the same rules as Push & Pull: no Bound / Penetrated character, nor one Binding / Penetrating
-  spellOk: t => REGS["Push & Pull"].spellOk(t),
+  spellOk: t =>
+    hasName(ST, "Push & Pull")
+      ? REGS["Push & Pull"].spellOk(t)
+      : "Fling needs Push & Pull (its effect is limited to it)",
   // "Like Unseen Hand, Elemental Magic cannot be applied to this Spell"
   imbueAllow(st, o, ok) {
     const ts = curTraitSpell();

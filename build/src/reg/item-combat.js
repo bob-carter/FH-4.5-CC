@@ -699,9 +699,73 @@ REG("Unrefined Gemstone", {
   },
   orders: { damaged: 20.03 }
 });
+// ---- Artificial Lift (Jetpack, Gravity Drive, Magnetic Rise, Jet Boots): 1 AP to become Airborne or Grounded (the item's Use);
+// while Airborne: immune to Knock Down and the traps (LIFT_IMMUNE), Restraints don't disable Evasion or movement, free movement
+// while Threatened / Surrounded. The item Destroyed or Disabled while Airborne: the fall (fallDown). Only One can be Chosen, and
+// not with Roller Skates
+const LIFT_ITEMS = ["Jetpack", "Gravity Drive", "Magnetic Rise", "Jet Boots"];
+const LIFT_FX = "Airborne (Artificial Lift)";
+const liftWorks = st => (st.items || []).some(o => itemActive(o) && LIFT_ITEMS.includes(BYKEY[o.key].n));
+function liftEquipBlock(st, o) {
+  const other = (st.items || []).find(
+    x => x !== o && x.eq && !x.dropped && BYKEY[x.key] && LIFT_ITEMS.includes(BYKEY[x.key].n)
+  );
+  if (other) return "Only One Artificial Lift item can be worn (" + itemName(other) + " is)";
+  return hasItem(st, "Roller Skates") ? "Artificial Lift items can't be worn with Roller Skates" : "";
+}
+const LIFT_USE = {
+  cost: { AP: 1 },
+  run(st, o) {
+    const e = fxNamed(st, LIFT_FX);
+    if (e) {
+      removeEffect(st, e.id);
+      if (!fxList(st).some(x => x.flags && x.flags.airborne))
+        st.status = st.status.filter(s => !(s.name === "Airborne" && s.src === "Artificial Lift"));
+      return "Artificial Lift: Grounded";
+    }
+    if (groundedFx(st)) {
+      note(tabName(st) + " is forcibly Grounded: the Artificial Lift can't take off.");
+      return false;
+    }
+    addEffect(st, {
+      name: LIFT_FX,
+      src: "Artificial Lift",
+      flags: { airborne: 1, freeMove: 1, restraintFree: 1 },
+      immune: LIFT_IMMUNE.slice(),
+      note:
+        "Airborne (" +
+        itemName(o) +
+        "); immune to Knock Down and traps; moves freely while Threatened / Surrounded. Restraints don't disable Evasion or movement; the item Destroyed or Disabled while Airborne: 20% Max Total HP fall damage to every part and Knock Down"
+    });
+    if (!st.status.some(s => s.name === "Airborne"))
+      st.status.push({ name: "Airborne", turns: null, src: "Artificial Lift" });
+    return "Artificial Lift: Airborne";
+  }
+};
 REG("Jet Boots", {
-  equipBlock(st) {
-    return hasItem(st, "Footwear") ? "Jet Boots can't be worn with Footwear" : clawFeetBlock(st, "Jet Boots");
+  order: 0, // explicit: the default its reaction always ran at
+  equipBlock(st, o) {
+    return hasItem(st, "Footwear")
+      ? "Jet Boots can't be worn with Footwear"
+      : clawFeetBlock(st, "Jet Boots") || liftEquipBlock(st, o);
+  },
+  use: LIFT_USE,
+  orders: { "always.sync": 5 },
+  // the lift item gone (Destroyed, Disabled, taken off) while Airborne through it: they fall
+  always: {
+    sync(st) {
+      const e = fxNamed(st, LIFT_FX);
+      if (!e || liftWorks(st)) return;
+      removeEffect(st, e.id);
+      st.status = st.status.filter(s => !(s.name === "Airborne" && s.src === "Artificial Lift"));
+      const f = fallDown(st, "Artificial Lift");
+      st.log.unshift({
+        title: "Artificial Lift",
+        body: "The item no longer works" + (f ? ": " + f : ": Grounded"),
+        turn: st.cur.turn,
+        t: Date.now()
+      });
+    }
   },
   // while Airborne: one more Evasion Roll after a failed one, once per Opponent each turn
   reaction: {
@@ -721,6 +785,8 @@ REG("Jet Boots", {
 REG("Gravity Drive", {
   // grants Feather Weight whenever equipped (user ruling 2026-11-12; engine.js weightGrant)
   item: { grants: "Feather Weight" },
+  equipBlock: (st, o) => liftEquipBlock(st, o),
+  use: LIFT_USE,
   tipNote:
     "Ruling: Feather Weight applies whenever the Gravity Drive is equipped, not only while Airborne (an owned Lead Weight is set aside meanwhile). The Gyrokinesis immunity is while Airborne.",
   immuneTest(st, o, n, b, e) {
@@ -880,6 +946,8 @@ REG(CONDOMS, {
 REG("Magnetic Rise", {
   order: 5,
   item: { empProof: 1 },
+  equipBlock: (st, o) => liftEquipBlock(st, o),
+  use: LIFT_USE,
   immuneTest(st, o, n, b, e) {
     return !!(e && e.g === "Magnokinesis" && st.status.some(s => s.name === "Airborne"));
   },

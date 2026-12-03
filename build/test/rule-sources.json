@@ -40773,5 +40773,93 @@
    "b": "Items",
    "q": "Lingering Effects Stat, Damage, and Roll Effects can be Stacked. The Turn Duration of the last Consumable will always replace the previous one. This applies to all Lingering Effect Consumables. WC Increase or Decrease by 6. Corruption Increase or Decrease by 5. Base Physical Damage Increase or Decrease by 4. Spell Damage Increase or Decrease by 4. Physical Damage Received Increase or Decrease by 10. Spell Damage Received Increase or Decrease by 10. Offensive Roll Increase or Decrease One Specific Roll by 4. Reactionary Roll Increase or Decrease One Specific Roll by 4. Elemental Gives or Removes 1 Pure or Corrupted Elemental. Sustained Spell Actives or Disables 1 Sustained Spell on Character. Does not Cost Mana or Additional AP and is Cast Immediately upon Consuming. Tainted Gives or Removes 1 Tainted Trait. Status Effect Gives or Removes Immunity to 1 Specific Status Effect on Character. Toxin Gives or Removes Immunity to 1 Specific Toxin on Character. Toxicology is required to apply this Effect. Only Toxins possessed by the Character or their Allies can be used."
   }
+ ],
+ "pbAir.vacuum": [
+  {
+   "b": "Physical",
+   "q": "Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair. Gives Immunity to the following:"
+  }
+ ],
+ "pbAir.liftUse": [
+  {
+   "b": "Items",
+   "q": "The power of Flight, now made portable. 1 AP to become Airborne or Grounded."
+  },
+  {
+   "b": "Items",
+   "q": "The power of Flight, now made portable. 1 AP to become Airborne or Grounded. … Immunity to the following while Airborne:"
+  },
+  {
+   "b": "Items",
+   "q": "Immunity to the following while Airborne: … - Knock Down"
+  },
+  {
+   "b": "Items",
+   "q": "- Knock Down … - PRISON"
+  },
+  {
+   "b": "Items",
+   "q": "- PRISON … - Shinobi No Jutsu: Traps"
+  },
+  {
+   "b": "Items",
+   "q": "- Knock Down … - Rune Trap"
+  },
+  {
+   "b": "Items",
+   "q": "- Knock Down … - Sticky Goop: Gooey Trap"
+  },
+  {
+   "b": "Items",
+   "q": "- Shinobi No Jutsu: Traps … - Devious Trap"
+  },
+  {
+   "b": "Items",
+   "q": "- Shinobi No Jutsu: Traps … - Earthquake"
+  },
+  {
+   "b": "Items",
+   "q": "Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded."
+  }
+ ],
+ "pbAir.liftFall": [
+  {
+   "b": "Items",
+   "q": "If their Item is Destroyed or Disabled by an Opponent while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne or safely become Grounded."
+  }
+ ],
+ "pbAir.liftOne": [
+  {
+   "b": "Items",
+   "q": "Each Item below has its own Additional Effect. Cannot be Equipped if they are already wearing Roller Skates or Jet Boots."
+  },
+  {
+   "b": "Items",
+   "q": "Only One can be Chosen."
+  }
+ ],
+ "pbAir.approach": [
+  {
+   "b": "Base",
+   "q": "Airborne | Take to the air. Unless they approach, it is not possible for Any Character to get Near them under normal means."
+  }
+ ],
+ "pbAir.fling": [
+  {
+   "b": "Items",
+   "q": "- An Enhanced Item with Fling cannot be used without Push & Pull as its effect is limited to Push & Pull itself."
+  }
+ ],
+ "pbAir.reqItem": [
+  {
+   "b": "Items",
+   "q": "Traits with prerequisites can still be used without them as long as they are not dependent on a different Trait in order to function, the Character is Equipped with an Item that fulfills said prerequisite, or the Character possesses the Traits needed to fulfill the prerequisite. However, keep in mind Traits from Items cannot be used to fulfil the prerequisite of Traits earned from Character Creation or Level Ups."
+  }
+ ],
+ "pbAir.armory": [
+  {
+   "b": "Items",
+   "q": "Does not apply to Items made with Armory Creation and White Armory."
+  }
  ]
 }
