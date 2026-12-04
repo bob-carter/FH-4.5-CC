@@ -879,9 +879,16 @@ REG("Dribble", {
   },
   // gathers Milk (Base Mechanics: Thermos, S.P.L.U.R and Dribble gather it)
   rules: { milkGather: 1 },
-  // taken again: self-cast for 0 AP
+  // taken again (a chosen Trait as well as the Maternal Symbol grant): self-cast for 0 AP
   apCost(st, o, w, spell, ts) {
-    if (ts && ts.name === "Dribble" && boosted(st, "Dribble") && (!st.roll.vs || st.roll.vs === TAB_ID(st))) return 0;
+    if (
+      ts &&
+      ts.name === "Dribble" &&
+      boosted(st, "Dribble") &&
+      st.traits.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Dribble") &&
+      (!st.roll.vs || st.roll.vs === TAB_ID(st))
+    )
+      return 0;
   },
   spellFx: (t, x) => {
     const T = x.target;

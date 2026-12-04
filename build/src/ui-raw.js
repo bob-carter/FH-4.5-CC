@@ -192,6 +192,7 @@ function rawSheet() {
   grantedTraits(ST)
     .filter(([k]) => !ST.traits.some(o => o.key === k))
     .forEach(([k, s]) => L.push("+ " + BYKEY[k].n + " (granted by " + boostLabel(s) + ")"));
+  itemTraitList(ST).forEach(([n, l]) => L.push("+ " + n + " (from item: " + l + ")"));
   H("ITEMS");
   ST.items.forEach(o => {
     const e = BYKEY[o.key];

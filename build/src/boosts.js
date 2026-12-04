@@ -56,6 +56,13 @@ function grantedTraits(st) {
     }
   return out;
 }
+// trait records for the Traits a characteristic gives and the character hasn't taken (Maternal Symbol: Dribble): cast like a
+// chosen Trait's Spell (ownedTraitSpells, reactions.js)
+function grantedTraitRecs(st) {
+  return grantedTraits(st)
+    .filter(([k]) => !(st.traits || []).some(o => o.key === k))
+    .map(([k, s]) => ({ id: "gr." + k, key: k, tier: 0, tier2: 0, k: {}, c: {}, on: true, grantBy: s }));
+}
 function banReasons(st, e) {
   const w = [];
   for (const s of boostSources(st)) {
@@ -69,6 +76,31 @@ function boostControls(list, i, o, e) {
   const L = boostsFor(ST, e);
   if (!L.length) return "";
   return `<div class="boosts">${L.map(([s, t]) => `<label class="ctog boost" title="${esc(t)}"><input type="checkbox" data-bind="${list}.${i}.boost.${s}" ${(o.boost || {})[s] !== false ? "checked" : ""}><b>${esc(boostLabel(s))}:</b> ${esc(t)}</label>`).join("")}${secondTierSel(list, i, o, e)}</div>`;
+}
+// Traits the character's items give (Enhanced Armory, Malice / Miracle Infused, Tsukumogami Souls …), as ownedEntries reads
+// them: [name, item label] for the Build tab's Traits page and the text sheet
+function itemTraitList(st) {
+  const out = [];
+  const add = (o, label, only) =>
+    modVirtuals(o, label, only, st).forEach(([, e]) => {
+      if (e && /^(Physical|Magic|BCTrait)$/.test(e.b) && !out.some(x => x[0] === e.n && x[1] === label))
+        out.push([e.n, label]);
+    });
+  for (const o of st.items || []) {
+    if (o.dropped || !BYKEY[o.key]) continue;
+    add(o, o.label || BYKEY[o.key].n, o.eq || o.paIn ? "" : "Gift");
+  }
+  for (const c of st.simpleCloth ? [] : st.clothes || []) if (c.eq !== false) add(c, c.name, "");
+  return out;
+}
+function itemGrantedHTML() {
+  const G = itemTraitList(ST);
+  if (!G.length) return "";
+  return `<div class="card" style="margin-top:12px"><h4>Granted by Items</h4>${G.map(
+    ([n, l]) =>
+      `<div class="small" style="margin:4px 0"><b>${esc(n)}</b> <span class="chip">from ${esc(l)}</span>${ST.traits.some(o => BYKEY[o.key] && BYKEY[o.key].n === n) ? ' <span class="chip">also taken</span>' : ' <span class="chip">free · no TP</span>'}</div>`
+  ).join("")}
+    <div class="tiny muted">Item Traits apply while the item is Equipped (a Gift Soul from anywhere in the inventory). Change them on the item's card under Gear. They can't fulfil the prerequisites of the character's own Traits.</div></div>`;
 }
 function grantedHTML() {
   const G = grantedTraits(ST);

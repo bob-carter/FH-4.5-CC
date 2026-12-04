@@ -651,7 +651,7 @@ function renderS6() {
   const filtered = ST.traits;
   const isE = ST.id.type === "Enemy";
   let h = `<div class="tabs">${["Physical", "Magic", "Blessing & Curse Traits"].map(t => `<button class="${t === tab ? "on" : ""}" data-a="traitTab" data-k="${t}">${t}</button>`).join("")}<span class="small muted" style="margin-left:auto">${isE ? `Traits ${C.tpUsed} / ${C.traitLimit}` : `TP used ${C.tpUsed} / ${C.stats.TP}${C.stats.TPM ? " (+" + C.stats.TPM + " Magic-only)" : ""}${C.stats.TPP ? " (+" + C.stats.TPP + " Physical-only)" : ""}`}${regRule(ST, "dwUpgrades") ? " · Dedicated Warrior upgrades active" : ""}</span></div>
-   <div class="card"><h4>Add ${tab} Trait</h4>${renderPicker("traits_" + tab.replace(/\W/g, ""), books)}</div>${grantedHTML()}${ownedCard("Chosen Traits", "traits", filtered)}`;
+   <div class="card"><h4>Add ${tab} Trait</h4>${renderPicker("traits_" + tab.replace(/\W/g, ""), books)}</div>${grantedHTML()}${itemGrantedHTML()}${ownedCard("Chosen Traits", "traits", filtered)}`;
   return sec("s6", "8 · Traits", `${ST.traits.length} traits · effect summaries & conditional modifiers`, h);
 }
 // ======================= S8 BLESSINGS & CURSES =======================

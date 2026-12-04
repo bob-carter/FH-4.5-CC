@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.168.0",
+  "version": "0.7.169.0",
   "changelog": [
+    {
+      "v": "0.7.169.0",
+      "date": "2026-12-04",
+      "notes": [
+        "Bug fixes (the user's report of 2026-12-04)",
+        "Spell Traits a Characteristic grants (Maternal Symbol: Dribble) are now in the Spells menu and can be cast.",
+        "Maternal Symbol: Dribble's 0 AP self-cast now needs Dribble taken again as a normal Trait (the grant alone costs the usual AP).",
+        "Traits granted by Items (Enhanced Armory, Malice / Miracle Infused, Tsukumogami Souls) are listed on the Build tab's Traits page (Granted by Items) and on the text sheet."
+      ]
+    },
     {
       "v": "0.7.168.0",
       "date": "2026-12-03",

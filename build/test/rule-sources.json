@@ -40861,5 +40861,17 @@
    "b": "Items",
    "q": "Does not apply to Items made with Armory Creation and White Armory."
   }
+ ],
+ "grant.dribbleSpell": [
+  {
+   "b": "Body",
+   "q": "Dribble | Automatically given upon taking this Characteristic. Can be Cast on themselves for 0 AP if taken Again."
+  }
+ ],
+ "grant.itemList": [
+  {
+   "b": "Items",
+   "q": "There is something special about their Item. Whether it be due to advanced tech or mystical magic, these Items are capable of bestowing the Character who wields them power. An Enhanced Item can be made during Character Creation, granting the Item One Magic or Physical Trait of their choosing. The Item must be Equipped to use the Extra Trait."
+  }
  ]
 }

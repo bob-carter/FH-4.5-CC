@@ -2918,6 +2918,17 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       const s=(A.cur.sustain||[]).find(x=>x.name===susT.n)||{};
       return [[true,true,300,ap,2],[/Cast Immediately/.test(t),fxList(A).some(e=>e.name===susT.n),A.cur.mm,A.cur.ap,s.paid]]; });
   }
+  // ---- bug report 2026-12-04: granted Spell Traits in the Spells menu; item Traits listed on the sheet (v0.7.169.0)
+  { rule("grant.dribbleSpell","Maternal Symbol: Dribble is Automatically given (its Spell is in the Spells menu and casts as a Trait Spell); Can be Cast on themselves for 0 AP if taken Again (not before)",()=>{
+      const [A]=pair(); const ms=E.find(e=>e.n==="Maternal Symbol"&&e.b==="Body"); h.go(A); const has0=rollTypeOptions().some(o=>/Spell · Dribble/.test(o[1]));
+      A.chars.push({id:uid(),key:ms.key,tier:0,tier2:0,v:0,k:{},c:{},on:true}); h.go(A); const o=rollTypeOptions().find(o=>/Spell · Dribble/.test(o[1]));
+      A.roll.type=o?o[0]:""; A.roll.vs=""; const ts=curTraitSpell(); const ap0=REGS.Dribble.apCost(A,null,null,true,ts); h.give(A,E.find(e=>e.n==="Dribble"&&e.b==="Magic")); h.go(A); const ap1=REGS.Dribble.apCost(A,null,null,true,ts);
+      return [[false,true,"Dribble",undefined,0,1],[has0,!!o,ts&&ts.name,ap0,ap1,rollTypeOptions().filter(o=>/Spell · Dribble/.test(o[1])).length]]; });
+    rule("grant.itemList","Enhanced Armory: an Item's granted Trait is listed on the Build tab's Traits page and the text sheet, and its Spell can be cast",()=>{
+      const [A]=pair(); const w=h.give(A,E.find(e=>e.b==="Item"&&e.n==="Weapon User"),{eq:true}); w.mods=[{n:"Enhanced Armory",trait:"Magic|Accelerate"}]; h.go(A);
+      const L=itemTraitList(A); const sp=rollTypeOptions().some(o=>/Spell · Accelerate/.test(o[1])); const bb=/Granted by Items/.test(bbItemGranted()), raw=String(rawSheet()).includes("+ Accelerate (from item: Weapon User)"); w.eq=false; h.go(A);
+      return [[true,true,true,true,0],[L.some(x=>x[0]==="Accelerate"&&x[1]==="Weapon User"),bb,raw,sp,itemTraitList(A).length]]; });
+  }
   // ---- Airborne fixes, Enhanced Armory prerequisites, Artificial Lift and the approach rule (v0.7.168.0)
   { const ITa=n=>E.find(e=>e.b==="Item"&&e.n===n), TRa=n=>E.find(e=>e.n===n&&e.b!=="Item");
     const airOf=t=>t.status.some(s=>s.name==="Airborne");

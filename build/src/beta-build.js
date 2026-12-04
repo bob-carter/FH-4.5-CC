@@ -376,6 +376,24 @@ function bbGranted() {
   }).join("");
   return `<div class="bbgranth"><span class="bplbl">Granted by Characteristics</span><span class="bcount">${G.length}</span><span class="tiny muted">apply automatically; taking one again as a normal Trait unlocks its “taken again” bonus</span></div>${rows}`;
 }
+// Traits the character's items give (Enhanced Armory, Malice / Miracle Infused, Tsukumogami Souls …; boosts.js itemTraitList), as
+// rows like the granted ones: "from <item>", free or also taken, the rule text when unfolded. They are changed on the item's card.
+function bbItemGranted() {
+  const G = itemTraitList(ST);
+  if (!G.length) return "";
+  const RO = ST.ui.bbRow || {};
+  const rows = G.map(([n, l]) => {
+    const e = E.find(x => x.n === n && /^(Physical|Magic|BCTrait)$/.test(x.b));
+    if (!e) return "";
+    const own = ST.traits.some(o => o.key === e.key),
+      rk = "itemgr:" + e.key + ":" + l,
+      open = !!RO[rk];
+    const mods = entryModChips(e, { tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {} });
+    return `<div class="bbrow bbgrant bk-${esc(String(e.b || "").toLowerCase())}${open ? " open" : ""}"><div class="bbrh"><button class="bbrt" data-a="bbRowTog" data-k="${esc(rk)}" aria-expanded="${open}"><span class="bbrcar" aria-hidden="true"></span><span class="bbrn"><b>${esc(e.n)}</b><span class="tiny muted">${esc(e.b)} · ${esc(e.g)} · from ${esc(l)}</span></span></button><span class="bbract">${own ? '<span class="bptag on" title="Taken as a normal Trait too">also taken</span>' : '<span class="bptag" title="Given by the item: no Trait Points">free · no TP</span>'}</span></div>
+      ${open ? `${/No fixed modifiers/.test(mods) ? "" : `<div class="bbmods">${mods}</div>`}<details class="bbtext"><summary>Rule text</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim() || "(no rule text)")}</div></details>` : ""}</div>`;
+  }).join("");
+  return `<div class="bbgranth"><span class="bplbl">Granted by Items</span><span class="bcount">${G.length}</span><span class="tiny muted">apply while the item is Equipped; change them on the item's card under Gear; they can't fulfil your own Traits' prerequisites</span></div>${rows}`;
+}
 function bbTraits() {
   const TB = { Physical: ["Physical"], Magic: ["Magic"], "Blessing & Curse Traits": ["BCTrait"] };
   const tab = Object.hasOwn(TB, ST.ui.traitTab) ? ST.ui.traitTab : "Physical";
@@ -388,7 +406,7 @@ function bbTraits() {
     .map(t => `<button class="bbch ${t === tab ? "on" : ""}" data-a="traitTab" data-k="${t}"><b>${esc(t)}</b></button>`)
     .join(
       ""
-    )}</div>${bbPicker("traits_" + tab.replace(/\W/g, ""), TB[tab], "Add a " + tab.replace(/s$/, "").replace(" Traits", " Trait") + (tab === "Blessing & Curse Traits" ? "" : " Trait"))}${bbOwned("traits", ST.traits)}${bbGranted()}${regRule(ST, "dwUpgrades") ? `<div class="small muted">Dedicated Warrior upgrades active.</div>` : ""}`;
+    )}</div>${bbPicker("traits_" + tab.replace(/\W/g, ""), TB[tab], "Add a " + tab.replace(/s$/, "").replace(" Traits", " Trait") + (tab === "Blessing & Curse Traits" ? "" : " Trait"))}${bbOwned("traits", ST.traits)}${bbGranted()}${bbItemGranted()}${regRule(ST, "dwUpgrades") ? `<div class="small muted">Dedicated Warrior upgrades active.</div>` : ""}`;
   return bbCard("traits", "Traits", `<span class="${over ? "badline" : ""}">${tp}</span>`, h);
 }
 function bbNotes() {
