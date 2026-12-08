@@ -209,6 +209,10 @@ function bcDefended(p, k) {
 }
 // Sensitivity Roll start, caused by another character (return text to skip the roll)
 function bcSensSkip(label) {
+  {
+    const ig = fxFlag(ST, "sensIgnoreAll"); // Leave Luck To The Heavens 52: Sensitivity Rolls Are Ignored For 1 Turn
+    if (ig) return ig.name + ": Sensitivity Roll ignored";
+  }
   const from = fromLabel(label);
   if (!from || from === ST) return "";
   return regFirst("sensSkip", ST, label, from) || "";

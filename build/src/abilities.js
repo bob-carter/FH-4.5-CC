@@ -290,6 +290,10 @@ function payMana(c) {
 function manaAdj(c, spell) {
   if (spell && (ST.cur.freeMana || fxFlag(ST, "freeMana"))) return 0; // an effect with freeMana: every Spell while it lasts (Empyreal Plane: Everlasting)
   if (regRule(ST, "halfMana")) c = fl(c / 2);
+  {
+    const mx = spell && fxFlag(ST, "manaCostX"); // Leave Luck To The Heavens 87–89: Mana Cost ×4 / ×2 / halved for 1 Turn
+    if (mx) c = fl(c * mx.flags.manaCostX);
+  }
   if (spell && ST.cur.motionless) c *= 3;
   if (spell && ST.cur.incant) c = fl(c / 2);
   if (spell && ST.cur.fatigue) c *= 2;

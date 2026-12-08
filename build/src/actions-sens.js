@@ -110,7 +110,8 @@ function sensRollRaw(extra, label) {
             sexX *
             (ST.cur.sensMul ?? 1) *
             (ST.cur.ppX || 1) *
-            (fxFlag(ST, "ppX2") ? 2 : 1)
+            (fxFlag(ST, "ppX2") ? 2 : 1) *
+            (fxFlag(ST, "ppGainX") ? fxFlag(ST, "ppGainX").flags.ppGainX : 1) // Leave Luck To The Heavens 38–40
         );
   // Reckless Desire (Pussy) / Drill Bit (Cock): Damage and Mana Loss from that zone's Sensitivity Rolls doubled
   const zoneX = (zone === "P" && C.flags.pussyDmgX) || (zone === "CK" && C.flags.cockDmgX) ? 2 : 1;

@@ -35351,20 +35351,20 @@
    "where": "entry Leave Luck To The Heavens (its data / registry record)"
   },
   "Magic|Skip To Next Trait|38 | Quadruple PP Gain For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 38 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 38 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|39 | Double PP Gain For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 39 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 39 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|40 | Halve PP Gain (Rounded Down) For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 40 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 40 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|41 | Zero PP Gain For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 41 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 41 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|42 | Make A Non-Erotic Sensitivity Roll": {
    "s": "built",
@@ -35403,12 +35403,12 @@
    "where": "fixed 2026-10-29"
   },
   "Magic|Skip To Next Trait|51 | Sensitivity Rolls Are Halved (Rounded Down) For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 51 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 51 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|52 | Sensitivity Rolls Are Ignored For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 52 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 52 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|53 | Double AP For 1 Turn": {
    "s": "built",
@@ -45995,72 +45995,72 @@
    "why": "Leave Luck To The Heavens result 56 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check (numbered 56 in the Google Doc of 2026-11-27; it was the second 54)"
   },
   "Magic|Skip To Next Trait|57 | Double Damage Dealt For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 57 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 57 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|58 | Quadruple Damage Dealt For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 58 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 58 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|59 | Infinite Damage Dealt For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 59 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 59 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|60 | Halve Damage Dealt (Rounded Down) For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 60 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 60 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|61 | Quarter Damage Dealt (Rounded Down) For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 61 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 61 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|62 | Zero Damage Dealt For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 62 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 62 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|65 | Infinite Damage Received For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 65 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 65 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|66 | Halve Damage Received (Rounded Down) For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 66 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 66 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|67 | Quarter Damage Received (Rounded Down) For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 67 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 67 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|87 | Quadruple Mana Cost For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 87 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 87 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|88 | Double Mana Cost For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 88 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 88 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|89 | Halve Mana Cost (Rounded Down) For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 89 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 89 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|90 | Zero Mana Cost For 1 Turn": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 90 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 90 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|91 | Restore Total CD To Full": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 91 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 91 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|92 | Reduce Total CD To Zero": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 92 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 92 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|93 | Explode & Inflict 200 Direct EPD to All Body Parts with a Static Roll Strength Of 75 On All Cha": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 93 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 93 (extras.js luckApply; checks pbF4.*)"
   },
   "Magic|Skip To Next Trait|94 | Explode & Inflict 200 SD to All Body Parts with a Static Roll Strength Of 75 On All Characters": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 94 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+   "s": "built",
+   "where": "Leave Luck To The Heavens result 94 (extras.js luckApply; checks pbF4.*)"
   },
   "Base|Using Excessive AP During Roleplay|It can be difficult to write a satisfying narrative with a Character who possesses an excess of AP t": {
    "s": "flavour",

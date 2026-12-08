@@ -41073,5 +41073,115 @@
    "b": "Physical",
    "q": "Toss! Active | Cost: 1 AP | Neutral Action | Requires Shove! & 30 Or Greater BPD"
   }
+ ],
+ "pbF4.pp": [
+  {
+   "b": "Magic",
+   "q": "38 | Quadruple PP Gain For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "39 | Double PP Gain For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "40 | Halve PP Gain (Rounded Down) For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "41 | Zero PP Gain For 1 Turn"
+  }
+ ],
+ "pbF4.sens": [
+  {
+   "b": "Magic",
+   "q": "51 | Sensitivity Rolls Are Halved (Rounded Down) For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "52 | Sensitivity Rolls Are Ignored For 1 Turn"
+  }
+ ],
+ "pbF4.dealt": [
+  {
+   "b": "Magic",
+   "q": "57 | Double Damage Dealt For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "58 | Quadruple Damage Dealt For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "59 | Infinite Damage Dealt For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "60 | Halve Damage Dealt (Rounded Down) For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "61 | Quarter Damage Dealt (Rounded Down) For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "62 | Zero Damage Dealt For 1 Turn"
+  }
+ ],
+ "pbF4.received": [
+  {
+   "b": "Magic",
+   "q": "65 | Infinite Damage Received For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "66 | Halve Damage Received (Rounded Down) For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "67 | Quarter Damage Received (Rounded Down) For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "68 | Zero Damage Received For 1 Turn"
+  }
+ ],
+ "pbF4.mana": [
+  {
+   "b": "Magic",
+   "q": "87 | Quadruple Mana Cost For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "88 | Double Mana Cost For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "89 | Halve Mana Cost (Rounded Down) For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "90 | Zero Mana Cost For 1 Turn"
+  }
+ ],
+ "pbF4.cd": [
+  {
+   "b": "Magic",
+   "q": "91 | Restore Total CD To Full"
+  },
+  {
+   "b": "Magic",
+   "q": "92 | Reduce Total CD To Zero"
+  }
+ ],
+ "pbF4.explode": [
+  {
+   "b": "Magic",
+   "q": "93 | Explode & Inflict 200 Direct EPD to All Body Parts with a Static Roll Strength Of 75 On All Characters"
+  },
+  {
+   "b": "Magic",
+   "q": "94 | Explode & Inflict 200 SD to All Body Parts with a Static Roll Strength Of 75 On All Characters"
+  }
  ]
 }

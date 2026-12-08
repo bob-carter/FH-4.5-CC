@@ -255,6 +255,24 @@ const LUCK_TXT = [
   "Roll for two consequences",
   "Nothing"
 ];
+// Leave Luck To The Heavens 57–62: the caster's damage dealt this Turn (an outgoing payload, encounter.js)
+const LUCK_INF = 99999;
+function luckDealt(P) {
+  if (!P || !(P.dmg > 0)) return;
+  const z = fxFlag(ST, "dmgDealtZero"),
+    inf = fxFlag(ST, "dmgDealtInf"),
+    x = fxFlag(ST, "dmgDealtX");
+  const e = z || inf || x;
+  if (!e) return;
+  P.dmg = z ? 0 : inf ? LUCK_INF : fl(P.dmg * x.flags.dmgDealtX);
+  P.label =
+    (P.label || "") +
+    " (" +
+    e.name +
+    ": " +
+    (z ? "no damage" : inf ? "infinite damage" : "×" + x.flags.dmgDealtX) +
+    ")";
+}
 function luckApply(c, W) {
   const st = [
     "Heartache",
@@ -346,13 +364,14 @@ function luckApply(c, W) {
     const z = ["NE", "O", "B", "N", "A", "P", "CT", "CK"][c - 42];
     return LUCK_TXT[c] + ": " + W.map(t => sensAs(t, z, 0, "Leave Luck To The Heavens")).join(" · ");
   }
-  if (c === 63 || c === 64 || c === 68)
+  // 63 ×2, 64 ×4, 65 Infinite (any damage takes the part to 0), 66 halved, 67 quartered, 68 Zero Damage Received
+  if (c >= 63 && c <= 68)
     each(t =>
       addEffect(t, {
         name: "Luck: damage received",
         src: "Leave Luck To The Heavens",
         turns: 1,
-        flags: c === 68 ? { anyDmgZero: 1 } : { dmgTakenX: c === 63 ? 2 : 4 },
+        flags: c === 65 ? { anyDmgZero: 1 } : { dmgTakenX: { 63: 2, 64: 4, 66: 0.5, 67: 0.25, 68: 0 }[c] },
         note: LUCK_TXT[c]
       })
     );
@@ -391,8 +410,60 @@ function luckApply(c, W) {
         mods: { AP: c === 53 ? tC.stats.AP : -Math.ceil(tC.stats.AP / 2) }
       })
     );
+  const fx1 = (name, o) =>
+    each(t =>
+      addEffect(
+        t,
+        Object.assign({ name: "Luck: " + name, src: "Leave Luck To The Heavens", turns: 1, note: LUCK_TXT[c] }, o)
+      )
+    );
+  // 38 ×4, 39 ×2, 40 halved, 41 Zero PP Gain For 1 Turn
+  if (c >= 38 && c <= 41)
+    fx1("PP gain", { flags: c === 41 ? { noPPGain: 1 } : { ppGainX: { 38: 4, 39: 2, 40: 0.5 }[c] } });
+  if (c === 51) fx1("Sensitivity halved", { mods: { "SEN*": 0.5 } });
+  if (c === 52) fx1("Sensitivity ignored", { flags: { sensIgnoreAll: 1 } });
+  // 57 ×2, 58 ×4, 59 Infinite, 60 halved, 61 quartered, 62 Zero Damage Dealt For 1 Turn (luckDealt)
+  if (c >= 57 && c <= 62)
+    fx1("damage dealt", {
+      flags:
+        c === 59
+          ? { dmgDealtInf: 1 }
+          : c === 62
+            ? { dmgDealtZero: 1 }
+            : { dmgDealtX: { 57: 2, 58: 4, 60: 0.5, 61: 0.25 }[c] }
+    });
+  // 87 ×4, 88 ×2, 89 halved, 90 Zero Mana Cost For 1 Turn (manaAdj)
+  if (c >= 87 && c <= 90)
+    fx1("Mana cost", { flags: c === 90 ? { freeMana: 1 } : { manaCostX: { 87: 4, 88: 2, 89: 0.5 }[c] } });
+  // 91 Restore Total CD To Full, 92 Reduce Total CD To Zero (every Equipped piece of Clothing)
+  if (c === 91 || c === 92)
+    each(t =>
+      (t.clothes || []).forEach(cl => {
+        if (cl.eq === false) return;
+        for (const p in cl.parts) cl.parts[p].cd = c === 91 ? effMax(cl, p) : 0;
+      })
+    );
+  // 93: Explode & Inflict 200 Direct EPD to All Body Parts with a Static Roll Strength Of 75 On All Characters (an Evasion Roll of
+  // 75 or greater avoids it)
+  // 94: the same with 200 SD (Spell Damage): an Evasion or Mana Barrier Roll of 75 or greater stops it
+  if (c === 93 || c === 94) {
+    const out = TABS.map(t => {
+      if (rollCheck(t, "EVA", 75, "Leave Luck To The Heavens: Explode")) return tabName(t) + " evaded";
+      if (c === 94 && computeFor(t).dice.BAR && rollCheck(t, "BAR", 75, "Leave Luck To The Heavens: Explode"))
+        return tabName(t) + " blocked it (Mana Barrier)";
+      const tC = computeFor(t);
+      tC.parts.forEach(p => (t.hp[p.n] = Math.max(0, tC.hpOf(p.n) - 200)));
+      return tabName(t) + " −200 to every body part";
+    });
+    return LUCK_TXT[c] + ": " + out.join(", ");
+  }
   const auto =
-    [2, 3, 4, 5, 6, 7, 8, 9, 10, 34, 35, 36, 37, 50, 53, 54, 63, 64, 68].includes(c) || R100[c] || R100[c - 9];
+    [2, 3, 4, 5, 6, 7, 8, 9, 10, 34, 35, 36, 37, 50, 51, 52, 53, 54, 91, 92].includes(c) ||
+    (c >= 38 && c <= 41) ||
+    (c >= 57 && c <= 68) ||
+    (c >= 87 && c <= 90) ||
+    R100[c] ||
+    R100[c - 9];
   return (LUCK_TXT[c] || "consequence " + c) + (auto ? "" : " (apply by hand)");
 }
 

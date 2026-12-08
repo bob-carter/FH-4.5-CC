@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.170.0",
+  "version": "0.7.171.0",
   "changelog": [
+    {
+      "v": "0.7.171.0",
+      "date": "2026-12-09",
+      "notes": [
+        "Leave Luck To The Heavens: the rest of the Consequence table is now applied instead of named for the GM",
+        "38 – 41: PP gain ×4, ×2, halved or zero for 1 Turn. 51 – 52: Sensitivity Rolls halved or ignored for 1 Turn",
+        "57 – 62: damage dealt ×2, ×4, infinite, halved, quartered or zero for 1 Turn. 65 – 68: damage received infinite (the body part hit drops to 0), halved, quartered or zero (fix: 68 used to drop the part to 0 and 65 was by hand)",
+        "87 – 90: Mana costs ×4, ×2, halved or zero for 1 Turn. 91 – 92: every worn piece of Clothing back to full CD, or down to 0",
+        "93 – 94: the explosions hit every character for 200 on every body part; an Evasion Roll of 75 avoids it (94, Spell Damage: a Mana Barrier Roll of 75 also stops it)",
+        "55, 56 and 95 – 100 stay choices for the player and GM"
+      ]
+    },
     {
       "v": "0.7.170.0",
       "date": "2026-12-08",

@@ -1605,6 +1605,7 @@ function sendIncoming(info) {
       P.dmg = (P.dmg | 0) * conc;
       P.label += " (×" + conc + ": the AOE / Omni Spell pulled onto them)";
     }
+    luckDealt(P);
     if (isSpellRoll() && typeof spellMagnetHit === "function") spellMagnetHit(t, spellTierNow());
     bcSend(P, t);
     autoSugIn(t, P);
