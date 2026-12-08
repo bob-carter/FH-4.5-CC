@@ -67,22 +67,17 @@ REG("Leave Luck To The Heavens", {
 REG("Level Drain", {
   rules: { levelDrain: 1 }
 });
-const LIFT_IMMUNE = [
-  "Knock Down",
-  "Shinobi No Jutsu: Traps",
-  "Rune Trap",
-  "Sticky Goop: Gooey Trap",
-  "Devious Trap",
-  "Earthquake",
-  "P.R.I.S.O.N" // added in the Doc of 2026-11-21
-];
 REG("Levitation", {
-  // neither Grounded nor Airborne; an extra Evasion Roll after a failed one (the Flight reaction); the trap / Knock Down immunities
-  spellFx: () => ({
-    flags: { liftRetry: 1, restraintFree: 1 },
-    immune: LIFT_IMMUNE.slice(),
-    note: "Neither Grounded nor Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps. Restraints don't disable Evasion or movement"
-  })
+  // Floating while it lasts (the means: flags.floating; an Airborne character under Flight stays up and can switch for 0 AP); 1 AP to
+  // become Grounded, Cancelling it. Ended by someone else while Floating: Freefall (ruling 2026-12-08)
+  spellFx: (t, x) => {
+    if (x.apply && x.target && !elevPinned(x.target) && elevOf(x.target) !== "Airborne" && elevOk("Floating"))
+      elevSet(x.target, "Floating", "Levitation");
+    return {
+      flags: { floating: 1 },
+      note: "Floating (Levitation); 1 AP to become Grounded, Cancelling it; with Flight, Floating or Airborne for 0 AP"
+    };
+  }
 });
 REG("Lewd Healing", {
   rules: { lewdHealing: 1 }
@@ -1021,15 +1016,7 @@ REG("Phantom Pain", {
 });
 REG("Polarity Charge", {
   order: 5,
-  orders: { "always.sync": 5.06 },
-  spell: (t, tier) => chargeApply(t, ST.roll.polSign || "+", tsType(curTraitSpell()) === "AOE"),
-  // Grounded by the attraction: they stay Grounded as long as they are stuck
-  always: {
-    sync(st) {
-      if (fxFlag(st, "grounded") && st.status.some(s => s.name === "Airborne"))
-        st.status = st.status.filter(s => s.name !== "Airborne");
-    }
-  }
+  spell: (t, tier) => chargeApply(t, ST.roll.polSign || "+", tsType(curTraitSpell()) === "AOE")
 });
 REG("Polarity Crash", {
   order: 5,
@@ -1214,20 +1201,6 @@ REG("Purify", {
     return tabName(t) + ": " + n1 + " effects removed" + profNegate(t, true) + oilsOff(t);
   }
 });
-// Grounded for 1 Turn (a Pull, Honeyed Words): only an Airborne character; flags.ground while it lasts
-const isAirborne = t => t.status.some(s => s.name === "Airborne") || !!fxFlag(t, "airborne");
-function groundFor(t, src) {
-  if (!isAirborne(t)) return false;
-  addEffect(t, {
-    name: "Grounded (" + src + ")",
-    src,
-    turns: 1,
-    unique: 1,
-    flags: { ground: 1 },
-    note: "Forcibly Grounded for 1 Turn (Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! Disabled)"
-  });
-  return true;
-}
 // one AOE Push sends the whole Group to the same new Position (PP_PUSH: this cast's destination)
 let PP_PUSH = null;
 REG("Push & Pull", {
@@ -1238,6 +1211,15 @@ REG("Push & Pull", {
   rollUI(st, o, rtype, ts, R) {
     if (!ts || ts.name !== "Push & Pull") return;
     const t = R.vs && tabOf(R.vs);
+    if (t && groupOf(t) !== groupOf(st) && elevOf(t) !== elevOf(st))
+      return `<div><label>Elevation (Pulled Near)</label>${sel(
+        "roll.ppElev",
+        [
+          ["", "they take yours (" + elevOf(st) + ")"],
+          ["me", "you take theirs (" + elevOf(t) + ")"]
+        ],
+        R.ppElev || ""
+      )}</div>`;
     if (!t || groupOf(t) !== groupOf(st)) return;
     const L = TABS.filter(x => x !== st && x !== t && groupOf(x) !== groupOf(st));
     if (!L.length) return;
@@ -1266,8 +1248,10 @@ REG("Push & Pull", {
         : (groupOf(ST) || {}).id
     );
     if (same) PP_PUSH = { k, g: (groupOf(t) || {}).id };
-    // "Airborne Characters can be Pulled Near the Caster and forcibly Grounded … they will only remain Grounded for 1 Turn"
-    const gr = !same && groundFor(t, "Push & Pull");
-    return tabName(t) + (same ? " pushed Far" : " pulled Near" + (gr ? " and Grounded for 1 Turn" : ""));
+    // Pulled Near with a Different Elevation: they're given the Caster's (or the Caster takes theirs); only the move, nothing locks it
+    let ev = "";
+    if (!same && elevOf(t) !== elevOf(ST))
+      ev = ST.roll.ppElev === "me" ? elevForce(ST, elevOf(t), "Push & Pull") : elevForce(t, elevOf(ST), "Push & Pull");
+    return tabName(t) + (same ? " pushed Far" : " pulled Near" + (ev ? " · " + ev : ""));
   }
 });

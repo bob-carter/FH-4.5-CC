@@ -1,7 +1,20 @@
-Full check: current v0.7.169.0 against HEAD (4a8a6ff)
-Goldens: 2441 / 2441 match
+Full check: current v0.7.170.0 against HEAD (7621ba5)
+Goldens: 2431 / 2441 match; 10 differ: Body:Wondrous Wings|H (entry action: state/log), Body:Wondrous Wings|E (entry action: state/log), Item:Jetpack|H (use it: state/log), Item:Jetpack|E (use it: state/log), Item:Gravity Drive|H (use it: state/log), Item:Gravity Drive|E (use it: state/log), Item:Magnetic Rise|H (use it: state/log), Item:Magnetic Rise|E (use it: state/log), Item:Jet Boots|H (use it: state/log), Item:Jet Boots|E (use it: state/log)
 Interactions: 26 / 26 match
-Tables: identical (478 entries)
-Rules: 2440 / 2440 pass
+Tables: 13 differences (478 entries)
+  ABIL Shove!: differs
+  ABIL Jump!: differs
+  ABIL Follow!: differs
+  ABIL Carry!: differs
+  SR Toss!: differs
+  SR Help Me: differs
+  FX_DEFS Gravity Well: differs
+  FX_DEFS Flight: differs
+  FX_DEFS Levitation: differs
+  RX : key order differs
+  RX Wondrous Wings: missing
+  RX Flight: differs
+  RX Jet Boots: missing
+Rules: 2456 / 2456 pass
 Files: 71 / 71 pass
-PASSED in 200 s
+FAILED in 198 s

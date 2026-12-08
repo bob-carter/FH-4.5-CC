@@ -1176,6 +1176,10 @@ function hiddenFromAction() {
 
 function moreBattleEnd(st) {
   pileBattleEnd(st);
+  elevClear(st); // Elevation Levels: back to Grounded at the End of Battle
+  delete st.cur.elevGM;
+  delete st.cur.elevEnv;
+  delete st.cur.jumpT;
   st.temps = st.temps.filter(
     e =>
       !["Anima cost", "Divided", "Fetish Fuel", "Gravity Shift: Lead", "Gravity Shift: Feather", "Shadowless"].includes(

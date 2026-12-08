@@ -1168,6 +1168,7 @@ REG("Suckle", {
   }
 });
 REG("Teleportation", {
+  order: 5,
   reaction: {
     dodge: 1,
     has: () => hasName(ST, "Teleportation"),
@@ -1182,13 +1183,29 @@ REG("Teleportation", {
       return { negate: 1, txt: "teleported out of the way (−" + c + " Mana)" };
     }
   },
+  // Vertical Distance: "A Character can have their Elevation Level changed to Grounded or Airborne. Characters will become Airborne for
+  // 1 Turn before going into Freefall unless they have the means to remain Airborne" (roll.tpElev)
+  rollUI(st, o, rtype, ts, R) {
+    if (!ts || ts.name !== "Teleportation") return;
+    return `<div><label>Vertical Distance</label>${sel(
+      "roll.tpElev",
+      [
+        ["", "keep their Elevation"],
+        ["Grounded", "to Grounded"],
+        ["Airborne", "to Airborne"]
+      ],
+      R.tpElev || ""
+    )}</div>`;
+  },
   spell: t => {
     const same = groupOf(t) === groupOf(ST);
+    const lv = ST.roll.tpElev,
+      ev = lv && elevOf(t) !== lv ? elevForce(t, lv, "Teleportation", { grace: 1 }) : "";
     if (t === ST) {
-      return "teleported (choose the new position with Move)";
+      return "teleported (choose the new position with Move)" + (ev ? " · " + ev : "");
     }
     placeIn(t, same ? "new" : (groupOf(ST) || {}).id);
-    return tabName(t) + " teleported " + (same ? "away" : "to " + tabName(ST));
+    return tabName(t) + " teleported " + (same ? "away" : "to " + tabName(ST)) + (ev ? " · " + ev : "");
   }
 });
 REG("Terra: Corrupted", {

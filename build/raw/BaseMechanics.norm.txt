@@ -1,6 +1,6 @@
 Table of Contents
 
-Change Log (10/13/2026)
+Change Log (12/05/2026)
 
 - Game Premise
 - Stats, Rolls, & Level Up
@@ -186,10 +186,6 @@ Passive | Will automatically take effect. May require certain conditions to be m
 Ally | Any Character aligned with another Character.
 
 Opponent | Any Character antagonistic with another Character.
-
-Airborne | Take to the air. Unless they approach, it is not possible for Any Character to get Near them under normal means.
-
-Grounded | Feet firmly planted. All Characters are Grounded by Default and can be approached.
 
 Bound | Body Part has been restricted, limiting their Evasion Roll and potentially their AP.
 
@@ -670,7 +666,33 @@ Ears | Lewd | Curse
 Snake Body | Lewd | Curse. Can only Bound by Grapple Roll Traits, Characteristics, or Pacification Equipment.
 
 ~~~~
-Condensing AP For Roleplay
+Offensive Roll Limit
+
+The Max Number of Offensive Rolls that can be performed per Turn is Six. This is not a limit on AP Use. Characters that possess AP that exceeds the Max Offensive Roll Limit can Condense Multiple of the Same Actions into a Single Roll if they wish to maximise the use of all their AP.
+
+Ex:
+
+Character A has 10 AP. They Condense 4 AP for Two AOE Attacks into One Attack Roll and the reminding 5 AP into One Grapple Roll.
+
+Any Characteristics or Traits that give Additional Offensive Rolls or allow them to be used in place of a Reactionary Roll will not count towards the Max.
+
+AP Condensing Effects
+
+Condensing has Different Effects depending on the Roll.
+
+Attack Damage from Each Action is Added Together. Grapple +4 to Grapple Roll per Additional Action. Lewd +10 PP to Opponent per Additional Action. Violate Increase Penetration Stage by 1 per Additional Action. If at Stage 5 or Higher, +4 to Opponent Sensitivity Roll per Additional Action instead. Curse +4 to Curse Roll per Additional Action.
+
+Fragment Actions Through Multiple Offensive Rolls
+
+Characters can, inversely, Fragment a Single Action across Multiple Offensive Rolls. Every Additional Roll made for a Fragmented Action will replace the Pervious Roll.
+
+Ex:
+
+Character A has 2 AP. They Roll for an AOE Attack and get a 10. Wishing for a better Roll, they Fragment the Action and make an Additional Roll. This new Roll is 40 and replaces the previous 10. Still not satisfied, they Roll again, receiving a 5. This 5 replaces the previous 40.
+
+Keep in mind each Additional Roll will count towards the Offensive Roll Limit.
+
+Using Excessive AP During Roleplay
 
 It can be difficult to write a satisfying narrative with a Character who possesses an excess of AP to use while getting the most out of their Turn. For such Characters, condensing their AP into a few or single written Actions within the roleplay can help maintain the flow of the roleplay without having to sacrifice the mechanical advantage they have. Instead of writing out a multitude of numerous Actions, a Character can narratively perform a single or few Actions, but will still receive the benefits of using their surplus of AP.
 
@@ -1593,13 +1615,13 @@ Total Max HP ÷ 5 = MJ x Number of Lactating Causing Effects
 Milk has applications with the following:
 
 - Apothecary
-- S.P.L.U.R
+- S.P.L.U.R.T
 - Lactokinesis Spells
 
 These require Milk to be Gathered. This can be done with the following:
 
 - Thermos
-- S.P.L.U.R
+- S.P.L.U.R.T
 - Dribble
 
 Impregnation
@@ -2358,19 +2380,11 @@ D.R.A.I.N is also capable of inflicting Special Status Effects.
 
 Relative Character Position
 
+Position
+
 The Position of Characters is an important factor in battle. There are Three Distinct Positions Characters can take: Near, Far, & Distant. The Position of Any Character and Any Groups that are formed will be tracked on its own dedicated space.
 
-Near
-
-No Spell or Physical Offensive Penalty.
-
-Far
-
-No Spell Offensive Penalty | Physical Disabled.
-
-Distant
-
--10 Spell Offensive Penalty | Physical Disabled.
+Near No Spell or Physical Offensive Penalty. Far No Spell Offensive Penalty | Physical Disabled. Distant -10 Spell Offensive Penalty | Physical Disabled.
 
 Below is the general format for how Position is displayed:
 
@@ -2437,7 +2451,9 @@ Ex:
 - Group 1
 
 ~~~~
-Changing Positions during battle is possible. This can be initiated by the Character for 1 AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position.
+Changing Positions
+
+Changing Positions during Battle is possible. This can be initiated by the Character for AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position.
 
 After the change takes place, the Positions of All Characters involved in the change are updated by the GM. Only the Position of the Character who moved and the Group or Character they are moving away or towards will be updated. The following describes how these changes are made:
 
@@ -2522,7 +2538,117 @@ Ex:
 
 - Group 1
 
-Position Changing & Group Dynamics
+~~~~
+Elevation Levels
+
+Where a Character is vertically can influence what Position they can take in relation to Another Character. There are Four Elevation Levels: Airborne, Floating, Grounded, and Subsurface.
+
+While Characters of Different Elevations can occupy the Same Group, depending on their Elevation Level, they will be incapable of Targeting each other with Near-Ranged Actions.
+
+Near-Ranged Interaction
+
+| Airborne | Floating | Grounded | Subsurface
+
+Airborne | Yes | Yes | No | No
+
+Floating | Yes | Yes | Yes | No
+
+Grounded | No | Yes | Yes | Yes
+
+Subsurface | No | No | Yes | Yes
+
+Elevation Level Effects
+
+Grounded
+
+Feet firmly planted.
+
+The Default Elevation Level for All Characters. The Removal of Floating, Airborne, or Subsurface from a Character will result in them becoming Grounded.
+
+Floating & Airborne
+
+Riding the current.
+
+Both bestows Immunity to the following:
+
+- Knock Down
+- PRISON
+- Shinobi No Jutsu: Traps
+- Rune Trap
+- Sticky Goop: Gooey Trap
+- Devious Trap
+- Earthquake
+
+Additionally, they prevent Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded.
+
+Airborne Only
+
+High above all.
+
+Characters gain the ability to make One Additional Evasion Roll after a Failed Roll.
+
+An Airborne Character will go into Freefall if they are Grounded without a means to Safely Land or were made Airborne without the means to sustain that Elevation. Characters incapable of remaining Airborne will go into Freefall and become Grounded on their Following Turn.
+
+Upon being Grounded after a Freefall, this will cause the Character to sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and be Automatically inflicted with Knock Down.
+
+Subsurface
+
+Below underfoot.
+
+The Character is considered Hidden and incapable of Targeting Anyone or Anything besides Themselves or their Items.
+
+Both bestows Immunity to the following:
+
+- Knock Down
+- PRISON
+- Shinobi No Jutsu: Traps
+- Rune Trap
+- Sticky Goop: Gooey Trap
+- Devious Trap
+
+Since they are not too deep underground, they can Surface for 1 AP if they wish to Target Characters and Items outside their Inventory. This will Remove Hidden from them until they Submerge back completely underground for 1 AP. The Character must wait at least 1 Turn after they Surface to be able to Submerge.
+
+While they cannot be Directly Targeted while Submerged, it is possible for an Opponent to Destroy enough of the Earth to forcibly Surface and inflict Damage on All Body Parts. This does require a tremendous amount of force to accomplish. It can be done with a Minimal of 360 Physical or Magical Direct Damage to the Earth itself. If the Damage is Equal or Greater than 720, they will be forcibly Grounded instead.
+
+Even after they have Surfaced, only the Top Half of the Character can be Targeted. This includes:
+
+Head
+
+Shoulders
+
+Right Upper Arm
+
+Right Lower Arm
+
+Left Upper Arm
+
+Left Lower Arm
+
+Chest
+
+Wings
+
+Horns
+
+Tentecles
+
+Environmental Circumstances
+
+Depending on the Current Environment the Roleplay is taking place in, Certain Elevation Levels might be Unavailable or assigned to a Character by the GM due to the Special Circumstances of their Environment. A Character can even be given the ability to Temporarily Change their Elevation Level for 1 AP, even if they do not possess the ability to do so themselves, by the GM if the Special Circumstances of their Environment allow it.
+
+Below are Two Examples for each Elevation Level.
+
+| Potential Reason For Unavailability | Special Circumstances
+
+Airborne | Inside a building with a low ceiling. | Long Freefall.
+
+Floating | Crampled cave. | In the vacuum of space.
+
+Grounded | In the middle of the ocean. | Small underwater tunnel.
+
+Subsurface | Upper floor of a building. | Collapsed underground room.
+
+Group Dynamics
 
 There are a number of key differences involved for Changing Positions and Group Dynamics depending on who the Character is Near. There are Five Different Group Dynamics; Solo, Harmonized, Threatened, Outnumber, and Surrounded.
 

@@ -337,7 +337,7 @@ REG("Gut Smasher", {
 });
 // Handicapped (tiers: Missing Arm, Missing Arms, Missing Leg, Missing Legs): no arms → no Offensive Rolls or Spells; a
 // missing leg doubles the AP for moving while Grounded and halves rolls made with a Leg; both legs disable them
-const grounded = st => !st.status.some(s => s.name === "Airborne");
+const grounded = st => elevOf(st) === "Grounded";
 REG("Handicapped", {
   order: 30,
   // missing both Arms: no holding or equipping Items
@@ -422,12 +422,11 @@ REG("Fuzzy Fluff", {
     return "Spines: " + tabName(A) + " takes 5 damage";
   }
 });
-// Legless: moving costs double AP unless Airborne (Levitation counts through Airborne)
+// Legless: the AP Cost of Physically Changing Position Doubled, unless their Elevation is Subsurface, Floating or Airborne
 REG("Legless", {
   order: 30,
-  // the AP Cost of Physically Changing Position Doubled, unless Airborne or under Levitation (liftRetry)
   moveCost(st, o, c) {
-    return grounded(st) && !fxFlag(st, "liftRetry") ? c * 2 : c;
+    return grounded(st) ? c * 2 : c;
   }
 });
 // Rooted: once Entrenched (its toggle), nobody can move them, themselves included

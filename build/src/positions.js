@@ -362,6 +362,7 @@ async function moveTo(st, tg, to) {
   let fm = regRule(st, "freeMove");
   if (typeof fm === "function") fm = fm(st);
   if (!fm && fxFlag(st, "freeMove")) fm = 1;
+  if (!fm && elevFreeMove(st)) fm = 1; // Floating & Airborne: Can freely Change Position while Threatened or Surrounded
   if (!fm && typeof slowedFree === "function" && slowedFree(st)) fm = 1; // Decelerate / Slow on every Opponent in the Group
   const free =
     fm &&
@@ -375,20 +376,6 @@ async function moveTo(st, tg, to) {
     !(fm === "surrounded" && d.dyn !== "Surrounded"); // rule freeMove (or an effect's freeMove flag): moves freely while Threatened / Surrounded ("legs": not with a leg Bound or at 0 HP; "surrounded": only while Surrounded)
   const challenged =
     !free && (d.dyn === "Threatened" || d.dyn === "Surrounded") && (from === "Near" || g.members.length > 1);
-  if (to === "Near" && !isAirborne(st)) {
-    // a Grounded character can't walk Near an Airborne one (they become Airborne first, Jump!, or are Pulled / Teleported)
-    const up = TABS.filter(t => t !== st && groupOf(t) === tg && isAirborne(t));
-    if (up.length) {
-      note(
-        up.map(tabName).join(", ") +
-          (up.length > 1 ? " are" : " is") +
-          " Airborne: unless they approach, " +
-          tabName(st) +
-          " can't get Near them by normal means (become Airborne first, Jump!, or a Pull)."
-      );
-      return;
-    }
-  }
   if (to === "Near") {
     const rp = repelPartner(st, tg);
     if (rp) {
@@ -625,7 +612,7 @@ function renderPositions() {
      ${mem
        .map(
          s =>
-           `<div class="flex small prow">${ctlTick(s)}<b class="${s === ST ? "accent" : ""}">● ${esc(tabName(s))}</b>${dynChip(s)}<select data-a="setSide" data-ev="change" data-id="${TAB_ID(s)}" style="width:auto">${teamList()
+           `<div class="flex small prow">${ctlTick(s)}<b class="${s === ST ? "accent" : ""}">● ${esc(tabName(s))}</b>${dynChip(s)}${elevOf(s) !== "Grounded" ? `<span class="chip" title="Elevation Level">${esc(elevOf(s))}</span>` : ""}<select data-a="setSide" data-ev="change" data-id="${TAB_ID(s)}" style="width:auto">${teamList()
              .map(x => `<option ${sideOf(s) === x ? "selected" : ""}>${esc(x)}</option>`)
              .join(
                ""
@@ -650,7 +637,7 @@ function renderPositions() {
       return `<span class="pmove">${groupLabel(o)} <span class="muted">(${r})</span>: ${r !== "Near" ? `<button class="sm alt" data-a="moveTo" data-g="${o.id}" data-to="Near">Near (${MOVE_COST[r + ">Near"]} AP)</button>` : ""}${r !== "Far" ? `<button class="sm" data-a="moveTo" data-g="${o.id}" data-to="Far">Far (${MOVE_COST[r + ">Far"]} AP)</button>` : ""}${r !== "Distant" ? `<button class="sm" data-a="moveTo" data-g="${o.id}" data-to="Distant">Distant (${MOVE_COST[r + ">Distant"]} AP)</button>` : ""}</span>`;
     })
     .join("")}
-   ${mine && mine.members.length > 1 ? `<span class="pmove">Leave ${groupLabel(mine)}: <button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Far">Far (1 AP)</button><button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Distant">Distant (2 AP)</button></span>` : ""}<details class="encinfo"><summary title="About moving">ⓘ</summary><div class="tiny muted">${esc(DYN_NOTE[groupDyn(ST).dyn])} Bound or Penetrated characters (and those Binding or Penetrating) can't move.</div><div class="tiny warnline" style="margin-top:4px">⚠ manual (GM): Terrain isn't applied by the sheet (water, land, vegetation and flooring, and their Elemental interactions: Base Mechanics, optional GM rules).</div></details></div></div>`;
+   ${mine && mine.members.length > 1 ? `<span class="pmove">Leave ${groupLabel(mine)}: <button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Far">Far (1 AP)</button><button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Distant">Distant (2 AP)</button></span>` : ""}${elevBarHTML()}<details class="encinfo"><summary title="About moving">ⓘ</summary><div class="tiny muted">${esc(DYN_NOTE[groupDyn(ST).dyn])} Bound or Penetrated characters (and those Binding or Penetrating) can't move.</div><div class="tiny warnline" style="margin-top:4px">⚠ manual (GM): Terrain isn't applied by the sheet (water, land, vegetation and flooring, and their Elemental interactions: Base Mechanics, optional GM rules).</div></details></div></div>`;
   return sec(
     "s0",
     "Encounter & Positions",

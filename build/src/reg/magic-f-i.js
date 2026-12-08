@@ -196,48 +196,34 @@ REG("Fixed", {
     note: "Rolls other than ATT/LEW/GRA/VIO/CUR/EVA/ESC/STR/RES/Sensitivity always roll the maximum"
   })
 });
-// the effects whose Airborne status ends with them (Flight's own ends at its turn start, below)
-const AIR_FX_SRC = ["Vacuum Jump!", "Artificial Lift"];
 REG("Flight", {
   order: 5,
-  // Airborne, an extra Evasion Roll after a failed one, the trap / Knock Down immunities, free movement; overrides Levitation
+  // Airborne while it lasts (the means: flags.airborne); with Levitation too they switch between Floating and Airborne for 0 AP, and
+  // become Grounded for 1 AP, Cancelling it (the Elevation buttons, reg/elevation.js elevWays). The Elevation Levels' own rules
+  // (Immunities, Restraints, free movement, the extra Evasion Roll, Freefall) are Base Mechanics: reg/elevation.js
   spellFx: (t, x) => {
-    if (x.apply && x.target && !x.target.status.some(s => s.name === "Airborne"))
-      x.target.status.push({ name: "Airborne", turns: null, src: "Flight" });
+    if (x.apply && x.target && !elevPinned(x.target) && elevOk("Airborne")) elevSet(x.target, "Airborne", "Flight");
     return {
-      flags: { airborne: 1, freeMove: 1, liftRetry: 1, fallOnLoss: 1, restraintFree: 1 },
-      immune: LIFT_IMMUNE.slice(),
-      note: "Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps; moves freely while Threatened / Surrounded. Restraints don't disable Evasion or movement; forced off while Airborne: 20% Max Total HP fall damage to every part and Knock Down"
+      flags: { airborne: 1 },
+      note: "Airborne (Flight); 1 AP to become Grounded, Cancelling it; with Levitation, Floating or Airborne for 0 AP. Undone by someone else while Airborne: Freefall"
     };
   },
-  // the Spell gone: the Airborne it gave ends too. Grounded (flags.ground): no Airborne status meanwhile; Flight still sustained
-  // when the Grounding ends: Airborne again ("they will only remain Grounded for 1 Turn")
+  // the Elevation Levels for everyone (this record hosts them): every commit, the levels follow their means; every turn start,
+  // Teleportation's grace Turn ends and a Freefall lands
   always: {
     sync(st) {
-      if (!st.status) return;
-      if (groundedFx(st)) {
-        if (st.status.some(s => s.name === "Airborne")) st.status = st.status.filter(s => s.name !== "Airborne");
-      } else {
-        // any effect keeping them in the air (Flight, Vacuum Jump!, Artificial Lift) gives the Airborne status that "while
-        // Airborne" entries read (Jet Boots, Jetpack, Gravity Drive, Magnetic Rise, Sky Dancer, Legless); it ends with the effect
-        const fx = fxList(st).find(e => e.flags && e.flags.airborne);
-        if (fx && !st.status.some(s => s.name === "Airborne"))
-          st.status.push({ name: "Airborne", turns: null, src: fxNamed(st, "Flight") ? "Flight" : fx.src || fx.name });
-        if (!fx && st.status.some(s => s.name === "Airborne" && AIR_FX_SRC.includes(s.src)))
-          st.status = st.status.filter(s => !(s.name === "Airborne" && AIR_FX_SRC.includes(s.src)));
-      }
+      elevSync(st);
     },
     turnStart(st, notes) {
-      if (!fxNamed(st, "Flight") && st.status.some(s => s.name === "Airborne" && s.src === "Flight")) {
-        st.status = st.status.filter(s => !(s.name === "Airborne" && s.src === "Flight"));
-        notes.push("Flight ended: Grounded");
-      }
+      elevTurnStart(st, notes);
     }
   },
+  // Airborne: One Additional Evasion Roll after a Failed Roll, once per Failed Roll with no limit per Turn (ruling 2026-12-08); Jet
+  // Boots: one while Floating
   reaction: {
-    has: () => !!fxFlag(ST, "liftRetry"),
+    has: () => elevExtraEva(ST),
     when: p => (p.done || []).includes("EVA") && !p.liftRetry,
-    label: "Another Evasion (Levitation / Flight)",
+    label: "Another Evasion (Airborne)",
     run: p => {
       p.liftRetry = 1;
       p.done = p.done.filter(k => k !== "EVA");
@@ -620,10 +606,10 @@ REG("Gravity Well", {
         (n ? " · " + n + " Dropped Item" + (n > 1 ? "s" : "") + " drawn in" : "")
     );
   },
-  // drags down All Airborne Characters and forcibly Grounds them (flags.ground: the flight / jump Traits Disabled, reg/tech.js)
+  // drags down All Floating and Airborne Characters and forcibly Grounds them (flags.ground: the flight / jump Traits Disabled, reg/tech.js)
   spellFx: () => ({
     flags: { noMove: 1, ground: 1 },
-    note: "Pulled to the Gravity Well's position; can't move away; Grounded (Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! Disabled)"
+    note: "Pulled to the Gravity Well's position; can't move away; forcibly Grounded (Wondrous Wings, Artificial Lift, Levitation, Flight, Jump! and Vacuum Jump! Disabled)"
   })
 });
 // Harm: 20–100% of the target's Max Total HP by tier; heals the Undead; no effect on the listed
@@ -786,7 +772,8 @@ REG("Heavenly Depths", {
   rules: { animaHalf: 1 }
 });
 REG("Help Me", {
-  // not on a Bound / Penetrated opponent; a Spell without a set Tier is cast at a d5 Tier
+  // not on a Bound / Penetrated opponent; the Opponent must be Near (a Near-Ranged Action: Elevation Levels); a Spell without a set
+  // Tier is cast at a d5 Tier
   special: {
     roll: "CUR",
     boostAoe: "group",
@@ -796,9 +783,11 @@ REG("Help Me", {
       const v = voiceBlock();
       if (v) return v;
       const t = tabOf(ST.roll.vs);
-      return t && (Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(x => (x | 0) > 0))
-        ? "Can't be used on a Bound or Penetrated opponent"
-        : "";
+      if (t && (Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(x => (x | 0) > 0)))
+        return "Can't be used on a Bound or Penetrated opponent";
+      if (t && rangeBetween(ST, t) !== "Near") return "The Opponent must be Near";
+      if (t && !elevReach(ST, t)) return "Can't reach " + tabName(t) + " (" + elevOf(t) + ") from " + elevOf(ST);
+      return "";
     },
     def: ["RES"],
     replace: 1,
@@ -987,18 +976,10 @@ REG("Honeyed Words", {
           "Must move Near " +
           p.from +
           (n > 1 ? " and stay Near for " + n + " turns" : " on their next turn") +
-          " (Airborne are grounded)"
+          " (given their Elevation Level)"
       });
-      // "Airborne Opponents drawn to them will be forcibly Grounded … only … for 1 Turn"
-      const gr = groundFor(ST, "Honeyed Words");
       const h = specialOnHit(ST, "Heartache", "Honeyed Words", p); // Base Mechanics: Heartache (ruling 2026-11-27)
-      return (
-        "Compelled to move Near " +
-        p.from +
-        (n > 1 ? " (3 turns, Spiral Pupils)" : "") +
-        (gr ? " · Grounded for 1 Turn" : "") +
-        (h ? " · " + h : "")
-      );
+      return "Compelled to move Near " + p.from + (n > 1 ? " (3 turns, Spiral Pupils)" : "") + (h ? " · " + h : "");
     }
   },
   // Codependency: their Resistance Roll against it is halved
@@ -1016,7 +997,10 @@ REG("Honeyed Words", {
       const c = MOVE_COST[rangeBetween(st, A) + ">Near"] || 1;
       placeIn(st, groupOf(A).id);
       st.cur.ap = Math.max(0, (st.cur.ap | 0) - c);
-      notes.push("Honeyed Words: moved Near " + tabName(A) + " (−" + c + " AP)");
+      // "Characters with a Different Elevation then their Opponent can still be compelled Near them and forcibly given the Elevation
+      // Level they have"
+      const ev = elevOf(st) !== elevOf(A) ? elevForce(st, elevOf(A), "Honeyed Words") : "";
+      notes.push("Honeyed Words: moved Near " + tabName(A) + " (−" + c + " AP)" + (ev ? " · " + ev : ""));
     },
     defendResult(st, win, p, k, c) {
       if (k !== "RES" || p.sr !== "Honeyed Words" || !c || !hasName(st, "Codependency")) return;

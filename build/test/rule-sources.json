@@ -563,7 +563,7 @@
  "pos.moves": [
   {
    "b": "Base",
-   "q": "Changing Positions during battle is possible. This can be initiated by the Character for 1 AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position. … After the change takes place, the Positions of All Characters involved in the change are updated by the GM. Only the Position of the Character who moved and the Group or Character they are moving away or towards will be updated. The following describes how these changes are made: … Near to Far / Distant to Far | 1 AP … All Near Characters become Far. … Near to Distant | 2 AP Within The Same Turn … - All Near Characters become Distant."
+   "q": "Changing Positions during Battle is possible. This can be initiated by the Character for AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position. … After the change takes place, the Positions of All Characters involved in the change are updated by the GM. Only the Position of the Character who moved and the Group or Character they are moving away or towards will be updated. The following describes how these changes are made: … Near to Far / Distant to Far | 1 AP … All Near Characters become Far. … Near to Distant | 2 AP Within The Same Turn … - All Near Characters become Distant."
   }
  ],
  "pos.physical": [
@@ -581,13 +581,13 @@
  "pos.boundMove": [
   {
    "b": "Base",
-   "q": "Changing Positions during battle is possible. This can be initiated by the Character for 1 AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position."
+   "q": "Changing Positions during Battle is possible. This can be initiated by the Character for AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position."
   }
  ],
  "pos.holderMove": [
   {
    "b": "Base",
-   "q": "Changing Positions during battle is possible. This can be initiated by the Character for 1 AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position."
+   "q": "Changing Positions during Battle is possible. This can be initiated by the Character for AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position."
   }
  ],
  "held.limb": [
@@ -1085,7 +1085,7 @@
  "entry.lockOn": [
   {
    "b": "Magic",
-   "q": "Lock On … For Triple the Mana, Characters can make any Single-Target Spell a guaranteed hit. Can bypass the following: … - Shield Bearer … - Block … - Mana Barrier … - Parry … Can only be Activated Once per Turn."
+   "q": "Lock On … For Triple the Mana, Characters can make any Single-Target Spell guaranteed. Can bypass the following: … - Shield Bearer … - Block … - Mana Barrier … - Parry … Can only be Activated Once per Turn."
   }
  ],
  "entry.quickStrike.rolls": [
@@ -10094,58 +10094,6 @@
    "q": "- Earthquake"
   },
   {
-   "b": "Magic",
-   "q": "- Knock Down"
-  },
-  {
-   "b": "Magic",
-   "q": "- Shinobi No Jutsu: Traps"
-  },
-  {
-   "b": "Magic",
-   "q": "Levitation … - Rune Trap"
-  },
-  {
-   "b": "Magic",
-   "q": "- Sticky Goop: Gooey Trap"
-  },
-  {
-   "b": "Magic",
-   "q": "- Devious Trap"
-  },
-  {
-   "b": "Magic",
-   "q": "Levitation … - Earthquake"
-  },
-  {
-   "b": "Magic",
-   "q": "~~~~ Flight … - Knock Down"
-  },
-  {
-   "b": "Magic",
-   "q": "~~~~ Flight … - Shinobi No Jutsu: Traps"
-  },
-  {
-   "b": "Magic",
-   "q": "~~~~ Flight … - Rune Trap"
-  },
-  {
-   "b": "Magic",
-   "q": "~~~~ Flight … - Sticky Goop: Gooey Trap"
-  },
-  {
-   "b": "Magic",
-   "q": "~~~~ Flight … - Devious Trap"
-  },
-  {
-   "b": "Magic",
-   "q": "~~~~ Flight … - Earthquake"
-  },
-  {
-   "b": "Physical",
-   "q": "- Knock Down"
-  },
-  {
    "b": "Physical",
    "q": "- Rune Trap"
   },
@@ -10156,10 +10104,6 @@
   {
    "b": "Physical",
    "q": "- Devious Trap"
-  },
-  {
-   "b": "Physical",
-   "q": "- Earthquake"
   }
  ],
  "data.limits": [
@@ -10757,13 +10701,29 @@
  "fall.flight": [
   {
    "b": "Magic",
-   "q": "If Flight is forcibly undone by an Opponent while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down"
+   "q": "The Character can become Grounded for 1 AP, but this will Cancel Flight."
+  },
+  {
+   "b": "Base",
+   "q": "An Airborne Character will go into Freefall if they are Grounded without a means to Safely Land or were made Airborne without the means to sustain that Elevation."
+  },
+  {
+   "b": "Base",
+   "q": "Characters incapable of remaining Airborne will go into Freefall and become Grounded on their Following Turn. Upon being Grounded after a Freefall, this will cause the Character to sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and be Automatically inflicted with Knock Down."
+  },
+  {
+   "r": "Flight forcibly undone by someone else while Airborne is a Freefall; Cancelling it oneself (1 AP) lands safely.",
+   "d": "2026-12-08"
   }
  ],
  "restraint.levitation": [
   {
    "b": "Magic",
-   "q": "Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position."
+   "q": "This Spell can gently suspend someone off the ground, Floating them up like a balloon."
+  },
+  {
+   "b": "Base",
+   "q": "Additionally, they prevent Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded."
   }
  ],
  "horde.hp": [
@@ -12377,7 +12337,7 @@
  "gravity.drive": [
   {
    "b": "Items",
-   "q": "Manipulates the direction of gravity on the wearer. Grants Feather Weight and Immunity to All Gyrokinesis Traits while Airborne."
+   "q": "Manipulates the direction of gravity on the wearer. Grants Feather Weight and Immunity to All Gyrokinesis Traits while Floating or Airborne."
   },
   {
    "r": "Gravity Drive grants Feather Weight whenever it is equipped; an owned Lead Weight is turned off meanwhile.",
@@ -12641,7 +12601,7 @@
  "gd.tip": [
   {
    "b": "Items",
-   "q": "Manipulates the direction of gravity on the wearer. Grants Feather Weight and Immunity to All Gyrokinesis Traits while Airborne."
+   "q": "Manipulates the direction of gravity on the wearer. Grants Feather Weight and Immunity to All Gyrokinesis Traits while Floating or Airborne."
   },
   {
    "r": "Feather Weight whenever equipped is correct; the tooltip should state it clearly.",
@@ -12835,7 +12795,7 @@
   },
   {
    "b": "Magic",
-   "q": "Evasion and All Physical Actions are Disabled. The ability to change Positions is Disabled as well unless moved with Teleportation or Exchange. This includes most means of upward momentum such as:"
+   "q": "Evasion and All Physical Actions are Disabled. The ability to change Positions is Disabled as well unless moved with Teleportation or Exchange. All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum is Disabled such as:"
   },
   {
    "b": "Magic",
@@ -14576,20 +14536,12 @@
  ],
  "air.prison21": [
   {
-   "b": "Body",
-   "q": "- PRISON"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Knock Down - PRISON"
   },
   {
-   "b": "Magic",
-   "q": "Immunity to the following: - Knock Down - PRISON"
-  },
-  {
-   "b": "Magic",
-   "q": "This Spell allows anyone to freely soar through the sky … - Knock Down - PRISON"
-  },
-  {
-   "b": "Physical",
-   "q": "- PRISON"
+   "b": "Base",
+   "q": "Subsurface Below underfoot. … Both bestows Immunity to the following: - Knock Down - PRISON"
   }
  ],
  "emp.disable21": [
@@ -15343,7 +15295,7 @@
  "wire.umbrella": [
   {
    "b": "Items",
-   "q": "Flight | Zero Mana needed upon the following Turns. Can last a Max of 3 Turns before falling back to the ground"
+   "q": "Flight | Can last a Max of 3 Turns before becoming Grounded if Trait is Disabled while Airborne."
   },
   {
    "b": "Items",
@@ -15731,7 +15683,7 @@
  "cc1.toss": [
   {
    "b": "Physical",
-   "q": "Opponents can be smashed into a hard surface or into a Far or Distant Second Opponent with a Successful Grapple Roll, dealing Base Physical Damage to the Main Body."
+   "q": "Opponents can be smashed into a Far or Distant Second Opponent with a Successful Grapple Roll, dealing Base Physical Damage to the Main Body."
   }
  ],
  "cc1.revive": [
@@ -17227,7 +17179,7 @@
   },
   {
    "b": "Magic",
-   "q": "The Evasion Penalty for Lead Weight is Doubled and Characters cannot change their Position unless moved with Teleportation or Exchange. Most means of upward momentum will be Disabled. This includes the following:"
+   "q": "The Evasion Penalty for Lead Weight is Doubled and Characters cannot change their Position unless moved with Teleportation or Exchange. All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum will be Disabled. This includes the following:"
   },
   {
    "b": "Magic",
@@ -18293,11 +18245,11 @@
  "cc6.lift": [
   {
    "b": "Magic",
-   "q": "This Spell can suspend someone a couple inches off the ground. While under the influence of Levitation, they are considered neither Grounded or Airborne. With their increased mobility, they can initiate an Additional Evasion Roll after a Failed Roll."
+   "q": "This Spell can gently suspend someone off the ground, Floating them up like a balloon. The Character can become Grounded for 1 AP, but this will Cancel Levitation."
   },
   {
-   "b": "Magic",
-   "q": "Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded."
+   "b": "Base",
+   "q": "Additionally, they prevent Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded."
   }
  ],
  "cc6.advPuppetry": [
@@ -20029,11 +19981,11 @@
  "cc8.wings": [
   {
    "b": "Body",
-   "q": "Thanks to the superior air mobility afforded by their Wings, they can initiate an Additional Evasion Roll after a Failed Roll Once per Opponent each Turn while they are Airborne. Becoming Airborne or Grounded Cost 0 AP."
+   "q": "Thanks to their Wings, they can easily switch their Elevation Level from Grounded, Floating, or Airborne. for 0 AP."
   },
   {
-   "b": "Body",
-   "q": "Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded."
+   "b": "Base",
+   "q": "Additionally, they prevent Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded."
   }
  ],
  "cc8.armless": [
@@ -20497,11 +20449,11 @@
  "cc9.slam": [
   {
    "b": "Physical",
-   "q": "Allows a Character to violently change the Position of Any Opponent Near them to Far with Any Physical Attack against their Main Body or Grapple Roll."
+   "q": "Allows a Character to violently change the Position of One Near Opponent to Far with Any Physical Attack against their Main Body or Grapple Roll."
   },
   {
    "b": "Physical",
-   "q": "Allows a Character to violently change the Position of Any Opponent Near them to Far with Any Physical Attack against their Main Body or Grapple Roll. … Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character."
+   "q": "Allows a Character to violently change the Position of One Near Opponent to Far with Any Physical Attack against their Main Body or Grapple Roll. … Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character."
   }
  ],
  "cc9.veil": [
@@ -20761,15 +20713,19 @@
  "cc9.vacuumJump": [
   {
    "b": "Physical",
-   "q": "Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair. Gives Immunity to the following:"
+   "q": "Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair. They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Reduced to 0 HP."
   },
   {
-   "b": "Physical",
-   "q": "They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Reduced to 0 HP. If Disabled while Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne or safely become Grounded."
+   "b": "Base",
+   "q": "An Airborne Character will go into Freefall if they are Grounded without a means to Safely Land or were made Airborne without the means to sustain that Elevation."
   },
   {
-   "b": "Physical",
-   "q": "They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Reduced to 0 HP. If Disabled while Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne or safely become Grounded. … Can be used to freely Change Position while Threatened or Surrounded."
+   "b": "Base",
+   "q": "Characters incapable of remaining Airborne will go into Freefall and become Grounded on their Following Turn. Upon being Grounded after a Freefall, this will cause the Character to sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and be Automatically inflicted with Knock Down."
+  },
+  {
+   "r": "Vacuum Jump! turned off by the character lands safely; Disabled while Airborne it is a Freefall.",
+   "d": "2026-12-08"
   }
  ],
  "cc9.afterimage": [
@@ -21173,11 +21129,11 @@
  "cc10.jump": [
   {
    "b": "Physical",
-   "q": "Allows a Character to move from Near to Distant and Temporarily become Near Airborne Characters during their Current Turn. Character will automatically become Far from the Airborne Character at the beginning of their Next Turn if they chose to become Near an Airborne Character and cannot remain Airborne themselves."
+   "q": "Allows a Character to move from Near to Distant and Temporarily become Airborne during their Current Turn. They will become Grounded on their Next Turn and cannot Jump again until their Following Turn."
   },
   {
    "b": "Physical",
-   "q": "As long as none of their Legs or Snake Body has been Reduced to 0 HP or Bound, they can always safely become Grounded."
+   "q": "As long as none of their Legs or Snake Body has been Reduced to 0 HP or Bound, they can always land safely when becoming Grounded."
   },
   {
    "b": "Physical",
@@ -21521,7 +21477,7 @@
  "cc11.zoom": [
   {
    "b": "Physical",
-   "q": "What tremendous speed! AP is Doubled while on the ground."
+   "q": "What tremendous speed! AP is Doubled while Grounded."
   },
   {
    "b": "Physical",
@@ -21623,7 +21579,7 @@
  "cc11.jetBoots": [
   {
    "b": "Items",
-   "q": "Makes maneuvering in the air a breeze. Grants One Additional Evasion Roll after a Failed Roll Once per Opponent each Turn while Airborne."
+   "q": "Makes maneuvering in the air a breeze. Grants One Additional Evasion Roll after a Failed Roll while Floating."
   },
   {
    "b": "Items",
@@ -22289,7 +22245,7 @@
  "cc13.shove": [
   {
    "b": "Physical",
-   "q": "Allows a Character to forcibly change the Position of Any Character Near them to Far as long as their BPD is Equal or Greater than the Character they are Shoving."
+   "q": "Allows a Character to forcibly change the Position of One Near Character to Far as long as their BPD is Equal or Greater than the Character they are Shoving."
   }
  ],
  "cc13.lnw": [
@@ -22679,7 +22635,7 @@
  "cc15.magRise": [
   {
    "b": "Items",
-   "q": "Fly by taking advantage of Earth’s magnetic field. Grants +1 AP for Position Change and Immunity to All Magnokinesis Traits while Airborne. Unaffected by EMP Ray."
+   "q": "Fly by taking advantage of Earth’s magnetic field. Grants +1 AP for Position Change and Immunity to All Magnokinesis Traits while Floating or Airborne. Unaffected by EMP Ray."
   }
  ],
  "cc15.shockRemote": [
@@ -23921,7 +23877,7 @@
  "b22.tank": [
   {
    "b": "Items",
-   "q": "Pressure Tanks come in a variety of Sizes. The Heavier the Tank, the Higher the Amount of Milk can be stored for use. Once the Tank is Full, S.P.L.U.R will Automatically Toggle Off."
+   "q": "Pressure Tanks come in a variety of Sizes. The Heavier the Tank, the Higher the Amount of Milk can be stored for use. Once the Tank is Full, S.P.L.U.R.T will Automatically Toggle Off."
   },
   {
    "b": "Items",
@@ -23967,7 +23923,7 @@
  "b25.polarityGround": [
   {
    "b": "Magic",
-   "q": "This can be used on an Airborne Character to forcibly Ground them by having them be Attracted to a Grounded Character. They will remain Grounded for as long as they are stuck to the Grounded Character."
+   "q": "Characters with a Different Elevation will be forcibly given the Elevation Level of the Character they were Attracted to."
   }
  ],
  "h26.incorporeal": [
@@ -24166,32 +24122,32 @@
  ],
  "gl26.BodyWondrousWings2920": [
   {
-   "b": "Body",
-   "q": "Immunity to the following while Airborne:"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following:"
   },
   {
-   "b": "Body",
-   "q": "- Knock Down"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Knock Down"
   },
   {
-   "b": "Body",
-   "q": "- Shinobi No Jutsu: Traps"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Shinobi No Jutsu: Traps"
   },
   {
-   "b": "Body",
-   "q": "- Rune Trap"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Rune Trap"
   },
   {
-   "b": "Body",
-   "q": "- Sticky Goop: Gooey Trap"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Sticky Goop: Gooey Trap"
   },
   {
-   "b": "Body",
-   "q": "- Devious Trap"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Devious Trap"
   },
   {
-   "b": "Body",
-   "q": "- Earthquake"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Earthquake"
   }
  ],
  "gl26.MagicSilence3114": [
@@ -24269,7 +24225,7 @@
  "gl26.PhysicalVacuumJump327": [
   {
    "b": "Physical",
-   "q": "Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair. Gives Immunity to the following:"
+   "q": "Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair."
   },
   {
    "b": "Physical",
@@ -28149,7 +28105,7 @@
  "v31.carryLimit": [
   {
    "b": "Physical",
-   "q": "Allows a Character to transport an Ally and bring them along with them whenever they change to a different Position. Most Characters can only Carry One Ally at a time. Additional Allies can be Carried depending on their Characteristics."
+   "q": "Allows a Character to transport an Ally and bring them along with them whenever they change to a Different Position and Elevation Level. Most Characters can only Carry One Ally at a time. Additional Allies can be Carried depending on their Characteristics."
   },
   {
    "b": "Physical",
@@ -28665,7 +28621,7 @@
  "s31.leadWeight": [
   {
    "b": "Magic",
-   "q": "- Lead Weight Characters cannot be Repealed or Attracted to or by other Targets, but can Repel Targets from them and Attract Targets to them."
+   "q": "- Lead Weight Characters cannot be Repelled or Attracted to or by other Targets, but can Repel Targets from them and Attract Targets to them."
   }
  ],
  "s31.fallenPerm": [
@@ -32173,7 +32129,7 @@
   },
   {
    "b": "Physical",
-   "q": "- Currently Airborne."
+   "q": "- Currently Floating or Airborne."
   },
   {
    "b": "Physical",
@@ -33707,7 +33663,7 @@
   },
   {
    "b": "Base",
-   "q": "Grounded | Feet firmly planted. All Characters are Grounded by Default and can be approached."
+   "q": "Grounded Feet firmly planted. The Default Elevation Level for All Characters. The Removal of Floating, Airborne, or Subsurface from a Character will result in them becoming Grounded."
   }
  ],
  "v45.posNear3": [
@@ -36365,7 +36321,7 @@
  "s51.helpMe": [
   {
    "b": "Magic",
-   "q": "Cannot be used on a Bound / Penetrated Opponent or if the Character’s Mouth is being Penetrated. Can only be used Once per Turn."
+   "q": "Cannot be used on a Bound / Penetrated Opponent or if the Character's Mouth is being Penetrated. Opponent must be Near."
   }
  ],
  "s51.proficiency": [
@@ -36427,13 +36383,29 @@
  "v52.wingsBreak": [
   {
    "b": "Body",
-   "q": "If their Wings are Broken or Disabled while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the other means to remain Airborne or safely become Grounded."
+   "q": "However, Wings are frail and can be easily Broken with a Single Hit from anything that can inflict Damage."
+  },
+  {
+   "b": "Base",
+   "q": "An Airborne Character will go into Freefall if they are Grounded without a means to Safely Land or were made Airborne without the means to sustain that Elevation."
+  },
+  {
+   "b": "Base",
+   "q": "Characters incapable of remaining Airborne will go into Freefall and become Grounded on their Following Turn. Upon being Grounded after a Freefall, this will cause the Character to sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and be Automatically inflicted with Knock Down."
   }
  ],
  "v52.wingsBound": [
   {
    "b": "Body",
-   "q": "If their Wings are Broken or Disabled while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the other means to remain Airborne or safely become Grounded."
+   "q": "Both Grapple Rolls and Restraint Pacification Equipment can be used directly on their Wings to Disable them."
+  },
+  {
+   "b": "Base",
+   "q": "An Airborne Character will go into Freefall if they are Grounded without a means to Safely Land or were made Airborne without the means to sustain that Elevation."
+  },
+  {
+   "b": "Base",
+   "q": "Characters incapable of remaining Airborne will go into Freefall and become Grounded on their Following Turn. Upon being Grounded after a Freefall, this will cause the Character to sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and be Automatically inflicted with Knock Down."
   }
  ],
  "v52.beastTongue": [
@@ -36709,21 +36681,21 @@
  "v52.toss": [
   {
    "b": "Physical",
-   "q": "Allows a Character to move Any Character Near them by throwing them to a Different Position."
+   "q": "Allows a Character to move One Near Character by throwing them to a Different Position."
   },
   {
    "b": "Physical",
-   "q": "Allows a Character to move Any Character Near them by throwing them to a Different Position. … Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character."
+   "q": "Allows a Character to move One Near Character by throwing them to a Different Position. … Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character."
   }
  ],
  "v52.drag": [
   {
    "b": "Physical",
-   "q": "Allows a Character to violently change the Position of Any Opponent they have Bound or is Binding them by forcibly taking them with them and scraping their bodies against the ground whenever they Change Position. Their New Position will be the same as Character Dragging them about. This can be done as long as the Character hasn’t had their Evasion Disabled and the BPD of the Opponent is Equal or Lower then theirs."
+   "q": "Allows a Character to forcibly change the Position and Elevation Level of Any Opponent they have Bound or is Binding them whenever as long as their BPD is Equal or Greater than the Opponent they are Dragging and their Evasion hasn't been Disabled."
   },
   {
    "b": "Physical",
-   "q": "Opponents will take 10 Physical Direct Damage to their Main Body each time they change Positions while Grounded."
+   "q": "Physically Dragging a Grounded Opponent to a Different Grounded Position will inflict 10 Physical Direct Damage to All Body Parts of the Opponent each time they Change Positions."
   }
  ],
  "v52.stealthTarget": [
@@ -37667,11 +37639,7 @@
  "s53.levitation": [
   {
    "b": "Magic",
-   "q": "Can have its effects overridden by Flight. This will not Cancel the Spell."
-  },
-  {
-   "b": "Magic",
-   "q": "Casting Flight on anybody or anything under the influence of Levitation will override its effects, but not Cancel the Spell itself."
+   "q": "If a Character is under the influence of both Levitation and Flight, they will be capable of switching back and forth from Floating to Airborne for 0 AP."
   }
  ],
  "v54.lostCrowdMove": [
@@ -37825,7 +37793,7 @@
  "v54.legless": [
   {
    "b": "Body",
-   "q": "They lack any Lower Limbs and Feet. This makes performing Certain Actions that would typically involve the use of Legs much harder unless they are under the influence of Levitation or Airborne."
+   "q": "They lack any Lower Limbs and Feet. This makes performing Certain Actions that would typically involve the use of Legs much harder unless they are under the influence of anything that changes their Elevation Level to Subsurface, Floating, or Airborne."
   }
  ],
  "v54.headless": [
@@ -38567,67 +38535,79 @@
  "pb5.gravityWell": [
   {
    "b": "Magic",
-   "q": "The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Ground them. The following will be Disabled: … - Wondrous Wings"
+   "q": "The gravitational distortion is strong enough to drag down All Floating and Airborne Characters. This will Forcibly change their Elevation Level to Grounded. The following will be Disabled: … - Wondrous Wings"
   },
   {
    "b": "Magic",
-   "q": "The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Ground them. The following will be Disabled: … - Artificial Lift"
+   "q": "The gravitational distortion is strong enough to drag down All Floating and Airborne Characters. This will Forcibly change their Elevation Level to Grounded. The following will be Disabled: … - Artificial Lift"
   },
   {
    "b": "Magic",
-   "q": "The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Ground them. The following will be Disabled: … - Flight"
+   "q": "The gravitational distortion is strong enough to drag down All Floating and Airborne Characters. This will Forcibly change their Elevation Level to Grounded. The following will be Disabled: … - Flight"
   },
   {
    "b": "Magic",
-   "q": "The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Ground them. The following will be Disabled: … - Jump!"
+   "q": "The gravitational distortion is strong enough to drag down All Floating and Airborne Characters. This will Forcibly change their Elevation Level to Grounded. The following will be Disabled: … - Jump!"
   },
   {
    "b": "Magic",
-   "q": "The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Ground them. The following will be Disabled: … - Vacuum Jump!"
+   "q": "The gravitational distortion is strong enough to drag down All Floating and Airborne Characters. This will Forcibly change their Elevation Level to Grounded. The following will be Disabled: … - Vacuum Jump!"
+  },
+  {
+   "b": "Magic",
+   "q": "The gravitational distortion is strong enough to drag down All Floating and Airborne Characters. This will Forcibly change their Elevation Level to Grounded. The following will be Disabled: … - Levitation"
   }
  ],
  "pb5.overwhelming": [
   {
    "b": "Magic",
-   "q": "Most means of upward momentum will be Disabled. This includes the following: … - Wondrous Wings"
+   "q": "All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum will be Disabled. This includes the following: … - Wondrous Wings"
   },
   {
    "b": "Magic",
-   "q": "Most means of upward momentum will be Disabled. This includes the following: … - Artificial Lift"
+   "q": "All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum will be Disabled. This includes the following: … - Artificial Lift"
   },
   {
    "b": "Magic",
-   "q": "Most means of upward momentum will be Disabled. This includes the following: … - Flight"
+   "q": "All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum will be Disabled. This includes the following: … - Flight"
   },
   {
    "b": "Magic",
-   "q": "Most means of upward momentum will be Disabled. This includes the following: … - Jump!"
+   "q": "All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum will be Disabled. This includes the following: … - Jump!"
   },
   {
    "b": "Magic",
-   "q": "Most means of upward momentum will be Disabled. This includes the following: … - Vacuum Jump!"
+   "q": "All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum will be Disabled. This includes the following: … - Vacuum Jump!"
+  },
+  {
+   "b": "Magic",
+   "q": "All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum will be Disabled. This includes the following: … - Levitation"
   }
  ],
  "pb5.immoveable": [
   {
    "b": "Magic",
-   "q": "This includes most means of upward momentum such as: … - Wondrous Wings"
+   "q": "All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum is Disabled such as: … - Wondrous Wings"
   },
   {
    "b": "Magic",
-   "q": "This includes most means of upward momentum such as: … - Artificial Lift"
+   "q": "All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum is Disabled such as: … - Artificial Lift"
   },
   {
    "b": "Magic",
-   "q": "This includes most means of upward momentum such as: … - Flight"
+   "q": "All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum is Disabled such as: … - Flight"
   },
   {
    "b": "Magic",
-   "q": "This includes most means of upward momentum such as: … - Jump!"
+   "q": "All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum is Disabled such as: … - Jump!"
   },
   {
    "b": "Magic",
-   "q": "This includes most means of upward momentum such as: … - Vacuum Jump!"
+   "q": "All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum is Disabled such as: … - Vacuum Jump!"
+  },
+  {
+   "b": "Magic",
+   "q": "All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum is Disabled such as: … - Levitation"
   }
  ],
  "pb5.ofOverride": [
@@ -38639,13 +38619,21 @@
  "pb5.flightBack": [
   {
    "b": "Magic",
-   "q": "Airborne Opponents drawn to them will be forcibly Grounded. As long as they are capable of becoming Airborne once more, they will only remain Grounded for 1 Turn."
+   "q": "Characters with a Different Elevation can be Pulled Near the Caster and forcibly given the Elevation Level of the Caster."
+  },
+  {
+   "b": "Magic",
+   "q": "The Character can become Grounded for 1 AP, but this will Cancel Flight."
+  },
+  {
+   "r": "A forced Elevation change only makes the movement; it doesn't lock them at that Elevation.",
+   "d": "2026-12-08"
   }
  ],
  "pb5.pull": [
   {
    "b": "Magic",
-   "q": "Using an invisible force, a Character can remotely change the Position of either a Single Character or Multiple Characters within a Group. Airborne Characters can be Pulled Near the Caster and forcibly Grounded."
+   "q": "Using an invisible force, a Character can remotely change the Position of either a Single Character or Multiple Characters within a Group. Characters with a Different Elevation can be Pulled Near the Caster and forcibly given the Elevation Level of the Caster. The opposite can be accomplished as well."
   }
  ],
  "pb5.pullGroup": [
@@ -38657,23 +38645,27 @@
  "pb5.honeyed": [
   {
    "b": "Magic",
-   "q": "Airborne Opponents drawn to them will be forcibly Grounded. As long as they are capable of becoming Airborne once more, they will only remain Grounded for 1 Turn."
+   "q": "Characters with a Different Elevation then their Opponent can still be compelled Near them and forcibly given the Elevation Level they have as long as the Opponent is capable of becoming Near."
   },
   {
    "b": "Magic",
-   "q": "Cannot be used on a Character incapable of Changing Position or if the user’s Mouth is being Penetrated. Can only be used Once per Turn."
+   "q": "Cannot be used on a Character incapable of Changing Position."
   }
  ],
  "pb5.follow": [
   {
    "b": "Physical",
-   "q": "Cannot be Activated if the Character they are trying to Follow moves with the use of a Teleportation or Exchange. They can Follow an Airborne Character as long as they also possess the means to become Airborne themselves."
+   "q": "Cannot be Activated if the Character they are trying to Follow changes to an Elevation Level they are incapable of reaching, Change Position by Teleportation, or Switch Positions with Exchange."
   }
  ],
  "pb5.exchangeFall": [
   {
    "b": "Magic",
-   "q": "Can freely Change Position while Threatened or Surrounded. If a Character is made Airborne, they will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically be inflicted Knock Down if they lack the means to remain Airborne or safely become Grounded."
+   "q": "If a Character is made Airborne without a means to remain Airborne, they will Fall after 1 Turn and become Forcibly Grounded."
+  },
+  {
+   "b": "Base",
+   "q": "Characters incapable of remaining Airborne will go into Freefall and become Grounded on their Following Turn. Upon being Grounded after a Freefall, this will cause the Character to sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and be Automatically inflicted with Knock Down."
   }
  ],
  "pb5.headCollar": [
@@ -40659,7 +40651,7 @@
   },
   {
    "b": "Magic",
-   "q": "Can inflict Any One Special Status Effect of Choice on Opponents if they Roll within the Top Twenty Percent of their Dice Size."
+   "q": "Can inflict Any One Special Status Effect of Choice on Opponents."
   },
   {
    "b": "Items",
@@ -40777,55 +40769,59 @@
  "pbAir.vacuum": [
   {
    "b": "Physical",
-   "q": "Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair. Gives Immunity to the following:"
+   "q": "Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair."
   }
  ],
  "pbAir.liftUse": [
   {
    "b": "Items",
-   "q": "The power of Flight, now made portable. 1 AP to become Airborne or Grounded."
+   "q": "The power of Flight, now made portable. 1 AP to change Elevation Level to Grounded, Floating, or Airborne."
   },
   {
-   "b": "Items",
-   "q": "The power of Flight, now made portable. 1 AP to become Airborne or Grounded. … Immunity to the following while Airborne:"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Knock Down"
   },
   {
-   "b": "Items",
-   "q": "Immunity to the following while Airborne: … - Knock Down"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - PRISON"
   },
   {
-   "b": "Items",
-   "q": "- Knock Down … - PRISON"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Shinobi No Jutsu: Traps"
   },
   {
-   "b": "Items",
-   "q": "- PRISON … - Shinobi No Jutsu: Traps"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Rune Trap"
   },
   {
-   "b": "Items",
-   "q": "- Knock Down … - Rune Trap"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Sticky Goop: Gooey Trap"
   },
   {
-   "b": "Items",
-   "q": "- Knock Down … - Sticky Goop: Gooey Trap"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Devious Trap"
   },
   {
-   "b": "Items",
-   "q": "- Shinobi No Jutsu: Traps … - Devious Trap"
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Earthquake"
   },
   {
-   "b": "Items",
-   "q": "- Shinobi No Jutsu: Traps … - Earthquake"
-  },
-  {
-   "b": "Items",
-   "q": "Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded."
+   "b": "Base",
+   "q": "Additionally, they prevent Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded."
   }
  ],
  "pbAir.liftFall": [
   {
-   "b": "Items",
-   "q": "If their Item is Destroyed or Disabled by an Opponent while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne or safely become Grounded."
+   "b": "Base",
+   "q": "An Airborne Character will go into Freefall if they are Grounded without a means to Safely Land or were made Airborne without the means to sustain that Elevation."
+  },
+  {
+   "b": "Base",
+   "q": "Characters incapable of remaining Airborne will go into Freefall and become Grounded on their Following Turn. Upon being Grounded after a Freefall, this will cause the Character to sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and be Automatically inflicted with Knock Down."
+  },
+  {
+   "r": "Artificial Lift turned off by its wearer lands safely; Destroyed or Disabled while Airborne it is a Freefall.",
+   "d": "2026-12-08"
   }
  ],
  "pbAir.liftOne": [
@@ -40841,7 +40837,7 @@
  "pbAir.approach": [
   {
    "b": "Base",
-   "q": "Airborne | Take to the air. Unless they approach, it is not possible for Any Character to get Near them under normal means."
+   "q": "While Characters of Different Elevations can occupy the Same Group, depending on their Elevation Level, they will be incapable of Targeting each other with Near-Ranged Actions."
   }
  ],
  "pbAir.fling": [
@@ -40872,6 +40868,210 @@
   {
    "b": "Items",
    "q": "There is something special about their Item. Whether it be due to advanced tech or mystical magic, these Items are capable of bestowing the Character who wields them power. An Enhanced Item can be made during Character Creation, granting the Item One Magic or Physical Trait of their choosing. The Item must be Equipped to use the Extra Trait."
+  }
+ ],
+ "elev.levels": [
+  {
+   "b": "Base",
+   "q": "Where a Character is vertically can influence what Position they can take in relation to Another Character. There are Four Elevation Levels: Airborne, Floating, Grounded, and Subsurface."
+  },
+  {
+   "b": "Base",
+   "q": "Grounded Feet firmly planted. The Default Elevation Level for All Characters. The Removal of Floating, Airborne, or Subsurface from a Character will result in them becoming Grounded."
+  }
+ ],
+ "elev.table": [
+  {
+   "b": "Base",
+   "q": "Near-Ranged Interaction | Airborne | Floating | Grounded | Subsurface … Airborne | Yes | Yes | No | No"
+  },
+  {
+   "b": "Base",
+   "q": "Near-Ranged Interaction | Airborne | Floating | Grounded | Subsurface … Floating | Yes | Yes | Yes | No"
+  },
+  {
+   "b": "Base",
+   "q": "Near-Ranged Interaction | Airborne | Floating | Grounded | Subsurface … Grounded | No | Yes | Yes | Yes"
+  },
+  {
+   "b": "Base",
+   "q": "Near-Ranged Interaction | Airborne | Floating | Grounded | Subsurface … Subsurface | No | No | Yes | Yes"
+  }
+ ],
+ "elev.nearBlock": [
+  {
+   "b": "Base",
+   "q": "While Characters of Different Elevations can occupy the Same Group, depending on their Elevation Level, they will be incapable of Targeting each other with Near-Ranged Actions."
+  },
+  {
+   "r": "Near-Ranged Actions are anything melee and anything that needs Near; an Attack, Lewd, Grapple or Penetration that a Trait or Item lets work at Range isn't one. Group-wide effects, Threatened / Surrounded and AOE work on all characters in the Group regardless of Elevation.",
+   "d": "2026-12-08"
+  }
+ ],
+ "elev.immune": [
+  {
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Knock Down"
+  },
+  {
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - PRISON"
+  },
+  {
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Shinobi No Jutsu: Traps"
+  },
+  {
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Rune Trap"
+  },
+  {
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Sticky Goop: Gooey Trap"
+  },
+  {
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Devious Trap"
+  },
+  {
+   "b": "Base",
+   "q": "Floating & Airborne Riding the current. Both bestows Immunity to the following: … - Earthquake"
+  },
+  {
+   "b": "Base",
+   "q": "Subsurface Below underfoot. The Character is considered Hidden and incapable of Targeting Anyone or Anything besides Themselves or their Items. Both bestows Immunity to the following: … - Knock Down"
+  },
+  {
+   "b": "Base",
+   "q": "Subsurface Below underfoot. The Character is considered Hidden and incapable of Targeting Anyone or Anything besides Themselves or their Items. Both bestows Immunity to the following: … - PRISON"
+  },
+  {
+   "b": "Base",
+   "q": "Subsurface Below underfoot. The Character is considered Hidden and incapable of Targeting Anyone or Anything besides Themselves or their Items. Both bestows Immunity to the following: … - Shinobi No Jutsu: Traps"
+  },
+  {
+   "b": "Base",
+   "q": "Subsurface Below underfoot. The Character is considered Hidden and incapable of Targeting Anyone or Anything besides Themselves or their Items. Both bestows Immunity to the following: … - Rune Trap"
+  },
+  {
+   "b": "Base",
+   "q": "Subsurface Below underfoot. The Character is considered Hidden and incapable of Targeting Anyone or Anything besides Themselves or their Items. Both bestows Immunity to the following: … - Sticky Goop: Gooey Trap"
+  },
+  {
+   "b": "Base",
+   "q": "Subsurface Below underfoot. The Character is considered Hidden and incapable of Targeting Anyone or Anything besides Themselves or their Items. Both bestows Immunity to the following: … - Devious Trap"
+  }
+ ],
+ "elev.restraint": [
+  {
+   "b": "Base",
+   "q": "Additionally, they prevent Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded."
+  }
+ ],
+ "elev.extraEva": [
+  {
+   "b": "Base",
+   "q": "Airborne Only High above all. Characters gain the ability to make One Additional Evasion Roll after a Failed Roll."
+  },
+  {
+   "r": "The Airborne extra Evasion Roll: once per Failed Roll, with no limit per Turn; it stacks with Draconic Wings.",
+   "d": "2026-12-08"
+  }
+ ],
+ "elev.freefall": [
+  {
+   "b": "Base",
+   "q": "An Airborne Character will go into Freefall if they are Grounded without a means to Safely Land or were made Airborne without the means to sustain that Elevation."
+  },
+  {
+   "b": "Base",
+   "q": "Characters incapable of remaining Airborne will go into Freefall and become Grounded on their Following Turn. Upon being Grounded after a Freefall, this will cause the Character to sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and be Automatically inflicted with Knock Down."
+  },
+  {
+   "r": "Freefall resolves at the start of the character's next Turn.",
+   "d": "2026-12-08"
+  }
+ ],
+ "elev.safeLand": [
+  {
+   "b": "Physical",
+   "q": "As long as none of their Legs or Snake Body has been Reduced to 0 HP or Bound, they can always land safely when becoming Grounded."
+  },
+  {
+   "b": "Magic",
+   "q": "The gravitational distortion is strong enough to drag down All Floating and Airborne Characters. This will Forcibly change their Elevation Level to Grounded."
+  },
+  {
+   "r": "Forced groundings (Gravity Well, Overwhelming Force, Immoveable) cause no Freefall damage.",
+   "d": "2026-12-08"
+  }
+ ],
+ "elev.teleport": [
+  {
+   "b": "Magic",
+   "q": "Vertical Distance A Character can have their Elevation Level changed to Grounded or Airborne. Characters will become Airborne for 1 Turn before going into Freefall unless they have the means to remain Airborne."
+  },
+  {
+   "r": "Teleportation up: 1 Turn Airborne, then a further Turn in Freefall before landing.",
+   "d": "2026-12-08"
+  }
+ ],
+ "elev.levFlight": [
+  {
+   "b": "Magic",
+   "q": "If a Character is under the influence of both Levitation and Flight, they will be capable of switching back and forth from Floating to Airborne for 0 AP."
+  },
+  {
+   "b": "Magic",
+   "q": "The Character can become Grounded for 1 AP, but this will Cancel Flight."
+  }
+ ],
+ "elev.subHidden": [
+  {
+   "b": "Base",
+   "q": "Subsurface Below underfoot. The Character is considered Hidden and incapable of Targeting Anyone or Anything besides Themselves or their Items. Both bestows Immunity to the following:"
+  },
+  {
+   "r": "Grounded characters can only reach Subsurface characters after they Surface, unless they have a Trait or Characteristic that lets them Target Hidden opponents.",
+   "d": "2026-12-08"
+  }
+ ],
+ "elev.surface": [
+  {
+   "b": "Base",
+   "q": "Since they are not too deep underground, they can Surface for 1 AP if they wish to Target Characters and Items outside their Inventory. This will Remove Hidden from them until they Submerge back completely underground for 1 AP. The Character must wait at least 1 Turn after they Surface to be able to Submerge."
+  }
+ ],
+ "elev.earth": [
+  {
+   "b": "Base",
+   "q": "While they cannot be Directly Targeted while Submerged, it is possible for an Opponent to Destroy enough of the Earth to forcibly Surface and inflict Damage on All Body Parts. This does require a tremendous amount of force to accomplish. It can be done with a Minimal of 360 Physical or Magical Direct Damage to the Earth itself. If the Damage is Equal or Greater than 720, they will be forcibly Grounded instead."
+  },
+  {
+   "r": "Damage to the Earth adds up; the body parts take the damage of the hit that brings them out; AOE doesn't hit the Earth by default.",
+   "d": "2026-12-08"
+  }
+ ],
+ "elev.topHalf": [
+  {
+   "b": "Base",
+   "q": "Even after they have Surfaced, only the Top Half of the Character can be Targeted. This includes: Head Shoulders Right Upper Arm Right Lower Arm Left Upper Arm Left Lower Arm Chest Wings Horns Tentecles"
+  },
+  {
+   "r": "Surfaced: the Legs, Stomach, genitals, Ass and Tails can't be Targeted; everything else can.",
+   "d": "2026-12-08"
+  }
+ ],
+ "elev.env": [
+  {
+   "b": "Base",
+   "q": "Depending on the Current Environment the Roleplay is taking place in, Certain Elevation Levels might be Unavailable or assigned to a Character by the GM due to the Special Circumstances of their Environment. A Character can even be given the ability to Temporarily Change their Elevation Level for 1 AP, even if they do not possess the ability to do so themselves, by the GM if the Special Circumstances of their Environment allow it."
+  }
+ ],
+ "toss.bpd": [
+  {
+   "b": "Physical",
+   "q": "Toss! Active | Cost: 1 AP | Neutral Action | Requires Shove! & 30 Or Greater BPD"
   }
  ]
 }

@@ -1148,7 +1148,7 @@ REG("White Projectile", {
           name: "White Projectile (Wings)",
           src: p.from,
           turns: 3,
-          note: "Wings glued: no extra Wing Evasion Roll, anyone can become Near (Cleanse / Purify remove it)"
+          note: "Wings glued: no Airborne extra Evasion Roll, and Near-Ranged Actions reach them whatever the Elevation (Cleanse / Purify remove it)"
         });
         out.push("Wings glued for 3 turns");
       }
@@ -1156,28 +1156,12 @@ REG("White Projectile", {
     }
   }
 });
-// Wondrous Wings: while Airborne and the Wings aren't broken (its toggle or 0 HP): a second Evasion Roll after a failed one,
-// once per opponent each turn, and immunity to ground effects
-const wingsUp = st => {
-  const o = recOf(st, "Wondrous Wings");
-  // the Wings are disabled once they take any damage (Non-Human Parts: "Consequence From Taking Any Damage", Doc of 2026-11-21)
-  const wHP = st.hp && st.hp.Wings,
-    wMax = (st.hpMax && st.hpMax.Wings) ?? 1;
-  return !!o && !grounded(st) && !(o.c || {})["Wings broken (−20 EVA)"] && !(wHP != null && wHP < wMax);
-};
-const wingEva = p => {
-  const m = (ST.cur.wingEva = ST.cur.wingEva || {});
-  m[p.fromId] = ST.cur.turn;
-};
+// Wondrous Wings (Doc of 2026-12-07): switch between Grounded, Floating and Airborne for 0 AP (the Elevation buttons, any number of
+// times a Turn: ruling 2026-12-08), and Land Safely (reg/elevation.js wingsWork / elevWays / safeLand). The Elevation Levels give the
+// Immunities, the Restraint rule, free movement and the Airborne extra Evasion Roll. A single damaging hit breaks them (−20 Evasion for
+// the Battle); a Grapple or Restraint on them Disables them; either while up: no means left, Freefall (the Elevation sync)
 REG("Wondrous Wings", {
   order: 30,
-  // Restraints don't disable Evasion or movement while the Wings work
-  rules: { restraintFree: st => wingsUp(st), freeMove: 1 },
-  // still up while the Wings work (another way out of a fall)
-  staysAirborne(st, o, src) {
-    return src !== "Wondrous Wings" && wingsUp(st);
-  },
-  // a single damaging hit breaks the Wings (−20 Evasion for the battle); Bound (Grapple / Restraint) disables them; either while Airborne: a fall
   damaged(st, o, r, p, part) {
     if (part !== "Wings" || !(r.d > 0)) return r;
     (o.c = o.c || {})["Wings broken (−20 EVA)"] = true;
@@ -1188,45 +1172,5 @@ REG("Wondrous Wings", {
     }
     return r;
   },
-  sync(st, o) {
-    if (st.bound.Wings && !grounded(st) && !st.cur.wingFell) {
-      st.cur.wingFell = 1;
-      const f = fallDown(st, "Wondrous Wings");
-      if (f) st.log.unshift({ title: "Wondrous Wings", body: "Wings Bound: " + f, turn: st.cur.turn, t: Date.now() });
-    }
-    if (!st.bound.Wings) delete st.cur.wingFell;
-  },
-  boostRules: { secondEvasion: 1 },
-  immuneTest(st, o, n, b) {
-    return (
-      wingsUp(st) &&
-      [
-        "Knock Down",
-        "Shinobi No Jutsu",
-        "Rune Trap",
-        "Sticky Goop",
-        "Devious Trap",
-        "Earthquake",
-        "P.R.I.S.O.N"
-      ].includes(b)
-    );
-  },
-  trapImmune(st) {
-    return wingsUp(st);
-  },
-  reaction: {
-    dodge: 1,
-    has: () => wingsUp(ST),
-    when: p =>
-      (p.tried || []).some(x => /^Evasion/.test(x)) &&
-      !(p.tried || []).some(x => /^Wondrous Wings/.test(x)) &&
-      (ST.cur.wingEva || {})[p.fromId] !== ST.cur.turn,
-    roll: "EVA",
-    label: "Second Evasion (Wondrous Wings)",
-    win: p => {
-      wingEva(p);
-      return "evaded on the second try";
-    },
-    loseFx: wingEva
-  }
+  boostRules: { secondEvasion: 1 }
 });

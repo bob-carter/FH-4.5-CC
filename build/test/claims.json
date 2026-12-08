@@ -1,10 +1,6 @@
 {
  "//": "The claims ledger (build/test/claims.js explains the format). areas: a whole chapter or section; claims: one paragraph, table row or bullet, by key. \"checked\" is never written: it comes from rule-sources.json.",
  "areas": {
-  "Base|Change Log (10/13/2026)": {
-   "s": "skip",
-   "why": "the change log and the book's contents list"
-  },
   "Base|Game Premise": {
    "s": "flavour",
    "why": "the game's premise and setting"
@@ -24,6 +20,10 @@
   "Base|Enemy Build Guide (Very Outdated)": {
    "s": "skip",
    "why": "the outdated Enemy build guide and its sample sheets"
+  },
+  "Base|Change Log (12/05/2026)": {
+   "s": "skip",
+   "why": "the change log and the book's contents list"
   }
  },
  "claims": {
@@ -249,10 +249,6 @@
    "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
   },
   "Base|Key Terms|Opponent | Any Character antagonistic with another Character.": {
-   "s": "built",
-   "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
-  },
-  "Base|Key Terms|Grounded | Feet firmly planted. All Characters are Grounded by Default and can be approached.": {
    "s": "built",
    "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
   },
@@ -963,18 +959,6 @@
   "Base|Body Part Interaction|Ears | Lewd | Curse": {
    "s": "built",
    "where": "non-human body parts as targets (engine.js parts from Characteristics)"
-  },
-  "Base|Condensing AP For Roleplay|It can be difficult to write a satisfying narrative with a Character who possesses an excess of AP t": {
-   "s": "flavour",
-   "why": "roleplay advice: condensing AP in the writing"
-  },
-  "Base|Condensing AP For Roleplay|Ex:": {
-   "s": "flavour",
-   "why": "roleplay advice: condensing AP in the writing"
-  },
-  "Base|Condensing AP For Roleplay|Character A has 6 AP. They are written within the roleplay to perform One Attack on Character B. Alt": {
-   "s": "flavour",
-   "why": "roleplay advice: condensing AP in the writing"
   },
   "Base|Style Points (SP) & Clothing Durability (CD)|All Clothing measures their capability to withstand Damage as Clothing Durability (CD). This type of": {
    "s": "text",
@@ -2409,10 +2393,6 @@
    "s": "built",
    "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
   },
-  "Base|Lactation|- S.P.L.U.R": {
-   "s": "gap",
-   "why": "Lactation: S.P.L.U.R has no record: no Milk applications or gathering (claim check v45)"
-  },
   "Base|Lactation|- Lactokinesis Spells": {
    "s": "built",
    "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
@@ -2424,10 +2404,6 @@
   "Base|Lactation|- Thermos": {
    "s": "gap",
    "why": "Lactation: the Thermos has no record: it doesn't gather Milk (claim check v45)"
-  },
-  "Base|Lactation|- S.P.L.U.R #2": {
-   "s": "gap",
-   "why": "Lactation: S.P.L.U.R has no record: no Milk applications or gathering (claim check v45)"
   },
   "Base|Lactation|- Dribble #2": {
    "s": "built",
@@ -3489,182 +3465,6 @@
    "s": "built",
    "where": "the Special Status Effects on a bottom-20 % failed Reactionary Roll (hooks.js specialChance, engine.js STATUS)"
   },
-  "Base|Relative Character Position|The Position of Characters is an important factor in battle. There are Three Distinct Positions Char": {
-   "s": "text",
-   "why": "no mechanic to test (claim check v49)"
-  },
-  "Base|Near|No Spell or Physical Offensive Penalty.": {
-   "s": "built",
-   "where": "Near / Far / Distant and their penalties (positions.js)"
-  },
-  "Base|Far|No Spell Offensive Penalty | Physical Disabled.": {
-   "s": "built",
-   "where": "Near / Far / Distant and their penalties (positions.js)"
-  },
-  "Base|Distant|-10 Spell Offensive Penalty | Physical Disabled.": {
-   "s": "built",
-   "where": "Near / Far / Distant and their penalties (positions.js)"
-  },
-  "Base|Distant|Below is the general format for how Position is displayed:": {
-   "s": "text",
-   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
-  },
-  "Base|Distant|- Character / Group": {
-   "s": "text",
-   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
-  },
-  "Base|Distant|- Members (Group Only)": {
-   "s": "text",
-   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
-  },
-  "Base|Distant|- Character A": {
-   "s": "text",
-   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
-  },
-  "Base|Distant|- Character B": {
-   "s": "text",
-   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
-  },
-  "Base|Distant|- Distant": {
-   "s": "text",
-   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
-  },
-  "Base|Distant|- Character / Group #2": {
-   "s": "text",
-   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
-  },
-  "Base|Distant|- Far": {
-   "s": "text",
-   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
-  },
-  "Base|Distant|- Character / Group #3": {
-   "s": "text",
-   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
-  },
-  "Base|Distant|All Characters, regardless of their Role, are considered part of a Group if they are Near each other": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|Ex:": {
-   "s": "flavour",
-   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
-  },
-  "Base|Distant|1. There are One Heroine and Two Enemies. Heroine A is Alone and Far from Enemy A. Enemy A and B are": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Group 1": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Members": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Enemy A": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Enemy B": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Far #2": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Heroine A": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Heroine A #2": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Far #3": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Group 1 #2": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|2. There are Two Heroines, One Enemy, and One Villain. Heroine A is Near Heroine B and Far from Enem": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Group 1 #3": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Members #2": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Enemy A #2": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Villain A": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Far #4": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Group 2": {
-   "s": "flavour",
-   "why": "worked example of how Positions are shown"
-  },
-  "Base|Distant|- Group 2 #2": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Members #3": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Heroine A #3": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Heroine B": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Far #5": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|- Group 1 #4": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
-  },
-  "Base|Distant|Changing Positions during battle is possible. This can be initiated by the Character for 1 AP, allow": {
-   "s": "built",
-   "where": "changing Position: 1 AP Near ↔ Far, 2 AP Near → Distant, joining a group (positions.js)"
-  },
-  "Base|Distant|After the change takes place, the Positions of All Characters involved in the change are updated by ": {
-   "s": "built",
-   "where": "changing Position: 1 AP Near ↔ Far, 2 AP Near → Distant, joining a group (positions.js)"
-  },
-  "Base|Distant|Near to Far / Distant to Far | 1 AP": {
-   "s": "built",
-   "where": "changing Position: 1 AP Near ↔ Far, 2 AP Near → Distant, joining a group (positions.js)"
-  },
-  "Base|Distant|All Near Characters become Far.": {
-   "s": "built",
-   "where": "changing Position: 1 AP Near ↔ Far, 2 AP Near → Distant, joining a group (positions.js)"
-  },
-  "Base|Distant|Near to Distant | 2 AP Within The Same Turn": {
-   "s": "built",
-   "where": "changing Position: 1 AP Near ↔ Far, 2 AP Near → Distant, joining a group (positions.js)"
-  },
-  "Base|Distant|- All Near Characters become Distant.": {
-   "s": "built",
-   "where": "changing Position: 1 AP Near ↔ Far, 2 AP Near → Distant, joining a group (positions.js)"
-  },
   "Base|Any Position to Near|- Characters become part of a Group and inherit the Same Positions as the Character or Group they ar": {
    "s": "built",
    "where": "changing Position: 1 AP Near ↔ Far, 2 AP Near → Distant, joining a group (positions.js)"
@@ -3812,10 +3612,6 @@
   "Base|Any Position to Near|- Group 1 #4": {
    "s": "built",
    "where": "changing Position: 1 AP Near ↔ Far, 2 AP Near → Distant, joining a group (positions.js)"
-  },
-  "Base|Position Changing & Group Dynamics|There are a number of key differences involved for Changing Positions and Group Dynamics depending o": {
-   "s": "text",
-   "why": "no mechanic to test (claim check v49)"
   },
   "Base|Movement|Characters can freely Change Positions unless hindered by Certain Traits.": {
    "s": "built",
@@ -11575,10 +11371,6 @@
    "s": "text",
    "why": "Audio Recorder: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
-  "Items|Audio Recorder|Be careful not to Record a High-Pitched Shriek. Doing so will break the Recorder and reduce its HP t": {
-   "s": "text",
-   "why": "Audio Recorder: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
   "Items|Professional Camera|Active | Weight: Heavy | Held | OD: 5/5 | Cost: 2 AP": {
    "s": "built",
    "where": "Professional Camera: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -11619,121 +11411,9 @@
    "s": "text",
    "why": "Cellphone: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
-  "Items|Umbrella|Passive | Weight: Light | Held | OD: 5/5": {
-   "s": "built",
-   "where": "Umbrella: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
   "Items|Umbrella|Float away on the breeze. For Feather Weight Characters, they can remain Airborne as long as they ha": {
    "s": "built",
    "where": "entry Umbrella: staysAirborne after Flight / Vacuum Jump! (Feather Weight)"
-  },
-  "Items|Umbrella|Flight | Zero Mana needed upon the following Turns. Can last a Max of 3 Turns before falling back to": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Umbrella|Teleportation | Can last a Max of 3 Turns before falling back to the ground.": {
-   "s": "gap",
-   "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; Teleportation / Toss! / Jump! and the 0 AP / 0 Mana upkeep aren't wired"
-  },
-  "Items|Umbrella|Toss! | Can last a Max of 2 Turns before falling back to the ground.": {
-   "s": "gap",
-   "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; Teleportation / Toss! / Jump! and the 0 AP / 0 Mana upkeep aren't wired"
-  },
-  "Items|Umbrella|Jump! | Can last a Max of 2 Turns before falling back to the ground.": {
-   "s": "gap",
-   "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; Teleportation / Toss! / Jump! and the 0 AP / 0 Mana upkeep aren't wired"
-  },
-  "Items|Umbrella|Vacuum Jump! | 0 AP to remain Airborne. Can last a Max of 3 Turns before falling back to the ground ": {
-   "s": "gap",
-   "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; Teleportation / Toss! / Jump! and the 0 AP / 0 Mana upkeep aren't wired"
-  },
-  "Items|Umbrella|While Airborne, unless they approach, it is not possible to get Near them under normal means. The fo": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Wondrous Wings | Character will automatically become Far from everyone at the beginning of their Tur": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Artificial Lift | Character will automatically become Far from everyone at the beginning of their Tu": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Flight | Character will automatically become Far from everyone at the beginning of their Turn once F": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Fling | Must use Pull.": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Gravity Well | Disables Additional Evasion Roll.": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Honeyed Words | Disables Additional Evasion Roll.": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Overwhelming Force | Disables Additional Evasion Roll.": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Immoveable | Disables Evasion.": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Jump! | Character will automatically become Far from everyone at the beginning of their Next Turn.": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Vacuum Jump! | Character will automatically become Far from everyone at the beginning of their Turn ": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Polarity Charge | Must have them be Attracted.": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Push & Pull | Must use Pull.": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Teleportation (Used On Self) | Character will automatically become Far from everyone at the beginnin": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Teleportation (Used On Midair Character) | Must be used directly on Character.": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|Gives Immunity to the following while Airborne:": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|- Rune Trap": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|- Sticky Goop: Gooey Trap": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|- Devious Trap": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|- Caltrops": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|- Earthquake": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
-  "Items|Umbrella|If their Umbrella is Destroyed while they are Airborne, Character will fall and sustain 20 Physical ": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Sewing Kit|Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP": {
    "s": "built",
@@ -11758,10 +11438,6 @@
   "Items|Universal Screwdriver|Comes with a variety of interchangeable bits. It can be used on Cybernetics, Metallic Frame Characte": {
    "s": "built",
    "where": "entry Universal Screwdriver (its registry record, 2026-11-23)"
-  },
-  "Items|Universal Screwdriver|For those who love creating mischief, it can help make Devious Traps extra sturdy, Doubling their HP": {
-   "s": "gap",
-   "why": "Universal Screwdriver: doubling / dismantling a Devious Trap's HP (traps have no HP on the sheet)"
   },
   "Items|Crazy Glue|Active | Weight: Light | Held | OD: 5/5 | Cost: 1 AP": {
    "s": "built",
@@ -14163,10 +13839,6 @@
    "s": "built",
    "where": "Jet Boots: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Jet Boots|Makes maneuvering in the air a breeze. Grants One Additional Evasion Roll after a Failed Roll Once p": {
-   "s": "built",
-   "where": "entry Jet Boots (its data / registry record)"
-  },
   "Items|Jet Boots|Must be Equipped to All Legs or else the Item will be Disabled. Cannot be worn if they have Footwear": {
    "s": "built",
    "where": "entry Jet Boots (its data / registry record)"
@@ -14486,10 +14158,6 @@
   "Items|Cybernetic & Power Armor Integration|Sustained Spells will not be drawn in if they had been originally Cast outside the influence of SUCC": {
    "s": "text",
    "why": "S.U.C.C (Supernatural Unit Concavity Creator): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Cybernetic & Power Armor Integration|S.P.L.U.R (Super Pressurized Lactation Udder Rifle)": {
-   "s": "gap",
-   "why": "S.P.L.U.R (Super Pressurized Lactation Udder Rifle): no behaviour (Not automated after Item plan phase 5: The three parts acting as one (dropping, taking); the Tank and Rifle work on their own.)"
   },
   "Items|Cybernetic & Power Armor Integration|Requires Character to be Lactating.": {
    "s": "gap",
@@ -17049,14 +16717,6 @@
    "s": "built",
    "where": "Weight tiers, WC = BPD ÷ 2, −2 per Weight over (engine.js)"
   },
-  "Items|Base Physical Damage ÷ 2 = WC|Characters can exceed their WC at a Cost. Every 1 Point in Weight over their WC will give -2 to All ": {
-   "s": "built",
-   "where": "Weight tiers, WC = BPD ÷ 2, −2 per Weight over (engine.js)"
-  },
-  "Items|Base Physical Damage ÷ 2 = WC|The number of Items any given Character has on their person must be recorded in the Inventory Sectio": {
-   "s": "text",
-   "why": "recording items on the sheet"
-  },
   "Items|Item Category|Warfare | 10": {
    "s": "built",
    "where": "100 creation points and category costs (engine.js ITEM_COST; item.cost)"
@@ -18099,10 +17759,6 @@
    "why": "contents list"
   },
   "Items|High Tech|- S.U.C.C (Supernatural Unit Concavity Creator)": {
-   "s": "skip",
-   "why": "contents list"
-  },
-  "Items|High Tech|- S.P.L.U.R (Super Pressurized Lactation Udder Rifle)": {
    "s": "skip",
    "why": "contents list"
   },
@@ -21925,50 +21581,6 @@
   "Body|Overflow|- Corrupting Cum": {
    "s": "gap",
    "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
-  },
-  "Body|Wondrous Wings|Thanks to the superior air mobility afforded by their Wings, they can initiate an Additional Evasion": {
-   "s": "built",
-   "where": "entry Wondrous Wings (its data / registry record)"
-  },
-  "Body|Wondrous Wings|All Attacks that Target their Wings will suffer a -10 Attack Penalty. However, Wings are frail and c": {
-   "s": "built",
-   "where": "entry Wondrous Wings (its data / registry record)"
-  },
-  "Body|Wondrous Wings|Immunity to the following while Airborne:": {
-   "s": "built",
-   "where": "entry Wondrous Wings (its data / registry record)"
-  },
-  "Body|Wondrous Wings|- Knock Down": {
-   "s": "built",
-   "where": "entry Wondrous Wings (its data / registry record)"
-  },
-  "Body|Wondrous Wings|- Shinobi No Jutsu: Traps": {
-   "s": "built",
-   "where": "entry Wondrous Wings (its data / registry record)"
-  },
-  "Body|Wondrous Wings|- Rune Trap": {
-   "s": "built",
-   "where": "entry Wondrous Wings (its data / registry record)"
-  },
-  "Body|Wondrous Wings|- Sticky Goop: Gooey Trap": {
-   "s": "built",
-   "where": "entry Wondrous Wings (its data / registry record)"
-  },
-  "Body|Wondrous Wings|- Devious Trap": {
-   "s": "built",
-   "where": "entry Wondrous Wings (its data / registry record)"
-  },
-  "Body|Wondrous Wings|- Earthquake": {
-   "s": "built",
-   "where": "entry Wondrous Wings (its data / registry record)"
-  },
-  "Body|Wondrous Wings|If their Wings are Broken or Disabled while they are Airborne, the Character will fall and sustain P": {
-   "s": "built",
-   "where": "entry Wondrous Wings (its data / registry record)"
-  },
-  "Body|Wondrous Wings|Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Cha": {
-   "s": "built",
-   "where": "entry Wondrous Wings (its data / registry record)"
   },
   "Body|Prehensile Tail|Tail requires HP to be used.": {
    "s": "built",
@@ -33845,10 +33457,6 @@
    "s": "built",
    "where": "entry Overcharged (its data / registry record)"
   },
-  "Magic|Passive|For Triple the Mana, Characters can make any Single-Target Spell a guaranteed hit. Can bypass the fo": {
-   "s": "built",
-   "where": "entry Lock On (its data / registry record)"
-  },
   "Magic|Passive|- Shield Bearer": {
    "s": "built",
    "where": "entry Lock On (its data / registry record)"
@@ -34898,10 +34506,6 @@
    "s": "built",
    "where": "entry Polarity Charge (its data / registry record)"
   },
-  "Magic|One Positive And Negative Charge|- Lead Weight Characters cannot be Repealed or Attracted to or by other Targets, but can Repel Targe": {
-   "s": "built",
-   "where": "entry Polarity Charge (its data / registry record)"
-  },
   "Magic|Dispelling Charges|- Selecting a Third Single Target or a Second Group will remove the previous Charge made.": {
    "s": "built",
    "where": "entry Polarity Charge (its data / registry record)"
@@ -35330,10 +34934,6 @@
    "s": "gap",
    "why": "Teleportation: Teleporting Another Character only Once per Turn isn't enforced (claim check v34)"
   },
-  "Magic|Vertical Distance|A Character or Item can be made Airborne by Teleporting it upward. Items will receive 20 Physical Di": {
-   "s": "gap",
-   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
-  },
   "Magic|Vertical Distance|- Unseen Hand": {
    "s": "gap",
    "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
@@ -35357,14 +34957,6 @@
   "Magic|Vertical Distance|All Apparel, with the exception of Armor, will be left unharmed by the fall.": {
    "s": "gap",
    "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
-  },
-  "Magic|Vertical Distance|Characters, however, at the End of Their Turn will fall and sustain Physical Direct Damage to All Bo": {
-   "s": "gap",
-   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
-  },
-  "Magic|Vertical Distance|Teleporting can be used to keep Characters or Items Airborne or safely Ground them.": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Teleportation can't keep someone Airborne or ground them safely: the Spell only moves them"
   },
   "Magic|Defensive Ability|It can be used defensively, allowing themselves or their Allies to Teleport in place of making an Ev": {
    "s": "built",
@@ -36306,89 +35898,9 @@
    "s": "built",
    "where": "Levitation: meta line (requirements and costs read from it)"
   },
-  "Magic|Levitation|This Spell can suspend someone a couple inches off the ground. While under the influence of Levitati": {
-   "s": "built",
-   "where": "entry Levitation (its data / registry record)"
-  },
-  "Magic|Levitation|Immunity to the following:": {
-   "s": "built",
-   "where": "entry Levitation (its data / registry record)"
-  },
-  "Magic|Levitation|- Knock Down": {
-   "s": "built",
-   "where": "entry Levitation (its data / registry record)"
-  },
-  "Magic|Levitation|- Shinobi No Jutsu: Traps": {
-   "s": "built",
-   "where": "entry Levitation (its data / registry record)"
-  },
-  "Magic|Levitation|- Rune Trap": {
-   "s": "built",
-   "where": "entry Levitation (its data / registry record)"
-  },
-  "Magic|Levitation|- Sticky Goop: Gooey Trap": {
-   "s": "built",
-   "where": "entry Levitation (its data / registry record)"
-  },
-  "Magic|Levitation|- Devious Trap": {
-   "s": "built",
-   "where": "entry Levitation (its data / registry record)"
-  },
-  "Magic|Levitation|- Earthquake": {
-   "s": "built",
-   "where": "entry Levitation (its data / registry record)"
-  },
-  "Magic|Levitation|Can have its effects overridden by Flight. This will not Cancel the Spell.": {
-   "s": "built",
-   "where": "entry Levitation (its data / registry record)"
-  },
-  "Magic|Levitation|Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Cha": {
-   "s": "built",
-   "where": "entry Levitation (its data / registry record)"
-  },
   "Magic|Flight|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major | Requires Levi": {
    "s": "built",
    "where": "row check (rows.js): fixed"
-  },
-  "Magic|Flight|This Spell allows anyone to freely soar through the sky, becoming Airborne and allowing them to beco": {
-   "s": "built",
-   "where": "entry Flight (its data / registry record)"
-  },
-  "Magic|Flight|- Knock Down": {
-   "s": "built",
-   "where": "entry Flight (its data / registry record)"
-  },
-  "Magic|Flight|- Shinobi No Jutsu: Traps": {
-   "s": "built",
-   "where": "entry Flight (its data / registry record)"
-  },
-  "Magic|Flight|- Rune Trap": {
-   "s": "built",
-   "where": "entry Flight (its data / registry record)"
-  },
-  "Magic|Flight|- Sticky Goop: Gooey Trap": {
-   "s": "built",
-   "where": "entry Flight (its data / registry record)"
-  },
-  "Magic|Flight|- Devious Trap": {
-   "s": "built",
-   "where": "entry Flight (its data / registry record)"
-  },
-  "Magic|Flight|- Earthquake": {
-   "s": "built",
-   "where": "entry Flight (its data / registry record)"
-  },
-  "Magic|Flight|To become Grounded, the Spell has to be Canceled. If Flight is forcibly undone by an Opponent while ": {
-   "s": "built",
-   "where": "entry Flight (its data / registry record)"
-  },
-  "Magic|Flight|Casting Flight on anybody or anything under the influence of Levitation will override its effects, b": {
-   "s": "built",
-   "where": "entry Flight (its data / registry record)"
-  },
-  "Magic|Flight|Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Cha": {
-   "s": "built",
-   "where": "entry Flight (its data / registry record)"
   },
   "Magic|Accelerate|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental": {
    "s": "built",
@@ -36985,10 +36497,6 @@
   "Magic|Corruption Stage: Blemished Or Higher|Any Spell that isn't Cast at a Specific Tier will have its Tier decided randomly. The Opponent will ": {
    "s": "gap",
    "why": "Help Me: no record: the Curse Roll compelling an Opponent to cast a Spell for them on their next turn isn't built (the partial table)"
-  },
-  "Magic|5. Magnificent|Cannot be used on a Bound / Penetrated Opponent or if the Character's Mouth is being Penetrated. Can": {
-   "s": "built",
-   "where": "entry Help Me (its data / registry record)"
   },
   "Magic|5. Magnificent|Opponent must be Near.": {
    "s": "built",
@@ -40462,18 +39970,6 @@
    "s": "built",
    "where": "entry Charge! (its data / registry record)"
   },
-  "Physical|Jump!|Active | Cost: 1 AP | Neutral Action": {
-   "s": "built",
-   "where": "Jump!: meta line (requirements and costs read from it)"
-  },
-  "Physical|Jump!|Allows a Character to move from Near to Distant and Temporarily become Near Airborne Characters duri": {
-   "s": "built",
-   "where": "entry Jump! (its data / registry record)"
-  },
-  "Physical|Jump!|As long as none of their Legs or Snake Body has been Reduced to 0 HP or Bound, they can always safel": {
-   "s": "built",
-   "where": "entry Jump! (its data / registry record)"
-  },
   "Physical|Jump!|Can be used to freely Change Position while Threatened or Surrounded.": {
    "s": "built",
    "where": "entry Jump! (its data / registry record)"
@@ -40482,39 +39978,7 @@
    "s": "gap",
    "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Jump! & Legs"
   },
-  "Physical|Vacuum Jump!|Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair. Gives Immun": {
-   "s": "built",
-   "where": "entry Vacuum Jump! (its data / registry record)"
-  },
-  "Physical|Vacuum Jump!|- Knock Down": {
-   "s": "built",
-   "where": "entry Vacuum Jump! (its data / registry record)"
-  },
-  "Physical|Vacuum Jump!|- Shinobi No Jutsu: Traps": {
-   "s": "built",
-   "where": "entry Vacuum Jump! (its data / registry record)"
-  },
-  "Physical|Vacuum Jump!|- Rune Trap": {
-   "s": "built",
-   "where": "entry Vacuum Jump! (its data / registry record)"
-  },
-  "Physical|Vacuum Jump!|- Sticky Goop: Gooey Trap": {
-   "s": "built",
-   "where": "entry Vacuum Jump! (its data / registry record)"
-  },
-  "Physical|Vacuum Jump!|- Devious Trap": {
-   "s": "built",
-   "where": "entry Vacuum Jump! (its data / registry record)"
-  },
-  "Physical|Vacuum Jump!|- Earthquake": {
-   "s": "built",
-   "where": "entry Vacuum Jump! (its data / registry record)"
-  },
   "Physical|Vacuum Jump!|They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Red": {
-   "s": "built",
-   "where": "entry Vacuum Jump! (its data / registry record)"
-  },
-  "Physical|Vacuum Jump!|Can be used to freely Change Position while Threatened or Surrounded.": {
    "s": "built",
    "where": "entry Vacuum Jump! (its data / registry record)"
   },
@@ -40525,10 +39989,6 @@
   "Physical|Carry!|Active | Cost: 1 AP | Neutral Action": {
    "s": "built",
    "where": "Carry!: meta line (requirements and costs read from it)"
-  },
-  "Physical|Corruption Stage: Any|Allows a Character to transport an Ally and bring them along with them whenever they change to a dif": {
-   "s": "built",
-   "where": "entry Carry! (its data / registry record)"
   },
   "Physical|Corruption Stage: Any|Super Mini | Can only Carry Super Mini Allies.": {
    "s": "built",
@@ -40626,25 +40086,9 @@
    "s": "built",
    "where": "Shove!: meta line (requirements and costs read from it)"
   },
-  "Physical|Shove!|Allows a Character to forcibly change the Position of Any Character Near them to Far as long as thei": {
-   "s": "built",
-   "where": "entry Shove! (its data / registry record)"
-  },
   "Physical|Shove!|Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character.": {
    "s": "built",
    "where": "entry Shove! (its data / registry record)"
-  },
-  "Physical|Toss!|Active | Cost: 1 AP | Neutral Action | Requires Shove!": {
-   "s": "built",
-   "where": "row check (rows.js): fixed"
-  },
-  "Physical|Toss!|Allows a Character to move Any Character Near them by throwing them to a Different Position.": {
-   "s": "built",
-   "where": "entry Toss! (its data / registry record)"
-  },
-  "Physical|Toss!|Opponents can be smashed into a hard surface or into a Far or Distant Second Opponent with a Success": {
-   "s": "built",
-   "where": "entry Toss! (its data / registry record)"
   },
   "Physical|Toss!|A Failed Roll will still move the Opponent and inflict 1 Physical Direct Damage to their Main Body.": {
    "s": "built",
@@ -40658,10 +40102,6 @@
    "s": "built",
    "where": "row check (rows.js): fixed"
   },
-  "Physical|Slam!|Allows a Character to violently change the Position of Any Opponent Near them to Far with Any Physic": {
-   "s": "built",
-   "where": "entry Slam! (its data / registry record)"
-  },
   "Physical|Slam!|Any Opponent moved with this Trait can be used as a living projectile to smash into a Second Opponen": {
    "s": "built",
    "where": "entry Slam! (its data / registry record)"
@@ -40670,21 +40110,9 @@
    "s": "built",
    "where": "entry Slam! (its data / registry record)"
   },
-  "Physical|Active|Allows a Character to violently change the Position of Any Opponent they have Bound or is Binding th": {
-   "s": "built",
-   "where": "entry Drag! (its data / registry record)"
-  },
-  "Physical|Active|Opponents will take 10 Physical Direct Damage to their Main Body each time they change Positions whi": {
-   "s": "built",
-   "where": "entry Drag! (its data / registry record)"
-  },
   "Physical|Zoom!|Passive | Requires 6 Combined Physical Traits from either Technique or Movement.": {
    "s": "built",
    "where": "Zoom!: meta line (requirements and costs read from it)"
-  },
-  "Physical|Zoom!|What tremendous speed! AP is Doubled while on the ground.": {
-   "s": "built",
-   "where": "entry Zoom! (its data / registry record)"
   },
   "Physical|Zoom!|Zoom is Disabled if Any Leg is Bound or reduced to 0 HP. Can freely Change Position while Threatened": {
    "s": "built",
@@ -41363,10 +40791,6 @@
    "where": "entry Lift (its data / registry record)"
   },
   "Physical|Active|- Has access to Unseen Hand.": {
-   "s": "built",
-   "where": "entry Lift (its data / registry record)"
-  },
-  "Physical|Active|- Currently Airborne.": {
    "s": "built",
    "where": "entry Lift (its data / registry record)"
   },
@@ -46354,10 +45778,6 @@
    "s": "built",
    "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
-  "Items|Umbrella|- PRISON": {
-   "s": "gap",
-   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
-  },
   "Items|Supernatural|- Poppet": {
    "s": "skip",
    "why": "contents list"
@@ -46438,10 +45858,6 @@
    "s": "built",
    "where": "reg/item-combat.js EMP Ray: a Cellphone's OD to 0, other High Tech Items disabled for 1 turn (itemActive: empOff) (Doc of 2026-11-21)"
   },
-  "Items|Cost: 1 AP|- PRISON": {
-   "s": "text",
-   "why": "P.R.I.S.O.N is a narrative tool that stays rule text (user decision 2026-10-23), so this immunity has nothing to act on"
-  },
   "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|Passive | Classified As Both High Tech & Restrain Pacification Equipment | Initiated By Grapple |": {
    "s": "built",
    "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
@@ -46493,10 +45909,6 @@
   "Items|Ideal|Spellbound | Spells Cast Near it or Targeting Near Items will be Redirected to it instead.": {
    "s": "gap",
    "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
-  },
-  "Body|Wondrous Wings|- PRISON": {
-   "s": "built",
-   "where": "the Airborne immunity lists (Wondrous Wings, Levitation / Flight LIFT_IMMUNE, Vacuum Jump!) include P.R.I.S.O.N (Doc of 2026-11-21); P.R.I.S.O.N itself stays rule text"
   },
   "Soul|Idios Kosmos|- Spellbound": {
    "s": "skip",
@@ -46569,18 +45981,6 @@
   "Magic|Limitations|SUCC can override Spell Magnet.": {
    "s": "gap",
    "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
-  },
-  "Magic|Levitation|- PRISON": {
-   "s": "built",
-   "where": "the Airborne immunity lists (Wondrous Wings, Levitation / Flight LIFT_IMMUNE, Vacuum Jump!) include P.R.I.S.O.N (Doc of 2026-11-21); P.R.I.S.O.N itself stays rule text"
-  },
-  "Magic|Flight|- PRISON": {
-   "s": "built",
-   "where": "the Airborne immunity lists (Wondrous Wings, Levitation / Flight LIFT_IMMUNE, Vacuum Jump!) include P.R.I.S.O.N (Doc of 2026-11-21); P.R.I.S.O.N itself stays rule text"
-  },
-  "Physical|Vacuum Jump!|- PRISON": {
-   "s": "built",
-   "where": "the Airborne immunity lists (Wondrous Wings, Levitation / Flight LIFT_IMMUNE, Vacuum Jump!) include P.R.I.S.O.N (Doc of 2026-11-21); P.R.I.S.O.N itself stays rule text"
   },
   "Curses|Idios Kosmos|Spellbound | Canceling a Sustained Spell from a Character will instead give it to them. Spell must b": {
    "s": "gap",
@@ -46661,6 +46061,378 @@
   "Magic|Skip To Next Trait|94 | Explode & Inflict 200 SD to All Body Parts with a Static Roll Strength Of 75 On All Characters": {
    "s": "gap",
    "why": "Leave Luck To The Heavens result 94 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
+  },
+  "Base|Using Excessive AP During Roleplay|It can be difficult to write a satisfying narrative with a Character who possesses an excess of AP t": {
+   "s": "flavour",
+   "why": "roleplay advice: condensing AP in the writing"
+  },
+  "Base|Using Excessive AP During Roleplay|Ex:": {
+   "s": "flavour",
+   "why": "roleplay advice: condensing AP in the writing"
+  },
+  "Base|Using Excessive AP During Roleplay|Character A has 6 AP. They are written within the roleplay to perform One Attack on Character B. Alt": {
+   "s": "flavour",
+   "why": "roleplay advice: condensing AP in the writing"
+  },
+  "Base|Position|The Position of Characters is an important factor in battle. There are Three Distinct Positions Char": {
+   "s": "text",
+   "why": "no mechanic to test (claim check v49)"
+  },
+  "Base|Position|Below is the general format for how Position is displayed:": {
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
+  },
+  "Base|Position|- Character / Group": {
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
+  },
+  "Base|Position|- Members (Group Only)": {
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
+  },
+  "Base|Position|- Character A": {
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
+  },
+  "Base|Position|- Character B": {
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
+  },
+  "Base|Position|- Distant": {
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
+  },
+  "Base|Position|- Character / Group #2": {
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
+  },
+  "Base|Position|- Far": {
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
+  },
+  "Base|Position|- Character / Group #3": {
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
+  },
+  "Base|Position|All Characters, regardless of their Role, are considered part of a Group if they are Near each other": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|Ex:": {
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
+  },
+  "Base|Position|1. There are One Heroine and Two Enemies. Heroine A is Alone and Far from Enemy A. Enemy A and B are": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Group 1": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Members": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Enemy A": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Enemy B": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Far #2": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Heroine A": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Heroine A #2": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Far #3": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Group 1 #2": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|2. There are Two Heroines, One Enemy, and One Villain. Heroine A is Near Heroine B and Far from Enem": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Group 1 #3": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Members #2": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Enemy A #2": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Villain A": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Far #4": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Group 2": {
+   "s": "flavour",
+   "why": "worked example of how Positions are shown"
+  },
+  "Base|Position|- Group 2 #2": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Members #3": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Heroine A #3": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Heroine B": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Far #5": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Position|- Group 1 #4": {
+   "s": "built",
+   "where": "positions shown by group (positions.js layout); worked examples"
+  },
+  "Base|Group Dynamics|There are a number of key differences involved for Changing Positions and Group Dynamics depending o": {
+   "s": "text",
+   "why": "no mechanic to test (claim check v49)"
+  },
+  "Items|Base Physical Damage ÷ 2 = WC (Rounded Down)|Characters can exceed their WC at a Cost. Every 1 Point in Weight over their WC will give -2 to All ": {
+   "s": "built",
+   "where": "Weight tiers, WC = BPD ÷ 2, −2 per Weight over (engine.js)"
+  },
+  "Items|Base Physical Damage ÷ 2 = WC (Rounded Down)|The number of Items any given Character has on their person must be recorded in the Inventory Sectio": {
+   "s": "text",
+   "why": "recording items on the sheet"
+  },
+  "Base|Offensive Roll Limit|The Max Number of Offensive Rolls that can be performed per Turn is Six. This is not a limit on AP U": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Base|Offensive Roll Limit|Ex:": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Base|Offensive Roll Limit|Character A has 10 AP. They Condense 4 AP for Two AOE Attacks into One Attack Roll and the reminding": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Base|Offensive Roll Limit|Any Characteristics or Traits that give Additional Offensive Rolls or allow them to be used in place": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Base|AP Condensing Effects|Condensing has Different Effects depending on the Roll.": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Base|AP Condensing Effects|Attack Damage from Each Action is Added Together. Grapple +4 to Grapple Roll per Additional Action. ": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Base|AP Condensing Effects|Fragment Actions Through Multiple Offensive Rolls": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Base|AP Condensing Effects|Characters can, inversely, Fragment a Single Action across Multiple Offensive Rolls. Every Additiona": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Base|AP Condensing Effects|Ex:": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Base|AP Condensing Effects|Character A has 2 AP. They Roll for an AOE Attack and get a 10. Wishing for a better Roll, they Frag": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Base|AP Condensing Effects|Keep in mind each Additional Roll will count towards the Offensive Roll Limit.": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Base|Lactation|- S.P.L.U.R.T": {
+   "s": "gap",
+   "why": "Lactation: S.P.L.U.R.T has no record: no Milk applications or gathering (claim check v45)"
+  },
+  "Base|Lactation|- S.P.L.U.R.T #2": {
+   "s": "gap",
+   "why": "Lactation: S.P.L.U.R.T has no record: no Milk applications or gathering (claim check v45)"
+  },
+  "Base|Environmental Circumstances|Below are Two Examples for each Elevation Level.": {
+   "s": "flavour",
+   "why": "examples of Environmental Circumstances"
+  },
+  "Base|Environmental Circumstances|Airborne | Inside a building with a low ceiling. | Long Freefall.": {
+   "s": "flavour",
+   "why": "examples of Environmental Circumstances"
+  },
+  "Base|Environmental Circumstances|Floating | Crampled cave. | In the vacuum of space.": {
+   "s": "flavour",
+   "why": "examples of Environmental Circumstances"
+  },
+  "Base|Environmental Circumstances|Grounded | In the middle of the ocean. | Small underwater tunnel.": {
+   "s": "flavour",
+   "why": "examples of Environmental Circumstances"
+  },
+  "Base|Environmental Circumstances|Subsurface | Upper floor of a building. | Collapsed underground room.": {
+   "s": "flavour",
+   "why": "examples of Environmental Circumstances"
+  },
+  "Items|Audio Recorder|Be careful not to Record a High-Pitched Shriek. Doing so will break the Recorder and reduce its OD t": {
+   "s": "text",
+   "why": "Audio Recorder: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan)"
+  },
+  "Items|Umbrella|Teleportation | Can last a Max of 3 Turns before becoming Grounded.": {
+   "s": "gap",
+   "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; the Teleportation / Toss! / Jump! / Vacuum Jump! turn limits aren't built"
+  },
+  "Items|Umbrella|Toss! | Can last a Max of 2 Turns before becoming Grounded.": {
+   "s": "gap",
+   "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; the Teleportation / Toss! / Jump! / Vacuum Jump! turn limits aren't built"
+  },
+  "Items|Umbrella|Jump! | Can last a Max of 2 Turns before becoming Grounded.": {
+   "s": "gap",
+   "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; the Teleportation / Toss! / Jump! / Vacuum Jump! turn limits aren't built"
+  },
+  "Items|Umbrella|Vacuum Jump! | 0 AP to remain Airborne. Can last a Max of 3 Turns before becoming Grounded if Trait ": {
+   "s": "gap",
+   "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; the Teleportation / Toss! / Jump! / Vacuum Jump! turn limits aren't built"
+  },
+  "Items|Universal Screwdriver|For those who love creating mischief, it can help make Devious Traps extra sturdy, Doubling their OD": {
+   "s": "gap",
+   "why": "Universal Screwdriver: doubling / dismantling a Devious Trap's OD (traps have no OD on the sheet)"
+  },
+  "Items|Authority: Truth Seeker|- Shinobi No Jutsu: Traps": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Authority: Truth Seeker|- PRISON": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|High Tech|- S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)": {
+   "s": "skip",
+   "why": "contents list"
+  },
+  "Items|Cybernetic & Power Armor Integration|S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)": {
+   "s": "gap",
+   "why": "Lactation: S.P.L.U.R.T has no record: no Milk applications or gathering (claim check v45)"
+  },
+  "Items|Deadly Shape|Requires Melee Weapon.": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Deadly Shape|Melee Weapons can be crafted to specialize in a Physical Force depending on its Shape. Each Shape ha": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Flat|Requires Weapon to be capable of Broken, Concussed, or Knock Down.": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Excels|Can Bludgeon those who rely on their High Defenses. DN is ignored. Additionally, Any Attack against ": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Falters|Most Clothing cannot be Damaged. Only the following Clothing can be Damaged:": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Falters|- All Protective Gear Helmets": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Falters|- Gas Mask": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Falters|- Atmospheric Diver Suit": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Falters|- Armor Pieces": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Edged|Requires Weapon to be capable of Bleed or Sever.": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Excels|Can easily Slice apart Clothing and Characters with Low Defenses. SP is ignored. Additionally, Bleed": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Falters|Clashing against anyone or anything with DN will Damage the Weapon. The Amount of Damage is Equivale": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Pointed|Requires Weapon to be capable of Bleed.": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Excels|Can Pierce through All Defenses. SP upon depletion will not prevent the Remaining Damage from being ": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Falters|Rolling within the Bottom Twenty Percent of their Dice and hitting Any Target with DN will instead R": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Magic|Exotic|Items revert back to their Original Form at the End of Battle, but can retain their Changed Form if ": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Magic|Weapon Alteration|Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Magic|Weapon Alteration|Change the Shape of One Melee Weapon to adapt to the Defenses of your Opponents or the Limitations o": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Magic|Weapon Alteration|This can Grant, Alter, or Remove either Deadly Shape or Reload. Altering a Melee Weapon with Deadly ": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Magic|Weapon Alteration|Weapons will revert back to their Original Form at the End of Battle, but can retain their Changed F": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Physical|Passive|- PRISON": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Item Modification|Deadly Shape | 10": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Items|Modification|- Deadly Shape": {
+   "s": "gap",
+   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+  },
+  "Magic|Vertical Distance|Items can also be Teleported into the sky. They will receive 20 Physical Direct Damage upon plummeti": {
+   "s": "gap",
+   "why": "Teleporting an Item into the sky (20 Physical Direct Damage when it falls) isn't built: Items have no Elevation on the sheet"
   }
  }
 }

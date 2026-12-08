@@ -149,7 +149,7 @@ Leaden | 16
 
 The WC of Any Character is calculated by this Formula:
 
-Base Physical Damage ÷ 2 = WC
+Base Physical Damage ÷ 2 = WC (Rounded Down)
 
 Characters can exceed their WC at a Cost. Every 1 Point in Weight over their WC will give -2 to All Offensive and Reactionary Rolls except Resistance, Barrier, and Sensitivity.
 
@@ -201,6 +201,8 @@ Miracle Infused | 40
 Sanctified | 40
 
 Tsukumogami | 10
+
+Deadly Shape | 10
 
 Reload | 10
 
@@ -4482,7 +4484,7 @@ The Curse Strength of Hypnotic Suggestion, Honeyed Words, and Help Me is based o
 
 As it turns out, Recording Voices colored by the Supernatural takes up a lot more memory than one would expect. The Audio Recorder can only hold Five Different Recordings at any time. If need be, a Recording can be Deleted to make room for 1 AP.
 
-Be careful not to Record a High-Pitched Shriek. Doing so will break the Recorder and reduce its HP to Zero.
+Be careful not to Record a High-Pitched Shriek. Doing so will break the Recorder and reduce its OD to Zero.
 
 ~~~~
 Professional Camera
@@ -4524,64 +4526,21 @@ It’s barely good enough to be used on Apparition Characters. The effect only l
 ~~~~
 Umbrella
 
-Passive | Weight: Light | Held | OD: 5/5
+Passive | Weight: Light | Held | OD: 5/5 | Allows Character to Land Safely
 
 Float away on the breeze. For Feather Weight Characters, they can remain Airborne as long as they have their Umbrella Equipped after being affected by or using the following:
 
 | Additional Effects
 
-Flight | Zero Mana needed upon the following Turns. Can last a Max of 3 Turns before falling back to the ground if Trait is Disabled while midair.
+Flight | Can last a Max of 3 Turns before becoming Grounded if Trait is Disabled while Airborne.
 
-Teleportation | Can last a Max of 3 Turns before falling back to the ground.
+Teleportation | Can last a Max of 3 Turns before becoming Grounded.
 
-Toss! | Can last a Max of 2 Turns before falling back to the ground.
+Toss! | Can last a Max of 2 Turns before becoming Grounded.
 
-Jump! | Can last a Max of 2 Turns before falling back to the ground.
+Jump! | Can last a Max of 2 Turns before becoming Grounded.
 
-Vacuum Jump! | 0 AP to remain Airborne. Can last a Max of 3 Turns before falling back to the ground if Trait is Disabled while midair.
-
-While Airborne, unless they approach, it is not possible to get Near them under normal means. The following is a list of Traits that will allow anyone to become Near them:
-
-| Additional Notes
-
-Wondrous Wings | Character will automatically become Far from everyone at the beginning of their Turn if Disabled.
-
-Artificial Lift | Character will automatically become Far from everyone at the beginning of their Turn if Disabled.
-
-Flight | Character will automatically become Far from everyone at the beginning of their Turn once Flight has ended.
-
-Fling | Must use Pull.
-
-Gravity Well | Disables Additional Evasion Roll.
-
-Honeyed Words | Disables Additional Evasion Roll.
-
-Overwhelming Force | Disables Additional Evasion Roll.
-
-Immoveable | Disables Evasion.
-
-Jump! | Character will automatically become Far from everyone at the beginning of their Next Turn.
-
-Vacuum Jump! | Character will automatically become Far from everyone at the beginning of their Turn once Vacuum Jump has ended.
-
-Polarity Charge | Must have them be Attracted.
-
-Push & Pull | Must use Pull.
-
-Teleportation (Used On Self) | Character will automatically become Far from everyone at the beginning of their Next Turn.
-
-Teleportation (Used On Midair Character) | Must be used directly on Character.
-
-Gives Immunity to the following while Airborne:
-
-- PRISON
-- Rune Trap
-- Sticky Goop: Gooey Trap
-- Devious Trap
-- Caltrops
-- Earthquake
-
-If their Umbrella is Destroyed while they are Airborne, Character will fall and sustain 20 Physical Damage to All Body Parts if they lack the means to remain Airborne or safely become Grounded.
+Vacuum Jump! | 0 AP to remain Airborne. Can last a Max of 3 Turns before becoming Grounded if Trait is Disabled while Airborne.
 
 ~~~~
 Sewing Kit
@@ -4607,7 +4566,7 @@ Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP
 
 Comes with a variety of interchangeable bits. It can be used on Cybernetics, Metallic Frame Characters, R.A.P.E, and High Tech Items to repair them in a more effective manner, reducing the Mana Cost for Restoring their ID by Half (Rounded down). When used with Tinker, the Amount of ID Restored is Doubled and can Exceed Max ID.
 
-For those who love creating mischief, it can help make Devious Traps extra sturdy, Doubling their HP. Or quickly dismantling them, Reducing them to 0 HP.
+For those who love creating mischief, it can help make Devious Traps extra sturdy, Doubling their OD. Or quickly dismantling them, Reducing them to 0 OD.
 
 Crazy Glue
 
@@ -5175,9 +5134,11 @@ Authority: Truth Seeker
 
 All that is hidden will be revealed. The Summoner will be able to Ignore the Effects of the following:
 
+- Shinobi No Jutsu: Traps
 - Hidden Compartment
 - Extra Storage
 - Hyperspace Cube
+- PRISON
 - Inter-Dimensional Storage
 - Hidden Stash
 - Bael: True Invisibility
@@ -6274,7 +6235,7 @@ High Tech
 - N.U.L.L (Non-Euclidean Universal Limb Link)
 - P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)
 - S.U.C.C (Supernatural Unit Concavity Creator)
-- S.P.L.U.R (Super Pressurized Lactation Udder Rifle)
+- S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)
 - D.R.A.I.N (Detain Remove Analyze Isolate Negate)
 - Pacification Equipment
 
@@ -6341,21 +6302,7 @@ Artificial Lift
 
 Cost: 1 AP
 
-The power of Flight, now made portable. 1 AP to become Airborne or Grounded.
-
-Immunity to the following while Airborne:
-
-- Knock Down
-- PRISON
-- Shinobi No Jutsu: Traps
-- Rune Trap
-- Sticky Goop: Gooey Trap
-- Devious Trap
-- Earthquake
-
-If their Item is Destroyed or Disabled by an Opponent while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne or safely become Grounded.
-
-Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded.
+The power of Flight, now made portable. 1 AP to change Elevation Level to Grounded, Floating, or Airborne.
 
 Each Item below has its own Additional Effect. Cannot be Equipped if they are already wearing Roller Skates or Jet Boots.
 
@@ -6373,19 +6320,19 @@ Gravity Drive
 
 Active | Weight: Medium | Wearable: Outerwear | OD: 10/10
 
-Manipulates the direction of gravity on the wearer. Grants Feather Weight and Immunity to All Gyrokinesis Traits while Airborne.
+Manipulates the direction of gravity on the wearer. Grants Feather Weight and Immunity to All Gyrokinesis Traits while Floating or Airborne.
 
 Magnetic Rise
 
 Active | Weight: Medium | Wearable: Outerwear | OD: 10/10
 
-Fly by taking advantage of Earth’s magnetic field. Grants +1 AP for Position Change and Immunity to All Magnokinesis Traits while Airborne. Unaffected by EMP Ray.
+Fly by taking advantage of Earth’s magnetic field. Grants +1 AP for Position Change and Immunity to All Magnokinesis Traits while Floating or Airborne. Unaffected by EMP Ray.
 
 Jet Boots
 
 Active | Weight: Light | Wearable: Outerwear | OD: 5/5
 
-Makes maneuvering in the air a breeze. Grants One Additional Evasion Roll after a Failed Roll Once per Opponent each Turn while Airborne.
+Makes maneuvering in the air a breeze. Grants One Additional Evasion Roll after a Failed Roll while Floating.
 
 Must be Equipped to All Legs or else the Item will be Disabled. Cannot be worn if they have Footwear Equipped.
 
@@ -6665,7 +6612,7 @@ All Body Parts can be Equipped with a NULL. If their Head is transported, they w
 
 Interdimensional Space
 
-Body Parts are sent to Interdimensional Space by Default. While inside, the Character will feel as if their Body Part is missing.
+Body Parts are sent to Interdimensional Space by Default. While inside, the Character will feel as if their Body Part is missing. Nothing can Target or Bind the displaced Body Part.
 
 Paired NULL
 
@@ -6737,11 +6684,11 @@ Any Apparitions or Characters under the effects of Incorporeal Near S.U.C.C will
 Sustained Spells will not be drawn in if they had been originally Cast outside the influence of SUCC.
 
 ~~~~
-S.P.L.U.R (Super Pressurized Lactation Udder Rifle)
+S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)
 
 Requires Character to be Lactating.
 
-An unorthodox device that utilizes the excessive Milk produced by the User as a means of Attack. S.P.L.U.R consists of Three Items; Suction Cups, Pressure Tank, and Milk Rifle. Both the Suction Cups and Milk Rifle are Connected to the Tank. As such, Dropping them will only result in them being Unequipped. They can still be easily Reequipped. Additionally, they cannot be taken.
+An unorthodox device that utilizes the excessive Milk produced by the User as a means of Attack. S.P.L.U.R.T consists of Three Items; Suction Cups, Pressure Tank, and Milk Rifle. Both the Suction Cups and Milk Rifle are Connected to the Tank. As such, Dropping them will only result in them being Unequipped. They can still be easily Reequipped. Additionally, they cannot be taken.
 
 If a Tank is Dropped or Taken, however, All Three Items are Affected.
 
@@ -6765,7 +6712,7 @@ Equipped to either their Main Body or Legs, these Pressure Tanks extract Milk fr
 
 When Toggled On, the User will make a Nipple Sensitivity Roll per Suction Cup attached to them Once per Turn. MJ is then stored inside the Tank.
 
-Pressure Tanks come in a variety of Sizes. The Heavier the Tank, the Higher the Amount of Milk can be stored for use. Once the Tank is Full, S.P.L.U.R will Automatically Toggle Off.
+Pressure Tanks come in a variety of Sizes. The Heavier the Tank, the Higher the Amount of Milk can be stored for use. Once the Tank is Full, S.P.L.U.R.T will Automatically Toggle Off.
 
 | Max MJ | OD
 
@@ -7756,6 +7703,7 @@ Modification
 - Miracle Infused
 - Sanctified
 - Tsukumogami
+- Deadly Shape
 - Reload
 - Sentimental Memento
 - Magick Foci
@@ -8563,6 +8511,54 @@ Inked | Can Add or Remove Tattoos for 1 AP.
 Minion Recruitment | Having the Item Toggled Off, Destroyed, or Removed from Inventory will cause Any Created Minions to Permanently Disappear.
 
 Faithful Companion | Will start at Level 1. Having the Item Toggled Off, Destroyed, or Removed from Inventory will cause Companion to Disappear. They will return as they were once Toggled back On.
+
+~~~~
+Deadly Shape
+
+Requires Melee Weapon.
+
+Melee Weapons can be crafted to specialize in a Physical Force depending on its Shape. Each Shape has properties it Excels and Falters at.
+
+Flat
+
+Requires Weapon to be capable of Broken, Concussed, or Knock Down.
+
+Excels
+
+Can Bludgeon those who rely on their High Defenses. DN is ignored. Additionally, Any Attack against a Mana Barrier, regardless if it Successes or Fails, will add the PD of the Attacker to the Mana Cost.
+
+Falters
+
+Most Clothing cannot be Damaged. Only the following Clothing can be Damaged:
+
+- All Protective Gear Helmets
+- Gas Mask
+- Atmospheric Diver Suit
+- Armor Pieces
+
+Edged
+
+Requires Weapon to be capable of Bleed or Sever.
+
+Excels
+
+Can easily Slice apart Clothing and Characters with Low Defenses. SP is ignored. Additionally, Bleed and Sever are Guaranteed against Any Character without DN or Immunities thanks to its pristine sharpness.
+
+Falters
+
+Clashing against anyone or anything with DN will Damage the Weapon. The Amount of Damage is Equivalent to the DN Result of the Target.
+
+Pointed
+
+Requires Weapon to be capable of Bleed.
+
+Excels
+
+Can Pierce through All Defenses. SP upon depletion will not prevent the Remaining Damage from being inflicted on the Target. Additionally, the DN of Any Body Part or Item will be Disabled if the Wielder Rolls within the Top Twenty Percent of their Dice. This Effect is Removed upon the Body Part or Item being Fully Healed or Repaired.
+
+Falters
+
+Rolling within the Bottom Twenty Percent of their Dice and hitting Any Target with DN will instead Reduce the OD of the Weapon to Zero.
 
 ~~~~
 Reload

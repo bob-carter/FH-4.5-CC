@@ -38,9 +38,10 @@ REG("Amplify", {
 REG("Anima", {
   order: 5,
   magicPierce: true,
-  // an Anima Imbued roll within the Top Twenty Percent of their Dice: Any One Special Status Effect of Choice on the Opponent
+  // an Anima Imbued roll that lands: Any One Special Status Effect of Choice on the Opponent (Doc of 2026-12-07: no Top Twenty
+  // Percent gate any more)
   landed(A, o, T, p) {
-    if (p && p.anima && p.top && T && T !== A) {
+    if (p && p.anima && T && T !== A && !isAlly(T, A)) {
       const s = specialPick(A, T, "Anima");
       if (s) return " · " + s;
     }
@@ -916,7 +917,7 @@ REG("Dribble", {
 REG("Earthquake", {
   spell: (t, tier) => {
     const s = { Minor: 20, Moderate: 40, Major: 60, Monumental: 80, Magnificent: 100 }[tier] || 20;
-    const L = TABS.filter(x => x !== ST && !fxFlag(x, "airborne"));
+    const L = TABS.filter(x => x !== ST && !immuneTo(x, "Earthquake"));
     const down = L.filter(x => !rollCheck(x, "STR", s, "Earthquake"));
     down.forEach(x => {
       if (!x.status.some(q => q.name === "Knock Down"))
@@ -1279,18 +1280,16 @@ REG("Exchange", {
     if (a === b) return "already together";
     placeIn(t, a);
     placeIn(ST, b);
-    // "If a Character is made Airborne, they will fall": switched with an Airborne one, a Grounded character falls (fallDown: 20% of
-    // their Max Total HP to every Body Part and Knock Down, unless they can stay up or land safely)
-    const fall = [];
-    [
-      [ST, t],
-      [t, ST]
-    ].forEach(([x, y]) => {
-      if (isAirborne(y) && !isAirborne(x)) {
-        const f = fallDown(x, "Exchange");
-        if (f) fall.push(tabName(x) + " " + f);
-      }
-    });
+    // switching Positions switches Elevations too: "If a Character is made Airborne without a means to remain Airborne, they will Fall
+    // after 1 Turn and become Forcibly Grounded" (a Freefall landing at the start of their next Turn: ruling 2026-12-08)
+    const ea = elevOf(ST),
+      eb = elevOf(t),
+      fall = [];
+    if (ea !== eb) {
+      const x1 = elevForce(t, ea, "Exchange"),
+        x2 = elevForce(ST, eb, "Exchange");
+      [x1, x2].forEach(x => x && fall.push(x));
+    }
     return "swapped places with " + tabName(t) + (fall.length ? " · " + fall.join(" · ") : "");
   }
 });

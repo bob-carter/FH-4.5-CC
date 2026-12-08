@@ -581,8 +581,9 @@ function migrate(s) {
 }
 
 // a part held only by Restraint Pacification Equipment (no Grapple on it) doesn't count as Bound for Evasion or movement while
-// restraintFree is on (an effect flag: Flight, Levitation; or a rule, possibly a function of st: Wondrous Wings)
+// restraintFree is on (Floating or Airborne, reg/elevation.js; an effect flag; or a rule, possibly a function of st)
 function restraintFree(st) {
+  if (typeof elevRestraintFree === "function" && elevRestraintFree(st)) return true;
   if (typeof fxFlag === "function" && fxFlag(st, "restraintFree")) return true;
   const r = typeof regRule === "function" ? regRule(st, "restraintFree") : undefined;
   return typeof r === "function" ? !!r(st) : !!r;
@@ -1062,7 +1063,8 @@ function compute(st) {
     curses: (st.bc || [])
       .filter(o => !o.dis && (o.str | 0) > 0 && BYKEY[o.key] && BYKEY[o.key].b === "Curse")
       .map(o => BYKEY[o.key].n),
-    airborne: typeof fxFlag === "function" && !!fxFlag(st, "airborne"),
+    airborne: typeof elevOf === "function" && elevOf(st) === "Airborne",
+    grounded: typeof elevOf !== "function" || elevOf(st) === "Grounded",
     allLimbsBound: arms.length + legs.length > 0 && armsBound === arms.length && legsBound === legs.length,
     anyPen,
     mainPct: (100 * hpOf(parts.find(p => p.n === "Main Body") ? "Main Body" : "Head")) / mainMax,
@@ -2028,8 +2030,8 @@ function computeDice(st, C, F, S) {
     ["ATT", "EVA", "GRA", "ESC", "STR"].forEach(r => (D[r] = 10));
     why.berserk = "Berserk: d10";
   }
-  // Legless: Evasion on a d10 unless Airborne or under Levitation (its liftRetry flag; Flight's too)
-  if (F.evaDice && !st.status.some(s => s.name === "Airborne") && !fxFlag(st, "liftRetry")) {
+  // Legless: Evasion on a d10 unless their Elevation is Subsurface, Floating or Airborne
+  if (F.evaDice && elevOf(st) === "Grounded") {
     D.EVA = F.evaDice;
     why.leg = "Legless: Evasion d10";
   }
@@ -2173,6 +2175,12 @@ function computeDice(st, C, F, S) {
         why["fx" + t.id] = t.name + ": d" + t.dice[k];
       }
   });
+  // Special Note For Airborne Characters: one kept Airborne only by their grip on an Airborne character, and the one they hold:
+  // both have their Evasion Disabled
+  if (typeof elevGripLock === "function" && TABS.includes(st) && elevGripLock(st)) {
+    dis.add("EVA");
+    why.grip = "Airborne grip: Evasion disabled";
+  }
   if (typeof cockPenetrating === "function" && TABS.includes(st) && !isHordeT(st) && cockPenetrating(st).length) {
     dis.add("EVA");
     why.pen = "Penetrating with a Cock: Evasion disabled";

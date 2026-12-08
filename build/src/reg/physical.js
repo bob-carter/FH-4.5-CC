@@ -487,7 +487,7 @@ REG("Carry!", {
     cost: () => ({ AP: regRule(ST, "dwUpgrades") ? 0 : 1 }), // Dedicated Warrior (~Movement~): 0 AP
     ui: () =>
       pickTab(
-        nearOf(ST).filter(t => isAlly(t, ST)),
+        nearOf(ST).filter(t => isAlly(t, ST) && nearReach(ST, t)),
         "Near ally"
       ),
     use: i => {
@@ -523,8 +523,9 @@ REG("Carry!", {
         name: "Carried",
         src: tabName(ST),
         flags: { carriedBy: TAB_ID(ST) },
-        note: "Riding " + tabName(ST) + ": uses their Evasion; moves with them"
+        note: "Riding " + tabName(ST) + ": uses their Evasion; moves with them, Position and Elevation Level"
       });
+      if (elevOf(t) !== elevOf(ST)) elevSet(t, elevOf(ST), "Carry!");
       return tabName(t) + " is carried";
     }
   }
@@ -964,7 +965,8 @@ REG("Disposable Weapon", {
 });
 REG("Drag!", {
   order: 20,
-  // a voluntary move drags held opponents (BPD no higher than theirs) along: 10 damage unless airborne
+  // a voluntary move drags held opponents (BPD no higher than theirs) along (their Elevation too: reg/elevation.js elevCarry):
+  // "Physically Dragging a Grounded Opponent to a Different Grounded Position will inflict 10 Physical Direct Damage to All Body Parts"
   companions(st) {
     if (computeFor(st).dice.disabled.has("EVA")) return;
     const out = [];
@@ -986,12 +988,14 @@ REG("Drag!", {
       } finally {
         BC_VOLUNTARY--;
       }
-      // only while Grounded (not Airborne, by status or an effect)
-      if (!fxFlag(t, "airborne") && grounded(t)) {
+      const gg = grounded(t) && grounded(st);
+      if (gg) {
         const tC = computeFor(t);
-        t.hp["Main Body"] = Math.max(0, tC.hpOf("Main Body") - 10);
+        tC.parts.forEach(p => {
+          t.hp[p.n] = Math.max(0, tC.hpOf(p.n) - 10);
+        });
       }
-      out.push(tabName(t) + " dragged along (10 damage)");
+      out.push(tabName(t) + " dragged along" + (gg ? " (10 damage to every body part)" : ""));
       // Dedicated Warrior (~Movement~): 5 Damage to any Appendages Binding them
       if (regRule(st, "dwUpgrades"))
         Object.entries(st.boundBy || {})
@@ -1210,17 +1214,21 @@ REG("Focused Release", {
     }
   }
 });
-// Follow!: "They can Follow an Airborne Character as long as they also possess the means to become Airborne themselves" (the
-// flight / jump entries, not while Grounded, or already Airborne); why t can't follow st now, or ""
+// Follow!: "Cannot be Activated if the Character they are trying to Follow changes to an Elevation Level they are incapable of
+// reaching" (ruling 2026-12-08: they follow only if they can reach it); why t can't follow st now, or ""
 function followBlock(t, st) {
-  if (!isAirborne(st) || isAirborne(t)) return "";
-  if (!groundedFx(t) && GROUND_OFF.some(n => hasName(t, n))) return "";
-  return tabName(t) + " can't Follow " + tabName(st) + " into the air (no means to become Airborne)";
+  const l = elevOf(st);
+  if (l === elevOf(t) || elevWays(t)[l] || elevMeans(t, l).length) return "";
+  return tabName(t) + " can't Follow " + tabName(st) + " to " + l + " (no means to reach it)";
 }
 REG("Follow!", {
   rules: { followAction: 1 }, // Dedicated Warrior: One Extra Action when they follow (more.js moveCompanions)
   ability: {
-    ui: () => pickTab(nearOf(ST), "Near character"),
+    ui: () =>
+      pickTab(
+        nearOf(ST).filter(t => nearReach(ST, t)),
+        "Near character"
+      ),
     toggle: () => !!fxNamed(ST, "Following"),
     use: i => {
       const o = fxNamed(ST, "Following");
@@ -1568,51 +1576,56 @@ REG("Jump!", {
     delete st.cur.jumpAtk;
     return " · Jump!: made with the jump (0 AP)";
   },
-  // can always land safely while no Leg / Snake Body is Bound or at 0 HP (fallDown)
+  // can always land safely while no Leg / Snake Body is Bound or at 0 HP (reg/elevation.js safeLand)
   rules: { safeLanding: 1 },
-  // Near an Airborne character this turn: back to Far at the start of the next one, unless they can stay Airborne
-  turnStart(st, o, notes) {
-    const j = st.cur.jumpNear;
-    if (!j) return;
-    delete st.cur.jumpNear;
-    if (!grounded(st) || fxFlag(st, "airborne")) return;
-    const old = groupOf(st);
-    placeIn(st, "new");
-    const g = groupOf(st);
-    if (old && g && old !== g) ENC.rel[relKey(g.id, old.id)] = "Far";
-    notes.push("Jump!: back down, Far from " + (tabOf(j) ? tabName(tabOf(j)) : "them"));
-  },
+  // "move from Near to Distant and Temporarily become Airborne during their Current Turn. They will become Grounded on their Next
+  // Turn and cannot Jump again until their Following Turn" (the landing: reg/elevation.js elevTurnStart, cur.ff kind "jump").
+  // Freely Changes Position while Threatened or Surrounded (the jump's own move)
   ability: {
     cost: { AP: 1 },
     ok: () =>
       C.parts.filter(p => /Leg|Snake/.test(p.n)).some(p => C.hpOf(p.n) <= 0 || ST.bound[p.n])
         ? "A Leg is Bound or at 0 HP"
-        : "",
+        : ST.cur.jumpT != null && (ST.cur.turn | 0) - ST.cur.jumpT < 2
+          ? "They can't Jump again until their Following Turn"
+          : elevPinned(ST)
+            ? "Forcibly Grounded"
+            : !elevOk("Airborne")
+              ? "Airborne is Unavailable here (Environment)"
+              : "",
     ui: () => {
-      const A = TABS.filter(t => t !== ST && (!grounded(t) || fxFlag(t, "airborne")));
-      return A.length
-        ? sel(
-            "",
-            [["", "to Distant"]].concat(A.map(t => [TAB_ID(t), "Near " + tabName(t) + " (Airborne)"])),
-            "",
-            'class="abil-in" data-in="t" style="width:auto"'
-          )
-        : "";
+      const A = ENC.groups.filter(g => g !== groupOf(ST));
+      return sel(
+        "",
+        [
+          ["", "up where they are"],
+          ["dist", "to Distant"]
+        ].concat(A.map(g => [g.id, "Near " + groupLabel(g)])),
+        "",
+        'class="abil-in" data-in="t" style="width:auto"'
+      );
     },
     use: i => {
-      const t = i.t && tabOf(i.t);
       const dw = regRule(ST, "dwUpgrades") ? " · a Physical Offensive Roll this turn goes with the jump (0 AP)" : "";
       if (dw) ST.cur.jumpAtk = ST.cur.turn;
-      if (t && t !== ST && (!grounded(t) || fxFlag(t, "airborne")) && groupOf(t)) {
-        placeIn(ST, groupOf(t).id);
-        ST.cur.jumpNear = TAB_ID(t);
-        return "Jumped Near " + tabName(t) + " (back to Far next turn unless they stay Airborne)" + dw;
+      let where = "";
+      const g0 = i.t && i.t !== "dist" && ENC.groups.find(g => g.id === i.t);
+      if (g0) {
+        placeIn(ST, g0.id);
+        where = " Near " + groupLabel(g0);
+      } else if (i.t === "dist") {
+        const old = groupOf(ST);
+        placeIn(ST, "new");
+        const g = groupOf(ST);
+        if (old && g && old !== g) ENC.rel[relKey(g.id, old.id)] = "Distant";
+        where = " to Distant";
       }
-      const old = groupOf(ST);
-      placeIn(ST, "new");
-      const g = groupOf(ST);
-      if (old && g && old !== g) ENC.rel[relKey(g.id, old.id)] = "Distant";
-      return "Jumped to Distant" + dw;
+      ST.cur.jumpT = ST.cur.turn | 0;
+      if (elevOf(ST) !== "Airborne") {
+        elevSet(ST, "Airborne", "Jump!");
+        freefallStart(ST, "Jump!", "jump");
+      }
+      return "Jumped" + where + ": Airborne this Turn, Grounded at the start of the next" + dw;
     }
   }
 });
@@ -1664,9 +1677,11 @@ REG("Lift", {
         hasName(ST, "Extreme Stretchiness") ||
         computeFor(ST).parts.some(p => /Tentacle/.test(p.n)) ||
         hasName(ST, "Unseen Hand") ||
-        fxFlag(ST, "airborne");
+        aloft(ST);
       if (!can) {
-        note("Lift needs equal or greater Height, Extreme Stretchiness, Tentacles, Unseen Hand or being Airborne.");
+        note(
+          "Lift needs equal or greater Height, Extreme Stretchiness, Tentacles, Unseen Hand or being Floating or Airborne."
+        );
         return false;
       }
       addEffect(t, {
@@ -2489,7 +2504,7 @@ REG("Shove!", {
     cost: { AP: 1 },
     ui: () =>
       pickTab(
-        TABS.filter(t => t !== ST && rangeBetween(ST, t) === "Near"),
+        TABS.filter(t => t !== ST && nearReach(ST, t)),
         "Near character"
       ),
     use: i => {
@@ -3368,13 +3383,19 @@ REG("Too Cool For You", {
 });
 REG("Toss!", {
   order: 20,
-  // a failed toss still moves them, with 1 damage to the Main Body
+  // "Requires Shove! & 30 Or Greater BPD" (the Doc of 2026-12-07): the BPD half, as a warning on the owned Trait
+  ownWarn(st) {
+    const b = computeFor(st).stats.BPD | 0;
+    return b < 30 ? ["Requires 30 Or Greater BPD (has " + b + ")"] : [];
+  },
+  // a failed toss still moves them, with 1 Physical Direct Damage to the Main Body (and Airborne for 1 Turn if that was the toss)
   missed(A, o, p, k, T) {
     if (p.sr !== "Toss!") return;
     const tC = computeFor(T);
     T.hp["Main Body"] = Math.max(0, tC.hpOf("Main Body") - 1);
     placeIn(T, "new");
-    return " · Toss!: still thrown Far (1 damage)";
+    const ev = p.tossAir && elevOf(T) !== "Airborne" ? elevForce(T, "Airborne", "Toss!") : "";
+    return " · Toss!: still thrown Far (1 damage)" + (ev ? " · " + ev : "");
   },
   special: {
     roll: "GRA",
@@ -3388,27 +3409,37 @@ REG("Toss!", {
         ? "Not while anyone involved is Bound / Penetrated or holding someone"
         : "";
     },
+    // "Opponents can be smashed into a Far or Distant Second Opponent with a Successful Grapple Roll, dealing Base Physical Damage to
+    // the Main Body. Opponents who had their Allies Tossed into them will receive Half (Rounded Down) Base Physical Damage"
     land: p => {
       const A = tabOf(p.fromId);
       const d = A ? computeFor(A).stats.BPD | 0 : 0;
-      ST.hp["Main Body"] = Math.max(0, C.hpOf("Main Body") - d);
       placeIn(ST, "new");
       const t2 = p.tossInto && tabOf(p.tossInto);
       let x = "";
       if (t2 && t2 !== ST) {
+        ST.hp["Main Body"] = Math.max(0, C.hpOf("Main Body") - d);
         // Dedicated Warrior (~Movement~): Full Base Physical Damage inflicted on the Second Opponent
         const full = A && regRule(A, "dwUpgrades"),
           h = full ? d : fl(d / 2),
           t2C = computeFor(t2);
         t2.hp["Main Body"] = Math.max(0, t2C.hpOf("Main Body") - h);
-        x = " · " + tabName(t2) + " hit for " + h + (full ? " (BPD)" : " (half BPD)");
+        x =
+          " · " +
+          d +
+          " damage (BPD) to the Main Body · " +
+          tabName(t2) +
+          " hit for " +
+          h +
+          (full ? " (BPD)" : " (half BPD)");
       }
-      return "Tossed Far · " + d + " damage (BPD) to the Main Body" + x;
+      const ev = p.tossAir && elevOf(ST) !== "Airborne" ? elevForce(ST, "Airborne", "Toss!") : "";
+      return "Tossed Far" + x + (ev ? " · " + ev : "");
     },
     replace: 1,
-    info: () => ({ tossInto: ST.roll.tossInto || "" }),
+    info: () => ({ tossInto: ST.roll.tossInto || "", tossAir: ST.roll.tossAir ? 1 : 0 }),
     ui: () =>
-      `<div><label>Toss into</label>${sel("roll.tossInto", [["", "a hard surface"]].concat(TABS.filter(t => t !== ST && rangeBetween(ST, t) !== "Near").map(t => [TAB_ID(t), tabName(t) + " (" + rangeBetween(ST, t) + ")"])), ST.roll.tossInto || "")}</div>`
+      `<div><label>Toss into</label>${sel("roll.tossInto", [["", "— no one —"]].concat(TABS.filter(t => t !== ST && rangeBetween(ST, t) !== "Near").map(t => [TAB_ID(t), tabName(t) + " (" + rangeBetween(ST, t) + ")"])), ST.roll.tossInto || "")}</div><div>${chk("roll.tossAir", !!ST.roll.tossAir, "Airborne for 1 Turn")}</div>`
   }
 });
 REG("Trick Shot", {
@@ -3438,7 +3469,8 @@ REG("Vacuum Blast", {
 });
 REG("Vacuum Jump!", {
   order: 20,
-  // disabled while Airborne (a Leg Bound or at 0 HP): the effect ends and they fall
+  // Disabled while Airborne (a Leg Bound or at 0 HP): the effect ends; with nothing else keeping them up, Freefall (lands safely only
+  // through Jump!, which needs the same Legs)
   sync(st) {
     const e = fxNamed(st, "Airborne (Vacuum Jump!)");
     if (!e) return;
@@ -3460,20 +3492,22 @@ REG("Vacuum Jump!", {
       const o = fxNamed(ST, "Airborne (Vacuum Jump!)");
       if (o) {
         removeEffect(ST, o.id);
-        if (!fxList(ST).some(e => e.flags && e.flags.airborne))
-          ST.status = ST.status.filter(s => !(s.name === "Airborne" && s.src === "Vacuum Jump!"));
+        // ending it themselves: they land safely (through Jump!), unless something else keeps them up
+        if (elevOf(ST) === "Airborne" && !elevMeans(ST, "Airborne").length) elevSet(ST, "Grounded", "Vacuum Jump!");
         return "Landed";
+      }
+      if (elevPinned(ST)) {
+        note(tabName(ST) + " is forcibly Grounded.");
+        return false;
       }
       addEffect(ST, {
         name: "Airborne (Vacuum Jump!)",
         src: "Vacuum Jump!",
         upkeepAP: 1,
-        flags: { airborne: 1, freeMove: 1 }, // freely Change Position while Threatened or Surrounded
-        immune: ["Knock Down", "Rune Trap", "Gooey Trap", "Devious Trap", "Earthquake", "P.R.I.S.O.N"],
-        note: "Immune to Knock Down, traps, Rune Trap, Gooey Trap and Earthquake; 1 AP per turn; ends if a Leg is Bound or at 0 HP"
+        flags: { airborne: 1 },
+        note: "Airborne: 1 AP per turn; ends if a Leg is Bound or at 0 HP (then Freefall)"
       });
-      if (!ST.status.some(s => s.name === "Airborne"))
-        ST.status.push({ name: "Airborne", turns: null, src: "Vacuum Jump!" });
+      if (elevOf(ST) !== "Airborne") elevSet(ST, "Airborne", "Vacuum Jump!");
       return "Airborne";
     }
   }

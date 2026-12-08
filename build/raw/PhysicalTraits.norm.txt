@@ -309,11 +309,11 @@ Can freely Change Position while Threatened or Surrounded during the use of this
 ~~~~
 Jump!
 
-Active | Cost: 1 AP | Neutral Action
+Active | Cost: 1 AP | Neutral Action | Allows Character to Land Safely
 
-Allows a Character to move from Near to Distant and Temporarily become Near Airborne Characters during their Current Turn. Character will automatically become Far from the Airborne Character at the beginning of their Next Turn if they chose to become Near an Airborne Character and cannot remain Airborne themselves.
+Allows a Character to move from Near to Distant and Temporarily become Airborne during their Current Turn. They will become Grounded on their Next Turn and cannot Jump again until their Following Turn.
 
-As long as none of their Legs or Snake Body has been Reduced to 0 HP or Bound, they can always safely become Grounded.
+As long as none of their Legs or Snake Body has been Reduced to 0 HP or Bound, they can always land safely when becoming Grounded.
 
 Can be used to freely Change Position while Threatened or Surrounded.
 
@@ -322,19 +322,9 @@ Vacuum Jump!
 
 Active | Cost: 1 AP per Turn | Neutral Action | Requires Jump! & Legs
 
-Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair. Gives Immunity to the following:
+Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair.
 
-- Knock Down
-- PRISON
-- Shinobi No Jutsu: Traps
-- Rune Trap
-- Sticky Goop: Gooey Trap
-- Devious Trap
-- Earthquake
-
-They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Reduced to 0 HP. If Disabled while Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne or safely become Grounded.
-
-Can be used to freely Change Position while Threatened or Surrounded.
+They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Reduced to 0 HP.
 
 ~~~~
 Follow!
@@ -343,7 +333,7 @@ Active
 
 Allows a Character to automatically change their Position to match Any Character Near them who moves to a Different Position.
 
-Cannot be Activated if the Character they are trying to Follow moves with the use of a Teleportation or Exchange. They can Follow an Airborne Character as long as they also possess the means to become Airborne themselves.
+Cannot be Activated if the Character they are trying to Follow changes to an Elevation Level they are incapable of reaching, Change Position by Teleportation, or Switch Positions with Exchange.
 
 ~~~~
 Carry!
@@ -352,7 +342,7 @@ Active | Cost: 1 AP | Neutral Action
 
 Corruption Stage: Any
 
-Allows a Character to transport an Ally and bring them along with them whenever they change to a different Position. Most Characters can only Carry One Ally at a time. Additional Allies can be Carried depending on their Characteristics.
+Allows a Character to transport an Ally and bring them along with them whenever they change to a Different Position and Elevation Level. Most Characters can only Carry One Ally at a time. Additional Allies can be Carried depending on their Characteristics.
 
 | Carry Limit
 
@@ -407,18 +397,18 @@ Shove!
 
 Active | Cost: 1 AP | Neutral Action
 
-Allows a Character to forcibly change the Position of Any Character Near them to Far as long as their BPD is Equal or Greater than the Character they are Shoving.
+Allows a Character to forcibly change the Position of One Near Character to Far as long as their BPD is Equal or Greater than the Character they are Shoving.
 
 Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character.
 
 ~~~~
 Toss!
 
-Active | Cost: 1 AP | Neutral Action | Requires Shove!
+Active | Cost: 1 AP | Neutral Action | Requires Shove! & 30 Or Greater BPD
 
-Allows a Character to move Any Character Near them by throwing them to a Different Position.
+Allows a Character to move One Near Character by throwing them to a Different Position. The Tossed Character can even be made Airborne for 1 Turn.
 
-Opponents can be smashed into a hard surface or into a Far or Distant Second Opponent with a Successful Grapple Roll, dealing Base Physical Damage to the Main Body. Opponents who had their Allies Tossed into them will receive Half (Rounded Down) Base Physical Damage to their Main Body.
+Opponents can be smashed into a Far or Distant Second Opponent with a Successful Grapple Roll, dealing Base Physical Damage to the Main Body. Opponents who had their Allies Tossed into them will receive Half (Rounded Down) Base Physical Damage to their Main Body.
 
 A Failed Roll will still move the Opponent and inflict 1 Physical Direct Damage to their Main Body.
 
@@ -429,7 +419,7 @@ Slam!
 
 Active | Requires Shove!
 
-Allows a Character to violently change the Position of Any Opponent Near them to Far with Any Physical Attack against their Main Body or Grapple Roll.
+Allows a Character to violently change the Position of One Near Opponent to Far with Any Physical Attack against their Main Body or Grapple Roll.
 
 Any Opponent moved with this Trait can be used as a living projectile to smash into a Second Opponent by making a Second Attack Roll. If Successful, it will deal Additional Damage Equivalent to their Base Physical Damage to the Main Body of the Opponent chosen to be moved and the Same Physical Damage to the Main Body of the Second Opponent. Only Certain Physical Traits are compatible with this Second Physical Roll. These Traits are the following:
 
@@ -444,16 +434,16 @@ Drag!
 
 Active
 
-Allows a Character to violently change the Position of Any Opponent they have Bound or is Binding them by forcibly taking them with them and scraping their bodies against the ground whenever they Change Position. Their New Position will be the same as Character Dragging them about. This can be done as long as the Character hasn’t had their Evasion Disabled and the BPD of the Opponent is Equal or Lower then theirs.
+Allows a Character to forcibly change the Position and Elevation Level of Any Opponent they have Bound or is Binding them whenever as long as their BPD is Equal or Greater than the Opponent they are Dragging and their Evasion hasn’t been Disabled.
 
-Opponents will take 10 Physical Direct Damage to their Main Body each time they change Positions while Grounded.
+Physically Dragging a Grounded Opponent to a Different Grounded Position will inflict 10 Physical Direct Damage to All Body Parts of the Opponent each time they Change Positions.
 
 ~~~~
 Zoom!
 
 Passive | Requires 6 Combined Physical Traits from either Technique or Movement.
 
-What tremendous speed! AP is Doubled while on the ground.
+What tremendous speed! AP is Doubled while Grounded.
 
 Zoom is Disabled if Any Leg is Bound or reduced to 0 HP. Can freely Change Position while Threatened or Surrounded.
 
@@ -734,7 +724,9 @@ Passive
 
 Their heightened senses allow them to notice the unnoticeable. They are unaffected by the following:
 
+- Shinobi No Jutsu: Traps
 - Baal: True Invisibility
+- PRISON
 - Void
 - False Doll
 - Rune Trap
@@ -743,6 +735,7 @@ Their heightened senses allow them to notice the unnoticeable. They are unaffect
 - Doppelganger
 - Stealth
 - Devious Trap
+- Sticky Goop: Gooey Trap
 - Stalker Tentacle
 - Ambush
 - Hidden Compartment
@@ -977,7 +970,7 @@ If they manage to Successfully Bind One Body Part, the Character can use their s
 - They possess Extreme Stretchiness.
 - Can use Tentacles.
 - Has access to Unseen Hand.
-- Currently Airborne.
+- Currently Floating or Airborne.
 
 Evasion is Disabled until all Bound Body Parts are freed.
 

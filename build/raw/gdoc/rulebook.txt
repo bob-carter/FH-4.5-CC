@@ -1,6 +1,6 @@
 Table of Contents
 
-Change Log (10/13/2026)
+Change Log (12/05/2026)
 
 - Game Premise
 - Stats, Rolls, & Level Up
@@ -186,10 +186,6 @@ Passive | Will automatically take effect. May require certain conditions to be m
 Ally | Any Character aligned with another Character.
 
 Opponent | Any Character antagonistic with another Character.
-
-Airborne | Take to the air. Unless they approach, it is not possible for Any Character to get Near them under normal means.
-
-Grounded | Feet firmly planted. All Characters are Grounded by Default and can be approached.
 
 Bound | Body Part has been restricted, limiting their Evasion Roll and potentially their AP.
 
@@ -670,7 +666,33 @@ Ears | Lewd | Curse
 Snake Body | Lewd | Curse. Can only Bound by Grapple Roll Traits, Characteristics, or Pacification Equipment.
 
 ~~~~
-Condensing AP For Roleplay
+Offensive Roll Limit
+
+The Max Number of Offensive Rolls that can be performed per Turn is Six. This is not a limit on AP Use. Characters that possess AP that exceeds the Max Offensive Roll Limit can Condense Multiple of the Same Actions into a Single Roll if they wish to maximise the use of all their AP.
+
+Ex:
+
+Character A has 10 AP. They Condense 4 AP for Two AOE Attacks into One Attack Roll and the reminding 5 AP into One Grapple Roll.
+
+Any Characteristics or Traits that give Additional Offensive Rolls or allow them to be used in place of a Reactionary Roll will not count towards the Max.
+
+AP Condensing Effects
+
+Condensing has Different Effects depending on the Roll.
+
+Attack Damage from Each Action is Added Together. Grapple +4 to Grapple Roll per Additional Action. Lewd +10 PP to Opponent per Additional Action. Violate Increase Penetration Stage by 1 per Additional Action. If at Stage 5 or Higher, +4 to Opponent Sensitivity Roll per Additional Action instead. Curse +4 to Curse Roll per Additional Action.
+
+Fragment Actions Through Multiple Offensive Rolls
+
+Characters can, inversely, Fragment a Single Action across Multiple Offensive Rolls. Every Additional Roll made for a Fragmented Action will replace the Pervious Roll.
+
+Ex:
+
+Character A has 2 AP. They Roll for an AOE Attack and get a 10. Wishing for a better Roll, they Fragment the Action and make an Additional Roll. This new Roll is 40 and replaces the previous 10. Still not satisfied, they Roll again, receiving a 5. This 5 replaces the previous 40.
+
+Keep in mind each Additional Roll will count towards the Offensive Roll Limit.
+
+Using Excessive AP During Roleplay
 
 It can be difficult to write a satisfying narrative with a Character who possesses an excess of AP to use while getting the most out of their Turn. For such Characters, condensing their AP into a few or single written Actions within the roleplay can help maintain the flow of the roleplay without having to sacrifice the mechanical advantage they have. Instead of writing out a multitude of numerous Actions, a Character can narratively perform a single or few Actions, but will still receive the benefits of using their surplus of AP.
 
@@ -1593,13 +1615,13 @@ Total Max HP ÷ 5 = MJ x Number of Lactating Causing Effects
 Milk has applications with the following:
 
 - Apothecary
-- S.P.L.U.R
+- S.P.L.U.R.T
 - Lactokinesis Spells
 
 These require Milk to be Gathered. This can be done with the following:
 
 - Thermos
-- S.P.L.U.R
+- S.P.L.U.R.T
 - Dribble
 
 Impregnation
@@ -2322,13 +2344,16 @@ Heartache
 
 Disrupts the process of converting Mana into a usable form. Prevents the Opponent from Using Mana.
 
+- Anima
 - Level Drain
 - Honeyed Words
+- Hypnagogic Tone
 
 Stunted
 
 Disrupts the flow of Mana. Prevents the Opponent from Recovering Mana.
 
+- Anima
 - Level Drain
 - Fatigue
 - Breath Play
@@ -2337,6 +2362,7 @@ Vulnerable
 
 Makes the Body more susceptible to perversion. Prevents the Opponent from defending against Lewd or Violate Rolls. Does not affect Chastity Barrier.
 
+- Anima
 - Level Drain
 - Heartthrob
 - Pheromone Attraction
@@ -2345,6 +2371,7 @@ Weakness
 
 Saps strength. Prevents the Opponent from using Physical Traits and reducing their Base Physical Damage to Zero.
 
+- Anima
 - Level Drain
 - Aphrodisiac Breath
 - Aphrodisiac Fluid
@@ -2353,19 +2380,11 @@ D.R.A.I.N is also capable of inflicting Special Status Effects.
 
 Relative Character Position
 
+Position
+
 The Position of Characters is an important factor in battle. There are Three Distinct Positions Characters can take: Near, Far, & Distant. The Position of Any Character and Any Groups that are formed will be tracked on its own dedicated space.
 
-Near
-
-No Spell or Physical Offensive Penalty.
-
-Far
-
-No Spell Offensive Penalty | Physical Disabled.
-
-Distant
-
--10 Spell Offensive Penalty | Physical Disabled.
+Near No Spell or Physical Offensive Penalty. Far No Spell Offensive Penalty | Physical Disabled. Distant -10 Spell Offensive Penalty | Physical Disabled.
 
 Below is the general format for how Position is displayed:
 
@@ -2432,7 +2451,9 @@ Ex:
 - Group 1
 
 ~~~~
-Changing Positions during battle is possible. This can be initiated by the Character for 1 AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position.
+Changing Positions
+
+Changing Positions during Battle is possible. This can be initiated by the Character for AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position.
 
 After the change takes place, the Positions of All Characters involved in the change are updated by the GM. Only the Position of the Character who moved and the Group or Character they are moving away or towards will be updated. The following describes how these changes are made:
 
@@ -2517,7 +2538,117 @@ Ex:
 
 - Group 1
 
-Position Changing & Group Dynamics
+~~~~
+Elevation Levels
+
+Where a Character is vertically can influence what Position they can take in relation to Another Character. There are Four Elevation Levels: Airborne, Floating, Grounded, and Subsurface.
+
+While Characters of Different Elevations can occupy the Same Group, depending on their Elevation Level, they will be incapable of Targeting each other with Near-Ranged Actions.
+
+Near-Ranged Interaction
+
+| Airborne | Floating | Grounded | Subsurface
+
+Airborne | Yes | Yes | No | No
+
+Floating | Yes | Yes | Yes | No
+
+Grounded | No | Yes | Yes | Yes
+
+Subsurface | No | No | Yes | Yes
+
+Elevation Level Effects
+
+Grounded
+
+Feet firmly planted.
+
+The Default Elevation Level for All Characters. The Removal of Floating, Airborne, or Subsurface from a Character will result in them becoming Grounded.
+
+Floating & Airborne
+
+Riding the current.
+
+Both bestows Immunity to the following:
+
+- Knock Down
+- PRISON
+- Shinobi No Jutsu: Traps
+- Rune Trap
+- Sticky Goop: Gooey Trap
+- Devious Trap
+- Earthquake
+
+Additionally, they prevent Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded.
+
+Airborne Only
+
+High above all.
+
+Characters gain the ability to make One Additional Evasion Roll after a Failed Roll.
+
+An Airborne Character will go into Freefall if they are Grounded without a means to Safely Land or were made Airborne without the means to sustain that Elevation. Characters incapable of remaining Airborne will go into Freefall and become Grounded on their Following Turn.
+
+Upon being Grounded after a Freefall, this will cause the Character to sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and be Automatically inflicted with Knock Down.
+
+Subsurface
+
+Below underfoot.
+
+The Character is considered Hidden and incapable of Targeting Anyone or Anything besides Themselves or their Items.
+
+Both bestows Immunity to the following:
+
+- Knock Down
+- PRISON
+- Shinobi No Jutsu: Traps
+- Rune Trap
+- Sticky Goop: Gooey Trap
+- Devious Trap
+
+Since they are not too deep underground, they can Surface for 1 AP if they wish to Target Characters and Items outside their Inventory. This will Remove Hidden from them until they Submerge back completely underground for 1 AP. The Character must wait at least 1 Turn after they Surface to be able to Submerge.
+
+While they cannot be Directly Targeted while Submerged, it is possible for an Opponent to Destroy enough of the Earth to forcibly Surface and inflict Damage on All Body Parts. This does require a tremendous amount of force to accomplish. It can be done with a Minimal of 360 Physical or Magical Direct Damage to the Earth itself. If the Damage is Equal or Greater than 720, they will be forcibly Grounded instead.
+
+Even after they have Surfaced, only the Top Half of the Character can be Targeted. This includes:
+
+Head
+
+Shoulders
+
+Right Upper Arm
+
+Right Lower Arm
+
+Left Upper Arm
+
+Left Lower Arm
+
+Chest
+
+Wings
+
+Horns
+
+Tentecles
+
+Environmental Circumstances
+
+Depending on the Current Environment the Roleplay is taking place in, Certain Elevation Levels might be Unavailable or assigned to a Character by the GM due to the Special Circumstances of their Environment. A Character can even be given the ability to Temporarily Change their Elevation Level for 1 AP, even if they do not possess the ability to do so themselves, by the GM if the Special Circumstances of their Environment allow it.
+
+Below are Two Examples for each Elevation Level.
+
+| Potential Reason For Unavailability | Special Circumstances
+
+Airborne | Inside a building with a low ceiling. | Long Freefall.
+
+Floating | Crampled cave. | In the vacuum of space.
+
+Grounded | In the middle of the ocean. | Small underwater tunnel.
+
+Subsurface | Upper floor of a building. | Collapsed underground room.
+
+Group Dynamics
 
 There are a number of key differences involved for Changing Positions and Group Dynamics depending on who the Character is Near. There are Five Different Group Dynamics; Solo, Harmonized, Threatened, Outnumber, and Surrounded.
 
@@ -7822,23 +7953,13 @@ Bestial
 
 Wondrous Wings
 
-Thanks to the superior air mobility afforded by their Wings, they can initiate an Additional Evasion Roll after a Failed Roll Once per Opponent each Turn while they are Airborne. Becoming Airborne or Grounded Cost 0 AP.
+Allows Character to Land Safely
 
-All Attacks that Target their Wings will suffer a -10 Attack Penalty. However, Wings are frail and can be easily Broken with a Single Hit from anything that can inflict Damage. Once that happens, the Character will lose all its benefits and gain a Permanent -20 Evasion Penalty for the duration of the Battle. Both Grapple Rolls and Restraint Pacification Equipment can be used directly on their Wings to Disable them.
+Thanks to their Wings, they can easily switch their Elevation Level from Grounded, Floating, or Airborne. for 0 AP.
 
-Immunity to the following while Airborne:
+All Attacks that Target their Wings will suffer a -10 Attack Penalty. However, Wings are frail and can be easily Broken with a Single Hit from anything that can inflict Damage. Once that happens, the Character will lose all its benefits and gain a Permanent -20 Evasion Penalty for the duration of the Battle.
 
-- Knock Down
-- PRISON
-- Shinobi No Jutsu: Traps
-- Rune Trap
-- Sticky Goop: Gooey Trap
-- Devious Trap
-- Earthquake
-
-If their Wings are Broken or Disabled while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the other means to remain Airborne or safely become Grounded.
-
-Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded.
+Both Grapple Rolls and Restraint Pacification Equipment can be used directly on their Wings to Disable them.
 
 ~~~~
 Prehensile Tail
@@ -8375,7 +8496,7 @@ Incompatible with Handicapped: Missing Leg, Legless, and Serpentine Creature.
 ~~~~
 Legless
 
-They lack any Lower Limbs and Feet. This makes performing Certain Actions that would typically involve the use of Legs much harder unless they are under the influence of Levitation or Airborne.
+They lack any Lower Limbs and Feet. This makes performing Certain Actions that would typically involve the use of Legs much harder unless they are under the influence of anything that changes their Elevation Level to Subsurface, Floating, or Airborne.
 
 - Physically Changing Position. AP Cost is Doubled.
 - Evasion. Permanently Reduced to a 10 Sided Dice.
@@ -8890,7 +9011,7 @@ Snake Body
 
 Double AP Cost
 
-(Default With Levitation Or While Airborne)
+(Default While Floating Or Airborne)
 
 Arm
 
@@ -8898,7 +9019,7 @@ Leg
 
 Disabled
 
-(Default With Levitation Or While Airborne)
+(Default While Floating Or Airborne)
 
 Hips (Tail, Ass, & Genitalia)
 
@@ -15149,7 +15270,7 @@ Leaden | 16
 
 The WC of Any Character is calculated by this Formula:
 
-Base Physical Damage ÷ 2 = WC
+Base Physical Damage ÷ 2 = WC (Rounded Down)
 
 Characters can exceed their WC at a Cost. Every 1 Point in Weight over their WC will give -2 to All Offensive and Reactionary Rolls except Resistance, Barrier, and Sensitivity.
 
@@ -15201,6 +15322,8 @@ Miracle Infused | 40
 Sanctified | 40
 
 Tsukumogami | 10
+
+Deadly Shape | 10
 
 Reload | 10
 
@@ -19482,7 +19605,7 @@ The Curse Strength of Hypnotic Suggestion, Honeyed Words, and Help Me is based o
 
 As it turns out, Recording Voices colored by the Supernatural takes up a lot more memory than one would expect. The Audio Recorder can only hold Five Different Recordings at any time. If need be, a Recording can be Deleted to make room for 1 AP.
 
-Be careful not to Record a High-Pitched Shriek. Doing so will break the Recorder and reduce its HP to Zero.
+Be careful not to Record a High-Pitched Shriek. Doing so will break the Recorder and reduce its OD to Zero.
 
 ~~~~
 Professional Camera
@@ -19524,64 +19647,21 @@ It’s barely good enough to be used on Apparition Characters. The effect only l
 ~~~~
 Umbrella
 
-Passive | Weight: Light | Held | OD: 5/5
+Passive | Weight: Light | Held | OD: 5/5 | Allows Character to Land Safely
 
 Float away on the breeze. For Feather Weight Characters, they can remain Airborne as long as they have their Umbrella Equipped after being affected by or using the following:
 
 | Additional Effects
 
-Flight | Zero Mana needed upon the following Turns. Can last a Max of 3 Turns before falling back to the ground if Trait is Disabled while midair.
+Flight | Can last a Max of 3 Turns before becoming Grounded if Trait is Disabled while Airborne.
 
-Teleportation | Can last a Max of 3 Turns before falling back to the ground.
+Teleportation | Can last a Max of 3 Turns before becoming Grounded.
 
-Toss! | Can last a Max of 2 Turns before falling back to the ground.
+Toss! | Can last a Max of 2 Turns before becoming Grounded.
 
-Jump! | Can last a Max of 2 Turns before falling back to the ground.
+Jump! | Can last a Max of 2 Turns before becoming Grounded.
 
-Vacuum Jump! | 0 AP to remain Airborne. Can last a Max of 3 Turns before falling back to the ground if Trait is Disabled while midair.
-
-While Airborne, unless they approach, it is not possible to get Near them under normal means. The following is a list of Traits that will allow anyone to become Near them:
-
-| Additional Notes
-
-Wondrous Wings | Character will automatically become Far from everyone at the beginning of their Turn if Disabled.
-
-Artificial Lift | Character will automatically become Far from everyone at the beginning of their Turn if Disabled.
-
-Flight | Character will automatically become Far from everyone at the beginning of their Turn once Flight has ended.
-
-Fling | Must use Pull.
-
-Gravity Well | Disables Additional Evasion Roll.
-
-Honeyed Words | Disables Additional Evasion Roll.
-
-Overwhelming Force | Disables Additional Evasion Roll.
-
-Immoveable | Disables Evasion.
-
-Jump! | Character will automatically become Far from everyone at the beginning of their Next Turn.
-
-Vacuum Jump! | Character will automatically become Far from everyone at the beginning of their Turn once Vacuum Jump has ended.
-
-Polarity Charge | Must have them be Attracted.
-
-Push & Pull | Must use Pull.
-
-Teleportation (Used On Self) | Character will automatically become Far from everyone at the beginning of their Next Turn.
-
-Teleportation (Used On Midair Character) | Must be used directly on Character.
-
-Gives Immunity to the following while Airborne:
-
-- PRISON
-- Rune Trap
-- Sticky Goop: Gooey Trap
-- Devious Trap
-- Caltrops
-- Earthquake
-
-If their Umbrella is Destroyed while they are Airborne, Character will fall and sustain 20 Physical Damage to All Body Parts if they lack the means to remain Airborne or safely become Grounded.
+Vacuum Jump! | 0 AP to remain Airborne. Can last a Max of 3 Turns before becoming Grounded if Trait is Disabled while Airborne.
 
 ~~~~
 Sewing Kit
@@ -19607,7 +19687,7 @@ Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP
 
 Comes with a variety of interchangeable bits. It can be used on Cybernetics, Metallic Frame Characters, R.A.P.E, and High Tech Items to repair them in a more effective manner, reducing the Mana Cost for Restoring their ID by Half (Rounded down). When used with Tinker, the Amount of ID Restored is Doubled and can Exceed Max ID.
 
-For those who love creating mischief, it can help make Devious Traps extra sturdy, Doubling their HP. Or quickly dismantling them, Reducing them to 0 HP.
+For those who love creating mischief, it can help make Devious Traps extra sturdy, Doubling their OD. Or quickly dismantling them, Reducing them to 0 OD.
 
 Crazy Glue
 
@@ -20175,9 +20255,11 @@ Authority: Truth Seeker
 
 All that is hidden will be revealed. The Summoner will be able to Ignore the Effects of the following:
 
+- Shinobi No Jutsu: Traps
 - Hidden Compartment
 - Extra Storage
 - Hyperspace Cube
+- PRISON
 - Inter-Dimensional Storage
 - Hidden Stash
 - Bael: True Invisibility
@@ -21274,7 +21356,7 @@ High Tech
 - N.U.L.L (Non-Euclidean Universal Limb Link)
 - P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)
 - S.U.C.C (Supernatural Unit Concavity Creator)
-- S.P.L.U.R (Super Pressurized Lactation Udder Rifle)
+- S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)
 - D.R.A.I.N (Detain Remove Analyze Isolate Negate)
 - Pacification Equipment
 
@@ -21341,21 +21423,7 @@ Artificial Lift
 
 Cost: 1 AP
 
-The power of Flight, now made portable. 1 AP to become Airborne or Grounded.
-
-Immunity to the following while Airborne:
-
-- Knock Down
-- PRISON
-- Shinobi No Jutsu: Traps
-- Rune Trap
-- Sticky Goop: Gooey Trap
-- Devious Trap
-- Earthquake
-
-If their Item is Destroyed or Disabled by an Opponent while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne or safely become Grounded.
-
-Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded.
+The power of Flight, now made portable. 1 AP to change Elevation Level to Grounded, Floating, or Airborne.
 
 Each Item below has its own Additional Effect. Cannot be Equipped if they are already wearing Roller Skates or Jet Boots.
 
@@ -21373,19 +21441,19 @@ Gravity Drive
 
 Active | Weight: Medium | Wearable: Outerwear | OD: 10/10
 
-Manipulates the direction of gravity on the wearer. Grants Feather Weight and Immunity to All Gyrokinesis Traits while Airborne.
+Manipulates the direction of gravity on the wearer. Grants Feather Weight and Immunity to All Gyrokinesis Traits while Floating or Airborne.
 
 Magnetic Rise
 
 Active | Weight: Medium | Wearable: Outerwear | OD: 10/10
 
-Fly by taking advantage of Earth’s magnetic field. Grants +1 AP for Position Change and Immunity to All Magnokinesis Traits while Airborne. Unaffected by EMP Ray.
+Fly by taking advantage of Earth’s magnetic field. Grants +1 AP for Position Change and Immunity to All Magnokinesis Traits while Floating or Airborne. Unaffected by EMP Ray.
 
 Jet Boots
 
 Active | Weight: Light | Wearable: Outerwear | OD: 5/5
 
-Makes maneuvering in the air a breeze. Grants One Additional Evasion Roll after a Failed Roll Once per Opponent each Turn while Airborne.
+Makes maneuvering in the air a breeze. Grants One Additional Evasion Roll after a Failed Roll while Floating.
 
 Must be Equipped to All Legs or else the Item will be Disabled. Cannot be worn if they have Footwear Equipped.
 
@@ -21665,7 +21733,7 @@ All Body Parts can be Equipped with a NULL. If their Head is transported, they w
 
 Interdimensional Space
 
-Body Parts are sent to Interdimensional Space by Default. While inside, the Character will feel as if their Body Part is missing.
+Body Parts are sent to Interdimensional Space by Default. While inside, the Character will feel as if their Body Part is missing. Nothing can Target or Bind the displaced Body Part.
 
 Paired NULL
 
@@ -21737,11 +21805,11 @@ Any Apparitions or Characters under the effects of Incorporeal Near S.U.C.C will
 Sustained Spells will not be drawn in if they had been originally Cast outside the influence of SUCC.
 
 ~~~~
-S.P.L.U.R (Super Pressurized Lactation Udder Rifle)
+S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)
 
 Requires Character to be Lactating.
 
-An unorthodox device that utilizes the excessive Milk produced by the User as a means of Attack. S.P.L.U.R consists of Three Items; Suction Cups, Pressure Tank, and Milk Rifle. Both the Suction Cups and Milk Rifle are Connected to the Tank. As such, Dropping them will only result in them being Unequipped. They can still be easily Reequipped. Additionally, they cannot be taken.
+An unorthodox device that utilizes the excessive Milk produced by the User as a means of Attack. S.P.L.U.R.T consists of Three Items; Suction Cups, Pressure Tank, and Milk Rifle. Both the Suction Cups and Milk Rifle are Connected to the Tank. As such, Dropping them will only result in them being Unequipped. They can still be easily Reequipped. Additionally, they cannot be taken.
 
 If a Tank is Dropped or Taken, however, All Three Items are Affected.
 
@@ -21765,7 +21833,7 @@ Equipped to either their Main Body or Legs, these Pressure Tanks extract Milk fr
 
 When Toggled On, the User will make a Nipple Sensitivity Roll per Suction Cup attached to them Once per Turn. MJ is then stored inside the Tank.
 
-Pressure Tanks come in a variety of Sizes. The Heavier the Tank, the Higher the Amount of Milk can be stored for use. Once the Tank is Full, S.P.L.U.R will Automatically Toggle Off.
+Pressure Tanks come in a variety of Sizes. The Heavier the Tank, the Higher the Amount of Milk can be stored for use. Once the Tank is Full, S.P.L.U.R.T will Automatically Toggle Off.
 
 | Max MJ | OD
 
@@ -22756,6 +22824,7 @@ Modification
 - Miracle Infused
 - Sanctified
 - Tsukumogami
+- Deadly Shape
 - Reload
 - Sentimental Memento
 - Magick Foci
@@ -23565,6 +23634,54 @@ Minion Recruitment | Having the Item Toggled Off, Destroyed, or Removed from Inv
 Faithful Companion | Will start at Level 1. Having the Item Toggled Off, Destroyed, or Removed from Inventory will cause Companion to Disappear. They will return as they were once Toggled back On.
 
 ~~~~
+Deadly Shape
+
+Requires Melee Weapon.
+
+Melee Weapons can be crafted to specialize in a Physical Force depending on its Shape. Each Shape has properties it Excels and Falters at.
+
+Flat
+
+Requires Weapon to be capable of Broken, Concussed, or Knock Down.
+
+Excels
+
+Can Bludgeon those who rely on their High Defenses. DN is ignored. Additionally, Any Attack against a Mana Barrier, regardless if it Successes or Fails, will add the PD of the Attacker to the Mana Cost.
+
+Falters
+
+Most Clothing cannot be Damaged. Only the following Clothing can be Damaged:
+
+- All Protective Gear Helmets
+- Gas Mask
+- Atmospheric Diver Suit
+- Armor Pieces
+
+Edged
+
+Requires Weapon to be capable of Bleed or Sever.
+
+Excels
+
+Can easily Slice apart Clothing and Characters with Low Defenses. SP is ignored. Additionally, Bleed and Sever are Guaranteed against Any Character without DN or Immunities thanks to its pristine sharpness.
+
+Falters
+
+Clashing against anyone or anything with DN will Damage the Weapon. The Amount of Damage is Equivalent to the DN Result of the Target.
+
+Pointed
+
+Requires Weapon to be capable of Bleed.
+
+Excels
+
+Can Pierce through All Defenses. SP upon depletion will not prevent the Remaining Damage from being inflicted on the Target. Additionally, the DN of Any Body Part or Item will be Disabled if the Wielder Rolls within the Top Twenty Percent of their Dice. This Effect is Removed upon the Body Part or Item being Fully Healed or Repaired.
+
+Falters
+
+Rolling within the Bottom Twenty Percent of their Dice and hitting Any Target with DN will instead Reduce the OD of the Weapon to Zero.
+
+~~~~
 Reload
 
 Requires Ranged Weapon.
@@ -24299,7 +24416,7 @@ Lock On
 
 Passive
 
-For Triple the Mana, Characters can make any Single-Target Spell a guaranteed hit. Can bypass the following:
+For Triple the Mana, Characters can make any Single-Target Spell guaranteed. Can bypass the following:
 
 - Shield Bearer
 - Block
@@ -24963,7 +25080,7 @@ Push & Pull
 
 Active | Neutral Action | Immediate Spell | Single-Target / AOE | Tier: Moderate | Undodgeable | Requires Unseen Hand
 
-Using an invisible force, a Character can remotely change the Position of either a Single Character or Multiple Characters within a Group. Airborne Characters can be Pulled Near the Caster and forcibly Grounded. As long as they are capable of becoming Airborne once more, they will only remain Grounded for 1 Turn.
+Using an invisible force, a Character can remotely change the Position of either a Single Character or Multiple Characters within a Group. Characters with a Different Elevation can be Pulled Near the Caster and forcibly given the Elevation Level of the Caster. The opposite can be accomplished as well.
 
 All changes made with Push & Pull are relative to their own Position. Cannot be used on a Bound / Penetrated Character or a Character Binding / Penetrating.
 
@@ -25170,9 +25287,9 @@ One Positive And Negative Charge
 
 - A Positive and Negative Charge on Two Different Targets will Attract them together, preventing either from changing their Position or making Evasion Rolls. The Target who was Charged last will be the one forcibly moved to the other’s Position.
 
-This can be used on an Airborne Character to forcibly Ground them by having them be Attracted to a Grounded Character. They will remain Grounded for as long as they are stuck to the Grounded Character.
+Characters with a Different Elevation will be forcibly given the Elevation Level of the Character they were Attracted to.
 
-- Lead Weight Characters cannot be Repealed or Attracted to or by other Targets, but can Repel Targets from them and Attract Targets to them.
+- Lead Weight Characters cannot be Repelled or Attracted to or by other Targets, but can Repel Targets from them and Attract Targets to them.
 
 Dispelling Charges
 
@@ -25441,7 +25558,7 @@ Spatiokinesis
 
 Teleportation
 
-Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Magnificent | Undodgeable
+Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Magnificent | Undodgeable | Allows Character to Land Safely
 
 Freedom Of Movement
 
@@ -25451,7 +25568,9 @@ While the Caster can freely Teleport themselves as many times they are able to o
 
 Vertical Distance
 
-A Character or Item can be made Airborne by Teleporting it upward. Items will receive 20 Physical Direct Damage upon plummeting into the ground at the end of the Following Character’s Turn unless caught. This will require a Character to either become Near and grab it for 1 AP or use the following:
+A Character can have their Elevation Level changed to Grounded or Airborne. Characters will become Airborne for 1 Turn before going into Freefall unless they have the means to remain Airborne.
+
+Items can also be Teleported into the sky. They will receive 20 Physical Direct Damage upon plummeting into the ground at the end of the Following Character’s Turn unless caught. This will require a Character to either become Near and grab it for 1 AP or use the following:
 
 - Unseen Hand
 - Teleportation
@@ -25460,10 +25579,6 @@ A Character or Item can be made Airborne by Teleporting it upward. Items will re
 - Portal Creation
 
 All Apparel, with the exception of Armor, will be left unharmed by the fall.
-
-Characters, however, at the End of Their Turn will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically be inflicted Knock Down if they lack the means to remain Airborne or safely become Grounded.
-
-Teleporting can be used to keep Characters or Items Airborne or safely Ground them.
 
 Defensive Ability
 
@@ -25484,7 +25599,7 @@ Physical Actions that require the Target to be Near will continue unhindered to 
 
 Only Dropped Items can be Switched with a Character.
 
-Can freely Change Position while Threatened or Surrounded. If a Character is made Airborne, they will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically be inflicted Knock Down if they lack the means to remain Airborne or safely become Grounded.
+If a Character is made Airborne without a means to remain Airborne, they will Fall after 1 Turn and become Forcibly Grounded.
 
 Cannot be used on a Character who is Bound / Penetrated Character or is Binding / Penetrating a Character.
 
@@ -25728,87 +25843,85 @@ Skip To Next Trait
 
 54 | Halve AP (Rounded Down) For 1 Turn
 
-54 | Temporarily Gain One Trait Of Choice For The Remainder Of Battle
-
 55 | Temporarily Lose One Trait Of Choice For The Remainder Of Battle
 
-56 | Double Damage Dealt For 1 Turn
+56 | Temporarily Gain One Trait Of Choice For The Remainder Of Battle
 
-57 | Quadruple Damage Dealt For 1 Turn
+57 | Double Damage Dealt For 1 Turn
 
-58 | Infinite Damage Dealt For 1 Turn
+58 | Quadruple Damage Dealt For 1 Turn
 
-59 | Halve Damage Dealt (Rounded Down) For 1 Turn
+59 | Infinite Damage Dealt For 1 Turn
 
-60 | Quarter Damage Dealt (Rounded Down) For 1 Turn
+60 | Halve Damage Dealt (Rounded Down) For 1 Turn
 
-61 | Zero Damage Dealt For 1 Turn
+61 | Quarter Damage Dealt (Rounded Down) For 1 Turn
 
-62 | Double Damage Received For 1 Turn
+62 | Zero Damage Dealt For 1 Turn
 
-63 | Quadruple Damage Received For 1 Turn
+63 | Double Damage Received For 1 Turn
 
-64 | Infinite Damage Received For 1 Turn
+64 | Quadruple Damage Received For 1 Turn
 
-65 | Halve Damage Received (Rounded Down) For 1 Turn
+65 | Infinite Damage Received For 1 Turn
 
-66 | Quarter Damage Received (Rounded Down) For 1 Turn
+66 | Halve Damage Received (Rounded Down) For 1 Turn
 
-67 | Zero Damage Received For 1 Turn
+67 | Quarter Damage Received (Rounded Down) For 1 Turn
 
-68 | +100 Attack For 1 Turn
+68 | Zero Damage Received For 1 Turn
 
-69 | +100 Grapple For 1 Turn
+69 | +100 Attack For 1 Turn
 
-70 | +100 Lewd For 1 Turn
+70 | +100 Grapple For 1 Turn
 
-71 | +100 Violate For 1 Turn
+71 | +100 Lewd For 1 Turn
 
-72 | +100 Curse For 1 Turn
+72 | +100 Violate For 1 Turn
 
-73 | +100 Evasion For 1 Turn
+73 | +100 Curse For 1 Turn
 
-74 | +100 Escape For 1 Turn
+74 | +100 Evasion For 1 Turn
 
-75 | +100 Struggle For 1 Turn
+75 | +100 Escape For 1 Turn
 
-76 | +100 Resistance For 1 Turn
+76 | +100 Struggle For 1 Turn
 
-77 | -100 Attack For 1 Turn
+77 | +100 Resistance For 1 Turn
 
-78 | -100 Grapple For 1 Turn
+78 | -100 Attack For 1 Turn
 
-79 | -100 Lewd For 1 Turn
+79 | -100 Grapple For 1 Turn
 
-80 | -100 Violate For 1 Turn
+80 | -100 Lewd For 1 Turn
 
-81 | -100 Curse For 1 Turn
+81 | -100 Violate For 1 Turn
 
-82 | -100 Evasion For 1 Turn
+82 | -100 Curse For 1 Turn
 
-83 | -100 Escape For 1 Turn
+83 | -100 Evasion For 1 Turn
 
-84 | -100 Struggle For 1 Turn
+84 | -100 Escape For 1 Turn
 
-85 | -100 Resistance For 1 Turn
+85 | -100 Struggle For 1 Turn
 
-86 | Quadruple Mana Cost For 1 Turn
+86 | -100 Resistance For 1 Turn
 
-87 | Double Mana Cost For 1 Turn
+87 | Quadruple Mana Cost For 1 Turn
 
-88 | Halve Mana Cost (Rounded Down) For 1 Turn
+88 | Double Mana Cost For 1 Turn
 
-89 | Zero Mana Cost For 1 Turn
+89 | Halve Mana Cost (Rounded Down) For 1 Turn
 
-90 | Double CD For The Remainder Of Battle
+90 | Zero Mana Cost For 1 Turn
 
-91 | Halve CD (Rounded Down) For The Remainder Of Battle
+91 | Restore Total CD To Full
 
-92 | Reduce CD To Zero For The Remainder Of Battle
+92 | Reduce Total CD To Zero
 
-93 | Explode & Inflict 200 Physical Damage to All Body Parts with a Static Roll Strength Of 75 On All Characters
+93 | Explode & Inflict 200 Direct EPD to All Body Parts with a Static Roll Strength Of 75 On All Characters
 
-94 | Explode & Inflict 200 Spell Damage to All Body Parts with a Static Roll Strength Of 75 On All Characters
+94 | Explode & Inflict 200 SD to All Body Parts with a Static Roll Strength Of 75 On All Characters
 
 95 | Traits From The Last Character They Targeted Can Be Used For 1 Turn.
 
@@ -25983,10 +26096,11 @@ Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: M
 
 Strengthens the Effects of Lead Weight.
 
-The Evasion Penalty for Lead Weight is Doubled and Characters cannot change their Position unless moved with Teleportation or Exchange. Most means of upward momentum will be Disabled. This includes the following:
+The Evasion Penalty for Lead Weight is Doubled and Characters cannot change their Position unless moved with Teleportation or Exchange. All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum will be Disabled. This includes the following:
 
 - Wondrous Wings
 - Artificial Lift
+- Levitation
 - Flight
 - Jump!
 - Vacuum Jump!
@@ -26023,10 +26137,11 @@ Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: M
 
 Immensely strengthens the Effects of Lead Weight.
 
-Evasion and All Physical Actions are Disabled. The ability to change Positions is Disabled as well unless moved with Teleportation or Exchange. This includes most means of upward momentum such as:
+Evasion and All Physical Actions are Disabled. The ability to change Positions is Disabled as well unless moved with Teleportation or Exchange. All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum is Disabled such as:
 
 - Wondrous Wings
 - Artificial Lift
+- Levitation
 - Flight
 - Jump!
 - Vacuum Jump!
@@ -26063,10 +26178,11 @@ Active | Neutral Action | Sustained Spell | Omni | Tier: Major
 
 Forcibly draw in Everyone and All Dropped Items to the Same Position as the Position the Spell was Cast on. While Active, this Spell will continuously pull everyone to that Position, nullifying all attempts to Change their Position.
 
-The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Ground them. The following will be Disabled:
+The gravitational distortion is strong enough to drag down All Floating and Airborne Characters. This will Forcibly change their Elevation Level to Grounded. The following will be Disabled:
 
 - Wondrous Wings
 - Artificial Lift
+- Levitation
 - Flight
 - Jump!
 - Vacuum Jump!
@@ -26137,42 +26253,16 @@ Levitation
 
 Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate
 
-This Spell can suspend someone a couple inches off the ground. While under the influence of Levitation, they are considered neither Grounded or Airborne. With their increased mobility, they can initiate an Additional Evasion Roll after a Failed Roll.
-
-Immunity to the following:
-
-- Knock Down
-- PRISON
-- Shinobi No Jutsu: Traps
-- Rune Trap
-- Sticky Goop: Gooey Trap
-- Devious Trap
-- Earthquake
-
-Can have its effects overridden by Flight. This will not Cancel the Spell.
-
-Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position.
+This Spell can gently suspend someone off the ground, Floating them up like a balloon. The Character can become Grounded for 1 AP, but this will Cancel Levitation.
 
 ~~~~
 Flight
 
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major | Requires Levitation
+Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major | Requires Levitation | Allows Character to Land Safely
 
-This Spell allows anyone to freely soar through the sky, becoming Airborne and allowing them to become Near other Airborne Characters. With their increased mobility, they can initiate an Additional Evasion Roll after a Failed Roll and is granted Immunity to the following:
+This Spell allows anyone to freely soar through the sky, allowing them to become Airborne. The Character can become Grounded for 1 AP, but this will Cancel Flight.
 
-- Knock Down
-- PRISON
-- Shinobi No Jutsu: Traps
-- Rune Trap
-- Sticky Goop: Gooey Trap
-- Devious Trap
-- Earthquake
-
-To become Grounded, the Spell has to be Canceled. If Flight is forcibly undone by an Opponent while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne or safely become Grounded.
-
-Casting Flight on anybody or anything under the influence of Levitation will override its effects, but not Cancel the Spell itself.
-
-Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded.
+If a Character is under the influence of both Levitation and Flight, they will be capable of switching back and forth from Floating to Airborne for 0 AP.
 
 ~~~~
 Accelerate
@@ -26552,9 +26642,11 @@ Active | Curse Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn
 
 Their Voice can be used to magically compel an Opponent to move Near them. The Opponent will need to make a Resistance Roll against their Curse Roll. A Failed Roll will force them to change their Position on their Next Turn.
 
-Airborne Opponents drawn to them will be forcibly Grounded. As long as they are capable of becoming Airborne once more, they will only remain Grounded for 1 Turn.
+Characters with a Different Elevation then their Opponent can still be compelled Near them and forcibly given the Elevation Level they have as long as the Opponent is capable of becoming Near.
 
-Cannot be used on a Character incapable of Changing Position or if the user’s Mouth is being Penetrated. Can only be used Once per Turn.
+Cannot be used on a Character incapable of Changing Position.
+
+Has a Chance to inflict Heartache.
 
 ~~~~
 Hypnagogic Tone
@@ -26563,7 +26655,7 @@ Corruption Stage: Sinful Or Higher
 
 Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn
 
-Shh. Relax. Using their Voice, the Character can soothe the minds of their Opponents, lowering their mental defenses as they sink into a hazy bliss. -5 Resistance per use.
+Shh. Relax. Using their Voice, the Character can soothe the minds of their Opponents, lowering their mental defenses as they sink into a hazy bliss. Opponents can prevent the deterioration of their mind by making a Resistance Roll of 70 or Greater. If they Fail, the Opponent will receive a -5 Resistance Penalty.
 
 The Penalty is Cumulative, but will be Removed from the Affected Opponent under the following circumstances:
 
@@ -26571,11 +26663,9 @@ The Penalty is Cumulative, but will be Removed from the Affected Opponent under 
 - At the End of Battle.
 - Affected Opponent is Successfully Targeted with an Attack or Violate Roll.
 
-Opponent must be Near.
+Opponent must be Near. Has a Chance to inflict Heartache.
 
-Cannot be Activated if the Character’s Mouth is being Penetrated. Can only be used Once per Turn.
-
-Has a Chance to inflict Heartache.
+Cannot be Activated if the Character’s Mouth is being Penetrated.
 
 ~~~~
 Help Me
@@ -26596,7 +26686,7 @@ Any Spell that isn’t Cast at a Specific Tier will have its Tier decided random
 4. Monumental
 5. Magnificent
 
-Cannot be used on a Bound / Penetrated Opponent or if the Character’s Mouth is being Penetrated. Can only be used Once per Turn.
+Cannot be used on a Bound / Penetrated Opponent or if the Character’s Mouth is being Penetrated.
 
 Opponent must be Near.
 
@@ -27610,7 +27700,7 @@ Imbued Barriers & Shields
 
 Anima Mana Barriers will Always Succeed regardless of Roll. Anima Shields are Invulnerable. They Cost 5 Max HP for Every Attack they endure. While this does greatly boost their defensive capabilities, this does not make them immune to the Characteristics and Traits capable of bypassing their protection.
 
-Can inflict Any One Special Status Effect of Choice on Opponents if they Roll within the Top Twenty Percent of their Dice Size.
+Can inflict Any One Special Status Effect of Choice on Opponents.
 
 ~~~~
 Soul Rend
@@ -27909,7 +27999,7 @@ Item Shift
 
 Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major
 
-Change Any One Item into a Weapon, Shield, Ammo, Explosion, Apparel, Utility, Pacification Equipment, or Something. The Item it is changed to must have the Same Weight Tier as its Original Form. Regardless of what it is changed to, the Item will always retain the OD of its Original Form.
+Change Any One Item into a Weapon, Shield, Ammo, Explosion, Apparel, Utility, Pacification Equipment, or Something. The Item it is changed to must have the Same Weight Tier as its Original Form. Regardless of what it is changed to, the Item will always retain the OD of its Original Form. Any Modifications that are incompatible with the Item’s New Form will be Temporarily Disabled.
 
 Items revert back to their Original Form at the End of Battle. Does not affect Tool Conversion: Sentient Sex Doll, Consumables, or Items being worn by a Character.
 
@@ -27944,7 +28034,18 @@ Exotic
 - Quarter OD (Rounded Down)
 - Doubled Extra Physical Damage
 
-Items revert back to their Original Form at the End of Battle, but can retain their Changed Formed if the Owner desires it.
+Items revert back to their Original Form at the End of Battle, but can retain their Changed Form if the Owner desires it.
+
+~~~~
+Weapon Alteration
+
+Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major
+
+Change the Shape of One Melee Weapon to adapt to the Defenses of your Opponents or the Limitations of One Ranged Weapon to shift its Damage.
+
+This can Grant, Alter, or Remove either Deadly Shape or Reload. Altering a Melee Weapon with Deadly Shape will also allow the Caster to change what Status Effect the Weapon is capable of.
+
+Weapons will revert back to their Original Form at the End of Battle, but can retain their Changed Form if the Owner desires it.
 
 ~~~~
 Perfect Fit
@@ -28805,11 +28906,11 @@ Can freely Change Position while Threatened or Surrounded during the use of this
 ~~~~
 Jump!
 
-Active | Cost: 1 AP | Neutral Action
+Active | Cost: 1 AP | Neutral Action | Allows Character to Land Safely
 
-Allows a Character to move from Near to Distant and Temporarily become Near Airborne Characters during their Current Turn. Character will automatically become Far from the Airborne Character at the beginning of their Next Turn if they chose to become Near an Airborne Character and cannot remain Airborne themselves.
+Allows a Character to move from Near to Distant and Temporarily become Airborne during their Current Turn. They will become Grounded on their Next Turn and cannot Jump again until their Following Turn.
 
-As long as none of their Legs or Snake Body has been Reduced to 0 HP or Bound, they can always safely become Grounded.
+As long as none of their Legs or Snake Body has been Reduced to 0 HP or Bound, they can always land safely when becoming Grounded.
 
 Can be used to freely Change Position while Threatened or Surrounded.
 
@@ -28818,19 +28919,9 @@ Vacuum Jump!
 
 Active | Cost: 1 AP per Turn | Neutral Action | Requires Jump! & Legs
 
-Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair. Gives Immunity to the following:
+Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair.
 
-- Knock Down
-- PRISON
-- Shinobi No Jutsu: Traps
-- Rune Trap
-- Sticky Goop: Gooey Trap
-- Devious Trap
-- Earthquake
-
-They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Reduced to 0 HP. If Disabled while Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne or safely become Grounded.
-
-Can be used to freely Change Position while Threatened or Surrounded.
+They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Reduced to 0 HP.
 
 ~~~~
 Follow!
@@ -28839,7 +28930,7 @@ Active
 
 Allows a Character to automatically change their Position to match Any Character Near them who moves to a Different Position.
 
-Cannot be Activated if the Character they are trying to Follow moves with the use of a Teleportation or Exchange. They can Follow an Airborne Character as long as they also possess the means to become Airborne themselves.
+Cannot be Activated if the Character they are trying to Follow changes to an Elevation Level they are incapable of reaching, Change Position by Teleportation, or Switch Positions with Exchange.
 
 ~~~~
 Carry!
@@ -28848,7 +28939,7 @@ Active | Cost: 1 AP | Neutral Action
 
 Corruption Stage: Any
 
-Allows a Character to transport an Ally and bring them along with them whenever they change to a different Position. Most Characters can only Carry One Ally at a time. Additional Allies can be Carried depending on their Characteristics.
+Allows a Character to transport an Ally and bring them along with them whenever they change to a Different Position and Elevation Level. Most Characters can only Carry One Ally at a time. Additional Allies can be Carried depending on their Characteristics.
 
 | Carry Limit
 
@@ -28903,18 +28994,18 @@ Shove!
 
 Active | Cost: 1 AP | Neutral Action
 
-Allows a Character to forcibly change the Position of Any Character Near them to Far as long as their BPD is Equal or Greater than the Character they are Shoving.
+Allows a Character to forcibly change the Position of One Near Character to Far as long as their BPD is Equal or Greater than the Character they are Shoving.
 
 Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character.
 
 ~~~~
 Toss!
 
-Active | Cost: 1 AP | Neutral Action | Requires Shove!
+Active | Cost: 1 AP | Neutral Action | Requires Shove! & 30 Or Greater BPD
 
-Allows a Character to move Any Character Near them by throwing them to a Different Position.
+Allows a Character to move One Near Character by throwing them to a Different Position. The Tossed Character can even be made Airborne for 1 Turn.
 
-Opponents can be smashed into a hard surface or into a Far or Distant Second Opponent with a Successful Grapple Roll, dealing Base Physical Damage to the Main Body. Opponents who had their Allies Tossed into them will receive Half (Rounded Down) Base Physical Damage to their Main Body.
+Opponents can be smashed into a Far or Distant Second Opponent with a Successful Grapple Roll, dealing Base Physical Damage to the Main Body. Opponents who had their Allies Tossed into them will receive Half (Rounded Down) Base Physical Damage to their Main Body.
 
 A Failed Roll will still move the Opponent and inflict 1 Physical Direct Damage to their Main Body.
 
@@ -28925,7 +29016,7 @@ Slam!
 
 Active | Requires Shove!
 
-Allows a Character to violently change the Position of Any Opponent Near them to Far with Any Physical Attack against their Main Body or Grapple Roll.
+Allows a Character to violently change the Position of One Near Opponent to Far with Any Physical Attack against their Main Body or Grapple Roll.
 
 Any Opponent moved with this Trait can be used as a living projectile to smash into a Second Opponent by making a Second Attack Roll. If Successful, it will deal Additional Damage Equivalent to their Base Physical Damage to the Main Body of the Opponent chosen to be moved and the Same Physical Damage to the Main Body of the Second Opponent. Only Certain Physical Traits are compatible with this Second Physical Roll. These Traits are the following:
 
@@ -28940,16 +29031,16 @@ Drag!
 
 Active
 
-Allows a Character to violently change the Position of Any Opponent they have Bound or is Binding them by forcibly taking them with them and scraping their bodies against the ground whenever they Change Position. Their New Position will be the same as Character Dragging them about. This can be done as long as the Character hasn’t had their Evasion Disabled and the BPD of the Opponent is Equal or Lower then theirs.
+Allows a Character to forcibly change the Position and Elevation Level of Any Opponent they have Bound or is Binding them whenever as long as their BPD is Equal or Greater than the Opponent they are Dragging and their Evasion hasn’t been Disabled.
 
-Opponents will take 10 Physical Direct Damage to their Main Body each time they change Positions while Grounded.
+Physically Dragging a Grounded Opponent to a Different Grounded Position will inflict 10 Physical Direct Damage to All Body Parts of the Opponent each time they Change Positions.
 
 ~~~~
 Zoom!
 
 Passive | Requires 6 Combined Physical Traits from either Technique or Movement.
 
-What tremendous speed! AP is Doubled while on the ground.
+What tremendous speed! AP is Doubled while Grounded.
 
 Zoom is Disabled if Any Leg is Bound or reduced to 0 HP. Can freely Change Position while Threatened or Surrounded.
 
@@ -29230,7 +29321,9 @@ Passive
 
 Their heightened senses allow them to notice the unnoticeable. They are unaffected by the following:
 
+- Shinobi No Jutsu: Traps
 - Baal: True Invisibility
+- PRISON
 - Void
 - False Doll
 - Rune Trap
@@ -29239,6 +29332,7 @@ Their heightened senses allow them to notice the unnoticeable. They are unaffect
 - Doppelganger
 - Stealth
 - Devious Trap
+- Sticky Goop: Gooey Trap
 - Stalker Tentacle
 - Ambush
 - Hidden Compartment
@@ -29473,7 +29567,7 @@ If they manage to Successfully Bind One Body Part, the Character can use their s
 - They possess Extreme Stretchiness.
 - Can use Tentacles.
 - Has access to Unseen Hand.
-- Currently Airborne.
+- Currently Floating or Airborne.
 
 Evasion is Disabled until all Bound Body Parts are freed.
 
@@ -29707,7 +29801,7 @@ A Lewd Roll that consists of a concentrated liquid that when absorbed can cause 
 
 A Successful Roll on Oral will allow Lewd and Violate Rolls to force the Opponent to make Oral Sensitivity Rolls for the remainder of the Battle.
 
-Has a Chance to inflict Heartache.
+Has a Chance to inflict Weakness.
 
 ~~~~
 Aphrodisiac Breath
@@ -29730,7 +29824,7 @@ Fourth (Max) | +40 | +20
 
 Any exposure to Aphrodisiac Breath will allow All Lewd and Violate Rolls to force the Opponent to make Oral Sensitivity Rolls for the Remainder of the Battle.
 
-Has a Chance to inflict Heartache.
+Has a Chance to inflict Weakness.
 
 Opponent must be Near. Can be Stacked.
 

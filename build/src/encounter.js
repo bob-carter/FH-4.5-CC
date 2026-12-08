@@ -330,22 +330,25 @@ const nRollsSel = R =>
   );
 // Physical attacks need the target Near (Sharpshooter / Vacuum Blast reach further); Spells take −10 against Distant
 // rule spellsNear (Sharpshooter): their Spells only reach Near
+// Elevation Levels (reg/elevation.js elevBlock): a Near-Ranged Action can't reach a Near character at an Elevation the table says No
+// to; a Submerged character can only Target themselves or their Items
 function rangeBlock(key, spell) {
+  const T = rollTargets();
   if (spell && spellsNearOn(ST)) {
-    const far = rollTargets().filter(t => t !== ST && rangeBetween(ST, t) !== "Near");
+    const far = T.filter(t => t !== ST && rangeBetween(ST, t) !== "Near");
     return far.length
       ? "Spells only reach Near characters (Sharpshooter): " +
           far.map(tabName).join(", ") +
           " is " +
           rangeBetween(ST, far[0])
-      : "";
+      : elevBlock(T, true);
   }
-  if (!key || spell || !OFFR.includes(key)) return "";
-  if (anyRangeOn(ST) || regFirst("rangeOK", ST, key)) return "";
-  const far = rollTargets().filter(t => rangeBetween(ST, t) !== "Near");
+  if (!key || spell || !OFFR.includes(key)) return elevBlock(T, false);
+  if (anyRangeOn(ST) || regFirst("rangeOK", ST, key)) return elevBlock(T, false);
+  const far = T.filter(t => rangeBetween(ST, t) !== "Near");
   return far.length
     ? "Physical " + RNAME[key] + " can't reach " + far.map(tabName).join(", ") + " (" + rangeBetween(ST, far[0]) + ")"
-    : "";
+    : elevBlock(T, true);
 }
 // a record's rule rangeMod {Distant, Near} replaces this for its owner's Offensive Rolls (Eagle Eyed)
 function rangePenalty(spell, off, key) {
@@ -375,6 +378,12 @@ const PART_TARGET = [
 ];
 // st's roll of this type at that body part: why it can't, or ""
 function partTargetBlock(st, type, part) {
+  {
+    // a Surfaced Subsurface target: only the top half (reg/elevation.js surfBlock)
+    const tg = part && OFFR.includes(type) ? rollTargets()[0] : null;
+    const sb = tg && surfBlock(tg, part);
+    if (sb) return sb;
+  }
   if (!["ATT", "GRA", "CUR"].includes(type) || !part) return "";
   const row = PART_TARGET.find(([re]) => re.test(part));
   if (!row || row[1].includes(type)) return "";
@@ -747,6 +756,10 @@ function lewdPart(tC, z) {
 // flags nipT / clitT change the threshold). Returns why it can't, or "".
 function zoneBlock(t, type, z) {
   if (type !== "LEW" && type !== "VIO") return "";
+  {
+    const sb = surfBlock(t, null, z); // Surfaced: only the top half
+    if (sb) return sb;
+  }
   const pp = t.cur.pp | 0,
     f = computeFor(t).flags,
     nm =
@@ -1522,7 +1535,8 @@ function sendIncoming(info) {
   T.forEach(t => {
     const tC = computeFor(t);
     // Base Mechanics, Key Terms: a Hidden character can't be targeted by Opponents or Allies
-    if (t !== ST && t.status.some(s => s.name === "Hidden")) {
+    // (rule targetsHidden: a Trait or Characteristic that can Target Hidden opponents, ruling 2026-12-08)
+    if (t !== ST && t.status.some(s => s.name === "Hidden") && !regRule(ST, "targetsHidden")) {
       immune.push(tabName(t) + " (Hidden)");
       return;
     }

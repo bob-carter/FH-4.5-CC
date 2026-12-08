@@ -1005,6 +1005,11 @@ function immuneTo(st, n) {
     .replace(/\s*\(.*\)$/, "")
     .split(":")[0]
     .trim();
+  {
+    // Floating & Airborne (Subsurface: but Earthquake): the Elevation Levels' Immunities (reg/elevation.js)
+    const l = typeof elevImmune === "function" ? elevImmune(st, n, b) : "";
+    if (l) return l;
+  }
   for (const [, , R] of regOwned(st))
     if (Array.isArray(R.immune) && (R.immune.includes(n) || R.immune.includes(b))) return R.name;
   // worn Pacification Equipment (Blindfold): wornImmune lists

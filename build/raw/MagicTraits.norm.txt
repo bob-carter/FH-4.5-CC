@@ -453,7 +453,7 @@ Lock On
 
 Passive
 
-For Triple the Mana, Characters can make any Single-Target Spell a guaranteed hit. Can bypass the following:
+For Triple the Mana, Characters can make any Single-Target Spell guaranteed. Can bypass the following:
 
 - Shield Bearer
 - Block
@@ -1117,7 +1117,7 @@ Push & Pull
 
 Active | Neutral Action | Immediate Spell | Single-Target / AOE | Tier: Moderate | Undodgeable | Requires Unseen Hand
 
-Using an invisible force, a Character can remotely change the Position of either a Single Character or Multiple Characters within a Group. Airborne Characters can be Pulled Near the Caster and forcibly Grounded. As long as they are capable of becoming Airborne once more, they will only remain Grounded for 1 Turn.
+Using an invisible force, a Character can remotely change the Position of either a Single Character or Multiple Characters within a Group. Characters with a Different Elevation can be Pulled Near the Caster and forcibly given the Elevation Level of the Caster. The opposite can be accomplished as well.
 
 All changes made with Push & Pull are relative to their own Position. Cannot be used on a Bound / Penetrated Character or a Character Binding / Penetrating.
 
@@ -1324,9 +1324,9 @@ One Positive And Negative Charge
 
 - A Positive and Negative Charge on Two Different Targets will Attract them together, preventing either from changing their Position or making Evasion Rolls. The Target who was Charged last will be the one forcibly moved to the other’s Position.
 
-This can be used on an Airborne Character to forcibly Ground them by having them be Attracted to a Grounded Character. They will remain Grounded for as long as they are stuck to the Grounded Character.
+Characters with a Different Elevation will be forcibly given the Elevation Level of the Character they were Attracted to.
 
-- Lead Weight Characters cannot be Repealed or Attracted to or by other Targets, but can Repel Targets from them and Attract Targets to them.
+- Lead Weight Characters cannot be Repelled or Attracted to or by other Targets, but can Repel Targets from them and Attract Targets to them.
 
 Dispelling Charges
 
@@ -1595,7 +1595,7 @@ Spatiokinesis
 
 Teleportation
 
-Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Magnificent | Undodgeable
+Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Magnificent | Undodgeable | Allows Character to Land Safely
 
 Freedom Of Movement
 
@@ -1605,7 +1605,9 @@ While the Caster can freely Teleport themselves as many times they are able to o
 
 Vertical Distance
 
-A Character or Item can be made Airborne by Teleporting it upward. Items will receive 20 Physical Direct Damage upon plummeting into the ground at the end of the Following Character’s Turn unless caught. This will require a Character to either become Near and grab it for 1 AP or use the following:
+A Character can have their Elevation Level changed to Grounded or Airborne. Characters will become Airborne for 1 Turn before going into Freefall unless they have the means to remain Airborne.
+
+Items can also be Teleported into the sky. They will receive 20 Physical Direct Damage upon plummeting into the ground at the end of the Following Character’s Turn unless caught. This will require a Character to either become Near and grab it for 1 AP or use the following:
 
 - Unseen Hand
 - Teleportation
@@ -1614,10 +1616,6 @@ A Character or Item can be made Airborne by Teleporting it upward. Items will re
 - Portal Creation
 
 All Apparel, with the exception of Armor, will be left unharmed by the fall.
-
-Characters, however, at the End of Their Turn will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically be inflicted Knock Down if they lack the means to remain Airborne or safely become Grounded.
-
-Teleporting can be used to keep Characters or Items Airborne or safely Ground them.
 
 Defensive Ability
 
@@ -1638,7 +1636,7 @@ Physical Actions that require the Target to be Near will continue unhindered to 
 
 Only Dropped Items can be Switched with a Character.
 
-Can freely Change Position while Threatened or Surrounded. If a Character is made Airborne, they will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically be inflicted Knock Down if they lack the means to remain Airborne or safely become Grounded.
+If a Character is made Airborne without a means to remain Airborne, they will Fall after 1 Turn and become Forcibly Grounded.
 
 Cannot be used on a Character who is Bound / Penetrated Character or is Binding / Penetrating a Character.
 
@@ -2135,10 +2133,11 @@ Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: M
 
 Strengthens the Effects of Lead Weight.
 
-The Evasion Penalty for Lead Weight is Doubled and Characters cannot change their Position unless moved with Teleportation or Exchange. Most means of upward momentum will be Disabled. This includes the following:
+The Evasion Penalty for Lead Weight is Doubled and Characters cannot change their Position unless moved with Teleportation or Exchange. All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum will be Disabled. This includes the following:
 
 - Wondrous Wings
 - Artificial Lift
+- Levitation
 - Flight
 - Jump!
 - Vacuum Jump!
@@ -2175,10 +2174,11 @@ Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: M
 
 Immensely strengthens the Effects of Lead Weight.
 
-Evasion and All Physical Actions are Disabled. The ability to change Positions is Disabled as well unless moved with Teleportation or Exchange. This includes most means of upward momentum such as:
+Evasion and All Physical Actions are Disabled. The ability to change Positions is Disabled as well unless moved with Teleportation or Exchange. All Floating and Airborne Characters will be Forcibly Grounded while most means of upward momentum is Disabled such as:
 
 - Wondrous Wings
 - Artificial Lift
+- Levitation
 - Flight
 - Jump!
 - Vacuum Jump!
@@ -2215,10 +2215,11 @@ Active | Neutral Action | Sustained Spell | Omni | Tier: Major
 
 Forcibly draw in Everyone and All Dropped Items to the Same Position as the Position the Spell was Cast on. While Active, this Spell will continuously pull everyone to that Position, nullifying all attempts to Change their Position.
 
-The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Ground them. The following will be Disabled:
+The gravitational distortion is strong enough to drag down All Floating and Airborne Characters. This will Forcibly change their Elevation Level to Grounded. The following will be Disabled:
 
 - Wondrous Wings
 - Artificial Lift
+- Levitation
 - Flight
 - Jump!
 - Vacuum Jump!
@@ -2289,42 +2290,16 @@ Levitation
 
 Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate
 
-This Spell can suspend someone a couple inches off the ground. While under the influence of Levitation, they are considered neither Grounded or Airborne. With their increased mobility, they can initiate an Additional Evasion Roll after a Failed Roll.
-
-Immunity to the following:
-
-- Knock Down
-- PRISON
-- Shinobi No Jutsu: Traps
-- Rune Trap
-- Sticky Goop: Gooey Trap
-- Devious Trap
-- Earthquake
-
-Can have its effects overridden by Flight. This will not Cancel the Spell.
-
-Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position.
+This Spell can gently suspend someone off the ground, Floating them up like a balloon. The Character can become Grounded for 1 AP, but this will Cancel Levitation.
 
 ~~~~
 Flight
 
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major | Requires Levitation
+Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major | Requires Levitation | Allows Character to Land Safely
 
-This Spell allows anyone to freely soar through the sky, becoming Airborne and allowing them to become Near other Airborne Characters. With their increased mobility, they can initiate an Additional Evasion Roll after a Failed Roll and is granted Immunity to the following:
+This Spell allows anyone to freely soar through the sky, allowing them to become Airborne. The Character can become Grounded for 1 AP, but this will Cancel Flight.
 
-- Knock Down
-- PRISON
-- Shinobi No Jutsu: Traps
-- Rune Trap
-- Sticky Goop: Gooey Trap
-- Devious Trap
-- Earthquake
-
-To become Grounded, the Spell has to be Canceled. If Flight is forcibly undone by an Opponent while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne or safely become Grounded.
-
-Casting Flight on anybody or anything under the influence of Levitation will override its effects, but not Cancel the Spell itself.
-
-Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded.
+If a Character is under the influence of both Levitation and Flight, they will be capable of switching back and forth from Floating to Airborne for 0 AP.
 
 ~~~~
 Accelerate
@@ -2704,9 +2679,9 @@ Active | Curse Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn
 
 Their Voice can be used to magically compel an Opponent to move Near them. The Opponent will need to make a Resistance Roll against their Curse Roll. A Failed Roll will force them to change their Position on their Next Turn.
 
-Airborne Opponents drawn to them will be forcibly Grounded. As long as they are capable of becoming Airborne once more, they will only remain Grounded for 1 Turn.
+Characters with a Different Elevation then their Opponent can still be compelled Near them and forcibly given the Elevation Level they have as long as the Opponent is capable of becoming Near.
 
-Cannot be used on a Character incapable of Changing Position or if the user’s Mouth is being Penetrated. Can only be used Once per Turn.
+Cannot be used on a Character incapable of Changing Position.
 
 Has a Chance to inflict Heartache.
 
@@ -2748,7 +2723,7 @@ Any Spell that isn’t Cast at a Specific Tier will have its Tier decided random
 4. Monumental
 5. Magnificent
 
-Cannot be used on a Bound / Penetrated Opponent or if the Character’s Mouth is being Penetrated. Can only be used Once per Turn.
+Cannot be used on a Bound / Penetrated Opponent or if the Character’s Mouth is being Penetrated.
 
 Opponent must be Near.
 
@@ -3762,7 +3737,7 @@ Imbued Barriers & Shields
 
 Anima Mana Barriers will Always Succeed regardless of Roll. Anima Shields are Invulnerable. They Cost 5 Max HP for Every Attack they endure. While this does greatly boost their defensive capabilities, this does not make them immune to the Characteristics and Traits capable of bypassing their protection.
 
-Can inflict Any One Special Status Effect of Choice on Opponents if they Roll within the Top Twenty Percent of their Dice Size.
+Can inflict Any One Special Status Effect of Choice on Opponents.
 
 ~~~~
 Soul Rend
@@ -4061,7 +4036,7 @@ Item Shift
 
 Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major
 
-Change Any One Item into a Weapon, Shield, Ammo, Explosion, Apparel, Utility, Pacification Equipment, or Something. The Item it is changed to must have the Same Weight Tier as its Original Form. Regardless of what it is changed to, the Item will always retain the OD of its Original Form.
+Change Any One Item into a Weapon, Shield, Ammo, Explosion, Apparel, Utility, Pacification Equipment, or Something. The Item it is changed to must have the Same Weight Tier as its Original Form. Regardless of what it is changed to, the Item will always retain the OD of its Original Form. Any Modifications that are incompatible with the Item’s New Form will be Temporarily Disabled.
 
 Items revert back to their Original Form at the End of Battle. Does not affect Tool Conversion: Sentient Sex Doll, Consumables, or Items being worn by a Character.
 
@@ -4096,7 +4071,18 @@ Exotic
 - Quarter OD (Rounded Down)
 - Doubled Extra Physical Damage
 
-Items revert back to their Original Form at the End of Battle, but can retain their Changed Formed if the Owner desires it.
+Items revert back to their Original Form at the End of Battle, but can retain their Changed Form if the Owner desires it.
+
+~~~~
+Weapon Alteration
+
+Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major
+
+Change the Shape of One Melee Weapon to adapt to the Defenses of your Opponents or the Limitations of One Ranged Weapon to shift its Damage.
+
+This can Grant, Alter, or Remove either Deadly Shape or Reload. Altering a Melee Weapon with Deadly Shape will also allow the Caster to change what Status Effect the Weapon is capable of.
+
+Weapons will revert back to their Original Form at the End of Battle, but can retain their Changed Form if the Owner desires it.
 
 ~~~~
 Perfect Fit

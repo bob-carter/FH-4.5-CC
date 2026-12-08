@@ -1306,6 +1306,41 @@
    "lifetime": "scratch",
    "note": "Singularity: a delayed Spell is taking effect now (not delayed again)",
    "cleared": []
+  },
+  "ff": {
+   "lifetime": "battle",
+   "note": "Elevation: a Freefall (or Jump! landing) pending: {src, kind}; lands at the start of their next Turn",
+   "cleared": []
+  },
+  "ffGrace": {
+   "lifetime": "battle",
+   "note": "Elevation: Teleported up with no means: 1 Turn Airborne, then Freefall",
+   "cleared": []
+  },
+  "surfT": {
+   "lifetime": "battle",
+   "note": "Subsurface: the turn they Surfaced (absent: Submerged)",
+   "cleared": []
+  },
+  "earthDmg": {
+   "lifetime": "battle",
+   "note": "Subsurface: Direct Damage dealt to the Earth above them so far",
+   "cleared": []
+  },
+  "elevGM": {
+   "lifetime": "battle",
+   "note": "Elevation: the level the GM assigned (it holds them there)",
+   "cleared": []
+  },
+  "elevEnv": {
+   "lifetime": "battle",
+   "note": "Elevation: the GM lets them change Elevation for 1 AP (Environmental Circumstances)",
+   "cleared": []
+  },
+  "jumpT": {
+   "lifetime": "battle",
+   "note": "Jump!: the turn they last Jumped",
+   "cleared": []
   }
  }
 }

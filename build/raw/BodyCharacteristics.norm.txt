@@ -2911,23 +2911,13 @@ Bestial
 
 Wondrous Wings
 
-Thanks to the superior air mobility afforded by their Wings, they can initiate an Additional Evasion Roll after a Failed Roll Once per Opponent each Turn while they are Airborne. Becoming Airborne or Grounded Cost 0 AP.
+Allows Character to Land Safely
 
-All Attacks that Target their Wings will suffer a -10 Attack Penalty. However, Wings are frail and can be easily Broken with a Single Hit from anything that can inflict Damage. Once that happens, the Character will lose all its benefits and gain a Permanent -20 Evasion Penalty for the duration of the Battle. Both Grapple Rolls and Restraint Pacification Equipment can be used directly on their Wings to Disable them.
+Thanks to their Wings, they can easily switch their Elevation Level from Grounded, Floating, or Airborne. for 0 AP.
 
-Immunity to the following while Airborne:
+All Attacks that Target their Wings will suffer a -10 Attack Penalty. However, Wings are frail and can be easily Broken with a Single Hit from anything that can inflict Damage. Once that happens, the Character will lose all its benefits and gain a Permanent -20 Evasion Penalty for the duration of the Battle.
 
-- Knock Down
-- PRISON
-- Shinobi No Jutsu: Traps
-- Rune Trap
-- Sticky Goop: Gooey Trap
-- Devious Trap
-- Earthquake
-
-If their Wings are Broken or Disabled while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the other means to remain Airborne or safely become Grounded.
-
-Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded.
+Both Grapple Rolls and Restraint Pacification Equipment can be used directly on their Wings to Disable them.
 
 ~~~~
 Prehensile Tail
@@ -3464,7 +3454,7 @@ Incompatible with Handicapped: Missing Leg, Legless, and Serpentine Creature.
 ~~~~
 Legless
 
-They lack any Lower Limbs and Feet. This makes performing Certain Actions that would typically involve the use of Legs much harder unless they are under the influence of Levitation or Airborne.
+They lack any Lower Limbs and Feet. This makes performing Certain Actions that would typically involve the use of Legs much harder unless they are under the influence of anything that changes their Elevation Level to Subsurface, Floating, or Airborne.
 
 - Physically Changing Position. AP Cost is Doubled.
 - Evasion. Permanently Reduced to a 10 Sided Dice.
@@ -3979,7 +3969,7 @@ Snake Body
 
 Double AP Cost
 
-(Default With Levitation Or While Airborne)
+(Default While Floating Or Airborne)
 
 Arm
 
@@ -3987,7 +3977,7 @@ Leg
 
 Disabled
 
-(Default With Levitation Or While Airborne)
+(Default While Floating Or Airborne)
 
 Hips (Tail, Ass, & Genitalia)
 

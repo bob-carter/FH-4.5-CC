@@ -280,7 +280,8 @@ function trapCheck(st, fromG, toG) {
     if (!O || O === st || (isAlly(O, st) && !tr.allies)) return;
     if (tr.group !== fromG && tr.group !== toG) return;
     if (tr.gooey) return; // the Gooey Trap stalls them at the Beginning of Every Turn (Sticky Goop's turnStart)
-    if (regFirst("trapImmune", st, tr) || (fxFlag(st, "airborne") && tr.kind === "Rune Trap") || litAll()) return;
+    // Floating, Airborne and Subsurface characters are Immune to the traps (Elevation Levels)
+    if (regFirst("trapImmune", st, tr) || elevOf(st) !== "Grounded" || litAll()) return;
     if (tr.keep) tr.sprung = 1;
     else ENC.traps = ENC.traps.filter(x => x !== tr); // tr.keep: it stays on its Position
     if (tr.prison) {
@@ -486,12 +487,10 @@ function chargeApply(t, sign, group) {
           anchor = mover === b ? a : b;
         if (mover && groupOf(anchor) && groupOf(mover) !== groupOf(anchor)) placeIn(mover, groupOf(anchor).id);
         const stuck = [a, b].filter(x => !(isAlly(x, ST) && regFirst("chargeCushion", ST, x)));
-        // an Airborne character Attracted to a Grounded one is forcibly Grounded while stuck to them (Polarity Charge's sync)
-        const air = x => x.status.some(s => s.name === "Airborne");
-        const downed = air(a) !== air(b) ? [a, b].find(x => air(x) && stuck.includes(x)) : null;
-        if (downed) {
-          downed.status = downed.status.filter(s => s.name !== "Airborne");
-          out.push(tabName(downed) + " is pulled out of the air (Grounded)");
+        // "Characters with a Different Elevation will be forcibly given the Elevation Level of the Character they were Attracted to"
+        if (mover && elevOf(mover) !== elevOf(anchor)) {
+          const x = elevForce(mover, elevOf(anchor), "Polarity Charge");
+          if (x) out.push(x);
         }
         [a, b].forEach(x => {
           const st1 = stuck.includes(x);
@@ -500,9 +499,7 @@ function chargeApply(t, sign, group) {
             src: tabName(ST),
             unique: 1,
             dis: st1 ? ["EVA"] : [],
-            flags: st1
-              ? Object.assign({ noMove: 1, attracted: 1 }, x === downed ? { grounded: 1 } : {})
-              : { attracted: 1 },
+            flags: st1 ? { noMove: 1, attracted: 1 } : { attracted: 1 },
             note:
               (st1 ? "Stuck to " : "Attracted to ") +
               tabName(x === a ? b : a) +
@@ -514,20 +511,6 @@ function chargeApply(t, sign, group) {
             ? "opposite Charges attract: " + tabName(mover) + " pulled to " + tabName(anchor)
             : "opposite Charges attract, but both are Lead Weight: neither moves"
         );
-        // stuck to a Grounded character, an Airborne one is Grounded
-        if (stuck.length === 2) {
-          const air = x => x.status.some(s => s.name === "Airborne") || !!fxFlag(x, "airborne");
-          [a, b].forEach(x => {
-            const y = x === a ? b : a;
-            if (air(x) && !air(y)) {
-              x.status = x.status.filter(s => s.name !== "Airborne");
-              fxList(x)
-                .filter(e => e.flags && e.flags.airborne)
-                .forEach(e => removeEffect(x, e.id));
-              out.push(tabName(x) + " Grounded while stuck to " + tabName(y));
-            }
-          });
-        }
         out.push(...regFire("chargeAttract", ST, a, b, dist).filter(x => typeof x === "string"));
       }
     }

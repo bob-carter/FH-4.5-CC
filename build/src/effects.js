@@ -197,29 +197,16 @@ function castFx(ts, cost) {
     (anySus ? " (sustained: " + cost + " Mana at the start of each turn)" : "")
   );
 }
-// falling from the air (Flight undone, Vacuum Jump! disabled, Wings broken): Physical Direct Damage to every body part equal to 20% of
-// their Max Total HP (rounded up) and Knock Down, unless something else keeps them Airborne (an airborne effect, staysAirborne) or they
-// can land safely (rule safeLanding: Jump!, with no Leg / Snake Body Bound or at 0 HP). Returns the text, or "" when they don't fall
+// losing the means to stay up (Flight undone, Vacuum Jump! disabled, Wings broken, the Artificial Lift destroyed, the Umbrella's float
+// over): an Airborne character with nothing else keeping them up (reg/elevation.js elevMeans) goes into Freefall and lands at the start
+// of their next Turn (20% of their Max Total HP to every body part and Knock Down, unless they can Land Safely then: safeLand).
+// Forcibly Grounded by gravity: no damage. Returns the text, or "" when they don't fall
 function fallDown(t, src) {
-  if (fxList(t).some(e => e.flags && e.flags.airborne) || (REG_N && regFirst("staysAirborne", t, src))) return "";
-  t.status = t.status.filter(s => s.name !== "Airborne");
-  const c = computeFor(t);
-  if (regRule(t, "safeLanding") && !c.parts.some(p => /Leg|Snake/.test(p.n) && (c.hpOf(p.n) <= 0 || t.bound[p.n])))
-    return src + ": lands safely (Grounded)";
-  const d = Math.ceil(c.totalHPmax * 0.2);
-  c.parts.forEach(p => {
-    t.hp[p.n] = Math.max(0, c.hpOf(p.n) - d);
-  });
-  let kd = "";
-  if (!immuneTo(t, "Knock Down") && !t.status.some(s => s.name === "Knock Down")) {
-    t.status.push({
-      name: "Knock Down",
-      turns: STATUS["Knock Down"] && STATUS["Knock Down"].turns != null ? STATUS["Knock Down"].turns : null
-    });
-    statusHook(t, "Knock Down");
-    kd = ", Knock Down";
-  }
-  return src + ": falls, −" + d + " HP to every body part" + kd;
+  if (elevPinned(t)) return freefallLand(t, true);
+  const l = elevOf(t);
+  if (l !== "Airborne" && !(l === "Floating" && src === "Levitation")) return "";
+  if (elevMeans(t, l, src).length) return "";
+  return freefallStart(t, src);
 }
 // end one sustained Spell (link) or all of a caster's (link null); starts the 2-turn cooldown
 function sustainCancel(st, link, why) {
@@ -237,15 +224,11 @@ function sustainCancel(st, link, why) {
           const r = numbRelease(t, e);
           if (r) falls.push(tabName(t) + ": " + r);
         });
-      // forcibly undone while it kept them in the air (flags.fallOnLoss: Flight): they fall
-      gone
-        .filter(e => e.flags && e.flags.fallOnLoss)
-        .forEach(e => {
-          if (why !== "cancelled" && why !== "battle ended") {
-            const f = fallDown(t, e.name);
-            if (f) falls.push(tabName(t) + ": " + f);
-          }
-        });
+      // undone while it kept them in the air (Flight, Levitation): the Elevation sync starts the Freefall (reg/elevation.js elevSync)
+      if (why !== "battle ended" && gone.some(e => e.flags && (e.flags.airborne || e.flags.floating))) {
+        const f = fallDown(t, (gone.find(e => e.flags && (e.flags.airborne || e.flags.floating)) || {}).name);
+        if (f) falls.push(tabName(t) + ": " + f);
+      }
     });
     (st.cur.fxCD = st.cur.fxCD || {})[s.name] = st.cur.turn + (resOn(st, "Utility Mage") ? 1 : 2); // Utility Mage · Resonate: −1 turn
   });

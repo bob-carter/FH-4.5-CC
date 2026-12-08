@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.169.0",
+  "version": "0.7.170.0",
   "changelog": [
+    {
+      "v": "0.7.170.0",
+      "date": "2026-12-08",
+      "notes": [
+        "Elevation Levels (the rulebook update of 2026-12-08 and your rulings of 2026-12-08)",
+        "Four Elevation Levels: Airborne, Floating, Grounded (the default) and Subsurface. Characters at different levels can share a Group, but Near-Ranged Actions (melee and anything that needs Near) only reach the levels the Near-Ranged Interaction table allows. Ranged Actions, AOE, group-wide effects and Threatened / Surrounded still reach everyone in the Group.",
+        "Floating & Airborne: immune to Knock Down, PRISON, the Traps and Earthquake; Restraints don't disable Evasion or movement; free movement while Threatened / Surrounded. Airborne only: one extra Evasion Roll after each Failed Roll.",
+        "Freefall: losing the means to stay Airborne (or being made Airborne without one) means landing at the start of the next Turn: 20% of Max Total HP to every body part and Knock Down, unless the character can Land Safely (Wondrous Wings, Jump!, Flight, the Umbrella, Teleportation, being Carried). Forced groundings (Gravity Well, Overwhelming Force, Immoveable) do no damage. Teleporting someone up: 1 Turn Airborne, then Freefall. Toss! (a new 'make Airborne' option) and Exchange start a Freefall at once.",
+        "Subsurface: Hidden while Submerged and can only Target themselves or their Items; Surface or Submerge for 1 AP (Submerging at least 1 Turn after Surfacing); Direct Damage to the Earth adds up (360: forced to Surface, 720: Grounded); Surfaced, only the top half can be Targeted.",
+        "The Encounter panel has an Elevation bar: the active character's level, buttons to change it (Wondrous Wings 0 AP, Artificial Lift 1 AP, Flight / Levitation, the Environment), Surface / Submerge, Damage the Earth, and a GM section (set a level, allow a 1 AP change, mark levels Unavailable). Tokens show a non-Grounded level.",
+        "Changed to match the new text: Wondrous Wings, Levitation, Flight, Vacuum Jump!, Jump!, Artificial Lift, Jet Boots (extra Evasion while Floating), Gravity Drive and Magnetic Rise (Floating or Airborne), Push & Pull and Honeyed Words (they take the caster's level, or the caster takes theirs), Polarity Charge, Drag! (10 damage to every part for a Grounded drag), Carry!, Follow!, Legless, Lift, Zoom! (while Grounded), Toss! (damage only when smashed into a second target; needs 30 or greater BPD: a warning), Slam!, Shove!, Help Me (the Opponent must be Near) and Anima (any Special Status on any Imbued roll)."
+      ]
+    },
     {
       "v": "0.7.169.0",
       "date": "2026-12-04",

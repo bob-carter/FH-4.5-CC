@@ -699,12 +699,12 @@ REG("Unrefined Gemstone", {
   },
   orders: { damaged: 20.03 }
 });
-// ---- Artificial Lift (Jetpack, Gravity Drive, Magnetic Rise, Jet Boots): 1 AP to become Airborne or Grounded (the item's Use);
-// while Airborne: immune to Knock Down and the traps (LIFT_IMMUNE), Restraints don't disable Evasion or movement, free movement
-// while Threatened / Surrounded. The item Destroyed or Disabled while Airborne: the fall (fallDown). Only One can be Chosen, and
-// not with Roller Skates
+// ---- Artificial Lift (Jetpack, Gravity Drive, Magnetic Rise, Jet Boots): 1 AP to change Elevation Level to Grounded, Floating, or
+// Airborne (the Elevation buttons; the item's Use goes Grounded ↔ Airborne). The Elevation Levels give the Immunities, the Restraint
+// rule and free movement. Turned off: they land safely; the item Destroyed or Disabled while Airborne: Freefall; while Floating: down,
+// no fall (rulings 2026-12-08). Only One can be Chosen (Jet Boots included), and not with Roller Skates
 const LIFT_ITEMS = ["Jetpack", "Gravity Drive", "Magnetic Rise", "Jet Boots"];
-const LIFT_FX = "Airborne (Artificial Lift)";
+const LIFT_FX = "Artificial Lift (up)";
 const liftWorks = st => (st.items || []).some(o => itemActive(o) && LIFT_ITEMS.includes(BYKEY[o.key].n));
 function liftEquipBlock(st, o) {
   const other = (st.items || []).find(
@@ -719,27 +719,17 @@ const LIFT_USE = {
     const e = fxNamed(st, LIFT_FX);
     if (e) {
       removeEffect(st, e.id);
-      if (!fxList(st).some(x => x.flags && x.flags.airborne))
-        st.status = st.status.filter(s => !(s.name === "Airborne" && s.src === "Artificial Lift"));
+      // turned off: they land safely, unless something else keeps them up
+      if (aloft(st) && !elevMeans(st, elevOf(st)).length) elevSet(st, "Grounded", "Artificial Lift");
       return "Artificial Lift: Grounded";
     }
     if (groundedFx(st)) {
       note(tabName(st) + " is forcibly Grounded: the Artificial Lift can't take off.");
       return false;
     }
-    addEffect(st, {
-      name: LIFT_FX,
-      src: "Artificial Lift",
-      flags: { airborne: 1, freeMove: 1, restraintFree: 1 },
-      immune: LIFT_IMMUNE.slice(),
-      note:
-        "Airborne (" +
-        itemName(o) +
-        "); immune to Knock Down and traps; moves freely while Threatened / Surrounded. Restraints don't disable Evasion or movement; the item Destroyed or Disabled while Airborne: 20% Max Total HP fall damage to every part and Knock Down"
-    });
-    if (!st.status.some(s => s.name === "Airborne"))
-      st.status.push({ name: "Airborne", turns: null, src: "Artificial Lift" });
-    return "Artificial Lift: Airborne";
+    elevLiftFx(st);
+    if (!aloft(st)) elevSet(st, "Airborne", "Artificial Lift");
+    return "Artificial Lift: " + elevOf(st) + " (" + itemName(o) + ")";
   }
 };
 REG("Jet Boots", {
@@ -751,14 +741,15 @@ REG("Jet Boots", {
   },
   use: LIFT_USE,
   orders: { "always.sync": 5 },
-  // the lift item gone (Destroyed, Disabled, taken off) while Airborne through it: they fall
+  // the lift item gone (Destroyed, Disabled, taken off) while up through it: Airborne, Freefall; Floating, down with no fall
   always: {
     sync(st) {
       const e = fxNamed(st, LIFT_FX);
       if (!e || liftWorks(st)) return;
       removeEffect(st, e.id);
-      st.status = st.status.filter(s => !(s.name === "Airborne" && s.src === "Artificial Lift"));
       const f = fallDown(st, "Artificial Lift");
+      if (!f && elevOf(st) === "Floating" && !elevMeans(st, "Floating").length)
+        elevSet(st, "Grounded", "Artificial Lift");
       st.log.unshift({
         title: "Artificial Lift",
         body: "The item no longer works" + (f ? ": " + f : ": Grounded"),
@@ -766,19 +757,8 @@ REG("Jet Boots", {
         t: Date.now()
       });
     }
-  },
-  // while Airborne: one more Evasion Roll after a failed one, once per Opponent each turn
-  reaction: {
-    has: () => hasItem(ST, "Jet Boots") && ST.status.some(s => s.name === "Airborne"),
-    when: p => (p.done || []).includes("EVA") && (ST.cur.jetBoots || {})[p.fromId] !== ST.cur.turn,
-    label: "Jet Boots (another Evasion)",
-    run: p => {
-      (ST.cur.jetBoots = ST.cur.jetBoots || {})[p.fromId] = ST.cur.turn;
-      p.done = p.done.filter(k => k !== "EVA");
-      (ST.incoming = ST.incoming || []).includes(p) || ST.incoming.push(p);
-      return { txt: "Evasion can be rolled again" };
-    }
   }
+  // One Additional Evasion Roll after a Failed Roll while Floating: the Elevation reaction (Flight's record, elevExtraEva)
 });
 
 // ---- Flight gear (the AP for changing position is rule text)
@@ -788,9 +768,9 @@ REG("Gravity Drive", {
   equipBlock: (st, o) => liftEquipBlock(st, o),
   use: LIFT_USE,
   tipNote:
-    "Ruling: Feather Weight applies whenever the Gravity Drive is equipped, not only while Airborne (an owned Lead Weight is set aside meanwhile). The Gyrokinesis immunity is while Airborne.",
+    "Ruling: Feather Weight applies whenever the Gravity Drive is equipped, not only while up (an owned Lead Weight is set aside meanwhile). The Gyrokinesis immunity is while Floating or Airborne.",
   immuneTest(st, o, n, b, e) {
-    return !!(e && e.g === "Gyrokinesis" && st.status.some(s => s.name === "Airborne"));
+    return !!(e && e.g === "Gyrokinesis" && aloft(st));
   }
 });
 // ---- C.O.N.D.O.M.S. (2026-11-12 text and the user's rulings of 2026-11-14): toggled On / Off for 1 AP, also as a reaction to an
@@ -948,11 +928,12 @@ REG("Magnetic Rise", {
   item: { empProof: 1 },
   equipBlock: (st, o) => liftEquipBlock(st, o),
   use: LIFT_USE,
+  // +1 AP for Position Change and the Magnokinesis Immunity while Floating or Airborne
   immuneTest(st, o, n, b, e) {
-    return !!(e && e.g === "Magnokinesis" && st.status.some(s => s.name === "Airborne"));
+    return !!(e && e.g === "Magnokinesis" && aloft(st));
   },
   moveCost(st, o, c) {
-    return st.status.some(s => s.name === "Airborne") ? Math.max(0, c - 1) : c;
+    return aloft(st) ? Math.max(0, c - 1) : c;
   }
 });
 
