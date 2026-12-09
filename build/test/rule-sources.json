@@ -41183,5 +41183,255 @@
    "b": "Magic",
    "q": "94 | Explode & Inflict 200 SD to All Body Parts with a Static Roll Strength Of 75 On All Characters"
   }
+ ],
+ "pbF5.idios": [
+  {
+   "b": "Curses",
+   "q": "Your Soul glows with a golden light. All Soul Characteristics they possess have been Improved."
+  },
+  {
+   "b": "Curses",
+   "q": "Utility Mage | Cooldown for Sustained Spells is reduced by 1 Turn."
+  },
+  {
+   "b": "Curses",
+   "q": "Mana Barrier | Immunity to Sacratus and Armor Piercing Blow."
+  },
+  {
+   "b": "Curses",
+   "q": "Chastity Barrier | Unbreakable Chastity Barrier."
+  },
+  {
+   "b": "Curses",
+   "q": "Power Inverter | Spend 1 AP to invert the Loss or Gain of either HP, Mana, PP, or CD from a Single Instance on themselves or a Near Character. Only affects Instances within the Current Turn of the Target."
+  },
+  {
+   "b": "Curses",
+   "q": "Miasma Immunity | Give One Near Character Immunity to Curses for 1 AP. Lasts 2 Turns."
+  },
+  {
+   "b": "Curses",
+   "q": "Perfect Miasma Control | Disable One Curse Trait on a Near Character for 1 AP. Lasts 2 Turns."
+  },
+  {
+   "b": "Curses",
+   "q": "Magical Girl Transformation | Max MM and MR from Transformation is improved, Adding an Extra +1000 MM and +20 MR."
+  },
+  {
+   "b": "Curses",
+   "q": "Super Mode Transformation | +1 Turn of Super Mode per Defeated Opponent while the Transformation is Active."
+  },
+  {
+   "b": "Curses",
+   "q": "Carnal Mode Transformation | -100 PP per Turn Penalty is Disabled."
+  },
+  {
+   "b": "Curses",
+   "q": "Sexual Learning | EP earned is Doubled."
+  },
+  {
+   "b": "Curses",
+   "q": "Draconic Spirit | +1 Extra Talent."
+  },
+  {
+   "b": "Curses",
+   "q": "Holy | Character gains Immunity to Enthrallment Spells."
+  },
+  {
+   "b": "Curses",
+   "q": "Demonic | Character gains Immunity to Sanitization Spells."
+  },
+  {
+   "b": "Curses",
+   "q": "Silver Heart | Negative consequences for using Sacratus and Sanitization Spells are Removed."
+  },
+  {
+   "b": "Curses",
+   "q": "Tarnished Heart | Negative consequences for using Malignus and Enthrallment Spells are Removed."
+  },
+  {
+   "b": "Curses",
+   "q": "Inner Confidence | Bonuses and Penalties are Doubled."
+  },
+  {
+   "b": "Curses",
+   "q": "Idol Love | Bonuses and Penalties are Doubled."
+  },
+  {
+   "b": "Curses",
+   "q": "Reserved Spirit | Mana Barrier Penalty Cost is Disabled."
+  },
+  {
+   "b": "Curses",
+   "q": "Reckless Drive | Combat Spell Penalty Cost is Disabled."
+  }
+ ],
+ "pbF5.koinos": [
+  {
+   "b": "Curses",
+   "q": "Your Soul glows with a golden light. All Soul Characteristics they possess have been Improved."
+  },
+  {
+   "b": "Curses",
+   "q": "Polemokinesis | Penalties Disabled."
+  },
+  {
+   "b": "Curses",
+   "q": "Dedicated Warrior | +2 Base Physical per Physical Trait possessed by the Character."
+  },
+  {
+   "b": "Curses",
+   "q": "Vitality Powered | Cannot go below a 25 Dice Size."
+  },
+  {
+   "b": "Curses",
+   "q": "Clothing Powered | Cannot go below a 25 Dice Size."
+  },
+  {
+   "b": "Curses",
+   "q": "Chosen Discipline | Increased to +2 AP."
+  },
+  {
+   "b": "Curses",
+   "q": "Battle Dancer | Rolling within the Bottom Twenty Percent will not endanger them to having their Leg Grappled and Bound."
+  },
+  {
+   "b": "Curses",
+   "q": "Apothecary | Can refill One Vial in Battle for 2 AP."
+  },
+  {
+   "b": "Curses",
+   "q": "Toxicology | Immune to their chosen Toxin."
+  },
+  {
+   "b": "Curses",
+   "q": "Shinobi No Jutsu | Roll Penalties from Soul are Removed."
+  },
+  {
+   "b": "Curses",
+   "q": "Talisman User | Can refill Halve (Rounded up) of the Max of Any Tier of Talismans at the Cost of their Turn."
+  },
+  {
+   "b": "Curses",
+   "q": "Item Proficiency | All Penalties from Soul are Removed."
+  },
+  {
+   "b": "Curses",
+   "q": "Sharpshooter | Magic is no longer limited to Near."
+  },
+  {
+   "b": "Curses",
+   "q": "Popularity Contest | No Penalties for being at 0 SP."
+  },
+  {
+   "b": "Curses",
+   "q": "Style Is Substance | Can make an Additional Reroll for Each Fashion Trend."
+  },
+  {
+   "b": "Curses",
+   "q": "Habitual Defense | Damage Negated is Doubled."
+  },
+  {
+   "b": "Curses",
+   "q": "Transformative Mech Suit | Every Roll and Change in Position will Cost 5 Mana in Full Mech Mode."
+  },
+  {
+   "b": "Curses",
+   "q": "Inked | Bonuses are Doubled."
+  },
+  {
+   "b": "Curses",
+   "q": "Righteous | Roll Penalties Reduced to -1."
+  },
+  {
+   "b": "Curses",
+   "q": "Tainted | Curse Bonus Increased to +4."
+  },
+  {
+   "b": "Curses",
+   "q": "Minion Recruitment | Main Stats are Doubled."
+  },
+  {
+   "b": "Curses",
+   "q": "Otherworldly Entity | Roll Penalties from Soul are Removed."
+  },
+  {
+   "b": "Curses",
+   "q": "Hard Worker | EP Gain is Doubled."
+  },
+  {
+   "b": "Curses",
+   "q": "Master of One | Roll Penalties from Soul are Removed."
+  },
+  {
+   "b": "Curses",
+   "q": "Early Sacrifice Exchange | Allows the use of Sacrifice Exchange in Battle for 2 AP. Raising a Stat does not Restore it."
+  }
+ ],
+ "pbF5.chosen": [
+  {
+   "b": "Curses",
+   "q": "Chosen Discipline | Increased to +2 AP."
+  }
+ ],
+ "pbF5.sexual": [
+  {
+   "b": "Curses",
+   "q": "Sexual Learning | EP earned is Doubled."
+  }
+ ],
+ "pbF5.utility": [
+  {
+   "b": "Curses",
+   "q": "Utility Mage | Cooldown for Sustained Spells is reduced by 1 Turn."
+  }
+ ],
+ "pbF5.dedicated": [
+  {
+   "b": "Curses",
+   "q": "Dedicated Warrior | +2 Base Physical per Physical Trait possessed by the Character."
+  }
+ ],
+ "pbF5.energy": [
+  {
+   "b": "Curses",
+   "q": "Energy Blast | Double Damage."
+  }
+ ],
+ "pbF5.magicRes": [
+  {
+   "b": "Curses",
+   "q": "Magic Resistant | +1 Additional Reroll."
+  }
+ ],
+ "pbF5.none": [
+  {
+   "b": "Curses",
+   "q": "Master Of None | Static Strength is Increased to 70."
+  }
+ ],
+ "pbF5.extra": [
+  {
+   "b": "Curses",
+   "q": "Extra Extraordinary | Max HP for All Body Parts will remain at its Default."
+  }
+ ],
+ "pbF5.spellslinger": [
+  {
+   "b": "Curses",
+   "q": "Prodigious Spellslinger | Spell Damage is Increased from Double to Triple."
+  }
+ ],
+ "pbF5.special": [
+  {
+   "b": "Curses",
+   "q": "Special | EP Earned is Doubled."
+  }
+ ],
+ "pbF5.manaPowered": [
+  {
+   "b": "Curses",
+   "q": "Mana Powered | Dice Size cannot fall below 25."
+  }
  ]
 }

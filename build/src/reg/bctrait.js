@@ -1874,52 +1874,6 @@ REG("Radiance", {
     }
   }
 });
-REG("Refined Gold", {
-  ability: {
-    ok: () => (bOn(ST, "Deliberation") ? "" : "Needs Deliberation"),
-    ui: () =>
-      pickTab(nearOf(ST), "Near character") +
-      sel(
-        "",
-        [
-          ["immune", "Curse immunity (2 turns)"],
-          ["disable", "Disable a Curse Trait (2 turns)"]
-        ],
-        "immune",
-        'class="abil-in" data-in="k" style="width:auto"'
-      ),
-    use: i => {
-      if (!hasName(ST, "Perfect Miasma Control")) {
-        note("These need Perfect Miasma Control (Improved).");
-        return false;
-      }
-      const t = tabOf(i.t);
-      if (!t) return false;
-      if (auto("abilityCost")) {
-        if (ST.cur.ap < 1) {
-          note("Needs 1 AP.");
-          return false;
-        }
-        ST.cur.ap--;
-      }
-      if (i.k === "disable") {
-        const o = t.traits.find(
-          x =>
-            x.on !== false &&
-            BYKEY[x.key] &&
-            BYKEY[x.key].b === "BCTrait" &&
-            E.some(e => e.b === "Curse" && e.trait === BYKEY[x.key].n)
-        );
-        if (!o) return "no Curse Trait";
-        o.on = false;
-        o.refined = t.cur.turn + 2;
-        return BYKEY[o.key].n + " disabled for 2 turns";
-      }
-      addEffect(t, { name: "Curse immunity", src: "Refined Gold", turns: 2, flags: { curseImmune: 1 } });
-      return tabName(t) + " immune to Curses for 2 turns";
-    }
-  }
-});
 REG("Reverse Flow", {
   order: 5,
   // the counts Last to the End of Battle

@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.171.0",
+  "version": "0.7.172.0",
   "changelog": [
+    {
+      "v": "0.7.172.0",
+      "date": "2026-12-09",
+      "notes": [
+        "Refined Gold now improves the character's Soul Characteristics, while Deliberation is active",
+        "The Improved Effects that are the same as a Tsukumogami's Resonate or Mastery now also come from Refined Gold: Utility Mage, Mana Barrier, Chastity Barrier, Power Inverter, Miasma Immunity, Perfect Miasma Control, the three Transformations, Sexual Learning, Draconic Spirit, Holy, Demonic, Silver / Tarnished Heart, Inner Confidence, Idol Love, Reserved Spirit, Reckless Drive, and the whole Koinos Kosmos Mastery list (Chosen Discipline +2 AP, Dedicated Warrior, Righteous, Tainted, Inked and the rest). They don't stack with a Resonate or Mastery item",
+        "New Improved Effects: Energy Blast deals double damage; Magic Resistant gets one reroll of its d2; Master Of None's Static Strength is 70; Extra Extraordinary keeps its default Max HP; Prodigious Spellslinger's Spell Damage is tripled; Special's EP earned is doubled; Mana Powered's dice never fall below d25",
+        "Refined Gold's own Abilities menu entry is gone: the Improved Miasma Immunity and Perfect Miasma Control are now their own entries (it used to ask for Perfect Miasma Control for both)",
+        "Still by hand: the Improved One Spell Pony, Elemental Affinity / Imbalance, Magic Null, Spellbound, Fundamental Force Imbalance, Henshin, Immortal, Apparition, Virtue / Sin Embodiment, Mundane, Tool Conversion, Faithful Companion, S.P.E.L.L Creation, The Art of War, Dramatic Call"
+      ]
+    },
     {
       "v": "0.7.171.0",
       "date": "2026-12-09",

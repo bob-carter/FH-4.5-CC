@@ -44,10 +44,23 @@ function resItem(st, n) {
     .concat(st.simpleCloth ? [] : (st.clothes || []).filter(c => c.eq !== false));
   return worn.find(o => tsukuHas(o, n, "Resonate")) || null;
 }
-const resOn = (st, n) => !!resItem(st, n);
+// Refined Gold (the Blessing Trait of Deliberation): All Soul Characteristics they possess have been Improved; the Improved table is
+// the Resonate table, and they do not stack (resOn is a yes / no)
+const refinedOn = st => !!(st && st.chars && hasName(st, "Refined Gold") && bOn(st, "Deliberation"));
+function refinedHas(st, n) {
+  if (!refinedOn(st)) return false;
+  const r = recOf(st, n),
+    e = r && BYKEY[r.key];
+  return !!(e && e.b === "Soul");
+}
+const resOn = (st, n) => !!resItem(st, n) || refinedHas(st, n);
+// the Improved Effects with no Tsukumogami match (Refined Gold only)
+REGS["Prodigious Spellslinger"].boostScale = st =>
+  refinedHas(st, "Prodigious Spellslinger") ? (k, v) => (k === "SD*" && v === 2 ? 3 : v) : null; // Spell Damage ×3
+REGS.Special.epGain = (st, o, n) => (refinedHas(st, "Special") ? n * 2 : n); // EP Earned is Doubled
 const resTxt = (st, n) => {
   const o = resItem(st, n);
-  return o ? n + " (Resonate: " + (o.name || itemName(o)) + ")" : n;
+  return o ? n + " (Resonate: " + (o.name || itemName(o)) + ")" : refinedHas(st, n) ? n + " (Refined Gold)" : n;
 };
 
 // ---- the item a roll is made with: the Attack's weapon, or the Shield of a Shield Roll (the one shieldFor picks)
@@ -408,7 +421,8 @@ REG("Power Inverter", {
         )
       );
     },
-    ok: () => (resOn(ST, "Power Inverter") ? "" : "Needs a Resonate Tsukumogami of Power Inverter equipped"),
+    ok: () =>
+      resOn(ST, "Power Inverter") ? "" : "Needs a Resonate Tsukumogami of Power Inverter equipped, or Refined Gold",
     use: i => {
       const [id, j] = String(i.k || "").split(":"),
         t = tabOf(id),
@@ -441,7 +455,8 @@ REGS["Miasma Immunity"].ability = {
   cost: { AP: 1 },
   shown: () => resOn(ST, "Miasma Immunity"),
   ui: () => pickTab(nearOf(ST), "Near character"),
-  ok: () => (resOn(ST, "Miasma Immunity") ? "" : "Needs a Resonate Tsukumogami of Miasma Immunity equipped"),
+  ok: () =>
+    resOn(ST, "Miasma Immunity") ? "" : "Needs a Resonate Tsukumogami of Miasma Immunity equipped, or Refined Gold",
   use: i => {
     const t = tabOf(i.t);
     if (!t) return false;
@@ -455,7 +470,9 @@ REGS["Perfect Miasma Control"].ability = {
   shown: () => resOn(ST, "Perfect Miasma Control"),
   ui: () => pickTab(nearOf(ST), "Near character"),
   ok: () =>
-    resOn(ST, "Perfect Miasma Control") ? "" : "Needs a Resonate Tsukumogami of Perfect Miasma Control equipped",
+    resOn(ST, "Perfect Miasma Control")
+      ? ""
+      : "Needs a Resonate Tsukumogami of Perfect Miasma Control equipped, or Refined Gold",
   use: i => {
     const t = tabOf(i.t),
       o = t && curseTraitOf(t);

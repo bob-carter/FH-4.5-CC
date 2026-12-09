@@ -43099,36 +43099,36 @@
    "where": "Refined Gold: meta line (requirements and costs read from it)"
   },
   "Curses|Refined Gold|Your Soul glows with a golden light. All Soul Characteristics they possess have been Improved. These": {
-   "s": "gap",
-   "why": "Refined Gold: only the Improved Perfect Miasma Control and Miasma Immunity are built (its ability); the other Improved Effects are the Idios Kosmos rows' gaps (the partial table)"
+   "s": "built",
+   "where": "Refined Gold: refinedHas through resOn / masteryOn (a yes / no, so it does not stack with Resonate or Mastery)"
   },
   "Curses|Idios Kosmos|Utility Mage | Cooldown for Sustained Spells is reduced by 1 Turn.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Utility Mage isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|One Spell Pony | Allows Any Equipped Enhanced Item to use its Spell for Zero Mana.": {
    "s": "gap",
    "why": "Refined Gold's Improved Effect for One Spell Pony isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Mana Barrier | Immunity to Sacratus and Armor Piercing Blow.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Mana Barrier isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Chastity Barrier | Unbreakable Chastity Barrier.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Chastity Barrier isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Power Inverter | Spend 1 AP to invert the Loss or Gain of either HP, Mana, PP, or CD from a Single I": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Power Inverter isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Mana Powered | Dice Size cannot fall below 25.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Mana Powered isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Prodigious Spellslinger | Spell Damage is Increased from Double to Triple.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Prodigious Spellslinger isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Elemental Affinity | Automatically given World Flow. +1 TP for Elemental if they already possess Wor": {
    "s": "gap",
@@ -43139,8 +43139,8 @@
    "why": "Refined Gold's Improved Effect for Elemental Imbalance isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Magic Resistant | +1 Additional Reroll.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Magic Resistant isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Magic Null | Can allow Spells to affect them if they wish.": {
    "s": "gap",
@@ -43151,12 +43151,12 @@
    "why": "Refined Gold's Improved Effect for Mundane isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Extra Extraordinary | Max HP for All Body Parts will remain at its Default.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Extra Extraordinary isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Miasma Immunity | Give One Near Character Immunity to Curses for 1 AP. Lasts 2 Turns.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Miasma Immunity isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Perfect Miasma Control | Disable One Curse Trait on a Near Character for 1 AP. Lasts 2 Turns.": {
    "s": "built",
@@ -43171,24 +43171,24 @@
    "why": "Refined Gold's Improved Effect for Henshin A Go Go Baby! isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Magical Girl Transformation | Max MM and MR from Transformation is improved, Adding an Extra +1000 M": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Magical Girl Transformation isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Super Mode Transformation | +1 Turn of Super Mode per Defeated Opponent while the Transformation is ": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Super Mode Transformation isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Carnal Mode Transformation | -100 PP per Turn Penalty is Disabled.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Carnal Mode Transformation isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Sexual Learning | EP earned is Doubled.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Sexual Learning isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Draconic Spirit | +1 Extra Talent.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Draconic Spirit isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Immortal | Requires Three Conditions to knock them Unconscious.": {
    "s": "gap",
@@ -43199,20 +43199,20 @@
    "why": "Refined Gold's Improved Effect for Apparition isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Holy | Character gains Immunity to Enthrallment Spells.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Holy isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Demonic | Character gains Immunity to Sanitization Spells.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Demonic isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Silver Heart | Negative consequences for using Sacratus and Sanitization Spells are Removed.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Silver Heart isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Tarnished Heart | Negative consequences for using Malignus and Enthrallment Spells are Removed.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Tarnished Heart isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Virtue Embodiment | Can pick a Second Virtue.": {
    "s": "gap",
@@ -43223,136 +43223,136 @@
    "why": "Refined Gold's Improved Effect for Sin Embodiment isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Energy Blast | Double Damage.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Energy Blast isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Inner Confidence | Bonuses and Penalties are Doubled.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Inner Confidence isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Idol Love | Bonuses and Penalties are Doubled.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Idol Love isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Reserved Spirit | Mana Barrier Penalty Cost is Disabled.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Reserved Spirit isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Reckless Drive | Combat Spell Penalty Cost is Disabled.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Reckless Drive isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Special | EP Earned is Doubled.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Special isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Master Of None | Static Strength is Increased to 70.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Master Of None isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Polemokinesis | Penalties Disabled.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Polemokinesis isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Dedicated Warrior | +2 Base Physical per Physical Trait possessed by the Character.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Dedicated Warrior isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Vitality Powered | Cannot go below a 25 Dice Size.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Vitality Powered isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Clothing Powered | Cannot go below a 25 Dice Size.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Clothing Powered isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Chosen Discipline | Increased to +2 AP.": {
-   "s": "gap",
-   "why": "row check: with Refined Gold: AP +1 (without: 1), expected 2"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Battle Dancer | Rolling within the Bottom Twenty Percent will not endanger them to having their Leg ": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Battle Dancer isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Apothecary | Can refill One Vial in Battle for 2 AP.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Apothecary isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Toxicology | Immune to their chosen Toxin.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Toxicology isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Shinobi No Jutsu | Roll Penalties from Soul are Removed.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Shinobi No Jutsu isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Talisman User | Can refill Halve (Rounded up) of the Max of Any Tier of Talismans at the Cost of the": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Talisman User isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Item Proficiency | All Penalties from Soul are Removed.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Item Proficiency isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Sharpshooter | Magic is no longer limited to Near.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Sharpshooter isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Popularity Contest | No Penalties for being at 0 SP.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Popularity Contest isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Style Is Substance | Can make an Additional Reroll for Each Fashion Trend.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Style Is Substance isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Habitual Defense | Damage Negated is Doubled.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Habitual Defense isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Transformative Mech Suit | Every Roll and Change in Position will Cost 5 Mana in Full Mech Mode.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Transformative Mech Suit isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Inked | Bonuses are Doubled.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Inked isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Righteous | Roll Penalties Reduced to -1.": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Refined Gold's improved Righteous (Roll Penalties reduced to −1) isn't built"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Tainted | Curse Bonus Increased to +4.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Tainted isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Tool Conversion | Can choose Any Tool Form regardless of the Method.": {
    "s": "gap",
    "why": "Refined Gold's Improved Effect for Tool Conversion isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Minion Recruitment | Main Stats are Doubled.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Minion Recruitment isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Otherworldly Entity | Roll Penalties from Soul are Removed.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Otherworldly Entity isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Faithful Companion | Main Stats are Doubled.": {
    "s": "gap",
    "why": "Refined Gold's Improved Effect for Faithful Companion isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Hard Worker | EP Gain is Doubled.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Hard Worker isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Master of One | Roll Penalties from Soul are Removed.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Master of One isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|Early Sacrifice Exchange | Allows the use of Sacrifice Exchange in Battle for 2 AP. Raising a Stat d": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Early Sacrifice Exchange isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Koinos Kosmos|S.P.E.L.L Creation | The Tier of All Spells created are lowered by One Tier. Minor Spells can be Cas": {
    "s": "gap",

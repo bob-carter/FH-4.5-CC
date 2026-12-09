@@ -1171,8 +1171,8 @@ function doCombatRoll() {
   const cap = imperious ? 200 : Math.max(d.cap || 100, (sf && sf.dice) || 0);
   let staticNote = "";
   if (C.flags.static50 && key && (OFFR.includes(key) || ["EVA", "BAR", "RES", "SHD", "CHA"].includes(key))) {
-    total = 50;
-    staticNote = "Master of None: static 50";
+    total = typeof refinedHas === "function" && refinedHas(ST, "Master Of None") ? 70 : 50; // Refined Gold: Static Strength 70
+    staticNote = "Master of None: static " + total;
   } else if (idealStatic50(ST, type)) {
     total = 50;
     staticNote = "Master Of None (Ideal item): static 50";

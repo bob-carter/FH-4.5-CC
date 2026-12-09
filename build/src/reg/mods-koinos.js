@@ -11,7 +11,8 @@ function masteryItem(st, n) {
     koinosWorn(st).find(o => tsukuHas(o, n, "Mastery") && (recOf(st, n) || blessedHas(o, "Divine Knowledge"))) || null
   );
 }
-const masteryOn = (st, n) => !!masteryItem(st, n);
+// Refined Gold improves every Soul Characteristic the character has: the Koinos Kosmos half of its table is the Mastery table
+const masteryOn = (st, n) => !!masteryItem(st, n) || refinedHas(st, n);
 // Endow Battle Dancer: the item must be equipped to the Legs to lend it
 const koinosGrantOK = (o, n, mode) => !(mode === "Endow" && n === "Battle Dancer" && !/Leg/.test(o.slot || ""));
 function endowItem(st, n) {
@@ -119,6 +120,8 @@ REG("Koinos Kosmos", {
       const m =
         (F.dice === "HP" && masteryOn(st, "Vitality Powered")) ||
         (F.dice === "CD" && masteryOn(st, "Clothing Powered"));
+      // Mana Powered (Refined Gold): Dice Size cannot fall below 25, every roll its Mana sets
+      if (F.dice === "MM" && refinedHas(st, "Mana Powered")) for (const r in D) if (D[r] && D[r] < 25) D[r] = 25;
       if (m)
         ["ATT", "GRA", "EVA", "ESC", "STR"].forEach(r => {
           if (D[r] && D[r] < 25) D[r] = 25;

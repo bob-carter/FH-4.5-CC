@@ -323,6 +323,11 @@ REG("Magic Null", {
     P.noBar = 1;
   }
 });
+// Magic Resistant's d2; Refined Gold (Improved): +1 Additional Reroll when it comes up 2
+function magicResD2(st) {
+  const r = rnd(2);
+  return r !== 1 && typeof refinedHas === "function" && refinedHas(st, "Magic Resistant") ? rnd(2) : r;
+}
 REG("Magic Resistant", {
   order: 30,
   // once per turn, a d2 for each active Sustained Spell on them: on a 1 it stops affecting them
@@ -330,7 +335,7 @@ REG("Magic Resistant", {
     fxList(st)
       .filter(e => e.sus)
       .forEach(e => {
-        const r = rnd(2);
+        const r = magicResD2(st);
         if (r === 1) {
           removeEffect(st, e.id);
           notes.push("Magic Resistant: d2 = 1, " + e.name + " fizzles");
@@ -346,7 +351,7 @@ REG("Magic Resistant", {
     when: p => (p.type === "SPELL" || !!p.textSpell) && !/Energy Blast/.test(p.label || "") && !p.anima,
     label: "Magic Resistant (d2)",
     run: p => {
-      const r = rnd(2);
+      const r = magicResD2(ST);
       if (r !== 1) return { txt: "d2 = 2: the Spell proceeds" };
       const MD = hasName(ST, "Magic Devour") && REGS["Magic Devour"];
       return { negate: 1, txt: "d2 = 1: the Spell fizzles" + (MD ? " · Magic Devour: " + MD.reaction.run(p).txt : "") };

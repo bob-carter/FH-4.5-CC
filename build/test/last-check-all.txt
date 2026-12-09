@@ -1,13 +1,14 @@
-Full check: current v0.7.171.0 against HEAD (567343f)
+Full check: current v0.7.172.0 against HEAD (0f96502)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 5 differences (476 entries)
+Tables: 7 differences (476 entries)
   ABIL : key order differs
   ABIL Refined Gold: missing
   ABIL Miasma Immunity: differs
   ABIL Perfect Miasma Control: differs
   ABIL Power Inverter: differs
-Rules: 2462 / 2463 pass
-  v54.refinedGold: expected no error, got Cannot read properties of undefined (reading 'ability')
+  SR Energy Blast: differs
+  RX Magic Resistant: differs
+Rules: 2476 / 2476 pass
 Files: 71 / 71 pass
-FAILED in 197 s
+FAILED in 199 s

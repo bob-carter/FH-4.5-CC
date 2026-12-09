@@ -240,6 +240,10 @@ function ebDamage(x) {
       txt.push(m + " ×" + (f < 1 ? "¼" : f));
     }
   }
+  if (typeof refinedHas === "function" && refinedHas(ST, "Energy Blast")) {
+    d *= 2;
+    txt.push("Refined Gold ×2");
+  }
   ST.cur.ebTxt =
     (own.length ? own.length + " compatible (+" + 2 * own.length + ")" : "no compatible entries") +
     (txt.length ? " · " + txt.join(" · ") : "");
