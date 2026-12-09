@@ -1,14 +1,7 @@
-Full check: current v0.7.172.0 against HEAD (0f96502)
+Full check: current v0.7.173.0 against HEAD (a5457d3)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 7 differences (476 entries)
-  ABIL : key order differs
-  ABIL Refined Gold: missing
-  ABIL Miasma Immunity: differs
-  ABIL Perfect Miasma Control: differs
-  ABIL Power Inverter: differs
-  SR Energy Blast: differs
-  RX Magic Resistant: differs
-Rules: 2476 / 2476 pass
+Tables: identical (475 entries)
+Rules: 2484 / 2484 pass
 Files: 71 / 71 pass
-FAILED in 199 s
+PASSED in 216 s

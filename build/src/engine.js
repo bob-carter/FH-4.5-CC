@@ -1412,6 +1412,10 @@ function compute(st) {
   for (const s of st.status) {
     const d = STATUS[s.name];
     if (d && d.m) addMods(d.m, "Status: " + s.name);
+    {
+      const pk = typeof statusPickMods === "function" ? statusPickMods(st, s) : null; // Frigid / Chilled: the halved roll(s)
+      if (pk) addMods(pk, "Status: " + s.name + " (halved)");
+    }
   }
   // pregnancy
   const pg = st.preg.stage;

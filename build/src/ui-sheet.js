@@ -188,7 +188,7 @@ function renderStatusPanel() {
   ST.status.forEach((s, i) => {
     const d = STATUS[s.name] || {};
     rows.push(
-      `<tr><td><b>${esc(s.name)}</b><div class="tiny muted">${esc(d.t || "Status")}</div></td><td class="small">${esc(d.d || "")}${d.m ? "<br>" + chipsFor(d.m) : ""}</td><td>${s.turns == null ? "until removed" : num(`status.${i}.turns`, s.turns, "s") + " turns"}</td><td>${regRule(ST, "shakeOff") ? `<button class="sm alt" data-a="shakeOff" data-i="${i}" title="Shake It Off: remove for 2 AP">Shake off</button>` : ""}${s.profane ? profChallengeBtn(ST, s, i) : ""}<button class="sm danger" data-a="rmStatus" data-i="${i}">✕</button></td></tr>`
+      `<tr><td><b>${esc(s.name)}</b><div class="tiny muted">${esc(d.t || "Status")}</div></td><td class="small">${esc(d.d || "")}${d.m ? "<br>" + chipsFor(d.m) : ""}${statusPickHTML(ST, s, i)}</td><td>${s.turns == null ? "until removed" : num(`status.${i}.turns`, s.turns, "s") + " turns"}</td><td>${regRule(ST, "shakeOff") ? `<button class="sm alt" data-a="shakeOff" data-i="${i}" title="Shake It Off: remove for 2 AP">Shake off</button>` : ""}${s.profane ? profChallengeBtn(ST, s, i) : ""}<button class="sm danger" data-a="rmStatus" data-i="${i}">✕</button></td></tr>`
     );
   });
   ST.temps.forEach((t, i) => {

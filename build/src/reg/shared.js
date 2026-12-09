@@ -496,3 +496,45 @@ const isInf = (st, part) => {
   const k = infiniteParts(st);
   return k === "all" || (k === "main" && part === "Main Body");
 };
+
+// ---- Elemental Status Effects (C5): Frigid halves One Offensive Roll of Choice (Two while Wet), Chilled One Reactionary Roll
+const STATUS_PICK = {
+  Frigid: ["ATT", "GRA", "LEW", "CUR", "VIO"],
+  Chilled: ["EVA", "ESC", "STR", "RES", "BAR"]
+};
+const statusPickN = (st, s) => (s.name === "Frigid" && (st.status || []).some(x => x.name === "Wet") ? 2 : 1);
+function statusPicks(st, s) {
+  const L = STATUS_PICK[s.name];
+  if (!L) return [];
+  return [s.pick, s.pick2].slice(0, statusPickN(st, s)).filter((k, i, a) => L.includes(k) && a.indexOf(k) === i);
+}
+function statusPickMods(st, s) {
+  const P = statusPicks(st, s);
+  return P.length ? Object.fromEntries(P.map(k => [k + "/", 2])) : null;
+}
+function statusPickHTML(st, s, i) {
+  const L = STATUS_PICK[s.name];
+  if (!L) return "";
+  const opts = [["", "— pick a roll —"]].concat(L.map(k => [k, RNAME[k] || k]));
+  const one = (f, lab) => sel(`status.${i}.${f}`, opts, s[f] || "", `style="width:auto" aria-label="${lab}"`);
+  return `<div class="small">Halved: ${one("pick", s.name + ": halved roll")}${statusPickN(st, s) > 1 ? " " + one("pick2", s.name + ": second halved roll (Wet)") : ""}</div>`;
+}
+// Mindbreak: the threshold (80 from the status; 50 from a Sensitivity result; −10 per failed roll), kept on the status
+function mindbreakNeed(st, set) {
+  const s = (st.status || []).find(x => x.name === "Mindbreak");
+  if (!s) return 80;
+  if (set != null && s.need == null) s.need = set;
+  return s.need ?? 80;
+}
+function mindbreakRoll(st) {
+  const s = (st.status || []).find(x => x.name === "Mindbreak");
+  if (!s) return;
+  const need = mindbreakNeed(st);
+  if (rollCheck(st, "RES", need, "Mindbreak")) {
+    st.status = st.status.filter(x => x !== s);
+    log("Mindbreak", "regained their senses");
+  } else {
+    s.need = Math.max(0, need - 10);
+    log("Mindbreak", "failed: the next roll needs " + s.need);
+  }
+}

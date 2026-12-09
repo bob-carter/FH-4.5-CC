@@ -3186,8 +3186,8 @@
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Frigid|A freezing touch to Any Body Part from Glacialis can coat them in a thick layer of frost. The Charac": {
-   "s": "gap",
-   "why": "Frigid / Chilled: halving One Offensive (Reactionary) Roll of Choice per affected Body Part isn't automated (only shown) (claim check v47)"
+   "s": "built",
+   "where": "Frigid: statusPicks / statusPickMods (reg/shared.js), the picker on the status row; checks c5.frigid, c5.pickUI"
   },
   "Base|Frigid|Lasts 3 Turns.": {
    "s": "built",
@@ -3210,8 +3210,8 @@
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Wet|A drenched wave to the Main Body from Nympha that makes the Opponent soaked. Allows Paralyzed to be ": {
-   "s": "gap",
-   "why": "Wet: Frigid choosing Two Offensive Rolls at Once (claim check v49)"
+   "s": "built",
+   "where": "Wet: Paralyzed trigger; Frigid two picks (statusPickN); check c5.frigid"
   },
   "Base|Wet|Lasts 3 Turns.": {
    "s": "built",
@@ -3242,8 +3242,8 @@
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Chilled|A soothing coolness to Any Body Part from Glacialis that relaxes the body and mind. The Character ca": {
-   "s": "gap",
-   "why": "Frigid / Chilled: halving One Offensive (Reactionary) Roll of Choice per affected Body Part isn't automated (only shown) (claim check v47)"
+   "s": "built",
+   "where": "Chilled: statusPicks / statusPickMods (reg/shared.js); check c5.chilled"
   },
   "Base|Chilled|Lasts 3 Turns.": {
    "s": "built",
@@ -3274,8 +3274,8 @@
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Mindbreak|A corrupting influence to the Head from Malignus that overwhelms an Opponent with pure bliss. All wi": {
-   "s": "gap",
-   "why": "Mindbreak: the start-of-turn Resistance Roll is only rolled and logged; the 80 threshold, its −10 per failure and removing Mindbreak aren't applied (claim check v47)"
+   "s": "built",
+   "where": "Mindbreak: mindbreakNeed / mindbreakRoll (reg/shared.js), the turn-start prompt; checks c5.mindbreak, c5.mindbreakSens"
   },
   "Base|Mindbreak|Automatically Removed at the End of Battle.": {
    "s": "built",
@@ -43147,8 +43147,8 @@
    "why": "Refined Gold's Improved Effect for Magic Null isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Mundane | All EPD is Doubled.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Mundane isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas; checks pbF5.apparition / immortal / mundane)"
   },
   "Curses|Idios Kosmos|Extra Extraordinary | Max HP for All Body Parts will remain at its Default.": {
    "s": "built",
@@ -43191,12 +43191,12 @@
    "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Immortal | Requires Three Conditions to knock them Unconscious.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Immortal isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas; checks pbF5.apparition / immortal / mundane)"
   },
   "Curses|Idios Kosmos|Apparition | Can always carry Items and are capable of Physical Actions.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Apparition isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Refined Gold (refinedHas; checks pbF5.apparition / immortal / mundane)"
   },
   "Curses|Idios Kosmos|Holy | Character gains Immunity to Enthrallment Spells.": {
    "s": "built",

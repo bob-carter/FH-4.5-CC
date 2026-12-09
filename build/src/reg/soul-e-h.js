@@ -398,7 +398,7 @@ function immMark(st, c) {
   if (K.c[c]) return "";
   K.c[c] = 1;
   const n = Object.keys(K.c);
-  if (n.length >= 2 && !K.out) {
+  if (n.length >= (refinedHas(st, "Immortal") ? 3 : 2) && !K.out) {
     K.out = 1;
     addEffect(st, {
       name: "Knocked Unconscious",

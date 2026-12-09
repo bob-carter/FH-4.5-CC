@@ -199,7 +199,7 @@ function bxEffectsBody() {
   ST.status.forEach((s, i) => {
     const d = STATUS[s.name] || {};
     rows.push(
-      `<div class="bxfxr"><div class="bxfxh"><b>${esc(s.name)}</b><span class="bptag">${esc(d.t || "Status")}</span><span class="bxfxd">${s.turns == null ? '<span class="tiny muted">until removed</span>' : num(`status.${i}.turns`, s.turns, "xs", 'aria-label="Turns left"') + '<span class="tiny muted">turns</span>'}</span><span class="bxfxb">${regRule(ST, "shakeOff") ? `<button class="sm alt" data-a="shakeOff" data-i="${i}" title="Shake It Off: remove for 2 AP">Shake off</button>` : ""}${s.profane ? profChallengeBtn(ST, s, i) : ""}<button class="sm ghost" data-a="rmStatus" data-i="${i}" title="Remove" aria-label="Remove ${esc(s.name)}">✕</button></span></div>${d.d || d.m ? `<div class="small">${esc(d.d || "")}${d.m ? " " + chipsFor(d.m) : ""}</div>` : ""}</div>`
+      `<div class="bxfxr"><div class="bxfxh"><b>${esc(s.name)}</b><span class="bptag">${esc(d.t || "Status")}</span><span class="bxfxd">${s.turns == null ? '<span class="tiny muted">until removed</span>' : num(`status.${i}.turns`, s.turns, "xs", 'aria-label="Turns left"') + '<span class="tiny muted">turns</span>'}</span><span class="bxfxb">${regRule(ST, "shakeOff") ? `<button class="sm alt" data-a="shakeOff" data-i="${i}" title="Shake It Off: remove for 2 AP">Shake off</button>` : ""}${s.profane ? profChallengeBtn(ST, s, i) : ""}<button class="sm ghost" data-a="rmStatus" data-i="${i}" title="Remove" aria-label="Remove ${esc(s.name)}">✕</button></span></div>${d.d || d.m ? `<div class="small">${esc(d.d || "")}${d.m ? " " + chipsFor(d.m) : ""}</div>` : ""}${statusPickHTML(ST, s, i)}</div>`
     );
   });
   ST.temps.forEach((t, i) => {

@@ -57,6 +57,10 @@ const resOn = (st, n) => !!resItem(st, n) || refinedHas(st, n);
 // the Improved Effects with no Tsukumogami match (Refined Gold only)
 REGS["Prodigious Spellslinger"].boostScale = st =>
   refinedHas(st, "Prodigious Spellslinger") ? (k, v) => (k === "SD*" && v === 2 ? 3 : v) : null; // Spell Damage ×3
+REG("Mundane", {
+  order: 30,
+  mods: st => (refinedHas(st, "Mundane") ? [["EPD*", 2, "Mundane (Refined Gold): All EPD Doubled"]] : [])
+});
 REGS.Special.epGain = (st, o, n) => (refinedHas(st, "Special") ? n * 2 : n); // EP Earned is Doubled
 const resTxt = (st, n) => {
   const o = resItem(st, n);

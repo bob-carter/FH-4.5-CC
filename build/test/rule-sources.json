@@ -41433,5 +41433,61 @@
    "b": "Curses",
    "q": "Mana Powered | Dice Size cannot fall below 25."
   }
+ ],
+ "pbF5.apparition": [
+  {
+   "b": "Curses",
+   "q": "Apparition | Can always carry Items and are capable of Physical Actions."
+  }
+ ],
+ "pbF5.immortal": [
+  {
+   "b": "Curses",
+   "q": "Immortal | Requires Three Conditions to knock them Unconscious."
+  }
+ ],
+ "pbF5.mundane": [
+  {
+   "b": "Curses",
+   "q": "Mundane | All EPD is Doubled."
+  }
+ ],
+ "c5.frigid": [
+  {
+   "b": "Base",
+   "q": "The Character can Halve (Rounded Down) One Offensive Roll of Choice. Only One Offensive Roll can be chosen per Affected Body Part."
+  },
+  {
+   "b": "Base",
+   "q": "Allows Paralyzed to be Triggered with a Successful Attack against a Wet Main Body and Frigid to choose Two Offensive Rolls at Once."
+  }
+ ],
+ "c5.chilled": [
+  {
+   "b": "Base",
+   "q": "The Character can Halve (Rounded Down) One Reactionary Roll of Choice. Only One Reactionary Roll can be chosen per Affected Body Part."
+  }
+ ],
+ "c5.pickUI": [
+  {
+   "b": "Base",
+   "q": "The Character can Halve (Rounded Down) One Offensive Roll of Choice."
+  },
+  {
+   "b": "Base",
+   "q": "Frigid to choose Two Offensive Rolls at Once."
+  }
+ ],
+ "c5.mindbreak": [
+  {
+   "b": "Base",
+   "q": "Must make a Resistance Roll Of 80 Or Higher at the Start Of Their Every Turn to regain their senses. Must be Rolled First. Every Failed Resistance Roll against Mindbreak will Lower the threshold by 10."
+  }
+ ],
+ "c5.mindbreakSens": [
+  {
+   "b": "Base",
+   "q": "Mindbreak | Lose All Will To Fight. Must Make A Resistance Roll Of 50 Or Higher At The Start Of Every Turn To Regain Senses. Must Be Rolled First."
+  }
  ]
 }

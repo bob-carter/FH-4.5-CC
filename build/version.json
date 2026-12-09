@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.172.0",
+  "version": "0.7.173.0",
   "changelog": [
+    {
+      "v": "0.7.173.0",
+      "date": "2026-12-09",
+      "notes": [
+        "Refined Gold, more Improved Effects: Apparition can always carry Items and make Physical Actions; Immortal needs three conditions to be knocked Unconscious; Mundane's EPD is doubled",
+        "Frigid and Chilled: the halved roll is now picked on the status row (Frigid: one Offensive Roll, two while Wet; Chilled: one Reactionary Roll) and the sheet halves it",
+        "Mindbreak: the start-of-turn Resistance Roll now uses its threshold (80, or 50 when it came from a Sensitivity Roll), lowers it by 10 after each failure and removes Mindbreak on a success"
+      ]
+    },
     {
       "v": "0.7.172.0",
       "date": "2026-12-09",

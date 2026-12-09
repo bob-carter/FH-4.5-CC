@@ -407,15 +407,16 @@ REG("Apparition", {
     if (el === "Terra") return { x: 0, txt: "Apparition: Terra immune" };
   },
   block(st, o) {
-    if (appGhost(st) && physRoll(st))
+    if (appGhost(st) && physRoll(st) && !refinedHas(st, "Apparition"))
       return ["Apparition", "Purely Physical actions pass through the mortal plane (not Made Physical)"];
     if (rollIsSpell() && !st.cur.anima) return ["Apparition", "Can only Cast Anima Imbued Spells"];
   },
   equipDeny(st, o, x) {
-    if (!appItemOK(x)) return "An Apparition can't carry Items except Soul Fragments or Apparition Tsukumogami";
+    if (!appItemOK(x) && !refinedHas(st, "Apparition"))
+      return "An Apparition can't carry Items except Soul Fragments or Apparition Tsukumogami";
   },
   ownWarn(st) {
-    const L = (st.items || []).filter(x => !appItemOK(x));
+    const L = refinedHas(st, "Apparition") ? [] : (st.items || []).filter(x => !appItemOK(x)); // Refined Gold: can always carry Items
     return L.length
       ? ["Cannot carry Any Items except Soul Fragments or Apparition Tsukumogami (" + L.map(itemName).join(", ") + ")"]
       : [];

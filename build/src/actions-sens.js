@@ -238,7 +238,10 @@ function sensRollRaw(extra, label) {
     if (name === "Intense Orgasm") T(name, { C5: -5 }, { turns: 1 });
     if (name === "Full Body Orgasm") T(name, { C5: -15 }, { turns: 1 });
     if (name === "Ahegao") addS("Ahegao");
-    if (name === "Mindbreak") addS("Mindbreak");
+    if (name === "Mindbreak") {
+      addS("Mindbreak");
+      mindbreakNeed(ST, 50);
+    }
     if (name === "Orgasm")
       promptS("Orgasm", "Roll another Sensitivity dice.", [{ label: "Roll follow-up", fn: "sensAgain", cls: "alt" }]);
     if (name === "Multiple Orgasms")
@@ -600,7 +603,10 @@ const PROMPT_FN = {
           { label: "Roll 3 × (−10)", fn: "sensThree", cls: "alt" }
         ]);
       if (row[1] === "Ahegao") addStatus("Ahegao");
-      if (row[1] === "Mindbreak") addStatus("Mindbreak");
+      if (row[1] === "Mindbreak") {
+        addStatus("Mindbreak");
+        mindbreakNeed(ST, 50);
+      }
     } else
       ST.temps.push({
         id: uid(),
@@ -909,7 +915,9 @@ function endTurn() {
   if (ST.status.some(x => x.name === "Mindbreak"))
     prompt_(
       "Mindbreak",
-      "Make a Resistance Roll at the start of the turn (≥80 from the status, ≥50 from a Sensitivity result; −10 per failure).",
+      "Make a Resistance Roll of " +
+        mindbreakNeed(ST) +
+        " or greater first (80 from the status, 50 from a Sensitivity result; −10 per failure).",
       [{ label: "Roll Resistance", fn: "mindbreakRoll", cls: "alt" }]
     );
   log("End of turn → Turn " + ST.cur.turn, notes.join(" · "));
@@ -928,11 +936,7 @@ PROMPT_FN.birth = () => {
     note: "Post-birth Tiredness −24, Pussy Struggle −10, Breast PP ×5, lactation (MJ ×3)."
   });
 };
-PROMPT_FN.mindbreakRoll = () => {
-  const r = rnd(100),
-    tot = clamp(r + C.rolls.RES.add, 1, 100);
-  log("Resistance vs Mindbreak", "d100=" + r + " → " + tot, rollBreakdown(C.rolls.RES.list));
-};
+PROMPT_FN.mindbreakRoll = () => mindbreakRoll(ST);
 
 // ---- in-page dialogs (native confirm/prompt/alert are blocked in some viewers) ----
 // opts: ok, cancel (resolves false), alt (a third button; resolves "alt"), input (a text box; resolves its text or null)
