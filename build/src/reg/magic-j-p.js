@@ -254,7 +254,16 @@ REG("Lock On", {
 REG("Locked Potential", {
   spellFx: () => ({ flags: { traitsOff: 1 }, note: "Their Traits are disabled" })
 });
+// Love Bomb Imbued: the Pure Elemental's Corrupted counterpart's Status Effect (Glacialis: Pure → Chilled), Guaranteed unless Immune
+function loveBombStatus(n) {
+  const c = IMBUE[n.replace(/: Pure$/, ": Corrupted")];
+  return (c && c.status) || null;
+}
 REG("Love Bomb", {
+  order: 30,
+  send(st, o, P, t, info) {
+    if (info && info.sr && info.sr.name === "Love Bomb") P.loveBomb = 1;
+  },
   special: {
     spell: 1,
     dmg: x => fl((fl(ST.cur.pp / [25, 20, 15, 10, 5][tierIx(x.tier)]) + C.stats.SD) * (x.sdF || 1)),

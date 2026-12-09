@@ -41489,5 +41489,41 @@
    "b": "Base",
    "q": "Mindbreak | Lose All Will To Fight. Must Make A Resistance Roll Of 50 Or Higher At The Start Of Every Turn To Regain Senses. Must Be Rolled First."
   }
+ ],
+ "v174.virgin": [
+  {
+   "b": "Body",
+   "q": "This Characteristic will be Removed and Automatically replaced with Deflowered."
+  },
+  {
+   "b": "Body",
+   "q": "This Characteristic will be Removed and Automatically replaced with Forbidden Pleasure."
+  },
+  {
+   "b": "Body",
+   "q": "This Characteristic will be Removed and Automatically replaced with Popped Throat Barrier."
+  }
+ ],
+ "v174.peRm": [
+  {
+   "b": "Items",
+   "q": "Restraint Pacification Equipment will be Automatically Unequipped upon a Successful Escape Roll without the need to spend AP. Anything else Placed on a Character will require them to spend AP after a Successful Escape Roll to Unequip just like any other Item."
+  },
+  {
+   "b": "Items",
+   "q": "Equipping and Unequipping can be done for 1 AP and an Available Limb to use."
+  }
+ ],
+ "c5.brittle": [
+  {
+   "b": "Base",
+   "q": "A decaying blow to Any Body Part from Terra can temporarily increase the frailty of the Body. All Attacks against the Brittle Body Part will inflict the appropriate Physical Status Effect."
+  }
+ ],
+ "v174.loveBomb": [
+  {
+   "b": "Magic",
+   "q": "Incapable of inflicting Any Pure Elemental Status Effects when Imbued, but can inflict a Guaranteed Corrupted Elemental Status Effect on Opponents unless they are Immune."
+  }
  ]
 }

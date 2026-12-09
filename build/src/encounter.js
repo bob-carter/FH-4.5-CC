@@ -858,7 +858,11 @@ function elemStatus(p) {
   let out = "";
   // top 20% of the roll, or guaranteed: at Strength 50 (str50: Quick Strike, Lock On), or with no Resistance (elemSure: Extreme Stretchiness)
   (p.imbue || []).forEach(n => {
-    const s = IMBUE[n] && IMBUE[n].status;
+    // Love Bomb: no Pure Elemental Status Effects when Imbued; the Elemental's Corrupted one instead, Guaranteed (loveBombStatus)
+    const lb = !!p.loveBomb && /: Pure$/.test(n),
+      s = lb ? loveBombStatus(n) : IMBUE[n] && IMBUE[n].status;
+    if (p.loveBomb && !lb && IMBUE[n] && IMBUE[n].status && (STATUS[IMBUE[n].status.n] || {}).t === "Pure Elemental")
+      return;
     if (!s || ST.status.some(x => x.name === s.n)) return;
     {
       const ng = statusNeg(ST, p, "elem", n);
@@ -867,7 +871,7 @@ function elemStatus(p) {
         return;
       }
     }
-    const sure = !!p.statusSure || (REG_N && !!regFirst("elemSure", ST, n.split(":")[0].trim()));
+    const sure = lb || !!p.statusSure || (REG_N && !!regFirst("elemSure", ST, n.split(":")[0].trim()));
     if (!p.top && !p.str50 && !sure) return;
     const str = p.str50 ? 50 : p.total | 0;
     if (!(
@@ -905,6 +909,7 @@ function elemStatus(p) {
     {
       const st1 = ST.status.find(x => x.name === s.n);
       if (st1) st1.str = str;
+      if (st1 && s.n === "Brittle" && at && st1.part == null) st1.part = at; // Brittle: the Body Part it hit
     }
     out +=
       " · " +
@@ -2440,7 +2445,7 @@ const ENC_ACT = {
     {
       const had = new Set(ST.status.map(s => s.name));
       if (p.imbue && auto("elemStatus")) msg += elemStatus(p);
-      if (p.pstat && auto("elemStatus")) msg += physStatusLand(p);
+      if ((p.pstat || brittlePick(ST, p)) && auto("elemStatus")) msg += physStatusLand(p);
       // the attacker's inflicted calls: Status Effects this roll added (Bulldozed)
       const nu = ST.status.map(s => s.name).filter(n => !had.has(n)),
         A4 = tabOf(p.fromId);

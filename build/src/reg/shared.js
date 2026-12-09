@@ -538,3 +538,44 @@ function mindbreakRoll(st) {
     log("Mindbreak", "failed: the next roll needs " + s.need);
   }
 }
+
+// ---- a Virginity taken (Penetration Stage 5 of that hole: Deepthroat / Fully Stuffed / Uterus Pounded): the Characteristic is
+// Removed and Automatically replaced (Herbivore → Stud is its own landed hook)
+const VIRGIN_SWAP = {
+  "Oral Innocence": ["Oral", "Popped Throat Barrier"],
+  "Unstretched": ["Ass", "Forbidden Pleasure"],
+  "Untouched Flower": ["Pussy", "Deflowered"]
+};
+function virginSwap(st, o) {
+  const e = o && BYKEY[o.key],
+    sw = e && VIRGIN_SWAP[e.n];
+  if (!sw || ((st.pen || {})[sw[0]] | 0) < 5) return;
+  const to = E.find(x => x.n === sw[1] && x.b === "Body");
+  if (!to) return;
+  o.key = to.key;
+  o.tier = 0;
+  (st.log = st.log || []).unshift({
+    title: e.n + " → " + sw[1],
+    body: sw[0] + " Virginity taken: " + e.n + " is replaced with " + sw[1],
+    turn: st.cur.turn,
+    t: Date.now()
+  });
+}
+REG("Oral Innocence", { order: 30, sync: virginSwap });
+REG("Unstretched", { order: 30, sync: virginSwap });
+REG("Untouched Flower", { order: 30, sync: virginSwap });
+
+// ---- Brittle (C5): All Attacks against the Brittle Body Part will inflict the appropriate Physical Status Effect (the Head
+// Concussed, an Arm or Leg Broken, a Tail / Tentacle / Tongue Severed, any other part Bleed); a Brittle with no part kept: any part
+function brittlePick(st, p) {
+  if (!p || p.type !== "ATT" || (p.imbue && p.imbue.length)) return "";
+  const part = p.part || "Main Body";
+  if (!(st.status || []).some(s => s.name === "Brittle" && (s.part == null || s.part === part))) return "";
+  return part === "Head"
+    ? "Concussed"
+    : /Arm|Leg/.test(part)
+      ? "Broken"
+      : /Tail|Tentacle|Tongue|Hair Tendril/.test(part)
+        ? "Severed"
+        : "Bleed";
+}

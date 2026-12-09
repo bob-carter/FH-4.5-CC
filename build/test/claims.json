@@ -3194,8 +3194,8 @@
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Brittle|A decaying blow to Any Body Part from Terra can temporarily increase the frailty of the Body. All At": {
-   "s": "gap",
-   "why": "Brittle: Attacks against the Brittle Body Part don't inflict the Physical Status Effect (claim check v47)"
+   "s": "built",
+   "where": "Brittle: brittlePick (reg/shared.js) in physStatusLand; the status keeps the part it hit; check c5.brittle"
   },
   "Base|Brittle|Lasts 1 Turn.": {
    "s": "built",

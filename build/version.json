@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.173.0",
+  "version": "0.7.174.0",
   "changelog": [
+    {
+      "v": "0.7.174.0",
+      "date": "2026-12-09",
+      "notes": [
+        "Untouched Flower, Unstretched and Oral Innocence are replaced with Deflowered, Forbidden Pleasure and Popped Throat Barrier once that Virginity is taken (Penetration Stage 5)",
+        "Brittle: an Attack on the Brittle body part now inflicts its Physical Status Effect (the Head Concussed, an Arm or Leg Broken, a Tail / Tentacle / Tongue Severed, any other part Bleed)",
+        "Love Bomb, when Imbued, no longer inflicts the Pure Elemental Status Effect: it inflicts that Elemental's Corrupted one instead, guaranteed unless the target is Immune",
+        "Brittle's Main Body effect and Love Bomb's Corrupted effect are my readings of the rule text (listed in RULES-FOR-CLARIFICATION.md)"
+      ]
+    },
     {
       "v": "0.7.173.0",
       "date": "2026-12-09",

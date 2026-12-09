@@ -2958,6 +2958,23 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("pbAir.armory","Enhanced Armory: Does not apply to Items made with Armory Creation and White Armory (a materialized or milk-made Item can't be Enhanced)",()=>{
       const [A]=pair(); const w=h.give(A,ITa("Weapon User"),{eq:true}); const a=enhanceable(w); w.vanish=1; const v=enhanceable(w); delete w.vanish; w.milkMade=1; return [[true,false,false],[a,v,enhanceable(w)]]; });
   }
+  // ---- partial build-out 30: single rows (v0.7.174.0)
+  {
+    const h0=(A,n)=>h.give(A,E.find(e=>e.n===n&&e.b==="Body"));
+    rule("v174.virgin","Untouched Flower / Unstretched / Oral Innocence: once the Virginity is taken (Penetration Stage 5 of that hole) the Characteristic is Removed and Automatically replaced with Deflowered / Forbidden Pleasure / Popped Throat Barrier",()=>{
+      const one=(n,hole,st)=>{ const [A]=pair(); const o=h0(A,n); A.pen[hole]=st; h.go(A); commit(); return BYKEY[o.key].n; };
+      return [["Deflowered","Forbidden Pleasure","Popped Throat Barrier","Untouched Flower"],[one("Untouched Flower","Pussy",5),one("Unstretched","Ass",5),one("Oral Innocence","Oral",5),one("Untouched Flower","Pussy",4)]]; });
+    rule("c5.brittle","Brittle: All Attacks against the Brittle Body Part will inflict the appropriate Physical Status Effect (an Arm Broken, the Head Concussed; not another part)",()=>{
+      const hit=(bp,at)=>{ const [A,X]=pair(); X.status.push({name:"Brittle",turns:1,part:bp}); h.go(A); A.cur.ap=9; A.manual={ATT:500}; const L=h.roll(A,X,"ATT",{vsPart:at}); L.forEach(q=>q.dmg=1); X.manual={EVA:-500,BAR:-500,STR:500}; X.cur.sp=0; h.accept(X,L); return X.status.filter(s=>["Broken","Concussed","Bleed","Severed"].includes(s.name)).map(s=>s.name).join(); };
+      return [["Broken","Concussed",""],[hit("Left Arm","Left Arm"),hit("Head","Head"),hit("Head","Left Arm")]]; });
+    rule("v174.loveBomb","Love Bomb: Incapable of inflicting Any Pure Elemental Status Effects when Imbued, but can inflict a Guaranteed Corrupted Elemental Status Effect on Opponents unless they are Immune",()=>{
+      const land=lb=>{ const [A,X]=pair(); h.go(X); const p={type:"ATT",part:"Head",imbue:["Glacialis: Pure"],total:1,fromId:TAB_ID(A)}; if(lb) p.loveBomb=1; elemStatus(p); return X.status.map(s=>s.name).filter(n=>n==="Chilled"||n==="Frigid").join(); };
+      const top=()=>{ const [A,X]=pair(); h.go(X); X.manual={RES:-500}; elemStatus({type:"ATT",part:"Head",imbue:["Glacialis: Pure"],total:90,top:1,loveBomb:1,fromId:TAB_ID(A)}); return X.status.map(s=>s.name).filter(n=>n==="Chilled"||n==="Frigid").join(); };
+      return [["Chilled","","Chilled"],[land(true),land(false),top()]]; });
+    rule("v174.peRm","Pacification Equipment: anything Placed that isn't a Restraint is Unequipped for 1 AP like any other Item; a Restraint comes off free",()=>{
+      const rm=pred=>{ const [A]=pair(); const e=E.find(x=>x.g==="Pacification Equipment"&&pred(x)); A.peApplied=[{id:uid(),key:e.key,part:"Left Arm"}]; h.go(A); A.cur.inBattle=1; A.cur.ap=2; ACT.peRm({dataset:{j:0}}); return [A.peApplied.length,A.cur.ap]; };
+      return [[0,1,0,2],rm(x=>x.s!=="Restraints"&&!peMeta(x).hole).concat(rm(x=>x.s==="Restraints"))]; });
+  }
   // ---- partial build-out 29 (Phase 3C, C5 part 1): Elemental Status Effects (v0.7.173.0)
   { const fac=(A,k)=>(computeFor(A).rolls[k]||{}).factor;
     rule("c5.frigid","Frigid: Halve (Rounded Down) One Offensive Roll of Choice; Wet: Frigid can choose Two Offensive Rolls at Once",()=>{ const [A]=pair(); A.status.push({name:"Frigid",turns:3,pick:"ATT",pick2:"GRA"}); h.go(A); const a=[fac(A,"ATT"),fac(A,"GRA"),fac(A,"LEW")]; A.status.push({name:"Wet",turns:3}); h.go(A); return [[0.5,1,1,0.5,0.5],a.concat([fac(A,"ATT"),fac(A,"GRA")])]; });

@@ -748,11 +748,12 @@ function physStatusUI(k) {
 // the defender (ST) after accepting p
 // str50: guaranteed at Strength 50 (Quick Strike)
 function physStatusLand(p) {
-  const n = p.pstat;
+  const bn = !p.pstat ? brittlePick(ST, p) : ""; // Brittle: an Attack against the Brittle Body Part inflicts its Physical Status Effect
+  const n = p.pstat || bn;
   // Dedicated Warrior (~Brutality~): the attacker's Blue Blood / Confused / Cracked / Cleave / Bulldozed lands its Status in the Top 40%
   const A0 = tabOf(p.fromId),
     top40 = !!A0 && regRule(A0, "dwUpgrades") && regRule(A0, "brutal40:" + n) && (p.pct != null ? p.pct : 0) > 0.6;
-  if (!n || (!p.pstatG && !p.top && !top40 && !p.str50 && !p.statusSure)) return "";
+  if (!n || (!bn && !p.pstatG && !p.top && !top40 && !p.str50 && !p.statusSure)) return "";
   {
     const ng = statusNeg(ST, p, "phys", n);
     if (ng) return " · " + n + ": " + ng;
@@ -767,7 +768,7 @@ function physStatusLand(p) {
     (tC.cyber && tC.cyber.parts.has(part) ? "cybernetic part" : "") ||
     (fxFlag(ST, "noPhysStatus") ? fxFlag(ST, "noPhysStatus").name : "");
   if (im) return " · " + n + ": immune (" + im + ")";
-  if (!p.statusSure && !tC.dice.disabled.has("STR") && tC.dice.STR) {
+  if (!p.statusSure && !bn && !tC.dice.disabled.has("STR") && tC.dice.STR) {
     const r = rollTotal(ST, "STR"),
       won = ST.id.type === "Enemy" ? r.total > str : r.total >= str;
     if (won) return " · " + n + " prevented (Struggle " + r.total + " vs " + str + ")";

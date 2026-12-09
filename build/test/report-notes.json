@@ -1463,7 +1463,7 @@
   [
    "Style Is Substance",
    "Trend rolls (ability); Aesthetic Weight sets Max SP ×2 / ½; Outfit Composition makes SP absorb damage or stop protecting clothing.",
-   "Flavor of the Moment (SP gains doubled / none) is only reported."
+   "Flavor of the Moment for SP from Level Ups (the SP gained in Battle is doubled / none)."
   ],
   [
    "Fashion Coordinator",
@@ -1896,11 +1896,6 @@
    "Some Souls’ specifics: Ideal Spellbound; Mastery (Clothing Powered, Master of One); Endow (Dedicated Warrior, Apothecary, Talisman User, Item Proficiency, Habitual Defense, Tainted, Otherworldly Entity, Master of One, Early Sacrifice Exchange); Gift (Transformative Mech Suit, Inked)."
   ],
   [
-   "Oral Innocence",
-   "Incompatible with Popped Throat Barrier; can't be changed; Vestal restores it.",
-   "Removing it and replacing it with Popped Throat Barrier when Oral Virginity is lost."
-  ],
-  [
    "Exchange",
    "Switching places (not Bound / Penetrated / holding characters), free of Threatened / Surrounded; a Character made Airborne by the switch falls (20% of Max Total HP to All Body Parts, Knock Down).",
    "Switching Two Other Characters or Items (only the Caster with the target), a Character with a Dropped Item, and redirecting Unresolved Spells and Ranged Physical Actions."
@@ -1957,13 +1952,8 @@
   ],
   [
    "Elemental Status Effects",
-   "Mana Burn, Paralyzed, Lightheaded, Ahegao, Thirsty, Wet's Paralyzed trigger, Petrified and Mindbreak removed at the End of Battle; Frigid / Chilled halving the roll picked on the status row (two Offensive Rolls for Frigid while Wet); Mindbreak's start-of-turn Resistance Roll (80, or 50 from a Sensitivity result; −10 per failure; a success removes it).",
-   "Brittle's Physical Status Effects, Dazzled's d5 rolls, Petrified parts (Bound, immune, no Reactionary Rolls; the Head rule)."
-  ],
-  [
-   "Pacification Equipment (removal)",
-   "Placing, Escaping and removing pieces.",
-   "Unequipping a piece costs 1 AP (removal is free)."
+   "Mana Burn, Paralyzed, Lightheaded, Ahegao, Thirsty, Wet's Paralyzed trigger, Petrified and Mindbreak removed at the End of Battle; Frigid / Chilled halving the roll picked on the status row (two Offensive Rolls for Frigid while Wet); Mindbreak's start-of-turn Resistance Roll (80, or 50 from a Sensitivity result; −10 per failure; a success removes it); Brittle: an Attack on the Brittle Body Part inflicts its Physical Status Effect.",
+   "Dazzled's d5 rolls, Petrified parts (Bound, immune, no Reactionary Rolls; the Head rule)."
   ],
   [
    "Vore-ior",
@@ -2061,11 +2051,6 @@
    "Blacksmith's Armor Pieces, Handyman's Clothing, and Tinker's Metallic Frame, Cybernetic Body Parts, R.A.P.E, Mech Suit and Power Armor (the repair Roll reaches Items only)."
   ],
   [
-   "Untouched Flower / Unstretched",
-   "Their Corruption and incompatibilities.",
-   "Replaced with Deflowered / Forbidden Pleasure once the Virginity is taken."
-  ],
-  [
    "Sterile",
    "Its requirements; the Balls' doubled Resistance and Max Mana.",
    "Impossible to Impregnate anyone."
@@ -2084,11 +2069,6 @@
    "Fling",
    "Smashing an Opponent into a Second Opponent (the Same Major Spell Damage to both); no Elementals; Separate; Push & Pull’s rules (no Bound / Penetrated target, nor one Binding / Penetrating).",
    "Unseen Hand’s augmenting Traits (Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal, Deflect)."
-  ],
-  [
-   "Love Bomb",
-   "Its Spell Damage (PP ÷ the tier divisor + SD).",
-   "No Pure Elemental Status Effects when Imbued and a Guaranteed Corrupted Elemental Status Effect."
   ],
   [
    "Relentless",
