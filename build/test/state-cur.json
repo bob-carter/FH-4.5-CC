@@ -1331,8 +1331,10 @@
   },
   "earthDmg": {
    "lifetime": "battle",
-   "note": "Subsurface: Direct Damage dealt to the Earth above them so far",
-   "cleared": []
+   "note": "Subsurface: Direct Damage dealt to the Earth above them within 1 Turn (reset at the start of their Turn)",
+   "cleared": [
+    "elevTurnStart"
+   ]
   },
   "elevGM": {
    "lifetime": "battle",

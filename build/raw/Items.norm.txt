@@ -4734,6 +4734,8 @@ Item Shift | Reduce Spell Tier to Moderate.
 
 Material Alteration | Enable the use of a Spell on even Items that are normally unaffected.
 
+Weapon Alteration | Reduce Spell Tier to Moderate.
+
 Perfect Fit | Weight of the Item will remain the same.
 
 Forge: Item Recycling | The Combined Weight of the Items being used can be at a Minimum One Tier Lighter than what is being Forged.
@@ -4802,7 +4804,7 @@ Apparition Characters are rendered tangible, allowing them to use Physical Actio
 
 Impurity Protection
 
-Trap anyone with a Corruption of Sinful or Higher in a magical circle composed of 🜔. This will prevent them from Changing Positions, even with Spells, and Targeting anything or anyone. They can still make Reactionary Rolls and defend themselves if Targeted by an Opponent. This is important to note as Any Actions made at them from those outside the circle will free them from their imprisonment.
+Trap Grounded or Floating Characters with a Corruption of Sinful or Higher in a magical circle composed of 🜔. This will prevent them from Changing Positions, even with Spells, and Targeting anything or anyone. They can still make Reactionary Rolls and defend themselves if Targeted by an Opponent. This is important to note as Any Actions made at them from those outside the circle will free them from their imprisonment.
 
 Cure All Status Effects, Toxicology, and Roll Penalties gained during Battle on One Character. Does not remove Curses nor Roll Penalties caused by Curses or Characteristics.
 

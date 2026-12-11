@@ -1,7 +1,21 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.190.0",
+  "version": "0.7.191.0",
   "changelog": [
+    {
+      "v": "0.7.191.0",
+      "date": "2026-12-11",
+      "notes": [
+        "Rulebook re-imported (the Doc of 2026-12-11): the new Elevation rules",
+        "Subsurface: Surface and become Grounded for an Additional 1 AP (2 AP Submerged, 1 AP Surfaced); Direct Damage to the Earth above them now has to reach 360 / 720 within 1 Turn",
+        "Earthquake: Knock Down only for Grounded Characters; Subsurface Characters take Direct Physical Damage to All Body Parts and Equipped Items by tier (40 / 80 / 160 / 320 / 740)",
+        "Incorporeal: can sink to Subsurface for 1 AP. Apparition: any Elevation Level for 1 AP and no Freefall; Imbuement Cost now −1 AP",
+        "Push & Pull: the target can be Pushed to Grounded or Airborne (the Caster taking the target's Elevation is gone)",
+        "Border Crossing: pick the exit Portal's Elevation Level (Airborne, Floating or Grounded; never Subsurface)",
+        "Jump! and Afterimage can't be used, and Zoom! is Disabled, unless Grounded",
+        "Assassin: Surfacing added to its triggers; Glacialis: Pure shows Ice Bound Strength and Ice OD"
+      ]
+    },
     {
       "v": "0.7.190.0",
       "date": "2026-12-11",

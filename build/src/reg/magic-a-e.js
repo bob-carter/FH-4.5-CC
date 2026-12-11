@@ -435,6 +435,12 @@ REG("Border Crossing", {
           .concat([["new", "A new position"]]),
         "",
         'class="abil-in" data-in="k" style="width:auto"'
+      ) +
+      sel(
+        "",
+        ["Airborne", "Floating", "Grounded"].map(l => [l, "exit " + l]),
+        elevOf(ST) === "Subsurface" ? "Grounded" : elevOf(ST),
+        'class="abil-in" data-in="lv" style="width:auto" title="The Portal\'s Elevation Level (never Subsurface: no Portal inside solid matter)"'
       ),
     use: i => {
       const r = rnd(100) + rnd(100);
@@ -451,7 +457,14 @@ REG("Border Crossing", {
       } finally {
         BC_VOLUNTARY--;
       }
-      return "Stepped through the portals (−" + r + " Mana, 0 AP)";
+      // the exit Portal's Elevation Level: Airborne, Floating or Grounded (impossible inside solid matter)
+      const lv = ["Airborne", "Floating", "Grounded"].includes(i.lv)
+        ? i.lv
+        : elevOf(ST) === "Subsurface"
+          ? "Grounded"
+          : elevOf(ST);
+      const ev = lv !== elevOf(ST) ? elevForce(ST, lv, "Border Crossing") : "";
+      return "Stepped through the portals (−" + r + " Mana, 0 AP)" + (ev ? " · " + ev : "");
     }
   }
 });
@@ -914,10 +927,42 @@ REG("Dribble", {
     return { sustained: false, turns: 1, note: "Lactating (recasting doubles Milk Jugs and Mana loss once)" };
   }
 });
+// Earthquake: Knock Down to All Grounded Characters (a Struggle Roll against the tier's Roll Strength); Subsurfaced Characters take
+// Direct Physical Damage to All Body Parts and Equipped Items by the tier instead (the Doc of 2026-12-11: Magnificent 740 as written)
+const QUAKE_SUB = { Minor: 40, Moderate: 80, Major: 160, Monumental: 320, Magnificent: 740 };
+function quakeSub(x, d, A) {
+  const c = computeFor(x);
+  c.parts.forEach(p => {
+    x.hp[p.n] = Math.max(0, c.hpOf(p.n) - d);
+  });
+  const sv = ST;
+  let it = [];
+  ST = x;
+  try {
+    it = (x.items || [])
+      .filter(
+        o => o.eq && !o.dropped && !o.stored && !o.broken && BYKEY[o.key] && itemProps(BYKEY[o.key], o).od != null
+      )
+      .map(o =>
+        itemAccept({
+          type: "SPELL",
+          fromId: TAB_ID(A),
+          from: tabName(A),
+          dmg: d,
+          item: { id: o.id, name: itemName(o) }
+        })
+      );
+  } finally {
+    ST = sv;
+  }
+  return tabName(x) + " (Subsurface) −" + d + " HP to every body part" + (it.length ? " · " + it.join(" · ") : "");
+}
 REG("Earthquake", {
   spell: (t, tier) => {
     const s = { Minor: 20, Moderate: 40, Major: 60, Monumental: 80, Magnificent: 100 }[tier] || 20;
-    const L = TABS.filter(x => x !== ST && !immuneTo(x, "Earthquake"));
+    const all = TABS.filter(x => x !== ST && !immuneTo(x, "Earthquake")),
+      L = all.filter(x => elevOf(x) === "Grounded"),
+      sub = all.filter(x => elevOf(x) === "Subsurface").map(x => quakeSub(x, QUAKE_SUB[tier] || 40, ST));
     const down = L.filter(x => !rollCheck(x, "STR", s, "Earthquake"));
     down.forEach(x => {
       if (!x.status.some(q => q.name === "Knock Down"))
@@ -927,7 +972,8 @@ REG("Earthquake", {
       "Struggle " +
       s +
       "+: " +
-      (down.length ? down.map(tabName).join(", ") + " Knocked Down" : "everyone kept their footing")
+      (down.length ? down.map(tabName).join(", ") + " Knocked Down" : "everyone Grounded kept their footing") +
+      (sub.length ? " · " + sub.join(" · ") : "")
     );
   }
 });

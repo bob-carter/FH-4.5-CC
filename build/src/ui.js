@@ -573,7 +573,7 @@ function renderS2() {
         R.rapidFire
       );
     return x;
-  })()}${regRule(ST, "assassin") && (rtype === "ATT" || rtype.startsWith("SPELL:")) ? `<div class="shrink"><label>&nbsp;</label>${chk("roll.assassin", R.assassin, "Assassin ×2 (after stealth / teleport)")}</div>` : ""}${
+  })()}${regRule(ST, "assassin") && (rtype === "ATT" || rtype.startsWith("SPELL:")) ? `<div class="shrink"><label>&nbsp;</label>${chk("roll.assassin", R.assassin, "Assassin ×2 (after Surfacing / stealth / teleport)")}</div>` : ""}${
     (rtype.startsWith("SPELL") || rtype.startsWith("TSPELL") || rtype === "BAR") &&
     Object.values(PAY_SRC).some(n => hasName(ST, n))
       ? `<div><label>Pay Mana with</label>${sel(

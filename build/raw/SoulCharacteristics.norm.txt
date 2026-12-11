@@ -870,9 +870,9 @@ Cannot be Defeated with Cleave.
 ~~~~
 Apparition
 
-A Soul without a vessel. Without a Physical Body, everything within the mortal plane has trouble interacting with them, for better or worse. All Purely Physical interactions phase straight through them. Inversely, they are unable to do the same.
+A Soul without a Vessel. Without a Physical Body, everything within the mortal plane has trouble interacting with them, for better or worse. All Purely Physical interactions phase straight through them. Inversely, they are unable to do the same. Not even gravity can affect them. They can freely change to Any Elevation Level for 1 AP.
 
-As a being who consists of only a naked Soul, they are capable of naturally using Animakinesis and are automatically granted Anima. Imbuement Cost is dropped to 1 AP.
+As a being who consists of only a naked Soul, they are capable of naturally using Animakinesis and are Automatically granted Anima. Imbuement Cost is Reduced by -1 AP.
 
 Lacking a Body has many downsides:
 
@@ -891,7 +891,7 @@ While Magic and Elemental Imbued Physical Actions are the only way to affect an 
 - Any Anima Imbued Physical Action or Spell.
 - Use of a Flashlight or Cellphone Light.
 
-The above will make them both susceptible to and capable of Physical Actions for the Remainder of the Battle. The Fourth Method, Incorporeal, will only make them Physical for the duration the Spell is in effect.
+The above will make them both susceptible to and capable of Physical Actions for the Remainder of the Battle. The Fourth Method, Incorporeal, will only make them Physical for the duration the Spell is in Effect.
 
 Keep in mind not all Spells can affect them. They are Immune to the following:
 

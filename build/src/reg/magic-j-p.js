@@ -1220,19 +1220,24 @@ REG("Push & Pull", {
   rollUI(st, o, rtype, ts, R) {
     if (!ts || ts.name !== "Push & Pull") return;
     const t = R.vs && tabOf(R.vs);
-    if (t && groupOf(t) !== groupOf(st) && elevOf(t) !== elevOf(st))
-      return `<div><label>Elevation (Pulled Near)</label>${sel(
-        "roll.ppElev",
-        [
-          ["", "they take yours (" + elevOf(st) + ")"],
-          ["me", "you take theirs (" + elevOf(t) + ")"]
-        ],
-        R.ppElev || ""
-      )}</div>`;
-    if (!t || groupOf(t) !== groupOf(st)) return;
+    if (!t) return;
+    // "Characters with a Different Elevation can be Pulled Near the Caster and forcibly given the Elevation Level of the Caster.
+    // Alternatively, they can be Pushed to Grounded or Airborne." (the Doc of 2026-12-11)
+    const pull = groupOf(t) !== groupOf(st) && elevOf(t) !== elevOf(st);
+    const ev = `<div><label>Elevation</label>${sel(
+      "roll.ppElev",
+      [["", pull ? "Pulled Near: they take yours (" + elevOf(st) + ")" : "— unchanged —"]].concat(
+        ["Grounded", "Airborne"].filter(l => l !== elevOf(t)).map(l => [l, "Pushed to " + l])
+      ),
+      R.ppElev || ""
+    )}</div>`;
+    if (groupOf(t) !== groupOf(st)) return ev;
     const L = TABS.filter(x => x !== st && x !== t && groupOf(x) !== groupOf(st));
-    if (!L.length) return;
-    return `<div><label>Push Near</label>${sel("roll.ppNear", [["", "— Far from you —"]].concat(L.map(x => [TAB_ID(x), tabName(x)])), R.ppNear || "")}</div>`;
+    if (!L.length) return ev;
+    return (
+      ev +
+      `<div><label>Push Near</label>${sel("roll.ppNear", [["", "— Far from you —"]].concat(L.map(x => [TAB_ID(x), tabName(x)])), R.ppNear || "")}</div>`
+    );
   },
   spellOk: t =>
     holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0)
@@ -1243,10 +1248,12 @@ REG("Push & Pull", {
       return "can't move a Bound / Penetrated character or one holding someone";
     const same = groupOf(t) === groupOf(ST),
       k = TAB_ID(ST) + ":" + ST.cur.turn + ":" + (ST.log || []).length;
-    const B = same && ST.roll.ppNear && tabOf(ST.roll.ppNear);
+    const B = same && ST.roll.ppNear && tabOf(ST.roll.ppNear),
+      push = ["Grounded", "Airborne"].includes(ST.roll.ppElev) && elevOf(t) !== ST.roll.ppElev ? ST.roll.ppElev : "";
     if (B && B !== t && B !== ST && groupOf(B) && groupOf(B) !== groupOf(ST)) {
       placeIn(t, groupOf(B).id);
-      return tabName(t) + " pushed Near " + tabName(B);
+      const pe = push ? elevForce(t, push, "Push & Pull") : "";
+      return tabName(t) + " pushed Near " + tabName(B) + (pe ? " · " + pe : "");
     }
     placeIn(
       t,
@@ -1257,10 +1264,11 @@ REG("Push & Pull", {
         : (groupOf(ST) || {}).id
     );
     if (same) PP_PUSH = { k, g: (groupOf(t) || {}).id };
-    // Pulled Near with a Different Elevation: they're given the Caster's (or the Caster takes theirs); only the move, nothing locks it
+    // Pulled Near with a Different Elevation: they're given the Caster's; or, alternatively, Pushed to Grounded or Airborne; only
+    // the move, nothing locks it
     let ev = "";
-    if (!same && elevOf(t) !== elevOf(ST))
-      ev = ST.roll.ppElev === "me" ? elevForce(ST, elevOf(t), "Push & Pull") : elevForce(t, elevOf(ST), "Push & Pull");
+    if (push) ev = elevForce(t, push, "Push & Pull");
+    else if (!same && elevOf(t) !== elevOf(ST)) ev = elevForce(t, elevOf(ST), "Push & Pull");
     return tabName(t) + (same ? " pushed Far" : " pulled Near" + (ev ? " · " + ev : ""));
   }
 });

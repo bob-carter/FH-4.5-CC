@@ -1222,6 +1222,10 @@ function compute(st) {
     if (kind === "item" && (!o.eq || o.holdWear)) continue; // a Held Wearable: no Wearable effects
     if (kind === "trait" && traitsOff) continue;
     if (kind === "trait" && (F.weakness || F.apparition) && e.b === "Physical") continue;
+    if ((kind === "trait" || kind === "virt") && mustGroundOff(e) && elevOf(st) !== "Grounded") {
+      C.notes.push(e.n + " disabled (Must Be Grounded)");
+      continue;
+    }
     if (kind === "trait" && e.b === "Magic" && regRule(st, "magicNull")) continue; // Magic Null: their own Magic Traits are disabled
     if ((kind === "char" || kind === "virt") && ((F.bodyOff && e.b === "Body") || (F.soulOff && e.b === "Soul"))) {
       C.notes.push(e.n + (F.apparition && e.b === "Body" ? " disabled (Apparition)" : " disabled (Profane)"));

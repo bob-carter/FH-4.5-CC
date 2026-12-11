@@ -613,7 +613,8 @@ function regOffTest(st) {
       (m.mech && typeof mechFull === "function" && !mechFull(st)) ||
       artLost;
     const weak = statusOn("Weakness") || !!F.weakness;
-    const fl = [allOff, weak, F.apparition, F.bodyOff, F.soulOff, m.mnull, artLost];
+    const ungr = typeof elevOf === "function" && elevOf(st) !== "Grounded"; // "Must Be Grounded" entries (Jump!, Zoom!, Afterimage)
+    const fl = [allOff, weak, F.apparition, F.bodyOff, F.soulOff, m.mnull, artLost, ungr];
     const why = (o, e, kind) => {
       if (!e) return "";
       const tr = kind === "trait",
@@ -623,6 +624,7 @@ function regOffTest(st) {
         return "all Traits Disabled";
       if (tv && e.b === "Physical" && (weak || F.apparition)) return weak ? "Weakness" : "Apparition";
       if (tr && e.b === "Magic" && m.mnull) return "Magic Null";
+      if (tv && ungr && mustGroundOff(e)) return "Must Be Grounded (" + elevOf(st) + ")";
       if (cv && F.bodyOff && e.b === "Body") return F.apparition ? "Apparition" : "Body Shame";
       if (cv && F.soulOff && e.b === "Soul") return "Soul Suppression";
       if (cv && e.b === "Soul" && e.g === "Idios Kosmos" && artLost) return "Artifact of Power lost";
@@ -633,6 +635,10 @@ function regOffTest(st) {
     REG_OFF_IN = false;
   }
 }
+// "Must Be Grounded" on an entry's meta line (the Doc of 2026-12-11: Jump!, Zoom!, Afterimage): an Active one can't be used while
+// not Grounded (metaBlock); a Passive one (Zoom!) is Disabled meanwhile
+const mustGround = e => !!e && /\bMust Be Grounded\b/.test(e.meta || "");
+const mustGroundOff = e => mustGround(e) && /^Passive/.test(e.meta || "");
 // "Trait itself is Disabled" (Base Mechanics, Sustained Spells; Enhanced Armory's item Traits): a Sustained Spell whose Trait is
 // Disabled is Canceled (run on every commit, after itemModSync)
 function sustainOffSync(st) {

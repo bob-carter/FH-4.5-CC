@@ -446,6 +446,7 @@ function soulReqBlock(st, e) {
   return "";
 }
 function metaBlock(st, e) {
+  if (mustGround(e) && elevOf(st) !== "Grounded") return e.n + " Must Be Grounded (" + elevOf(st) + ")";
   const sb = (e && silenceBlock(st, e.n)) || soulReqBlock(st, e);
   if (sb) return sb;
   const k = metaKind(e);

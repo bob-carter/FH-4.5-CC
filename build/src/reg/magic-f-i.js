@@ -509,9 +509,9 @@ REG("Glacialis: Pure", {
         return (
           "Glacialis: " +
           p.part +
-          " encased in Ice (strength " +
+          " encased in Ice (Ice Bound Strength " +
           ((ST.boundStr || {})[p.part] | 0) +
-          ", Ice HP " +
+          ", Ice OD " +
           hp +
           "; they keep Evasion; Escape vs the Ice or destroy it with an Attack)"
         );

@@ -13093,7 +13093,7 @@
   },
   {
    "b": "Magic",
-   "q": "Ice Grapple Strength is Determined by the Original Grapple Roll. Ice HP is Determined by either their Spell or Physical Damage Potential."
+   "q": "Ice Bound Strength is Determined by the Original Grapple Roll. Ice OD is Determined by either their Spell or Physical Damage Potential."
   },
   {
    "b": "Magic",
@@ -13547,7 +13547,7 @@
  "m2.incorporeal": [
   {
    "b": "Magic",
-   "q": "Bestows immunity to Anything Physical, making them untouchable. Only Magic and Imbued Actions can affect them. Additionally, as long as this Spell is Active, everyone under its effect cannot use Anything Physical."
+   "q": "Bestows Immunity to Anything Physical, making them untouchable and granting them the ability to sink into the ground below. Can change their Elevation Level to Subsurface for 1 AP. Only Magic and Imbued Actions can affect them. Additionally, as long as this Spell is Active, everyone under its effect cannot use Anything Physical."
   },
   {
    "b": "Magic",
@@ -17315,27 +17315,27 @@
  "cc4.earthquake": [
   {
    "b": "Magic",
-   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Earth-Bound Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier."
+   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Grounded Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier."
   },
   {
    "b": "Magic",
-   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Earth-Bound Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Minor | 20"
+   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Grounded Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Minor | 20"
   },
   {
    "b": "Magic",
-   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Earth-Bound Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Moderate | 40"
+   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Grounded Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Moderate | 40"
   },
   {
    "b": "Magic",
-   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Earth-Bound Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Major | 60"
+   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Grounded Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Major | 60"
   },
   {
    "b": "Magic",
-   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Earth-Bound Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Monumental | 80"
+   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Grounded Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Monumental | 80"
   },
   {
    "b": "Magic",
-   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Earth-Bound Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Magnificent | 100"
+   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Grounded Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Magnificent | 100"
   },
   {
    "b": "Magic",
@@ -19655,11 +19655,11 @@
  "cc8.apparition": [
   {
    "b": "Soul",
-   "q": "A Soul without a vessel. Without a Physical Body, everything within the mortal plane has trouble interacting with them, for better or worse. All Purely Physical interactions phase straight through them. Inversely, they are unable to do the same."
+   "q": "A Soul without a Vessel. Without a Physical Body, everything within the mortal plane has trouble interacting with them, for better or worse. All Purely Physical interactions phase straight through them. Inversely, they are unable to do the same."
   },
   {
    "b": "Soul",
-   "q": "As a being who consists of only a naked Soul, they are capable of naturally using Animakinesis and are automatically granted Anima. Imbuement Cost is dropped to 1 AP."
+   "q": "As a being who consists of only a naked Soul, they are capable of naturally using Animakinesis and are Automatically granted Anima. Imbuement Cost is Reduced by -1 AP."
   },
   {
    "b": "Soul",
@@ -25249,7 +25249,7 @@
  "s27.apparitionBattle": [
   {
    "b": "Soul",
-   "q": "The above will make them both susceptible to and capable of Physical Actions for the Remainder of the Battle. The Fourth Method, Incorporeal, will only make them Physical for the duration the Spell is in effect."
+   "q": "The above will make them both susceptible to and capable of Physical Actions for the Remainder of the Battle. The Fourth Method, Incorporeal, will only make them Physical for the duration the Spell is in Effect."
   }
  ],
  "s27.curseRemoval": [
@@ -29863,7 +29863,7 @@
  "v33.ambush": [
   {
    "b": "Physical",
-   "q": "One Extra AP on their Current Turn against Opponents if they change their Position to Near them with the use of a Kunoichi Smoke Bomb, Bael: True Invisibility, Gaap: Chasm, or Activation of Certain Traits. This includes:"
+   "q": "One Extra AP on their Current Turn against Opponents if they change their Position to Near them after the use of the following: - Surfacing - Kunoichi Smoke Bomb - Bael: True Invisibility - Gaap: Chasm"
   },
   {
    "b": "Physical",
@@ -31371,7 +31371,7 @@
  "v35.assassin": [
   {
    "b": "Physical",
-   "q": "Spell & Physical Attacks will inflict Double Damage with use of a Kunoichi Smoke Bomb, Bael: True Invisibility, Gaap: Chasm, or Activation of Certain Traits. These Traits are the following:"
+   "q": "Spell & Physical Attacks will inflict Double Damage after the use of the following: - Surfacing - Kunoichi Smoke Bomb - Bael: True Invisibility - Gaap: Chasm"
   },
   {
    "b": "Physical",
@@ -38173,7 +38173,7 @@
  "pb1.assassin": [
   {
    "b": "Physical",
-   "q": "Spell & Physical Attacks will inflict Double Damage with use of a Kunoichi Smoke Bomb … Will only Activate Once per Opponent per Turn."
+   "q": "Spell & Physical Attacks will inflict Double Damage after the use of the following: - Surfacing - Kunoichi Smoke Bomb … Will only Activate Once per Opponent per Turn."
   }
  ],
  "pb1.triggered": [
@@ -38633,7 +38633,7 @@
  "pb5.pull": [
   {
    "b": "Magic",
-   "q": "Using an invisible force, a Character can remotely change the Position of either a Single Character or Multiple Characters within a Group. Characters with a Different Elevation can be Pulled Near the Caster and forcibly given the Elevation Level of the Caster. The opposite can be accomplished as well."
+   "q": "Using an invisible force, a Character can remotely change the Position of either a Single Character or Multiple Characters within a Group. Characters with a Different Elevation can be Pulled Near the Caster and forcibly given the Elevation Level of the Caster. Alternatively, they can be Pushed to Grounded or Airborne."
   }
  ],
  "pb5.pullGroup": [
@@ -41039,13 +41039,13 @@
  "elev.surface": [
   {
    "b": "Base",
-   "q": "Since they are not too deep underground, they can Surface for 1 AP if they wish to Target Characters and Items outside their Inventory. This will Remove Hidden from them until they Submerge back completely underground for 1 AP. The Character must wait at least 1 Turn after they Surface to be able to Submerge."
+   "q": "Since they are not too deep underground, they can Surface for 1 AP if they wish to Target Characters and Items outside their Inventory or become Grounded by spending an Additional 1 AP. This will Remove Hidden from them until they Submerge back completely underground for 1 AP. The Character must wait at least 1 Turn after they Surface to be able to Submerge."
   }
  ],
  "elev.earth": [
   {
    "b": "Base",
-   "q": "While they cannot be Directly Targeted while Submerged, it is possible for an Opponent to Destroy enough of the Earth to forcibly Surface and inflict Damage on All Body Parts. This does require a tremendous amount of force to accomplish. It can be done with a Minimal of 360 Physical or Magical Direct Damage to the Earth itself. If the Damage is Equal or Greater than 720, they will be forcibly Grounded instead."
+   "q": "While they cannot be Directly Targeted while Submerged, it is possible for an Opponent to Destroy enough of the Earth to forcibly Surface and inflict Damage on All Body Parts. This does require a tremendous amount of force to accomplish. It can be done with a Minimal of 360 Physical or Magical Direct Damage to the Earth itself within 1 Turn. If the Damage is Equal or Greater than 720, they will be forcibly Grounded instead."
   },
   {
    "r": "Damage to the Earth adds up; the body parts take the damage of the hit that brings them out; AOE doesn't hit the Earth by default.",
@@ -41756,6 +41756,70 @@
   {
    "b": "Body",
    "q": "Their Tail can be Targeted with Lewd Rolls, forcing them to make Sensitivity Rolls. Thankfully, their Tail is quite agile, giving it +20 Evasion against All Offensive Rolls."
+  }
+ ],
+ "el191.surface": [
+  {
+   "b": "Base",
+   "q": "Since they are not too deep underground, they can Surface for 1 AP if they wish to Target Characters and Items outside their Inventory or become Grounded by spending an Additional 1 AP."
+  }
+ ],
+ "el191.earthTurn": [
+  {
+   "b": "Base",
+   "q": "It can be done with a Minimal of 360 Physical or Magical Direct Damage to the Earth itself within 1 Turn."
+  }
+ ],
+ "el191.quake": [
+  {
+   "b": "Magic",
+   "q": "the Character can potentially inflict Knock Down to All Grounded Characters."
+  },
+  {
+   "b": "Magic",
+   "q": "Subsurfaced Characters can be affected by Earthquake and will be inflicted with Direct Physical Damage to All Body Parts and Equipped Items. The Amount of Damage is Determined by the Spell Tier. | Direct Physical Damage Minor | 40 Moderate | 80 Major | 160 Monumental | 320 Magnificent | 740"
+  }
+ ],
+ "el191.incorporeal": [
+  {
+   "b": "Magic",
+   "q": "Bestows Immunity to Anything Physical, making them untouchable and granting them the ability to sink into the ground below. Can change their Elevation Level to Subsurface for 1 AP."
+  }
+ ],
+ "el191.apparition": [
+  {
+   "b": "Soul",
+   "q": "Not even gravity can affect them. They can freely change to Any Elevation Level for 1 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "Imbuement Cost is Reduced by -1 AP."
+  }
+ ],
+ "el191.pushPull": [
+  {
+   "b": "Magic",
+   "q": "Characters with a Different Elevation can be Pulled Near the Caster and forcibly given the Elevation Level of the Caster. Alternatively, they can be Pushed to Grounded or Airborne."
+  }
+ ],
+ "el191.portal": [
+  {
+   "b": "Magic",
+   "q": "They can even be placed at One of Three Different Elevation Levels; Airborne, Floating, or Grounded. The exception is Subsurface. It is impossible to place a Portal inside solid matter. The Portals will only remain open for the duration of their Turn, but can allow for Multiple Characters to step through them. They can be prematurely closed whenever the Character wishes for 0 AP."
+  }
+ ],
+ "el191.mustGround": [
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 1 AP | Neutral Action | Must Be Grounded | Allows Character to Land Safely"
+  },
+  {
+   "b": "Physical",
+   "q": "Passive | Requires 6 Combined Physical Traits from either Technique or Movement | Must Be Grounded"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 1 AP per Copy | Neutral Action | Requires Legs Or Snake Body | Must Be Grounded"
   }
  ]
 }

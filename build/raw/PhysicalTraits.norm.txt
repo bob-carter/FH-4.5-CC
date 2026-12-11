@@ -309,7 +309,7 @@ Can freely Change Position while Threatened or Surrounded during the use of this
 ~~~~
 Jump!
 
-Active | Cost: 1 AP | Neutral Action | Allows Character to Land Safely
+Active | Cost: 1 AP | Neutral Action | Must Be Grounded | Allows Character to Land Safely
 
 Allows a Character to move from Near to Distant and Temporarily become Airborne during their Current Turn. They will become Grounded on their Next Turn and cannot Jump again until their Following Turn.
 
@@ -441,7 +441,7 @@ Physically Dragging a Grounded Opponent to a Different Grounded Position will in
 ~~~~
 Zoom!
 
-Passive | Requires 6 Combined Physical Traits from either Technique or Movement.
+Passive | Requires 6 Combined Physical Traits from either Technique or Movement | Must Be Grounded
 
 What tremendous speed! AP is Doubled while Grounded.
 
@@ -520,8 +520,12 @@ Assassin
 
 Passive
 
-Spell & Physical Attacks will inflict Double Damage with use of a Kunoichi Smoke Bomb, Bael: True Invisibility, Gaap: Chasm, or Activation of Certain Traits. These Traits are the following:
+Spell & Physical Attacks will inflict Double Damage after the use of the following:
 
+- Surfacing
+- Kunoichi Smoke Bomb
+- Bael: True Invisibility
+- Gaap: Chasm
 - False Doll
 - Invisibility
 - Teleportation
@@ -544,8 +548,12 @@ Ambush
 
 Passive
 
-One Extra AP on their Current Turn against Opponents if they change their Position to Near them with the use of a Kunoichi Smoke Bomb, Bael: True Invisibility, Gaap: Chasm, or Activation of Certain Traits. This includes:
+One Extra AP on their Current Turn against Opponents if they change their Position to Near them after the use of the following:
 
+- Surfacing
+- Kunoichi Smoke Bomb
+- Bael: True Invisibility
+- Gaap: Chasm
 - Accelerate
 - Haste
 - False Doll
@@ -593,7 +601,7 @@ Will only Activate Once per Weapon per Opponent.
 ~~~~
 Afterimage
 
-Active | Cost: 1 AP per Copy | Neutral Action | Requires Legs Or Snake Body
+Active | Cost: 1 AP per Copy | Neutral Action | Requires Legs Or Snake Body | Must Be Grounded
 
 The Character can make swift, skillful motions to give off the illusion that there are Multiple Copies of themselves. Every AP Spent is Equivalent to One Copy. These Copies only Last 1 Turn and will also remain Near the Original due to being nothing more than a fancy trick.
 

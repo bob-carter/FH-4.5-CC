@@ -110,7 +110,7 @@ Attack Rolls will give them the opportunity to apply a -5 Penalty to One Roll of
 
 Grapple Rolls can be performed to encase Limbs inside Ice. Unlike regular Grapple Rolls, Characters can still make Evasion Rolls. To free a Bound Limb, the Opponent must either make a Successful Escape Roll against the Strength of the Ice or Destroy the Ice with an Attack.
 
-Ice Grapple Strength is Determined by the Original Grapple Roll. Ice HP is Determined by either their Spell or Physical Damage Potential.
+Ice Bound Strength is Determined by the Original Grapple Roll. Ice OD is Determined by either their Spell or Physical Damage Potential.
 
 Can inflict Frigid on Opponents.
 
@@ -764,7 +764,9 @@ Incorporeal
 
 Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major
 
-Bestows immunity to Anything Physical, making them untouchable. Only Magic and Imbued Actions can affect them. Additionally, as long as this Spell is Active, everyone under its effect cannot use Anything Physical.
+Bestows Immunity to Anything Physical, making them untouchable and granting them the ability to sink into the ground below. Can change their Elevation Level to Subsurface for 1 AP.
+
+Only Magic and Imbued Actions can affect them. Additionally, as long as this Spell is Active, everyone under its effect cannot use Anything Physical.
 
 Bestows Immunity to the following Magic:
 
@@ -1117,7 +1119,7 @@ Push & Pull
 
 Active | Neutral Action | Immediate Spell | Single-Target / AOE | Tier: Moderate | Undodgeable | Requires Unseen Hand
 
-Using an invisible force, a Character can remotely change the Position of either a Single Character or Multiple Characters within a Group. Characters with a Different Elevation can be Pulled Near the Caster and forcibly given the Elevation Level of the Caster. The opposite can be accomplished as well.
+Using an invisible force, a Character can remotely change the Position of either a Single Character or Multiple Characters within a Group. Characters with a Different Elevation can be Pulled Near the Caster and forcibly given the Elevation Level of the Caster. Alternatively, they can be Pushed to Grounded or Airborne.
 
 All changes made with Push & Pull are relative to their own Position. Cannot be used on a Bound / Penetrated Character or a Character Binding / Penetrating.
 
@@ -1664,7 +1666,9 @@ Movement
 
 Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP | Once Per Turn
 
-By making Two Rolls with a 100 Sided Dice, Two large Portals can be created at Any Two Positions, allowing a Character to change their Position for 0 AP. The Portals will only remain open for the duration of their Turn, but can allow for Multiple Characters to step through them. They can be prematurely closed whenever the Character wishes for 0 AP.
+By making Two Rolls with a 100 Sided Dice, Two large Portals can be created at Any Two Positions, allowing a Character to change their Position for 0 AP. They can even be placed at One of Three Different Elevation Levels; Airborne, Floating, or Grounded. The exception is Subsurface. It is impossible to place a Portal inside solid matter.
+
+The Portals will only remain open for the duration of their Turn, but can allow for Multiple Characters to step through them. They can be prematurely closed whenever the Character wishes for 0 AP.
 
 Can freely Change Position while Threatened or Surrounded. Character must be able to Change Positions to use Portals.
 
@@ -3061,7 +3065,7 @@ Earthquake
 
 Active | Neutral Action | Immediate Spell | Omni | Tier: Any
 
-Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Earth-Bound Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier.
+Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Grounded Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier.
 
 | Roll Strength
 
@@ -3074,6 +3078,20 @@ Major | 60
 Monumental | 80
 
 Magnificent | 100
+
+Subsurfaced Characters can be affected by Earthquake and will be inflicted with Direct Physical Damage to All Body Parts and Equipped Items. The Amount of Damage is Determined by the Spell Tier.
+
+| Direct Physical Damage
+
+Minor | 40
+
+Moderate | 80
+
+Major | 160
+
+Monumental | 320
+
+Magnificent | 740
 
 Earthquake is unaffected by Shinobi No Jutsu: Smoke Bomb, Bael: True Invisibility, Stealth, or Invisibility.
 

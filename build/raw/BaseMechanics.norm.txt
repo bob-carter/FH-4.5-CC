@@ -2606,9 +2606,9 @@ Both bestows Immunity to the following:
 - Sticky Goop: Gooey Trap
 - Devious Trap
 
-Since they are not too deep underground, they can Surface for 1 AP if they wish to Target Characters and Items outside their Inventory. This will Remove Hidden from them until they Submerge back completely underground for 1 AP. The Character must wait at least 1 Turn after they Surface to be able to Submerge.
+Since they are not too deep underground, they can Surface for 1 AP if they wish to Target Characters and Items outside their Inventory or become Grounded by spending an Additional 1 AP. This will Remove Hidden from them until they Submerge back completely underground for 1 AP. The Character must wait at least 1 Turn after they Surface to be able to Submerge.
 
-While they cannot be Directly Targeted while Submerged, it is possible for an Opponent to Destroy enough of the Earth to forcibly Surface and inflict Damage on All Body Parts. This does require a tremendous amount of force to accomplish. It can be done with a Minimal of 360 Physical or Magical Direct Damage to the Earth itself. If the Damage is Equal or Greater than 720, they will be forcibly Grounded instead.
+While they cannot be Directly Targeted while Submerged, it is possible for an Opponent to Destroy enough of the Earth to forcibly Surface and inflict Damage on All Body Parts. This does require a tremendous amount of force to accomplish. It can be done with a Minimal of 360 Physical or Magical Direct Damage to the Earth itself within 1 Turn. If the Damage is Equal or Greater than 720, they will be forcibly Grounded instead.
 
 Even after they have Surfaced, only the Top Half of the Character can be Targeted. This includes:
 

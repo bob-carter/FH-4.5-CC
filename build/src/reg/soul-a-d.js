@@ -439,7 +439,7 @@ REG("Apparition", {
   },
   orders: { imbueCost: 5.02, battleEnd: 20 },
   imbueCost(st, o, c) {
-    return Math.min(c, 1);
+    return c - 1; // "Imbuement Cost is Reduced by -1 AP" (the Doc of 2026-12-11; it was "dropped to 1 AP")
   },
   // Made Physical (Milk / Semen, Anima, light) lasts for the Remainder of the Battle
   battleEnd(st, o) {

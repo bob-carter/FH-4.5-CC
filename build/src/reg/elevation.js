@@ -14,7 +14,9 @@
 // (flags.ground: Gravity Well, Overwhelming Force, Weightless) deal no Freefall damage. A Floating character doesn't fall, except
 // when someone else ends their Levitation (ruling).
 //   Subsurface: Hidden while Submerged (the Hidden status, src Subsurface); Surface / Submerge for 1 AP each, Submerging at least 1
-// Turn after Surfacing (cur.surfT: the turn they Surfaced); Direct Damage to the Earth adds up (cur.earthDmg): 360 forces them to
+// Turn after Surfacing (cur.surfT: the turn they Surfaced); Surfacing and becoming Grounded for an Additional 1 AP (2 AP Submerged,
+// 1 AP Surfaced; the Doc of 2026-12-11); Direct Damage to the Earth adds up within 1 Turn (cur.earthDmg, reset at the start of
+// their Turn): 360 forces them to
 // Surface, 720 Grounds them, and the hit that brings them out deals its damage to All Body Parts; Surfaced, only the top half can
 // be Targeted (no Legs, Snake Body, Stomach, genitals, Ass or Tails).
 const ELEVS = ["Airborne", "Floating", "Grounded", "Subsurface"];
@@ -99,6 +101,7 @@ function elevMeans(st, lvl, src) {
   const out = [];
   if (!st || lvl === "Grounded") return ["Grounded"];
   if (elevPinned(st)) return out;
+  if (typeof appGhost === "function" && appGhost(st)) out.push("Apparition"); // "Not even gravity can affect them"
   if (st.cur && st.cur.elevGM === lvl) out.push("GM");
   if (lvl === "Subsurface") return out.concat(elevHas(st, "Subsurface") ? ["Subsurface"] : []);
   for (const e of fxLive(st)) {
@@ -260,11 +263,17 @@ function elevWays(st) {
       if (!W[lvl] || W[lvl].ap > ap) W[lvl] = { ap, src, cancel: cancel || "" };
     };
   if (elevPinned(st)) return W;
+  // Apparition: "They can freely change to Any Elevation Level for 1 AP" (while a ghost, not Made Physical)
+  if (typeof appGhost === "function" && appGhost(st)) ELEVS.forEach(l => add(l, 1, "Apparition"));
   if (elevOf(st) === "Subsurface") {
-    // Surfacing is its own action; leaving the Subsurface level is the GM's (or a 1 AP change the Environment allows)
+    // Surfacing is its own action; "or become Grounded by spending an Additional 1 AP": 2 AP Submerged, 1 AP once Surfaced; any
+    // other level is the GM's (or a 1 AP change the Environment allows)
+    add("Grounded", submerged(st) ? 2 : 1, submerged(st) ? "Surfacing" : "Surfaced");
     if (st.cur.elevEnv) ["Airborne", "Floating", "Grounded"].forEach(l => add(l, 1, "Environment"));
     return W;
   }
+  // Incorporeal: "granting them the ability to sink into the ground below. Can change their Elevation Level to Subsurface for 1 AP"
+  if (fxLive(st).some(e => e.name === "Incorporeal")) add("Subsurface", 1, "Incorporeal");
   if (wingsWork(st)) ["Grounded", "Floating", "Airborne"].forEach(l => add(l, 0, "Wondrous Wings"));
   if (liftOn(st)) ["Grounded", "Floating", "Airborne"].forEach(l => add(l, 1, "Artificial Lift"));
   const fl = fxLive(st).find(e => e.name === "Flight"),
@@ -345,8 +354,8 @@ function elevSubmerge(st) {
   log("Submerged", tabName(st) + " Submerges (1 AP): Hidden");
   commit();
 }
-// Direct Damage to the Earth above a Submerged character (it adds up): 360 forces them to Surface, 720 Grounds them; the hit that
-// brings them out deals its damage to All Body Parts
+// Direct Damage to the Earth above a Submerged character (it adds up within 1 Turn: reset at the start of their Turn): 360 forces
+// them to Surface, 720 Grounds them; the hit that brings them out deals its damage to All Body Parts
 function earthHit(t, d) {
   d = Math.max(0, d | 0);
   if (!d || elevOf(t) !== "Subsurface" || !submerged(t)) return "";
@@ -428,6 +437,7 @@ function elevSync(st) {
 }
 // ---- the start of their Turn: Teleportation's grace Turn ends; a Freefall lands
 function elevTurnStart(st, notes) {
+  delete st.cur.earthDmg; // "within 1 Turn": the damage to the Earth above them starts again
   if (st.cur.ffGrace) {
     const g = st.cur.ffGrace;
     delete st.cur.ffGrace;
@@ -491,7 +501,7 @@ function elevBarHTML() {
     ? `<span class="pmove small">Earth above ${digL
         .map(
           t =>
-            `${esc(tabName(t))} (${t.cur.earthDmg | 0} / 360) <button class="sm" data-a="elevDig" data-k="${TAB_ID(t)}" title="Direct Damage dealt to the Earth above them: it adds up (360: forced to Surface; 720: Grounded); the hit that brings them out deals its damage to All Body Parts. AOE doesn't hit the Earth.">Damage the Earth</button>`
+            `${esc(tabName(t))} (${t.cur.earthDmg | 0} / 360) <button class="sm" data-a="elevDig" data-k="${TAB_ID(t)}" title="Direct Damage dealt to the Earth above them: it adds up within 1 Turn (360: forced to Surface; 720: Grounded); the hit that brings them out deals its damage to All Body Parts. AOE doesn't hit the Earth.">Damage the Earth</button>`
         )
         .join(" ")}</span>`
     : "";

@@ -11807,10 +11807,6 @@
    "s": "text",
    "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
-  "Items|Impurity Protection|Trap anyone with a Corruption of Sinful or Higher in a magical circle composed of 🜔. This will prev": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
   "Items|Impurity Protection|Cure All Status Effects, Toxicology, and Roll Penalties gained during Battle on One Character. Does ": {
    "s": "text",
    "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
@@ -27052,10 +27048,6 @@
    "s": "built",
    "where": "entry Immortal (its data / registry record)"
   },
-  "Soul|Apparition|A Soul without a vessel. Without a Physical Body, everything within the mortal plane has trouble int": {
-   "s": "built",
-   "where": "entry Apparition (its data / registry record)"
-  },
   "Soul|Apparition|As a being who consists of only a naked Soul, they are capable of naturally using Animakinesis and a": {
    "s": "built",
    "where": "entry Apparition (its data / registry record)"
@@ -33033,10 +33025,6 @@
    "s": "built",
    "where": "entry Glacialis: Pure (its data / registry record)"
   },
-  "Magic|Imbuement Effect|Ice Grapple Strength is Determined by the Original Grapple Roll. Ice HP is Determined by either thei": {
-   "s": "built",
-   "where": "entry Glacialis: Pure (its data / registry record)"
-  },
   "Magic|Imbuement Effect|Can inflict Frigid on Opponents.": {
    "s": "built",
    "where": "entry Glacialis: Pure (its data / registry record)"
@@ -33809,10 +33797,6 @@
   "Magic|Incorporeal|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major": {
    "s": "built",
    "where": "Incorporeal: meta line (requirements and costs read from it)"
-  },
-  "Magic|Incorporeal|Bestows immunity to Anything Physical, making them untouchable. Only Magic and Imbued Actions can af": {
-   "s": "built",
-   "where": "entry Incorporeal (its data / registry record)"
   },
   "Magic|Incorporeal|Bestows Immunity to the following Magic:": {
    "s": "built",
@@ -40110,10 +40094,6 @@
    "s": "built",
    "where": "entry Slam! (its data / registry record)"
   },
-  "Physical|Zoom!|Passive | Requires 6 Combined Physical Traits from either Technique or Movement.": {
-   "s": "built",
-   "where": "Zoom!: meta line (requirements and costs read from it)"
-  },
   "Physical|Zoom!|Zoom is Disabled if Any Leg is Bound or reduced to 0 HP. Can freely Change Position while Threatened": {
    "s": "built",
    "where": "entry Zoom! (its data / registry record)"
@@ -40206,10 +40186,6 @@
    "s": "built",
    "where": "entry Stealth (its data / registry record)"
   },
-  "Physical|Passive|Spell & Physical Attacks will inflict Double Damage with use of a Kunoichi Smoke Bomb, Bael: True In": {
-   "s": "built",
-   "where": "entry Assassin (its data / registry record)"
-  },
   "Physical|Passive|- False Doll": {
    "s": "built",
    "where": "entry Assassin (its data / registry record)"
@@ -40245,10 +40221,6 @@
   "Physical|Leave No Witnesses|Invisibility and Stealth can be retained if the Targeted Opponent has their Main Body HP depleted to": {
    "s": "built",
    "where": "entry Leave No Witnesses (its data / registry record)"
-  },
-  "Physical|Passive|One Extra AP on their Current Turn against Opponents if they change their Position to Near them with": {
-   "s": "built",
-   "where": "entry Ambush (its data / registry record)"
   },
   "Physical|Passive|- Accelerate": {
    "s": "built",
@@ -40325,10 +40297,6 @@
   "Physical|Concealed Surprise|Will only Activate Once per Weapon per Opponent.": {
    "s": "built",
    "where": "entry Concealed Surprise (its data / registry record)"
-  },
-  "Physical|Afterimage|Active | Cost: 1 AP per Copy | Neutral Action | Requires Legs Or Snake Body": {
-   "s": "built",
-   "where": "Afterimage: meta line (requirements and costs read from it)"
   },
   "Physical|Afterimage|The Character can make swift, skillful motions to give off the illusion that there are Multiple Copi": {
    "s": "built",
@@ -46433,6 +46401,62 @@
   "Magic|Vertical Distance|Items can also be Teleported into the sky. They will receive 20 Physical Direct Damage upon plummeti": {
    "s": "gap",
    "why": "Teleporting an Item into the sky (20 Physical Direct Damage when it falls) isn't built: Items have no Elevation on the sheet"
+  },
+  "Soul|Apparition|A Soul without a Vessel. Without a Physical Body, everything within the mortal plane has trouble int": {
+   "s": "built",
+   "where": "entry Apparition (its data / registry record)"
+  },
+  "Magic|Incorporeal|Bestows Immunity to Anything Physical, making them untouchable and granting them the ability to sink": {
+   "s": "built",
+   "where": "entry Incorporeal (its data / registry record)"
+  },
+  "Physical|Passive|Spell & Physical Attacks will inflict Double Damage after the use of the following:": {
+   "s": "built",
+   "where": "entry Assassin (its data / registry record)"
+  },
+  "Physical|Passive|One Extra AP on their Current Turn against Opponents if they change their Position to Near them afte": {
+   "s": "built",
+   "where": "entry Ambush (its data / registry record)"
+  },
+  "Items|Material Transformation|Weapon Alteration | Reduce Spell Tier to Moderate.": {
+   "s": "text",
+   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23)"
+  },
+  "Magic|Movement|The Portals will only remain open for the duration of their Turn, but can allow for Multiple Charact": {
+   "s": "built",
+   "where": "Border Crossing: the ability is once per Turn and moves them through at 0 AP (reg/magic-a-e.js)"
+  },
+  "Magic|Earthquake|Subsurfaced Characters can be affected by Earthquake and will be inflicted with Direct Physical Dama": {
+   "s": "built",
+   "where": "Earthquake: Subsurfaced Characters take Direct Physical Damage to All Body Parts and Equipped Items by tier (QUAKE_SUB, quakeSub; reg/magic-a-e.js); check el191.quake"
+  },
+  "Magic|Earthquake|Minor | 40": {
+   "s": "built",
+   "where": "Earthquake: Subsurfaced Characters take Direct Physical Damage to All Body Parts and Equipped Items by tier (QUAKE_SUB, quakeSub; reg/magic-a-e.js); check el191.quake"
+  },
+  "Magic|Earthquake|Moderate | 80": {
+   "s": "built",
+   "where": "Earthquake: Subsurfaced Characters take Direct Physical Damage to All Body Parts and Equipped Items by tier (QUAKE_SUB, quakeSub; reg/magic-a-e.js); check el191.quake"
+  },
+  "Magic|Earthquake|Major | 160": {
+   "s": "built",
+   "where": "Earthquake: Subsurfaced Characters take Direct Physical Damage to All Body Parts and Equipped Items by tier (QUAKE_SUB, quakeSub; reg/magic-a-e.js); check el191.quake"
+  },
+  "Magic|Earthquake|Monumental | 320": {
+   "s": "built",
+   "where": "Earthquake: Subsurfaced Characters take Direct Physical Damage to All Body Parts and Equipped Items by tier (QUAKE_SUB, quakeSub; reg/magic-a-e.js); check el191.quake"
+  },
+  "Magic|Earthquake|Magnificent | 740": {
+   "s": "built",
+   "where": "Earthquake: Subsurfaced Characters take Direct Physical Damage to All Body Parts and Equipped Items by tier (QUAKE_SUB, quakeSub; reg/magic-a-e.js); check el191.quake"
+  },
+  "Items|Impurity Protection|Trap Grounded or Floating Characters with a Corruption of Sinful or Higher in a magical circle compo": {
+   "s": "text",
+   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
+  "Physical|Zoom!|Passive | Requires 6 Combined Physical Traits from either Technique or Movement | Must Be Grounded": {
+   "s": "built",
+   "where": "Zoom!: meta line (requirements and costs read from it)"
   }
  }
 }
