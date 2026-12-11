@@ -403,6 +403,15 @@ function heldLimbs(st, c) {
     )
     .concat(heldExtra(st).map(x => x.slot));
 }
+// Wearable Items: "All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable" (o.holdWear: in any
+// limb that holds items: Right To Bear Legs adds the Legs, Mouthful the Mouth)
+function wearHoldSlots(st, c) {
+  return heldLimbs(st, c || computeFor(st)).filter(s => !extraOf(st, s));
+}
+const canHoldWear = (st, o) => {
+  const e = o && BYKEY[o.key];
+  return !!e && !o.holdWear && itemProps(e, o).wear && !isAmmo(o) && wearHoldSlots(st).length > 0;
+};
 // the pairs of arms an item held in two Arms can take
 function armPairs(c) {
   const A = c.parts.filter(p => /Arm/.test(p.n)).map(p => p.n),
@@ -466,7 +475,8 @@ function heldChoices(st, o, c) {
       used.add(x.slot);
       slotParts(x.slot).forEach(p => used.add(p));
     });
-  const L = bothArmsItem(o) ? armPairs(c).concat(X.map(x => x.slot)) : heldLimbs(st, c);
+  let L = bothArmsItem(o) ? armPairs(c).concat(X.map(x => x.slot)) : heldLimbs(st, c);
+  if (o.holdWear) L = wearHoldSlots(st, c); // a Held Wearable: one limb
   return L.filter(s => ok(s) && ((xs(s) || {}).multi || (!used.has(s) && !slotParts(s).some(p => used.has(p)))));
 }
 // give a held item a limb (keeps a valid one); "" or why it can't be held

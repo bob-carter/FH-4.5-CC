@@ -89,7 +89,9 @@ function bpPartBox(s, part) {
   const could = s.items
     .map((o, i) => [o, i])
     .filter(([o]) => {
-      if (!BYKEY[o.key] || o.eq || o.dropped || o.stored || !isHeldItem(o)) return false;
+      if (!BYKEY[o.key] || o.eq || o.dropped || o.stored) return false;
+      if (!isHeldItem(o) && canHoldWear(s, o)) return wearHoldSlots(s, C).includes(part); // a Wearable Held
+      if (!isHeldItem(o)) return false;
       try {
         return heldPicker(s, o, C).some(([v]) => v === part || slotParts(v).includes(part));
       } catch (er) {
@@ -1776,12 +1778,14 @@ const BP_ACT = {
         const i = ST.items.indexOf(o);
         setPath("items." + i + ".eq", false);
         afterBind("items." + i + ".eq", false);
+        delete o.holdWear; // a Held Wearable let go: worn again the next time it is Equipped
       });
       return commit();
     }
     const i = +v,
       o = ST.items[i];
     if (!o || o.eq) return commit();
+    if (!isHeldItem(o) && canHoldWear(ST, o)) o.holdWear = 1; // a Wearable Held, not worn: no Wearable effects
     const L = heldPicker(ST, o, C).map(([x]) => x);
     o.slot = L.includes(p) ? p : L.find(x => slotParts(x).includes(p)) || o.slot;
     setPath("items." + i + ".eq", true);

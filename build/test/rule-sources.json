@@ -41719,5 +41719,27 @@
    "b": "Body",
    "q": "Stage 1 | N/A | Licking Lips. Stage 2 | Double Pleasure | Partly Inside. Stage 3 | Double Pleasure | Halfway Devoured. 一一一 Attack Disabled for Opponent. Stage 4 | Triple Pleasure | Savoring Taste."
   }
+ ],
+ "v188.holdWear": [
+  {
+   "b": "Items",
+   "q": "All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable."
+  },
+  {
+   "b": "Base",
+   "q": "All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable."
+  },
+  {
+   "b": "Physical",
+   "q": "Armed literally from head to toe. Held Items can be Equipped and used with their Legs. Even Wearable Items can be Held."
+  },
+  {
+   "b": "Physical",
+   "q": "If willing, Wearable Items can be Held."
+  },
+  {
+   "r": "A Wearable Item that is Held (Right To Bear Legs, Mouthful) gives no Wearable effects: held only",
+   "d": "2026-12-11"
+  }
  ]
 }

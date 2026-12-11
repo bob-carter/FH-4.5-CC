@@ -1671,11 +1671,6 @@
    "Aiming the Sticky Rope or the Clingy Glob at Items (gooping them); a goop Item sticking to someone else who Equips it (an Escape Roll of 50+ to Unequip it)."
   ],
   [
-   "Right To Bear Legs",
-   "Held Items can be Equipped to and used with the Legs (each Leg is a held slot).",
-   "Even Wearable Items can be Held: a Wearable Item held in a Leg."
-  ],
-  [
    "Suckle",
    "Milk gathered from a Lactating target (MJ), with whose Milk it is.",
    "Milk Imbued with the target's Elementals, and using it to enhance Attacks (Creampuff) and Rolls (White Armoury)."
@@ -1683,7 +1678,7 @@
   [
    "Mouthful",
    "Held Items Equipped to the Mouth (a held slot); Oral Penetration and the listed voice actions blocked while one is there; not with a Mask.",
-   "If willing, Wearable Items can be Held; Ronove: Dictate (no Seal record); a Tongue-held Item not stopping one held in the Mouth."
+   "Ronove: Dictate (no Seal record); a Tongue-held Item not stopping one held in the Mouth."
   ],
   [
    "Breedgasm",

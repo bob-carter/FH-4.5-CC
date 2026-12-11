@@ -1453,8 +1453,8 @@
    "where": "take.js (the Take action, ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Base|Wearable|All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable.": {
-   "s": "gap",
-   "why": "Holding a Wearable Item in a limb without wearing it (claim check v49)"
+   "s": "built",
+   "where": "Held Wearables: o.holdWear makes a Wearable a Held Item in any limb that holds items (Legs with Right To Bear Legs, the Mouth with Mouthful); its effects are off while Held (itemProps, compute, registry; more.js, engine.js, reg/core.js; Holding picker in beta-play.js); check v188.holdWear"
   },
   "Base|Wearable Types|There are Five Types of Wearable Items; Body Adornments, Underclothes, Outerwear, Overwear, and Over": {
    "s": "gap",
@@ -16590,8 +16590,8 @@
    "where": "Take: a Grapple aimed at a Wearable item at 0 ID takes it (take.js, v0.5.16.0) (gap reason reconciled 2026-11-15)"
   },
   "Items|Wearable|All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable.": {
-   "s": "gap",
-   "why": "Wearable Items: a Wearable can't be Held (carried in a limb) without being worn; only worn ones have their effects (claim check v45 sample)"
+   "s": "built",
+   "where": "Held Wearables: o.holdWear makes a Wearable a Held Item in any limb that holds items (Legs with Right To Bear Legs, the Mouth with Mouthful); its effects are off while Held (itemProps, compute, registry; more.js, engine.js, reg/core.js; Holding picker in beta-play.js); check v188.holdWear"
   },
   "Items|Wearable Types|There are Five Types of Wearable Items; Body Adornments, Underclothes, Outerwear, Overwear, and Over": {
    "s": "gap",

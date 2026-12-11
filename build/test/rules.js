@@ -2958,6 +2958,14 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("pbAir.armory","Enhanced Armory: Does not apply to Items made with Armory Creation and White Armory (a materialized or milk-made Item can't be Enhanced)",()=>{
       const [A]=pair(); const w=h.give(A,ITa("Weapon User"),{eq:true}); const a=enhanceable(w); w.vanish=1; const v=enhanceable(w); delete w.vanish; w.milkMade=1; return [[true,false,false],[a,v,enhanceable(w)]]; });
   }
+  // ---- partial build-out 44: Held Wearables (v0.7.188.0)
+  { rule("v188.holdWear","Wearable Items: All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable; Right To Bear Legs: Even Wearable Items can be Held (a Leg among the limbs)",()=>{ const IT=n=>E.find(e=>e.n===n&&e.b==="Item"); const PH=n=>E.find(e=>e.n===n&&e.b==="Physical");
+    const [A]=pair(); const o=h.give(A,IT("O.R.A.L. (Oxygen Recycler Artificial Lung)"),{eq:false}); h.go(A); commit(); const c0=canHoldWear(A,o);
+    h.give(A,E.find(e=>e.n==="Battle Dancer"&&e.b==="Soul")); h.give(A,PH("Right To Bear Legs")); h.go(A); commit(); const c1=canHoldWear(A,o);
+    o.holdWear=1; const L=heldPicker(A,o).map(x=>x[0]); o.slot=L[0]; o.eq=true; commit(); const held=isHeldItem(o), worn=!!wornRule(A,"noOral");
+    delete o.holdWear; delete o.slot; commit(); const worn2=!!wornRule(A,"noOral");
+    return [[true,true,true,true,false,true],[c0,c1,L.some(s=>/Leg/.test(s)),held,worn,worn2]]; });
+  }
   // ---- partial build-out 43: Vore-ior / Unbirth stages (v0.7.187.0)
   { rule("v187.voreStages","Vore-ior: Stage 2 / 3 Double Pleasure, Stage 4 / 5 Triple, Stage 6 Quadruple (the swallower's Oral Sensitivity); Stage 3 Attack Disabled for Opponent; Stage 6 Opponent Defeated",()=>{ const [A,X]=pair(); h.go(X); const st=n=>{ for(let i=0;i<n;i++) devour({from:tabName(A),fromId:TAB_ID(A)},"Vore"); commit(); return fxNamed(X,"Devoured (Vore)"); }; const e2=st(2); const att2=(e2.dis||[]).includes("ATT"); const s2=devourStage(A,"Oral"); const e3=st(1); const att3=(e3.dis||[]).includes("ATT"); const d5=(st(2),defeatedNow(X)); st(1); const s6=devourStage(A,"Oral"); return [[2,false,true,false,6,true,2,4],[s2,att2,att3,d5,s6,defeatedNow(X),PEN_MULT[s2],PEN_MULT[s6]]]; });
   }

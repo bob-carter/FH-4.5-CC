@@ -851,7 +851,13 @@ function itemProps(e, o) {
     held = m === "Held";
     ins = m === "Insertable";
   }
-  const wear = !held && !ins;
+  let wear = !held && !ins;
+  // Wearable Items: "All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable": a Wearable Held
+  // (o.holdWear) is a Held Item, not worn (Right To Bear Legs and Mouthful add the Legs and the Mouth; user ruling 2026-12-11)
+  if (o && o.holdWear && wear) {
+    held = true;
+    wear = false;
+  }
   if (o && o.wSet && WEIGHTS[o.wSet] != null) w = WEIGHTS[o.wSet]; // a rolled Weight (Scavenger)
   if (o && o.odMax != null && o.wSet) od = o.odMax; // and its rolled OD
   if (o && o.combo && o.combo.craft && BYKEY[o.combo.craft.key])
@@ -928,11 +934,12 @@ function compute(st) {
   F.mainX = {};
   const noop = () => {};
   for (const o of st.items)
-    if (o.eq && !o.dropped && BYKEY[o.key]) modEffects(o, o.label || BYKEY[o.key].n, false, noop, noop, F);
+    if (o.eq && !o.dropped && !o.holdWear && BYKEY[o.key])
+      modEffects(o, o.label || BYKEY[o.key].n, false, noop, noop, F);
   for (const c of st.simpleCloth ? [] : st.clothes) if (c.eq !== false) modEffects(c, c.name, true, noop, noop, F);
   for (const [o, e, kind] of owned) {
     if (o.on === false) continue;
-    if (kind === "item" && !o.eq) continue;
+    if (kind === "item" && (!o.eq || o.holdWear)) continue; // a Held Wearable: no Wearable effects
     if (kind === "trait" && traitsOff) continue;
     if (o.s && o.s.inert) continue; // a Curse resisted for this battle (Sensitivity at the Start of Battle) gives no flags
     let f = entryFlags(e, o);
@@ -1212,7 +1219,7 @@ function compute(st) {
     curIt = kind === "item" ? o.id : null;
     curTent = o._tent || (multiT && kind === "char" && e && e.g === "Tentacle" ? "Tentacle" : null);
     if (o.on === false) continue;
-    if (kind === "item" && !o.eq) continue;
+    if (kind === "item" && (!o.eq || o.holdWear)) continue; // a Held Wearable: no Wearable effects
     if (kind === "trait" && traitsOff) continue;
     if (kind === "trait" && (F.weakness || F.apparition) && e.b === "Physical") continue;
     if (kind === "trait" && e.b === "Magic" && regRule(st, "magicNull")) continue; // Magic Null: their own Magic Traits are disabled

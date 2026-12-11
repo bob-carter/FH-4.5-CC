@@ -557,7 +557,7 @@ function regOwned(st) {
   }
   // Items (Item registry plan): one row per equipped copy, no de-duplication by name
   for (const o of st.items || []) {
-    if (!itemActive(o) || o.manual) continue;
+    if (!itemActive(o) || o.manual || o.holdWear) continue;
     const e = BYKEY[o.key],
       R = REGS[e.n];
     if (R) list.push([o, e, R]);
@@ -828,7 +828,7 @@ function regRuleRaw(st, k, skip) {
     if (x !== undefined) return x;
   }
   for (const o of st.items || []) {
-    if (!itemActive(o) || o.manual) continue;
+    if (!itemActive(o) || o.manual || o.holdWear) continue;
     x = v(BYKEY[o.key].n);
     if (x !== undefined) return x;
   }
@@ -865,7 +865,7 @@ function regBoost(st, k) {
     if (x) return x;
   }
   for (const o of st.items || []) {
-    if (!itemActive(o) || o.manual) continue;
+    if (!itemActive(o) || o.manual || o.holdWear) continue;
     x = one(BYKEY[o.key].n);
     if (x) return x;
   }
@@ -922,7 +922,8 @@ function wornList(st) {
   for (const o of st.items || []) {
     const e = BYKEY[o.key],
       R = e && REGS[e.n];
-    if (R && R.worn && o.eq && !o.dropped && e.g !== "Pacification Equipment" && peMeta(e).wear) out.push([o, R, null]);
+    if (R && R.worn && o.eq && !o.dropped && !o.holdWear && e.g !== "Pacification Equipment" && peMeta(e).wear)
+      out.push([o, R, null]);
   }
   return out;
 }

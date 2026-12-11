@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.187.0",
+  "version": "0.7.188.0",
   "changelog": [
+    {
+      "v": "0.7.188.0",
+      "date": "2026-12-11",
+      "notes": [
+        "Wearable Items can now be Held: pick one in a limb's Holding list (a Leg with Right To Bear Legs, the Mouth with Mouthful). While Held it gives no Wearable effects; let go, it's worn again the next time it's Equipped (user ruling)"
+      ]
+    },
     {
       "v": "0.7.187.0",
       "date": "2026-12-11",
