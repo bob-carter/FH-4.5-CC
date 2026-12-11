@@ -21643,8 +21643,8 @@
    "where": "entry Prehensile Tail (its data / registry record)"
   },
   "Body|Any|Their Tail can be Targeted with Lewd Rolls, forcing them to make Sensitivity Rolls. Thankfully, thei": {
-   "s": "gap",
-   "why": "Prehensile Tail: the Tail's +20 Evasion against All Offensive Rolls isn't built (a note) (claim check v34)"
+   "s": "built",
+   "where": "Prehensile Tail: EVA@TAIL +20 (data/body2.js); defKinds adds TAIL for a roll aimed at a Tail (encounter.js); check v190.tailEva"
   },
   "Body|Any|Incompatible with Serpentine Creature.": {
    "s": "built",

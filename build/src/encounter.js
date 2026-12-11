@@ -1844,7 +1844,8 @@ function defKinds(p) {
   if (p.type === "VIO") L.push("VIO");
   const e = E.find(x => x.n === (p.textSpell || p.sr) && x.b !== "Item");
   if (e && e.g === "Enthrallment") L.push("ENTH");
-  if (/^Tentacle( \d+)?$/.test(p.part || "")) L.push("TENT", "PART:" + p.part); // aimed at a Tentacle: its "Tentacle Evasion" and the like (that Tentacle's own, with Multi-Tentacled)
+  if (/^Tentacle( \d+)?$/.test(p.part || "")) L.push("TENT", "PART:" + p.part);
+  if (/Tail/.test(p.part || "") || p.zone === "TAIL") L.push("TAIL"); // aimed at a Tail: Prehensile Tail's +20 Evasion, Swift, Multi-Tailed // aimed at a Tentacle: its "Tentacle Evasion" and the like (that Tentacle's own, with Multi-Tentacled)
   return L;
 }
 const ENC_ACT = {

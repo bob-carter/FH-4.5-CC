@@ -41748,7 +41748,14 @@
    "q": "Metal Aliment | Physical | Can inflict Severed. Spell | Up Chance for Elemental Status Effects by 20%. | 1 Per Tail"
   },
   {
-   "a": "Up Chance by 20% widens the top 20% window for Elemental Status Effects to the top 40% of the roll, for Spells made with the Tail"
+   "r": "Up Chance by 20% widens the top 20% window for Elemental Status Effects to the top 40% of the roll (20 more percentage points, not ×1.2), for Spells made with the Tail",
+   "d": "2026-12-11"
+  }
+ ],
+ "v190.tailEva": [
+  {
+   "b": "Body",
+   "q": "Their Tail can be Targeted with Lewd Rolls, forcing them to make Sensitivity Rolls. Thankfully, their Tail is quite agile, giving it +20 Evasion against All Offensive Rolls."
   }
  ]
 }

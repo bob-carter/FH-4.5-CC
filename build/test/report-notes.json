@@ -1812,8 +1812,8 @@
   ],
   [
    "Prehensile Tail",
-   "The Tail body part and its Tail AP (lost while Bound or at 0 HP); Serpentine Creature incompatibility; a Bound Tail can't be freed with an Escape Roll and Disables Evasion.",
-   "The Tail types' effects (Muscular, Thin, Milking Organ, Bouncy, Mesmerizing, Desirable, Talented); the Tail's +20 Evasion."
+   "The Tail body part and its Tail AP (lost while Bound or at 0 HP); Serpentine Creature incompatibility; a Bound Tail can't be freed with an Escape Roll and Disables Evasion; the Tail's +20 Evasion against rolls aimed at it.",
+   "The Tail types' effects (Muscular, Thin, Milking Organ, Bouncy, Mesmerizing, Desirable, Talented)."
   ],
   [
    "Multi-Headed",

@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.189.0",
+  "version": "0.7.190.0",
   "changelog": [
+    {
+      "v": "0.7.190.0",
+      "date": "2026-12-11",
+      "notes": [
+        "Prehensile Tail: the Tail now has +20 Evasion against rolls aimed at it, and a roll aimed at a Tail now uses its Tail Evasion modifiers (Swift, Multi-Tailed)",
+        "Metal Aliment's top 40% is now your ruling (it was an assumption)"
+      ]
+    },
     {
       "v": "0.7.189.0",
       "date": "2026-12-11",
