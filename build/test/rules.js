@@ -2958,6 +2958,9 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("pbAir.armory","Enhanced Armory: Does not apply to Items made with Armory Creation and White Armory (a materialized or milk-made Item can't be Enhanced)",()=>{
       const [A]=pair(); const w=h.give(A,ITa("Weapon User"),{eq:true}); const a=enhanceable(w); w.vanish=1; const v=enhanceable(w); delete w.vanish; w.milkMade=1; return [[true,false,false],[a,v,enhanceable(w)]]; });
   }
+  // ---- partial build-out 41: Undead and Portal Slice (v0.7.185.0)
+  { rule("v185.undeadSlice","Undead: Portal Slice | 0 HP Penalty for Appendages are Applied (other parts at 0 HP still carry no Penalty)",()=>{ const [A]=pair(); h.give(A,"Undead"); h.go(A); A.hp["Left Leg"]=0; commit(); const pen=()=>JSON.stringify(computeFor(A).contrib).includes("Leg at 0 HP"); const p0=pen(); A.cur.lasting={"Left Leg":1}; commit(); const p1=pen(); return [[false,true],[p0,p1]]; });
+  }
   // ---- partial build-out 40: Overflow (v0.7.184.0)
   { rule("v184.overflow","Overflow: For an Extra 200 PP, Semen Mana Loss for Opponents, Lewd / Violate Impregnation Roll Bonus and Certain Ball Secondary Effects are Doubled (the next Ejaculation)",()=>{ const [A]=pair(); h.give(A,"Overflow"); h.go(A); const i0=C.stats.IMPR|0; A.cur.overflow=1; commit(); const mods=JSON.stringify(regReduce("mods",A,[])||[]).includes("IMPR*")||JSON.stringify(computeFor(A).contrib).includes("Overflow"); const x1=overflowTake(A), x2=overflowTake(A); return [[true,2,1,undefined],[mods,x1,x2,A.cur.overflow]]; });
   }

@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.184.0",
+  "version": "0.7.185.0",
   "changelog": [
+    {
+      "v": "0.7.185.0",
+      "date": "2026-12-11",
+      "notes": [
+        "Undead: an Appendage cut by Portal Slice now carries its 0 HP Penalty (other parts at 0 HP still carry none)"
+      ]
+    },
     {
       "v": "0.7.184.0",
       "date": "2026-12-11",

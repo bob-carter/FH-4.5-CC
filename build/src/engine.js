@@ -1645,11 +1645,13 @@ function compute(st) {
   // zero HP consequences (Multi-Headed: its −10 per Head replaces the −20, the main Head included; user ruling 2026-11-24)
   // Phantom Pain: the targeted body part has the Same Penalties as at Zero HP
   const phantomP = new Set((st.temps || []).filter(x => x.flags && x.flags.phantom).map(x => x.flags.phantom));
-  // Undead: with the exception of their Main Body, no Penalties for Any Body Part with 0 HP (Phantom Pain still applies)
-  const noZero = regRule(st, "noZeroPen");
+  // Undead: with the exception of their Main Body, no Penalties for Any Body Part with 0 HP (Phantom Pain still applies); an
+  // Appendage cut by Portal Slice (cur.lasting) has its 0 HP Penalty Applied
+  const noZero = regRule(st, "noZeroPen"),
+    sliced = (st.cur && st.cur.lasting) || {};
   // Acetaminophen (Pills & Injectables): Negate Zero HP Penalties for Arms, Legs, and Head
   const limbOK = typeof fxFlag === "function" && !!fxFlag(st, "limbZeroOK");
-  const hp0 = n => (hpOf(n) <= 0 && !noZero && !(limbOK && /Head|Arm|Leg/.test(n))) || phantomP.has(n);
+  const hp0 = n => (hpOf(n) <= 0 && (!noZero || !!sliced[n]) && !(limbOK && /Head|Arm|Leg/.test(n))) || phantomP.has(n);
   if (!regRule(st, "multiHeaded") && parts.find(p => p.n === "Head") && hp0("Head"))
     ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES"].forEach(r => add(r, -20, "Head at 0 HP"));
   const legs0 = legs.filter(p => hp0(p.n)).length;

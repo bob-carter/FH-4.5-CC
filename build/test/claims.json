@@ -23447,8 +23447,8 @@
    "where": "entry Undead (its data / registry record)"
   },
   "Body|Corruption Points Earned: +20|Portal Slice | 0 HP Penalty for Appendages are Applied.": {
-   "s": "gap",
-   "why": "Undead: Portal Slice applying the 0 HP Penalty for Appendages to an Undead isn't built (claim check v32)"
+   "s": "built",
+   "where": "Undead: hp0 in compute applies the 0 HP Penalty to a part cut by Portal Slice (cur.lasting; engine.js); check v185.undeadSlice"
   },
   "Body|Corruption Points Earned: +20|Cleanse | Instantly reduces HP of chosen Body Part to Zero.": {
    "s": "built",
