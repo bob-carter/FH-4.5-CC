@@ -1,8 +1,8 @@
-Full check: current v0.7.178.0 against HEAD (0926433)
+Full check: current v0.7.179.0 against HEAD (3c1826d)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
 Tables: 1 differences (476 entries)
-  ABIL Adoptive Muscle Memory: differs
-Rules: 2502 / 2502 pass
+  AP_ONLY Beast Tongue: differs
+Rules: 2503 / 2503 pass
 Files: 71 / 71 pass
-FAILED in 271 s
+FAILED in 274 s

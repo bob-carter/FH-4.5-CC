@@ -41621,5 +41621,11 @@
    "b": "Physical",
    "q": "they can mimic the Physical Trait of Another Character as long as they qualify for its prerequisites and it has been used at least Once."
   }
+ ],
+ "v179.tongueBind": [
+  {
+   "b": "Body",
+   "q": "For Characters with an Extremely Long Tongue, it can be Disabled if Bound by a Grapple Roll or Reduced to Zero HP. Evasion for Character is Disabled while the Tongue is Bound, they can make an Escape Roll to free themselves. Additionally, their Tongue cannot be used to Cast Spells while Binding a Target or being Bound."
+  }
  ]
 }

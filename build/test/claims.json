@@ -21911,8 +21911,8 @@
    "where": "entry Beast Tongue (its data / registry record)"
   },
   "Body|Choose No More than One|For Characters with an Extremely Long Tongue, it can be Disabled if Bound by a Grapple Roll or Reduc": {
-   "s": "gap",
-   "why": "Beast Tongue (Extremely Long): the Tongue Casting Spells while Binding a Target (the Bound record doesn't keep which body part holds) (claim check v52)"
+   "s": "built",
+   "where": "Beast Tongue: tongueBinding in its apOnly lost (reg/body-a-e.js), the Bound Tongue / 0 HP by apPartLost; check v179.tongueBind"
   },
   "Body|Choose No More than One|Incompatible with Multi-Tailed: Immediate. Items cannot be Held with Extremely Long Tongue if they a": {
    "s": "built",

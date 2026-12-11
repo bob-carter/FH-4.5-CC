@@ -392,9 +392,17 @@ REG("Beast Tongue", {
     label: "Tongue",
     re: /Tongue/,
     lost: (st, P, h) =>
-      maskOn(st) ? "Mask equipped" : ((st.pen || {}).Oral | 0) > 0 ? "Oral Penetration" : apPartLost(st, P, h)
+      maskOn(st)
+        ? "Mask equipped"
+        : ((st.pen || {}).Oral | 0) > 0
+          ? "Oral Penetration"
+          : tongueBinding(st)
+            ? "the Tongue is Binding a Target"
+            : apPartLost(st, P, h)
   }
 });
+// Extremely Long: "their Tongue cannot be used to Cast Spells while Binding a Target or being Bound" (a Grapple made with it holds)
+const tongueBinding = st => holdsOf(st).bind.some(x => /Tongue/.test(((x.t.boundBy || {})[x.limb] || {}).with || ""));
 // Packing Heat / Stallion / Behemoth and Girthy: opponent Sensitivity bonus on a successful Cock Violate at Stage 2+ (one label for the total)
 const OPP_SEN_GIRTHY = [4, 8, 12];
 function cockOppSen(st, P, t, info, b) {
