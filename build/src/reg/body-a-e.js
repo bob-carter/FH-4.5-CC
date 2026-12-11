@@ -826,7 +826,26 @@ REG("Corrupting Cum", {
     return out.join(" · ") || undefined;
   }
 });
+// Severed from Cybernetic Mods: Metal Aliment (Prehensile Tail: a Physical roll with that Tail) and Razor Edge (Sharp Fangs: with the
+// Head or Mouth); the mod is installed when its cy count ("part|group|mod") is above 0 for the part used (or "*")
+function cySever(st, o, part) {
+  const cy = advOf(o, BYKEY[o.key]).cy || {};
+  const on = (gid, mod, re) =>
+    Object.keys(cy).some(k => {
+      const [p, g, m] = k.split("|");
+      return g === gid && m === mod && (cy[k] | 0) > 0 && (p === "*" ? re.test(part) : p === part);
+    });
+  if (/^Tail/.test(part) && on("Tail", "Metal Aliment", /^Tail/)) return "Metal Aliment";
+  if (/^(Head|Mouth|Fangs)/.test(part) && on("Fangs", "Razor Edge", /^(Head|Mouth|Fangs)/)) return "Razor Edge";
+  return "";
+}
 REG("Cybernetics", {
+  order: 30,
+  physStatus(st, o, L, key) {
+    if (key !== "ATT" && key !== "GRA") return;
+    const m = cySever(st, o, (st.roll && st.roll.part) || "");
+    if (m) return L.concat([{ n: "Severed", src: "Cybernetics: " + m }]);
+  },
   advanced: {
     init(o, e) {
       const cy = {};

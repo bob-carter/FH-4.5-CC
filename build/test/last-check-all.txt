@@ -1,8 +1,7 @@
-Full check: current v0.7.179.0 against HEAD (3c1826d)
+Full check: current v0.7.180.0 against HEAD (be9e67c)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 1 differences (476 entries)
-  AP_ONLY Beast Tongue: differs
-Rules: 2503 / 2503 pass
+Tables: identical (476 entries)
+Rules: 2504 / 2504 pass
 Files: 71 / 71 pass
-FAILED in 274 s
+PASSED in 267 s

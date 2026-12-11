@@ -2958,6 +2958,9 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("pbAir.armory","Enhanced Armory: Does not apply to Items made with Armory Creation and White Armory (a materialized or milk-made Item can't be Enhanced)",()=>{
       const [A]=pair(); const w=h.give(A,ITa("Weapon User"),{eq:true}); const a=enhanceable(w); w.vanish=1; const v=enhanceable(w); delete w.vanish; w.milkMade=1; return [[true,false,false],[a,v,enhanceable(w)]]; });
   }
+  // ---- partial build-out 36: Severed from Cybernetics (v0.7.180.0)
+  { rule("v180.cySever","Cybernetics: Metal Aliment (Prehensile Tail Mod: Physical, Can inflict Severed) and Razor Edge (Sharp Fangs Mod: Can inflict Severed)",()=>{ const [A]=pair(); const o=h.give(A,"Cybernetics"); h.go(A); const cy=advOf(o,BYKEY[o.key]).cy=advOf(o,BYKEY[o.key]).cy||{}; const sev=p=>{ A.roll=Object.assign(A.roll||{},{part:p}); return (regReduce("physStatus",A,[],"ATT")||[]).some(x=>x.n==="Severed"); }; const t0=sev("Tail"); cy["Tail|Tail|Metal Aliment"]=1; const t1=sev("Tail"); const a1=sev("Left Arm"); cy["*|Fangs|Razor Edge"]=1; const h1=sev("Head"); return [[false,true,false,true],[t0,t1,a1,h1]]; });
+  }
   // ---- partial build-out 35: Beast Tongue Binding (v0.7.179.0)
   { rule("v179.tongueBind","Beast Tongue: their Tongue cannot be used to Cast Spells while Binding a Target or being Bound (its Additional AP is lost while a Grapple made with it holds)",()=>{ const [A,X]=pair(); h.give(A,"Beast Tongue"); h.go(A); const L=()=>REGS["Beast Tongue"].apOnly.lost(A,[{n:"Tongue"}],()=>20); const free=L(); X.bound=X.bound||{}; X.boundBy=X.boundBy||{}; X.bound["Left Arm"]=true; X.boundBy["Left Arm"]={by:TAB_ID(A),name:tabName(A),with:"Tongue"}; const bind=L(); X.boundBy["Left Arm"].with="Right Arm"; const arm=L(); return [["","the Tongue is Binding a Target",""],[free,bind,arm]]; });
   }

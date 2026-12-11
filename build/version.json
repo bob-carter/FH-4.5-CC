@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.179.0",
+  "version": "0.7.180.0",
   "changelog": [
+    {
+      "v": "0.7.180.0",
+      "date": "2026-12-11",
+      "notes": [
+        "Cybernetics: the Metal Aliment Tail Mod and the Razor Edge Fangs Mod let Physical Attacks and Grapples made with that part inflict Severed"
+      ]
+    },
     {
       "v": "0.7.179.0",
       "date": "2026-12-11",

@@ -3414,8 +3414,8 @@
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
   },
   "Base|Severed|- Cybernetics": {
-   "s": "gap",
-   "why": "Cybernetics inflicting Severed (claim check v50)"
+   "s": "built",
+   "where": "Cybernetics: cySever in its physStatus (reg/body-a-e.js); check v180.cySever"
   },
   "Base|Knock Down|Opponents can be toppled over and forced onto the ground with the right amount of force against thei": {
    "s": "built",
@@ -24184,7 +24184,7 @@
   },
   "Body|Prehensile Tail|Metal Aliment | Physical | Can inflict Severed. Spell | Up Chance for Elemental Status Effects by 20": {
    "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
+   "why": "Metal Aliment: the Physical Severed is built (cySever); the Spell side (+20% chance for Elemental Status Effects) is not (v0.7.180.0)"
   },
   "Body|Multi-Tailed|Hydra | Binding a Cybernetic Tail will only Disable that Specific Tail. | 1": {
    "s": "gap",
@@ -24199,8 +24199,8 @@
    "where": "entry Cybernetics (its data / registry record)"
   },
   "Body|Sharp Fangs|Razor Edge | Can inflict Severed. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "Cybernetics: cySever in its physStatus (reg/body-a-e.js); check v180.cySever"
   },
   "Body|Dangerous Claws|Sharpen | +2 Extra Physical Damage. | 30": {
    "s": "built",

@@ -41627,5 +41627,19 @@
    "b": "Body",
    "q": "For Characters with an Extremely Long Tongue, it can be Disabled if Bound by a Grapple Roll or Reduced to Zero HP. Evasion for Character is Disabled while the Tongue is Bound, they can make an Escape Roll to free themselves. Additionally, their Tongue cannot be used to Cast Spells while Binding a Target or being Bound."
   }
+ ],
+ "v180.cySever": [
+  {
+   "b": "Body",
+   "q": "Metal Aliment | Physical | Can inflict Severed."
+  },
+  {
+   "b": "Body",
+   "q": "Razor Edge | Can inflict Severed. | 1"
+  },
+  {
+   "b": "Base",
+   "q": "Permanent unless Removed with Traits or True Shapeshifter. Given by the following Characteristics: - Dangerous Claws - Cybernetics"
+  }
  ]
 }
