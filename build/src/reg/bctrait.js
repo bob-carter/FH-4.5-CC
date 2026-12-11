@@ -1490,7 +1490,28 @@ REG("Mana Overflow", {
     if (boosted(st, "Mana Overflow")) return (k, v) => (k === "MR*" ? 3 : v);
   }
 });
+// Mating Bond: the bonded Opponent "will stay by their side and Attack Any Opponents who get Near them": a move that brings one of
+// the bond-holder's Opponents Near them (either of them moving) names the attack for the bonded one (mateBondNear)
+function mateBondNear(st) {
+  const out = [];
+  TABS.forEach(B => {
+    const e = fxNamed(B, "Mating Bond"),
+      O = e && e.flags && tabOf(e.flags.bond);
+    if (!O) return;
+    const foes = (st === O ? TABS : [st]).filter(
+      x => x !== O && x !== B && !isAlly(x, O) && rangeBetween(x, O) === "Near"
+    );
+    foes.forEach(x => out.push(tabName(B) + " attacks " + tabName(x) + ", who got Near " + tabName(O)));
+  });
+  return out;
+}
 REG("Mating Bond", {
+  order: 30,
+  always: {
+    moved(st) {
+      mateBondNear(st).forEach(t => log("Mating Bond", t));
+    }
+  },
   ability: {
     ui: () =>
       pickTab(

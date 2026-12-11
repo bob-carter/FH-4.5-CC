@@ -41647,5 +41647,11 @@
    "b": "Items",
    "q": "A Limb with a Held Item will have its Actions limited to only the abilities the Item is capable of performing."
   }
+ ],
+ "v182.mateBond": [
+  {
+   "b": "Curses",
+   "q": "Any Opponent who Successfully Impregnates them or is Impregnated by them will become supernaturally attached to them and aggressively protective. For the remainder of the Pregnancy, they will stay by their side and Attack Any Opponents who get Near them."
+  }
  ]
 }

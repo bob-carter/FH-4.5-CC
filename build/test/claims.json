@@ -44919,8 +44919,8 @@
    "where": "Mating Bond: meta line (requirements and costs read from it)"
   },
   "Curses|Mating Bond|Any Opponent who Successfully Impregnates them or is Impregnated by them will become supernaturally ": {
-   "s": "gap",
-   "why": "Mating Bond: staying by their side and Attacking Any Opponents who get Near is a note (claim check v50 sample)"
+   "s": "built",
+   "where": "Mating Bond: the bond (its ability) and mateBondNear in its always moved hook (reg/bctrait.js); check v182.mateBond"
   },
   "Curses|Mating Bond|Only One Opponent can be Affected at a time.": {
    "s": "built",
