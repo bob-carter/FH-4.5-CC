@@ -1265,6 +1265,10 @@ REG("Follow!", {
 });
 // a Violate from the holder keeps it going; a turn without one ends it
 const fnHold = st => fxNamed(st, "Full Nelson") || fxNamed(st, "Mating Press");
+// the techniques' Penalties: Full Nelson −10 Struggle (Evasion Disabled); Mating Press −20 Struggle and −10 Against Impregnation
+// (the sheet's Resistance vs Impregnation, RES@IMP; Impregnation itself is resolved by hand)
+const FN_MODS = { "AP*": 0, STR: -10 },
+  MP_MODS = { "AP*": 0, STR: -20, "RES@IMP": -10 };
 REG("Full Nelson / Mating Press", {
   order: 20,
   always: {
@@ -1321,7 +1325,7 @@ REG("Full Nelson / Mating Press", {
         by: TAB_ID(ST),
         made: t.cur.turn,
         flags: { simHold: 1 },
-        mods: fn ? { "AP*": 0, STR: -10 } : { "AP*": 0, STR: -20 },
+        mods: Object.assign({}, fn ? FN_MODS : MP_MODS),
         dis: fn ? ["EVA"] : [],
         note:
           "AP 0 while " +

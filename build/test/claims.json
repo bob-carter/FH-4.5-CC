@@ -40771,8 +40771,8 @@
    "where": "entry Full Nelson / Mating Press (its data / registry record)"
   },
   "Physical|Active|Mating Press | Two Legs Bound & Pussy Exposed. | -10 Against Impregnation / -20 Struggle Roll": {
-   "s": "gap",
-   "why": "Mating Press: the −20 Struggle is built; the −10 against Impregnation is only noted (Impregnation is resolved by hand) (claim check v48)"
+   "s": "built",
+   "where": "Full Nelson / Mating Press: MP_MODS (RES@IMP −10, STR −20) on the Mating Press effect (reg/physical.js); check v183.matingPress"
   },
   "Physical|Active|If they manage to Successfully Bind One Body Part, the Character can use their superior strength to ": {
    "s": "built",

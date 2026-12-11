@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.182.0",
+  "version": "0.7.183.0",
   "changelog": [
+    {
+      "v": "0.7.183.0",
+      "date": "2026-12-11",
+      "notes": [
+        "Mating Press now gives −10 Resistance vs Impregnation on the sheet (Impregnation itself is still resolved by hand)"
+      ]
+    },
     {
       "v": "0.7.182.0",
       "date": "2026-12-11",
