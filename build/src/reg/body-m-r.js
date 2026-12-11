@@ -378,10 +378,23 @@ REG("On Your Knees For Your Queen", {
     }
   }
 });
+// Overflow: paid ahead for the next Ejaculation (cur.overflow): its Semen Mana Loss and Cum effects are doubled (cumHook's CUM_X ×2)
+// and the Impregnation Roll Bonus is doubled until then
+function overflowTake(st) {
+  if (!st.cur.overflow) return 1;
+  delete st.cur.overflow;
+  return 2;
+}
 REG("Overflow", {
+  order: 30,
+  mods: st => (st.cur.overflow ? [["IMPR*", 2, "Overflow: Impregnation Roll Bonus Doubled"]] : []),
   ability: {
     cost: { PP: 200 },
-    use: () => "Next ejaculation: semen Mana loss, Impregnation bonus and the listed Balls effects doubled"
+    ok: () => (ST.cur.overflow ? "Already paid for the next Ejaculation" : ""),
+    use: () => {
+      ST.cur.overflow = 1;
+      return "Next Ejaculation: Semen Mana Loss, the Impregnation Roll Bonus and the Cum effects doubled";
+    }
   }
 });
 REG("Packing Heat", {

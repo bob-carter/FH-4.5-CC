@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.183.0",
+  "version": "0.7.184.0",
   "changelog": [
+    {
+      "v": "0.7.184.0",
+      "date": "2026-12-11",
+      "notes": [
+        "Overflow now works: paying its 200 PP doubles the next Ejaculation's Semen Mana Loss (inside), Aphrodisiac Cum and Brainwashing Cum, and doubles the Impregnation Roll Bonus until then",
+        "Still by hand: doubling Extra Thick Load, Invigorating / Purifying / Corrupting Cum and the Refractory Period Penalty"
+      ]
+    },
     {
       "v": "0.7.183.0",
       "date": "2026-12-11",

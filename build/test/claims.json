@@ -21551,36 +21551,36 @@
    "where": "entry Overflow (its data / registry record)"
   },
   "Body|Overflow|Too much! That's way too much! Their sperm production is in overdrive, producing a ridiculous amount": {
-   "s": "gap",
-   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
+   "s": "built",
+   "where": "Overflow: cur.overflow, overflowTake in cumHook (CUM_X ×2: Semen Mana Loss, Aphrodisiac / Brainwashing Cum), IMPR* 2 (reg/body-m-r.js, trackers.js); check v184.overflow"
   },
   "Body|Overflow|The Following Balls Secondary Characteristics will have their Bonuses and Penalties Doubled. This in": {
    "s": "gap",
-   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
+   "why": "Overflow: Semen Mana Loss (inside), the Impregnation Roll Bonus, Aphrodisiac and Brainwashing Cum are doubled (v0.7.184.0); Extra Thick Load, Invigorating / Purifying / Corrupting Cum and the Refractory Period Penalty are not"
   },
   "Body|Overflow|- Extra Thick Load": {
    "s": "gap",
-   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
+   "why": "Overflow: Semen Mana Loss (inside), the Impregnation Roll Bonus, Aphrodisiac and Brainwashing Cum are doubled (v0.7.184.0); Extra Thick Load, Invigorating / Purifying / Corrupting Cum and the Refractory Period Penalty are not"
   },
   "Body|Overflow|- Aphrodisiac Cum": {
-   "s": "gap",
-   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
+   "s": "built",
+   "where": "Overflow: cur.overflow, overflowTake in cumHook (CUM_X ×2: Semen Mana Loss, Aphrodisiac / Brainwashing Cum), IMPR* 2 (reg/body-m-r.js, trackers.js); check v184.overflow"
   },
   "Body|Overflow|- Brainwashing Cum": {
-   "s": "gap",
-   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
+   "s": "built",
+   "where": "Overflow: cur.overflow, overflowTake in cumHook (CUM_X ×2: Semen Mana Loss, Aphrodisiac / Brainwashing Cum), IMPR* 2 (reg/body-m-r.js, trackers.js); check v184.overflow"
   },
   "Body|Overflow|- Invigorating Cum": {
    "s": "gap",
-   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
+   "why": "Overflow: Semen Mana Loss (inside), the Impregnation Roll Bonus, Aphrodisiac and Brainwashing Cum are doubled (v0.7.184.0); Extra Thick Load, Invigorating / Purifying / Corrupting Cum and the Refractory Period Penalty are not"
   },
   "Body|Overflow|- Purifying Cum": {
    "s": "gap",
-   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
+   "why": "Overflow: Semen Mana Loss (inside), the Impregnation Roll Bonus, Aphrodisiac and Brainwashing Cum are doubled (v0.7.184.0); Extra Thick Load, Invigorating / Purifying / Corrupting Cum and the Refractory Period Penalty are not"
   },
   "Body|Overflow|- Corrupting Cum": {
    "s": "gap",
-   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
+   "why": "Overflow: Semen Mana Loss (inside), the Impregnation Roll Bonus, Aphrodisiac and Brainwashing Cum are doubled (v0.7.184.0); Extra Thick Load, Invigorating / Purifying / Corrupting Cum and the Refractory Period Penalty are not"
   },
   "Body|Prehensile Tail|Tail requires HP to be used.": {
    "s": "built",

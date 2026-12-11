@@ -2958,6 +2958,9 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("pbAir.armory","Enhanced Armory: Does not apply to Items made with Armory Creation and White Armory (a materialized or milk-made Item can't be Enhanced)",()=>{
       const [A]=pair(); const w=h.give(A,ITa("Weapon User"),{eq:true}); const a=enhanceable(w); w.vanish=1; const v=enhanceable(w); delete w.vanish; w.milkMade=1; return [[true,false,false],[a,v,enhanceable(w)]]; });
   }
+  // ---- partial build-out 40: Overflow (v0.7.184.0)
+  { rule("v184.overflow","Overflow: For an Extra 200 PP, Semen Mana Loss for Opponents, Lewd / Violate Impregnation Roll Bonus and Certain Ball Secondary Effects are Doubled (the next Ejaculation)",()=>{ const [A]=pair(); h.give(A,"Overflow"); h.go(A); const i0=C.stats.IMPR|0; A.cur.overflow=1; commit(); const mods=JSON.stringify(regReduce("mods",A,[])||[]).includes("IMPR*")||JSON.stringify(computeFor(A).contrib).includes("Overflow"); const x1=overflowTake(A), x2=overflowTake(A); return [[true,2,1,undefined],[mods,x1,x2,A.cur.overflow]]; });
+  }
   // ---- partial build-out 39: Mating Press against Impregnation (v0.7.183.0)
   { rule("v183.matingPress","Mating Press: Two Legs Bound & Pussy Exposed: -10 Against Impregnation / -20 Struggle Roll (the sheet's Resistance vs Impregnation)",()=>{ const [A,X]=pair(); h.go(X); const zm=()=>((computeFor(X).zoneMods||[]).find(z=>z.id==="RES@IMP")||{add:0}).add; const c0=zm(); addEffect(X,{name:"Mating Press",src:tabName(A),by:TAB_ID(A),mods:Object.assign({},MP_MODS)}); commit(); const c1=zm(); return [[-10,-20,0,-10,undefined],[MP_MODS["RES@IMP"],MP_MODS.STR,c0,c1-c0,FN_MODS["RES@IMP"]]]; });
   }

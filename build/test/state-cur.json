@@ -257,6 +257,13 @@
    "lifetime": "saved",
    "cleared": []
   },
+  "overflow": {
+   "lifetime": "scratch",
+   "cleared": [
+    "overflowTake"
+   ],
+   "note": "Overflow: paid for the next Ejaculation (Semen Mana Loss, Impregnation Roll Bonus and Cum effects doubled)"
+  },
   "cumX": {
    "lifetime": "scratch",
    "cleared": [

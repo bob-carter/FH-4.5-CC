@@ -174,17 +174,20 @@ function cumHook(st, willing, cause) {
   let inside = 0;
   const gx = st.cur.cumX;
   delete st.cur.cumX;
+  const ov = overflowTake(st); // Overflow: this Ejaculation's Semen Mana Loss and Cum effects doubled
+  if (ov > 1) out.push("Overflow: Semen Mana Loss and Cum effects doubled");
   if (gx && gx.refr) st.ejac.refrMin = gx.refr; // the refractory set after this Ejaculation is at least this long
   TABS.forEach(t => {
     if (t === st) return;
     Object.entries(t.penBy || {}).forEach(([hole, b]) => {
       if (!b || b.by !== TAB_ID(st)) return;
-      CUM_X = gx && gx.t === TAB_ID(t) ? gx.x : 1;
+      const gxx = gx && gx.t === TAB_ID(t) ? gx.x : 1;
+      CUM_X = gxx * ov;
       try {
         if (stillOn(t)) out.push(tabName(t) + ": Stillness (no Effects From Semen)");
         else out.push(...regFire("cumInto", st, t, hole).filter(x => typeof x === "string"));
       } finally {
-        if (CUM_X !== 1) out.push("Glutton: Cum penalties ×" + CUM_X);
+        if (gxx !== 1) out.push("Glutton: Cum penalties ×" + gxx);
       }
       if (willing && hole in CUM_AT && (t.pen[hole] | 0) > 0) {
         inside = 1;
