@@ -2958,6 +2958,10 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("pbAir.armory","Enhanced Armory: Does not apply to Items made with Armory Creation and White Armory (a materialized or milk-made Item can't be Enhanced)",()=>{
       const [A]=pair(); const w=h.give(A,ITa("Weapon User"),{eq:true}); const a=enhanceable(w); w.vanish=1; const v=enhanceable(w); delete w.vanish; w.milkMade=1; return [[true,false,false],[a,v,enhanceable(w)]]; });
   }
+  // ---- partial build-out 33: Super Mode's Extra Traits (v0.7.177.0)
+  { rule("v177.superTrait","Super Mode Transformation: Activating Super Mode will give the Character access to an Extra Trait of their choosing (granted only while it is Active)",()=>{ const [A,X]=pair(); h.give(A,"Super Mode Transformation"); h.go(A); const o=recOf(A,"Super Mode Transformation"); const tn=E.find(e=>e.b==="Physical"&&!A.traits.some(x=>x.key===e.key)).n; o.smTraits=[tn]; const k=E.find(e=>e.n===tn&&e.b==="Physical").key; const before=grantedTraits(A).some(([x])=>x===k); REGS["Super Mode Transformation"].ability.use(); commit(); const on=grantedTraits(A).some(([x])=>x===k); const owned=ownedEntries(A).some(([,e])=>e&&e.key===k); return [[false,true,true],[before,on,owned]]; });
+    rule("v177.superTraitN","Super Mode: One Extra Trait to begin with; More Traits Every 2 Uses of Super Mode gained (the Max rises +1 Every Four Levels); an Enemy's by Category (Lowly 1 … Lord 5)",()=>{ const [A]=pair(); h.give(A,"Super Mode Transformation"); h.go(A); const n1=superTraitsN(A); const sel=(superTraitUI(A).match(/<select/g)||[]).length; const id0=A.id.type, en0=A.enemy; A.id.type="Enemy"; A.enemy=Object.assign({},en0||{},{cat:"Fiend"}); const nE=superTraitsN(A); A.id.type=id0; A.enemy=en0; return [[1,1,4],[n1,sel,nE]]; });
+  }
   // ---- partial build-out 32 (C5 part 3): Dazzled (v0.7.176.0)
   { const dz=(X,s)=>{ X.status.push(Object.assign({name:"Dazzled",turns:2},s||{})); return X.status.find(q=>q.name==="Dazzled"); };
     const withR=(v,f)=>{ const T0=window.__testRand; window.__testRand=()=>v; try { return f(); } finally { window.__testRand=T0; } };

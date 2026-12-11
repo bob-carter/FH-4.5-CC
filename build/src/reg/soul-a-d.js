@@ -528,6 +528,42 @@ const superMax = st =>
     ? Math.max(1, CAT.indexOf(st.enemy.cat) + 1)
     : 1 + fl(charLv(st, "Super Mode Transformation") / 4)) +
   (st.cur.superBonus | 0); // Resonate: +1 per Opponent Defeated while it is active (reg/mods-tsuku.js)
+// the Extra Traits while Super Mode is Active: One, and One more Every 2 Uses gained (the per-battle Max above One, from Levels);
+// an Enemy: its Category's number (Lowly 1 … Lord 5). Chosen on the ability row (o.smTraits), granted while active (boosts grant)
+const superTraitsN = st =>
+  st.id.type === "Enemy"
+    ? Math.max(1, CAT.indexOf(st.enemy.cat) + 1)
+    : 1 + fl(fl(charLv(st, "Super Mode Transformation") / 4) / 2);
+function superTraits(st) {
+  const o = recOf(st, "Super Mode Transformation");
+  if (!o || !superOn(o)) return [];
+  return (o.smTraits || []).slice(0, superTraitsN(st)).filter(Boolean);
+}
+let SUPER_OPTS = null;
+function superTraitUI(st) {
+  const o = recOf(st, "Super Mode Transformation");
+  if (!o) return "";
+  const ix = st.chars.indexOf(o),
+    n = superTraitsN(st);
+  SUPER_OPTS =
+    SUPER_OPTS ||
+    [["", "— Extra Trait —"]].concat(
+      E.filter(e => e.b === "Physical" || e.b === "Magic")
+        .map(e => e.n)
+        .sort()
+    );
+  const L = [];
+  for (let j = 0; j < n; j++)
+    L.push(
+      sel(
+        `chars.${ix}.smTraits.${j}`,
+        SUPER_OPTS,
+        (o.smTraits || [])[j] || "",
+        `style="width:auto" aria-label="Super Mode Extra Trait ${j + 1}"`
+      )
+    );
+  return `<div class="small">Extra Trait${n > 1 ? "s" : ""} while active: ${L.join(" ")}</div>`;
+}
 function superEnd(st, o, why) {
   const n = st.cur.superTurns | 0;
   o.c[SUPER] = false;
@@ -541,6 +577,12 @@ function superEnd(st, o, why) {
 REG("Super Mode Transformation", {
   order: 30,
   endureWhen: (st, o) => !!o && superOn(o),
+  // the Extra Trait(s) of their choosing while Super Mode is Active (boosts.js grantedTraits)
+  boosts: {
+    on: st => superTraits(st).length > 0,
+    grant: st => superTraits(st),
+    traits: {}
+  },
   ability: {
     name: "Super Mode",
     toggle: () => {
@@ -548,7 +590,8 @@ REG("Super Mode Transformation", {
       return !!o && superOn(o);
     },
     ui: () =>
-      `<span class="tiny muted">${(ST.cur.superUsed | 0) + " / " + superMax(ST)} uses this battle${ST.cur.superAft ? " · Aftermath " + ST.cur.superAft + " turn(s) left" : ""}</span>`,
+      `<span class="tiny muted">${(ST.cur.superUsed | 0) + " / " + superMax(ST)} uses this battle${ST.cur.superAft ? " · Aftermath " + ST.cur.superAft + " turn(s) left" : ""}</span>` +
+      superTraitUI(ST),
     ok: () => {
       const o = recOf(ST, "Super Mode Transformation");
       return o && !superOn(o) && (ST.cur.superUsed | 0) >= superMax(ST) ? "No Super Mode uses left this battle" : "";

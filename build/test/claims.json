@@ -26680,12 +26680,12 @@
    "where": "entry Super Mode Transformation (its data / registry record)"
   },
   "Soul|Heroine / Villain / Distinguished Only|Activating Super Mode will give the Character access to an Extra Trait of their choosing. More Trait": {
-   "s": "gap",
-   "why": "Super Mode Transformation: the Extra Trait(s) while active are rule text (Soul read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "Super Mode Transformation: superTraits / superTraitUI, its boosts grant (reg/soul-a-d.js); checks v177.superTrait*"
   },
   "Soul|Heroine / Villain / Distinguished Only|The Character will begin with a Max of One Use per Battle and One Extra Trait while Super Mode is Ac": {
-   "s": "gap",
-   "why": "Super Mode Transformation: the One Extra Trait while it is Active isn't built (the uses per battle are) (claim check v33)"
+   "s": "built",
+   "where": "Super Mode Transformation: superTraits / superTraitUI, its boosts grant (reg/soul-a-d.js); checks v177.superTrait*"
   },
   "Soul|Enemy Only|Lowly | 1": {
    "s": "built",

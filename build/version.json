@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.176.0",
+  "version": "0.7.177.0",
   "changelog": [
+    {
+      "v": "0.7.177.0",
+      "date": "2026-12-11",
+      "notes": [
+        "Super Mode Transformation: pick its Extra Trait(s) on the ability row; they are granted only while Super Mode is active. One to begin with, one more for every 2 extra uses per battle from Levels; an Enemy gets its Category's number (Lowly 1 … Lord 5)",
+        "How the extra uses count is my reading of the rule text (listed in RULES-FOR-CLARIFICATION.md)"
+      ]
+    },
     {
       "v": "0.7.176.0",
       "date": "2026-12-11",

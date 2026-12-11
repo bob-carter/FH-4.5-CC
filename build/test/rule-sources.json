@@ -41593,5 +41593,21 @@
    "b": "Base",
    "q": "If an Offensive Roll cannot be used in the current situation, the Opponent will waste their AP."
   }
+ ],
+ "v177.superTrait": [
+  {
+   "b": "Soul",
+   "q": "Activating Super Mode will give the Character access to an Extra Trait of their choosing."
+  }
+ ],
+ "v177.superTraitN": [
+  {
+   "b": "Soul",
+   "q": "More Traits can be earned Every 2 Uses of Super Mode gained."
+  },
+  {
+   "b": "Soul",
+   "q": "The Character will begin with a Max of One Use per Battle and One Extra Trait while Super Mode is Active."
+  }
  ]
 }
