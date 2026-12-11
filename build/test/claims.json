@@ -38919,8 +38919,8 @@
    "where": "entry Embiggen (its data / registry record)"
   },
   "Magic|Vore-ior Interaction|If the Character has Vore-ior and is in the process of Swallowing an Opponent, the Opponent is immed": {
-   "s": "gap",
-   "why": "Embiggen: a Swallowed Opponent isn't spat out when a Magnificent Embiggen on the Vore-ior Character is canceled before Stage 6 (claim check v31)"
+   "s": "built",
+   "where": "Embiggen / Vore-ior: the Devoured (Vore) effect keeps emb and by (more.js devour); Vore-ior always sync spits them out (reg/body-s-w.js); check v186.voreSpit"
   },
   "Magic|Magnificent Spell Effect|If Cast as a Magnificent Spell, the Character under its influence will gain Super Giant.": {
    "s": "built",

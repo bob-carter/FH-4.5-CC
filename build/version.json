@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.185.0",
+  "version": "0.7.186.0",
   "changelog": [
+    {
+      "v": "0.7.186.0",
+      "date": "2026-12-11",
+      "notes": [
+        "Embiggen / Vore-ior: an Opponent swallowed under a Magnificent Embiggen is spat out if the Spell ends before Stage 6"
+      ]
+    },
     {
       "v": "0.7.185.0",
       "date": "2026-12-11",

@@ -131,9 +131,13 @@ function devour(p, kind) {
   const o = fxNamed(ST, n);
   const s = Math.min(6, (o ? o.stage | 0 : 0) + 1);
   if (o) removeEffect(ST, o.id);
+  const A = tabOf(p.fromId),
+    emb = kind === "Vore" && !!A && voreEmbig(A); // swallowing under a Magnificent Embiggen (Vore-ior: spat out if it ends early)
   addEffect(ST, {
     name: n,
     src: p.from,
+    by: p.fromId,
+    emb: emb || (o && o.emb) || undefined,
     stage: s,
     dis: s >= 5 ? ["ATT"] : [],
     flags: s >= 6 ? { noMove: 1, devoured: p.fromId } : {},

@@ -41675,5 +41675,11 @@
    "b": "Body",
    "q": "Portal Slice | 0 HP Penalty for Appendages are Applied."
   }
+ ],
+ "v186.voreSpit": [
+  {
+   "b": "Magic",
+   "q": "If the Character has Vore-ior and is in the process of Swallowing an Opponent, the Opponent is immediately spat out if the Magnificent Embiggen Spell is canceled before they reach Stage 6."
+  }
  ]
 }

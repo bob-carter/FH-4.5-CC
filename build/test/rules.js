@@ -2958,6 +2958,9 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("pbAir.armory","Enhanced Armory: Does not apply to Items made with Armory Creation and White Armory (a materialized or milk-made Item can't be Enhanced)",()=>{
       const [A]=pair(); const w=h.give(A,ITa("Weapon User"),{eq:true}); const a=enhanceable(w); w.vanish=1; const v=enhanceable(w); delete w.vanish; w.milkMade=1; return [[true,false,false],[a,v,enhanceable(w)]]; });
   }
+  // ---- partial build-out 42: Embiggen and Vore-ior (v0.7.186.0)
+  { rule("v186.voreSpit","Embiggen: If the Character has Vore-ior and is in the process of Swallowing an Opponent, the Opponent is immediately spat out if the Magnificent Embiggen Spell is canceled before they reach Stage 6",()=>{ const [A,X]=pair(); addEffect(A,{name:"Embiggen",tier:"Magnificent",src:tabName(A)}); h.go(X); devour({from:tabName(A),fromId:TAB_ID(A)},"Vore"); commit(); const e1=!!fxNamed(X,"Devoured (Vore)"); const emb=!!(fxNamed(X,"Devoured (Vore)")||{}).emb; removeEffect(A,fxNamed(A,"Embiggen").id); h.go(X); commit(); const e2=!!fxNamed(X,"Devoured (Vore)"); const [B,Y]=pair(); h.go(Y); devour({from:tabName(B),fromId:TAB_ID(B)},"Vore"); commit(); const e3=!!fxNamed(Y,"Devoured (Vore)"); return [[true,true,false,true],[e1,emb,e2,e3]]; });
+  }
   // ---- partial build-out 41: Undead and Portal Slice (v0.7.185.0)
   { rule("v185.undeadSlice","Undead: Portal Slice | 0 HP Penalty for Appendages are Applied (other parts at 0 HP still carry no Penalty)",()=>{ const [A]=pair(); h.give(A,"Undead"); h.go(A); A.hp["Left Leg"]=0; commit(); const pen=()=>JSON.stringify(computeFor(A).contrib).includes("Leg at 0 HP"); const p0=pen(); A.cur.lasting={"Left Leg":1}; commit(); const p1=pen(); return [[false,true],[p0,p1]]; });
   }

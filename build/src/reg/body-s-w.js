@@ -1042,7 +1042,36 @@ REG("Vice Grip", {
     }
   }
 });
+// Embiggen (Magic): "If the Character has Vore-ior and is in the process of Swallowing an Opponent, the Opponent is immediately spat
+// out if the Magnificent Embiggen Spell is canceled before they reach Stage 6": a Devoured (Vore) effect made under it (emb) ends
+// when its swallower no longer has a Magnificent Embiggen
+const voreEmbig = A => {
+  const e = fxNamed(A, "Embiggen");
+  return !!e && e.tier === "Magnificent";
+};
 REG("Vore-ior", {
+  order: 30,
+  always: {
+    sync() {
+      TABS.forEach(V => {
+        const e = fxNamed(V, "Devoured (Vore)");
+        if (!e || !e.emb || (e.stage | 0) >= 6) return;
+        const A = tabOf(e.by);
+        if (A && voreEmbig(A)) return;
+        removeEffect(V, e.id);
+        (V.log = V.log || []).unshift({
+          title: "Spat out",
+          body:
+            "Magnificent Embiggen ended before Stage 6: " +
+            tabName(V) +
+            " is spat out" +
+            (A ? " by " + tabName(A) : ""),
+          turn: V.cur.turn,
+          t: Date.now()
+        });
+      });
+    }
+  },
   special: {
     roll: "VIO",
     ok: () => {
