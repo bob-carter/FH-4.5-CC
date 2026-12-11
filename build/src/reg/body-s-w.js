@@ -1052,6 +1052,9 @@ const voreEmbig = A => {
 REG("Vore-ior", {
   order: 30,
   always: {
+    // the Opponent is Defeated at Stage 6 (Vore-ior and Unbirth Reincarnation)
+    defeatAt: st =>
+      ["Vore", "Unbirth"].some(k => ((fxNamed(st, "Devoured (" + k + ")") || {}).stage | 0) >= 6) ? "yes" : undefined,
     sync() {
       TABS.forEach(V => {
         const e = fxNamed(V, "Devoured (Vore)");

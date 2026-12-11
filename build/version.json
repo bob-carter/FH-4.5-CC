@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.186.0",
+  "version": "0.7.187.0",
   "changelog": [
+    {
+      "v": "0.7.187.0",
+      "date": "2026-12-11",
+      "notes": [
+        "Vore-ior and Unbirth Reincarnation: the swallower's Oral / Pussy Sensitivity Rolls now use the Devour stage's Pleasure multiplier (×2 / ×3 / ×4)",
+        "The swallowed Opponent's Attack is now Disabled from Stage 3 (it was Stage 5), and they're Defeated at Stage 6"
+      ]
+    },
     {
       "v": "0.7.186.0",
       "date": "2026-12-11",

@@ -117,15 +117,26 @@ function moreTurnStart(st, notes) {
   regFire("turnStart@21-45", st, notes);
 }
 
+// the Special Six Stages (Vore-ior: Oral; Unbirth Reincarnation: Pussy): the swallower's Pleasure ×2 / ×3 / ×4 (devourStage, the
+// Sensitivity Roll), the Opponent's Attack Disabled from Stage 3, Defeated at Stage 6 (Vore-ior's always defeatAt)
 const DEVOUR = [
   "",
   "Licking Lips / Labia Shut Tight",
   "Partly Inside (Pleasure ×2)",
-  "Halfway Devoured (Pleasure ×2)",
-  "Pleasure ×3",
+  "Halfway Devoured (Pleasure ×2) · their Attacks disabled",
   "Pleasure ×3 · their Attacks disabled",
-  "Full (Pleasure ×4)"
+  "Pleasure ×3 · their Attacks disabled",
+  "Full (Pleasure ×4) · Defeated"
 ];
+// the highest Devour stage st is at as the swallower through hole (Oral: Vore, Pussy: Unbirth)
+function devourStage(st, hole) {
+  const kind = hole === "Oral" ? "Vore" : hole === "Pussy" ? "Unbirth" : "";
+  if (!kind) return 0;
+  return TABS.reduce((m, t) => {
+    const e = t !== st && fxNamed(t, "Devoured (" + kind + ")");
+    return e && e.by === TAB_ID(st) ? Math.max(m, e.stage | 0) : m;
+  }, 0);
+}
 function devour(p, kind) {
   const n = "Devoured (" + kind + ")";
   const o = fxNamed(ST, n);
@@ -139,7 +150,7 @@ function devour(p, kind) {
     by: p.fromId,
     emb: emb || (o && o.emb) || undefined,
     stage: s,
-    dis: s >= 5 ? ["ATT"] : [],
+    dis: s >= 3 ? ["ATT"] : [],
     flags: s >= 6 ? { noMove: 1, devoured: p.fromId } : {},
     note: "Stage " + s + ": " + DEVOUR[s]
   });
