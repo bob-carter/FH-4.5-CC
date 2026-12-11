@@ -39947,8 +39947,8 @@
    "where": "Adoptive Muscle Memory: meta line (requirements and costs read from it)"
   },
   "Physical|Adoptive Muscle Memory|By intensely observing the movements of others, they can mimic the Physical Trait of Another Charact": {
-   "s": "gap",
-   "why": "Adoptive Muscle Memory: any Physical Trait another character owns can be copied (prerequisites checked since v0.7.94.0); \"it has been used at least Once\" isn't tracked (the partial table)"
+   "s": "built",
+   "where": "Adoptive Muscle Memory: traitSeen / traitUsedBy (reg/physical.js), copyTraitOptions(book, used) (trackers.js); checks v178.amm*"
   },
   "Physical|Adoptive Muscle Memory|Once a Physical Trait has been swapped out, it can no longer be used. If they want to use any previo": {
    "s": "built",

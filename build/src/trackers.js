@@ -552,13 +552,14 @@ function giveItem(st, name, label, extra) {
   );
   return label;
 }
-function copyTraitOptions(book) {
+function copyTraitOptions(book, used) {
   const seen = new Map();
   TABS.filter(t => t !== ST).forEach(t =>
     t.traits.forEach(o => {
       const e = BYKEY[o.key];
-      // Adoptive Muscle Memory: "as long as they qualify for its prerequisites"
-      if (e && e.b === book && !hasName(ST, e.n) && !reqUnmet(ST, e)) seen.set(e.key, e.n);
+      // Adoptive Muscle Memory: "as long as they qualify for its prerequisites and it has been used at least Once" (used: traitUsedBy)
+      if (e && e.b === book && !hasName(ST, e.n) && !reqUnmet(ST, e) && (!used || traitUsedBy(t, e)))
+        seen.set(e.key, e.n);
     })
   );
   return [...seen].map(([k, n]) => [k, n]);

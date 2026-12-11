@@ -41609,5 +41609,17 @@
    "b": "Soul",
    "q": "The Character will begin with a Max of One Use per Battle and One Extra Trait while Super Mode is Active."
   }
+ ],
+ "v178.ammUsed": [
+  {
+   "b": "Physical",
+   "q": "By intensely observing the movements of others, they can mimic the Physical Trait of Another Character as long as they qualify for its prerequisites and it has been used at least Once."
+  }
+ ],
+ "v178.ammSeen": [
+  {
+   "b": "Physical",
+   "q": "they can mimic the Physical Trait of Another Character as long as they qualify for its prerequisites and it has been used at least Once."
+  }
  ]
 }

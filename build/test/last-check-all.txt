@@ -1,10 +1,8 @@
-Full check: current v0.7.177.0 against HEAD (6c5de2b)
+Full check: current v0.7.178.0 against HEAD (0926433)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 3 differences (475 entries)
-  ABIL Super Mode Transformation: differs
-  TRAIT_BOOSTS : key order differs
-  TRAIT_BOOSTS Super Mode Transformation: added
-Rules: 2500 / 2500 pass
+Tables: 1 differences (476 entries)
+  ABIL Adoptive Muscle Memory: differs
+Rules: 2502 / 2502 pass
 Files: 71 / 71 pass
-FAILED in 288 s
+FAILED in 271 s

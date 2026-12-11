@@ -1,7 +1,22 @@
 // ======================= REGISTRY: Physical Traits =======================
 // One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
+// Adoptive Muscle Memory: "it has been used at least Once": the Traits each character has used this session (an ability, a
+// special roll or a Trait Spell; Passive Traits are always in use). Kept per tab id (not saved).
+const TRAIT_SEEN = new Map();
+function traitSeen(st, n) {
+  if (!st || !n) return;
+  const id = TAB_ID(st);
+  if (!TRAIT_SEEN.has(id)) TRAIT_SEEN.set(id, new Set());
+  TRAIT_SEEN.get(id).add(n);
+}
+const traitUsedBy = (t, e) => !/^Active/.test(e.meta || "") || !!(TRAIT_SEEN.get(TAB_ID(t)) || new Set()).has(e.n);
 REG("Adoptive Muscle Memory", {
   order: 5,
+  always: {
+    abilityUsed: (st, e) => traitSeen(st, e && e.n),
+    offensiveRoll: (st, key, sr) => traitSeen(st, sr && sr.name),
+    spellCast: (st, n) => traitSeen(st, n)
+  },
   // Dedicated Warrior (~Technique~): Can mimic and keep Two Physical Traits (one earlier copy kept)
   copyKeep(st, o, v, src) {
     return src === "Adoptive Muscle Memory" && regRule(st, "dwUpgrades") ? Math.max(v, 1) : v;
@@ -9,7 +24,7 @@ REG("Adoptive Muscle Memory", {
   ability: {
     cost: { AP: 1 },
     ui: () => {
-      const L = copyTraitOptions("Physical");
+      const L = copyTraitOptions("Physical", 1);
       return L.length
         ? sel("", L, "", 'class="abil-in" data-in="k" style="width:auto"')
         : '<span class="tiny muted">no Physical Traits seen</span>';
