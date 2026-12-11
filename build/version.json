@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.180.0",
+  "version": "0.7.181.0",
   "changelog": [
+    {
+      "v": "0.7.181.0",
+      "date": "2026-12-11",
+      "notes": [
+        "Held Items: a limb holding an Item can't Grapple, Lewd or Violate unless the roll uses that Item; Attacks with it are still allowed (the Item's own action)",
+        "Which actions a held Item allows is my reading of the rule text (listed in RULES-FOR-CLARIFICATION.md)"
+      ]
+    },
     {
       "v": "0.7.180.0",
       "date": "2026-12-11",

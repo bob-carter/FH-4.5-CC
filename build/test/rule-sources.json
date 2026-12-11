@@ -41641,5 +41641,11 @@
    "b": "Base",
    "q": "Permanent unless Removed with Traits or True Shapeshifter. Given by the following Characteristics: - Dangerous Claws - Cybernetics"
   }
+ ],
+ "v181.heldLimit": [
+  {
+   "b": "Items",
+   "q": "A Limb with a Held Item will have its Actions limited to only the abilities the Item is capable of performing."
+  }
  ]
 }

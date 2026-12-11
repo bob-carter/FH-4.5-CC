@@ -16582,8 +16582,8 @@
    "where": "Held, Wearable: one Held Item per limb, dropped when the limb is bound or damaged, limited actions (holds.js, reg)"
   },
   "Items|Held|A Limb with a Held Item will have its Actions limited to only the abilities the Item is capable of p": {
-   "s": "gap",
-   "why": "A Limb with a Held Item can still make every Action (its Actions aren't limited to what the Item can do) (claim check v50)"
+   "s": "built",
+   "where": "Held Items: heldBlock (reg/shared.js) in the doCombatRoll block gate (reg/core.js); check v181.heldLimit"
   },
   "Items|Wearable|Wearable Items can be Equipped to a number of Different Body Parts depending on the Item. They can b": {
    "s": "built",

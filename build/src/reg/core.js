@@ -1137,7 +1137,7 @@ function evaHalfOf(p, k, t) {
       prev = R.lastC;
     const T = rollTargets(),
       before = new Map(T.map(t => [t, (t.incoming || []).length]));
-    const b = regFirst("block", ST);
+    const b = regFirst("block", ST) || heldBlock(ST);
     if (b) {
       const [t, why] = Array.isArray(b) ? b : ["Blocked", b];
       log("✕ " + t, why);

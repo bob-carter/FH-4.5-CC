@@ -709,3 +709,19 @@ const DAZZ_ACT = {
     commit();
   }
 };
+// ---- Held Items (Items, Secondary Item Categories): "A Limb with a Held Item will have its Actions limited to only the abilities the
+// Item is capable of performing": a Grapple, Lewd or Violate made with that limb must use the Item it holds (the roll names its id);
+// an Attack with it is the Item's own action (a Weapon, Whirlwind Dance with a Musical Instrument)
+const HELD_ACTS = ["GRA", "LEW", "VIO"];
+function heldBlock(st) {
+  const R = st.roll || {};
+  if (!HELD_ACTS.includes(R.type) || !R.part || typeof heldOn !== "function") return;
+  const H = heldOn(st, R.part);
+  if (!H.length) return;
+  const ids = new Set(Object.values(R).filter(v => typeof v === "string" || typeof v === "number"));
+  if (H.some(o => ids.has(o.id))) return;
+  return [
+    "Holding " + H.map(o => BYKEY[o.key].n).join(", "),
+    R.part + " is limited to what the Item can do: use the Item, or a free limb"
+  ];
+}
