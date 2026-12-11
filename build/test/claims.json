@@ -1145,8 +1145,8 @@
    "where": "missing parts from Characteristics (engine.js flags); their HP can be redistributed by hand"
   },
   "Base|Missing Parts|- Handicapped": {
-   "s": "gap",
-   "why": "Missing Parts: Handicapped (Missing Arm / Leg) only changes AP; the missing Arm or Leg stays a body part (claim check v46)"
+   "s": "built",
+   "where": "Missing Parts: handicapGone (reg/body-f-l.js) takes the Missing Arm(s) / Leg(s) off computeFor parts; check v175.handicapped"
   },
   "Base|Missing Parts|- Armless": {
    "s": "built",
@@ -3250,12 +3250,12 @@
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Petrified|An unfeeling smoothness to Any Body Part from Terra that transforms the body into an unmoving stone.": {
-   "s": "gap",
-   "why": "Petrified: the part isn't treated as Bound, immune to Offensive Rolls or barred from Reactionary Rolls; the Head rule and the instant Defeat aren't built (claim check v47)"
+   "s": "built",
+   "where": "Petrified: petrifySync / petrifiedIn / petrifyBlock / defeatAt (reg/shared.js, Terra: Corrupted always); checks c5.petr*"
   },
   "Base|Petrified|Which Body Part is Petrified can be chosen by the Character. The Head cannot be Petrified until All ": {
-   "s": "gap",
-   "why": "Petrified: the part isn't treated as Bound, immune to Offensive Rolls or barred from Reactionary Rolls; the Head rule and the instant Defeat aren't built (claim check v47)"
+   "s": "built",
+   "where": "Petrified: petrifySync / petrifiedIn / petrifyBlock / defeatAt (reg/shared.js, Terra: Corrupted always); checks c5.petr*"
   },
   "Base|Petrified|Automatically Removed at the End of Battle.": {
    "s": "built",
@@ -3398,8 +3398,8 @@
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
   },
   "Base|Severed|Alternatively, it can be used to Disable without removing the Body Part, resulting in the same Effec": {
-   "s": "gap",
-   "why": "Severed used to Disable a Body Part without removing it (claim check v50)"
+   "s": "built",
+   "where": "Severed leaves the part on the sheet at 0 HP (physStatusLand); check v175.severed"
   },
   "Base|Severed|Permanent unless Removed with Traits or True Shapeshifter.": {
    "s": "built",

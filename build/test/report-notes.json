@@ -1942,8 +1942,8 @@
   ],
   [
    "Missing Parts",
-   "Armless, Legless, Headless and Off With Their Head remove those parts, with no Zero HP Consequences.",
-   "Handicapped (Missing Arm / Leg) removing the part."
+   "Armless, Legless, Headless, Off With Their Head and Handicapped (the Missing Arm(s) / Leg(s); the single one is the Left) remove those parts, with no Zero HP Consequences.",
+   "The Missing Leg's Prosthetic (a Wearable Unique Item with 20 OD for the Main Body)."
   ],
   [
    "Taking Clothing",
@@ -1952,8 +1952,8 @@
   ],
   [
    "Elemental Status Effects",
-   "Mana Burn, Paralyzed, Lightheaded, Ahegao, Thirsty, Wet's Paralyzed trigger, Petrified and Mindbreak removed at the End of Battle; Frigid / Chilled halving the roll picked on the status row (two Offensive Rolls for Frigid while Wet); Mindbreak's start-of-turn Resistance Roll (80, or 50 from a Sensitivity result; −10 per failure; a success removes it); Brittle: an Attack on the Brittle Body Part inflicts its Physical Status Effect.",
-   "Dazzled's d5 rolls, Petrified parts (Bound, immune, no Reactionary Rolls; the Head rule)."
+   "Mana Burn, Paralyzed, Lightheaded, Ahegao, Thirsty, Wet's Paralyzed trigger, Petrified and Mindbreak removed at the End of Battle; Frigid / Chilled halving the roll picked on the status row (two Offensive Rolls for Frigid while Wet); Mindbreak's start-of-turn Resistance Roll (80, or 50 from a Sensitivity result; −10 per failure; a success removes it); Brittle: an Attack on the Brittle Body Part inflicts its Physical Status Effect; Petrified parts (chosen on the status row: Bound, Immune to Offensive Rolls, no Reactionary Rolls; the Head only after the rest, and it Defeats them).",
+   "Dazzled's d5 rolls."
   ],
   [
    "Vore-ior",
@@ -2002,8 +2002,8 @@
   ],
   [
    "Severed",
-   "Reducing the part to Zero HP; permanent until removed.",
-   "Disabling a Body Part without removing it."
+   "Reducing the part to Zero HP; permanent until removed; Disabling without removing it (the part stays at 0 HP).",
+   "Cybernetics inflicting Severed."
   ],
   [
    "Held Items",

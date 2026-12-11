@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.174.0",
+  "version": "0.7.175.0",
   "changelog": [
+    {
+      "v": "0.7.175.0",
+      "date": "2026-12-09",
+      "notes": [
+        "Petrified: the part it hits is Petrified, and more can be ticked on its status row. Petrified parts behave as Bound, are Immune to Offensive Rolls and can't make Reactionary Rolls. The Head can only be Petrified once every other part is, and a Petrified Head Defeats the character",
+        "Handicapped: the Missing Arm(s) or Leg(s) are now taken off the body (a single missing limb is the Left one)",
+        "Severed leaves the part on the sheet at 0 HP (checked)"
+      ]
+    },
     {
       "v": "0.7.174.0",
       "date": "2026-12-09",

@@ -957,17 +957,19 @@ function compute(st) {
   const addPart = (n, hp, pen, sen, src) => {
     if (!parts.find(p => p.n === n)) parts.push({ n, def: hp, pen, sen, src });
   };
+  // Handicapped: the Missing Arm(s) / Leg(s) are not on the body (handicapGone: the single one is the Left)
+  const hGone = typeof handicapGone === "function" ? handicapGone(st, owned) : [];
   if (F.onlyHead) addPart("Head", 20, -40);
   else {
     if (!F.noHead) addPart("Head", 20, -40);
     addPart("Main Body", 100, 0);
     if (!F.noArms) {
-      addPart("Left Arm", 20, -5);
-      addPart("Right Arm", 20, -5);
+      if (!hGone.includes("Left Arm")) addPart("Left Arm", 20, -5);
+      if (!hGone.includes("Right Arm")) addPart("Right Arm", 20, -5);
     }
     if (!F.noLegs) {
-      addPart("Left Leg", 20, -10);
-      addPart("Right Leg", 20, -10);
+      if (!hGone.includes("Left Leg")) addPart("Left Leg", 20, -10);
+      if (!hGone.includes("Right Leg")) addPart("Right Leg", 20, -10);
     }
   }
   for (const [o, e] of owned) {

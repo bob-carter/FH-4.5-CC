@@ -338,6 +338,12 @@ REG("Gut Smasher", {
 // Handicapped (tiers: Missing Arm, Missing Arms, Missing Leg, Missing Legs): no arms → no Offensive Rolls or Spells; a
 // missing leg doubles the AP for moving while Grounded and halves rolls made with a Leg; both legs disable them
 const grounded = st => elevOf(st) === "Grounded";
+// the limbs a Handicapped character is missing (tier: 0 one Arm, 1 both Arms, 2 one Leg, 3 both Legs; the single one is the Left)
+function handicapGone(st, owned) {
+  const h = (owned || []).find(([o, e]) => e && e.n === "Handicapped" && o.on !== false);
+  if (!h) return [];
+  return [["Left Arm"], ["Left Arm", "Right Arm"], ["Left Leg"], ["Left Leg", "Right Leg"]][h[0].tier | 0] || [];
+}
 REG("Handicapped", {
   order: 30,
   // missing both Arms: no holding or equipping Items

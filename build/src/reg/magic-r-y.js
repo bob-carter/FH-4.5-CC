@@ -1209,6 +1209,13 @@ REG("Teleportation", {
   }
 });
 REG("Terra: Corrupted", {
+  order: 30,
+  // Petrified, its Elemental Status Effect, on anyone: the Petrified Body Parts behave as Bound; a Petrified Head Defeats them
+  always: {
+    sync: st => petrifySync(st),
+    defeatAt: st => (petrifiedAt(st, "Head") ? "yes" : undefined),
+    block: st => petrifyBlock(st)
+  },
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
   // one extra Sensitivity Penalty Effect: the chart result for damage potential ÷ 2, no Sensitivity Roll and no PP
   imbue: {

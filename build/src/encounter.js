@@ -910,6 +910,7 @@ function elemStatus(p) {
       const st1 = ST.status.find(x => x.name === s.n);
       if (st1) st1.str = str;
       if (st1 && s.n === "Brittle" && at && st1.part == null) st1.part = at; // Brittle: the Body Part it hit
+      if (st1 && s.n === "Petrified" && at) petrifyAdd(ST, st1, at); // Petrified: the Body Part it hit (more picked on the status row)
     }
     out +=
       " · " +
@@ -1614,6 +1615,7 @@ function sendIncoming(info) {
     if (isSpellRoll() && typeof spellMagnetHit === "function") spellMagnetHit(t, spellTierNow());
     bcSend(P, t);
     autoSugIn(t, P);
+    petrifiedIn(t, P);
     if (P.immuneLofty || P.blockedBy) {
       immune.push(tabName(t) + (P.blockedBy ? " (" + P.blockedBy + ")" : ""));
       return;

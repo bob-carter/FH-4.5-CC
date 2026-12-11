@@ -41525,5 +41525,55 @@
    "b": "Magic",
    "q": "Incapable of inflicting Any Pure Elemental Status Effects when Imbued, but can inflict a Guaranteed Corrupted Elemental Status Effect on Opponents unless they are Immune."
   }
+ ],
+ "c5.petrBound": [
+  {
+   "b": "Base",
+   "q": "Petrified Body Parts will behave as if they were Bound"
+  }
+ ],
+ "c5.petrImmune": [
+  {
+   "b": "Base",
+   "q": "Petrified Body Parts will behave as if they were Bound and are Immune to All Offensive Rolls."
+  }
+ ],
+ "c5.petrHead": [
+  {
+   "b": "Base",
+   "q": "The Head cannot be Petrified until All Other Body Parts are. Petrifying the Head of an Opponent will instantly Defeat them."
+  }
+ ],
+ "c5.petrPick": [
+  {
+   "b": "Base",
+   "q": "Which Body Part is Petrified can be chosen by the Character. The Head cannot be Petrified until All Other Body Parts are."
+  }
+ ],
+ "v175.severed": [
+  {
+   "b": "Base",
+   "q": "This will Reduce their HP to Zero regardless of how much HP they have. Alternatively, it can be used to Disable without removing the Body Part, resulting in the same Effect as if it was sliced off."
+  }
+ ],
+ "v175.handicapped": [
+  {
+   "b": "Body",
+   "q": "Whether it be due to an accident or the circumstances of their birth, the Character is missing One or Multiple Limbs."
+  },
+  {
+   "b": "Body",
+   "q": "Having a Missing Limb does not affect their Total HP."
+  },
+  {
+   "b": "Base",
+   "q": "Making a Character missing their Head, Arms, Legs, and even their Main Body can only be given if the following Characteristics are chosen: - Handicapped"
+  }
+ ],
+ "c5.petrReact": [
+  {
+   "b": "Base",
+   "q": "Being stone, Petrified Body Parts are incapable of performing Reactionary Rolls."
+  }
  ]
 }

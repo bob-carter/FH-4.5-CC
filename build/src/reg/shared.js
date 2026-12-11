@@ -513,6 +513,7 @@ function statusPickMods(st, s) {
   return P.length ? Object.fromEntries(P.map(k => [k + "/", 2])) : null;
 }
 function statusPickHTML(st, s, i) {
+  if (s.name === "Petrified") return petrifyPickHTML(st, s, i);
   const L = STATUS_PICK[s.name];
   if (!L) return "";
   const opts = [["", "— pick a roll —"]].concat(L.map(k => [k, RNAME[k] || k]));
@@ -578,4 +579,75 @@ function brittlePick(st, p) {
       : /Tail|Tentacle|Tongue|Hair Tendril/.test(part)
         ? "Severed"
         : "Bleed";
+}
+
+// ---- Petrified (C5): the Petrified Body Parts (s.pp: {part: true}; chosen by the Character, the part hit first) behave as if they
+// were Bound and are Immune to All Offensive Rolls. The Head cannot be Petrified until All Other Body Parts are; a Petrified Head
+// Defeats them. Removed at the End of Battle (the status).
+const petrRec = st => (st.status || []).find(s => s.name === "Petrified");
+function petrParts(st) {
+  const s = petrRec(st);
+  return s ? Object.keys(s.pp || {}).filter(k => s.pp[k]) : [];
+}
+const petrifiedAt = (st, part) => !!part && petrParts(st).includes(part);
+function petrHeadOK(st, s) {
+  const P = computeFor(st)
+    .parts.map(p => p.n)
+    .filter(n => n !== "Head");
+  return P.every(n => (s.pp || {})[n]);
+}
+// a zone's clothing part (Chest, Genitalia …) is the Main Body
+const petrPart = (st, part) => (computeFor(st).parts.some(p => p.n === part) ? part : "Main Body");
+function petrifyAdd(st, s, part) {
+  part = petrPart(st, part);
+  if (part === "Head" && !petrHeadOK(st, s)) return;
+  (s.pp = s.pp || {})[part] = true;
+}
+function petrifySync(st) {
+  const s = petrRec(st);
+  if (s && s.pp && s.pp.Head && !petrHeadOK(st, s)) delete s.pp.Head;
+  const P = petrParts(st);
+  st.bound = st.bound || {};
+  st.boundBy = st.boundBy || {};
+  P.forEach(p => {
+    if (!st.bound[p]) {
+      st.bound[p] = true;
+      st.boundBy[p] = { by: null, name: "Petrified", petr: 1 };
+    }
+  });
+  for (const p in st.boundBy)
+    if (st.boundBy[p] && st.boundBy[p].petr && !P.includes(p)) {
+      st.bound[p] = false;
+      delete st.boundBy[p];
+    }
+}
+// an Offensive Roll (or Combat Spell) aimed at a Petrified Body Part: Immune
+function petrifiedIn(t, P) {
+  if (!t || !P || P.blockedBy || !(OFFR.includes(P.type) || P.type === "SPELL")) return;
+  const part = P.part || (P.zone && ZONE_PART[P.zone]);
+  const pp = part && petrPart(t, part);
+  if (pp && petrifiedAt(t, pp)) P.blockedBy = "Petrified " + pp + ": Immune to Offensive Rolls";
+}
+function petrifyPickHTML(st, s, i) {
+  const head = petrHeadOK(st, s);
+  return (
+    `<div class="small">Petrified: ` +
+    computeFor(st)
+      .parts.map(p =>
+        p.n === "Head" && !head && !(s.pp || {}).Head
+          ? `<label class="inline muted" title="The Head cannot be Petrified until All Other Body Parts are"><input type="checkbox" disabled>Head</label>`
+          : chk(`status.${i}.pp.${p.n}`, (s.pp || {})[p.n], p.n)
+      )
+      .join(" ") +
+    `</div>`
+  );
+}
+// Being stone, Petrified Body Parts are incapable of performing Reactionary Rolls: one made with a Petrified part (the Main Body
+// when the roll names no part)
+const PETR_REACT = ["EVA", "ESC", "STR", "RES", "BAR"];
+function petrifyBlock(st) {
+  const r = st.roll || {};
+  if (!PETR_REACT.includes(r.type) || !petrParts(st).length) return;
+  const part = r.part ? petrPart(st, r.part) : "Main Body";
+  if (petrifiedAt(st, part)) return ["Petrified " + part, "No Reactionary Rolls with a Petrified Body Part"];
 }
