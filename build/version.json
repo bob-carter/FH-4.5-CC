@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.175.0",
+  "version": "0.7.176.0",
   "changelog": [
+    {
+      "v": "0.7.176.0",
+      "date": "2026-12-11",
+      "notes": [
+        "Dazzled: a d5 picks the one Offensive Roll they can make (1 Attack, 2 Lewd, 3 Curse, 4 Grapple, 5 Violate); the others are blocked until it is made. If it can't be used, Waste the AP on the status row (1 AP, and the next Offensive Roll rolls again)",
+        "Dazzled: each incoming roll gets a d5 for the only Reactionary Roll they may use (1 Evasion, 2 Barrier, 3 Escape, 4 Struggle, 5 Resistance); if that one isn't possible, the roll lands"
+      ]
+    },
     {
       "v": "0.7.175.0",
       "date": "2026-12-09",

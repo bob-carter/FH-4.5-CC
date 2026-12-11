@@ -3218,8 +3218,8 @@
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Dazzled|A blinding ray to the Head from Sacratus that bewilders those who are struck. This will force the Op": {
-   "s": "gap",
-   "why": "Dazzled: the two d5 rolls picking the Offensive and Reactionary Roll aren't built (claim check v47)"
+   "s": "built",
+   "where": "Dazzled: dazzBlock / dazzAfter / dazzChain on Sacratus always hooks, dazzPickHTML + ACT.dazzWaste (reg/shared.js); checks c5.dazz*"
   },
   "Base|5. Resistance|Lasts 2 Turns.": {
    "s": "built",

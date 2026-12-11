@@ -431,6 +431,10 @@ REG("Sacratus", {
   },
   // imbued hits on a Fallen Magical Girl, Undead or Demonic deal double damage (×3 for a Sacratus user with Holy)
   always: {
+    // Dazzled, its Elemental Status Effect, on anyone: a d5 picks the Offensive Roll they use and the Reactionary Roll they get
+    block: st => dazzBlock(st),
+    afterRoll: (st, c) => dazzAfter(st, c),
+    chain: (st, L, p) => dazzChain(st, L, p),
     damaged(st, r, p) {
       // Elemental Immunity (Sacratus) cancels the Weakness (user ruling 2026-12-01)
       if ((p.imbue || []).includes("Sacratus") && unholy(st) && !elemPicked(st, "Elemental Immunity", "Sacratus")) {

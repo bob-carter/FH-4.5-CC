@@ -514,6 +514,7 @@ function statusPickMods(st, s) {
 }
 function statusPickHTML(st, s, i) {
   if (s.name === "Petrified") return petrifyPickHTML(st, s, i);
+  if (s.name === "Dazzled") return dazzPickHTML(st, s, i);
   const L = STATUS_PICK[s.name];
   if (!L) return "";
   const opts = [["", "— pick a roll —"]].concat(L.map(k => [k, RNAME[k] || k]));
@@ -651,3 +652,60 @@ function petrifyBlock(st) {
   const part = r.part ? petrPart(st, r.part) : "Main Body";
   if (petrifiedAt(st, part)) return ["Petrified " + part, "No Reactionary Rolls with a Petrified Body Part"];
 }
+// ---- Dazzled (C5): Roll Two 5 Sided Dice to Determine which Offensive and Reactionary Rolls they will use. An Offensive Roll that
+// can't be used in the current situation wastes their AP; a Reactionary Roll that isn't possible Automatically Fails.
+// The Offensive d5 is kept on the status (s.off) until that roll is made or the AP is wasted; the Reactionary d5 is rolled for each
+// incoming roll (p.dazzR).
+const DAZ_OFF = ["ATT", "LEW", "CUR", "GRA", "VIO"],
+  DAZ_REACT = ["EVA", "BAR", "ESC", "STR", "RES"];
+const dazzRec = st => (st && st.status ? st.status.find(s => s.name === "Dazzled") : null);
+function dazzBlock(st) {
+  const s = dazzRec(st),
+    t = (st.roll || {}).type;
+  if (!s || !OFFR.includes(t)) return;
+  if (!s.off) {
+    s.off = rnd(5);
+    log("Dazzled: d5 = " + s.off, RNAME[DAZ_OFF[s.off - 1]] + " is the Offensive Roll they use");
+  }
+  const k = DAZ_OFF[s.off - 1];
+  if (t !== k)
+    return [
+      "Dazzled",
+      "The d5 picked " +
+        RNAME[k] +
+        ": only that Offensive Roll can be made (if it can't be used now, Waste the AP on the status row)"
+    ];
+}
+function dazzAfter(st, c) {
+  const s = dazzRec(st);
+  if (s && s.off && OFFR.includes((c && c.key) || (st.roll || {}).type)) delete s.off;
+}
+function dazzChain(st, L, p) {
+  if (!dazzRec(st) || !p || !L) return L;
+  if (p.dazzR == null) {
+    p.dazzR = rnd(5);
+    p.label = (p.label || "") + " (Dazzled d5 = " + p.dazzR + ": " + RNAME[DAZ_REACT[p.dazzR - 1]] + " only)";
+  }
+  const k = DAZ_REACT[p.dazzR - 1];
+  return L.map(g => [].concat(g).filter(x => x === k)).filter(a => a.length);
+}
+function dazzPickHTML(st, s, i) {
+  const k = s.off && DAZ_OFF[s.off - 1];
+  return (
+    `<div class="small">Offensive Roll (d5): ` +
+    (k
+      ? `${s.off} · <b>${esc(RNAME[k])}</b> <button class="sm" data-a="dazzWaste" title="It can't be used now: 1 AP is wasted and the next Offensive Roll rolls the d5 again">Waste the AP</button>`
+      : `<span class="muted">rolled at their next Offensive Roll</span>`) +
+    ` · Reactionary Roll: a d5 for each incoming roll (none possible = an automatic fail)</div>`
+  );
+}
+const DAZZ_ACT = {
+  dazzWaste() {
+    const s = dazzRec(ST);
+    if (!s || !s.off) return;
+    ST.cur.ap = Math.max(0, (ST.cur.ap | 0) - 1);
+    log("Dazzled", RNAME[DAZ_OFF[s.off - 1]] + " can't be used: 1 AP wasted");
+    delete s.off;
+    commit();
+  }
+};

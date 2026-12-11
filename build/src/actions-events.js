@@ -2195,7 +2195,7 @@ Object.assign(PROMPT_FN, REACT_FN, {
 
 Object.assign(ACT, EX_ACT, FILE_ACT, CARD_ACT, COMP_ACT, SYNC_ACT, OFFLIM_ACT);
 
-Object.assign(ACT, POS_ACT, FORM_ACT, ELEV_ACT);
+Object.assign(ACT, POS_ACT, FORM_ACT, ELEV_ACT, DAZZ_ACT);
 
 Object.assign(ACT, LAYOUT_ACT);
 

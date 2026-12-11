@@ -41575,5 +41575,23 @@
    "b": "Base",
    "q": "Being stone, Petrified Body Parts are incapable of performing Reactionary Rolls."
   }
+ ],
+ "c5.dazzOff": [
+  {
+   "b": "Base",
+   "q": "This will force the Opponent to Roll Two 5 Sided Dice to Determine which Offensive and Reactionary Rolls they will use."
+  }
+ ],
+ "c5.dazzReact": [
+  {
+   "b": "Base",
+   "q": "This will force the Opponent to Roll Two 5 Sided Dice to Determine which Offensive and Reactionary Rolls they will use."
+  }
+ ],
+ "c5.dazzWaste": [
+  {
+   "b": "Base",
+   "q": "If an Offensive Roll cannot be used in the current situation, the Opponent will waste their AP."
+  }
  ]
 }

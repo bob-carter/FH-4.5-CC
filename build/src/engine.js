@@ -302,7 +302,11 @@ const STATUS = {
     tier: -1
   },
   "Wet": { t: "Pure Elemental", turns: 3, d: "Enables Paralyzed on Main Body; Frigid can pick two rolls." },
-  "Dazzled": { t: "Pure Elemental", turns: 2, d: "Roll two d5 to pick Offensive and Reactionary roll used." },
+  "Dazzled": {
+    t: "Pure Elemental",
+    turns: 2,
+    d: "A d5 picks the Offensive Roll used (wasted AP if it can't be used) and the Reactionary Roll (an automatic fail if it isn't possible)."
+  },
   "Flushed": { t: "Corrupted Elemental", turns: 1, d: "All Pleasure doubled.", m: { "PP*": 2 } },
   "Ahegao": { t: "Corrupted Elemental", turns: 1, d: "Cannot make Resistance Rolls.", dis: ["RES"] },
   "Chilled": { t: "Corrupted Elemental", turns: 3, d: "Halve one Reactionary roll of choice per affected body part." },
