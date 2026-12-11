@@ -841,6 +841,15 @@ function cySever(st, o, part) {
 }
 REG("Cybernetics", {
   order: 30,
+  orders: { send: 5 },
+  // Metal Aliment, Spell side: "Up Chance for Elemental Status Effects by 20%": a Spell made with that Tail lands its Elemental Status
+  // Effects in the top 40% of the roll instead of the top 20% (p.esTop, read by elemStatus)
+  send(st, o, P, t, info) {
+    if (P.type !== "SPELL" || P.top || !info || !info.rawDice) return;
+    if (cySever(st, o, (st.roll && st.roll.part) || "") !== "Metal Aliment") return;
+    const d = info.rawDice;
+    if ((info.rawRoll | 0) >= d - fl(d * 0.4) + 1) P.esTop = "Metal Aliment";
+  },
   physStatus(st, o, L, key) {
     if (key !== "ATT" && key !== "GRA") return;
     const m = cySever(st, o, (st.roll && st.roll.part) || "");

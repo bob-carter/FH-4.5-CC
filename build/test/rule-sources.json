@@ -41741,5 +41741,14 @@
    "r": "A Wearable Item that is Held (Right To Bear Legs, Mouthful) gives no Wearable effects: held only",
    "d": "2026-12-11"
   }
+ ],
+ "v189.metalSpell": [
+  {
+   "b": "Body",
+   "q": "Metal Aliment | Physical | Can inflict Severed. Spell | Up Chance for Elemental Status Effects by 20%. | 1 Per Tail"
+  },
+  {
+   "a": "Up Chance by 20% widens the top 20% window for Elemental Status Effects to the top 40% of the roll, for Spells made with the Tail"
+  }
  ]
 }

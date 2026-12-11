@@ -24183,8 +24183,8 @@
    "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
   },
   "Body|Prehensile Tail|Metal Aliment | Physical | Can inflict Severed. Spell | Up Chance for Elemental Status Effects by 20": {
-   "s": "gap",
-   "why": "Metal Aliment: the Physical Severed is built (cySever); the Spell side (+20% chance for Elemental Status Effects) is not (v0.7.180.0)"
+   "s": "built",
+   "where": "Cybernetics: Metal Aliment: Physical Severed (cySever, physStatus) and the Spell side (send: p.esTop, the top 40% for Elemental Status Effects; elemStatus in encounter.js); checks v180.cySever, v189.metalSpell"
   },
   "Body|Multi-Tailed|Hydra | Binding a Cybernetic Tail will only Disable that Specific Tail. | 1": {
    "s": "gap",

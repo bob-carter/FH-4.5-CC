@@ -2958,6 +2958,12 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("pbAir.armory","Enhanced Armory: Does not apply to Items made with Armory Creation and White Armory (a materialized or milk-made Item can't be Enhanced)",()=>{
       const [A]=pair(); const w=h.give(A,ITa("Weapon User"),{eq:true}); const a=enhanceable(w); w.vanish=1; const v=enhanceable(w); delete w.vanish; w.milkMade=1; return [[true,false,false],[a,v,enhanceable(w)]]; });
   }
+  // ---- partial build-out 45: Metal Aliment's Spell side (v0.7.189.0)
+  { rule("v189.metalSpell","Cybernetics: Metal Aliment (Prehensile Tail Mod): Spell | Up Chance for Elemental Status Effects by 20% (a Spell made with that Tail: the top 40% of the roll)",()=>{ const [A,X]=pair(); const o=h.give(A,"Cybernetics"); h.go(A); const cy=advOf(o,BYKEY[o.key]).cy=advOf(o,BYKEY[o.key]).cy||{}; A.roll=Object.assign(A.roll||{},{part:"Tail"});
+    const send=(raw,type)=>{ const P={type:type||"SPELL",top:raw>=81}; regSendFire(A,X,P,{rawDice:100,rawRoll:raw},"@0-5.025"); return P.esTop||""; };
+    const n0=send(70); cy["Tail|Tail|Metal Aliment"]=1; const n1=send(70), n2=send(55), n3=send(70,"ATT"), n4=send(61); A.roll.part="Left Arm"; const n5=send(70);
+    return [["","Metal Aliment","","","Metal Aliment",""],[n0,n1,n2,n3,n4,n5]]; });
+  }
   // ---- partial build-out 44: Held Wearables (v0.7.188.0)
   { rule("v188.holdWear","Wearable Items: All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable; Right To Bear Legs: Even Wearable Items can be Held (a Leg among the limbs)",()=>{ const IT=n=>E.find(e=>e.n===n&&e.b==="Item"); const PH=n=>E.find(e=>e.n===n&&e.b==="Physical");
     const [A]=pair(); const o=h.give(A,IT("O.R.A.L. (Oxygen Recycler Artificial Lung)"),{eq:false}); h.go(A); commit(); const c0=canHoldWear(A,o);

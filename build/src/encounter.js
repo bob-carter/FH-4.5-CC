@@ -872,7 +872,7 @@ function elemStatus(p) {
       }
     }
     const sure = lb || !!p.statusSure || (REG_N && !!regFirst("elemSure", ST, n.split(":")[0].trim()));
-    if (!p.top && !p.str50 && !sure) return;
+    if (!p.top && !p.esTop && !p.str50 && !sure) return; // esTop: a widened window (Metal Aliment: the top 40%)
     const str = p.str50 ? 50 : p.total | 0;
     if (!(
       s.at === "any" ||
@@ -916,7 +916,13 @@ function elemStatus(p) {
       " · " +
       s.n +
       " inflicted (" +
-      (sure ? "guaranteed" : p.str50 ? "guaranteed, Strength 50" : "top 20%") +
+      (sure
+        ? "guaranteed"
+        : p.str50
+          ? "guaranteed, Strength 50"
+          : !p.top && p.esTop
+            ? "top 40%, " + p.esTop
+            : "top 20%") +
       (r ? "; Resistance " + r.total + " < " + str : "") +
       ")";
   });

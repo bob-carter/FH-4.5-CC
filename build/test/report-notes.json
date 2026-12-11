@@ -1707,8 +1707,8 @@
   ],
   [
    "Cybernetics",
-   "Mods and their limits, part-only Mods, the Resistance / MR penalty, Overclock and Soul Lifter, the Multi Mods; halved damage; no restoring by Resting, Consumables, Concoctions, Regeneration, Life Drain or Life Devour; Mana repair; Integrated Items can't be Dropped or Taken; Power Off / BSOD / Pulse disable Mod Effects; Inflicting Severed (Metal Aliment on a Tail, Razor Edge on the Fangs).",
-   "Removing a Cybernetic part by True / False Shapeshifter or Baleful Transformation; True Shapeshifter and Vitakinesis still heal them; Integrated Items: the 1 AP toggle, one per part and no Held Items, restoring their HP / ID, Enhanced / Malice Traits and Tsukumogami toggles; Metal Aliment's Spell side (+20% chance for Elemental Status Effects)."
+   "Mods and their limits, part-only Mods, the Resistance / MR penalty, Overclock and Soul Lifter, the Multi Mods; halved damage; no restoring by Resting, Consumables, Concoctions, Regeneration, Life Drain or Life Devour; Mana repair; Integrated Items can't be Dropped or Taken; Power Off / BSOD / Pulse disable Mod Effects; Inflicting Severed (Metal Aliment on a Tail, Razor Edge on the Fangs); Metal Aliment's Spell side (Elemental Status Effects in the top 40%).",
+   "Removing a Cybernetic part by True / False Shapeshifter or Baleful Transformation; True Shapeshifter and Vitakinesis still heal them; Integrated Items: the 1 AP toggle, one per part and no Held Items, restoring their HP / ID, Enhanced / Malice Traits and Tsukumogami toggles."
   ],
   [
    "Refined Automatonic Pacification Equipment (R.A.P.E)",
@@ -1912,8 +1912,8 @@
   ],
   [
    "Wearable Items",
-   "Their effects while worn.",
-   "Holding a Wearable in a limb without wearing it; Body Adornments and Over Adornments as Wearable Types, and the targeting order over all Five Types."
+   "Their effects while worn; Holding a Wearable in a limb without wearing it (no effects while Held).",
+   "Body Adornments and Over Adornments as Wearable Types, and the targeting order over all Five Types."
   ],
   [
    "Missing Parts",
