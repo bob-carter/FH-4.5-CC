@@ -295,6 +295,11 @@ const OVR=(()=>{ const O=require("./test/overrides.js"); const R=O.check(O.appFi
 const STATE=(()=>{ const R=require("./test/state.js").check(); if(!R.skipped&&(R.undeclared.length||R.badLife.length)){ console.error("✕ Build stopped: state schema (build/test/state-cur.json):"+(R.undeclared.length?"\n  cur fields the code uses that aren't declared (add each with its lifetime: saved / battle / turn / rest / scratch): "+R.undeclared.join(", "):"")+(R.badLife.length?"\n  unknown lifetime: "+R.badLife.join(", "):"")); process.exit(1); } return R; })();
 // name guard: every entry name the code or data looks up must be a real entry (build/test/names.js)
 const NAMES=(()=>{ const N=require("./test/names.js").check(DATA); if(N.open.length){ console.error("✕ Build stopped: "+N.open.length+" lookups name something that isn't an entry (they never match). Fix the name, or review it in build/test/names-skips.json:\n"+N.open.map(h=>"  "+h.file+(h.line?":"+h.line:"")+"  "+JSON.stringify(h.name)+"  ("+h.how+")").join("\n")); process.exit(1); } return N; })();
+// architecture guard: every source file and build script is named in ARCHITECTURE.md (so the map can't silently go stale)
+{ const A=fs.readFileSync(path.join(ROOT,"..","ARCHITECTURE.md"),"utf8"); const ls=d=>fs.readdirSync(path.join(SRC,d)).filter(f=>/\.(js|html|css)$/.test(f));
+  const want=[...ls("."),...ls("reg"),...ls("data"),...fs.readdirSync(ROOT).filter(f=>/\.js$/.test(f)),...fs.readdirSync(path.join(ROOT,"tools")).filter(f=>/\.js$/.test(f))];
+  const miss=[...new Set(want)].filter(f=>!A.includes("`"+f+"`")&&!A.includes("/"+f+"`"));
+  if(miss.length){ console.error("✕ Build stopped: files not named in ARCHITECTURE.md (add a line for each, in backticks): "+miss.join(", ")); process.exit(1); } }
 fs.writeFileSync(OUT,html);
 // numbered backup of every version: "old versions/<name> v<version>.html" (a rebuild of the same version replaces its copy)
 const OLD=path.join(ROOT,"..","old versions"); fs.mkdirSync(OLD,{recursive:true});
