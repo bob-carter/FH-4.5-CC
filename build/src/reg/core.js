@@ -994,7 +994,10 @@ function bcEjac(st, forced) {
 function magicImmune(st, spell, attack) {
   if (!st) return "";
   if (st !== ST && typeof succNear === "function" && succNear(st)) return "S.U.C.C: drawn into the device";
-  const nm = regRule(st, "magicNull"),
+  // Magic Null improved by Refined Gold: they can allow Spells to affect them (the Magic Null record's o.mnLet)
+  const mnLet =
+    typeof refinedHas === "function" && refinedHas(st, "Magic Null") && !!(recOf(st, "Magic Null") || {}).mnLet;
+  const nm = regRule(st, "magicNull") && !mnLet,
     fx = fxFlag(st, "immuneMagic");
   if (!nm && !fx) return "";
   const R = spell && REGS[spell];

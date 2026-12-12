@@ -319,6 +319,11 @@ REG("Item Proficiency", {
 REG("Magic Null", {
   order: 30,
   rules: { magicNull: 1, noCombatSpells: 1 },
+  // Refined Gold (Improved): "Can allow Spells to affect them if they wish" (o.mnLet; magicImmune lets Spells through)
+  entryUI(st, o, list, i) {
+    if (typeof refinedHas !== "function" || !refinedHas(st, "Magic Null")) return "";
+    return `<label class="inline small" style="margin-top:4px" title="Refined Gold: Can allow Spells to affect them if they wish (their own Magic Traits and Combat Spells stay Disabled)"><input type="checkbox" data-bind="${list}.${i}.mnLet" ${o.mnLet ? "checked" : ""}>Let Spells affect them (Refined Gold)</label>`;
+  },
   send(st, o, P) {
     P.noBar = 1;
   }

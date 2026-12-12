@@ -41752,6 +41752,12 @@
    "d": "2026-12-11"
   }
  ],
+ "v194.mnLet": [
+  {
+   "b": "Curses",
+   "q": "Magic Null | Can allow Spells to affect them if they wish."
+  }
+ ],
  "v190.tailEva": [
   {
    "b": "Body",

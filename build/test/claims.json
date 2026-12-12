@@ -43111,8 +43111,8 @@
    "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Magic Null | Can allow Spells to affect them if they wish.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Magic Null isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Magic Null: Refined Gold toggle (o.mnLet, entryUI); magicImmune lets Spells through; check v194.mnLet"
   },
   "Curses|Idios Kosmos|Mundane | All EPD is Doubled.": {
    "s": "built",
