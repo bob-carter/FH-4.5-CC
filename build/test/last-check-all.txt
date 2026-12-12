@@ -1,9 +1,7 @@
-Full check: current v0.7.191.0 against HEAD (3968f21)
+Full check: current v0.7.192.0 against HEAD (0ba8850)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 2 differences (476 entries)
-  ABIL Border Crossing: differs
-  IMBUE Glacialis: Pure: differs
+Tables: identical (476 entries)
 Rules: 2522 / 2522 pass
 Files: 71 / 71 pass
-FAILED in 277 s
+PASSED in 267 s

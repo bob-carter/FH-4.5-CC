@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.191.0",
+  "version": "0.7.192.0",
   "changelog": [
+    {
+      "v": "0.7.192.0",
+      "date": "2026-12-12",
+      "notes": [
+        "Earthquake: a Magnificent Earthquake now deals 640 (not 740) to Subsurface Characters (user ruling: the rulebook's 740 is a typo)"
+      ]
+    },
     {
       "v": "0.7.191.0",
       "date": "2026-12-11",

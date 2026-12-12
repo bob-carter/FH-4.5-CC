@@ -928,8 +928,9 @@ REG("Dribble", {
   }
 });
 // Earthquake: Knock Down to All Grounded Characters (a Struggle Roll against the tier's Roll Strength); Subsurfaced Characters take
-// Direct Physical Damage to All Body Parts and Equipped Items by the tier instead (the Doc of 2026-12-11: Magnificent 740 as written)
-const QUAKE_SUB = { Minor: 40, Moderate: 80, Major: 160, Monumental: 320, Magnificent: 740 };
+// Direct Physical Damage to All Body Parts and Equipped Items by the tier instead (the Doc of 2026-12-11; Magnificent 640, user ruling
+// 2026-12-12: the Doc's 740 is a typo, every tier doubles)
+const QUAKE_SUB = { Minor: 40, Moderate: 80, Major: 160, Monumental: 320, Magnificent: 640 };
 function quakeSub(x, d, A) {
   const c = computeFor(x);
   c.parts.forEach(p => {

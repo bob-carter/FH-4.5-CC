@@ -46447,8 +46447,8 @@
    "where": "Earthquake: Subsurfaced Characters take Direct Physical Damage to All Body Parts and Equipped Items by tier (QUAKE_SUB, quakeSub; reg/magic-a-e.js); check el191.quake"
   },
   "Magic|Earthquake|Magnificent | 740": {
-   "s": "built",
-   "where": "Earthquake: Subsurfaced Characters take Direct Physical Damage to All Body Parts and Equipped Items by tier (QUAKE_SUB, quakeSub; reg/magic-a-e.js); check el191.quake"
+   "s": "ruling",
+   "why": "User ruling 2026-12-12: Magnificent is 640, not 740 (a typo; every tier doubles); QUAKE_SUB, check el191.quake"
   },
   "Items|Impurity Protection|Trap Grounded or Floating Characters with a Corruption of Sinful or Higher in a magical circle compo": {
    "s": "text",

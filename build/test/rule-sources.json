@@ -41778,6 +41778,10 @@
   {
    "b": "Magic",
    "q": "Subsurfaced Characters can be affected by Earthquake and will be inflicted with Direct Physical Damage to All Body Parts and Equipped Items. The Amount of Damage is Determined by the Spell Tier. | Direct Physical Damage Minor | 40 Moderate | 80 Major | 160 Monumental | 320 Magnificent | 740"
+  },
+  {
+   "r": "Earthquake against Subsurface: Magnificent deals 640, not the Doc's 740 (a typo: every tier doubles)",
+   "d": "2026-12-12"
   }
  ],
  "el191.incorporeal": [
