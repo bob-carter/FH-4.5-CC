@@ -1337,7 +1337,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 4273,
+   "line": 4277,
    "text": "Polymorphism",
    "n": 1,
    "next": [
@@ -1350,7 +1350,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 4559,
+   "line": 4563,
    "text": "Lactokinesis",
    "n": 2,
    "next": [
@@ -1588,7 +1588,7 @@
    "kind": "unread",
    "line": 22,
    "text": "General Item Mechanics",
-   "n": 42,
+   "n": 43,
    "next": [
     "Items need to be Equipped in order for them to be used. Equipping and Unequipping can be done for 1 ",
     "Give",
@@ -1599,7 +1599,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 107,
+   "line": 109,
    "text": "Item Durability (ID) & Repair",
    "n": 14,
    "next": [
@@ -1612,7 +1612,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 132,
+   "line": 134,
    "text": "Item Weight & WC",
    "n": 13,
    "next": [
@@ -1625,7 +1625,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 159,
+   "line": 161,
    "text": "Player Character Creation Item Limit",
    "n": 39,
    "next": [
@@ -1638,7 +1638,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 230,
+   "line": 232,
    "text": "Warfare",
    "n": 4,
    "next": [
@@ -1651,7 +1651,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 343,
+   "line": 345,
    "text": "Expendable",
    "n": 7,
    "next": [
@@ -1664,7 +1664,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 662,
+   "line": 664,
    "text": "Apparel",
    "n": 71,
    "next": [
@@ -1677,7 +1677,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 801,
+   "line": 803,
    "text": "Feminine",
    "n": 1,
    "next": [
@@ -1690,7 +1690,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 945,
+   "line": 947,
    "text": "Masculine",
    "n": 1,
    "next": [
@@ -1703,7 +1703,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 1351,
+   "line": 1353,
    "text": "Outerwear",
    "n": 9,
    "next": [
@@ -1716,7 +1716,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 2795,
+   "line": 2797,
    "text": "Overwear",
    "n": 7,
    "next": [
@@ -1729,7 +1729,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 3690,
+   "line": 3692,
    "text": "Armor Piece",
    "n": 65,
    "next": [
@@ -1742,7 +1742,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 4202,
+   "line": 4204,
    "text": "Utility",
    "n": 24,
    "next": [
@@ -1755,7 +1755,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 4331,
+   "line": 4333,
    "text": "Cheer Gear",
    "n": 3,
    "next": [
@@ -1768,7 +1768,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 4362,
+   "line": 4364,
    "text": "Rad Wheels",
    "n": 2,
    "next": [
@@ -1781,7 +1781,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 4553,
+   "line": 4555,
    "text": "Handyman’s Friend",
    "n": 2,
    "next": [
@@ -1794,7 +1794,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 4615,
+   "line": 4617,
    "text": "Supernatural",
    "n": 13,
    "next": [
@@ -1807,7 +1807,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 5064,
+   "line": 5066,
    "text": "The 72 Ars Goetia Demons",
    "n": 13,
    "next": [
@@ -1820,7 +1820,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6223,
+   "line": 6225,
    "text": "High Tech",
    "n": 19,
    "next": [
@@ -1833,7 +1833,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6303,
+   "line": 6305,
    "text": "Artificial Lift",
    "n": 5,
    "next": [
@@ -1846,7 +1846,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6512,
+   "line": 6514,
    "text": "Restraints",
    "n": 18,
    "next": [
@@ -1859,7 +1859,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6689,
+   "line": 6691,
    "text": "S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)",
    "n": 4,
    "next": [
@@ -1872,7 +1872,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6789,
+   "line": 6791,
    "text": "Pacification Equipment",
    "n": 24,
    "next": [
@@ -1885,7 +1885,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6828,
+   "line": 6830,
    "text": "Headwear",
    "n": 2,
    "next": [
@@ -1898,7 +1898,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6882,
+   "line": 6884,
    "text": "Collars",
    "n": 2,
    "next": [
@@ -1911,7 +1911,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7034,
+   "line": 7036,
    "text": "Gags",
    "n": 19,
    "next": [
@@ -1924,7 +1924,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7128,
+   "line": 7130,
    "text": "Vibrators",
    "n": 3,
    "next": [
@@ -1937,7 +1937,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7208,
+   "line": 7210,
    "text": "Dildos",
    "n": 1,
    "next": [
@@ -1950,7 +1950,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7251,
+   "line": 7253,
    "text": "Onaholes",
    "n": 1,
    "next": [
@@ -1963,7 +1963,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7337,
+   "line": 7339,
    "text": "Anal Toys",
    "n": 1,
    "next": [
@@ -1976,7 +1976,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7380,
+   "line": 7382,
    "text": "Ointments",
    "n": 2,
    "next": [
@@ -1989,7 +1989,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7411,
+   "line": 7413,
    "text": "Restraints",
    "n": 2,
    "next": [
@@ -2002,7 +2002,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7568,
+   "line": 7570,
    "text": "Impact",
    "n": 2,
    "next": [
@@ -2015,7 +2015,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7629,
+   "line": 7631,
    "text": "Narrative",
    "n": 1,
    "next": [
@@ -2028,7 +2028,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7696,
+   "line": 7698,
    "text": "Modification",
    "n": 17,
    "next": [
@@ -2041,7 +2041,7 @@
   {
    "file": "Items",
    "kind": "heading",
-   "line": 3840,
+   "line": 3842,
    "text": "Earplugs",
    "n": 1,
    "in": "Earwear",
@@ -2055,7 +2055,7 @@
   {
    "file": "Items",
    "kind": "heading",
-   "line": 3866,
+   "line": 3868,
    "text": "Earmuffs",
    "n": 1,
    "in": "Earwear",
@@ -2069,7 +2069,7 @@
   {
    "file": "Items",
    "kind": "heading",
-   "line": 3872,
+   "line": 3874,
    "text": "Headphones",
    "n": 1,
    "in": "Earwear",
@@ -2083,7 +2083,7 @@
   {
    "file": "Items",
    "kind": "heading",
-   "line": 6582,
+   "line": 6584,
    "text": "Atomization Beam",
    "n": 1,
    "in": "C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid)",
@@ -2097,7 +2097,7 @@
   {
    "file": "Items",
    "kind": "heading",
-   "line": 6619,
+   "line": 6621,
    "text": "Paired NULL",
    "n": 1,
    "in": "N.U.L.L (Non-Euclidean Universal Limb Link)",
@@ -2111,7 +2111,7 @@
   {
    "file": "Items",
    "kind": "heading",
-   "line": 8518,
+   "line": 8520,
    "text": "Deadly Shape",
    "n": 1,
    "in": "Tsukumogami",
@@ -2125,7 +2125,7 @@
   {
    "file": "Items",
    "kind": "heading",
-   "line": 8524,
+   "line": 8526,
    "text": "Flat",
    "n": 1,
    "in": "Tsukumogami",
@@ -2139,7 +2139,7 @@
   {
    "file": "Items",
    "kind": "heading",
-   "line": 8541,
+   "line": 8543,
    "text": "Edged",
    "n": 1,
    "in": "Tsukumogami",
@@ -2153,7 +2153,7 @@
   {
    "file": "Items",
    "kind": "heading",
-   "line": 8553,
+   "line": 8555,
    "text": "Pointed",
    "n": 1,
    "in": "Tsukumogami",

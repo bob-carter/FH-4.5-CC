@@ -16563,7 +16563,7 @@
   },
   "Items|Drop|Characters can Unequip an Item and instead of placing it into their Inventory, they can lay it on th": {
    "s": "built",
-   "where": "Give, Swap, Place, Take, Drop, Pick Up (actions.js, positions.js piles)"
+   "where": "Give, Swap, Place, Take, Drop, Pick Up (actions.js, positions.js piles); Dropped Items Grounded / Subsurface / Hidden by the dropper's Elevation (pileDrop, pileHiddenFrom; check doc195.dropElev)"
   },
   "Items|Pick Up|Near Dropped Items can be either Equipped or placed into their Inventory.": {
    "s": "built",
@@ -33525,10 +33525,6 @@
    "s": "built",
    "where": "Copycat: meta line (requirements and costs read from it)"
   },
-  "Magic|Copycat|By skillfully imprinting the Mana of a Spell into their being, they can mimic the Magic Trait of Ano": {
-   "s": "built",
-   "where": "built in v0.6.4.12 (Magic sweep 2 gap); rules checks g12.*"
-  },
   "Magic|Copycat|Once a Magic Trait has been swapped out, it can no longer be used. If they want to use any previousl": {
    "s": "built",
    "where": "entry Copycat (its data / registry record)"
@@ -38741,10 +38737,6 @@
   "Magic|Gemstone Encrustment|Active | Cost: 2 AP": {
    "s": "built",
    "where": "Gemstone Encrustment: meta line (requirements and costs read from it)"
-  },
-  "Magic|Gemstone Encrustment|Using their Mana, a Character can Manifest or Transfer a Gemstone Accessory and Embed it into a Weap": {
-   "s": "built",
-   "where": "entry Gemstone Encrustment (its data / registry record)"
   },
   "Magic|Manifest|Creating a Gemstone Accessory will require the Character to temporarily sacrifice their Max MM. The ": {
    "s": "built",
@@ -46457,6 +46449,14 @@
   "Physical|Zoom!|Passive | Requires 6 Combined Physical Traits from either Technique or Movement | Must Be Grounded": {
    "s": "built",
    "where": "Zoom!: meta line (requirements and costs read from it)"
+  },
+  "Items|Drop|All Dropped Items will be given their own Position to keep track of them.": {
+   "s": "built",
+   "where": "Drop: each Dropped Item keeps its own Position (positions.js piles, pileDrop); checks pile.drop, doc195.dropElev"
+  },
+  "Magic|Refine|Any Unrefined Gemstones in their Inventory can be used to create a Gemstone Accessory. The Weight of": {
+   "s": "built",
+   "where": "Gemstone Encrustment: Refine (gemRefineList / gemRefineWeight, reg/magic-f-i.js); check doc195.gemRefine"
   }
  }
 }

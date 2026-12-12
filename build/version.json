@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.194.0",
+  "version": "0.7.195.0",
   "changelog": [
+    {
+      "v": "0.7.195.0",
+      "date": "2026-12-12",
+      "notes": [
+        "Rulebook re-imported (the Doc of 2026-12-12)",
+        "Dropped Items: an item dropped by a Subsurface character lies Subsurface, and Hidden if they were Submerged (only they can pick it up); from any other Elevation it lands Grounded",
+        "Gemstone Encrustment: Refine an Unrefined Gemstone from the Inventory into a Gemstone Accessory of the same Weight (the Unrefined Gemstone is used up; no Max MM sacrificed)"
+      ]
+    },
     {
       "v": "0.7.194.0",
       "date": "2026-12-12",

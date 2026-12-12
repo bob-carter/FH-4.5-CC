@@ -41,7 +41,9 @@ Characters who have either had their Evasion Disabled or been Defeated can be re
 
 Drop
 
-Characters can Unequip an Item and instead of placing it into their Inventory, they can lay it on the ground Near them. All Dropped Items will be given their own Position to keep track of them.
+Characters can Unequip an Item and instead of placing it into their Inventory, they can lay it on the ground Near them. Dropped Items will become Grounded if Dropped from Any Elevation above Subsurface. They are considered Subsurface when Dropped by a Subsurface Character and are Hidden if the Character was Submerged when they Dropped it.
+
+All Dropped Items will be given their own Position to keep track of them.
 
 Pick Up
 

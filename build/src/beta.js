@@ -659,7 +659,7 @@ function bPileStrip(g) {
     c = pileCost(ST);
   return `<div class="bpile"><span class="bpileh">On the ground <b>${L.length}</b></span>${L.map(x => {
     const own = x.owner === TAB_ID(ST);
-    return `<span class="bpilec" title="${esc(itemName(x.o))} · ${esc(own ? "yours" : pileWho(x))}${here ? "" : " · move here to pick it up"}"><b>${esc(itemName(x.o))}</b><span class="tiny muted">${own ? "yours" : esc(pileWho(x))}</span>${here ? `<button class="sm" data-a="pileTake" data-id="${x.o.id}">${own ? "Pick up" : "Take"}${c ? " · " + c + " AP" : ""}</button>` : ""}</span>`;
+    return `<span class="bpilec" title="${esc(itemName(x.o))} · ${esc(own ? "yours" : pileWho(x))}${here ? "" : " · move here to pick it up"}"><b>${esc(itemName(x.o))}</b>${pileElevChip(x)}<span class="tiny muted">${own ? "yours" : esc(pileWho(x))}</span>${here && pileHiddenFrom(x, ST) ? `<span class="tiny muted">Hidden</span>` : here ? `<button class="sm" data-a="pileTake" data-id="${x.o.id}">${own ? "Pick up" : "Take"}${c ? " · " + c + " AP" : ""}</button>` : ""}</span>`;
   }).join("")}</div>`;
 }
 

@@ -131,7 +131,7 @@
  "pile.drop": [
   {
    "b": "Items",
-   "q": "they can lay it on the ground Near them. All Dropped Items will be given their own Position to keep track of them."
+   "q": "they can lay it on the ground Near them."
   },
   {
    "r": "Dropped items lie in a pile at the positional group where they were dropped.",
@@ -13803,7 +13803,7 @@
  "g12.copycatUsed": [
   {
    "b": "Magic",
-   "q": "By skillfully imprinting the Mana of a Spell into their being, they can mimic the Magic Trait of Another Character as long as they qualify for its prerequisites and it has been used at least Once. Once the Trait has been Copied, they are free to use it Indefinitely. They can only have One Copied Magic Trait in their possession at any given time, but they can swap it with a Different Magic Trait."
+   "q": "By skillfully imprinting the supernatural phenomenon they witnessed, they can mimic the Magic Trait of Another Character as long as they qualify for its prerequisites and it has been used at least Once. Once the Trait has been Copied, they are free to use it Indefinitely. They can only have One Copied Magic Trait in their possession at any given time, but they can swap it with a Different Magic Trait."
   }
  ],
  "ds.barrier": [
@@ -18697,7 +18697,7 @@
  "cc7.gemstone": [
   {
    "b": "Magic",
-   "q": "Using their Mana, a Character can Manifest or Transfer a Gemstone Accessory and Embed it into a Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something within their Inventory."
+   "q": "A Character can Refine, Manifest, or Transfer a Gemstone Accessory and Embed it into a Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something within their Inventory."
   }
  ],
  "cc7.enfeeble": [
@@ -41750,6 +41750,22 @@
   {
    "r": "Up Chance by 20% widens the top 20% window for Elemental Status Effects to the top 40% of the roll (20 more percentage points, not ×1.2), for Spells made with the Tail",
    "d": "2026-12-11"
+  }
+ ],
+ "doc195.dropElev": [
+  {
+   "b": "Items",
+   "q": "Dropped Items will become Grounded if Dropped from Any Elevation above Subsurface. They are considered Subsurface when Dropped by a Subsurface Character and are Hidden if the Character was Submerged when they Dropped it."
+  },
+  {
+   "b": "Items",
+   "q": "All Dropped Items will be given their own Position to keep track of them."
+  }
+ ],
+ "doc195.gemRefine": [
+  {
+   "b": "Magic",
+   "q": "Any Unrefined Gemstones in their Inventory can be used to create a Gemstone Accessory. The Weight of the Gemstone Embedded into the Item is Equivalent to the Weight of the Unrefined Gemstone. Keep in mind the process will Permanently Remove the Unrefined Gemstone from their Inventory."
   }
  ],
  "v194.mnLet": [

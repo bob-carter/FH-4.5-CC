@@ -427,7 +427,11 @@ REG("Gemstone Encrustment", {
         ) +
         sel(
           "",
-          [["", "Manifest a new Gemstone"]].concat(F.map(o => [o.id, "Transfer from " + itemName(o)])),
+          [["", "Manifest a new Gemstone"]]
+            .concat(
+              gemRefineList(ST).map(o => ["r:" + o.id, "Refine " + itemName(o) + " (" + gemRefineWeight(ST, o) + ")"])
+            )
+            .concat(F.map(o => [o.id, "Transfer from " + itemName(o)])),
           "",
           'class="abil-in" data-in="f" style="width:auto"'
         ) +
@@ -438,6 +442,17 @@ REG("Gemstone Encrustment", {
       const L = gemEncTargets(ST),
         o = L.find(x => x.id === i.k);
       if (!o) return false;
+      // Refine (the Doc of 2026-12-12): "Any Unrefined Gemstones in their Inventory can be used to create a Gemstone Accessory. The
+      // Weight of the Gemstone Embedded into the Item is Equivalent to the Weight of the Unrefined Gemstone … Permanently Remove the
+      // Unrefined Gemstone from their Inventory" (no Max MM sacrificed)
+      if (String(i.f || "").startsWith("r:")) {
+        const u = gemRefineList(ST).find(x => x.id === i.f.slice(2));
+        if (!u || u === o) return false;
+        const w = gemRefineWeight(ST, u);
+        ST.items.splice(ST.items.indexOf(u), 1);
+        addMod(o, { n: "Gemstone Accessory", gem: w });
+        return itemName(o) + " gets an empty " + w + " Gemstone, Refined from " + itemName(u) + " (removed for good)";
+      }
       // Transfer: an existing Gemstone is Removed from One Item and Embedded into Another (with its Mana)
       if (i.f) {
         const s = L.find(x => x.id === i.f),
@@ -468,6 +483,14 @@ REG("Gemstone Encrustment", {
     }
   }
 });
+// Refine: the Unrefined Gemstones in their Inventory, and the Gemstone Weight one makes (the item's own Weight: Heavy as written)
+const gemRefineList = st => (st.items || []).filter(o => BYKEY[o.key] && BYKEY[o.key].n === "Unrefined Gemstone");
+function gemRefineWeight(st, u) {
+  const w = itemProps(BYKEY[u.key], u).w | 0;
+  return (GEMS.slice()
+    .reverse()
+    .find(g => g[1] <= w) || GEMS[0])[0];
+}
 // what a Gemstone can be Embedded into: a Weapon, Shield, Apparel, Utility, Pacification Equipment or Something in the Inventory (clothing
 // counts as Apparel)
 const gemEncTargets = st =>

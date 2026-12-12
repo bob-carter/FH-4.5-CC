@@ -56,9 +56,25 @@ function pileDrop(st, o, why) {
   o.eq = false;
   delete o.dropped;
   delete o.slot;
-  pileOf(g.id).push({ o, owner: TAB_ID(st), why: why || "" });
+  // "Dropped Items will become Grounded if Dropped from Any Elevation above Subsurface. They are considered Subsurface when Dropped by
+  // a Subsurface Character and are Hidden if the Character was Submerged when they Dropped it" (the Doc of 2026-12-12)
+  const sub = typeof elevOf === "function" && elevOf(st) === "Subsurface";
+  // (Grounded is the default: only a Subsurface drop records elev / hidden)
+  pileOf(g.id).push(
+    Object.assign(
+      { o, owner: TAB_ID(st), why: why || "" },
+      sub ? { elev: "Subsurface", hidden: submerged(st) ? 1 : 0 } : {}
+    )
+  );
   return g;
 }
+// an item on the ground: Subsurface (dropped by a Subsurface Character) and Hidden (they were Submerged: Hidden can't be Targeted by
+// Opponents or Allies, so only the one who dropped it can pick it up)
+const pileHiddenFrom = (x, st) => !!x.hidden && x.owner !== TAB_ID(st);
+const pileElevChip = x =>
+  x.elev === "Subsurface"
+    ? `<span class="chip" title="Dropped by a Subsurface Character${x.hidden ? " while Submerged: Hidden (can't be Targeted by Opponents or Allies)" : ""}">${x.hidden ? "Subsurface · Hidden" : "Subsurface"}</span>`
+    : "";
 // st's own items lying at st's Position (they can still be aimed at: hit without a roll)
 function pileOwn(st) {
   const g = TABS.includes(st) && groupOf(st);
@@ -548,7 +564,7 @@ function pileCardHTML(g) {
     return `<div class="tiny muted" style="margin-top:6px">On the ground: ${L.map(x => esc(itemName(x.o))).join(", ")}</div>`;
   return `<div class="ppile"><div class="tiny muted">On the ground (${L.length})</div>${L.map(x => {
     const own = x.owner === TAB_ID(ST);
-    return `<div class="flex small prow"><span>${esc(itemName(x.o))}</span>${pileChip(x.o)}<span class="tiny muted">${own ? "yours" : esc(pileWho(x))}</span><button class="sm" data-a="pileTake" data-id="${x.o.id}" style="margin-left:auto">${own ? "Pick up" : "Take"}${c ? " · " + c + " AP" : ""}</button></div>`;
+    return `<div class="flex small prow"><span>${esc(itemName(x.o))}</span>${pileChip(x.o)}${pileElevChip(x)}<span class="tiny muted">${own ? "yours" : esc(pileWho(x))}</span>${pileHiddenFrom(x, ST) ? `<span class="tiny muted" style="margin-left:auto">Hidden: can't be Targeted</span>` : `<button class="sm" data-a="pileTake" data-id="${x.o.id}" style="margin-left:auto">${own ? "Pick up" : "Take"}${c ? " · " + c + " AP" : ""}</button>`}</div>`;
   }).join("")}</div>`;
 }
 // Positions only items are in: one line each (opened: the items, where Regroup sends them, the ranges), Near and Regroup on the line
@@ -719,6 +735,10 @@ const POS_ACT = {
       i = L ? L.findIndex(x => x.o.id === el.dataset.id) : -1;
     if (i < 0) return;
     if (ST.cur.inBattle && neutralOff(ST)) return note(neutralOff(ST) + ".");
+    if (pileHiddenFrom(L[i], ST))
+      return note(
+        itemName(L[i].o) + " is Hidden (dropped while Submerged): it can't be Targeted by Opponents or Allies."
+      );
     const c = pileCost(ST);
     if (c && ST.cur.ap < c) {
       note("Needs " + c + " AP.");
