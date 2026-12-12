@@ -8,12 +8,24 @@ const affGift = o => {
   const el = IMB_ELEM[o.tier | 0];
   return AFF_ONE.includes(el) ? el : el + ": " + (o.affVer === "Corrupted" ? "Corrupted" : "Pure");
 };
+// Refined Gold's Improved Elemental Affinity: "Automatically given World Flow. +1 TP for Elemental if they already possess World Flow"
+// (the +1 is a Magic-only Trait Point, TPM, labelled for an Elemental: the sheet has no Elemental-only Trait Point)
+// read from the character's own lists, not refinedHas: the boost grant runs inside the name lookups refinedHas uses (it recursed)
+const affOwn = (L, n) => (L || []).some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n);
+const affGold = st =>
+  affOwn(st.chars, "Elemental Affinity") && affOwn(st.traits, "Refined Gold") && !!bOn(st, "Deliberation");
+const affOwnFlow = st => (st.traits || []).some(o => BYKEY[o.key] && BYKEY[o.key].n === "World Flow");
 REG("Elemental Affinity", {
   order: 5,
+  mods: st =>
+    affGold(st) && affOwnFlow(st)
+      ? [["TPM", 1, "Elemental Affinity (Refined Gold): +1 TP for an Elemental (they already possess World Flow)"]]
+      : [],
   boosts: {
     grant: st => {
       const o = (st.chars || []).find(x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].n === "Elemental Affinity");
-      return o ? [affGift(o)] : [];
+      // Refined Gold (Improved): "Automatically given World Flow"
+      return o ? [affGift(o)].concat(affGold(st) ? ["World Flow"] : []) : [];
     },
     traits: {}
   },

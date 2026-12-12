@@ -41768,6 +41768,12 @@
    "q": "Any Unrefined Gemstones in their Inventory can be used to create a Gemstone Accessory. The Weight of the Gemstone Embedded into the Item is Equivalent to the Weight of the Unrefined Gemstone. Keep in mind the process will Permanently Remove the Unrefined Gemstone from their Inventory."
   }
  ],
+ "v196.affGold": [
+  {
+   "b": "Curses",
+   "q": "Elemental Affinity | Automatically given World Flow. +1 TP for Elemental if they already possess World Flow."
+  }
+ ],
  "v194.mnLet": [
   {
    "b": "Curses",

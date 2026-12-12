@@ -43091,8 +43091,8 @@
    "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Elemental Affinity | Automatically given World Flow. +1 TP for Elemental if they already possess Wor": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Elemental Affinity isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Elemental Affinity: Refined Gold grants World Flow (boosts.grant) and +1 TPM labelled for an Elemental when World Flow is their own (mods); check v196.affGold"
   },
   "Curses|Idios Kosmos|Elemental Imbalance | Can shift Elemental Resistances and Vulnerabilities during a Long Rest.": {
    "s": "gap",

@@ -1,8 +1,8 @@
-Full check: current v0.7.195.0 against HEAD (055e5d9)
+Full check: current v0.7.196.0 against HEAD (c837e91)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
 Tables: 1 differences (476 entries)
-  ABIL Gemstone Encrustment: differs
-Rules: 2525 / 2525 pass
+  TRAIT_BOOSTS Elemental Affinity: differs
+Rules: 2526 / 2526 pass
 Files: 71 / 71 pass
-FAILED in 270 s
+FAILED in 311 s

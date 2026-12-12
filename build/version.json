@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.195.0",
+  "version": "0.7.196.0",
   "changelog": [
+    {
+      "v": "0.7.196.0",
+      "date": "2026-12-12",
+      "notes": [
+        "Elemental Affinity improved by Refined Gold: World Flow is given automatically; if they already have World Flow, +1 Trait Point for an Elemental (shown as a Magic-only Trait Point)"
+      ]
+    },
     {
       "v": "0.7.195.0",
       "date": "2026-12-12",
