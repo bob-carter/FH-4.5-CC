@@ -110,6 +110,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 ## Settled (user rulings)
 
+- **Refined Gold and the Imbalances (2026-12-13):** Elemental Imbalance and Fundamental Force Imbalance improved by Refined Gold ("Can shift … during a Long Rest") stay rule text. The sheet never locks the Imbalance choices, so they can be changed at any time; no lock is added. Decided in v0.7.198.0.
 - **Earthquake against Subsurface (2026-12-12):** the Doc's "Magnificent | 740" is a typo for 640 (every tier doubles: 40 / 80 / 160 / 320 / 640). Built in v0.7.192.0.
 - **Metal Aliment (2026-12-11, Prehensile Tail Mods):** "Up Chance for Elemental Status Effects by 20%" means 20 more percentage points: a Spell made with that Tail lands its Elemental Status Effects in the top 40% of the roll (not ×1.2). Built in v0.7.189.0.
 - **Held Wearables (2026-12-11, Right To Bear Legs):** a Wearable Item that is Held gives no Wearable effects (held only), as Wearable Items says: "All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable." Any limb that holds items can hold one (Right To Bear Legs adds the Legs, Mouthful the Mouth). Built in v0.7.188.0 (o.holdWear).

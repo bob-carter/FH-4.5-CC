@@ -1,9 +1,7 @@
-Full check: current v0.7.197.0 against HEAD (555408a)
+Full check: current v0.7.198.0 against HEAD (f531156)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 2 differences (476 entries)
-  ABIL Sin Embodiment: differs
-  ABIL Virtue Embodiment: differs
+Tables: identical (476 entries)
 Rules: 2530 / 2530 pass
 Files: 71 / 71 pass
-FAILED in 306 s
+PASSED in 267 s

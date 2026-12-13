@@ -43095,8 +43095,8 @@
    "where": "Elemental Affinity: Refined Gold grants World Flow (boosts.grant) and +1 TPM labelled for an Elemental when World Flow is their own (mods); check v196.affGold"
   },
   "Curses|Idios Kosmos|Elemental Imbalance | Can shift Elemental Resistances and Vulnerabilities during a Long Rest.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Elemental Imbalance isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "text",
+   "why": "Rule text only, by the user’s decision (2026-12-13): the sheet never locks the Imbalance choices, so a Long Rest shift with Refined Gold changes nothing; the choices stay free to change at any time"
   },
   "Curses|Idios Kosmos|Magic Resistant | +1 Additional Reroll.": {
    "s": "built",
@@ -43123,8 +43123,8 @@
    "where": "entry Refined Gold (its data / registry record)"
   },
   "Curses|Idios Kosmos|Fundamental Force Imbalance | Can shift Points for Resistances and Vulnerabilities during a Long Res": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Fundamental Force Imbalance isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "text",
+   "why": "Rule text only, by the user’s decision (2026-12-13): the sheet never locks the Imbalance choices, so a Long Rest shift with Refined Gold changes nothing; the choices stay free to change at any time"
   },
   "Curses|Idios Kosmos|Henshin A Go Go Baby! | The limitations of their Unpowered State are Removed.": {
    "s": "built",

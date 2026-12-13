@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.197.0",
+  "version": "0.7.198.0",
   "changelog": [
+    {
+      "v": "0.7.198.0",
+      "date": "2026-12-13",
+      "notes": [
+        "Refined Gold’s Improved Elemental Imbalance and Fundamental Force Imbalance (shifting during a Long Rest) stay rule text: the sheet never locks those choices"
+      ]
+    },
     {
       "v": "0.7.197.0",
       "date": "2026-12-12",
