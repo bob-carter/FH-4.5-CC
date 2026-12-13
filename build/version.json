@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.202.0",
+  "version": "0.7.203.0",
   "changelog": [
+    {
+      "v": "0.7.203.0",
+      "date": "2026-12-13",
+      "notes": [
+        "Pregnancy Glow (ruling): each Opponent gets its +1 AP once per turn when they aim an Offensive Roll at her, not once per roll"
+      ]
+    },
     {
       "v": "0.7.202.0",
       "date": "2026-12-13",

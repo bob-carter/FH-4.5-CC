@@ -42259,7 +42259,8 @@
    "q": "Pregnancy Glow | Her debilitating state is now obvious to Opponents, encouraging them. +1 AP to All Opponents who Target her."
   },
   {
-   "a": "Pregnancy Glow gives +1 AP once for each Offensive Roll an Opponent aims at her."
+   "r": "Pregnancy Glow gives each Opponent who aims an Offensive Roll at her +1 AP once per turn.",
+   "d": "2026-12-13"
   }
  ],
  "v202.oneOff": [

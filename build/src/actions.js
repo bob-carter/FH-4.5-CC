@@ -1534,11 +1534,16 @@ function doCombatRoll() {
       dmgTxt += " · −" + w + " AP";
     }
     {
-      // Pregnancy Glow (Stage 5): "+1 AP to All Opponents who Target her" (once for each Offensive Roll aimed at her)
+      // Pregnancy Glow (Stage 5): "+1 AP to All Opponents who Target her": once per turn for each Opponent who aims an Offensive
+      // Roll at her (user ruling 2026-12-13; preg.glow keeps the turn each Opponent last had it)
       const T0 = rollTargets()[0];
       if (T0 && T0 !== ST && !isAlly(T0, ST) && T0.preg && String(T0.preg.stage) === "5" && !T0.preg.wait) {
-        ST.cur.ap++;
-        dmgTxt += " · +1 AP (" + tabName(T0) + "'s Pregnancy Glow)";
+        const G = (T0.preg.glow = T0.preg.glow || {});
+        if (G[TAB_ID(ST)] !== ST.cur.turn) {
+          G[TAB_ID(ST)] = ST.cur.turn;
+          ST.cur.ap++;
+          dmgTxt += " · +1 AP (" + tabName(T0) + "'s Pregnancy Glow)";
+        }
       }
     }
     if (ST.cur.discount) {

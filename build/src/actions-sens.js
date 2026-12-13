@@ -1101,6 +1101,7 @@ const afterBirthTemp = () => ({
 PROMPT_FN.birth = () => {
   ST.preg.stage = "B";
   delete ST.preg.delay;
+  delete ST.preg.glow;
   lactCause(ST, "Pregnancy");
   ST.preg.turn = 0;
   if (!ST.cur.inBattle) {
