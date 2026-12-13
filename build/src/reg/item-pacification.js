@@ -344,15 +344,62 @@ REG("Ring Gag", {
   }
 });
 REG("Strap-On Gag", { worn: { noOral: 1, noConsumables: 1 } });
+// Tentacle Gag: "Can perform One Violate Rolls and Ejaculate Once per Turn when Placed or Equipped. It will start at 0 PP, following
+// the Same Sensitivity and Ejaculation Rules as a Tentacle." Its row keeps its own PP (r.pp), its Violates in a row (r.run) and its
+// Refractory Period (r.refr). Each turn, at the wearer's turn start: its Violate (d80, its Roll Strength) makes the wearer roll Oral
+// Sensitivity; Mutual Pleasure gives the gag its own Tentacle Sensitivity Roll (dice by its PP), and the Tentacle PP row adds to
+// r.pp (an assumption). From 400 PP its Violate has the Willing Ejaculation chance (top 20 % … 100 % by its Violates in a row);
+// it never Delays (an assumption). An Ejaculation: PP −800, Oral Semen Mana Loss (−50) and the picked Balls Characteristic, and
+// Ejaculation disabled for its next turn.
+function tentGagTurn(w, r, by) {
+  const out = [];
+  out.push(sensAs(w, "O", 0, "Tentacle Gag (Violate)"));
+  const dv = 80,
+    vio = rnd(dv),
+    sd = senDiceFor(r.pp | 0),
+    sr = rnd(sd),
+    gain = PLEASURE.TENT[band(sr)];
+  r.pp = (r.pp | 0) + gain;
+  r.run = (r.run | 0) + 1;
+  out.push(
+    "its Violate " + vio + " (d" + dv + "), its Sensitivity " + sr + " (d" + sd + ") +" + gain + " PP → " + r.pp + " PP"
+  );
+  if (r.refr > 0) {
+    r.refr--;
+    out.push("Refractory Period: no Ejaculation this turn");
+    return out.join(" · ");
+  }
+  if (r.pp < 400) return out.join(" · ");
+  const pct = WILLING_PCT[Math.min(WILLING_PCT.length - 1, r.run - 1)];
+  if (!(pct >= 100 || vio > dv * (1 - pct / 100))) return out.join(" · ");
+  r.pp = Math.max(0, r.pp - 800);
+  r.refr = 1;
+  r.run = 0;
+  const src = by || w;
+  let s = "Ejaculates (Willing, top " + pct + " %) into the mouth: PP → " + r.pp;
+  if (stillOn(w)) s += " · Stillness (no Effects From Semen)";
+  else if (!regFirst("semenGuard", w, "Oral", src)) {
+    if (auto("sensMana")) {
+      const m = Math.min(w.cur.mm | 0, CUM_MANA[CUM_AT.Oral]);
+      w.cur.mm = (w.cur.mm | 0) - m;
+      s += " · Mana −" + m;
+    }
+    if (r.balls) s += " · " + injectCum(src, w, r.balls, "Oral");
+  }
+  out.push(s);
+  return out.join(" · ");
+}
 REG("Tentacle Gag", {
   order: 5,
   worn: { noOral: 1, noConsumables: 1 },
+  peUI: (st, r, j) =>
+    `<span class="muted">${r.pp | 0} PP${r.refr > 0 ? " · refractory" : ""}</span> <label class="inline">Semen ${sel(`peApplied.${j}.balls`, [["", "—"]].concat(PAYLOAD_BALLS.map(n => [n, n])), r.balls || "", 'style="width:auto"')}</label>`,
   applied: {
     turnStart(w, r, by, notes) {
-      notes.push("Tentacle Gag: " + sensAs(w, "O", 0, "Tentacle Gag (Violate)"));
+      notes.push("Tentacle Gag: " + tentGagTurn(w, r, by));
     }
   }
-}); // its own Violate each turn, read as an Oral Sensitivity Roll; its Ejaculation is rule text
+});
 
 // ---- Vibrators: placed ones start switched on; switching one on or off costs 1 AP (the row's button, the wearer's AP; the
 // Vibrator Remote's holder switches every one they placed for the Remote's 1 AP). Switched on, an inserted one at its Max

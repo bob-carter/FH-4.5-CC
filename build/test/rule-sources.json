@@ -42293,5 +42293,69 @@
    "b": "Base",
    "q": "These Effects will last for Five Turns before disappearing. If Birthing is done outside Battle, these will take effect at the beginning of her Next Battle."
   }
+ ],
+ "v204.pp": [
+  {
+   "b": "Items",
+   "q": "A living obstruction. Can perform One Violate Rolls and Ejaculate Once per Turn when Placed or Equipped. It will start at 0 PP, following the Same Sensitivity and Ejaculation Rules as a Tentacle."
+  },
+  {
+   "b": "Base",
+   "q": "Making Lewd or Violate Actions will Gain them PP if it is done with a Sensitive Body Part."
+  },
+  {
+   "b": "Base",
+   "q": "Tentacle | Tentacle | +35 PP | +40 PP | +45 PP | +50 PP | +55 PP"
+  },
+  {
+   "a": "Mutual Pleasure: each turn the Tentacle Gag's Violate gives it its own Tentacle Sensitivity Roll (dice by its PP, no modifiers); the Tentacle PP row adds to its PP."
+  }
+ ],
+ "v204.ejac": [
+  {
+   "b": "Items",
+   "q": "A living obstruction. Can perform One Violate Rolls and Ejaculate Once per Turn when Placed or Equipped. It will start at 0 PP, following the Same Sensitivity and Ejaculation Rules as a Tentacle."
+  },
+  {
+   "b": "Base",
+   "q": "Once Ejaculation has been achieved, PP will be Reduced by 800."
+  },
+  {
+   "b": "Base",
+   "q": "Oral | -50"
+  },
+  {
+   "a": "The Tentacle Gag's Ejaculation is Willing (its Violate's die is its Roll Strength, d80); it never Delays, and its Semen counts as from whoever placed it."
+  }
+ ],
+ "v204.refr": [
+  {
+   "b": "Items",
+   "q": "A living obstruction. Can perform One Violate Rolls and Ejaculate Once per Turn when Placed or Equipped. It will start at 0 PP, following the Same Sensitivity and Ejaculation Rules as a Tentacle."
+  },
+  {
+   "b": "Base",
+   "q": "Ejactulation is Disabled for 1 Turn Every time they Ejaculate for that individual Cock or Tentacle."
+  }
+ ],
+ "v204.chance": [
+  {
+   "b": "Items",
+   "q": "A living obstruction. Can perform One Violate Rolls and Ejaculate Once per Turn when Placed or Equipped. It will start at 0 PP, following the Same Sensitivity and Ejaculation Rules as a Tentacle."
+  },
+  {
+   "b": "Base",
+   "q": "Upon reaching 400 PP, Any Character with a Cock or Tentacle will have a chance to Ejaculate."
+  },
+  {
+   "b": "Base",
+   "q": "1~2 Rolls | Top 20 %"
+  }
+ ],
+ "v204.ui": [
+  {
+   "b": "Items",
+   "q": "Each Tentacle Gag can be given One of the following Balls Secondary Characteristics: … - Aphrodisiac Cum … - Brainwashing Cum … - Invigorating Cum (Willing Only) … - Purifying Cum … - Corrupting Cum"
+  }
  ]
 }
