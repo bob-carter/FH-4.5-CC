@@ -169,39 +169,70 @@ REG("Life Devour", {
     delete st.cur.devoured;
   } // each opponent rewards once per battle
 });
-REG("Living Item", {
-  spellOk: () => {
-    const { o } = pickItem();
-    if (!o) return "choose the item";
-    if (!ST.cur.anima) return "Living Item can only be Cast with Anima";
+// Living Item: Merge (an Item merged with an Equipped Soul Fragment becomes a Tsukumogami with the Fragment's Soul Characteristic),
+// or "The Soul Characteristic within a Tsukumogami can be extracted as a Soul Fragment or swapped with a Different One": Extract
+// (the Tsukumogami loses its Soul, the Caster gains a Soul Fragment of it) and Swap (the Equipped Soul Fragment's Soul goes in, the
+// Tsukumogami's comes out into that Fragment). Extract needs no Fragment (assumption: it makes one); all need Anima
+const LIVING_OK = /Weapons|Shields|^Accessories|Ordinary|Supernatural|High Tech|Something/;
+const livingFrag = () => ST.items.find(x => x.eq && !x.dropped && /Soul Fragment/.test(itemName(x)));
+const livingMode = () => (["extract", "swap"].includes(ST.roll.itemOpt) ? ST.roll.itemOpt : "merge");
+const livingWhy = o => {
+  if (!o) return "choose the item";
+  if (!ST.cur.anima) return "Living Item can only be Cast with Anima";
+  const m = livingMode(),
+    ts = modOn(o, "Tsukumogami");
+  if (m === "merge") {
     const e = BYKEY[o.key] || {};
-    if (!(
-      /Weapons|Shields|^Accessories|Ordinary|Supernatural|High Tech|Something/.test(e.s || "") ||
-      e.g === "Pacification Equipment"
-    ))
-      return itemName(o) + " can't become a Tsukumogami";
-    return ST.items.some(x => x.eq && !x.dropped && /Soul Fragment/.test(itemName(x)))
-      ? ""
-      : "needs an equipped Soul Fragment";
-  },
-  spell: () => {
-    const { t, o } = pickItem();
-    if (!o) return "choose the item";
-    if (!ST.cur.anima) return "Living Item can only be Cast with Anima";
-    const e = BYKEY[o.key] || {};
-    if (!(
-      /Weapons|Shields|^Accessories|Ordinary|Supernatural|High Tech|Something/.test(e.s || "") ||
-      e.g === "Pacification Equipment"
-    ))
+    if (!(LIVING_OK.test(e.s || "") || e.g === "Pacification Equipment"))
       return (
         itemName(o) +
         " can't become a Tsukumogami (a Weapon, Shield, Accessory, Utility, Pacification Equipment or Something)"
       );
-    const frag = ST.items.findIndex(x => x.eq && !x.dropped && /Soul Fragment/.test(itemName(x)));
-    if (frag < 0) return "needs an equipped Soul Fragment";
-    ST.items.splice(frag, 1);
-    addMod(o, { n: "Tsukumogami", mode: "", soul: "" });
-    return itemName(o) + " becomes a Tsukumogami (choose its Soul on the item)";
+    if (ts) return itemName(o) + " is already a Tsukumogami";
+    return livingFrag() ? "" : "needs an equipped Soul Fragment";
+  }
+  if (!ts || !ts.soul || !BYKEY[ts.soul])
+    return itemName(o) + " has no Soul Characteristic to " + (m === "swap" ? "swap" : "extract");
+  if (m === "swap") {
+    const fr = livingFrag();
+    if (!fr) return "needs an equipped Soul Fragment";
+    if (!fr.soulChar || !BYKEY[fr.soulChar]) return itemName(fr) + " holds no known Soul Characteristic";
+  }
+  return "";
+};
+REG("Living Item", {
+  itemOpts: [
+    ["merge", "Merge with the Soul Fragment"],
+    ["extract", "Extract its Soul as a Soul Fragment"],
+    ["swap", "Swap its Soul with the Soul Fragment's"]
+  ],
+  spellOk: () => livingWhy(pickItem().o),
+  spell: () => {
+    const { o } = pickItem();
+    const why = livingWhy(o);
+    if (why) return why;
+    const m = livingMode(),
+      fr = livingFrag();
+    if (m === "merge") {
+      ST.items.splice(ST.items.indexOf(fr), 1);
+      const k = fr.soulChar && BYKEY[fr.soulChar] ? fr.soulChar : "";
+      addMod(o, { n: "Tsukumogami", mode: "", soul: k });
+      return itemName(o) + " becomes a Tsukumogami" + (k ? " with " + BYKEY[k].n : " (choose its Soul on the item)");
+    }
+    const ts = modOn(o, "Tsukumogami"),
+      old = ts.soul;
+    if (m === "extract") {
+      o.mods = (o.mods || []).filter(x => x !== ts);
+      giveItem(ST, "Something of Note", "Soul Fragment (" + itemName(o) + ": " + BYKEY[old].n + ")", { soulChar: old });
+      return BYKEY[old].n + " extracted from " + itemName(o) + " as a Soul Fragment (no longer a Tsukumogami)";
+    }
+    ts.soul = fr.soulChar;
+    fr.soulChar = old;
+    delete fr.soulOf;
+    fr.label = "Soul Fragment (" + itemName(o) + ": " + BYKEY[old].n + ")";
+    return (
+      itemName(o) + "'s Soul swapped: " + BYKEY[ts.soul].n + " in, " + BYKEY[old].n + " out into the Soul Fragment"
+    );
   }
 });
 // Lock On applies to this Spell: ticked, Single-Target (AOE with Holy), not stored as a Charge, and not used yet this turn
@@ -1136,6 +1167,17 @@ REG("Portal Creation", {
     }
   }
 });
+// Possession: "While Possessing an Opponent, they are free to use both the Traits of their victim and their own." The
+// victim's Traits (the ones they turned on) join the Possessor's entries (engine.js) while the victim carries their Possessed effect
+function possessedTraits(st) {
+  const id = st.uid;
+  if (!id || typeof TABS === "undefined") return [];
+  const out = [];
+  for (const v of TABS)
+    if (v !== st && (v.temps || []).some(e => e.flags && e.flags.possessed === id))
+      for (const o of v.traits || []) if (o.on !== false && BYKEY[o.key]) out.push([o, "Possessed: " + tabName(v)]);
+  return out;
+}
 REG("Possession", {
   special: {
     roll: "VIO",

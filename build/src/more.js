@@ -474,6 +474,7 @@ function heldChoices(st, o, c) {
     .forEach(x => {
       used.add(x.slot);
       slotParts(x.slot).forEach(p => used.add(p));
+      if (/Tongue/.test(x.slot || "")) used.add("Head (Mouthful)"); // Mouthful: "Items cannot be Held if they are already holding an Item with their Tongue"
     });
   let L = bothArmsItem(o) ? armPairs(c).concat(X.map(x => x.slot)) : heldLimbs(st, c);
   if (o.holdWear) L = wearHoldSlots(st, c); // a Held Wearable: one limb
@@ -1261,28 +1262,35 @@ function moreRollUI(rtype, ts, R) {
         .forEach(o => L.push([TAB_ID(t) + "|" + o.id, (t === ST ? "" : tabName(t) + ": ") + itemName(o)]))
     );
     x += `<div><label>Item</label>${sel("roll.srItem2", [["", "— choose —"]].concat(L), R.srItem2 || "")}</div>`;
-    const OPT = {
-      "Item Flux": [
-        ["+", "Heavier"],
-        ["-", "Lighter"]
-      ],
-      "Material Alteration": Object.keys(MATERIALS).map(k => [k, k]),
-      "Perfect Fit": [
-        ["Enlarged", "Enlarged"],
-        ["Shrunken", "Shrunken"],
-        ["Normal", "Normal size"]
-      ],
-      "Item Shift": (() => {
-        const { o } = pickItem();
-        return o && !shiftRefuse(o) ? shiftTargets(o) : [["", "— choose the item first —"]];
-      })(),
-      "Fashionista": ((REGS.Fashionista || {}).itemOpts || []).map(k => [k, k]),
-      "Enhancement": ST.traits
-        .filter(o => o.on !== false && !o.copied && BYKEY[o.key] && BYKEY[o.key].b !== "BCTrait")
-        .map(o => [BYKEY[o.key].n, BYKEY[o.key].n]),
-      "Forge": E.filter(e => e.b === "Item").map(e => [e.key, e.n])
-    }[nm];
-    if (OPT)
+    if (nm === "Forge")
+      for (const [f, lab] of [
+        ["forgeX1", "Also sacrifice"],
+        ["forgeX2", "And"]
+      ])
+        x += `<div><label>${lab}</label>${sel("roll." + f, [["", "— none —"]].concat(L.filter(([v]) => v.startsWith(TAB_ID(ST) + "|"))), R[f] || "")}</div>`;
+    const OPT =
+      {
+        "Item Flux": [
+          ["+", "Heavier"],
+          ["-", "Lighter"]
+        ],
+        "Material Alteration": Object.keys(MATERIALS).map(k => [k, k]),
+        "Perfect Fit": [
+          ["Enlarged", "Enlarged"],
+          ["Shrunken", "Shrunken"],
+          ["Normal", "Normal size"]
+        ],
+        "Item Shift": (() => {
+          const { o } = pickItem();
+          return o && !shiftRefuse(o) ? shiftTargets(o) : [["", "— choose the item first —"]];
+        })(),
+        "Fashionista": ((REGS.Fashionista || {}).itemOpts || []).map(k => [k, k]),
+        "Enhancement": ST.traits
+          .filter(o => o.on !== false && !o.copied && BYKEY[o.key] && BYKEY[o.key].b !== "BCTrait")
+          .map(o => [BYKEY[o.key].n, BYKEY[o.key].n]),
+        "Forge": E.filter(e => e.b === "Item").map(e => [e.key, e.n])
+      }[nm] || ((REGS[nm] || {}).itemOpts || []).map(k => (Array.isArray(k) ? k : [k, k]));
+    if (OPT && OPT.length)
       x += `<div><label>${nm === "Forge" ? "Forge" : "Option"}</label>${sel("roll.itemOpt", OPT, R.itemOpt || (OPT[0] || [])[0])}</div>`;
   }
   return (

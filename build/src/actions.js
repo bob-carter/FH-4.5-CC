@@ -1694,6 +1694,7 @@ function doCombatRoll() {
           rawRoll: raw,
           disoHi,
           rawDice: dice,
+          relent: flatL.filter(c => c.src === "Temp: Relentless").reduce((a, c) => a + c.v, 0), // Relentless: kept out of a Curse's Strength
           // Multiple Rolls (Action Order): another roll for another target re-rolls the dice with the same modifiers
           sep: staticNote
             ? null

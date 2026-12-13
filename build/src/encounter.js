@@ -1341,6 +1341,7 @@ function buildPayload(info, type, t, multi, tC) {
     undodge: !!(info.counter || info.unavoid),
     parry: !!info.parry
   };
+  if (type === "CUR" && info.relent > 0) P.relent = info.relent; // Relentless: the Bonus is kept, but not in the Curse's Strength (bc.js curseLanded)
   if (info.disoHi != null) P.disoHi = info.disoHi; // Disoriented attacker: the higher roll's total
   itemAimDef(P);
   if (!info.sr) pePayload(P, type);
@@ -1646,6 +1647,7 @@ function sendIncoming(info) {
     if (info.counter && P.undodge && autoHit(t, P)) autoN++;
     else autoReact(t, P);
   });
+  const trapHit = multi && typeof shinTrapsHit === "function" ? shinTrapsHit(T, info.dmg | 0) : ""; // AOE / Omni at sprung Traps (Shinobi No Jutsu)
   if (R.trick) R.trick = false;
   delete R._free;
   layoutFollow(T);
@@ -1655,7 +1657,8 @@ function sendIncoming(info) {
     (rollsTxt.length ? " · own rolls: " + rollsTxt.join(", ") : "") +
     (autoN ? " (Counter Dodge: hits automatically)" : "") +
     (held.length ? " · held: " + held.join(", ") : "") +
-    (immune.length ? " · immune: " + immune.join(", ") : "")
+    (immune.length ? " · immune: " + immune.join(", ") : "") +
+    trapHit
   );
 }
 function tellAttacker(p, msg) {
@@ -2299,6 +2302,14 @@ const ENC_ACT = {
         bcBound(p) +
         heldBoundDrop(ST, p.part) +
         heldTargetDrop(ST, p.part);
+      // Binding Multiple Body Parts with one Grapple Roll (Extreme Stretchiness, Super Gelatinous: p.bindMore)
+      (p.bindMore || []).forEach(n => {
+        if (!C.parts.some(x => x.n === n)) return;
+        ST.bound[n] = true;
+        ST.boundStr[n] = p.bstr;
+        ST.boundBy[n] = Object.assign({}, ST.boundBy[p.part]);
+        msg += " · " + n + " Bound" + heldBoundDrop(ST, n);
+      });
     } else if (p.type === "LEW" || p.type === "VIO") {
       const R = ST.roll;
       R.zone = p.zone;

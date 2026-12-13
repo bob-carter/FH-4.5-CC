@@ -1,7 +1,9 @@
-Full check: current v0.7.198.0 against HEAD (f531156)
+Full check: current v0.7.199.0 against HEAD (cfdbe9f)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: identical (476 entries)
-Rules: 2530 / 2530 pass
+Tables: 2 differences (476 entries)
+  SR Dress Malfunction: differs
+  FX_DEFS Void: differs
+Rules: 2542 / 2542 pass
 Files: 71 / 71 pass
-PASSED in 267 s
+FAILED in 287 s

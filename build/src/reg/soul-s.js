@@ -5,13 +5,15 @@ REG("Sharpshooter", {
 // refilled on a Rest (+1 to either every two Levels: o.upLoad / o.upUses; Enemies 3–7 by category). Traps are dropped on their
 // Position and spring on everyone but the one who laid them who comes Near or leaves (an Evasion Roll of the number shown);
 // Disruption is an Attack Roll at a whole Group (themselves included); Distraction costs 1 AP, Near.
-// Left as rule text: aiming at a sprung Trap, Caltrops' Toxin below 50, restarting after a Pulse Grenade, the Sonic Grenade
+// A laid Trap keeps its OD (Caltrops 4, Ball Bearings 10, Noise Maker 1, Explosive Powder 1): once sprung it can be Targeted with AOE and
+// Omni Actions (shinTrapsHit, from encounter.js sendIncoming): the damage comes off its OD, and at 0 it is gone.
+// Left as rule text: Caltrops' Toxin below 50, restarting after a Pulse Grenade, the Sonic Grenade
 // against Incendium Spells, Smoke Bomb's block on Neutral Spells / Physical Traits, changing Position while Threatened
 const SHIN = {
-  "Caltrops": { k: "trap", ev: 70 },
-  "Ball Bearings": { k: "trap", ev: 30 },
-  "Noise Maker": { k: "trap", ev: 80 },
-  "Explosive Powder": { k: "trap", ev: 50 },
+  "Caltrops": { k: "trap", ev: 70, od: 4 },
+  "Ball Bearings": { k: "trap", ev: 30, od: 10 },
+  "Noise Maker": { k: "trap", ev: 80, od: 1 },
+  "Explosive Powder": { k: "trap", ev: 50, od: 1 },
   "Flashbang": { k: "dis" },
   "Pulse Grenade": { k: "dis" },
   "Gooey Bomb": { k: "dis" },
@@ -21,6 +23,20 @@ const SHIN = {
   "Firecracker": { k: "dist" },
   "Glitter Bomb": { k: "dist" }
 };
+// "Traps cannot be Targeted until they have been Triggered at least Once. Afterwards, they can be Targeted as normal with AOE and
+// Omni Actions": an AOE / Omni roll with damage at the characters of a Position (T) hits the sprung Traps there
+function shinTrapsHit(T, dmg) {
+  if (!(dmg > 0) || !ENC.traps) return "";
+  const gs = new Set(T.map(t => (groupOf(t) || {}).id).filter(Boolean)),
+    out = [];
+  ENC.traps.slice().forEach(tr => {
+    if (!tr.shin || !tr.sprung || tr.od == null || !gs.has(tr.group)) return;
+    tr.od = Math.max(0, tr.od - dmg);
+    if (!tr.od) ENC.traps = ENC.traps.filter(x => x !== tr);
+    out.push(tr.shin + (tr.od ? " OD " + tr.od : " destroyed"));
+  });
+  return out.length ? " · Traps hit: " + out.join(", ") : "";
+}
 // Every Two Levels: +1 to either the Loadout or the Uses (the Loadout's upgrades are counted first)
 const shinUp = (st, o, k) => {
   const n = fl(charLv(st, "Shinobi No Jutsu") / 2),
@@ -156,7 +172,7 @@ REG("Shinobi No Jutsu", {
       let out = "";
       if (S.k === "trap") {
         const ev = n === "Noise Maker" && hasName(ST, "Padded Paws") ? 40 : S.ev;
-        placeTrap("Shinobi No Jutsu: " + n, { shin: n, ev, allies: 1, keep: 1 });
+        placeTrap("Shinobi No Jutsu: " + n, { shin: n, ev, allies: 1, keep: 1, od: S.od });
         out = n + " laid on " + groupLabel(groupOf(ST) || { id: "?" }) + " (Evasion " + ev + "+ to avoid)";
       } else if (S.k === "dis") {
         const g = ENC.groups.find(x => x.id === i.g) || groupOf(ST);

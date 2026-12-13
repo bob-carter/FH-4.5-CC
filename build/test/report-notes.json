@@ -1438,7 +1438,7 @@
   [
    "Egg Laying Tentacle",
    "Eggs laid at Stage 4 / 5, +10 Sensitivity each, the growing penalty each turn (−1 per Egg, max −5 a turn, −50 in all) and the laying at 10 turns.",
-   "What the laid Eggs become."
+   "Impregnation impossible while Eggs are inside (Impregnation is resolved by hand)."
   ],
   [
    "Codependency",
@@ -1449,11 +1449,6 @@
    "Spiral Pupils",
    "Blocks Attacks; ends on a roll they must Evade; Hypnotic Suggestion +1 AP to resist; Honeyed Words 3 turns; Hypnagogic Tone −10; Hibernate +1 stage; Brainwashing Headphones doubled; Collar d200; Command halved.",
    "Help Me, Heart Knight, Task and Triggered."
-  ],
-  [
-   "Pasteurization",
-   "Spends MJ and gives a Trait from a Lactating character until the battle ends.",
-   "Track whose Milk each Jug is."
   ],
   [
    "Massage Therapist / Rough Master",
@@ -1678,7 +1673,7 @@
   [
    "Mouthful",
    "Held Items Equipped to the Mouth (a held slot); Oral Penetration and the listed voice actions blocked while one is there; not with a Mask.",
-   "Ronove: Dictate (no Seal record); a Tongue-held Item not stopping one held in the Mouth."
+   "Ronove: Dictate (no Seal record); a Wearable Item held in the Mouth (its claim not yet re-read after Held Wearables)."
   ],
   [
    "Breedgasm",
@@ -1693,7 +1688,7 @@
   [
    "Shinobi No Jutsu",
    "Loadout and Uses (Enemies by Category, +1 every two Levels), Traps (laid on their Position, sprung Near / leaving, the Evasion Rolls), Caltrops, Ball Bearings, Noise Maker (Near characters), Explosive Powder, Disruption (an Attack Roll at a Group), Flashbang, Pulse Grenade (Tech bodies, Cybernetics), Gooey Bomb, Sonic Grenade, Smoke Bomb, Fake Threat, Firecracker, Glitter Bomb (2 AP to remove), −20 Attack and Grapple; the Gooey Bomb's goo (100 OD on each Bound Limb, a Target; Glacialis-imbued Attacks destroy it); the Pulse Grenade on Power Armor, Battery Bitch (any Tool Conversion), Cellphones, Audio Recorders and High Tech Items, and Restarting (1 AP, 1 Turn Cooldown); the Loadout changed only at a Long Rest; Specialized Equipment Held (an unbound Arm).",
-   "A laid Trap's OD (aiming at it)."
+   "Caltrops' Toxin below 50, restarting after a Pulse Grenade, the Sonic Grenade against Incendium Spells, Smoke Bomb's block on Neutral Spells / Physical Traits, changing Position while Threatened."
   ],
   [
    "Animalistic",
@@ -1766,11 +1761,6 @@
    "The Physical Traits that augment it, Weapon Mastery with Double Cast, carrying Items (Zero Mana, no Weight), Far / Distant Items and Targets, Sticky Fingers, the Sinful Lewd & Violate use."
   ],
   [
-   "Forge",
-   "Forging from one Item (Weight) or Clothing (CD by Weight, Feathery … Leaden), the banned Items, Equipped at once.",
-   "Several Items with a Combined Weight."
-  ],
-  [
    "Level Drain",
    "An Opponent made to Orgasm loses 1 Level unless their Resistance beats that Sensitivity Roll; One Special Status Effect of their choosing with each Successful Drain.",
    "The Level's Stat Bonuses and Traits, the Drainer's EP, the Enemy keeping them, return on Defeat and the Max of Five, the Enemy table (Max HP / Mana Loss, a Trait every second Drain)."
@@ -1838,12 +1828,7 @@
   [
    "Shadow Puppetry",
    "A Shadow with AP by Tier and the Caster’s Form; it can’t be harmed (no HP); dispersed (the Spell Cancelled) by a Flashlight, Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker and Flasher.",
-   "Always Near; the Caster’s Body Parts for Grappling / Penetration."
-  ],
-  [
-   "Void",
-   "No Targeting in or out, no movement or Evasion; dispersed by a Flashlight, Explosion, Incendium: Pure, Sacratus, Flashbang and Flasher.",
-   "Its own stationary Position (and breaking out of it)."
+   "Its first paragraph as a whole (always Near: the Following effect keeps it on its Caster's Position; the Main Body roll modifiers, the 100-sided dice, Resistance against rolls at it): not yet checked."
   ],
   [
    "Ascension",
@@ -1888,7 +1873,7 @@
   [
    "Amorphous Blob",
    "The States, their immunities, Semi-Solid halving Physical Damage and Enduring, the Bound Roll Strength.",
-   "Super Gelatinous: a Main Body Grapple that Binds Multiple Body Parts."
+   "Super Gelatinous's other rules: Stuck, halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle."
   ],
   [
    "Enchanted Jewelry",
@@ -1953,7 +1938,7 @@
   [
    "Extreme Stretchiness",
    "Immune to Direct Physical Damage and Physical Status Effects, Incendium / Glacialis ×2 and guaranteed, Physical Actions at Far, pulling Far characters Near (not Lead Weight).",
-   "Binding Multiple Body Parts with a Single Limb and Grapple Roll."
+   "Tying Up their Bound Limbs (1 AP, to the environment or another limb)."
   ],
   [
    "Wordless Connection",
@@ -1971,24 +1956,9 @@
    "A Partial Summon: Damage, AP and Traits Halved."
   ],
   [
-   "Living Item",
-   "Merging an Item with a Soul Fragment into a Tsukumogami.",
-   "Extracting or swapping the Tsukumogami's Soul Characteristic."
-  ],
-  [
-   "Possession",
-   "The Violate Roll that Possesses an Opponent.",
-   "Using the victim's Traits as well as their own."
-  ],
-  [
    "Disenchant",
    "Disabling Enchanted Items' effects; undoing Fashionista and Item Shift; Enhanced Armory removed at a Rest.",
    "Undoing Berith: All That Glitters (Seal: Berith isn't built)."
-  ],
-  [
-   "Dress Malfunction",
-   "Displacing clothing with a Lewd Roll (not Armor Pieces); fixed for 1 AP.",
-   "Stealing from a Hidden Compartment with Sticky Fingers."
   ],
   [
    "Blacksmith / Handyman / Tinker",
@@ -2014,11 +1984,6 @@
    "Fling",
    "Smashing an Opponent into a Second Opponent (the Same Major Spell Damage to both); no Elementals; Separate; Push & Pull’s rules (no Bound / Penetrated target, nor one Binding / Penetrating).",
    "Unseen Hand’s augmenting Traits (Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal, Deflect)."
-  ],
-  [
-   "Relentless",
-   "+5 per consecutive Offensive Roll at the same body part (+10 with Dedicated Warrior).",
-   "An Attack, Lewd or Violate changed into a Curse Roll keeping the Bonus, left out of the Curse Strength."
   ]
  ],
  "boosts": [

@@ -13,8 +13,64 @@ const blobLiquid = t => {
   const o = recOf(t, "Amorphous Blob");
   return !!o && (o.tier | 0) === 2;
 };
+// Binding Multiple Body Parts with one Grapple Roll: Extreme Stretchiness ("Binding Multiple Body Parts with a Single Limb and Grapple
+// Roll is possible. Doing so will require them to combine the Roll Penalties for Every Body Part Targeted") and Super Gelatinous
+// ("They can initiate a Grapple Roll with their Main Body … The Main Body is capable of Binding Multiple Body Parts": Amorphous
+// Blob's Semi-Solid State, Grappling with the Main Body). roll.bindX {part: true}: the parts Bound besides the one aimed at; their
+// penalties are added to the roll (mods), and the landed Grapple Binds them all (encounter.js, p.bindMore)
+const blobGel = st => {
+  const o = recOf(st, "Amorphous Blob");
+  return !!o && (o.tier | 0) === 1;
+};
+const multiBindOK = st =>
+  st === ST &&
+  st.roll.type === "GRA" &&
+  !multiTarget() &&
+  (hasName(st, "Extreme Stretchiness") || (blobGel(st) && st.roll.part === "Main Body"));
+function multiBindParts(st) {
+  const T = rollTargets();
+  if (T.length !== 1 || T[0] === st) return [];
+  const tC = computeFor(T[0]),
+    X = st.roll.bindX || {};
+  return tC.parts.filter(p => X[p.n] && p.n !== st.roll.vsPart && !(T[0].bound || {})[p.n]);
+}
+const multiBind = {
+  mods(st) {
+    if (!multiBindOK(st)) return;
+    const L = multiBindParts(st),
+      v = L.reduce((a, p) => a + (+p.pen || 0), 0);
+    if (L.length && v)
+      return [["GRA", v, "Binding " + L.length + " more Body Part" + (L.length > 1 ? "s" : "") + " (their penalties)"]];
+  },
+  rollUI(st, R) {
+    if (!multiBindOK(st)) return;
+    const T = rollTargets();
+    if (T.length !== 1 || T[0] === st) return;
+    const L = computeFor(T[0]).parts.filter(p => p.n !== R.vsPart && !(T[0].bound || {})[p.n]);
+    if (!L.length) return;
+    return `<div class="shrink"><label>Also Bind</label>${L.map(p => chk("roll.bindX." + p.n, (R.bindX || {})[p.n], p.n + (p.pen ? " (" + p.pen + ")" : ""))).join(" ")}</div>`;
+  },
+  send(st, P) {
+    if (P.type !== "GRA" || !multiBindOK(st)) return;
+    const L = multiBindParts(st).map(p => p.n);
+    if (L.length) {
+      P.bindMore = L;
+      P.label += " (also Binding " + L.join(", ") + ")";
+    }
+  }
+};
 REG("Amorphous Blob", {
   order: 30,
+  // Super Gelatinous: a Main Body Grapple Binds Multiple Body Parts (multiBind; Extreme Stretchiness's record runs it when both)
+  mods(st) {
+    if (!hasName(st, "Extreme Stretchiness")) return multiBind.mods(st);
+  },
+  rollUI(st, o, rtype, ts, R) {
+    if (!hasName(st, "Extreme Stretchiness")) return multiBind.rollUI(st, R);
+  },
+  send(st, o, P) {
+    if (!hasName(st, "Extreme Stretchiness")) multiBind.send(st, P);
+  },
   // Semi-Solid, Super Gelatinous: Bound Roll Strength = 10 + (Grappling Character BPD − their BPD)
   bindBase(st, o, v) {
     if ((o.tier | 0) === 1) return 10;
@@ -1366,21 +1422,135 @@ REG("Dual Set", {
 REG("Eagle Eyed", {
   rules: { rangeMod: { Distant: 30, Near: -30 } }
 });
+// Egg Laying Tentacle's birth (turn 10 on): the carrier holds back with Struggle Rolls against the Eggs' Violate Rolls (one per Egg, at
+// most Five; the implanter's Violate Dice Size), −5 more on each later turn's rolls; failing one (or choosing to) gives birth: up to
+// Five Eggs hatch, each a Copy of the implanter (their Category; 1 HP for All Body Parts, no Traits or Koinos Kosmos
+// Characteristics), the penalties are removed and they suffer Ahegao. Eggs left inside halt for 3 Turns, then go on
+// the implanter: e.by when set, else the character named in its src (the Eggs effect records who laid them by name)
+const eggBy = e => (e.by && tabOf(e.by)) || TABS.find(t => tabName(t) === e.src) || null;
+function eggHatch(st, e) {
+  const A = eggBy(e);
+  const n = Math.min(5, e.count | 0);
+  let made = 0;
+  if (A)
+    for (let i = 0; i < n; i++) {
+      const d = JSON.parse(JSON.stringify(A));
+      const P = computeFor(A).parts;
+      d.id.name = tabName(A) + " (Hatchling " + (i + 1) + ")";
+      d.traits = [];
+      d.chars = d.chars.filter(o => !(BYKEY[o.key] && BYKEY[o.key].g === "Koinos Kosmos"));
+      d.items = [];
+      d.clothes = [];
+      d.temps = [];
+      d.status = [];
+      d.bc = [];
+      d.hpMax = {};
+      d.hp = {};
+      P.forEach(p => {
+        d.hpMax[p.n] = 1;
+        d.hp[p.n] = 1;
+      });
+      spawnTab(d, A, sideOf(A));
+      made++;
+    }
+  e.count = (e.count | 0) - n;
+  e.pen = 0;
+  e.held = 0;
+  e.mods = {};
+  const s0 = ST;
+  ST = st;
+  try {
+    addStatus("Ahegao");
+  } finally {
+    ST = s0;
+  }
+  let txt =
+    "Eggs: gives birth to " +
+    n +
+    " Egg" +
+    (n > 1 ? "s" : "") +
+    (A ? " (" + made + " Cop" + (made > 1 ? "ies" : "y") + " of " + tabName(A) + " hatch)" : "") +
+    ", penalties removed, Ahegao";
+  if (e.count > 0) {
+    e.pause = 3;
+    e.note = e.count + " Eggs left inside, halted for 3 Turns";
+    txt += " · " + e.count + " Eggs left, halted for 3 Turns";
+  } else removeEffect(st, e.id);
+  return txt;
+}
+// one try at holding back: Struggle Rolls (−5 per turn already held) against the Eggs' Violate Rolls
+function eggHold(st, e) {
+  const A = eggBy(e);
+  const dice = A ? computeFor(A).dice.VIO | 0 || 100 : 100;
+  const n = Math.min(5, e.count | 0),
+    pen = 5 * (e.held | 0);
+  const L = [];
+  for (let i = 0; i < n; i++) {
+    const s = rollTotal(st, "STR").total - pen,
+      v = rnd(dice);
+    L.push(s + " vs " + v);
+    if (s < v) return { ok: false, txt: "Struggle " + L.join(", ") + ": can't hold back" };
+  }
+  e.held = (e.held | 0) + 1;
+  return { ok: true, txt: "Struggle " + L.join(", ") + (pen ? " (−" + pen + ")" : "") + ": the birth is Delayed" };
+}
 REG("Egg Laying Tentacle", {
   order: 5,
   // the Eggs grow over 10 turns: each turn −1 per Egg (at most −5 a turn, −50 in all) to Offensive, Evasion, Escape, Struggle
-  // and MR; at 10 turns they are laid (what hatches is rule text)
+  // and MR; from the 10th turn the birth is asked each turn (eggBirth)
   always: {
     turnStart(st, notes) {
       const e = fxNamed(st, "Eggs");
       if (!e) return;
+      if (e.pause > 0) {
+        e.pause--;
+        notes.push("Eggs: halted (" + e.pause + " more turn" + (e.pause === 1 ? "" : "s") + ")");
+        return;
+      }
       e.age = (e.age | 0) + 1;
       e.pen = Math.min(50, (e.pen | 0) + Math.min(5, e.count | 0));
       ["OFF", "EVA", "ESC", "STR", "MR"].forEach(k => (e.mods[k] = -e.pen));
       if (e.age >= 10) {
-        removeEffect(st, e.id);
-        notes.push("Eggs: " + e.count + " Egg" + (e.count > 1 ? "s are" : " is") + " laid (apply the result by hand)");
+        if (!(st.prompts || []).some(p => p.fn === "eggBirth" || (p.btns || []).some(b => b.fn === "eggBirth"))) {
+          const n = Math.min(5, e.count | 0);
+          (st.prompts = st.prompts || []).push({
+            id: uid(),
+            title: "Eggs: Birth",
+            text:
+              e.count +
+              " Egg" +
+              (e.count > 1 ? "s are" : " is") +
+              " ready. Hold back with " +
+              n +
+              " Struggle Roll" +
+              (n > 1 ? "s" : "") +
+              " against the Eggs' Violate Rolls" +
+              (e.held ? " (−" + 5 * e.held + ")" : "") +
+              ", or give birth?",
+            btns: [
+              { label: "Hold back", fn: "eggBirth", arg: { hold: 1 } },
+              { label: "Give birth", fn: "eggBirth", arg: { hold: 0 } }
+            ]
+          });
+        }
+        notes.push("Eggs: ready to hatch (" + e.count + ")");
       } else notes.push("Eggs growing: −" + e.pen + " (" + e.age + " / 10 turns)");
+    }
+  },
+  prompts: {
+    eggBirth(a) {
+      const e = fxNamed(ST, "Eggs");
+      if (!e) return;
+      if (a && a.hold) {
+        const r = eggHold(ST, e);
+        if (r.ok) {
+          log("Eggs", r.txt);
+          return;
+        }
+        log("Eggs", r.txt + " · " + eggHatch(ST, e));
+        return;
+      }
+      log("Eggs", eggHatch(ST, e));
     }
   },
   orders: { landed: 10.5 },
@@ -1582,6 +1752,16 @@ function symbolBacklash(st, turns) {
 // actions reach Far characters
 REG("Extreme Stretchiness", {
   order: 30,
+  // Binding Multiple Body Parts with a Single Limb and Grapple Roll (multiBind)
+  mods(st) {
+    return multiBind.mods(st);
+  },
+  rollUI(st, o, rtype, ts, R) {
+    return multiBind.rollUI(st, R);
+  },
+  send(st, o, P) {
+    multiBind.send(st, P);
+  },
   // pulling a Far character Near for 1 AP (not Lead Weight; one with BPD at least theirs may pull them instead)
   ability: {
     name: "Stretch & pull",

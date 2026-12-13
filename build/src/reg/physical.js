@@ -1036,9 +1036,37 @@ REG("Dress Malfunction", {
     ok: () => {
       const t = rollTargets()[0];
       return t && !clothTargetParts(t).length ? "Nothing covers " + tabName(t) + ": no clothing to pull aside" : "";
+    },
+    // "Can be used to steal Items in an Opponent's Hidden Compartment if Character has Sticky Fingers and they Successfully
+    // Target their Breasts": an item hidden in their cleavage (Hidden Compartment, o.hidden "cleavage") is taken on a landed Lewd
+    // Roll at the Breasts, Equipped as Sticky Fingers allows
+    ui: () => {
+      const t = ST.roll.vs && tabOf(ST.roll.vs);
+      const L = t && hasName(ST, "Sticky Fingers") ? dressHidden(t) : [];
+      return L.length
+        ? `<div><label>Steal from the Hidden Compartment</label>${sel(
+            "roll.srItem",
+            [["", "— nothing —"]].concat(L.map(o => [o.id, itemName(o)])),
+            L.some(o => o.id === ST.roll.srItem) ? ST.roll.srItem : ""
+          )}</div>`
+        : "";
+    },
+    info: () => (hasName(ST, "Sticky Fingers") && ST.roll.srItem ? { hcItem: ST.roll.srItem } : {}),
+    land: p => {
+      if (!p.hcItem) return "";
+      const A = tabOf(p.fromId),
+        o = dressHidden(ST).find(x => x.id === p.hcItem);
+      if (!A || !o) return "";
+      if (p.zone !== "B") return "Sticky Fingers: the Breasts weren't Targeted, nothing stolen";
+      ST.items.splice(ST.items.indexOf(o), 1);
+      delete o.hidden;
+      o.eq = true;
+      A.items.push(o);
+      return "Sticky Fingers: " + itemName(o) + " stolen from the Hidden Compartment by " + p.from;
     }
   }
 });
+const dressHidden = t => (t.items || []).filter(o => o.hidden === "cleavage" && !o.dropped && BYKEY[o.key]);
 REG("Dressed For The Occasion", {
   ability: {
     ok: () => (inBattle() ? "Only during a Long Rest" : ""),

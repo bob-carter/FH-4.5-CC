@@ -286,42 +286,62 @@ REG("Fling", {
 const FORGE_CD = { 0: 5, 1: 10, 2: 20, 4: 40, 8: 80, 16: 160 }; // Feathery … Leaden
 // Simplified GM Clothing Rules Option: "exempt them from … Clothing Powered, Transmutation"
 const SIMPLE_CLOTH_NO = "Simplified Clothing Rules: Transmutation can't use their clothing";
-const forgeWhy = (t, o, k) => {
+// Item Recycling: "Those Items must have a Combined Weight that is Equal or Heavier than what is being Forged": the main pick plus
+// up to two more (roll.forgeX1 / forgeX2, more.js); clothing pools its CD the same way (items and clothing aren't mixed)
+const forgeMats = () => {
+  const { t, o } = pickItem();
+  const L = o ? [o] : [];
+  for (const f of ["forgeX1", "forgeX2"]) {
+    const v = ST.roll[f] || "";
+    const x = t.items.find(i => TAB_ID(t) + "|" + i.id === v) || t.clothes.find(i => TAB_ID(t) + "|" + i.id === v);
+    if (x && !L.includes(x)) L.push(x);
+  }
+  return { t, L };
+};
+const forgeWhy = (t, L, k) => {
   if (!k) return "choose what to Forge";
-  if (!o) return "choose the raw material (an item that uses OD, or their own clothing)";
-  if (o.parts && t.simpleCloth) return SIMPLE_CLOTH_NO;
+  if (!L.length) return "choose the raw material (an item that uses OD, or their own clothing)";
+  if (L.some(o => o.parts) && t.simpleCloth) return SIMPLE_CLOTH_NO;
   if (t !== ST) return "the raw material must be on their person";
   const w = itemProps(BYKEY[k], { key: k }).w;
-  if (o.parts) {
+  const cl = L.filter(o => o.parts);
+  if (cl.length && cl.length < L.length) return "use items or clothing, not both";
+  if (cl.length) {
     const need = FORGE_CD[w],
-      cd = Object.values(o.parts).reduce((a, p) => a + (p.cd | 0), 0);
+      cd = cl.reduce((s, o) => s + Object.values(o.parts).reduce((a, p) => a + (p.cd | 0), 0), 0);
     if (need == null) return "Clothing can't be Forged into something that heavy";
-    return cd < need ? o.name + " has " + cd + " CD (" + need + " needed)" : "";
+    return cd < need ? cl.map(o => o.name).join(" + ") + " has " + cd + " CD (" + need + " needed)" : "";
   }
-  const P = itemProps(BYKEY[o.key] || {}, o);
-  if (!P.od) return itemName(o) + " doesn't use OD";
-  if (
-    /Magical Girl|Sentient Sex Doll/.test(itemName(o) + " " + (BYKEY[o.key] || {}).n) ||
-    modOn(o, "Magick Foci") ||
-    modOn(o, "Artifact of Power")
-  )
-    return itemName(o) + " can't be used to Forge";
-  return P.w < w ? itemName(o) + " is lighter than what is Forged" : "";
+  let sum = 0;
+  for (const o of L) {
+    const P = itemProps(BYKEY[o.key] || {}, o);
+    if (!P.od) return itemName(o) + " doesn't use OD";
+    if (
+      /Magical Girl|Sentient Sex Doll/.test(itemName(o) + " " + (BYKEY[o.key] || {}).n) ||
+      modOn(o, "Magick Foci") ||
+      modOn(o, "Artifact of Power")
+    )
+      return itemName(o) + " can't be used to Forge";
+    sum += P.w | 0;
+  }
+  return sum < w
+    ? (L.length > 1 ? "their Combined Weight is lighter" : itemName(L[0]) + " is lighter") + " than what is Forged"
+    : "";
 };
 REG("Forge", {
   spellOk: () => {
-    const { t, o } = pickItem();
-    return forgeWhy(t, o, ST.roll.itemOpt && BYKEY[ST.roll.itemOpt] ? ST.roll.itemOpt : null);
+    const { t, L } = forgeMats();
+    return forgeWhy(t, L, ST.roll.itemOpt && BYKEY[ST.roll.itemOpt] ? ST.roll.itemOpt : null);
   },
   spell: () => {
-    const { t, o } = pickItem();
+    const { t, L } = forgeMats();
     const k = ST.roll.itemOpt && BYKEY[ST.roll.itemOpt] ? ST.roll.itemOpt : null;
-    const why = forgeWhy(t, o, k);
+    const why = forgeWhy(t, L, k);
     if (why) return why;
-    {
-      const L = o.parts ? t.clothes : t.items,
-        i = L.indexOf(o);
-      if (i >= 0) L.splice(i, 1);
+    for (const o of L) {
+      const A = o.parts ? t.clothes : t.items,
+        i = A.indexOf(o);
+      if (i >= 0) A.splice(i, 1);
     }
     ST.items.push({
       id: uid(),
@@ -337,7 +357,7 @@ REG("Forge", {
       mods: [],
       label: "Forged " + BYKEY[k].n
     });
-    return "Forged " + BYKEY[k].n + (o ? " (from " + itemName(o) + ")" : "");
+    return "Forged " + BYKEY[k].n + " (from " + L.map(itemName).join(" + ") + ")";
   }
 });
 REG("Fulgur: Corrupted", {

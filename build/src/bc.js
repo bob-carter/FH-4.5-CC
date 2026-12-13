@@ -293,6 +293,8 @@ function bcRest(st, kind) {
 
 // ---- Curse Rolls that land (ST = the target): place a Curse, or trigger the Forced Activation of the one already placed
 function curseLanded(p) {
+  // Relentless: "This Bonus, however, will not be taken into consideration when Determining the Strength of the Curse"
+  const pStr = Math.max(0, (p.total | 0) - (p.relent | 0));
   const A = tabOf(p.fromId);
   const by = p.fromId;
   const mine = ST.bc.filter(o => o.by === by && BYKEY[o.key] && BYKEY[o.key].b === "Curse");
@@ -319,13 +321,13 @@ function curseLanded(p) {
   {
     const have = x => ST.bc.some(o => o.key === x.key);
     const o0 = ST.bc.find(o => o.key === e.key);
-    if (o0 && (p.total | 0) <= o0.str) {
+    if (o0 && pStr <= o0.str) {
       const rest = list.filter(x => !have(x));
       if (rest.length) e = rest[rnd(rest.length) - 1];
     }
   }
   // Friend Shaped (curseStrX): a Curse Inflicted by Malignus at half Strength (Rounded Down)
-  let str = fl((p.total | 0) * (typeof curseStrX === "function" ? curseStrX(ST, p) : 1));
+  let str = fl(pStr * (typeof curseStrX === "function" ? curseStrX(ST, p) : 1));
   const loc = partLoc(p.part);
   const bn = blessingOf(e.n),
     cp = bn ? ST.bc.find(o => BYKEY[o.key] && BYKEY[o.key].n === bn) : null;
@@ -335,7 +337,7 @@ function curseLanded(p) {
   if (cp) {
     const drop = regReduce("blessingDrop", ST, 10, cp);
     cp.temp = Math.max(0, bStr(cp) - drop);
-    if (cp.temp > (p.total | 0))
+    if (cp.temp > pStr)
       return (
         e.n +
         " (d" +
@@ -347,7 +349,7 @@ function curseLanded(p) {
         " (" +
         cp.temp +
         " left, still above the Curse's " +
-        (p.total | 0) +
+        pStr +
         ")"
       );
     cStr = cp.str | 0;

@@ -25580,7 +25580,7 @@
   },
   "Body|Egg Laying Tentacle|Impregnation is impossible while there are Eggs inside their Womb.": {
    "s": "gap",
-   "why": "Egg Laying Tentacle: at 10 turns the Eggs are only noted as laid: the Struggle Rolls to delay the birth, the cumulative -5, Ahegao, the five-Egg pause and blocking Impregnation aren't applied (Body read claim by claim, 2026-10-29)"
+   "why": "Egg Laying Tentacle: Impregnation is resolved by hand, so it isn't blocked while Eggs are inside (the partial table)"
   },
   "Body|Body|- General Attributes": {
    "s": "skip",
@@ -35952,7 +35952,7 @@
   },
   "Magic|Shadow Puppetry|Breathe life into emptiness. The Character can magically command their Shadow to assist them. While ": {
    "s": "gap",
-   "why": "Shadow Puppetry: the Shadow's own rules (always Near, the Caster's Body Parts for Grappling and Penetration, no HP, unharmable) aren't built (a plain sheet with the Form Characteristics) (claim check v35)"
+   "why": "Shadow Puppetry: this paragraph isn't checked as a whole: always Near (the Following effect), the Main Body roll modifiers, the 100-sided dice and Resistance against rolls at it (the partial table; its Body Parts and no HP are checked, v198.shadow / v35)"
   },
   "Magic|Shadow Puppetry|Being the Shadow of the Caster, they possess the Same Number of Body Parts as them. As such, they fo": {
    "s": "gap",

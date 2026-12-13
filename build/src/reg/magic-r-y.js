@@ -520,6 +520,13 @@ REG("Selective Casting", {
       )}</div>`;
   }
 });
+// "Being the Shadow of the Caster, they possess the Same Number of Body Parts as them. As such, they follow the same rules for
+// Grappling and Penetration": a Shadow (cur.shadowAP) takes its Caster's body parts (engine.js compute)
+function shadowParts(st) {
+  if (!st.cur || !st.cur.shadowAP || typeof TABS === "undefined") return null;
+  const c = TABS.find(x => x !== st && !(x.cur && x.cur.shadowAP) && shadowOf(x) === st);
+  return c ? computeFor(c).parts : null;
+}
 REG("Shadow Puppetry", {
   order: 5,
   orders: { "always.damaged": 29.99 }, // after every other damage step: the Shadow takes nothing
@@ -1480,12 +1487,62 @@ function darkHit(t, p) {
   const t2 = src ? darkDisperse(t, src) : "";
   return t2 ? " · " + t2 : "";
 }
+// "The Void created is stationary and will be given its own Position while the Spell remains Active": those it envelops are moved
+// into a Position of their own (one for all the targets of an AOE cast; voidPlace). "Those trapped can spend 1 AP to remove themselves
+// from a Single-Target Void and 2 AP for an AOE Void": a Trackers button ends the Void on them and returns them to the Position they
+// were taken from (when it is still there)
+let VOID_LAST = null;
+function voidPlace(x) {
+  const t = x.target,
+    from = (groupOf(t) || {}).id || "";
+  const T = fxTargets(x.ts);
+  if (!VOID_LAST || VOID_LAST.ts !== x.ts || VOID_LAST.c !== x.caster || t === T[0]) {
+    placeIn(t, "new");
+    VOID_LAST = { ts: x.ts, c: x.caster, g: (groupOf(t) || {}).id };
+  } else placeIn(t, VOID_LAST.g);
+  return from;
+}
+const voidCost = e => (e.flags && e.flags.voidAoe ? 2 : 1);
 REG("Void", {
-  spellFx: () => ({
-    dis: ["EVA"],
-    flags: { noMove: 1, noTarget: 1, hidden: 1 },
-    note: "Can't move, target or Evade; can't be targeted from outside"
-  })
+  order: 5,
+  orders: { "always.trackerUI": 5.04 },
+  spellFx: (tier, x) => {
+    const from = x && x.apply && x.target ? voidPlace(x) : "";
+    return {
+      dis: ["EVA"],
+      flags: Object.assign(
+        { noMove: 1, noTarget: 1, hidden: 1 },
+        x && x.ts && tsType(x.ts) !== "Single" ? { voidAoe: 1 } : {},
+        from ? { voidFrom: from } : {}
+      ),
+      note: "Can't move, target or Evade; can't be targeted from outside; its own stationary Position"
+    };
+  },
+  always: {
+    trackerUI(st) {
+      const e = fxNamed(st, "Void");
+      if (e) return `<button class="sm" data-a="voidLeave">Leave the Void (${voidCost(e)} AP)</button>`;
+    }
+  },
+  actions: {
+    voidLeave() {
+      const e = fxNamed(ST, "Void");
+      if (!e) return;
+      const ap = voidCost(e);
+      if (auto("abilityCost")) {
+        if (ST.cur.ap < ap) {
+          note("Leaving the Void needs " + ap + " AP.");
+          return;
+        }
+        ST.cur.ap -= ap;
+      }
+      const back = e.flags.voidFrom && ENC.groups.some(g => g.id === e.flags.voidFrom) ? e.flags.voidFrom : "";
+      removeEffect(ST, e.id);
+      if (back) placeIn(ST, back);
+      log("Void", tabName(ST) + " breaks out of the Void" + (auto("abilityCost") ? " · −" + ap + " AP" : ""));
+      commit();
+    }
+  }
 });
 // Wall: a Barrier Roll (Mana Barrier dice and modifiers) sets its HP; it takes Offensive Rolls in the character's stead, and only
 // Physical / Combat Spell damage wears it down. Mana Barrier Specialties work the Wall way (Elemental Absorption = Elemental Protection)

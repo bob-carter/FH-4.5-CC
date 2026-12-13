@@ -714,6 +714,9 @@ function ownedEntries(st) {
   for (const o of st.traits) out.push([o, BYKEY[o.key], "trait"]);
   for (const [k, s] of grantedTraits(st))
     if (!st.traits.some(o => o.key === k)) out.push([{ key: k, on: true, _via: boostLabel(s) }, BYKEY[k], "virt"]);
+  if (typeof possessedTraits === "function")
+    for (const [o, via] of possessedTraits(st))
+      if (!st.traits.some(x => x.key === o.key)) out.push([Object.assign({}, o, { _via: via }), BYKEY[o.key], "virt"]);
   for (const o of st.bc) out.push([o, BYKEY[o.key], "bc"]);
   for (const o of st.items) out.push([o, BYKEY[o.key], "item"]);
   for (const o of st.items) {
@@ -766,6 +769,7 @@ function hasName(st, n) {
   }
   return (
     grantedTraits(st).some(([k]) => BYKEY[k].n === n && ok(k)) ||
+    (typeof possessedTraits === "function" && possessedTraits(st).some(([o]) => BYKEY[o.key].n === n)) ||
     (st.temps || []).some(fx => (fx.grant || []).includes(n)) ||
     st.chars.some(
       o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n && !secOff(st, BYKEY[o.key]) && ok(o.key)
@@ -1004,6 +1008,11 @@ function compute(st) {
     if (e.n === "Multi-Tentacled") {
       for (let i = 1; i <= vOf(o); i++) addPart("Tentacle " + (i + 1), 20, -20, "SEN_TENT", e.n);
     }
+  }
+  // Shadow Puppetry: "they possess the Same Number of Body Parts as them": the Shadow's parts are its Caster's
+  {
+    const sp = typeof shadowParts === "function" ? shadowParts(st) : null;
+    if (sp) parts.splice(0, parts.length, ...sp.map(p => Object.assign({}, p)));
   }
   // the Extra Parts (Default HP, Doc of 2026-11-21: extra Heads, Arms and Legs, Horns, Tongue, Tails, Snake Body, Tentacles) start at
   // 1 HP; they 'must be distributed at least 1 HP from their Max Total' (user ruling 2026-11-21: start them at 1 HP)

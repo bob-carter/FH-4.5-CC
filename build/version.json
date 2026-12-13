@@ -1,7 +1,24 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.198.0",
+  "version": "0.7.199.0",
   "changelog": [
+    {
+      "v": "0.7.199.0",
+      "date": "2026-12-13",
+      "notes": [
+        "Relentless: its Bonus kept on a Curse Roll is left out of the Curse’s Strength",
+        "Possession: the Possessor can use their victim’s Traits as well as their own",
+        "Forge: several Items can be sacrificed together (their Combined Weight), or several Clothes (their combined CD)",
+        "Dress Malfunction with Sticky Fingers: steal an Item from a Hidden Compartment by Targeting the Breasts",
+        "Living Item: Extract a Tsukumogami’s Soul as a Soul Fragment, or Swap it with an Equipped Soul Fragment’s; Merge takes the Fragment’s Soul",
+        "Egg Laying Tentacle: the birth (hold back with Struggle Rolls or give birth), hatching 1-HP Copies of the implanter, Ahegao, the five-Egg pause",
+        "Shinobi No Jutsu: laid Traps keep their OD; once sprung, AOE / Omni hits wear it down",
+        "Mouthful: no Item held in the Mouth while one is held with the Tongue",
+        "Void: its own stationary Position; break out for 1 AP (2 AP from an AOE Void)",
+        "Shadow Puppetry: the Shadow has its Caster’s Body Parts",
+        "Extreme Stretchiness / Super Gelatinous: one Grapple Roll can Bind several Body Parts (their penalties combined)"
+      ]
+    },
     {
       "v": "0.7.198.0",
       "date": "2026-12-13",

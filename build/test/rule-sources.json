@@ -41884,5 +41884,130 @@
    "b": "Physical",
    "q": "Active | Cost: 1 AP per Copy | Neutral Action | Requires Legs Or Snake Body | Must Be Grounded"
   }
+ ],
+ "v198.relent": [
+  {
+   "b": "Physical",
+   "q": "An Attack, Lewd, and Violate Roll that has been changed into a Curse Roll can retain the Bonus. This Bonus, however, will not be taken into consideration when Determining the Strength of the Curse being applied to an Opponent."
+  },
+  {
+   "a": "Relentless: the Bonus is left out of the Strength of any Curse Roll that carries it (a Curse Roll at the same body part, whatever came before)"
+  }
+ ],
+ "v198.possess": [
+  {
+   "b": "Magic",
+   "q": "While Possessing an Opponent, they are free to use both the Traits of their victim and their own."
+  }
+ ],
+ "v198.forge": [
+  {
+   "b": "Magic",
+   "q": "Items on their person that uses OD can be sacrificed in the creation of the Forged Item. Those Items must have a Combined Weight that is Equal or Heavier than what is being Forged."
+  }
+ ],
+ "v198.dress": [
+  {
+   "b": "Physical",
+   "q": "Can be used to steal Items in an Opponent’s Hidden Compartment if Character has Sticky Fingers and they Successfully Target their Breasts."
+  }
+ ],
+ "v198.past": [
+  {
+   "b": "Magic",
+   "q": "This unlocks the potential within the Milk they have gathered, granting anyone who consumes it the Traits of those they have taken the Milk from."
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major | Requires 100 MJ per Trait"
+  }
+ ],
+ "v198.living": [
+  {
+   "b": "Magic",
+   "q": "The Soul Characteristic within a Tsukumogami can be extracted as a Soul Fragment or swapped with a Different One."
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major | Requires an Equipped Soul Fragment | Can only be Cast with Anima."
+  },
+  {
+   "a": "Living Item: Extract needs no Equipped Soul Fragment (it makes one); Merge and Swap need one, as the Requires line says"
+  }
+ ],
+ "v198.eggs": [
+  {
+   "b": "Body",
+   "q": "At the 10th Turn, they will attempt to give Birth."
+  },
+  {
+   "b": "Body",
+   "q": "The Number of Violate Rolls made is Determined by the number of Eggs inside them up to a Max of Five Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "After Succeeding the initial Struggle Rolls, All following Rolls on Each Turn will add a - 5 Modifier"
+  },
+  {
+   "b": "Body",
+   "q": "All Copies will have 1 HP for All Body Parts and No Traits / Koinos Kosmos Characteristics."
+  },
+  {
+   "b": "Body",
+   "q": "Once the Opponent has given birth to 5 Eggs, any remaining inside them that are still growing or are ready to hatch will have their progress halted for 3 Turns."
+  },
+  {
+   "a": "Egg Laying Tentacle: holding back or giving birth is asked each turn from the 10th (a prompt); the remaining Eggs' penalties start again after the 3-Turn halt"
+  }
+ ],
+ "v198.shinOD": [
+  {
+   "b": "Soul",
+   "q": "Caltrops … Held | OD: 4/4 | Evasion Roll of 70 or Greater"
+  },
+  {
+   "b": "Soul",
+   "q": "Traps cannot be Targeted until they have been Triggered at least Once. Afterwards, they can be Targeted as normal with AOE and Omni Actions."
+  },
+  {
+   "b": "Soul",
+   "q": "Ball Bearings … Held | OD: 10/10 | Evasion Roll of 30 or Greater"
+  },
+  {
+   "b": "Soul",
+   "q": "Noise Maker … Held | OD: 1/1 | Evasion Roll of 80 or Greater. Lowered to 40 if the Character has Padded Paws."
+  },
+  {
+   "b": "Soul",
+   "q": "Explosive Powder … Held | OD: 1/1 | Evasion Roll of 50 or Greater"
+  }
+ ],
+ "v198.mouthful": [
+  {
+   "b": "Physical",
+   "q": "Items cannot be Held if they are already holding an Item with their Tongue."
+  }
+ ],
+ "v198.void": [
+  {
+   "b": "Magic",
+   "q": "The Void created is stationary and will be given its own Position while the Spell remains Active. As such, it is possible to break through the darkness depending on how Void was Cast. Those trapped can spend 1 AP to remove themselves from a Single-Target Void and 2 AP for an AOE Void."
+  }
+ ],
+ "v198.shadow": [
+  {
+   "b": "Magic",
+   "q": "Being the Shadow of the Caster, they possess the Same Number of Body Parts as them. As such, they follow the same rules for Grappling and Penetration as their more solid counterpart."
+  }
+ ],
+ "v198.bindMore": [
+  {
+   "b": "Body",
+   "q": "Binding Multiple Body Parts with a Single Limb and Grapple Roll is possible. Doing so will require them to combine the Roll Penlites for Every Body Part Targeted."
+  },
+  {
+   "b": "Body",
+   "q": "Even better is their ability to Grapple with their Gelatinous Body. They can initiate a Grapple Roll with their Main Body to pull the Opponent into themself. The Main Body is capable of Binding Multiple Body Parts."
+  }
  ]
 }
