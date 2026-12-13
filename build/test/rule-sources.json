@@ -42009,5 +42009,99 @@
    "b": "Body",
    "q": "Even better is their ability to Grapple with their Gelatinous Body. They can initiate a Grapple Roll with their Main Body to pull the Opponent into themself. The Main Body is capable of Binding Multiple Body Parts."
   }
+ ],
+ "v200.impreg": [
+  {
+   "b": "Base",
+   "q": "In order to avoid Impregnation, she will need to make a Resistance Roll."
+  },
+  {
+   "b": "Base",
+   "q": "Resistance Roll > or = Opponent Lewd or Violate Dice + (10 x Number of Consecutive Creampies During Battle)"
+  }
+ ],
+ "v200.five": [
+  {
+   "b": "Base",
+   "q": "both will begin Five Turns after the Character has become Impregnated"
+  }
+ ],
+ "v200.barrier": [
+  {
+   "b": "Base",
+   "q": "As a desperate measure, a Mana Barrier can be used to protect her womb from insemination."
+  },
+  {
+   "b": "Base",
+   "q": "if an Opponent has reached Stage 6: Special - Cervix Penetration, a Mana Barrier cannot be used to prevent their seed from flooding her Womb"
+  },
+  {
+   "a": "The Womb's Mana Barrier is a Barrier Roll against the same number she would need on her Resistance Roll, paying the Barrier's usual Mana."
+  }
+ ],
+ "v200.sterile": [
+  {
+   "b": "Body",
+   "q": "It is impossible for the Character to Impregnate anyone."
+  }
+ ],
+ "v200.cradle": [
+  {
+   "b": "Body",
+   "q": "Impregnation is outright impossible. No amount of Semen will ever make her belly swell."
+  }
+ ],
+ "v200.mother": [
+  {
+   "b": "Body",
+   "q": "Her ability to make Resistance Rolls to prevent Impregnation is Disabled, making every creampie capable of Impregnating her."
+  }
+ ],
+ "v200.eggs": [
+  {
+   "b": "Body",
+   "q": "Impregnation is impossible while there are Eggs inside their Womb."
+  },
+  {
+   "a": "Only Eggs laid in her Pussy count as Eggs inside her Womb."
+  }
+ ],
+ "v200.breed": [
+  {
+   "b": "Curses",
+   "q": "Upon having their Womb or Ass filled with Semen, they will make a Resistance Roll against the Curse instead of Impregnation."
+  },
+  {
+   "b": "Curses",
+   "q": "They cannot be Impregnated again until they have given Birth."
+  }
+ ],
+ "v200.semConv": [
+  {
+   "b": "Body",
+   "q": "This requires her to make a Successful Resistance Roll against Impregnation or have Empty Cradle. Once Impregnated, she cannot use Semen Conversion until she has given Birth."
+  }
+ ],
+ "v200.after": [
+  {
+   "b": "Base",
+   "q": "These Effects will last for Five Turns before disappearing."
+  }
+ ],
+ "v200.bump": [
+  {
+   "b": "Base",
+   "q": "The Character must make a Successful Dice Roll at the start of Every Turn or else suffer -1 Action for that Turn."
+  },
+  {
+   "b": "Base",
+   "q": "or else suffer -2 Action for that Turn. This chance is determined by a 2 Sided Dice. Must Roll a 1 to Succeed."
+  }
+ ],
+ "v200.heart": [
+  {
+   "b": "Soul",
+   "q": "Cannot be used to protect against Impregnation."
+  }
  ]
 }

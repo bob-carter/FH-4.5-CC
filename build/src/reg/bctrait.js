@@ -1138,19 +1138,29 @@ REG("Infection", {
     return t;
   }
 });
+const semConvFrom = (st, o, A) => {
+  o.from = [...new Set((o.from || []).concat(TAB_ID(A)))];
+  return "Semen Conversion: " + tabName(A) + "'s Traits can be assimilated (one per battle)";
+};
 REG("Semen Conversion", {
   order: 10,
-  orders: { semen: 10.05 },
+  orders: { semen: 10.05, pregResisted: 10.01 },
+  // "This requires her to make a Successful Resistance Roll against Impregnation or have Empty Cradle": the Semen of whoever she
+  // resisted (pregResisted), or any Semen with Empty Cradle (the noPreg flag)
   semen(st, o, hole, A) {
-    if (!A || hole !== "Pussy") return;
-    o.from = [...new Set((o.from || []).concat(TAB_ID(A)))];
-    return "Semen Conversion: " + tabName(A) + "'s Traits can be assimilated (one per battle)";
+    if (!A || hole !== "Pussy" || !computeFor(st).flags.noPreg) return;
+    return semConvFrom(st, o, A);
+  },
+  pregResisted(st, o, A) {
+    return semConvFrom(st, o, A);
   },
   ability: {
     name: "Assimilate a Trait (Semen Conversion)",
     ok: () => {
       const o = recOf(ST, "Semen Conversion");
-      if (!o || !(o.from || []).length) return "Needs Semen in her Womb first";
+      if (ST.preg && (ST.preg.stage || ST.preg.due)) return "Impregnated: not until she has given Birth";
+      if (!o || !(o.from || []).length)
+        return "Needs Semen in her Womb first (a Successful Resistance Roll against Impregnation, or Empty Cradle)";
       return o.usedBattle ? "One Trait per battle" : "";
     },
     ui: () => {

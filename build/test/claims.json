@@ -20779,8 +20779,8 @@
    "where": "entry Blank Slate: Womb (its data / registry record)"
   },
   "Body|Requires Breedable, Nursery, or Baby Factory|Calling her fertile would be an understatement. Her ability to make Resistance Rolls to prevent Impr": {
-   "s": "gap",
-   "why": "Mother Of A Thousand Young: her Resistance Roll against Impregnation being Disabled isn't shown (Impregnation is resolved by hand) (claim check v33)"
+   "s": "built",
+   "where": "Mother Of A Thousand Young (reg/body-m-r.js): rule pregNoRes, impregCheck (actions-sens.js) Impregnates her with no Resistance Roll; v200.mother"
   },
   "Body|Requires Breedable, Nursery, or Baby Factory|- Tiredness": {
    "s": "built",

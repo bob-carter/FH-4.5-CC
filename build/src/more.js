@@ -1239,6 +1239,7 @@ function moreBattleEnd(st) {
   delete st.cur.rewound;
   delete st.cur.phaseInv;
   delete st.cur.teats;
+  delete st.cur.creampies; // Impregnation: Consecutive Creampies During Battle
   delete st.cur.anima;
   ENC.bonds = (ENC.bonds || []).filter(b => !b.members.includes(TAB_ID(st)));
   // effects flagged battleOnly end for everyone, then the records' battleEnd (the Blessing & Curse band ran in bcBattleEnd)

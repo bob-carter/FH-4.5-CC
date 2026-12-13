@@ -1499,6 +1499,11 @@ REG("Egg Laying Tentacle", {
   // the Eggs grow over 10 turns: each turn −1 per Egg (at most −5 a turn, −50 in all) to Offensive, Evasion, Escape, Struggle
   // and MR; from the 10th turn the birth is asked each turn (eggBirth)
   always: {
+    // "Impregnation is impossible while there are Eggs inside their Womb" (the Eggs effect names the hole they were last laid in)
+    pregBlock(st) {
+      const e = fxNamed(st, "Eggs");
+      if (e && /\(Pussy\)/.test(e.note || "")) return "Eggs are inside her Womb";
+    },
     turnStart(st, notes) {
       const e = fxNamed(st, "Eggs");
       if (!e) return;
@@ -1553,7 +1558,7 @@ REG("Egg Laying Tentacle", {
       log("Eggs", eggHatch(ST, e));
     }
   },
-  orders: { landed: 10.5 },
+  orders: { landed: 10.5, "always.pregBlock": 5.01 },
   // a Violate reaching Stage 4 (Pussy) or 5 (Mouth / Ass) lays an Egg (after Violence)
   landed(A, o, T, p) {
     if (!T || p.type !== "VIO") return;

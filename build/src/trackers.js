@@ -201,6 +201,8 @@ function cumHook(st, willing, cause) {
         const b = bcSemen(t, hole, st);
         if (b) out.push(tabName(t) + ": " + b);
       }
+      if (hole === "Pussy" && (t.pen.Pussy | 0) > 0 && !stillOn(t) && !regFirst("semenGuard", t, hole, st))
+        out.push(impregCheck(t, st)); // Impregnation (actions-sens.js)
       CUM_X = 1;
     });
   });

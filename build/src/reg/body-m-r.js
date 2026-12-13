@@ -170,7 +170,8 @@ REG("Modification Tentacle", {
 // Mother Of A Thousand Young: rolls how many babies on Impregnation (Tiredness after birth × babies, engine.js)
 REG("Mother Of A Thousand Young", {
   order: 30,
-  rules: { pregnancyFlip: 1 },
+  // "Her ability to make Resistance Rolls to prevent Impregnation is Disabled, making every creampie capable of Impregnating her"
+  rules: { pregnancyFlip: 1, pregNoRes: 1 },
   sync(st) {
     const P = st.preg;
     if (!P.stage) {

@@ -109,6 +109,8 @@
 //   item records:  itemHit(st, o, attacker, p) → {txt, done}: the item itself was aimed at (Hardening Glue, Pasties); done skips the OD damage
 //                  destroyed(st, o) → text: its OD reached 0 (Pressure Tank loses its Milk)
 //                  semenGuard   bcSemen (receiver)  hole, from               true = the semen slots get guarded = true
+//                  pregBlock    impregWhy (receiver) giver                   text: why she can't be Impregnated now
+//                  pregResisted impregRes (receiver) giver                   text: she resisted Impregnation from the giver
 //                  semen        bcSemen (receiver)  hole, from, guarded      text
 //                  cum          bcSemen (giver)     hole, receiver           text
 //   Clothing       clothHitBefore hitCloth          piece, part, amount      true = SP doesn't protect it
@@ -293,6 +295,8 @@ const REG_HOOKS = [
   "curseOn",
   "armorDN",
   "semenGuard",
+  "pregBlock",
+  "pregResisted",
   "restBlock",
   "ppChange",
   "pp100",

@@ -215,9 +215,16 @@ function breedBirth(st, o) {
 }
 REG("Breedgasm", {
   order: 10,
-  orders: { turnStart: 10.13, semen: 10.08 },
+  orders: { turnStart: 10.13, semen: 10.08, pregBlock: 10.01 },
+  // "Upon having their Womb or Ass filled with Semen, they will make a Resistance Roll against the Curse instead of Impregnation"
   semen(st, o, hole, A, guard) {
-    if (!guard && hole === "Ass" && (st.pen.Ass | 0) >= 5) return curseAct(st, "Breedgasm", {});
+    if (!guard && ((hole === "Ass" && (st.pen.Ass | 0) >= 5) || (hole === "Pussy" && (st.pen.Pussy | 0) > 0)))
+      return curseAct(st, "Breedgasm", {});
+  },
+  // "They cannot be Impregnated again until they have given Birth"; and its Resistance Roll replaces Impregnation
+  pregBlock(st, o) {
+    if (bcS(o).preg) return "Pseudo-Pregnant with a Curse Egg";
+    if ((o.str | 0) > 0) return "Breedgasm: the Resistance Roll against the Curse replaces Impregnation";
   },
   // the Curse Egg grows for 10 turns, then the birth (or Struggle to delay it)
   turnStart(st, o, notes) {

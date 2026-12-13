@@ -1,9 +1,9 @@
-Full check: current v0.7.199.0 against HEAD (cfdbe9f)
+Full check: current v0.7.200.0 against HEAD (d320971)
 Goldens: 2441 / 2441 match
-Interactions: 26 / 26 match
-Tables: 2 differences (476 entries)
-  SR Dress Malfunction: differs
-  FX_DEFS Void: differs
-Rules: 2542 / 2542 pass
+Interactions: 25 / 26 match
+  cum and milk: ejaculate state log, milk state
+Tables: 1 differences (476 entries)
+  ABIL Semen Conversion: differs
+Rules: 2554 / 2554 pass
 Files: 71 / 71 pass
-FAILED in 287 s
+FAILED in 260 s

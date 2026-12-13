@@ -1350,6 +1350,13 @@
    "lifetime": "battle",
    "note": "Jump!: the turn they last Jumped",
    "cleared": []
+  },
+  "creampies": {
+   "lifetime": "battle",
+   "note": "Impregnation: Consecutive Creampies During Battle (+10 each to the number to resist)",
+   "cleared": [
+    "moreBattleEnd"
+   ]
   }
  }
 }

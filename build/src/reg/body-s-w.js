@@ -452,6 +452,10 @@ REG("Starry", {
     if (st.cur.inBattle && defeatedNow(st)) swapChar(st, "Starry", "Jaded", "Defeated");
   }
 });
+// Sterile: "It is impossible for the Character to Impregnate anyone" (impregWhy)
+REG("Sterile", {
+  rules: { sterile: 1 }
+});
 REG("Sticks & Stones", {
   order: 20,
   // resisted: the target picks +5 Attack, Lewd or Curse for the rest of the battle

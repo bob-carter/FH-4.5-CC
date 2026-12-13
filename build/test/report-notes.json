@@ -1436,11 +1436,6 @@
    "It hits Near opponents only (the rule says All Opponents); Equipped Items; Physical vs Spell by what was sacrificed."
   ],
   [
-   "Egg Laying Tentacle",
-   "Eggs laid at Stage 4 / 5, +10 Sensitivity each, the growing penalty each turn (−1 per Egg, max −5 a turn, −50 in all) and the laying at 10 turns.",
-   "Impregnation impossible while Eggs are inside (Impregnation is resolved by hand)."
-  ],
-  [
    "Codependency",
    "Ally gifts doubled; Hypnotic Suggestion needs two Resistance Rolls; Sticks & Stones 10; Honeyed Words halved; Hypnagogic Tone doubled; Command −10 per success; Task −10; Triggered doubled.",
    "Come Get Some (affected when an Ally is Targeted) and Help Me."
@@ -1577,8 +1572,8 @@
   ],
   [
    "Semen Conversion",
-   "Semen in her Pussy lets her assimilate one of that character's Traits per battle (an ability).",
-   "The Resistance Roll against Impregnation it needs; zero default Traits and no Traits from Level Ups."
+   "A Successful Resistance Roll against Impregnation (or Empty Cradle) lets her assimilate one of that character's Traits per battle (an ability); not while Impregnated.",
+   "Zero default Traits and no Traits from Level Ups."
   ],
   [
    "Scavenger",
@@ -1676,11 +1671,6 @@
    "Ronove: Dictate (no Seal record); a Wearable Item held in the Mouth (its claim not yet re-read after Held Wearables)."
   ],
   [
-   "Breedgasm",
-   "Ass at Stage 5 filled with Semen (or Impregnated, by hand) sets it off; Pseudo-Pregnant for 10 turns at −2 per turn; a Struggle delays the birth for −5 more; the birth: Ahegao and a Curse Egg dropped Near them (Egg Nuke); the Forced effects.",
-   "The birth exposing them (unequipping what covers the Pussy or Ass) and taking their whole turn; no Impregnation until the birth; the Curse Egg crushed by someone else making them docile and obedient for 5 turns."
-  ],
-  [
    "Apparition",
    "No Body (Body Characteristics, Physical Traits, Mana, BPD and WC off); purely Physical actions pass through them both ways until they are Made Physical (automatically by Milk / Semen or an Anima Imbued action, for the Remainder of the Battle; a toggle for light); its immunities; Imbuement for 1 AP; only Anima Imbued Spells; only Soul Fragments / Apparition Tsukumogami carried; a Flashlight in range makes them affected by Physical Actions for 2 Turns.",
    "Shared HP, HP not Restored (reset at the End of Battle); Made Physical by a Cellphone Light (the toggle; an Open rule question); Incorporeal making them Physical for its duration."
@@ -1771,11 +1761,6 @@
    "General / Upper / Lower Main Characteristics other than Form and Breast; Removed ones restored at the End of Battle; keeping the alterations."
   ],
   [
-   "Mother Of A Thousand Young",
-   "Tiredness and Mana Redirected to Womb as bonuses, Hormone Flood and Baby Bump negated, the d100 babies, Tiredness × babies after Birth.",
-   "Her Resistance Roll against Impregnation Disabled (Impregnation is resolved by hand)."
-  ],
-  [
    "Teleportation",
    "Teleporting a Character it can Target; Teleporting away in place of an Evasion Roll (not against a top-20% roll).",
    "Another Character only Once per Turn; Vertical Distance (Airborne, falling Items and Characters, catching them); freely Changing Position while Threatened or Surrounded."
@@ -1837,8 +1822,8 @@
   ],
   [
    "Impregnation",
-   "Slow / Fast Pregnancy stages and turn limits.",
-   "Protecting the womb with a Mana Barrier and Heart Protection (Impregnation is resolved by hand, including its Resistance Roll); starting Five Turns after Impregnation; Baby Bump's d2 roll and Pregnancy Glow's +1 AP (shown only); the After-Birth effects lasting Five Turns (they never wear off); Birthing at a Short Rest: delaying it there, no Recovery or Survival Traits during it, One-Off Threat automatically, Hostile Surroundings / Enemy Territory on a 1 or 2."
+   "Semen inside her Pussy asks for her Resistance Roll (with her Impregnation Resistance) against the Opponent's Violate Dice + Impregnation Roll + 10 per creampie this battle, or a Mana Barrier (not at Stage 6); the pregnancy starting Five Turns later; Slow / Fast stages and turn limits; Baby Bump's d2 roll; the After-Birth effects lasting Five Turns.",
+   "Heart Protection kept out of it (it has no Impregnation prompt yet); Pregnancy Glow's +1 AP (shown only); the After-Birth effects waiting for her Next Battle when she gave Birth outside one; Birthing at a Short Rest: delaying it there, no Recovery or Survival Traits during it, One-Off Threat automatically, Hostile Surroundings / Enemy Territory on a 1 or 2."
   ],
   [
    "Hyper Sensitive Body",
@@ -1964,11 +1949,6 @@
    "Blacksmith / Handyman / Tinker",
    "The repair roll (Max Total ID), Once Per Item at a Successful Rest; each Trait's own item categories (Blacksmith Weapons and Shields, Handyman Apparel / Ordinary / Pacification Equipment / Something items, Tinker High Tech).",
    "Blacksmith's Armor Pieces, Handyman's Clothing, and Tinker's Metallic Frame, Cybernetic Body Parts, R.A.P.E, Mech Suit and Power Armor (the repair Roll reaches Items only)."
-  ],
-  [
-   "Sterile",
-   "Its requirements; the Balls' doubled Resistance and Max Mana.",
-   "Impossible to Impregnate anyone."
   ],
   [
    "True Shapeshifter",

@@ -818,6 +818,15 @@ function endTurn() {
       notes.push("−" + ST.cur.apDebt + " AP spent in advance (" + DTF + ")");
       ST.cur.apDebt = 0;
     }
+    // Baby Bump (Pregnancy Stage 4 / 5): "a Successful Dice Roll at the start of Every Turn or else suffer -1 Action (Stage 5: -2) …
+    // a 2 Sided Dice. Must Roll a 1 to Succeed"; Mother Of A Thousand Young negates it (pregnancyFlip)
+    const pg = ST.preg && ST.preg.stage;
+    if (ST.cur.inBattle && (pg == 4 || pg == 5) && !regRule(ST, "pregnancyFlip")) {
+      const r = rnd(2),
+        n = pg == 5 ? 2 : 1;
+      if (r === 2) ST.cur.ap = Math.max(0, ST.cur.ap - n);
+      notes.push("Baby Bump: d2 = " + r + (r === 2 ? ", −" + n + " AP this turn" : ""));
+    }
   }
   if (ST.cur.manaAura && auto("turnOther")) {
     const L = TABS.filter(
@@ -895,7 +904,26 @@ function endTurn() {
     }
   });
   if (auto("turnOther") && ST.ejac.refractory > 0) ST.ejac.refractory--;
-  if (auto("turnOther") && ST.preg.stage && ST.preg.stage !== "B") {
+  if (auto("turnOther") && ST.preg.due > 0) {
+    ST.preg.due--;
+    if (!ST.preg.due) {
+      delete ST.preg.due;
+      ST.preg.stage = 1;
+      ST.preg.turn = 0;
+      if (!ST.status.some(s => s.name === "Pregnant")) ST.status.push({ name: "Pregnant", turns: null });
+      notes.push("Pregnancy begins (stage 1)");
+    } else notes.push("Impregnated: the pregnancy begins in " + ST.preg.due + " turn" + (ST.preg.due > 1 ? "s" : ""));
+  } else if (auto("turnOther") && ST.preg.stage === "B") {
+    // "These Effects will last for Five Turns before disappearing"
+    ST.preg.turn++;
+    if (ST.preg.turn >= 5) {
+      ST.preg.stage = 0;
+      ST.preg.turn = 0;
+      delete ST.preg.babies;
+      ST.status = ST.status.filter(s => s.name !== "Pregnant");
+      notes.push("The after-birth effects wear off");
+    }
+  } else if (auto("turnOther") && ST.preg.stage && ST.preg.stage !== "B") {
     ST.preg.turn++;
     const per = ST.preg.mode === "Slow" ? 20 : 2;
     const ns = Math.min(5, 1 + fl(ST.preg.turn / per));
@@ -922,6 +950,90 @@ function endTurn() {
     );
   log("End of turn → Turn " + ST.cur.turn, notes.join(" · "));
 }
+// ---- Impregnation (Base Mechanics): "Every time a Womb is filled with Semen, there is a chance her belly will become swollen with
+// children. In order to avoid Impregnation, she will need to make a Resistance Roll … Resistance Roll > or = Opponent Lewd or Violate
+// Dice + (10 x Number of Consecutive Creampies During Battle)". The Opponent's side: their Violate Dice, their Lewd or Violate
+// Impregnation Roll (IMPR: the Balls, Hyperspermia, Extra Thick Load …) and 10 per creampie this battle (cur.creampies, this one
+// included). Her side: Resistance and the Womb's Impregnation Resistance (RES@IMP). "A Mana Barrier can be used to protect her womb
+// … if an Opponent has reached Stage 6: Special - Cervix Penetration, a Mana Barrier cannot be used". Pregnancy "will begin Five
+// Turns after the Character has become Impregnated" (preg.due)
+function impregNeed(t, A) {
+  const aC = computeFor(A);
+  return (aC.dice.VIO || 100) + (aC.stats.IMPR | 0) + 10 * (t.cur.creampies | 0);
+}
+// why she can't be Impregnated now ("" = she can): already Pregnant (or due), the noPreg flag, a Sterile giver (rule sterile),
+// and the records' pregBlock (Eggs inside her, Breedgasm's Pseudo-Pregnancy, Breedgasm resisted instead)
+function impregWhy(t, A) {
+  if (t.preg && (t.preg.stage || t.preg.due)) return "already Pregnant";
+  if (computeFor(t).flags.noPreg) return "Impregnation is impossible for her";
+  if (A && regRule(A, "sterile")) return tabName(A) + " can't Impregnate anyone";
+  return (REG_N && regFirst("pregBlock", t, A)) || "";
+}
+const impregBarOK = t => (computeFor(t).dice.BAR | 0) > 0 && (t.pen.Pussy | 0) < 6;
+// Semen inside her Pussy from A (cumHook): count the creampie, then the roll (her prompt) or the reason there is none
+function impregCheck(t, A) {
+  t.cur.creampies = (t.cur.creampies | 0) + 1;
+  const why = impregWhy(t, A);
+  if (why) return tabName(t) + ": no Impregnation (" + why + ")";
+  const need = impregNeed(t, A);
+  if (regRule(t, "pregNoRes")) return tabName(t) + ": " + impregnate(t, "no Resistance Roll against Impregnation");
+  (t.prompts = t.prompts || []).push({
+    id: uid(),
+    title: "Impregnation",
+    text:
+      "Semen from " +
+      tabName(A) +
+      " fills her Womb. A Resistance Roll of " +
+      need +
+      " or more avoids Impregnation" +
+      (impregBarOK(t) ? " (or protect the Womb with a Mana Barrier)" : "") +
+      ".",
+    btns: [{ label: "Resistance Roll", fn: "impregRes", arg: { a: TAB_ID(A), need }, cls: "primary" }].concat(
+      impregBarOK(t) ? [{ label: "Mana Barrier", fn: "impregBar", arg: { a: TAB_ID(A), need } }] : []
+    )
+  });
+  return tabName(t) + ": Impregnation Resistance Roll needed (" + need + ")";
+}
+function impregnate(t, why) {
+  t.preg.due = 5;
+  return "Impregnated (" + why + "): the pregnancy begins in 5 turns";
+}
+// her Resistance Roll against Impregnation: Resistance plus the Impregnation Resistance (RES@IMP)
+function impregRes(t, need) {
+  const sC = computeFor(t);
+  const r = rnd(sC.dice.RES || 100);
+  const tot =
+    fl(r * ((sC.rolls.RES || {}).factor || 1)) + ((sC.rolls.RES || {}).add | 0) + (sC.g("RES", "IMP").add | 0);
+  return { ok: tot >= need, tot };
+}
+PROMPT_FN.impregRes = a => {
+  const A = tabOf(a.a);
+  const r = impregRes(ST, a.need);
+  if (r.ok) {
+    const x = A && REG_N ? regJoin(" · ", regFire("pregResisted", ST, A)) : "";
+    log("Impregnation", "Resistance " + r.tot + " vs " + a.need + ": avoided" + (x ? " · " + x : ""));
+  } else log("Impregnation", "Resistance " + r.tot + " vs " + a.need + ": " + impregnate(ST, "failed Resistance Roll"));
+};
+// a Mana Barrier over the Womb: a Barrier Roll against the same number, paying the Barrier's Mana (the dice rolled) as any Barrier
+PROMPT_FN.impregBar = a => {
+  const sC = computeFor(ST);
+  const raw = rnd(sC.dice.BAR || 100),
+    tot = fl(raw * ((sC.rolls.BAR || {}).factor || 1)) + ((sC.rolls.BAR || {}).add | 0);
+  const m = auto("barrierMana") ? manaAdj(raw, false) : 0;
+  if (m) payMana(m);
+  const ok = tot >= a.need;
+  log(
+    "Impregnation",
+    "Mana Barrier " +
+      tot +
+      " vs " +
+      a.need +
+      " (−" +
+      m +
+      " Mana): " +
+      (ok ? "the Womb is protected" : impregnate(ST, "the Barrier failed"))
+  );
+};
 PROMPT_FN.birth = () => {
   ST.preg.stage = "B";
   lactCause(ST, "Pregnancy");
