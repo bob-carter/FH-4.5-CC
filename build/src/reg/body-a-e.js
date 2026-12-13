@@ -870,14 +870,14 @@ REG("Corrupting Cum", {
       const resist = t.id.type === "Heroine" && rollCheck(t, "RES", A.cur.lastHit | 0 || 50, "Corrupting Cum");
       if (resist) out.push("Corrupting Cum resisted");
       else {
-        const dC = corrGain(t, CUM_CORR[i]);
+        const dC = corrGain(t, ovfX(CUM_CORR[i]));
         out.push("Corrupting Cum: +" + dC + " Corruption");
       }
     }
     if (hasName(t, "Holy") || isMG(t) || dragonOrigin(t) === 2) {
       const tC = computeFor(t);
-      t.hp["Main Body"] = Math.max(0, tC.hpOf("Main Body") - CUM_DMG[i]);
-      out.push("Corrupting Cum burns: −" + CUM_DMG[i] + " HP");
+      t.hp["Main Body"] = Math.max(0, tC.hpOf("Main Body") - ovfX(CUM_DMG[i]));
+      out.push("Corrupting Cum burns: −" + ovfX(CUM_DMG[i]) + " HP");
     }
     return out.join(" · ") || undefined;
   }
@@ -1663,17 +1663,18 @@ REG("Extra Quiet", {
 // Extra Thick Load: Semen landing on the Legs gives −5 Evasion, Stacked, Automatically Removed at the end of Battle (user ruling
 // 2026-12-02: the Legs are Targeted by an Outside Ejaculation aimed at them)
 function thickLoadLegs(st, t) {
-  const e = fxNamed(t, "Extra Thick Load");
+  const e = fxNamed(t, "Extra Thick Load"),
+    v = ovfX(5); // Overflow: doubled
   if (e) {
-    e.mods.EVA = (e.mods.EVA | 0) - 5;
+    e.mods.EVA = (e.mods.EVA | 0) - v;
     e.note = "Sticky Legs: " + e.mods.EVA + " Evasion until the end of Battle";
   } else
     addEffect(t, {
       name: "Extra Thick Load",
       src: tabName(st),
-      mods: { EVA: -5 },
+      mods: { EVA: -v },
       flags: { battleOnly: 1 },
-      note: "Sticky Legs: −5 Evasion until the end of Battle"
+      note: "Sticky Legs: −" + v + " Evasion until the end of Battle"
     });
   return tabName(t) + ": Extra Thick Load on the Legs (" + fxNamed(t, "Extra Thick Load").mods.EVA + " Evasion)";
 }

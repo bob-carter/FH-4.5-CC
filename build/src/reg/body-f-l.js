@@ -783,7 +783,7 @@ REG("Invigorating Cum", {
       Object.entries(t.penBy || {}).forEach(([hole, b]) => {
         if (!b || b.by !== TAB_ID(st)) return;
         const tC = computeFor(t);
-        const [mm, hp] = forced ? [manaLost, manaLost] : (INVIG_HOLE[hole] || [10, 2]).map(v => v * x);
+        const [mm, hp] = (forced ? [manaLost, manaLost] : (INVIG_HOLE[hole] || [10, 2]).map(v => v * x)).map(ovfX); // Overflow ×2
         t.hp["Main Body"] = Math.min(
           tC.maxOf("Main Body"),
           tC.hpOf("Main Body") + fl(hp * blessedF(t, "Loved Existence"))

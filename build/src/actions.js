@@ -1533,6 +1533,14 @@ function doCombatRoll() {
       ST.cur.ap = Math.max(0, ST.cur.ap - w);
       dmgTxt += " · −" + w + " AP";
     }
+    {
+      // Pregnancy Glow (Stage 5): "+1 AP to All Opponents who Target her" (once for each Offensive Roll aimed at her)
+      const T0 = rollTargets()[0];
+      if (T0 && T0 !== ST && !isAlly(T0, ST) && T0.preg && String(T0.preg.stage) === "5" && !T0.preg.wait) {
+        ST.cur.ap++;
+        dmgTxt += " · +1 AP (" + tabName(T0) + "'s Pregnancy Glow)";
+      }
+    }
     if (ST.cur.discount) {
       dmgTxt += " · Showboasting −" + ST.cur.discount + " AP";
       ST.cur.discount = 0;

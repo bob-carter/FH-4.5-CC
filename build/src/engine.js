@@ -1447,7 +1447,7 @@ function compute(st) {
     }
   }
   // pregnancy
-  const pg = st.preg.stage;
+  const pg = st.preg.wait ? 0 : st.preg.stage; // a Birth outside Battle: the After-Birth effects wait for her next Battle
   if (pg) {
     const P = PREG[pg];
     const lab = "Pregnancy " + (pg === "B" ? "(after birth)" : "stage " + pg);

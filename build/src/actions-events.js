@@ -165,6 +165,10 @@ const ACT = {
     if (isTransformed(ST)) formSwitch(ST, "base", "Battles start Untransformed");
     ST.cur.turn = 1;
     ST.cur.ap = C.stats.AP;
+    {
+      const w = birthWaitStart(ST);
+      if (w) log("Pregnancy", w);
+    }
     ST.cur.corrSpent = 0;
     ST.cur.sensThisTurn = 0;
     ST.orgasms = 0;
@@ -249,6 +253,10 @@ const ACT = {
       }
     }
     ST.cur.repaired = { _long: 1 }; // a Long Rest (Proper Cleaning restores fully only then)
+    {
+      const b = restBirth("long"); // a Birth delayed until the Rest
+      if (b) log("Long Rest", b);
+    }
     C.parts.forEach(p => {
       if (!C.cyber.parts.has(p.n) && !(ST.cur.lasting || {})[p.n]) ST.hp[p.n] = C.maxOf(p.n); // Lasting Damage stays (Portal Slice)
     });
@@ -1026,6 +1034,7 @@ const ACT = {
       const b = ST.cur.pp;
       ST.cur.pp = Math.max(0, ST.cur.pp - 800);
       ST.ejac.refractory = refractoryTurns(ST);
+      OVF = 1;
       ST.ejac.consec = 0;
       ST.ejac.delays = 0;
       ST.ejac.bonus = 0;
@@ -2133,9 +2142,9 @@ Object.assign(PROMPT_FN, {
     if (t) log(src || "Special Status Effect", specialSet(t, n));
   },
   ejacOutside(a) {
-    const [id, c, legs] = String(a).split("|"),
+    const [id, c, legs, ov] = String(a).split("|"),
       t = tabOf(id);
-    if (t) log("Ejaculation Outside", ejacOutsideOn(ST, t, +c || 0, legs === "legs"));
+    if (t) log("Ejaculation Outside", ejacOutsideOn(ST, t, +c || 0, legs === "legs", +ov || 1));
   },
   // a Challenge to a Threatened / Surrounded move: ST makes the Offensive Roll (k) at the mover; beating the Escape Roll, it lands
   // Successfully Targeted (no defence)
@@ -2183,8 +2192,9 @@ Object.assign(PROMPT_FN, {
     log("Sticky Rope: Escape", goopRopeEscape(ST) || "no Rope stuck to them");
   },
   ejacFunnel(a) {
-    const t = tabOf(a);
-    if (t) log("Ejaculation into the Funnel Gag", ejacFunnel(ST, t));
+    const [id, ov] = String(a).split("|"),
+      t = tabOf(id);
+    if (t) log("Ejaculation into the Funnel Gag", ejacFunnel(ST, t, +ov || 1));
   }
 });
 Object.assign(PROMPT_FN, REACT_FN, {

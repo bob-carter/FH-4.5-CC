@@ -483,8 +483,22 @@ function climax() {
 }
 // Refractory Period after an Ejaculation: 1 turn, +1 for each owned entry with the rule refractoryPlus (they stack); none
 // with noEjacDelay (Firehose)
+// Overflow doubles the Refractory Period Penalty of the Balls Secondary Characteristics it lists (OVF, trackers.js)
+const OVF_REFR = [
+  "Extra Thick Load",
+  "Aphrodisiac Cum",
+  "Brainwashing Cum",
+  "Invigorating Cum",
+  "Purifying Cum",
+  "Corrupting Cum"
+];
 const refractoryTurns = st =>
-  regRule(st, "noEjacDelay") ? 0 : 1 + regOwned(st).filter(([, , R]) => R.rules && R.rules.refractoryPlus).length;
+  regRule(st, "noEjacDelay")
+    ? 0
+    : 1 +
+      regOwned(st)
+        .filter(([, , R]) => R.rules && R.rules.refractoryPlus)
+        .reduce((a, [, e]) => a + (OVF_REFR.includes(e.n) ? OVF : 1), 0);
 // Base Mechanics, Refractory Period: "Characters cannot Ejaculate back to back … Ejaculation is Disabled for 1 Turn Every time
 // they Ejaculate" (Forced or Willing): refused while it lasts. Ejaculating also drops any Willing Ejaculation chance still pending
 function ejacRefused(st, what) {
@@ -582,6 +596,7 @@ const PROMPT_FN = {
     const b = ST.cur.pp;
     ST.cur.pp = Math.max(0, ST.cur.pp - 800);
     ST.ejac.refractory = Math.max(refractoryTurns(ST), ST.ejac.refrMin | 0);
+    OVF = 1;
     delete ST.ejac.refrMin;
     ST.ejac.bonus = 0;
     ST.ejac.delays = 0;
@@ -673,6 +688,8 @@ const PROMPT_FN = {
     }
   },
   restHalf() {
+    const b = restBirth("short"); // One-Off Threat: Automatically Give Birth
+    if (b) return log("Short Rest", b);
     rest(0.5, "Short Rest (½)");
   },
   restQuarter() {
@@ -683,6 +700,14 @@ const PROMPT_FN = {
   },
   restRoll(n) {
     const r = rnd(n);
+    if (r <= 2 && birthDue(ST)) {
+      // Hostile Surroundings & Enemy Territory: "Give Birth if a 1 or 2 is Rolled"
+      log(
+        (n === 4 ? "Hostile Surroundings" : "Enemy Territory") + " rest roll",
+        "d" + n + " = " + r + ": " + restBirth("short")
+      );
+      return;
+    }
     // Alert: a Struggle Roll of 50+ ignores the Consequence (Dedicated Warrior ~Survival~: no roll needed)
     const alertDW = regRule(ST, "alert") && regRule(ST, "dwUpgrades");
     if (n !== 4 && r > 4 && regRule(ST, "alert") && (alertDW || rollCheck(ST, "STR", 50, "Alert"))) {
@@ -913,7 +938,7 @@ function endTurn() {
       if (!ST.status.some(s => s.name === "Pregnant")) ST.status.push({ name: "Pregnant", turns: null });
       notes.push("Pregnancy begins (stage 1)");
     } else notes.push("Impregnated: the pregnancy begins in " + ST.preg.due + " turn" + (ST.preg.due > 1 ? "s" : ""));
-  } else if (auto("turnOther") && ST.preg.stage === "B") {
+  } else if (auto("turnOther") && ST.preg.stage === "B" && !ST.preg.wait) {
     // "These Effects will last for Five Turns before disappearing"
     ST.preg.turn++;
     if (ST.preg.turn >= 5) {
@@ -932,11 +957,15 @@ function endTurn() {
       notes.push("Pregnancy stage " + ns);
       if (ns >= 4) lactCause(ST, "Pregnancy"); // Leaky Teats: the Breasts Lactate
     }
-    const lim = ST.preg.mode === "Slow" ? 100 : 10;
-    if (ST.preg.turn >= lim)
-      prompt_("Birthing", "The pregnancy has reached its turn limit. Give birth now (or delay until after battle)?", [
-        { label: "Give birth", fn: "birth", cls: "primary" }
-      ]);
+    if (birthDue(ST) && !ST.preg.delay)
+      prompt_(
+        "Birthing",
+        "The pregnancy has reached its turn limit. Give birth now" +
+          (ST.cur.inBattle ? ", or delay it until the battle is over and she takes a Long or Short Rest?" : "?"),
+        [{ label: "Give birth", fn: "birth", cls: "primary" }].concat(
+          ST.cur.inBattle ? [{ label: "Delay until a Rest", fn: "birthDelay" }] : []
+        )
+      );
   }
   if (auto("turnOther")) bleedTick(ST, notes);
   shakePrompts(ST);
@@ -1034,19 +1063,53 @@ PROMPT_FN.impregBar = a => {
       (ok ? "the Womb is protected" : impregnate(ST, "the Barrier failed"))
   );
 };
+// Birthing (Base Mechanics): "Once 100 (Slow) or 10 (Fast) Turns have passed, she will give Birth. If the Turn Limit has been
+// reached during Battle, Birthing can be delayed until the Battle has concluded and they take a Long or Short Rest. Giving Birth
+// during a Short Rest will prevent the Character from Recovering or using Any Survival Traits" (One-Off Threat: Automatically;
+// Hostile Surroundings & Enemy Territory: on a 1 or 2 of the rest roll); "If Birthing is done outside Battle, these will take effect
+// at the beginning of her Next Battle" (preg.wait: the After-Birth effects wait, startBattle starts them)
+const birthDue = st =>
+  !!(st.preg && st.preg.stage && st.preg.stage !== "B" && st.preg.turn >= (st.preg.mode === "Slow" ? 100 : 10));
+PROMPT_FN.birthDelay = () => {
+  ST.preg.delay = 1;
+  log("Birthing", "Delayed until the battle is over and she takes a Long or Short Rest");
+};
+// a Rest with a Birth due: the Birth; on a Short Rest no Recovery (the caller skips it); returns the log text, or ""
+function restBirth(kind) {
+  if (!birthDue(ST)) return "";
+  PROMPT_FN.birth();
+  return kind === "long"
+    ? "She gives Birth during the Long Rest"
+    : "She gives Birth during the Short Rest: no Recovery or Survival Traits";
+}
+// the After-Birth effects of a Birth outside Battle start with her next Battle
+function birthWaitStart(st) {
+  if (!(st.preg && st.preg.wait)) return "";
+  delete st.preg.wait;
+  st.preg.turn = 0;
+  st.temps.push(afterBirthTemp());
+  return "After-Birth effects begin (5 turns)";
+}
+const afterBirthTemp = () => ({
+  id: uid(),
+  name: "After birth",
+  src: "Pregnancy",
+  mods: {},
+  turns: 5,
+  note: "Post-birth Tiredness −24, Pussy Struggle −10, Breast PP ×5, lactation (MJ ×3)."
+});
 PROMPT_FN.birth = () => {
   ST.preg.stage = "B";
+  delete ST.preg.delay;
   lactCause(ST, "Pregnancy");
   ST.preg.turn = 0;
+  if (!ST.cur.inBattle) {
+    ST.preg.wait = 1;
+    log("Birth", "Outside Battle: the After-Birth effects begin at the start of her next Battle (5 turns)");
+    return;
+  }
   log("Birth", "Post-birth effects for 5 turns");
-  ST.temps.push({
-    id: uid(),
-    name: "After birth",
-    src: "Pregnancy",
-    mods: {},
-    turns: 5,
-    note: "Post-birth Tiredness −24, Pussy Struggle −10, Breast PP ×5, lactation (MJ ×3)."
-  });
+  ST.temps.push(afterBirthTemp());
 };
 PROMPT_FN.mindbreakRoll = () => mindbreakRoll(ST);
 

@@ -430,15 +430,41 @@ REG("Egg Vibrator", {
   }
 });
 REG("Nipple Ring Vibrator", { order: 5, peUI: vibeUI, applied: vibeAuto("Nipple Ring Vibrator") });
+// Payload Vibrator: "Injects a combination of Semen from One of the following Balls Secondary Characteristics … upon the Character
+// Orgasming (56 Sensitivity Roll or Higher) or Ejaculating. Only has enough for Three Injections": the pick on its row (r.balls), its
+// effect applied to the wearer as Semen in that hole from whoever placed it (injectCum)
+const PAYLOAD_BALLS = ["Aphrodisiac Cum", "Brainwashing Cum", "Invigorating Cum", "Purifying Cum", "Corrupting Cum"];
+function injectCum(by, t, kind, hole) {
+  if (stillOn(t)) return "Stillness (no Effects From Semen)";
+  const R = REGS[kind];
+  if (!R) return "";
+  if (R.cumInto) return R.cumInto(by, null, t, hole) || kind;
+  if (R.cum) return R.cum(by, null, hole, t) || kind;
+  // Invigorating Cum (Willing Only): the Willing amounts for the hole, as a Level 1 Character's (an assumption)
+  const tC = computeFor(t),
+    [mm, hp] = INVIG_HOLE[hole] || [10, 2];
+  t.hp["Main Body"] = Math.min(tC.maxOf("Main Body"), tC.hpOf("Main Body") + hp);
+  t.cur.mm = Math.min(tC.stats.MM, (t.cur.mm | 0) + mm);
+  return "Invigorating Cum: +" + hp + " HP, +" + mm + " Mana";
+}
 REG("Payload Vibrator", {
   order: 5,
-  peUI: vibeUI,
+  peUI: (st, r, j) =>
+    vibeUI(st, r, j) +
+    `<label class="inline">Semen ${sel(`peApplied.${j}.balls`, [["", "—"]].concat(PAYLOAD_BALLS.map(n => [n, n])), r.balls || "", 'style="width:auto"')}</label>`,
   applied: {
     turnStart: vibeIns("Payload Vibrator").turnStart,
     orgasm(w, r) {
       if (r.off || (r.inj | 0) >= 3) return;
       r.inj = (r.inj | 0) + 1;
-      return " · Payload Vibrator: Semen injected (" + r.inj + " of 3; apply its Balls Characteristic)";
+      const hole = { P: "Pussy", A: "Ass" }[peZone(r)] || "Pussy",
+        by = tabOf(r.by) || w;
+      return (
+        " · Payload Vibrator: Semen injected (" +
+        r.inj +
+        " of 3)" +
+        (r.balls ? ": " + injectCum(by, w, r.balls, hole) : " (no Balls Characteristic picked)")
+      );
     }
   }
 });

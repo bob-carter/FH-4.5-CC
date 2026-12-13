@@ -42175,5 +42175,122 @@
    "b": "Items",
    "q": "Both Equipping and Unequipping Clothing requires the Character to spend 2 AP and not have Any Limbs Bound."
   }
+ ],
+ "v202.ovOutside": [
+  {
+   "b": "Body",
+   "q": "For an Extra 200 PP, Semen Mana Loss for Opponents, Lewd / Violate Impregnation Roll Bonus for their Main Cock Characteristic, and Certain Ball Secondary Effects are Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "- Purifying Cum"
+  }
+ ],
+ "v202.ovLegs": [
+  {
+   "b": "Body",
+   "q": "The Following Balls Secondary Characteristics will have their Bonuses and Penalties Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "- Extra Thick Load"
+  }
+ ],
+ "v202.ovFunnel": [
+  {
+   "b": "Body",
+   "q": "Semen Mana Loss for Opponents"
+  },
+  {
+   "b": "Items",
+   "q": "They can also intake Semen, Milk, and Aphrodisiac Fluid orally thanks to the Funnel."
+  }
+ ],
+ "v202.ovInvig": [
+  {
+   "b": "Body",
+   "q": "- Invigorating Cum"
+  }
+ ],
+ "v202.ovRefr": [
+  {
+   "b": "Body",
+   "q": "The Following Balls Secondary Characteristics will have their Bonuses and Penalties Doubled. This includes the Refractory Period Penalty:"
+  },
+  {
+   "b": "Body",
+   "q": "This includes the Refractory Period Penalty: … - Extra Thick Load … - Aphrodisiac Cum … - Brainwashing Cum … - Invigorating Cum … - Purifying Cum … - Corrupting Cum"
+  }
+ ],
+ "v202.corrOut": [
+  {
+   "b": "Body",
+   "q": "Taint their Soul. … Outside | +2"
+  },
+  {
+   "b": "Body",
+   "q": "- Draconic Spirit: Eastern Origins"
+  },
+  {
+   "b": "Body",
+   "q": "- Draconic Spirit: Eastern Origins … Outside | 2"
+  }
+ ],
+ "v202.payload": [
+  {
+   "b": "Items",
+   "q": "A Vibrator with a hollow inside filled with Semen. Injects a combination of Semen from One of the following Balls Secondary Characteristics:"
+  },
+  {
+   "b": "Items",
+   "q": "Injects a combination of Semen from One of the following Balls Secondary Characteristics: … - Aphrodisiac Cum … - Brainwashing Cum … - Invigorating Cum (Willing Only) … - Purifying Cum … - Corrupting Cum"
+  },
+  {
+   "b": "Items",
+   "q": "This occurs upon the Character Orgasming (56 Sensitivity Roll or Higher) or Ejaculating. Only has enough for Three Injections."
+  },
+  {
+   "a": "The injected Semen comes from whoever placed the Payload Vibrator; its Invigorating Cum gives the Willing amounts for the hole as a Level 1 Character's."
+  }
+ ],
+ "v202.glow": [
+  {
+   "b": "Base",
+   "q": "Pregnancy Glow | Her debilitating state is now obvious to Opponents, encouraging them. +1 AP to All Opponents who Target her."
+  },
+  {
+   "a": "Pregnancy Glow gives +1 AP once for each Offensive Roll an Opponent aims at her."
+  }
+ ],
+ "v202.oneOff": [
+  {
+   "b": "Base",
+   "q": "Giving Birth during a Short Rest will prevent the Character from Recovering or using Any Survival Traits."
+  },
+  {
+   "b": "Base",
+   "q": "Automatically Give Birth."
+  }
+ ],
+ "v202.hostile": [
+  {
+   "b": "Base",
+   "q": "Give Birth if a 1 or 2 is Rolled."
+  },
+  {
+   "a": "The 1 or 2 is the Short Rest's own rest roll (d4 / d8); a Birth then gives no Recovery."
+  }
+ ],
+ "v202.delay": [
+  {
+   "b": "Base",
+   "q": "If the Turn Limit has been reached during Battle, Birthing can be delayed until the Battle has concluded and they take a Long or Short Rest."
+  }
+ ],
+ "v202.wait": [
+  {
+   "b": "Base",
+   "q": "These Effects will last for Five Turns before disappearing. If Birthing is done outside Battle, these will take effect at the beginning of her Next Battle."
+  }
  ]
 }

@@ -565,13 +565,13 @@ REG("Purifying Cum", {
     const out = [];
     const i = CUM_LOC[hole] ?? 0;
     if (["Heroine", "Villain", "Distinguished"].includes(t.id.type)) {
-      t.cur.corrAdj = (t.cur.corrAdj | 0) - CUM_CORR[i];
-      out.push("Purifying Cum: −" + CUM_CORR[i] + " Corruption");
+      t.cur.corrAdj = (t.cur.corrAdj | 0) - ovfX(CUM_CORR[i]);
+      out.push("Purifying Cum: −" + ovfX(CUM_CORR[i]) + " Corruption");
     }
     if (fallenMG(t) || ["Demonic", "Undead"].some(n => hasName(t, n)) || dragonOrigin(t) === 1) {
       const tC = computeFor(t);
-      t.hp["Main Body"] = Math.max(0, tC.hpOf("Main Body") - CUM_DMG[i]);
-      out.push("Purifying Cum burns: −" + CUM_DMG[i] + " HP");
+      t.hp["Main Body"] = Math.max(0, tC.hpOf("Main Body") - ovfX(CUM_DMG[i]));
+      out.push("Purifying Cum burns: −" + ovfX(CUM_DMG[i]) + " HP");
     }
     return out.join(" · ") || undefined;
   }

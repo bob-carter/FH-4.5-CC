@@ -168,6 +168,11 @@ const CUM_AT = { Outside: 0, Oral: 1, Ass: 2, Pussy: 3 },
   CUM_MANA = [25, 50, 100, 200];
 // CUM_X: the multiplier on the Cum penalties the current Ejaculation leaves (Glutton: ×2, boosted ½), read by the cumInto records
 let CUM_X = 1;
+// OVF: Overflow's ×2 for the current Ejaculation ("Certain Ball Secondary Effects are Doubled … This includes the Refractory Period
+// Penalty"): set by cumHook, read by Purifying / Corrupting / Invigorating Cum, Extra Thick Load's Sticky Legs and refractoryTurns,
+// back to 1 once the Refractory Period is set; the Outside and Funnel Gag prompts carry it
+let OVF = 1;
+const ovfX = v => Math.floor(v * OVF);
 const cumX = v => Math.floor(v * CUM_X);
 function cumHook(st, willing, cause) {
   const out = [];
@@ -175,6 +180,7 @@ function cumHook(st, willing, cause) {
   const gx = st.cur.cumX;
   delete st.cur.cumX;
   const ov = overflowTake(st); // Overflow: this Ejaculation's Semen Mana Loss and Cum effects doubled
+  OVF = ov;
   if (ov > 1) out.push("Overflow: Semen Mana Loss and Cum effects doubled");
   if (gx && gx.refr) st.ejac.refrMin = gx.refr; // the refractory set after this Ejaculation is at least this long
   TABS.forEach(t => {
@@ -215,7 +221,7 @@ function cumHook(st, willing, cause) {
         "Ejaculation Outside",
         "Who does it land on? They lose " + CUM_MANA[0] + " Mana unless their Evasion Roll beats " + (cause | 0) + ".",
         near
-          .map(t => ({ label: tabName(t), fn: "ejacOutside", arg: TAB_ID(t) + "|" + (cause | 0) }))
+          .map(t => ({ label: tabName(t), fn: "ejacOutside", arg: TAB_ID(t) + "|" + (cause | 0) + "||" + ov }))
           .concat(
             regRule(st, "thickLegs")
               ? near
@@ -223,14 +229,18 @@ function cumHook(st, willing, cause) {
                   .map(t => ({
                     label: tabName(t) + " (on the Legs)",
                     fn: "ejacOutside",
-                    arg: TAB_ID(t) + "|" + (cause | 0) + "|legs"
+                    arg: TAB_ID(t) + "|" + (cause | 0) + "|legs|" + ov
                   }))
               : []
           )
           .concat(
             near
               .filter(t => wornRule(t, "funnel"))
-              .map(t => ({ label: "Into " + tabName(t) + "'s Funnel Gag", fn: "ejacFunnel", arg: TAB_ID(t) }))
+              .map(t => ({
+                label: "Into " + tabName(t) + "'s Funnel Gag",
+                fn: "ejacFunnel",
+                arg: TAB_ID(t) + "|" + ov
+              }))
           )
           .concat([{ label: "Nobody", fn: "none" }])
       );
@@ -241,31 +251,49 @@ function cumHook(st, willing, cause) {
 }
 // Funnel Gag: the Wearer can intake Semen orally through the Funnel (from the ejaculator st): Oral, as if it was inside the Mouth
 // (the cumInto calls, 50 Mana unless guarded, the receiver's semen calls); no Evasion Roll
-function ejacFunnel(st, t) {
+function ejacFunnel(st, t, ov) {
+  OVF = ov > 1 ? ov : 1;
+  CUM_X = OVF;
+  try {
+    return ejacFunnelIn(st, t);
+  } finally {
+    OVF = CUM_X = 1;
+  }
+}
+function ejacFunnelIn(st, t) {
   const g = wornRule(t, "funnel");
   if (!g) return tabName(t) + " wears no Funnel Gag";
   const out = stillOn(t)
     ? [tabName(t) + ": Stillness (no Effects From Semen)"]
     : regFire("cumInto", st, t, "Oral").filter(x => typeof x === "string");
   if (!regFirst("semenGuard", t, "Oral", st) && auto("sensMana")) {
-    const m = Math.min(t.cur.mm | 0, CUM_MANA[CUM_AT.Oral]);
+    const m = Math.min(t.cur.mm | 0, cumX(CUM_MANA[CUM_AT.Oral]));
     t.cur.mm = (t.cur.mm | 0) - m;
-    out.push(tabName(t) + " Mana −" + m + " (Oral, through the " + g + ")");
+    out.push(tabName(t) + " Mana −" + m + " (Oral, through the " + g + ")" + (OVF > 1 ? " (Overflow ×2)" : ""));
   } else out.push(tabName(t) + ": Semen swallowed through the " + g);
   const b = bcSemen(t, "Oral", st);
   if (b) out.push(tabName(t) + ": " + b);
   return out.join(" · ");
 }
 // an Outside Ejaculation landing on t (from the ejaculator st): an Evasion Roll that beats the causing roll avoids it
-function ejacOutsideOn(st, t, cause, legs) {
+function ejacOutsideOn(st, t, cause, legs, ov) {
+  OVF = ov > 1 ? ov : 1;
+  CUM_X = OVF;
+  try {
+    return ejacOutsideIn(st, t, cause, legs);
+  } finally {
+    OVF = CUM_X = 1;
+  }
+}
+function ejacOutsideIn(st, t, cause, legs) {
   const need = (cause | 0) + 1;
   if (rollCheck(t, "EVA", need, "Ejaculation Outside")) return tabName(t) + " Evaded the Semen";
   const out = [];
   if (legs && regRule(st, "thickLegs")) out.push(thickLoadLegs(st, t));
   if (!regFirst("semenGuard", t, "Outside", st) && auto("sensMana")) {
-    const m = Math.min(t.cur.mm | 0, CUM_MANA[0]);
+    const m = Math.min(t.cur.mm | 0, cumX(CUM_MANA[0]));
     t.cur.mm = (t.cur.mm | 0) - m;
-    out.push(tabName(t) + " Mana −" + m + " (Outside)");
+    out.push(tabName(t) + " Mana −" + m + " (Outside)" + (OVF > 1 ? " (Overflow ×2)" : ""));
   } else out.push(tabName(t) + ": Semen landed Outside");
   const b = bcSemen(t, "Outside", st);
   if (b) out.push(tabName(t) + ": " + b);

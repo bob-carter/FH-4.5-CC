@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.201.0",
+  "version": "0.7.202.0",
   "changelog": [
+    {
+      "v": "0.7.202.0",
+      "date": "2026-12-13",
+      "notes": [
+        "Overflow now also doubles Extra Thick Load’s Sticky Legs, Invigorating / Purifying / Corrupting Cum, their Refractory Period Penalty, and the Semen Mana Loss Outside and through a Funnel Gag",
+        "Payload Vibrator: pick its Semen on the row; each of its three injections applies it to the wearer",
+        "Pregnancy Glow: an Opponent who aims an Offensive Roll at her at Stage 5 gains +1 AP",
+        "Birthing: it can be delayed in battle until a Rest; a Short Rest with a Birth gives no Recovery (One-Off Threat: automatically; Hostile Surroundings / Enemy Territory: on a 1 or 2); a Long Rest gives Birth too",
+        "A Birth outside battle starts its After-Birth effects at the start of her next battle"
+      ]
+    },
     {
       "v": "0.7.201.0",
       "date": "2026-12-13",
