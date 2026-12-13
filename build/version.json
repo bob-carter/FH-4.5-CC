@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.196.0",
+  "version": "0.7.197.0",
   "changelog": [
+    {
+      "v": "0.7.197.0",
+      "date": "2026-12-12",
+      "notes": [
+        "Refined Gold improves five more Soul Characteristics:",
+        "One Spell Pony: any Equipped Enhanced Item's Spell costs 0 Mana",
+        "Henshin A Go Go Baby!: the Unpowered State's limits are gone (Spells, Traits, Full Mech Mode)",
+        "Virtue Embodiment / Sin Embodiment: pick a second Virtue or Sin (the Second effect picker), and both apply",
+        "Spellbound: a Sustained Spell Canceled from a character Near them goes to them instead, until it's removed from them too"
+      ]
+    },
     {
       "v": "0.7.196.0",
       "date": "2026-12-12",

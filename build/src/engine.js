@@ -911,7 +911,10 @@ function compute(st) {
   const traitsOff =
     (st.temps || []).some(t => t.flags && t.flags.traitsOff) ||
     statusOn("Airhead") ||
-    (regRule(st, "henshin") && !isTransformed(st) && (!st.forms || st.forms.disableTraits !== false)) ||
+    (regRule(st, "henshin") &&
+      !isTransformed(st) &&
+      !henshinFree(st) &&
+      (!st.forms || st.forms.disableTraits !== false)) ||
     (regRule(st, "downTraitsOff") && st.hp && st.hp["Main Body"] != null && st.hp["Main Body"] <= 0) ||
     (regRule(st, "mechSuit") && !mechFull(st)) ||
     artifactLost(st); // Artifact of Power lost (reg/mods-items.js); Transformative Mech Suit: Traits are disabled in Compact Mode   // Undead / Avatar: the Main Body at 0 HP disables their Traits

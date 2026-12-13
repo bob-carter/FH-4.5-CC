@@ -17,11 +17,21 @@ REG("Tainted", {
   }
 });
 const VIRTUE = ["Humility", "Chastity", "Temperance", "Charity", "Diligence", "Patience", "Kindness"];
+// Refined Gold (Improved): "Can pick a Second Virtue" / "Can pick a Second Sin": the Second effect picker (o.tierB, boosts.js
+// secondOK); embHas reads both picks
+const embSecondOK = (st, e) => !!e && (e.n === "Virtue Embodiment" || e.n === "Sin Embodiment") && refinedRaw(st, e.n);
+function embHas(st, o, i) {
+  if (!o) return false;
+  if ((o.tier | 0) === i) return true;
+  return o.tierB !== undefined && o.tierB !== "" && o.tierB !== null && +o.tierB === i && embSecondOK(st, BYKEY[o.key]);
+}
+const virtueHas = (st, i) => embHas(st, recOf(st, "Virtue Embodiment"), i);
+const sinHas = (st, i) => embHas(st, recOf(st, "Sin Embodiment"), i);
 const virtueOf = st => {
   const o = recOf(st, "Virtue Embodiment");
   return o ? o.tier | 0 : -1;
 };
-const temperanceOn = () => TABS.some(t => virtueOf(t) === 2 && t.cur.inBattle);
+const temperanceOn = () => TABS.some(t => virtueHas(t, 2) && t.cur.inBattle);
 const CAT_RANK = Object.keys(ENEMY);
 function aboveOf(a, b) {
   const ea = a.id.type === "Enemy",
@@ -1032,7 +1042,7 @@ REG("Virtue Embodiment", {
   afterRoll(st, o, res, sent) {
     const R = st.roll,
       type = R.type || "";
-    if (!OFFR.includes(type) || R._sloth || (o.tier | 0) !== 4) return;
+    if (!OFFR.includes(type) || R._sloth || !embHas(st, o, 4)) return;
     if (res.top) {
       allies().forEach(t => (t.cur.bonusAP = (t.cur.bonusAP | 0) + 1));
       log("Diligence", "Top 20%: allies +1 AP next turn");
@@ -1046,7 +1056,7 @@ REG("Virtue Embodiment", {
   },
   // Chastity: −40 PP to everyone Near each turn
   turnStart(st, o, notes) {
-    if ((o.tier | 0) !== 1) return;
+    if (!embHas(st, o, 1)) return;
     const nearL = TABS.filter(t => t !== st && rangeBetween(st, t) === "Near");
     if (nearL.length) {
       nearL.forEach(t => (t.cur.pp = Math.max(0, (t.cur.pp | 0) - 40)));
@@ -1056,13 +1066,13 @@ REG("Virtue Embodiment", {
   aura: {
     // Humility: +5 to anyone above their Level / Category (once, whoever has it)
     mods(owner, o, st) {
-      if (TABS.find(t => t !== st && virtueOf(t) === 0 && aboveOf(st, t)) === owner)
+      if (TABS.find(t => t !== st && virtueHas(t, 0) && aboveOf(st, t)) === owner)
         return ["OFF", "EVA", "ESC", "STR", "RES"].map(k => [k, 5, "Humility (respected)"]);
     },
     // Patience: allies Near them gain +2 BPD (cumulative) and +2 SP each turn
     turnStart(owner, o, st, notes) {
       const nearL = TABS.filter(t => t !== st && rangeBetween(st, t) === "Near");
-      if (nearL.find(t => isAlly(t, st) && virtueOf(t) === 5) !== owner) return;
+      if (nearL.find(t => isAlly(t, st) && virtueHas(t, 5)) !== owner) return;
       const sC = computeFor(st);
       const e = fxNamed(st, "Patience");
       if (e) e.mods.BPD = (e.mods.BPD | 0) + 2;
@@ -1094,7 +1104,7 @@ REG("Virtue Embodiment", {
         pe &&
         pe.flags &&
         pe.flags.patience &&
-        !TABS.some(t => t !== st && isAlly(t, st) && virtueOf(t) === 5 && rangeBetween(st, t) === "Near")
+        !TABS.some(t => t !== st && isAlly(t, st) && virtueHas(t, 5) && rangeBetween(st, t) === "Near")
       )
         st.temps = st.temps.filter(e => e !== pe);
       const sC = computeFor(st);
@@ -1131,8 +1141,8 @@ REG("Virtue Embodiment", {
     // Kindness: bonuses gained in battle are halved and shared with allies; allies' penalties are halved and shared with them
     effectIn(st, def) {
       if (!def || !def.mods || def.kindShare || !st.cur || !st.cur.inBattle) return def;
-      const own = virtueOf(st) === 6,
-        kind = TABS.find(x => x !== st && isAlly(x, st) && virtueOf(x) === 6);
+      const own = virtueHas(st, 6),
+        kind = TABS.find(x => x !== st && isAlly(x, st) && virtueHas(x, 6));
       const pos = Object.entries(def.mods).filter(([k, v]) => isRollMod(k) && +v > 0),
         neg = Object.entries(def.mods).filter(([k, v]) => isRollMod(k) && +v < 0);
       if (own && pos.length) {
@@ -1176,7 +1186,7 @@ REG("Virtue Embodiment", {
     moved() {
       TABS.forEach(t => {
         const e = fxNamed(t, "Patience");
-        if (e && !TABS.some(x => x !== t && isAlly(x, t) && virtueOf(x) === 5 && rangeBetween(x, t) === "Near"))
+        if (e && !TABS.some(x => x !== t && isAlly(x, t) && virtueHas(x, 5) && rangeBetween(x, t) === "Near"))
           removeEffect(t, e.id);
       });
     },
@@ -1189,7 +1199,7 @@ REG("Virtue Embodiment", {
     cost: {},
     ui: () => {
       const v = virtueOf(ST);
-      if (v !== 3) return `<span class="tiny muted">${esc(VIRTUE[v] || "")}</span>`;
+      if (!virtueHas(ST, 3)) return `<span class="tiny muted">${esc(VIRTUE[v] || "")}</span>`;
       const L = ST.items.filter(o => BYKEY[o.key] && !o.dropped);
       return (
         (L.length
@@ -1202,7 +1212,7 @@ REG("Virtue Embodiment", {
           : "") + pickTab(allies(), "ally")
       );
     },
-    ok: () => (virtueOf(ST) === 3 ? "" : VIRTUE[virtueOf(ST)] + " has no action (it works by itself)"),
+    ok: () => (virtueHas(ST, 3) ? "" : VIRTUE[virtueOf(ST)] + " has no action (it works by itself)"),
     use: i => {
       const o = ST.items.find(x => x.id === i.k),
         t = tabOf(i.t);

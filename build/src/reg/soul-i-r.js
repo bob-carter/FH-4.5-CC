@@ -691,6 +691,8 @@ const ospPolemo = st => {
   const A = advOf(o, e);
   return PK_TIERS.filter(([n]) => pkPens(A, n)).map(([n]) => [n, A.t[n]]);
 };
+// Refined Gold (Improved): "Allows Any Equipped Enhanced Item to use its Spell for Zero Mana" (boosts.js tsMana)
+const ospGoldFree = (st, it) => !!(it && it.eq) && refinedRaw(st, "One Spell Pony");
 REG("One Spell Pony", {
   order: 30,
   mods(st, o) {

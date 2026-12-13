@@ -53,6 +53,12 @@ function refinedHas(st, n) {
     e = r && BYKEY[r.key];
   return !!(e && e.b === "Soul");
 }
+// the same test read straight from the character's own lists (no name lookups), for code that runs inside those lookups
+// (regOffTest, boost grants, the second-tier picker): refinedHas there recurses
+function refinedRaw(st, n) {
+  const own = (L, x) => (L || []).some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === x);
+  return !!st && own(st.chars, n) && own(st.traits, "Refined Gold") && !!bOn(st, "Deliberation");
+}
 const resOn = (st, n) => !!resItem(st, n) || refinedHas(st, n);
 // the Improved Effects with no Tsukumogami match (Refined Gold only)
 REGS["Prodigious Spellslinger"].boostScale = st =>

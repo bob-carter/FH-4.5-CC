@@ -155,7 +155,12 @@ function castFx(ts, cost) {
     if (isSus) anySus = true;
     (f.cancels || []).forEach(n => {
       const o = fxNamed(t, n);
-      if (o) fxEnd(t, o, ts.name);
+      FX_CANCEL_BY = ts.name; // a Spell that cancels another counts as Canceling it (Spellbound)
+      try {
+        if (o) fxEnd(t, o, ts.name);
+      } finally {
+        FX_CANCEL_BY = "";
+      }
     });
     const e = addEffect(
       t,
@@ -209,6 +214,7 @@ function fallDown(t, src) {
   return freefallStart(t, src);
 }
 // end one sustained Spell (link) or all of a caster's (link null); starts the 2-turn cooldown
+let FX_CANCEL_BY = ""; // set while a Spell cancels another (its name)
 function sustainCancel(st, link, why) {
   const L = (st.cur.sustain || []).filter(s => !link || s.link === link);
   if (!L.length) return "";
@@ -216,6 +222,8 @@ function sustainCancel(st, link, why) {
   L.forEach(s => {
     TABS.forEach(t => {
       const gone = fxList(t).filter(e => e.sus && e.sus.link === s.link);
+      const sb = spellboundTake(t, gone, why); // Spellbound improved by Refined Gold: a Canceled Spell goes to them instead (reg/soul-s.js)
+      if (sb) falls.push(sb);
       t.temps = fxList(t).filter(e => !(e.sus && e.sus.link === s.link));
       // Don't Feel A Thing, however it ends: what it held back is applied at once
       gone

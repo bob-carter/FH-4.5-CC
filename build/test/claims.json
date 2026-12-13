@@ -43067,8 +43067,8 @@
    "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|One Spell Pony | Allows Any Equipped Enhanced Item to use its Spell for Zero Mana.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for One Spell Pony isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "One Spell Pony: ospGoldFree (reg/soul-i-r.js) in tsMana (boosts.js); check v197.osp"
   },
   "Curses|Idios Kosmos|Mana Barrier | Immunity to Sacratus and Armor Piercing Blow.": {
    "s": "built",
@@ -43127,8 +43127,8 @@
    "why": "Refined Gold's Improved Effect for Fundamental Force Imbalance isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Henshin A Go Go Baby! | The limitations of their Unpowered State are Removed.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Henshin A Go Go Baby! isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Henshin A Go Go Baby!: henshinFree lifts the Unpowered block, the Traits-off test (engine.js, regOffTest) and the Full Mech Mode warning; check v197.henshin"
   },
   "Curses|Idios Kosmos|Magical Girl Transformation | Max MM and MR from Transformation is improved, Adding an Extra +1000 M": {
    "s": "built",
@@ -43175,12 +43175,12 @@
    "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
   },
   "Curses|Idios Kosmos|Virtue Embodiment | Can pick a Second Virtue.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Virtue Embodiment isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Virtue Embodiment: the Second effect picker (embSecondOK in secondOK), embHas / virtueHas read both picks; check v197.emb"
   },
   "Curses|Idios Kosmos|Sin Embodiment | Can pick a Second Sin.": {
-   "s": "gap",
-   "why": "Refined Gold's Improved Effect for Sin Embodiment isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "s": "built",
+   "where": "Sin Embodiment: the Second effect picker (embSecondOK in secondOK), embHas / sinHas read both picks; check v197.emb"
   },
   "Curses|Idios Kosmos|Energy Blast | Double Damage.": {
    "s": "built",
@@ -43288,7 +43288,7 @@
   },
   "Curses|Koinos Kosmos|Tool Conversion | Can choose Any Tool Form regardless of the Method.": {
    "s": "gap",
-   "why": "Refined Gold's Improved Effect for Tool Conversion isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "why": "Tool Conversion's Tool Forms aren't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0)"
   },
   "Curses|Koinos Kosmos|Minion Recruitment | Main Stats are Doubled.": {
    "s": "built",
@@ -43300,7 +43300,7 @@
   },
   "Curses|Koinos Kosmos|Faithful Companion | Main Stats are Doubled.": {
    "s": "gap",
-   "why": "Refined Gold's Improved Effect for Faithful Companion isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "why": "Faithful Companion's Companion sheet isn't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0)"
   },
   "Curses|Koinos Kosmos|Hard Worker | EP Gain is Doubled.": {
    "s": "built",
@@ -43316,15 +43316,15 @@
   },
   "Curses|Koinos Kosmos|S.P.E.L.L Creation | The Tier of All Spells created are lowered by One Tier. Minor Spells can be Cas": {
    "s": "gap",
-   "why": "Refined Gold's Improved Effect for S.P.E.L.L Creation isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "why": "S.P.E.L.L Creation's created Spells aren't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0)"
   },
   "Curses|Koinos Kosmos|The Art of War | AP Cost for Custom Physical Traits are Halved (Rounded Up).": {
    "s": "gap",
-   "why": "Refined Gold's Improved Effect for The Art of War isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "why": "The Art of War's Custom Physical Traits aren't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0)"
   },
   "Curses|Koinos Kosmos|Dramatic Call | +1 to Call List.": {
    "s": "gap",
-   "why": "Refined Gold's Improved Effect for Dramatic Call isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
+   "why": "Dramatic Call's Call List isn't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0)"
   },
   "Curses|Adrenaline Rush|Active | Faith | Neutral Action | Cost: 0 AP": {
    "s": "built",
@@ -45943,8 +45943,8 @@
    "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   },
   "Curses|Idios Kosmos|Spellbound | Canceling a Sustained Spell from a Character will instead give it to them. Spell must b": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
+   "s": "built",
+   "where": "Spellbound: spellboundTake (reg/soul-s.js) from sustainCancel: a Canceled Sustained Spell on a character Near them moves to them, unsustained (assumption: Near); check v197.spellbound"
   },
   "Base|Dice Size Percentage Chance|There are a number of Characteristics and Traits that Active Effects upon Rolling within a Certain P": {
    "s": "text",

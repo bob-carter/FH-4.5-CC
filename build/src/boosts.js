@@ -33,7 +33,8 @@ function boostsFor(st, e) {
 // Draconic Spirit with a Resonate Tsukumogami of it: +1 Talent, the same picker (reg/mods-tsuku.js)
 const secondOK = (st, e, o) =>
   boostsFor(st, e).some(([s, , b]) => b.second && boostOn(o, s)) ||
-  (e.n === "Draconic Spirit" && resOn(st, "Draconic Spirit"));
+  (e.n === "Draconic Spirit" && resOn(st, "Draconic Spirit")) ||
+  embSecondOK(st, e); // Virtue / Sin Embodiment improved by Refined Gold (reg/soul-t-v.js)
 function secondTier(st, e, o) {
   if (!e || !e.t || o.tierB === undefined || o.tierB === "" || o.tierB === null) return null;
   if (!secondOK(st, e, o)) return null;
@@ -154,7 +155,7 @@ function tsMana(ts) {
       else i--;
     } else if (f > 0) i = Math.min(PK_NAMES.length - 1, i + 1);
   }
-  if (ts.o && ts.o.item && idealOn(ts.o.item, "One Spell Pony")) free = true; // One Spell Pony · Ideal (reg/mods-tsuku.js)
+  if (ts.o && ts.o.item && (idealOn(ts.o.item, "One Spell Pony") || ospGoldFree(ST, ts.o.item))) free = true; // One Spell Pony · Ideal (reg/mods-tsuku.js), or improved by Refined Gold (reg/soul-i-r.js)
   if (free) return 0;
   let c = pkCost(PK_NAMES[i], tsType(ts), "Normal", 0);
   if ((n === "Armory Creation" || n === "Phantom Armor") && boosted(ST, n)) c = fl(c / 2);

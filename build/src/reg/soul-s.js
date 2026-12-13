@@ -468,28 +468,28 @@ REG("Sin Embodiment", {
   order: 40,
   // Pride: temporary roll modifiers don't apply in battle
   tempMods(st, o, m) {
-    if (m && st.cur.inBattle && (o.tier | 0) === 0)
+    if (m && st.cur.inBattle && embHas(st, o, 0))
       return Object.fromEntries(Object.entries(m).filter(([k]) => !isRollMod(k)));
   },
   // Greed: unequipped items weigh nothing, equipped ones double
   itemWeightX(st, o, x, item) {
-    if ((o.tier | 0) === 3) return item.eq ? 2 : 0;
+    if (embHas(st, o, 3)) return item.eq ? 2 : 0;
   },
   // Sloth: AP costs double, and the same action can be repeated once for free
   apCost(st, o, w) {
-    if ((o.tier | 0) === 4 && !st.roll._sloth) return w * 2;
+    if (embHas(st, o, 4) && !st.roll._sloth) return w * 2;
   },
   // Wrath: Spell Damage doubles too (the data doubles Physical Damage)
   mods(st, o) {
-    if ((o.tier | 0) === 5) return [["SD*", 2, "Sin Embodiment (Wrath)"]];
+    if (embHas(st, o, 5)) return [["SD*", 2, "Sin Embodiment (Wrath)"]];
   },
   afterRoll(st, o, res) {
     const R = st.roll,
       type = R.type || "";
     const act = OFFR.includes(type) || /^(SPELL|TSPELL|SR):/.test(type);
     if (!act || R._sloth) return;
-    if ((o.tier | 0) === 4) slothOffer();
-    if ((o.tier | 0) === 5 && (res.dmg | 0) > 0)
+    if (embHas(st, o, 4)) slothOffer();
+    if (embHas(st, o, 5) && (res.dmg | 0) > 0)
       prompt_(
         "Wrath",
         res.dmg + " damage to one of their own body parts:",
@@ -518,11 +518,11 @@ REG("Sin Embodiment", {
     }
   },
   spellCast(st, o) {
-    if ((o.tier | 0) === 4 && !st.roll._sloth) slothOffer();
+    if (embHas(st, o, 4) && !st.roll._sloth) slothOffer();
   },
   // Lust: +40 PP each turn
   turnStart(st, o, notes) {
-    if ((o.tier | 0) === 1) {
+    if (embHas(st, o, 1)) {
       const sC = computeFor(st);
       st.cur.pp = Math.min(sC.ppMax, st.cur.pp + 40);
       notes.push("Lust: +40 PP");
@@ -530,22 +530,22 @@ REG("Sin Embodiment", {
   },
   // Envy: SP from damaging items, stealing and inflicting Curses; full SP for taking a Virginity or Defeating someone
   clothHitBy(A, o) {
-    if ((o.tier | 0) === 6) addSP(A, 4, "Envy (damaged an item)");
+    if (embHas(A, o, 6)) addSP(A, 4, "Envy (damaged an item)");
   },
   onSpecialUsed: {
     "Sticky Fingers"(A, o, p, r) {
-      if ((o.tier | 0) === 6 && !/nothing/.test(r)) addSP(A, 4, "Envy (took an item)");
+      if (embHas(A, o, 6) && !/nothing/.test(r)) addSP(A, 4, "Envy (took an item)");
       return r;
     }
   },
   curseInflicted(A, o) {
-    if ((o.tier | 0) === 6) addSP(A, 4, "Envy (inflicted a Curse)");
+    if (embHas(A, o, 6)) addSP(A, 4, "Envy (inflicted a Curse)");
   },
   curseOn(A, o) {
-    if ((o.tier | 0) === 6) addSP(A, 4, "Envy (triggered a Curse)");
+    if (embHas(A, o, 6)) addSP(A, 4, "Envy (triggered a Curse)");
   },
   landed(A, o, T, p) {
-    if ((o.tier | 0) !== 6 || !T || !p) return;
+    if (!embHas(A, o, 6) || !T || !p) return;
     const tC = computeFor(T);
     const h = p.type === "VIO" ? { P: "Pussy", A: "Ass", O: "Oral", CK: "Cock" }[p.zone] : null;
     const vir = { Pussy: "Untouched Flower", Ass: "Unstretched", Oral: "Oral Innocence", Cock: "Herbivore" }[h];
@@ -569,7 +569,7 @@ REG("Sin Embodiment", {
     cost: {},
     ui: () => {
       const s = sinOf(ST);
-      if (s !== 2) return `<span class="tiny muted">${esc(SIN[s] || "")}</span>`;
+      if (!sinHas(ST, 2)) return `<span class="tiny muted">${esc(SIN[s] || "")}</span>`;
       const L = ST.items.filter(o => o.eq && !o.dropped && BYKEY[o.key]);
       return L.length
         ? sel(
@@ -580,7 +580,7 @@ REG("Sin Embodiment", {
           )
         : '<span class="tiny muted">nothing equipped</span>';
     },
-    ok: () => (sinOf(ST) === 2 ? "" : SIN[sinOf(ST)] + " has no action (it works by itself)"),
+    ok: () => (sinHas(ST, 2) ? "" : SIN[sinOf(ST)] + " has no action (it works by itself)"),
     use: i => {
       const o = ST.items.find(x => x.id === i.k);
       if (!o) return false;
@@ -656,6 +656,28 @@ function trendState(st) {
 REG("Special", {
   rules: { doubleTraits: 1, doubleEP: 1 }
 });
+// Refined Gold (Improved): "Canceling a Sustained Spell from a Character will instead give it to them. Spell must be Canceled again
+// to truly Remove its Effects": a Sustained Spell Canceled (the Cancel button, or a Spell that cancels it) from a character Near
+// them stays on as theirs, no longer sustained; removing it from them ends it (assumption: Near, as Spellbound's own range)
+function spellboundTake(t, gone, why) {
+  if (!gone.length || !(why === "cancelled" || FX_CANCEL_BY)) return "";
+  const S = TABS.find(
+    x => x !== t && regRule(x, "spellbound") && refinedRaw(x, "Spellbound") && rangeBetween(x, t) === "Near"
+  );
+  if (!S) return "";
+  gone.forEach(e =>
+    addEffect(
+      S,
+      Object.assign(JSON.parse(JSON.stringify(e)), {
+        id: undefined,
+        sus: undefined,
+        src: (e.src || "") + " · Spellbound",
+        note: "Spellbound (Refined Gold): Canceled from " + tabName(t) + "; remove it to Cancel it again"
+      })
+    )
+  );
+  return "Spellbound: " + gone.map(e => e.name).join(", ") + " goes to " + tabName(S);
+}
 REG("Spellbound", {
   // Spells Cast Near them or at Near characters are pulled to them, every Tier (reg/magic-r-y.js spellAttract; a Spell Magnet first)
   rules: { spellbound: 1 }

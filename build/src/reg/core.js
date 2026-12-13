@@ -608,7 +608,7 @@ function regOffTest(st) {
     const allOff =
       (st.temps || []).some(t => t.flags && t.flags.traitsOff) ||
       statusOn("Airhead") ||
-      (m.henshin && !isTransformed(st) && (!st.forms || st.forms.disableTraits !== false)) ||
+      (m.henshin && !isTransformed(st) && !henshinFree(st) && (!st.forms || st.forms.disableTraits !== false)) ||
       (m.down && st.hp && st.hp["Main Body"] != null && st.hp["Main Body"] <= 0) ||
       (m.mech && typeof mechFull === "function" && !mechFull(st)) ||
       artLost;

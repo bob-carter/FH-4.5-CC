@@ -41774,6 +41774,37 @@
    "q": "Elemental Affinity | Automatically given World Flow. +1 TP for Elemental if they already possess World Flow."
   }
  ],
+ "v197.osp": [
+  {
+   "b": "Curses",
+   "q": "One Spell Pony | Allows Any Equipped Enhanced Item to use its Spell for Zero Mana."
+  }
+ ],
+ "v197.henshin": [
+  {
+   "b": "Curses",
+   "q": "Henshin A Go Go Baby! | The limitations of their Unpowered State are Removed."
+  }
+ ],
+ "v197.emb": [
+  {
+   "b": "Curses",
+   "q": "Virtue Embodiment | Can pick a Second Virtue."
+  },
+  {
+   "b": "Curses",
+   "q": "Sin Embodiment | Can pick a Second Sin."
+  }
+ ],
+ "v197.spellbound": [
+  {
+   "b": "Curses",
+   "q": "Spellbound | Canceling a Sustained Spell from a Character will instead give it to them. Spell must be Canceled again to truly Remove its Effects."
+  },
+  {
+   "a": "Spellbound improved: the Spell is Canceled from a character Near them (Spellbound's own range), by the Cancel button or by a Spell that cancels it; it stays on them, no longer sustained, until removed"
+  }
+ ],
  "v194.mnLet": [
   {
    "b": "Curses",

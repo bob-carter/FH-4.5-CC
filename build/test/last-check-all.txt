@@ -1,8 +1,9 @@
-Full check: current v0.7.196.0 against HEAD (c837e91)
+Full check: current v0.7.197.0 against HEAD (555408a)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 1 differences (476 entries)
-  TRAIT_BOOSTS Elemental Affinity: differs
-Rules: 2526 / 2526 pass
+Tables: 2 differences (476 entries)
+  ABIL Sin Embodiment: differs
+  ABIL Virtue Embodiment: differs
+Rules: 2530 / 2530 pass
 Files: 71 / 71 pass
-FAILED in 311 s
+FAILED in 306 s

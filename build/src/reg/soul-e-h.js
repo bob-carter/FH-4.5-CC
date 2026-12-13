@@ -11,9 +11,7 @@ const affGift = o => {
 // Refined Gold's Improved Elemental Affinity: "Automatically given World Flow. +1 TP for Elemental if they already possess World Flow"
 // (the +1 is a Magic-only Trait Point, TPM, labelled for an Elemental: the sheet has no Elemental-only Trait Point)
 // read from the character's own lists, not refinedHas: the boost grant runs inside the name lookups refinedHas uses (it recursed)
-const affOwn = (L, n) => (L || []).some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n);
-const affGold = st =>
-  affOwn(st.chars, "Elemental Affinity") && affOwn(st.traits, "Refined Gold") && !!bOn(st, "Deliberation");
+const affGold = st => refinedRaw(st, "Elemental Affinity");
 const affOwnFlow = st => (st.traits || []).some(o => BYKEY[o.key] && BYKEY[o.key].n === "World Flow");
 REG("Elemental Affinity", {
   order: 5,
@@ -480,12 +478,14 @@ REG("Habitual Defense", {
 REG("Hard Worker", {
   rules: { halfTraits: 1, doubleEP: 1 }
 });
+// Refined Gold (Improved): "The limitations of their Unpowered State are Removed" (Spells, Traits Disabled, Full Mech Mode)
+const henshinFree = st => refinedRaw(st, "Henshin A Go Go Baby!");
 REG("Henshin A Go Go Baby!", {
   order: 5,
   rules: { henshin: 1 },
   // the Unpowered State: no Mana or Spells (Spells and Barrier Rolls are refused until they Transform)
   block(st) {
-    if (!isTransformed(st) && rollIsSpell())
+    if (!isTransformed(st) && rollIsSpell() && !henshinFree(st))
       return ["Henshin A Go Go Baby!", "Unpowered State: no Mana or Spells (Transform first)"];
   }
 });
