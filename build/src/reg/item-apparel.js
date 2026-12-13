@@ -158,6 +158,28 @@ const CUSTOM_R = new Map(((typeof DB !== "undefined" && DB.customCloth) || []).f
 function clothR(c) {
   return CLOTH_R.get(c.name) || (c.custom && CUSTOM_R.get(c.custom)) || null;
 }
+// Taking Clothing in battle (take.js clothTakeList / takeClothAct): the piece's Take limit (its rules' take), a Belt Equipped to it,
+// Fashion Coordinator's Practical
+const clothZero = (c, pats) =>
+  Object.entries(c.parts || {})
+    .filter(([p]) => !pats || pats.some(x => p.includes(x.replace(/s$/, "")) || x.includes(p)))
+    .every(([, x]) => (x.cd | 0) <= 0);
+const clothTotal = (c, k) => Object.values(c.parts || {}).reduce((a, x) => a + (x[k] | 0 || 0), 0);
+const clothBelted = (t, c) =>
+  (t.items || []).some(o => o.eq && o.beltFor === c.id && BYKEY[o.key] && BYKEY[o.key].n === "Belt");
+// why the piece c can't be Taken from t now ("" = it can)
+function clothTakeWhy(t, c) {
+  if (clothBelted(t, c)) return "a Belt keeps it on";
+  if (!t.cur.inBattle && !ST.cur.inBattle) return "";
+  const r = (clothR(c) || {}).take;
+  if (typeof fashionStyle === "function" && fashionStyle(t) === "Practical" && !clothZero(c))
+    return "Practical (Fashion Coordinator): every Body Part's CD must be Zero";
+  if (r && r.half) {
+    const mx = clothTotal(c, "max");
+    if (clothTotal(c, "cd") > fl(mx / 2)) return "its CD must be reduced by Half (" + fl(mx / 2) + " or less)";
+  } else if (r && r.zero && !clothZero(c, r.zero)) return "the " + r.zero.join(" and ") + " CD must be Zero";
+  return "";
+}
 const clothOwner = c => TABS.find(t => (t.clothes || []).includes(c)) || ST;
 // Serpentine Creature can't wear Pants or Shorts, nor Underwear on the Genitalia (but Strapless or Custom Panties): the reason, or ""
 const SERP_UNDER = [...CLOTH_R.values()].map(r => r.serpUnder).find(Boolean) || [];

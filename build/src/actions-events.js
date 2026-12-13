@@ -28,6 +28,11 @@ const ACT = {
     takeAct(el.dataset.t, el.dataset.id);
     commit();
   },
+  // Taking Clothing (take.js)
+  takeCloth(el) {
+    takeClothAct(el.dataset.t, el.dataset.id);
+    commit();
+  },
   // Place / Give an item (take.js): the item picked in the row's selector
   placeItem(el) {
     const s = el.parentNode && el.parentNode.querySelector('[data-in="placeItem"]');

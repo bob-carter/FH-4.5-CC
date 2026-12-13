@@ -1,9 +1,7 @@
-Full check: current v0.7.200.0 against HEAD (d320971)
+Full check: current v0.7.201.0 against HEAD (efa6d4b)
 Goldens: 2441 / 2441 match
-Interactions: 25 / 26 match
-  cum and milk: ejaculate state log, milk state
-Tables: 1 differences (476 entries)
-  ABIL Semen Conversion: differs
-Rules: 2554 / 2554 pass
+Interactions: 26 / 26 match
+Tables: identical (476 entries)
+Rules: 2564 / 2564 pass
 Files: 71 / 71 pass
-FAILED in 260 s
+PASSED in 260 s

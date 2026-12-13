@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.200.0",
+  "version": "0.7.201.0",
   "changelog": [
+    {
+      "v": "0.7.201.0",
+      "date": "2026-12-13",
+      "notes": [
+        "Taking Clothing: an Opponent’s clothing can be Taken from the Take card (1 AP in battle) when their Evasion is Disabled or they are Defeated; it goes to the taker, not worn",
+        "Each clothing group’s limit in battle: Shirts / Undershirts / Jackets need the Shoulders and Arm CD at Zero, Pants the Hips and Leg CD, Shorts / Skirts the Hips CD; Coats, Dresses, One-Pieces, Robes, Shapewear and Protective Gear their CD reduced by Half",
+        "Underpants and Bras can be Taken even with Evasion working once their Hips / Shoulders CD is Zero",
+        "Belt: pick the clothing it is Equipped to; that piece can’t be Taken",
+        "Fashion Coordinator (Practical): every Body Part’s CD must be Zero before a piece can be Taken in battle",
+        "Impregnation rulings recorded: the Womb’s Mana Barrier and Eggs in the Womb, as built"
+      ]
+    },
     {
       "v": "0.7.200.0",
       "date": "2026-12-13",

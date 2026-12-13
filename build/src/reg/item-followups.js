@@ -102,6 +102,16 @@ REG("Cufflink", {
     REGS.Cufflink.unequip(st, o);
   }
 });
+// Belt: "Equip it to Clothing to prevent it from being Taken" (o.beltFor: the piece; clothTakeWhy in take.js)
+REG("Belt", {
+  order: 5,
+  itemUI: (st, o, i) => {
+    const L = st.clothes || [];
+    return L.length
+      ? `<label class="inline">On ${sel(`items.${i}.beltFor`, [["", "—"]].concat(L.map(c => [c.id, c.name])), o.beltFor || "", 'style="width:auto"')}</label>`
+      : '<span class="muted">no clothing</span>';
+  }
+});
 // the limbs the beam of st holds: [tab, part]
 const beamHeld = st =>
   TABS.flatMap(t =>

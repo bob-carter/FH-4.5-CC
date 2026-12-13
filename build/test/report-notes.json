@@ -1457,8 +1457,8 @@
   ],
   [
    "Fashion Coordinator",
-   "Counts only with a full matching outfit; Ugly / Slutty / Passé turn effects, Well-Worn SP refill, Fortified negation, the plain-number styles.",
-   "Practical, Comfy (free casts), Classy / Plain (CD restore) and Cool (SP from rolls) are still text."
+   "Counts only with a full matching outfit; Ugly / Slutty / Passé turn effects, Well-Worn SP refill, Fortified negation, the plain-number styles; Practical (every Body Part CD Zero before a piece can be Taken in Battle).",
+   "Comfy (free casts), Classy / Plain (CD restore) and Cool (SP from rolls) are still text."
   ],
   [
    "Purifying / Corrupting Cum",
@@ -1619,11 +1619,6 @@
    "General Item Mechanics (Swap)",
    "Give, Place, Take (from the Defeated or an Opponent whose Evasion is Disabled, Hidden Items at double AP), Drop and Pick Up, in the Positions card.",
    "Swap: two Allies switching an Equipped Item, both spending AP; Give handing the Item over Equipped (it goes into the Inventory only); Place made with a Grapple Roll (the sheet places it without one)."
-  ],
-  [
-   "Skirts",
-   "−10 to Lewd / Violate at the Genitalia they protect.",
-   "Can't be Taken during Battle unless the Hips CD is Zero (the sheet has no Taking of Clothing)."
   ],
   [
    "Modification Tentacle",
@@ -1889,11 +1884,6 @@
    "Missing Parts",
    "Armless, Legless, Headless, Off With Their Head and Handicapped (the Missing Arm(s) / Leg(s); the single one is the Left) remove those parts, with no Zero HP Consequences.",
    "The Missing Leg's Prosthetic (a Wearable Unique Item with 20 OD for the Main Body)."
-  ],
-  [
-   "Taking Clothing",
-   "Clothing presets with their groups' rules (Coat's covered-part immunities, Dresses' Genitalia penalty, Shorts' storage, Protective Gear, the Detachable pieces' 1 AP).",
-   "Taking an Opponent's Clothing in battle, and so every group's Take limit (Coat, Shirts, Pants, Dresses, Robe …); Equipping Clothing with a Bound Limb isn't stopped."
   ],
   [
    "Vore-ior",

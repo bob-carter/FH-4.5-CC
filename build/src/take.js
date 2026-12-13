@@ -50,8 +50,54 @@ const nearHere = () => {
   return g ? g.members.map(tabOf).filter(t => t && t !== ST) : [];
 };
 function takeFromDefeated() {
-  return nearHere().filter(t => (defeatedNow(t) || (!isAlly(t, ST) && evaOff(t))) && (t.items || []).length);
+  return nearHere().filter(
+    t => (defeatedNow(t) || (!isAlly(t, ST) && evaOff(t))) && ((t.items || []).length || clothTakeList(t).length)
+  );
 }
+// ---- Taking Clothing (Take: "Characters who have either had their Evasion Disabled or been Defeated can be relieved of Any Item
+// they have on their person"), with each group's limit in battle (the build reads it into the piece's rules: take): "Cannot be Taken
+// during Battle even when Evasion is Disabled unless the Shoulders and All Arm CD have been reduced to Zero" (zero), "… unless CD has
+// been reduced by Half (Rounded Down)" (half), and Underpants / Bras: "Reducing Hips CD to Zero will allow it to be Taken during Battle
+// even if their Evasion hasn't been Disabled" (free). Parts it doesn't have count as Zero. A Belt Equipped to it: "Equip it to
+// Clothing to prevent it from being Taken". Fashion Coordinator (Practical): "All Body Part CD has to be Zero for it to be Taken in
+// Battle". The limits hold for a Defeated wearer too while the battle lasts. The piece goes to the taker's clothing, not worn
+// clothTakeWhy, clothZero: reg/item-apparel.js
+// the clothing of t the active character may try to Take: all of it when t is Defeated or has Evasion Disabled (an Opponent), or the
+// pieces whose free condition is met (an Opponent whose Evasion works)
+function clothTakeList(t) {
+  if (t === ST || t.simpleCloth || !(t.clothes || []).length) return [];
+  if (defeatedNow(t) || (!isAlly(t, ST) && evaOff(t))) return t.clothes;
+  if (isAlly(t, ST) || !(t.cur.inBattle || ST.cur.inBattle)) return [];
+  return t.clothes.filter(c => {
+    const r = (clothR(c) || {}).take;
+    return r && r.free && clothZero(c, r.zero);
+  });
+}
+function takeClothAct(tid, id) {
+  const t = tabOf(tid),
+    c = t && clothTakeList(t).find(x => x.id === id);
+  if (!t || !c) return;
+  if (ST.cur.inBattle && neutralOff(ST)) return note(neutralOff(ST) + ".");
+  const b = clothTakeWhy(t, c);
+  if (b) return note(c.name + " can't be Taken: " + b + ".");
+  const k = ST.cur.inBattle ? 1 : 0;
+  if (k && ST.cur.ap < k) return note("Taking clothing costs " + k + " AP.");
+  if (k) ST.cur.ap = Math.max(0, ST.cur.ap - neutralAP(ST, k)[0]);
+  t.clothes.splice(t.clothes.indexOf(c), 1);
+  delete c.cuffed;
+  c.eq = false;
+  ST.clothes.push(c);
+  t.log.unshift({ title: "Taken: " + c.name, body: tabName(ST) + " took it", turn: t.cur.turn, t: Date.now() });
+  log("Took " + c.name, "from " + tabName(t) + (k ? " · " + k + " AP" : ""));
+  return c;
+}
+const clothTakeRows = t =>
+  clothTakeList(t)
+    .map(c => {
+      const b = clothTakeWhy(t, c);
+      return `<div class="flex small prow"><span>${esc(tabName(t))}: ${esc(c.name)}</span>${b ? `<span class="tiny muted">${esc(b)}</span>` : `<button class="sm" data-a="takeCloth" data-t="${esc(TAB_ID(t))}" data-id="${esc(c.id)}" title="Take it (${ST.cur.inBattle ? 1 : 0} AP)">Take</button>`}</div>`;
+    })
+    .join("");
 const placeTargets = () => nearHere().filter(t => !isAlly(t, ST) && !defeatedNow(t) && evaOff(t));
 const giveTargets = () => nearHere().filter(t => isAlly(t, ST));
 const takeCost = o => (ST.cur.inBattle ? 1 : 0) * (o && o.hidden ? 2 : 1);
@@ -70,8 +116,14 @@ function takeCardHTML() {
             const b = takeBlock(t, o);
             return `<div class="flex small prow"><span>${esc(tabName(t))}: ${esc(itemName(o))}</span>${b ? `<span class="tiny muted">${esc(b)}</span>` : `<button class="sm" data-a="takeItem" data-t="${esc(TAB_ID(t))}" data-id="${esc(o.id)}" title="Take it (${takeCost(o)} AP)">Take</button>`}</div>`;
           })
-          .join("")
+          .join("") + clothTakeRows(t)
     ).join("")}`;
+  {
+    // Underpants / Bras: an Opponent whose Evasion works, once the named CD is Zero
+    const F = nearHere().filter(t => !L.includes(t) && clothTakeList(t).length);
+    if (F.length)
+      h += `<div class="tiny muted">Clothing that can be Taken even with their Evasion working (${c} AP each)</div>${F.map(clothTakeRows).join("")}`;
+  }
   const row = (L2, act, lab, why) =>
     L2.length && mine.length
       ? `<div class="tiny muted">${why}</div>${L2.map(

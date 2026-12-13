@@ -158,6 +158,11 @@ function clothRules(t){ const r={}, one=t.replace(/\n(?!- )/g," ");
   if(/cannot be directly Targeted with Offensive Rolls/.test(one)) r.noAim=1;
   const g=one.match(/Target the Genitalia of the wearer with a Lewd or Violate Roll will be given a -(\d+) Penalty/); if(g) r.genPen=+g[1];
   const tk=one.match(/Cannot be Taken during Battle[^.]*\./); if(tk) r.noTake=tk[0];
+  // take: when it can be Taken in battle. zero: these parts' CD at Zero ("the Shoulders and All Arm CD", "the Hips CD"; parts it
+  // doesn't have count as Zero); half: its CD reduced by Half; free: these parts at Zero let it be Taken even with Evasion working
+  { const z=one.match(/Cannot be Taken during Battle[^.]*?unless the ([\w ]+?) CD ha(?:ve|s) been reduced to Zero/); if(z) r.take={zero:z[1].split(/ and (?:All )?/).map(s=>s.trim())};
+    if(/Cannot be Taken during Battle unless CD has been reduced by Half/.test(one)) r.take={half:1};
+    const f=one.match(/Reducing ([\w ]+?) CD to Zero will allow it to be Taken during Battle even if their Evasion has/); if(f) r.take={zero:f[1].split(/ and (?:All )?/).map(s=>s.trim()),free:1}; }
   if(/Movement and Actions even under the influence of/.test(one)) r.moveFree=1;
   if(/MR is Doubled while Equipped/.test(one)) r.mrX=2;
   // Serpentine Creature: none of these at all (Pants, Shorts), or no Underwear on the Genitalia but the stated exceptions (Underpants)

@@ -42036,7 +42036,8 @@
    "q": "if an Opponent has reached Stage 6: Special - Cervix Penetration, a Mana Barrier cannot be used to prevent their seed from flooding her Womb"
   },
   {
-   "a": "The Womb's Mana Barrier is a Barrier Roll against the same number she would need on her Resistance Roll, paying the Barrier's usual Mana."
+   "r": "The Womb's Mana Barrier is a Barrier Roll against the same number her Resistance Roll would need, paying the Barrier's usual Mana.",
+   "d": "2026-12-13"
   }
  ],
  "v200.sterile": [
@@ -42063,7 +42064,8 @@
    "q": "Impregnation is impossible while there are Eggs inside their Womb."
   },
   {
-   "a": "Only Eggs laid in her Pussy count as Eggs inside her Womb."
+   "r": "Only Eggs laid in her Pussy count as Eggs inside her Womb.",
+   "d": "2026-12-13"
   }
  ],
  "v200.breed": [
@@ -42102,6 +42104,76 @@
   {
    "b": "Soul",
    "q": "Cannot be used to protect against Impregnation."
+  }
+ ],
+ "v201.base": [
+  {
+   "b": "Items",
+   "q": "Characters who have either had their Evasion Disabled or been Defeated can be relieved of Any Item they have on their person."
+  },
+  {
+   "a": "Taken Clothing goes to the taker's clothing, not worn; it costs 1 AP in Battle, as Taking an Item."
+  }
+ ],
+ "v201.shirt": [
+  {
+   "b": "Items",
+   "q": "Cannot be Taken during Battle even when Evasion is Disabled unless the Shoulders and All Arm CD have been reduced to Zero. Shirts that do not have Shoulders or Arm CD are considered to have Zero CD by default."
+  },
+  {
+   "a": "The Take limits hold for a Defeated wearer too while the battle lasts."
+  }
+ ],
+ "v201.pants": [
+  {
+   "b": "Items",
+   "q": "Cannot be Taken during Battle even when Evasion is Disabled unless the Hips and All Leg CD has been reduced to Zero."
+  }
+ ],
+ "v201.skirt": [
+  {
+   "b": "Items",
+   "q": "A piece of free-hanging Clothing worn that descends down from the Hips. Cannot be Taken during Battle even when Evasion is Disabled unless the Hips CD has been reduced to Zero."
+  }
+ ],
+ "v201.half": [
+  {
+   "b": "Items",
+   "q": "Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down)."
+  }
+ ],
+ "v201.free": [
+  {
+   "b": "Items",
+   "q": "Reducing Hips CD to Zero will allow it to be Taken during Battle even if their Evasion hasn’t been Disabled."
+  },
+  {
+   "b": "Items",
+   "q": "Reducing Shoulders CD to Zero will allow it to be Taken during Battle even if their Evasion hasn’t been Disabled."
+  }
+ ],
+ "v201.out": [
+  {
+   "b": "Items",
+   "q": "Cannot be Taken during Battle"
+  }
+ ],
+ "v201.belt": [
+  {
+   "b": "Items",
+   "q": "Equip it to Clothing to prevent it from being Taken."
+  }
+ ],
+ "v201.practical": [
+  {
+   "b": "Physical",
+   "q": "Practical | All Body Part CD has to be Zero for it to be Taken in Battle."
+  }
+ ],
+ "v201.bound": [
+  {
+   "b": "Items",
+   "q": "Both Equipping and Unequipping Clothing requires the Character to spend 2 AP and not have Any Limbs Bound."
   }
  ]
 }
