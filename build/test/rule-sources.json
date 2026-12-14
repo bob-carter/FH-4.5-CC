@@ -42308,7 +42308,8 @@
    "q": "Tentacle | Tentacle | +35 PP | +40 PP | +45 PP | +50 PP | +55 PP"
   },
   {
-   "a": "Mutual Pleasure: each turn the Tentacle Gag's Violate gives it its own Tentacle Sensitivity Roll (dice by its PP, no modifiers); the Tentacle PP row adds to its PP."
+   "r": "Mutual Pleasure: each turn the Tentacle Gag's Violate gives it its own Tentacle Sensitivity Roll (dice by its PP, no modifiers); the Tentacle PP row adds to its PP.",
+   "d": "2026-12-14"
   }
  ],
  "v204.ejac": [
@@ -42325,7 +42326,8 @@
    "q": "Oral | -50"
   },
   {
-   "a": "The Tentacle Gag's Ejaculation is Willing (its Violate's die is its Roll Strength, d80); it never Delays, and its Semen counts as from whoever placed it."
+   "r": "The Tentacle Gag's Ejaculation is Willing (its Violate's die is its Roll Strength, d80); it never Delays, and its Semen counts as from whoever placed it.",
+   "d": "2026-12-14"
   }
  ],
  "v204.refr": [
@@ -42356,6 +42358,63 @@
   {
    "b": "Items",
    "q": "Each Tentacle Gag can be given One of the following Balls Secondary Characteristics: … - Aphrodisiac Cum … - Brainwashing Cum … - Invigorating Cum (Willing Only) … - Purifying Cum … - Corrupting Cum"
+  }
+ ],
+ "v205.lhOpp": [
+  {
+   "b": "Magic",
+   "q": "This can be done a Number of Ways: … - Character makes an Ally Roll for Sensitivity."
+  }
+ ],
+ "v205.lhAlly": [
+  {
+   "b": "Magic",
+   "q": "This can be done a Number of Ways: … - An Ally makes the Character Roll for Sensitivity."
+  }
+ ],
+ "v205.lhSelf": [
+  {
+   "b": "Magic",
+   "q": "This can be done a Number of Ways: … - Character make themselves Roll for Sensitivity."
+  },
+  {
+   "a": "A Character with Lewd Healing makes themselves Roll for Sensitivity by Masturbating: they can choose to roll Sensitivity on that body part (it heals)."
+  }
+ ],
+ "v205.sisLevel": [
+  {
+   "b": "Soul",
+   "q": "All SP gained during Battle and Level Up is Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "SP cannot be gained during Battle and Level Up."
+  },
+  {
+   "a": "An SP Level Up is doubled or lost by the Flavor of the Moment when it is picked, and stays so."
+  }
+ ],
+ "v205.riteAll": [
+  {
+   "b": "Curses",
+   "q": "When Activating Rite, they can Sacrifice their HP or Mana in exchange to Channel an Special Attack that Targets All Body Parts and Equipped Items of All Opponents."
+  }
+ ],
+ "v205.riteKind": [
+  {
+   "b": "Curses",
+   "q": "When Activating Rite, they can Sacrifice their HP or Mana in exchange to Channel an Special Attack that Targets All Body Parts and Equipped Items of All Opponents."
+  },
+  {
+   "b": "Curses",
+   "q": "What is Sacrificed will Determine whether the Special Attack inflicts Physical or Spell Direct Damage."
+  },
+  {
+   "b": "Curses",
+   "q": "| Direct Damage … HP | Physical … Mana | Spell"
+  },
+  {
+   "a": "Its Equipped Items take the same damage, as a Dense hit's do."
   }
  ]
 }

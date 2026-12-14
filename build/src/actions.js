@@ -135,6 +135,10 @@ function hordeHPRescale(st) {
   st.enemy._hn = n;
 }
 function afterBind(path, val) {
+  {
+    const m = path.match(/^lvl\.ups\.(\d+)$/);
+    if (m) lvlSPMark(ST, +m[1]);
+  }
   if (/^enemy\.(horde|members)$|^id\.type$/.test(path)) hordeHPRescale(ST);
   if (path === "id.type") {
     if (val !== "Enemy") {

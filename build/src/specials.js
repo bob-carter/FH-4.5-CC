@@ -110,7 +110,7 @@ function srControls(sr) {
   const b = srBlock(sr);
   const facts = [
     sr.def ? (sr.def.length ? "defended with " + sr.def.map(k => RNAME[k]).join(" or ") : "can't be defended") : "",
-    sr.aoe ? (sr.aoe === "near" ? "everyone Near" : "all Near opponents") : "",
+    sr.aoe ? (sr.aoe === "near" ? "everyone Near" : sr.aoe === "allOpp" ? "all opponents" : "all Near opponents") : "",
     sr.part ? "targets the " + sr.part : "",
     sr.noAP ? "0 AP" : "",
     sr.cost

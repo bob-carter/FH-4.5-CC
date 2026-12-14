@@ -1167,6 +1167,7 @@ function compute(st) {
         if (k) {
           let vv = v;
           if (F.mundane && (k === "HP" || k === "SP")) vv *= 2;
+          if (k === "SP" && st.lvl.upsX && st.lvl.upsX[L] != null) vv *= st.lvl.upsX[L]; // Style Is Substance (Flavor of the Moment)
           if (F.extraX && (k === "MM" || k === "MR") && vv > 0) vv *= 2;
           if (F.mundane && !artifactOwned(st) && (k === "MM" || k === "MR")) vv = 0; // Mundane with an Artifact of Power: MM / MR Level Ups
           add(k, vv, "Level " + L + " upgrade", { lvl: 1 });

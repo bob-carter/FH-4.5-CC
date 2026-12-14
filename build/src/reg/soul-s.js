@@ -698,6 +698,16 @@ REG("Spellbound", {
   // Spells Cast Near them or at Near characters are pulled to them, every Tier (reg/magic-r-y.js spellAttract; a Spell Magnet first)
   rules: { spellbound: 1 }
 });
+// Flavor of the Moment: "All SP gained during Battle and Level Up is Doubled" / "SP cannot be gained during Battle and Level Up": an
+// SP Level Up's multiplier is fixed by the Trend when it's picked (lvl.upsX[L]: 2, 1 with Endow's bonus not met, or 0)
+function lvlSPMark(st, L) {
+  const s = st.lvl.ups[L] === "SP" ? trendState(st) : null;
+  if (!s) {
+    if (st.lvl.upsX) delete st.lvl.upsX[L];
+    return;
+  }
+  (st.lvl.upsX = st.lvl.upsX || {})[L] = s.flavor ? (s.bonus ? 2 : 1) : 0;
+}
 REG("Style Is Substance", {
   order: 30,
   // Outfit Composition met: Direct and Sexual damage hits SP first; not met: SP doesn't protect clothing

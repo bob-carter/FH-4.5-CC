@@ -250,7 +250,12 @@ function rollMode() {
     return "single";
   {
     const sr = curSR();
-    if (sr && sr.aoe) return sr.aoe === "group" || sr.aoe === "groupFar" ? "group" : sr.aoe === "all" ? "omni" : "near";
+    if (sr && sr.aoe)
+      return sr.aoe === "group" || sr.aoe === "groupFar"
+        ? "group"
+        : sr.aoe === "all" || sr.aoe === "allOpp"
+          ? "omni"
+          : "near";
     if (sr && sr.whirlOK && R.whirl && regRule(ST, "whirlwind") && sr.whirlOK()) return "whirl";
   }
   if (spell && tp === "Omni") return "omni";
@@ -271,7 +276,11 @@ function rollTargets() {
 function rollTargetsRaw() {
   const R = ST.roll,
     mode = rollMode();
-  if (mode === "omni") return TABS.filter(s => s !== ST || R.omniSelf); // Base Mechanics, Omni: the caster can exclude themselves (an option)
+  if (mode === "omni") {
+    const sr = curSR();
+    if (sr && sr.aoe === "allOpp") return TABS.filter(s => s !== ST && !isAlly(s, ST)); // every Opponent, at any range
+    return TABS.filter(s => s !== ST || R.omniSelf); // Base Mechanics, Omni: the caster can exclude themselves (an option)
+  }
   if (mode === "near") {
     const sr = curSR();
     return TABS.filter(s => s !== ST && rangeBetween(ST, s) === "Near" && (sr.aoe === "near" || !isAlly(s, ST)));
@@ -2386,7 +2395,9 @@ const ENC_ACT = {
       const A1 = tabOf(p.fromId);
       if (A1 && p.type === "VIO" && regRule(A1, "gSpot") && (ST.pen.Pussy | 0) >= 4 && holeFor(p.zone) === "Pussy")
         ST.cur.sensMul = 4;
-      if (A1 && regRule(A1, "lewdHealing")) ST.cur.lewdHeal = 1;
+      // Lewd Healing: "An Ally makes the Character Roll for Sensitivity" / "Character makes an Ally Roll for Sensitivity"
+      if (A1 && A1 !== ST && isAlly(A1, ST) && (regRule(A1, "lewdHealing") || regRule(ST, "lewdHealing")))
+        ST.cur.lewdHeal = 1;
       if (p.zone === "O" && !p.sr && !p.noSens && !oralSensOk(ST, tabOf(p.fromId))) {
         p.noSens = 1;
         p.oralNo = 1;

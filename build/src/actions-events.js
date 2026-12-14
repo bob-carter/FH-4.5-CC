@@ -1081,6 +1081,7 @@ const ACT = {
       t += hit ? " · Willing Ejaculation chance" : "";
     }
     log("Masturbation", t + (inBattle() ? " (1 AP)" : ""));
+    lewdSelfOffer(ST, z);
     commit();
   },
   // expose one's own Breasts, Ass or Genitalia without unequipping (1 AP in battle), or cover them again (1 AP; the clothing needs 1+ CD)

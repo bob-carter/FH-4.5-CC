@@ -80,8 +80,26 @@ REG("Levitation", {
   }
 });
 REG("Lewd Healing", {
-  rules: { lewdHealing: 1 }
+  rules: { lewdHealing: 1 },
+  prompts: {
+    lewdSelf(z) {
+      ST.cur.lewdHeal = 1;
+      log("Lewd Healing", sensAs(ST, z, 0, "Lewd Healing (self)"));
+    }
+  }
 });
+// "Character make themselves Roll for Sensitivity": Masturbating, they can choose to roll Sensitivity on that body part (flipped)
+function lewdSelfOffer(st, z) {
+  if (!regRule(st, "lewdHealing") || !ZONENAME[z]) return;
+  prompt_(
+    "Lewd Healing",
+    "Make yourself Roll for " + ZONENAME[z] + " Sensitivity? Its Sexual Damage and Mana Loss heal you.",
+    [
+      { label: "Roll Sensitivity", fn: "lewdSelf", cls: "primary", arg: z },
+      { label: "No", fn: "none" }
+    ]
+  );
+}
 REG("Life Drain", {
   order: 5,
   orders: { landed: 5.04 },

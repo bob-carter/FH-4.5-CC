@@ -556,6 +556,7 @@ const BB_ACT = {
     ACT.levelUp();
     const L = ST.lvl.level;
     ST.lvl.ups[L] = P.up;
+    lvlSPMark(ST, L);
     if (P.stat && !regRule(ST, "doubleEPNeed")) ST.lvl.sac[L] = { dir: P.dir || "toTrait", stat: P.stat };
     ST.ui.lvPick = {};
     commit();

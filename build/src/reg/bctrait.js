@@ -1929,17 +1929,28 @@ REG("Ritual Channeling", {
   order: 5,
   special: {
     roll: "ATT",
-    aoe: "nearOpp",
+    aoe: "allOpp",
     label: "Ritual Channeling (stored attack)",
     ok: () => (trkGet(ST, "rite") > 0 ? "" : "No stored Special Attack"),
     dmg: () => {
       const o = bOn(ST, "Rite");
       return 2 * ((o && (o.temp ?? o.str)) | 0);
     },
-    after: () => trkAdd(ST, "rite", -1)
+    after: () => {
+      trkAdd(ST, "rite", -1);
+      (ST.cur.riteQ || []).shift();
+    }
   },
+  // "Targets All Body Parts and Equipped Items of All Opponents"; "What is Sacrificed will Determine whether the Special Attack
+  // inflicts Physical or Spell Direct Damage" (HP: Physical, Mana: Spell): cur.riteQ holds each stored attack's sacrifice, oldest first
   send(st, o, P, t, info) {
-    if (info.sr && info.sr.name === "Ritual Channeling") P.multiParts = computeFor(t).parts.map(x => x.n);
+    if (!(info.sr && info.sr.name === "Ritual Channeling")) return;
+    P.multiParts = computeFor(t).parts.map(x => x.n);
+    P.dense = 1; // its Equipped Items take the same damage (denseItems)
+    if ((st.cur.riteQ || [])[0] === "MM") {
+      P.type = "SPELL";
+      P.label += " (Spell Damage: Mana sacrificed)";
+    }
   },
   orders: { trackerUI: 5.03 },
   trackerUI() {
@@ -1964,7 +1975,15 @@ REG("Ritual Channeling", {
         manaSpend(ST, 400);
       }
       trkAdd(ST, "rite", 1);
-      log("Ritual Channeling", "Stored a Special Attack (" + trkGet(ST, "rite") + " stored)");
+      (ST.cur.riteQ = ST.cur.riteQ || []).push(el.dataset.k);
+      log(
+        "Ritual Channeling",
+        "Stored a Special Attack (" +
+          (el.dataset.k === "HP" ? "Physical" : "Spell") +
+          " Damage; " +
+          trkGet(ST, "rite") +
+          " stored)"
+      );
       commit();
     }
   }

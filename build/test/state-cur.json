@@ -1357,6 +1357,11 @@
    "cleared": [
     "moreBattleEnd"
    ]
+  },
+  "riteQ": {
+   "lifetime": "saved",
+   "note": "Ritual Channeling: each stored Special Attack's sacrifice (HP: Physical, MM: Spell), oldest first",
+   "cleared": []
   }
  }
 }
