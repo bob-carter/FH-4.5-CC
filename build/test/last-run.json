@@ -1,1 +1,1 @@
-{"total":2441,"match":2440,"bad":[{"id":"Style:Passé","step":"three turns","i":6,"what":["log"],"err":"","was":""}],"fresh":[],"gone":[]}
+{"total":2441,"match":2439,"bad":[{"id":"Item:P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)|H","step":"use it","i":14,"what":["state"],"err":"","was":""},{"id":"Item:P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)|E","step":"use it","i":14,"what":["state"],"err":"","was":""}],"fresh":[],"gone":[]}

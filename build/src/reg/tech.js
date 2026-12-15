@@ -235,6 +235,11 @@ const groundedFx = st => !!(st && st.temps && st.temps.some(e => e.flags && e.fl
 const offKeys = st => {
   const s = paDisKeys(st);
   if (groundedFx(st)) E.filter(e => GROUND_OFF.includes(e.n)).forEach(e => s.add(e.key));
+  // an effect's flags.offNames: those entries Disabled while it lasts (Time Shift Backwards: Undead, Cybernetics)
+  (st.temps || []).forEach(x => {
+    const n = x.flags && x.flags.offNames;
+    if (n) E.filter(e => n.includes(e.n)).forEach(e => s.add(e.key));
+  });
   return s;
 };
 const paIntKeys = st => new Set(paLive(st).flatMap(paTraits));

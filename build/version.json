@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.212.0",
+  "version": "0.7.213.0",
   "changelog": [
+    {
+      "v": "0.7.213.0",
+      "date": "2026-12-15",
+      "notes": [
+        "P.R.I.S.O.N keeps its OD by Weight (Feathery 20 … Leaden 640): once Triggered it can be Targeted (a Dropped item, no roll) or hit by AOE / Omni damage at its Position; at 0 OD it is Destroyed and frees whoever it holds.",
+        "Time Shift: Amorphous Blob, Undead, Cybernetics, Metallic Frame, R.A.P.E and Draconic Spirit respond as their row says, instead of the usual weakening; Items can be aimed at (no roll): Backwards restores their ID, Forwards Destroys them; Magick Foci, Enhanced Armory and Artifact of Power are Immune.",
+        "Technokinesis: Gremlin and Virtual Illness can be Cast as Single-Target Spells: no roll; the Spell Tier sets the highest Instruction (10 … 90) or the Virus HP (10 … 160)."
+      ]
+    },
     {
       "v": "0.7.212.0",
       "date": "2026-12-15",

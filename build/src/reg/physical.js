@@ -1385,6 +1385,31 @@ const gremTech = t => {
       })
   };
 };
+// Technokinesis: Gremlin and Virtual Illness Cast as Spells (Single-Target here): no Roll; the Spell Tier sets the highest Instruction
+// Threshold (Minor 10 … Magnificent 90) or the Virus HP (Minor 10 … Magnificent 160); its Mana is the Spell's (tkPay)
+const TK_TIERS = ["Minor", "Moderate", "Major", "Monumental", "Magnificent"],
+  TK_GREM = { Minor: 10, Moderate: 30, Major: 50, Monumental: 70, Magnificent: 90 },
+  TK_VIRUS = { Minor: 10, Moderate: 20, Major: 40, Monumental: 80, Magnificent: 160 };
+const tkSel = () =>
+  hasName(ST, "Technokinesis")
+    ? sel(
+        "",
+        [["", "as the Trait"]].concat(TK_TIERS.map(t => [t, "Spell (Technokinesis): " + t])),
+        "",
+        'class="abil-in" data-in="sp" style="width:auto"'
+      )
+    : "";
+// the Spell version's Mana (and its 1 AP), paid before it lands; false when they can't
+function tkPay(tier) {
+  const m = manaAdj(pkCost(tier, "Single", "Normal", 0), true);
+  if (auto("abilityCost")) {
+    if ((ST.cur.ap | 0) < 1) return (note("Casting it costs 1 AP."), false);
+    if (manaHave(ST) < m) return (note("Casting it at " + tier + " costs " + m + " Mana."), false);
+    ST.cur.ap -= 1;
+    manaSpend(ST, m);
+  }
+  return " (Technokinesis: " + tier + " Spell, −1 AP, −" + m + " Mana)";
+}
 function gremBlock(t, j) {
   const T = gremTech(t),
     cat = j < 4 ? "General" : j < 8 ? "Devices" : "Character",
@@ -1427,7 +1452,8 @@ REG("Gremlin", {
         GREMLIN.map((g, j) => [j, g[0] + " (" + g[1] + ")"]),
         "",
         'class="abil-in" data-in="k" style="width:auto"'
-      ),
+      ) +
+      tkSel(),
     use: i => {
       const t = tabOf(i.t),
         g = GREMLIN[+i.k];
@@ -1439,9 +1465,16 @@ REG("Gremlin", {
           return false;
         }
       }
+      const sp = TK_GREM[i.sp] && hasName(ST, "Technokinesis") ? i.sp : "";
+      if (sp && TK_GREM[sp] < g[1]) {
+        note(g[0] + " (" + g[1] + ") needs a higher Spell Tier than " + sp + " (" + TK_GREM[sp] + " or below).");
+        return false;
+      }
+      const paid = sp ? tkPay(sp) : "";
+      if (paid === false) return false;
       const comp = fxNamed(t, "Virus: Companion");
       const bonus = comp ? (+(comp.flags || {}).companion || 5) * (comp.age | 0) : 0;
-      const r = rollTotal(ST, "ATT").total + bonus;
+      const r = sp ? TK_GREM[sp] : rollTotal(ST, "ATT").total + bonus;
       // Dedicated Warrior (~Tech Savvy~): an Instruction higher than the Roll can be chosen if the Roll is within 10 below it
       const slack = regRule(ST, "dwUpgrades") ? 10 : 0;
       if (r + slack < g[1])
@@ -1484,7 +1517,7 @@ REG("Gremlin", {
           g[1] +
           "+, or 2 AP with Tech Savvy."
       });
-      return "Attack " + r + ": " + tabName(t) + " hacked (" + g[0] + ")";
+      return (sp ? sp + " Spell" + paid : "Attack " + r) + ": " + tabName(t) + " hacked (" + g[0] + ")";
     }
   }
 });
@@ -3591,12 +3624,16 @@ REG("Virtual Illness", {
         ),
         "",
         'class="abil-in" data-in="k" style="width:auto"'
-      ),
+      ) +
+      tkSel(),
     use: i => {
       const t = tabOf(i.t);
       if (!t) return false;
+      const sp = TK_VIRUS[i.sp] && hasName(ST, "Technokinesis") ? i.sp : "";
+      const paid = sp ? tkPay(sp) : "";
+      if (paid === false) return false;
       const ap = Math.max(1, +i.n || 1);
-      if (auto("abilityCost")) {
+      if (!sp && auto("abilityCost")) {
         if (ST.cur.ap < ap) {
           note("Not enough AP.");
           return false;
@@ -3627,7 +3664,7 @@ REG("Virtual Illness", {
         mechSync(t, mo);
       }
       // Dedicated Warrior (~Tech Savvy~): Virus HP is Doubled; Polymorphic needs a Resistance Roll of 70 or Higher
-      const vhp = ap * 20 * (regRule(ST, "dwUpgrades") ? 2 : 1);
+      const vhp = (sp ? TK_VIRUS[sp] : ap * 20) * (regRule(ST, "dwUpgrades") ? 2 : 1); // Technokinesis: by Spell Tier
       addEffect(t, {
         name: "Virus" + (i.k ? ": " + i.k : ""),
         src: tabName(ST),
@@ -3651,7 +3688,7 @@ REG("Virtual Illness", {
           (i.k === "Multipartite" ? " · " + (regRule(ST, "dwUpgrades") ? 10 : 5) + " True Damage per turn" : "") +
           (i.k === "Companion" ? " · +" + (regRule(ST, "dwUpgrades") ? 10 : 5) + " to Gremlin per turn" : "")
       });
-      return tabName(t) + " infected (" + tech + ", " + vhp + " HP)";
+      return tabName(t) + " infected (" + tech + ", " + vhp + " HP)" + (paid || "");
     }
   }
 });

@@ -426,7 +426,11 @@ function gooHit(st, p) {
 }
 function canAimItem(t) {
   const k = ST.roll.type || "";
-  return !!t && (k === "ATT" || k === "GRA" || k === "CUR" || k.startsWith("SPELL:")) && itemAimList(t).length > 0;
+  return (
+    !!t &&
+    (k === "ATT" || k === "GRA" || k === "CUR" || k.startsWith("SPELL:") || (curSR() || {}).aimItem) &&
+    itemAimList(t).length > 0
+  ); // a Special with aimItem (Time Shift) can aim at items too
 }
 function itemAimControls(t) {
   const R = ST.roll,

@@ -30,7 +30,8 @@ function shinTrapsHit(T, dmg) {
   const gs = new Set(T.map(t => (groupOf(t) || {}).id).filter(Boolean)),
     out = [];
   ENC.traps.slice().forEach(tr => {
-    if (!tr.shin || !tr.sprung || tr.od == null || !gs.has(tr.group)) return;
+    if (!(tr.shin || tr.prison) || !tr.sprung || tr.od == null || !gs.has(tr.group)) return;
+    if (tr.prison) return out.push(prisonDmg(tr, dmg)); // P.R.I.S.O.N: Targeted after it has been Triggered at least Once
     tr.od = Math.max(0, tr.od - dmg);
     if (!tr.od) ENC.traps = ENC.traps.filter(x => x !== tr);
     out.push(tr.shin + (tr.od ? " OD " + tr.od : " destroyed"));

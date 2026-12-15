@@ -332,7 +332,8 @@ function trapCheck(st, fromG, toG) {
         done: [],
         tried: [],
         landBy: tr.kind,
-        prisonW: tr.w | 0
+        prisonW: tr.w | 0,
+        prisonId: tr.id
       });
       out.push("P.R.I.S.O.N triggered by " + tabName(st));
       return;

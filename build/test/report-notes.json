@@ -1506,11 +1506,6 @@
    "Teleportation / Toss! / Jump!; the 0 AP / 0 Mana upkeep; the positioning notes and immunities while Airborne."
   ],
   [
-   "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)",
-   "Dropped as a camouflaged trap; Evasion against its speed; Arms and Legs Bound; its Violate once per turn.",
-   "Its OD and being Targeted after it triggers."
-  ],
-  [
    "Strap-On Dildo",
    "Worn: Violates as the wearer's Using option; not while their Pussy is penetrated.",
    "The Exotic / Cursed Dildo properties."
@@ -1529,11 +1524,6 @@
    "Scavenger",
    "Scavenge rolls each find (its Weight and OD too) and hands it out as an item; a Dubious Consumable is eaten for 1 AP (or force-fed to a Near Opponent with a Violate Roll) and its Full Effect Table Effect applied for its d5 turns (HP, Mana, PP, stats, Rolls, Status Effects); Junk's Category is rolled, with 1 OD, Held, and Viscous, Unnecessarily Big, Horribly Smelly, Cursed and Jagged applied; the Dubious Shield: its d100 Shield Roll, no Damage Negation, its OD worn by Spells and Physical Attacks and broken past it, a Quarter of the Damage to its Limb (Fulgur's in full unless Imbued with Fulgur), dropped at 0 HP on the Limb, Rune / Devious Trap bypass, the Negations.",
    "The Dubious Consumable's Elementals (24 ~ 37), Chastity Barrier Roll (21) and Damage Negation (23)."
-  ],
-  [
-   "Time Shift",
-   "Resisted with Resistance (once per turn, +5 per failure); Max HP and Mana quartered, Offensive and Evasion on a d10; the immunities.",
-   "The Backwards / Forwards changes for Amorphous Blob, Undead, Cybernetics, Metallic Frame, R.A.P.E and Draconic Spirit; Aging Items."
   ],
   [
    "Reverse Shadow Puppetry",
@@ -1672,8 +1662,8 @@
   ],
   [
    "Technokinesis",
-   "Code Swap at any time (its Spell version).",
-   "Gremlin, Virtual Illness, Nitro Charge and Energy Conserver as Spells (by Spell Tier, no roll, no Mana Battery)."
+   "Code Swap at any time (its Spell version); Gremlin and Virtual Illness Cast as Single-Target Spells (no roll: the Spell Tier sets the Instruction Threshold or the Virus HP).",
+   "Gremlin and Virtual Illness as AOE / Omni Spells; Nitro Charge and Energy Conserver as Sustained Spells (without drawing from a Mana Battery)."
   ],
   [
    "Baleful Transformation",

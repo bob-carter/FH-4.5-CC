@@ -42924,5 +42924,138 @@
    "b": "Items",
    "q": "Underclothes Number of Hits: 1 Outerwear Number of Hits: 2 Overwear Number of Hits: 3 Overwear: Armor Weight: Light | Number of Hits: 1 Weight: Medium | Number of Hits: 2 Weight: Heavy | Number of Hits: 3 Weight: Cumbersome | Number of Hits: 4 Weight: Leaden | Number of Hits: 5"
   }
+ ],
+ "v213.prisonOd": [
+  {
+   "b": "Items",
+   "q": "PRISON will automatically camouflage itself to prevent detection and cannot be Targeted until it has been Triggered at least Once."
+  },
+  {
+   "b": "Items",
+   "q": "| Weight | OD | Speed"
+  },
+  {
+   "b": "Items",
+   "q": "Feathery | 0 | 20 | 100"
+  },
+  {
+   "b": "Items",
+   "q": "Light | 1 | 40 | 85"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | 2 | 80 | 70"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | 4 | 160 | 55"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | 8 | 320 | 40"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | 16 | 640 | 25"
+  },
+  {
+   "a": "Once Triggered, P.R.I.S.O.N can be Targeted as a Dropped item (no roll) through whoever it holds; at 0 OD it is Destroyed and frees everyone it Bound."
+  }
+ ],
+ "v213.prisonAoe": [
+  {
+   "b": "Items",
+   "q": "cannot be Targeted until it has been Triggered at least Once."
+  },
+  {
+   "a": "A Triggered P.R.I.S.O.N on a Position takes the damage of an AOE / Omni Action at that Position, as Shinobi No Jutsu's sprung Traps do."
+  }
+ ],
+ "v213.tsBlob": [
+  {
+   "b": "Magic",
+   "q": "Characters with Certain Characteristics will respond differently depending on if their Time was turned Backwards or Forwards."
+  },
+  {
+   "b": "Magic",
+   "q": "Amorphous Blob | Diminished Blob. Max HP and Mana is Halved (Rounded Down). | Grand Blob. Max HP and Mana is Doubled."
+  },
+  {
+   "a": "A Characteristic that responds differently replaces the usual weakening (Max HP and Mana Quartered, Offensive and Evasion on a d10)."
+  }
+ ],
+ "v213.tsUndead": [
+  {
+   "b": "Magic",
+   "q": "Undead | Brought back to the living. Undead Disabled. | Immune."
+  }
+ ],
+ "v213.tsCyber": [
+  {
+   "b": "Magic",
+   "q": "Cybernetics | Flesh restored. Cybernetics Disabled. | Maintenance needed. Resistance Penalty Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "-1 Resistance / -2 MR per Mod."
+  }
+ ],
+ "v213.tsMetal": [
+  {
+   "b": "Magic",
+   "q": "Metallic Frame | Shiny. Damage Negation Results are Doubled. | Rusted. Damage Negation Results are Halved (Rounded Down)."
+  }
+ ],
+ "v213.tsRape": [
+  {
+   "b": "Magic",
+   "q": "R.A.P.E | Brand New. Mana Cost for All Spells is Halved (Rounded Down). | Run down. Mana Cost for All Spells is Doubled."
+  }
+ ],
+ "v213.tsDrake": [
+  {
+   "b": "Magic",
+   "q": "Draconic Spirit | Inexperienced. All Offensive, Evasion, Resistance, and Damage are Halved (Rounded Down). | Ancient Power. All Offensive, Evasion, Resistance, and Damage are Doubled."
+  }
+ ],
+ "v213.tsItem": [
+  {
+   "b": "Magic",
+   "q": "Items can have their ID Completely Restored by Aging them Backwards or turned into a broken mess and Destroyed by Aging them Forwards. They can be Targeted without the need to make a Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "The following Items are Immune to Time Shift: … Magick Foci … Enhanced Armory … Artifact of Power"
+  }
+ ],
+ "v213.tkGrem": [
+  {
+   "b": "Magic",
+   "q": "Cast Certain Tech Savvy Traits as Spells to manipulate technology with the power of Magic!"
+  },
+  {
+   "b": "Magic",
+   "q": "Rolling is no longer necessary. What Instructions are available is instead Determined by Spell Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "| Threshold Range … Minor | 10 … Moderate | 30 Or Below … Major | 50 Or Below … Monumental | 70 Or Below … Magnificent | 90 Or Below"
+  },
+  {
+   "a": "The Spell version is cast Single-Target for 1 AP and the Spell Tier's Mana; Gremlin's Once per Turn still applies."
+  }
+ ],
+ "v213.tkVirus": [
+  {
+   "b": "Magic",
+   "q": "Virus HP is Determined by Spell Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "| Virus HP … Minor | 10 … Moderate | 20 … Major | 40 … Monumental | 80 … Magnificent | 160"
+  },
+  {
+   "a": "The Spell version costs 1 AP and the Spell Tier's Mana instead of the AP spent on the Virus."
+  }
  ]
 }

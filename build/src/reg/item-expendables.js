@@ -912,8 +912,30 @@ REG("Magic Marker", {
   }
 });
 // P.R.I.S.O.N: dropped, a camouflaged Trap on its Position (trapCheck); triggered, an Evasion Roll against its Deployment Speed; caught:
-// Arms and Legs Bound at 50 + (Weight × 10) − their BPD; with the Ass or Pussy Exposed, a Violate at 50 + (Weight × 5) once per turn
+// Arms and Legs Bound at 50 + (Weight × 10) − their BPD; with the Ass or Pussy Exposed, a Violate at 50 + (Weight × 5) once per turn.
+// Its OD by Weight (Feathery 20 … Leaden 640) is kept on the Trap: once Triggered it can be Targeted (prison: on whoever it holds, a
+// Dropped item hit without a roll; AOE / Omni at its Position through shinTrapsHit); at 0 OD it is Destroyed and frees them
 const PRISON_SPEED = { 0: 100, 1: 85, 2: 70, 4: 55, 8: 40, 16: 25 };
+const PRISON_OD = { 0: 20, 1: 40, 2: 80, 4: 160, 8: 320, 16: 640 };
+const prisonTrap = st => st.cur.prison && (ENC.traps || []).find(x => x.prison && x.id === st.cur.prison.trap);
+// the Trap's OD lowered by d; at 0 it is gone and everyone it holds is freed
+function prisonDmg(tr, d) {
+  tr.od = Math.max(0, (tr.od ?? PRISON_OD[tr.w | 0]) - d);
+  let t = "P.R.I.S.O.N −" + d + " OD (" + tr.od + "/" + PRISON_OD[tr.w | 0] + ")";
+  if (tr.od > 0) return t;
+  ENC.traps = (ENC.traps || []).filter(x => x !== tr);
+  const freed = TABS.filter(s => s.cur && s.cur.prison && s.cur.prison.trap === tr.id);
+  freed.forEach(s => {
+    Object.keys(s.boundBy || {}).forEach(l => {
+      if ((s.boundBy[l] || {}).with !== "P.R.I.S.O.N") return;
+      s.bound[l] = false;
+      if (s.boundStr) delete s.boundStr[l];
+      delete s.boundBy[l];
+    });
+    delete s.cur.prison;
+  });
+  return t + " · Destroyed" + (freed.length ? ": " + freed.map(tabName).join(", ") + " freed" : "");
+}
 const PRISON_N = "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)";
 const prisonVio = (t, by, w) => {
   const z = !zoneCovered(t, "P") && /Pussy|Both/.test(t.id.genitals || "") ? "P" : !zoneCovered(t, "A") ? "A" : "";
@@ -949,7 +971,7 @@ REG(PRISON_N, {
     cost: { AP: 0 },
     run(st, o) {
       const w = +o.wt || 0;
-      placeTrap(PRISON_N, { prison: 1, w, keep: 1 });
+      placeTrap(PRISON_N, { prison: 1, w, keep: 1, od: PRISON_OD[w] });
       o.eq = false;
       o.dropped = true;
       return "P.R.I.S.O.N dropped on their Position (camouflaged; Deployment Speed " + PRISON_SPEED[w] + ")";
@@ -965,7 +987,7 @@ REG(PRISON_N, {
       (ST.boundStr = ST.boundStr || {})[n] = str;
       (ST.boundBy = ST.boundBy || {})[n] = { by: p.fromId, name: p.from, with: "P.R.I.S.O.N" };
     });
-    ST.cur.prison = { by: p.fromId, w };
+    ST.cur.prison = { by: p.fromId, w, trap: p.prisonId };
     return (
       "Caught by P.R.I.S.O.N: " +
       L.join(", ") +
@@ -988,6 +1010,28 @@ REG(PRISON_N, {
     },
     battleEnd(st) {
       delete st.cur.prison;
+    },
+    // the Triggered Trap holding them: a Target (it lies on the ground: a Dropped item, hit without a roll)
+    itemTargets(t) {
+      const tr = prisonTrap(t);
+      if (!tr || !(tr.od > 0)) return;
+      return [
+        {
+          id: "prison:" + tr.id,
+          label: "P.R.I.S.O.N (" + tr.od + "/" + PRISON_OD[tr.w | 0] + " OD) · holding them",
+          pen: 0,
+          dropped: true
+        }
+      ];
+    },
+    itemTargetHit(st, p) {
+      const id = ((p.item || {}).id || "").match(/^prison:(.*)$/);
+      if (!id) return;
+      const tr = (ENC.traps || []).find(x => x.prison && x.id === id[1]);
+      if (!tr) return "P.R.I.S.O.N is no longer there";
+      if (p.type !== "ATT" && !String(p.type).startsWith("SPELL")) return "P.R.I.S.O.N: no effect";
+      const x = (p.imbue || []).reduce((m, k) => m * ((IMBUE[k] && IMBUE[k].itemX) || 1), 1);
+      return prisonDmg(tr, fl((p.dmg | 0) * x));
     }
   }
 });

@@ -1273,9 +1273,87 @@ const timeShiftImmune = (t, dir) =>
   TIMESHIFT_IMMUNE.find(n => hasName(t, n)) ||
   (dir === "fwd" && hasName(t, "Undead") ? "Undead" : "") ||
   (typeof artifactHeld === "function" && artifactHeld(t) ? "Artifact of Power" : "");
+// The Characteristics that respond differently (instead of the quartered Max HP / Mana and d10 rolls): Amorphous Blob ½ / ×2 Max HP and
+// Mana; Undead (Backwards) and Cybernetics (Backwards) Disabled (flags.offNames, reg/tech.js offKeys); Cybernetics (Forwards) its
+// Resistance Penalty Doubled (−1 more per Mod); Metallic Frame its Damage Negation ×2 / ½ (flags.dnX); R.A.P.E Spell Mana ½ / ×2
+// (flags.manaCostX); Draconic Spirit Offensive, Evasion, Resistance and damage ½ / ×2 (flags.dmgDealtX)
+function timeShiftFx(t, fwd) {
+  const L = [],
+    m = {},
+    f = {},
+    off = [],
+    R = (n, k) => k.forEach(x => (m[x + (fwd ? "*" : "/")] = 2));
+  if (hasName(t, "Amorphous Blob")) {
+    R("", ["HP", "MM"]);
+    L.push(fwd ? "Grand Blob: Max HP and Mana Doubled" : "Diminished Blob: Max HP and Mana Halved");
+  }
+  if (!fwd && hasName(t, "Undead")) {
+    off.push("Undead");
+    L.push("Brought back to the living: Undead Disabled");
+  }
+  if (hasName(t, "Cybernetics")) {
+    if (fwd) {
+      const n = typeof mechCyb === "function" ? mechCyb(t) : 0;
+      if (n) m.RES = (m.RES | 0) - n;
+      L.push("Maintenance needed: Resistance Penalty Doubled (−" + n + ")");
+    } else {
+      off.push("Cybernetics");
+      L.push("Flesh restored: Cybernetics Disabled");
+    }
+  }
+  if (hasName(t, "Metallic Frame")) {
+    f.dnX = fwd ? 0.5 : 2;
+    L.push(fwd ? "Rusted: Damage Negation Halved" : "Shiny: Damage Negation Doubled");
+  }
+  if (hasName(t, "Refined Automatonic Pacification Equipment (R.A.P.E)")) {
+    f.manaCostX = fwd ? 2 : 0.5;
+    L.push(fwd ? "Run down: Spell Mana Cost Doubled" : "Brand New: Spell Mana Cost Halved");
+  }
+  if (hasName(t, "Draconic Spirit")) {
+    R("", ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "RES"]);
+    f.dmgDealtX = fwd ? 2 : 0.5;
+    L.push(
+      fwd
+        ? "Ancient Power: Offensive, Evasion, Resistance and Damage Doubled"
+        : "Inexperienced: Offensive, Evasion, Resistance and Damage Halved"
+    );
+  }
+  if (off.length) f.offNames = off;
+  return L.length ? { mods: m, flags: f, note: L.join("; ") } : null;
+}
+// Items: Backwards restores their ID completely, Forwards Destroys them; Targeted without a Roll; Magick Foci, Enhanced Armory and
+// Artifact of Power Immune
+const TIMESHIFT_ITEM_IMMUNE = ["Magick Foci", "Enhanced Armory", "Artifact of Power"];
 REG("Time Shift", {
+  order: 5,
+  always: {
+    itemTargetHit(st, p) {
+      if (p.sr !== "Time Shift" || !p.item) return;
+      const o = st.items.find(x => x.id === p.item.id) || pileFind(st, p.item.id);
+      if (!o) return;
+      const im = TIMESHIFT_ITEM_IMMUNE.find(n => hasModN(o, n));
+      if (im) return itemName(o) + ": Immune to Time Shift (" + im + ")";
+      const ip = itemProps(BYKEY[o.key], o);
+      if (p.dir === "fwd") {
+        o.od = 0;
+        if (!o.broken) {
+          o.broken = 1;
+          itemEvent(st, o, "destroyed");
+          if (o.eq && !o.pod) {
+            o.eq = false;
+            itemEvent(st, o, "unequip");
+          }
+        }
+        return itemName(o) + " Aged Forwards: a broken mess, Destroyed";
+      }
+      delete o.od;
+      delete o.broken;
+      return itemName(o) + " Aged Backwards: ID Completely Restored" + (ip.od != null ? " (" + ip.od + " OD)" : "");
+    }
+  },
   special: {
     spell: 1,
+    aimItem: 1,
     immuneWhy: t => timeShiftImmune(t, ST.roll.shiftDir || "back"),
     roll: "CUR",
     def: ["RES"],
@@ -1291,18 +1369,33 @@ REG("Time Shift", {
       )}</div>`,
     info: () => ({ dir: ST.roll.shiftDir || "back" }),
     land: p => {
+      if (p.item) return itemAccept(p); // aimed at an Item: its ID restored or Destroyed (itemTargetHit above)
       const im = timeShiftImmune(ST, p.dir);
       if (im) return "Immune to Time Shift (" + im + ")";
-      addEffect(ST, {
-        name: "Time Shift (" + (p.dir === "fwd" ? "Forwards" : "Backwards") + ")",
-        src: p.from,
-        unique: 1,
-        flags: { resistStr: p.total },
-        mods: { "HP/": 4, "MM/": 4 },
-        dice: { ATT: 10, GRA: 10, LEW: 10, CUR: 10, VIO: 10, EVA: 10 },
-        note: "Max HP and Mana quartered; Offensive and Evasion use d10 (special Characteristics react as written). Resistance once per turn (+5 per failure)."
-      });
-      return "Time Shifted " + (p.dir === "fwd" ? "forwards" : "backwards");
+      const sx = timeShiftFx(ST, p.dir === "fwd"),
+        nm = "Time Shift (" + (p.dir === "fwd" ? "Forwards" : "Backwards") + ")";
+      addEffect(
+        ST,
+        sx
+          ? {
+              name: nm,
+              src: p.from,
+              unique: 1,
+              flags: Object.assign({ resistStr: p.total }, sx.flags),
+              mods: sx.mods,
+              note: sx.note + ". Resistance once per turn (+5 per failure)."
+            }
+          : {
+              name: nm,
+              src: p.from,
+              unique: 1,
+              flags: { resistStr: p.total },
+              mods: { "HP/": 4, "MM/": 4 },
+              dice: { ATT: 10, GRA: 10, LEW: 10, CUR: 10, VIO: 10, EVA: 10 },
+              note: "Max HP and Mana quartered; Offensive and Evasion use d10. Resistance once per turn (+5 per failure)."
+            }
+      );
+      return "Time Shifted " + (p.dir === "fwd" ? "forwards" : "backwards") + (sx ? ": " + sx.note : "");
     }
   }
 });

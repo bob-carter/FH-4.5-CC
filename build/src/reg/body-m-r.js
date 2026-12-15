@@ -93,9 +93,11 @@ REG("Metallic Frame", {
   // an Attack's damage is negated by a die the size of that damage
   damaged(st, o, r, p) {
     if (p && p.type === "ATT" && r.d > 0 && !p.apb) {
-      const n = rnd(r.d);
+      const d0 = r.d,
+        x = fxFlag(st, "dnX"), // Time Shift: Shiny ×2 / Rusted ½
+        n = Math.min(d0, x ? fl(rnd(d0) * x.flags.dnX) : rnd(d0));
       r.d -= n;
-      r.txt += "Metallic Frame: d" + (r.d + n) + " = " + n + " negated · ";
+      r.txt += "Metallic Frame: d" + d0 + " = " + n + (x ? " (" + x.name + ")" : "") + " negated · ";
     }
     return r;
   },
