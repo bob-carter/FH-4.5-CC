@@ -35,6 +35,26 @@ const musicOn = st =>
           o => o.eq && !o.dropped && BYKEY[o.key] && BYKEY[o.key].n === "Musical Instrument" && o.playing === p.cur.turn
         )
     ));
+// the Pitch they hear: "Determined by the Combined Weight of All Equipped Instruments" of the one playing (Near / Far or themself);
+// null when no one is playing
+function musicPitch(st) {
+  const p = TABS.find(
+    p =>
+      (p === st || ["Near", "Far"].includes(rangeBetween(p, st))) &&
+      p.items.some(
+        o => o.eq && !o.dropped && BYKEY[o.key] && BYKEY[o.key].n === "Musical Instrument" && o.playing === p.cur.turn
+      )
+  );
+  return p
+    ? p.items
+        .filter(o => o.eq && !o.dropped && BYKEY[o.key] && BYKEY[o.key].n === "Musical Instrument")
+        .reduce((a, o) => a + (+o.wt || 0), 0)
+    : null;
+}
+const pitchIn = (st, lo, hi) => {
+  const w = musicPitch(st);
+  return w != null && w >= lo && w <= hi;
+};
 REG("Musical Instrument", {
   order: 5,
   itemUI: (st, o, i) =>
@@ -62,6 +82,13 @@ REG("Musical Instrument", {
   always: {
     mods(st) {
       if (hasName(st, "Battle Dancer") && musicOn(st)) return [["AP", 1, "Battle Dancer (music: +3 AP for Legs)"]];
+    },
+    // Pitch: Sonic Boom | 16 Or Higher | Double Damage
+    send(st, P) {
+      if (st.roll.spForm === "Sonic Boom" && P.type === "SPELL" && (P.dmg | 0) > 0 && pitchIn(st, 16, Infinity)) {
+        P.dmg *= 2;
+        P.label += " (Pitch 16+: Double Damage)";
+      }
     }
   }
 });

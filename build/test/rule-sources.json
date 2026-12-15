@@ -43379,5 +43379,35 @@
   {
    "a": "The Corrupted version is a toggle (the Corruption needed is not checked); with several Objects, one of their Elementals is picked for all Combat Spells."
   }
+ ],
+ "v224.pitch": [
+  {
+   "b": "Items",
+   "q": "Certain Characteristics and Traits gain Improved Versions depending on the Pitch of the Music being played. This is Determined by the Combined Weight of All Equipped Instruments. The Heavier the Combined Weight is, the Lower the Pitch."
+  },
+  {
+   "b": "Items",
+   "q": "Incantation | 4 ~ 8 | 0 Mana Cost for Spells."
+  },
+  {
+   "b": "Items",
+   "q": "Sonic Boom | 16 Or Higher | Double Damage."
+  },
+  {
+   "a": "The Pitch is the playing Character's Equipped Instruments; it reaches everyone who hears the music (Near / Far or themself)."
+  }
+ ],
+ "v224.pitchVoice": [
+  {
+   "b": "Items",
+   "q": "Hypnagogic Tone | 0 | Increased to -10 Resistance per Use."
+  },
+  {
+   "b": "Items",
+   "q": "Honeyed Words | 0 ~ 2 | AP Wasted is Doubled."
+  },
+  {
+   "a": "The caster's Pitch when they use it; Honeyed Words' move costs double the AP."
+  }
  ]
 }

@@ -1056,7 +1056,11 @@ REG("Honeyed Words", {
         name: "Honeyed Words",
         src: p.from,
         turns: n,
-        flags: { hwBy: p.fromId },
+        // Musical Instrument Pitch 0 ~ 2 heard by the caster: AP Wasted is Doubled
+        flags: {
+          hwBy: p.fromId,
+          hwX2: typeof pitchIn === "function" && tabOf(p.fromId) && pitchIn(tabOf(p.fromId), 0, 2) ? 1 : 0
+        },
         note:
           "Must move Near " +
           p.from +
@@ -1079,7 +1083,7 @@ REG("Honeyed Words", {
         notes.push("Honeyed Words: can't move Near " + tabName(A) + " (" + why.join(", ") + ")");
         return;
       }
-      const c = MOVE_COST[rangeBetween(st, A) + ">Near"] || 1;
+      const c = (MOVE_COST[rangeBetween(st, A) + ">Near"] || 1) * (e.flags.hwX2 ? 2 : 1);
       placeIn(st, groupOf(A).id);
       st.cur.ap = Math.max(0, (st.cur.ap | 0) - c);
       // "Characters with a Different Elevation then their Opponent can still be compelled Near them and forcibly given the Elevation
@@ -1119,7 +1123,8 @@ REG("Hypnagogic Tone", {
       const t0 = tabOf(i.t);
       if (!t0) return false;
       const g = groupOf(t0);
-      const hv0 = spiralOn(ST, t0) ? 10 : 5;
+      // Musical Instrument Pitch 0: "Increased to -10 Resistance per Use"
+      const hv0 = spiralOn(ST, t0) || (typeof pitchIn === "function" && pitchIn(ST, 0, 0)) ? 10 : 5;
       const L =
         boosted(ST, "Hypnagogic Tone") && g ? g.members.map(tabOf).filter(x => x && x !== ST && !isAlly(x, ST)) : [t0];
       return L.map(t => {

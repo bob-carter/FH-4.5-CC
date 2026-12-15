@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.223.0",
+  "version": "0.7.224.0",
   "changelog": [
+    {
+      "v": "0.7.224.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Musical Instrument: the Pitch (the combined weight of the player's Equipped Instruments) improves Hypnagogic Tone (−10 at 0), Honeyed Words (AP wasted doubled at 0 ~ 2), Incantation (0 Mana at 4 ~ 8) and Sonic Boom (Double Damage at 16+)."
+      ]
+    },
     {
       "v": "0.7.223.0",
       "date": "2026-12-15",

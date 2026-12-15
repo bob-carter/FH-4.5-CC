@@ -295,7 +295,7 @@ function manaAdj(c, spell) {
     if (mx) c = fl(c * mx.flags.manaCostX);
   }
   if (spell && ST.cur.motionless) c *= 3;
-  if (spell && ST.cur.incant) c = fl(c / 2);
+  if (spell && ST.cur.incant) c = typeof pitchIn === "function" && pitchIn(ST, 4, 8) ? 0 : fl(c / 2); // Musical Instrument Pitch 4 ~ 8: 0 Mana
   if (spell && ST.cur.fatigue) c *= 2;
   return c;
 }
