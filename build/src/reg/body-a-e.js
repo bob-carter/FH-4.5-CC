@@ -269,7 +269,11 @@ REG("Attack Order", {
       const withAO = L.some(t => hasName(t, "Attack Order"));
       const b = attackOrderBonus(L.length, same, withAO, part);
       // Codependency: an Attack Order from someone else gives them Double Bonuses
-      const aoX = t => grantX(ST, t) * (t !== ST && hasName(t, "Codependency") ? 2 : 1);
+      // Musical Instrument Pitch 8 ~ 16: "Roll Bonuses for Allies are Doubled"
+      const aoX = t =>
+        grantX(ST, t) *
+        (t !== ST && hasName(t, "Codependency") ? 2 : 1) *
+        (t !== ST && typeof pitchIn === "function" && pitchIn(ST, 8, 16) ? 2 : 1);
       L.forEach(t =>
         addEffect(t, {
           name: "Attack Order",

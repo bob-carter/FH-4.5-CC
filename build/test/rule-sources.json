@@ -43409,5 +43409,20 @@
   {
    "a": "The caster's Pitch when they use it; Honeyed Words' move costs double the AP."
   }
+ ],
+ "v225.pitchHypno": [
+  {
+   "b": "Items",
+   "q": "Hypnotic Suggestion | 2 ~ 4 | Opponent Resistance Roll is Halved (Rounded Down)."
+  }
+ ],
+ "v225.pitchAO": [
+  {
+   "b": "Items",
+   "q": "Attack Order | 8 ~ 16 | Roll Bonuses for Allies are Doubled."
+  },
+  {
+   "a": "Allies only: the Attack Order user participating keeps their own bonus."
+  }
  ]
 }

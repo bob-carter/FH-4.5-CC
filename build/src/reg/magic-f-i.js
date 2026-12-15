@@ -1296,6 +1296,8 @@ REG("Hypnotic Suggestion", {
     }
     if (spiralOn(st, t)) P.resAP = 1;
     if (collared(t)) P.hypnoStrong = 1;
+    // Musical Instrument Pitch 2 ~ 4: "Opponent Resistance Roll is Halved (Rounded Down)"
+    if (typeof pitchIn === "function" && pitchIn(st, 2, 4)) P.resHalf = 1;
   },
   special: {
     roll: "CUR",
@@ -1323,9 +1325,10 @@ REG("Hypnotic Suggestion", {
   always: {
     defendResult(st, win, p, k, c) {
       const q = (st.cur.hypnoPen || {})[p.fromId] || {};
-      const v = k === "STR" ? q.STR | 0 : k === "EVA" && p.type === "LEW" ? q.EVA | 0 : 0;
-      if (!v || !c) return;
-      const t = c.total - v;
+      const v = k === "STR" ? q.STR | 0 : k === "EVA" && p.type === "LEW" ? q.EVA | 0 : 0,
+        half = k === "RES" && p.sr === "Hypnotic Suggestion" && p.resHalf;
+      if ((!v && !half) || !c) return;
+      const t = half ? fl(c.total / 2) : c.total - v;
       return p.under ? t < p.total : st.id.type === "Enemy" ? t > p.total : t >= p.total;
     },
     battleEnd(st) {
