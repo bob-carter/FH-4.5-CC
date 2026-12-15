@@ -274,7 +274,7 @@ const CLOTH_STORE_ACT = {
 const hatOn = (st, n) => !!st && itemsNamed(st, "Hat").some(o => tierName(o) === n);
 // Ceremonial: One Condition per Hat (o.cer); met during Battle, +10 to Offensive and Reactionary Rolls until the End of Battle
 // (its toggle; "Damage Opponent with Legs 3 Times without having them Bound": o.s.legHits, counted when an Attack made with a Leg
-// deals Damage to an Opponent they aren't Binding)
+// deals Damage to an Opponent while that Leg of the wearer isn't Bound; "them" is the wearer's own Legs, by the user's ruling)
 const CER_COND = [
   "One Opponent is Defeated",
   "One Ally is Defeated",
@@ -327,7 +327,7 @@ REG("Hat", {
   landed(A, o, T, p, dealt) {
     if (tierName(o) !== "Ceremonial" || (o.cer | 0) !== 4 || !A.cur.inBattle || !T || isAlly(T, A)) return;
     if (!(dealt > 0) || p.type !== "ATT" || !/Leg/.test(p.using || "")) return;
-    if (Object.values(T.boundBy || {}).some(b => b && b.by === TAB_ID(A))) return;
+    if ((A.boundBy || {})[p.using]) return;
     (o.s = o.s || {}).legHits = (o.s.legHits | 0) + 1;
     return "Ceremonial Hat: Legs " + Math.min(3, o.s.legHits) + " / 3";
   },

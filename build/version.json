@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.225.0",
+  "version": "0.7.226.0",
   "changelog": [
+    {
+      "v": "0.7.226.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Ceremonial Hat: the Legs Condition now counts Leg Attacks while the wearer's Leg used isn't Bound (the user's ruling: \"them\" is the wearer's own Legs)."
+      ]
+    },
     {
       "v": "0.7.225.0",
       "date": "2026-12-15",

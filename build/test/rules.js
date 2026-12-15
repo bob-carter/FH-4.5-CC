@@ -5401,7 +5401,7 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
   }
   // ---- partial build-out 71: Ceremonial Hat's Legs Condition (v0.7.222.0)
   {
-    rule("v222.cerLegs","Hat, Ceremonial: Damage Opponent with Legs 3 Times without having them Bound.",()=>{ const [A,X]=pair(); const o=h.give(A,E.find(e=>e.n==="Hat"&&e.b==="Item"),{eq:true}); o.tier=7; o.cer=4; h.go(A); ACT.startBattle(); const R=REGS.Hat, hit=(u)=>R.landed(A,o,X,{type:"ATT",using:u},10); hit("Left Leg"); hit("Right Arm"); X.boundBy={"Left Arm":{by:TAB_ID(A)}}; hit("Left Leg"); X.boundBy={}; hit("Right Leg"); const a=cerMet(A,o); hit("Left Leg"); return [[false,true],[a,cerMet(A,o)]]; });
+    rule("v222.cerLegs","Hat, Ceremonial: Damage Opponent with Legs 3 Times without having them Bound.",()=>{ const [A,X]=pair(); const o=h.give(A,E.find(e=>e.n==="Hat"&&e.b==="Item"),{eq:true}); o.tier=7; o.cer=4; h.go(A); ACT.startBattle(); const R=REGS.Hat, hit=(u)=>R.landed(A,o,X,{type:"ATT",using:u},10); hit("Left Leg"); hit("Right Arm"); A.boundBy={"Left Leg":{by:TAB_ID(X)}}; hit("Left Leg"); X.boundBy={"Left Arm":{by:TAB_ID(A)}}; hit("Right Leg"); A.boundBy={}; X.boundBy={}; const a=cerMet(A,o); hit("Left Leg"); return [[false,true],[a,cerMet(A,o)]]; });
   }
   // ---- partial build-out 72: Spiritual Object's Elemental attunement (v0.7.223.0)
   {
