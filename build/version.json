@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.210.0",
+  "version": "0.7.211.0",
   "changelog": [
+    {
+      "v": "0.7.211.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Help Me on a Codependent Opponent wastes the extra 1 AP from the current turn (user ruling).",
+        "Stunning Style in play: Plain doubles CD restored, Cute takes hits at 0 SP before every Body Part drops to Zero CD, Fortified negates Max SP ÷ 4 on its Body Parts, Super deals True Damage to its wearer at half CD, Ugly reaches Near Characters, Cool gains and loses SP on rolls, Passé takes 4 SP a turn from the wearer and Near Characters.",
+        "Fashion Coordinator: Classy SP × 20, Plain CD restored × 4, Cool +4 SP."
+      ]
+    },
     {
       "v": "0.7.210.0",
       "date": "2026-12-15",

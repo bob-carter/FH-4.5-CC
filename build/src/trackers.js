@@ -84,7 +84,8 @@ function onLanded(p, dealt) {
   return (
     landedHooks(A, ST, p, dealt) +
     (p.type === "LEW" || p.type === "VIO" ? willingChance(A, p) + oprLanded(A, p) : "") +
-    spRegain(A, dealt > 0 ? "dealt damage" : p.top ? "top-20 % Offensive Roll" : "")
+    spRegain(A, dealt > 0 ? "dealt damage" : p.top ? "top-20 % Offensive Roll" : "") +
+    (p.top ? coolTop(A) : "")
   );
 }
 // Orgasm Pleasure Reduction (Base Mechanics): at 1000 PP, a Successful Lewd or Violate Roll made with their Pussy or Ass reduces

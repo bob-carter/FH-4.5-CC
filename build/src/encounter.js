@@ -2695,7 +2695,8 @@ const ENC_ACT = {
           ": negated" +
           bcDefended(p, k) +
           moreDefended(p, k) +
-          spRegain(ST, k === "EVA" ? "dodged" : k === "RES" && R.lastC.top ? "top-20 % Resistance Roll" : "")
+          spRegain(ST, k === "EVA" ? "dodged" : k === "RES" && R.lastC.top ? "top-20 % Resistance Roll" : "") +
+          (k === "RES" && R.lastC.top ? coolTop(ST) : "")
       );
       tellAttacker(p, "Contested with " + RNAME[k] + " " + t + ": negated");
       if (k === "EVA") offerCounter(p);

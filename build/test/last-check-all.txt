@@ -1,8 +1,7 @@
-Full check: current v0.7.210.0 against HEAD (a3b06b5)
-Goldens: 2441 / 2441 match
+Full check: current v0.7.211.0 against HEAD (bf54fe0)
+Goldens: 2436 / 2441 match; 5 differ: Style:Cute (clothing hit: state/log), Style:Fortified (owner is attacked: state/log), Style:Ugly (owner is attacked: state/log), Style:Cool (owner is attacked: state/log), Style:Passé (three turns: state/log)
 Interactions: 26 / 26 match
-Tables: 1 differences (477 entries)
-  ADV Cybernetics: differs
-Rules: 2628 / 2628 pass
+Tables: identical (477 entries)
+Rules: 2638 / 2638 pass
 Files: 71 / 71 pass
-FAILED in 254 s
+FAILED in 255 s

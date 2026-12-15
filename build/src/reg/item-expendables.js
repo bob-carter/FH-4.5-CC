@@ -745,7 +745,7 @@ const repairRec = n => ({
         const c = st.clothes.find(y => "c:" + y.id === t[0]);
         for (const p in c.parts) {
           const d = Math.max(0, effMax(c, p) - effCd(c, p));
-          c.parts[p].cd = effCd(c, p) + d * (dbl ? 2 : 1);
+          c.parts[p].cd = effCd(c, p) + d * (dbl ? 2 : 1) * cdRestoreX(st, c);
         }
       }
       o.fix = "";

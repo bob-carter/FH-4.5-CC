@@ -857,14 +857,14 @@ REG("Help Me", {
     },
     def: ["RES"],
     replace: 1,
-    // Spiral Pupils on the caster: Two Spells; Codependency on the Opponent: an extra 1 AP wasted (taken from their next turn)
+    // Spiral Pupils on the caster: Two Spells; Codependency on the Opponent: an extra 1 AP wasted (taken from the current turn)
     land: p => {
       const r = rnd(5),
         tier = TIERS5[r - 1],
         A = tabOf(p.fromId),
         two = !!A && spiralOn(A, ST),
         cod = hasName(ST, "Codependency");
-      if (cod) ST.cur.apDebt = (ST.cur.apDebt | 0) + 1;
+      if (cod) ST.cur.ap = Math.max(0, (ST.cur.ap | 0) - 1);
       addEffect(ST, {
         name: "Help Me",
         src: p.from,
@@ -891,7 +891,7 @@ REG("Help Me", {
         ": " +
         tier +
         " if the Spell has no set Tier" +
-        (cod ? " · Codependency: −1 AP next turn" : "")
+        (cod ? " · Codependency: −1 AP now" : "")
       );
     }
   }
@@ -1578,7 +1578,7 @@ REG("Item Reconstruction", {
       for (const p in c.parts) {
         const mx = effMax(c, p);
         if (c.parts[p].cd > 0 && c.parts[p].cd < mx) {
-          c.parts[p].cd = Math.min(mx, c.parts[p].cd + Math.ceil(mx * pc));
+          c.parts[p].cd = Math.min(mx, c.parts[p].cd + Math.ceil(mx * pc) * cdRestoreX(st, c));
           k++;
         }
       }

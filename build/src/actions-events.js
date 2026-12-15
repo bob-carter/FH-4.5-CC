@@ -479,7 +479,7 @@ const ACT = {
   // a style with spRepair (Classy): outside battle, SP × spRepair = CD restored (as much SP as the missing CD needs, or all they have)
   classySP(el) {
     const c = ST.clothes[+el.dataset.i];
-    const x = c && styleRec(styleOf(c)).spRepair;
+    const x = c && classyX(ST, c);
     if (!x) return;
     if (inBattle()) return note(styleOf(c) + " pieces are restored with SP only outside battle.");
     const P = Object.keys(c.parts).filter(p => effCd(c, p) < effMax(c, p)),
@@ -1636,6 +1636,10 @@ function hitCloth(c, part, amt) {
       (SR_.spX ? " (" + sty + ": ×" + SR_.spX + ")" : "") +
       ", CD unchanged" +
       fauxPas(b - ST.cur.sp);
+    log("Clothing hit", msg);
+  } else if (SR_.hit && amt > 0) {
+    // a style that handles the hit at 0 SP itself (reg/styles.js: Cute)
+    msg = SR_.hit(c, part, amt);
     log("Clothing hit", msg);
   } else {
     const b = effCd(c, part);

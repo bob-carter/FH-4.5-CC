@@ -1,7 +1,7 @@
 // ======================= REGISTRY: CLOTHING STYLES (Item registry plan, phase 7) =======================
 // One record per clothing style (Stunning Style). Data: m (modifiers on the wearer), cdx (CD multiplier per body part),
 // nocd (excluded from the CD Lewd / Violate penalty), covered / exposed, d (description). Rule slots read by the
-// clothing code: noSP (a hit skips SP and goes straight to CD), spX (damage to SP ×n), w (extra Weight), spRepair (outside
+// clothing code: noSP (a hit skips SP and goes straight to CD), spX (damage to SP ×n), hit (a hit at 0 SP: its text), w (extra Weight), spRepair (outside
 // battle each SP restores this much CD: the SP → CD button). STYLES (engine.js)
 // is filled from these records in this order; the style picker lists them in it.
 const STYLE_RECS = {};
@@ -17,7 +17,20 @@ STYLE("Comfy", { d: "Spells housed within cost half." });
 STYLE("Form Fitting", { d: "Can only be enhanced with Technique/Deception Physical Traits." });
 STYLE("Classy", { noSP: 1, spRepair: 10, d: "Always takes damage directly; SP×10 restores CD outside battle." });
 STYLE("Plain", { spX: 2, d: "CD restored ×2; SP damage ×2." });
-STYLE("Cute", { m: { SP: 4 }, d: "+4 Max SP; body parts only drop to 0 after a number of hits at 0 SP." });
+STYLE("Cute", {
+  m: { SP: 4 },
+  d: "+4 Max SP; body parts only drop to 0 after a number of hits at 0 SP.",
+  // no Body Part takes damage until enough hits at 0 SP; then every Body Part drops to Zero CD
+  hit(c, part) {
+    const need = cuteNeed(c);
+    c.cuteHits = (c.cuteHits | 0) + 1;
+    if (c.cuteHits < need)
+      return c.name + " (" + part + "): Cute, hit " + c.cuteHits + " of " + need + " at 0 SP, CD unchanged";
+    for (const p in c.parts) c.parts[p].cd = 0;
+    c.cuteHits = 0;
+    return c.name + ": Cute, hit " + need + " of " + need + " at 0 SP: every Body Part drops to Zero CD";
+  }
+});
 STYLE("Well-Worn", { d: "Effects stay active at 0 CD; CD permanently low." });
 STYLE("Fortified", { w: 1, d: "Damage negated = Max SP ÷ 4; +1 Weight." });
 STYLE("Super", { m: { BPD: 4 }, d: "+4 Base Physical Damage (true damage to self at half CD)." });
@@ -31,3 +44,90 @@ STYLE("Cool", { d: "+2 SP on top-20% Offensive/RES rolls; −4 SP on any Sensiti
 STYLE("Passé", { d: "You and Near characters −4 SP per turn." });
 STYLE("Slutty", { exposed: 1, d: "Covered parts are always considered Exposed." });
 STYLE("Conservative", { covered: 1, d: "Covered parts stay Covered even at 0 CD." });
+
+// ---- the styles' rules that act in play (Items, Stunning Style): one record for the modification, always slots
+const styleWorn = (st, s) => (st.simpleCloth ? [] : st.clothes || []).filter(c => c.eq !== false && styleOf(c) === s);
+// Fashion Coordinator with a full outfit of that style: its upgrade replaces the style's own rule
+const fcStyle = (st, s) => typeof fashionStyle === "function" && fashionStyle(st) === s;
+// Plain: "All CD restored to it is Doubled" (Fashion Coordinator Plain: Quadrupled)
+const cdRestoreX = (st, c) => (styleOf(c) !== "Plain" ? 1 : fcStyle(st, "Plain") ? 4 : 2);
+// Classy: SP x 10 = CD Restored (Fashion Coordinator Classy: SP x 20)
+const classyX = (st, c) =>
+  (styleRec(styleOf(c)).spRepair || 0) * (styleOf(c) === "Classy" && fcStyle(st, "Classy") ? 2 : 1);
+// Cool: +2 SP on a Successful top-20 % Offensive or Resistance Roll (Fashion Coordinator Cool: +4)
+const coolN = st => (styleWorn(st, "Cool").length ? (fcStyle(st, "Cool") ? 4 : 2) : 0);
+function coolTop(st) {
+  const n = coolN(st);
+  if (!n) return "";
+  const b = st.cur.sp | 0;
+  addSP(st, n, "Cool style");
+  return st.cur.sp > b ? " · " + tabName(st) + " +" + (st.cur.sp - b) + " SP (Cool)" : "";
+}
+function coolLose(st, why) {
+  if (!coolN(st)) return;
+  const b = st.cur.sp | 0;
+  st.cur.sp = Math.max(0, b - 4);
+  if (b !== st.cur.sp) log("Cool style", tabName(st) + ": −" + (b - st.cur.sp) + " SP (" + why + ")");
+}
+// Cute: the hits at 0 SP before every Body Part drops to Zero CD
+const CUTE_HITS = { Underwear: 1, Outerwear: 2, Overwear: 3 },
+  CUTE_ARMOR = { Light: 1, Medium: 2, Heavy: 3, Cumbersome: 4, Leaden: 5 };
+function cuteNeed(c) {
+  if (c.layer === "Armor") return CUTE_ARMOR[Object.keys(ARMOR_CD).find(k => WEIGHTS[k] === (c.w || 0))] || 1;
+  return CUTE_HITS[c.layer] || 1;
+}
+// Fortified: the Body Parts a piece is Equipped to (its clothing sections)
+const FORT_COVER = Object.assign({}, ARMOR_COVER, {
+  "Main Body": ["Shoulders", "Chest", "Stomach", "Hips", "Ass", "Genitalia"]
+});
+const pieceCd = c => Object.keys(c.parts).reduce((a, p) => a + effCd(c, p), 0),
+  pieceMax = c => Object.keys(c.parts).reduce((a, p) => a + effMax(c, p), 0);
+REG("Stunning Style", {
+  order: 30,
+  always: {
+    // Ugly: All Near Characters receive -4 Lewd and Violate (the wearer's own is the style's modifier)
+    mods(st) {
+      if ((TABS || []).some(t => t !== st && styleWorn(t, "Ugly").length && rangeBetween(st, t) === "Near"))
+        return [
+          ["LEW", -4, "Ugly style (Near)"],
+          ["VIO", -4, "Ugly style (Near)"]
+        ];
+    },
+    // Passé: Yourself and All Near Characters -4 SP per Turn (at each one's own turn, once)
+    turnStart(st, notes) {
+      const by = [st]
+        .concat((TABS || []).filter(t => t !== st && rangeBetween(st, t) === "Near"))
+        .find(t => styleWorn(t, "Passé").length && !fcStyle(t, "Passé"));
+      if (!by || !(st.cur.sp > 0)) return;
+      st.cur.sp = Math.max(0, (st.cur.sp | 0) - 4);
+      notes.push("Passé style (" + tabName(by) + "): −4 SP");
+    },
+    // Cool: -4 SP on an Offensive / Resistance Roll in the Bottom Twenty Percent, and on Any Sensitivity Roll
+    afterRoll(st, res) {
+      const k = (st.roll || {}).type;
+      if (res && res.bot && (OFFR.includes(k) || k === "RES")) coolLose(st, "Bottom 20 % roll");
+    },
+    sensPost(st, res) {
+      if (res && res.total) coolLose(st, "Sensitivity Roll");
+    },
+    // Fortified: Direct Damage to a Body Part it is Equipped to is lowered by Max Total SP ÷ 4 (none at Zero CD)
+    damaged(st, r, p, part) {
+      if (!(r.d > 0) || (p && p.ignoreDN) || fcStyle(st, "Fortified")) return r;
+      const cps = FORT_COVER[part] || [part],
+        on = styleWorn(st, "Fortified").some(c => cps.some(cp => c.parts[cp]) && pieceCd(c) > 0),
+        n = on ? fl(spMaxOf(st) / 4) : 0;
+      if (!n) return r;
+      const d = Math.max(0, r.d - n);
+      return { d, txt: r.txt + "Fortified style: −" + (r.d - d) + " · " };
+    },
+    // Super: at half CD or less, every Physical Damage they inflict gives them 4 × Super pieces True Damage to the Main Body
+    landed(A, T, p, dealt) {
+      if (!(dealt > 0) || !p || p.type !== "ATT") return;
+      const L = styleWorn(A, "Super");
+      if (!L.some(c => pieceCd(c) <= fl(pieceMax(c) / 2))) return;
+      const n = 4 * L.length;
+      trueHit(A, "Main Body", n, "Super style");
+      return tabName(A) + " takes " + n + " True Damage to the Main Body (Super style at half CD)";
+    }
+  }
+});

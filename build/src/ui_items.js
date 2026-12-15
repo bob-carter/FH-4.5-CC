@@ -98,7 +98,7 @@ function clothCompactList() {
 // a style with spRepair (Classy: "SP x 10 = CD Restored", outside battle): the SP → CD button
 const classyBtn = (c, i) =>
   styleRec(styleOf(c)).spRepair && !inBattle() && !ST.simpleCloth
-    ? `<button class="sm" data-a="classySP" data-i="${i}" title="Spend SP outside battle: each SP restores ${styleRec(styleOf(c)).spRepair} CD">SP → CD</button>`
+    ? `<button class="sm" data-a="classySP" data-i="${i}" title="Spend SP outside battle: each SP restores ${classyX(ST, c)} CD">SP → CD</button>`
     : "";
 // ======================= S7 ITEMS & CLOTHING =======================
 function itemCat(e) {

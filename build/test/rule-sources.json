@@ -42550,7 +42550,8 @@
    "q": "Help Me | Waste Extra 1 AP using helpful Spells on Opponents."
   },
   {
-   "a": "The extra 1 AP comes off their next turn (when they help)."
+   "r": "The extra 1 AP is wasted from the current turn.",
+   "d": "2026-12-15"
   }
  ],
  "v208.helpTwo": [
@@ -42826,6 +42827,93 @@
   {
    "b": "Items",
    "q": "- Flasher"
+  }
+ ],
+ "v212.plain": [
+  {
+   "b": "Items",
+   "q": "Plain Cheap, but bland. All CD restored to it is Doubled, but Damage to SP is also Doubled."
+  },
+  {
+   "b": "Physical",
+   "q": "Plain | All CD restored to Clothing is Quadrupled."
+  }
+ ],
+ "v212.classy": [
+  {
+   "b": "Physical",
+   "q": "Classy | SP x 20 = CD Restored"
+  }
+ ],
+ "v212.coolTop": [
+  {
+   "b": "Items",
+   "q": "Cool Whoa! That was amazing! Gain an Additional +2 SP for making Successful Offensive or Resistance Rolls within the Top Twenty Percent."
+  },
+  {
+   "b": "Physical",
+   "q": "Cool | Bonus SP gained from Offensive and RES Rolls increased to +4."
+  },
+  {
+   "a": "Fashion Coordinator Cool raises the Cool style's +2 to +4 (it doesn't change the default +2 SP for a top-20 % roll)."
+  }
+ ],
+ "v212.coolBot": [
+  {
+   "b": "Items",
+   "q": "Staying Cool is not always easy though. -4 SP whenever they either make Any Sensitivity Roll or an Offensive / Resistance Roll within the Bottom Twenty Percent."
+  },
+  {
+   "a": "Offensive Rolls are Attack, Grapple, Lewd, Curse and Violate (Combat Spells not counted); one −4 per roll however many Cool pieces."
+  }
+ ],
+ "v212.passe": [
+  {
+   "b": "Items",
+   "q": "Passé That is so last season. You make everyone uncool just by being Near you. Both Yourself and All Near Characters receive -4 SP per Turn."
+  },
+  {
+   "a": "Each character loses the 4 SP at the start of their own turn, once however many Passé wearers are Near; a Fashion Coordinator Passé wearer's own (Near / Far) rule replaces it."
+  }
+ ],
+ "v212.ugly": [
+  {
+   "b": "Items",
+   "q": "Ugly Eww. What the heck are you wearing?! It’s such an assault on the eyes that both Yourself and All Near Characters receive -4 Lewd and Violate."
+  }
+ ],
+ "v212.fort": [
+  {
+   "b": "Items",
+   "q": "Fortified All Direct Damage to Any Body Part it is Equipped to will have its Damage Negated. The Amount Negated is Determined by the Max Total Amount of SP the Wearer has. This is the formula: Max Total SP ÷ 4 = Damage Negated (Rounded Down)"
+  },
+  {
+   "b": "Items",
+   "q": "Effect against Damage is Disabled upon Clothing being reduced to Zero CD."
+  }
+ ],
+ "v212.super": [
+  {
+   "b": "Items",
+   "q": "Super Increases the strength of those who wear it. +4 Base Physical Damage. Just be careful to not have it Equipped if its CD is reduced to Halve (Rounded Down). Otherwise, every time the Wearer Successfully Inflicts Physical Damage, they will receive True Damage to their Main Body. The Amount of True Damage is Determined by how many Super Clothing they have Equipped. This is the formula: 4 x Number Of Super Outfits Equipped = True Damage"
+  },
+  {
+   "a": "Physical Damage means a landed Attack that dealt damage; it triggers when any Super piece is at half its total CD or less."
+  }
+ ],
+ "v212.cute": [
+  {
+   "b": "Items",
+   "q": "Cute Aww! In the pursuit of adorableness and frills, their Clothing has become less reliable in terms of defense in exchange for increasing their Max SP by +4. Regardless of where the Outfit takes Damage or how much Damage it receives, All Body Parts will not receive Any Damage until taking a Certain Amount of Hits at 0 SP. Once it does, All Body Parts will drop to Zero CD."
+  },
+  {
+   "a": "Each Cute piece counts its own hits at 0 SP (or when the hit bypasses SP); the count starts again once it drops to Zero CD."
+  }
+ ],
+ "v212.cuteArmor": [
+  {
+   "b": "Items",
+   "q": "Underclothes Number of Hits: 1 Outerwear Number of Hits: 2 Overwear Number of Hits: 3 Overwear: Armor Weight: Light | Number of Hits: 1 Weight: Medium | Number of Hits: 2 Weight: Heavy | Number of Hits: 3 Weight: Cumbersome | Number of Hits: 4 Weight: Leaden | Number of Hits: 5"
   }
  ]
 }

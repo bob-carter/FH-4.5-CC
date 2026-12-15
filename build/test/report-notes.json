@@ -1437,8 +1437,8 @@
   ],
   [
    "Fashion Coordinator",
-   "Counts only with a full matching outfit; Ugly / Slutty / Passé turn effects, Well-Worn SP refill, Fortified negation, the plain-number styles; Practical (every Body Part CD Zero before a piece can be Taken in Battle).",
-   "Comfy (free casts), Classy / Plain (CD restore) and Cool (SP from rolls) are still text."
+   "Counts only with a full matching outfit; Ugly / Slutty / Passé turn effects, Well-Worn SP refill, Fortified negation, the plain-number styles; Practical (every Body Part CD Zero before a piece can be Taken in Battle); Classy SP × 20, Plain CD restored × 4, Cool +4 SP.",
+   "Comfy (each Enhanced or Integrated Spell cast for Zero Mana once per battle) is still text."
   ],
   [
    "Otherworldly Entity",
@@ -1662,8 +1662,8 @@
   ],
   [
    "Stunning Style",
-   "Skimpy, Sexy, Slutty, Conservative, Classy and Practical; the CD-related and stat parts of Plain (SP damage ×2), Cute (+4 Max SP), Fortified (+1 Weight), Super (+4 BPD), Ugly (the wearer's −4).",
-   "Comfy, Form Fitting, Well-Worn, Cool and Passé; Plain's CD restored ×2; Cute's hits before damage; Fortified's Damage Negation; Super's True Damage at half CD; Ugly on Near Characters."
+   "Skimpy, Sexy, Slutty, Conservative, Classy, Practical, Plain (CD restored ×2, SP damage ×2), Cute (+4 Max SP, the hits at 0 SP before every Body Part drops to Zero CD), Fortified (+1 Weight, Max SP ÷ 4 negated on its Body Parts), Super (+4 BPD, the True Damage at half CD), Ugly (the wearer and Near Characters), Cool and Passé.",
+   "Comfy (only Spells, their Cost Halved), Form Fitting (Technique / Deception only, Dedicated Warrior upgrades) and Well-Worn (Traits active at 0 CD, the CD values)."
   ],
   [
    "Dangerous Claws",

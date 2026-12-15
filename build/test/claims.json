@@ -40628,7 +40628,7 @@
   },
   "Physical|Passive|Practical | All Body Part CD has to be Zero for it to be Taken in Battle.": {
    "s": "gap",
-   "why": "Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table)"
+   "why": "Fashion Coordinator: Practical  (built: quoted by a rules check)"
   },
   "Physical|Passive|Skimpy | Additional +1 Evasion.": {
    "s": "built",
@@ -40636,7 +40636,7 @@
   },
   "Physical|Passive|Comfy | Can Cast each Enhanced or Integrated Spell for Zero Mana Once per battle.": {
    "s": "gap",
-   "why": "Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table)"
+   "why": "Fashion Coordinator: Comfy (each Enhanced or Integrated Spell free once per battle) is text (the partial table)"
   },
   "Physical|Passive|Form Fitting | Additional +1 Attack.": {
    "s": "built",
@@ -40644,11 +40644,11 @@
   },
   "Physical|Passive|Classy | SP x 20 = CD Restored": {
    "s": "gap",
-   "why": "Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table)"
+   "why": "Fashion Coordinator: Classy  (built: quoted by a rules check)"
   },
   "Physical|Passive|Plain | All CD restored to Clothing is Quadrupled.": {
    "s": "gap",
-   "why": "Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table)"
+   "why": "Fashion Coordinator: Plain  (built: quoted by a rules check)"
   },
   "Physical|Passive|Cute | Max SP is increased by +8.": {
    "s": "built",
@@ -40676,7 +40676,7 @@
   },
   "Physical|Passive|Cool | Bonus SP gained from Offensive and RES Rolls increased to +4.": {
    "s": "gap",
-   "why": "Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table)"
+   "why": "Fashion Coordinator: Cool  (built: quoted by a rules check)"
   },
   "Physical|Passive|Passé | Both Yourself and All Near / Far Characters receive -4 SP per Turn.": {
    "s": "built",
