@@ -43472,5 +43472,11 @@
    "b": "Magic",
    "q": "All Status Effects are Ignored."
   }
+ ],
+ "v230.tieUp": [
+  {
+   "b": "Body",
+   "q": "They can be Tied as is, to the Environment, or together with Another Bound Limb. This will Cost 1 AP. The Tied Up Limbs will require an Escape Roll of 50 or Greater to free themselves. This can be increased by +10 per AP Spent. Limbs that are Tied Up together will only be allowed One Escape Roll per Turn."
+  }
  ]
 }

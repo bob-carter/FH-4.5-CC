@@ -1573,8 +1573,10 @@ function doCombatRoll() {
     ST.bound[R.part] &&
     ((ST.boundStr || {})[R.part] | 0) > 0
   ) {
-    const bs = ST.boundStr[R.part] | 0;
+    const bs = ST.boundStr[R.part] | 0,
+      mate = (ST.boundPair || {})[R.part]; // held or Tied together: One Escape Roll per Turn frees both (holds.js)
     (ST.cur.escTry = ST.cur.escTry || {})[R.part] = ST.cur.turn;
+    if (mate) ST.cur.escTry[mate] = ST.cur.turn;
     const tb = (ST.boundBy || {})[R.part],
       TH = tb && tabOf(tb.by);
     // Tight Hold: one more successful Escape (Dedicated Warrior ~Restrain~: Three in all)
@@ -1599,6 +1601,16 @@ function doCombatRoll() {
         dmgTxt += " · the Clingy Glob is removed";
       }
       if (ST.boundBy) delete ST.boundBy[R.part];
+      if (mate && ST.bound[mate]) {
+        ST.bound[mate] = false;
+        if (ST.boundStr) delete ST.boundStr[mate];
+        if (ST.boundBy) delete ST.boundBy[mate];
+        dmgTxt += " · " + mate + " freed with it (held together)";
+      }
+      if (mate) {
+        delete ST.boundPair[R.part];
+        delete ST.boundPair[mate];
+      }
       dmgTxt += " · vs Bound Roll Strength " + bs + ": " + R.part + " freed";
     } else {
       dmgTxt += " · vs Bound Roll Strength " + bs + ": still bound";

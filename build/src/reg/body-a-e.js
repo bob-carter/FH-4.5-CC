@@ -1815,7 +1815,8 @@ REG("Extreme Stretchiness", {
       return tabName(t) + " pulled Near" + bp;
     }
   },
-  rules: { boundEvaFree: 1 },
+  // tieUp: "smart Opponents who can Tie Up their Bound Limbs by spending AP" (the holder's Tie Up button, holds.js tieUp)
+  rules: { boundEvaFree: 1, tieUp: 1 },
   immune: ["Bleed", "Broken", "Concussed", "Severed", "Knock Down"],
   elemTaken(st, o, el) {
     if (el === "Incendium" || el === "Glacialis") return { x: 2, txt: "Extreme Stretchiness: " + el + " ×2" };

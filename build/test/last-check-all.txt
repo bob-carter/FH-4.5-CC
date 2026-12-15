@@ -1,9 +1,7 @@
-Full check: current v0.7.229.0 against HEAD (60dbb3b)
+Full check: current v0.7.230.0 against HEAD (b54cd57)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 1 differences (479 entries)
-  RX Unrefined Gemstone: differs
-Rules: 2690 / 2691 pass
-  sample.hand: expected [], got ["s23: expected [true,true,true], got [true,true,false]"]
+Tables: identical (479 entries)
+Rules: 2692 / 2692 pass
 Files: 71 / 71 pass
-FAILED in 250 s
+PASSED in 250 s

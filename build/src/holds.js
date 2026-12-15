@@ -240,6 +240,7 @@ function holdsHTML() {
   if (!h.pen.length && !h.bind.length && !by.length && !bb.length && !(ST.cur.bank | 0)) return "";
   return `<div class="small" style="margin-top:6px">${by.map(k => `<div>🔻 <b>${esc(k)}</b> penetrated by <b>${esc(ST.penBy[k].name)}</b> (${esc(ST.penBy[k].with || "Cock")}), Stage ${ST.pen[k]}</div>`).join("")}${bb.map(k => `<div>🔻 <b>${esc(k)}</b> bound by <b>${esc(ST.boundBy[k].name)}</b></div>`).join("")}
     ${h.pen.map(x => `<div>▶ Penetrating <b>${esc(tabName(x.t))}</b>'s ${esc(x.hole)} with ${esc(x.with || "Cock")} (Stage ${x.stage}) <button class="sm" data-a="releaseHold" data-id="${TAB_ID(x.t)}" data-k="pen:${esc(x.hole)}">Release</button></div>`).join("")}${h.bind.map(x => `<div>▶ Binding <b>${esc(tabName(x.t))}</b>'s ${esc(x.limb)} <button class="sm" data-a="releaseHold" data-id="${TAB_ID(x.t)}" data-k="bind:${esc(x.limb)}">Release</button></div>`).join("")}
+    ${tieUpHTML(ST)}
     ${bindPairs(ST)
       .map(
         ([t, a, b]) =>
@@ -324,7 +325,67 @@ function bindPairs(st) {
   });
   return out;
 }
+// Tie Up (Extreme Stretchiness): a holder Binding a limb of such a character can Tie it Up for 1 AP (as is, to the Environment,
+// or together with Another Bound Limb), so they no longer hold it; the Tied limb needs an Escape Roll of 50, +10 per extra AP
+// spent, and Limbs Tied together share One Escape Roll per Turn (boundPair: one Escape frees both)
+function tieUpHTML(st) {
+  const L = holdsOf(st).bind.filter(x => regRule(x.t, "tieUp"));
+  if (!L.length) return "";
+  return (
+    `<div class="tiny">Tie Up: extra AP <input type="number" class="n xs" id="tieAP" min="0" value="0" title="+10 to the Escape needed per extra AP"></div>` +
+    L.map(x => {
+      const other = L.filter(y => y.t === x.t && y.limb !== x.limb);
+      return (
+        `<div><button class="sm" data-a="tieUp" data-id="${TAB_ID(x.t)}" data-k="${esc(x.limb)}" title="1 AP (+1 per extra AP): Tied as is or to the Environment; Escape 50 (+10 per extra AP); you no longer hold it">Tie Up ${esc(tabName(x.t))}'s ${esc(x.limb)}</button>` +
+        other
+          .map(
+            y =>
+              ` <button class="sm" data-a="tieUp" data-id="${TAB_ID(x.t)}" data-k="${esc(x.limb)}|${esc(y.limb)}" title="Tied together: One Escape Roll per Turn frees both">… together with ${esc(y.limb)}</button>`
+          )
+          .join("") +
+        "</div>"
+      );
+    }).join("")
+  );
+}
+function tieUpDo(st, t, limbs, extra) {
+  const cost = 1 + Math.max(0, extra | 0);
+  if (auto("abilityCost") && st.cur.ap < cost) return (note("Tying Up costs " + cost + " AP."), false);
+  if (!limbs.every(l => t.bound[l] && (t.boundBy || {})[l] && t.boundBy[l].by === TAB_ID(st))) return false;
+  if (auto("abilityCost")) st.cur.ap -= cost;
+  const str = 50 + 10 * Math.max(0, extra | 0);
+  limbs.forEach(l => {
+    t.boundBy[l] = { by: "", name: "Tied Up (by " + tabName(st) + ")", tied: TAB_ID(st) };
+    (t.boundStr = t.boundStr || {})[l] = str;
+  });
+  if (limbs.length === 2) {
+    t.boundPair = t.boundPair || {};
+    t.boundPair[limbs[0]] = limbs[1];
+    t.boundPair[limbs[1]] = limbs[0];
+  }
+  return (
+    tabName(t) +
+    "'s " +
+    limbs.join(" and ") +
+    " Tied Up" +
+    (limbs.length === 2 ? " together (One Escape Roll per Turn)" : "") +
+    ": Escape " +
+    str +
+    " to get free · −" +
+    cost +
+    " AP"
+  );
+}
 const HOLD_ACT = {
+  tieUp(el) {
+    const t = tabOf(el.dataset.id),
+      L = (el.dataset.k || "").split("|").filter(Boolean),
+      x = Math.max(0, +(($("#tieAP") || {}).value || 0) | 0);
+    if (!t || !L.length) return;
+    const r = tieUpDo(ST, t, L, x);
+    if (r) log("Tie Up", r);
+    commit();
+  },
   boundConserve() {
     if (boundOptUsed(ST)) return;
     const n = 5 * boundCount(ST);
