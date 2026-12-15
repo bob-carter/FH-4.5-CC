@@ -1210,8 +1210,18 @@ REG("Surgical Precision", {
 });
 REG("Dangerous Claws", {
   order: 30,
+  // Retractable: "Can Disable and Enable Clawed Hands (Feet) for 0 AP"
+  entryUI(st, o, list, i) {
+    if (!/Retractable/.test((tierOf(BYKEY[o.key], o, 1) || [""])[0])) return "";
+    return `<div class="small" style="margin-top:4px">${chk(`${list}.${i}.retr`, !!o.retr, "Claws Disabled (Retractable, 0 AP)")}</div>`;
+  },
+  // Disabled Clawed Hands: the "while Clawed Hands are Enabled" penalty is off
+  sync(st, o) {
+    if (clawsIn(st) && o.c) for (const k of Object.keys(o.c)) if (/while enabled/.test(k)) o.c[k] = false;
+  },
   physStatus(st, o, L, key) {
     if (key !== "ATT" && key !== "GRA") return;
+    if (clawsIn(st)) return;
     if (st.roll.weapon) return; // Unequipped Physical Attacks only
     const lab = (tierOf(BYKEY[o.key], o, 1) || [""])[0] || "",
       p = usingPart(st);

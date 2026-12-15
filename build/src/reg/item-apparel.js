@@ -468,6 +468,7 @@ REG("Gloves", {
   // Only One Glove per Arm (a pair: one Gloves item); not with a Lower Arm Armor Piece
   equipBlock(st, o) {
     if (itemsNamed(st, "Gloves").some(x => x !== o)) return "Only one Glove per Arm";
+    if ((o.tier | 0) !== 0 && clawHandsBlock(st, "Gloves")) return clawHandsBlock(st, "Gloves"); // Fingerless are tier 0
     return !st.simpleCloth &&
       (st.clothes || []).some(
         c => c.eq !== false && c.layer === "Armor" && Object.keys(c.parts || {}).some(p => /Lower Arm/.test(p))
@@ -497,11 +498,13 @@ REG("Socks", {
 REG("Footwear", {
   immuneTest: tierImmune({ Boots: /Caltrops/ }),
   equipBlock(st) {
-    return clawFeet(st)
-      ? "Footwear can't be worn with Clawed Feet or Padded Paws"
-      : hasItem(st, "Roller Skates") || hasItem(st, "Jet Boots")
-        ? "Footwear can't be worn with Roller Skates or Jet Boots"
-        : "";
+    return clawFeetBlock(st, "Footwear")
+      ? clawFeetBlock(st, "Footwear")
+      : hasName(st, "Padded Paws")
+        ? "Footwear can't be worn with Padded Paws"
+        : hasItem(st, "Roller Skates") || hasItem(st, "Jet Boots")
+          ? "Footwear can't be worn with Roller Skates or Jet Boots"
+          : "";
   }
 });
 REG("Wristwatch", { immune: ["Stop"] });

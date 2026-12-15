@@ -43438,5 +43438,21 @@
    "b": "Base",
    "q": "Although Enemies do not have Corruption, they are able to choose Traits regardless of their Corruption Requirement."
   }
+ ],
+ "v228.semConvTP": [
+  {
+   "b": "Body",
+   "q": "Unless granted from a Characteristic, Traits must be earned with Semen Conversion. Her Default Amount of Traits will be Zero. Additionally, she will be unable to earn Traits through Level Ups or Sacrifice Exchange."
+  }
+ ],
+ "v228.clawRetract": [
+  {
+   "b": "Body",
+   "q": "Can Disable and Enable Clawed Hands for 0 AP."
+  },
+  {
+   "b": "Body",
+   "q": "this makes Equipping Gloves impossible unless they are Disabled with Retractable."
+  }
  ]
 }

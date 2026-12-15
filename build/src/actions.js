@@ -1362,6 +1362,7 @@ function doCombatRoll() {
       } else if (
         !R.weapon &&
         cl &&
+        !clawsIn(ST) &&
         regBoost(ST, "clawDouble") &&
         ((/Hands/.test(cn) && /Arm/.test(pt)) || (/Feet/.test(cn) && /Leg/.test(pt)))
       ) {

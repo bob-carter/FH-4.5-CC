@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.227.0",
+  "version": "0.7.228.0",
   "changelog": [
+    {
+      "v": "0.7.228.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Semen Conversion: Default Traits Zero; no Traits from Level Ups or Sacrifice Exchange; assimilated Traits don't use Trait Points.",
+        "Dangerous Claws: Retractable Claws can be Disabled for 0 AP (a checkbox); Clawed Hands block Gloves (except Fingerless) and Clawed Feet block Footwear unless Disabled."
+      ]
+    },
     {
       "v": "0.7.227.0",
       "date": "2026-12-15",

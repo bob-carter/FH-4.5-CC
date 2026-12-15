@@ -1144,6 +1144,8 @@ const semConvFrom = (st, o, A) => {
 };
 REG("Semen Conversion", {
   order: 10,
+  // Default Traits Zero, none from Level Ups or Sacrifice Exchange; Traits it assimilates use no Trait Points (engine.js)
+  rules: { semConvTP: 1 },
   orders: { semen: 10.05, pregResisted: 10.01 },
   // "This requires her to make a Successful Resistance Roll against Impregnation or have Empty Cradle": the Semen of whoever she
   // resisted (pregResisted), or any Semen with Empty Cradle (the noPreg flag)

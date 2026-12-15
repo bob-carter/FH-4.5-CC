@@ -25,11 +25,20 @@ const clawedFeet = st => {
   const o = recOf(st, "Dangerous Claws");
   return !!o && /^(Feet|Both)/.test((tierOf(BYKEY[o.key], o, 1) || [""])[0]);
 };
-// Clawed Feet make Equipping Footwear, Socks, Roller Skates and Jet Boots impossible, unless Retractable (they can be put away)
-const clawFeetBlock = (st, what) => {
-  const o = recOf(st, "Dangerous Claws"),
-    t = o ? (tierOf(BYKEY[o.key], o, 1) || [""])[0] : "";
-  return clawedFeet(st) && !/Retractable/.test(t) ? what + " can't be Equipped with Clawed Feet" : "";
+// Retractable Claws Disabled for 0 AP (o.retr, a checkbox on the row): no claw effects, and Gloves / Footwear can be Equipped
+const clawsIn = st => {
+  const o = recOf(st, "Dangerous Claws");
+  return !!o && !!o.retr && /Retractable/.test((tierOf(BYKEY[o.key], o, 1) || [""])[0]);
+};
+// Clawed Feet make Equipping Footwear, Socks, Roller Skates and Jet Boots impossible, "unless they are Disabled with Retractable"
+const clawFeetBlock = (st, what) =>
+  clawedFeet(st) && !clawsIn(st) ? what + " can't be Equipped with Clawed Feet (unless Disabled with Retractable)" : "";
+// Clawed Hands make Equipping Gloves (except Fingerless) impossible "unless they are Disabled with Retractable"
+const clawHandsBlock = (st, what) => {
+  const o = recOf(st, "Dangerous Claws");
+  return o && /^Hands/.test((tierOf(BYKEY[o.key], o, 1) || [""])[0]) && !clawsIn(st)
+    ? what + " can't be Equipped with Clawed Hands (unless Disabled with Retractable)"
+    : "";
 };
 // an entry's inc list: an entry name, a group of entries (Sanitization), a modification on one of their items
 // a Cybernetic Body Part: Consumables, Apothecary Concoctions, Regeneration, Life Drain and Life Devour can't restore its HP

@@ -1511,11 +1511,6 @@
    "Violate Rolls with it made with the Pussy (both sides)."
   ],
   [
-   "Semen Conversion",
-   "A Successful Resistance Roll against Impregnation (or Empty Cradle) lets her assimilate one of that character's Traits per battle (an ability); not while Impregnated.",
-   "Zero default Traits and no Traits from Level Ups."
-  ],
-  [
    "Scavenger",
    "Scavenge rolls each find (its Weight and OD too) and hands it out as an item; a Dubious Consumable is eaten for 1 AP (or force-fed to a Near Opponent with a Violate Roll) and its Full Effect Table Effect applied for its d5 turns (HP, Mana, PP, stats, Rolls, Status Effects); Junk's Category is rolled, with 1 OD, Held, and Viscous, Unnecessarily Big, Horribly Smelly, Cursed and Jagged applied; the Dubious Shield: its d100 Shield Roll, no Damage Negation, its OD worn by Spells and Physical Attacks and broken past it, a Quarter of the Damage to its Limb (Fulgur's in full unless Imbued with Fulgur), dropped at 0 HP on the Limb, Rune / Devious Trap bypass, the Negations.",
    "The Dubious Consumable's Elementals (24 ~ 37), Chastity Barrier Roll (21) and Damage Negation (23)."
@@ -1647,8 +1642,8 @@
   ],
   [
    "Dangerous Claws",
-   "Clawed Hands and Feet tiers (Short, Long, Pincers) and the Held Item penalties, as conditions; Bleed / Severed on claw attacks.",
-   "Retractable's 0 AP Disable / Enable (Hands and Feet); Gloves and footwear impossible to Equip; the damage when extending Claws with them on; Clawed Feet's need for Battle Dancer."
+   "Clawed Hands and Feet tiers (Short, Long, Pincers) and the Held Item penalties, as conditions; Bleed / Severed on claw attacks; Retractable's 0 AP Disable / Enable (a checkbox on the row: no claw effects while Disabled); Gloves (except Fingerless) and Footwear, Socks, Roller Skates, Jet Boots impossible to Equip unless Disabled.",
+   "The damage when extending Claws with Gloves or footwear on; Clawed Feet's need for Battle Dancer."
   ],
   [
    "Technokinesis",

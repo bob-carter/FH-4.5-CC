@@ -1,7 +1,7 @@
-Full check: current v0.7.227.0 against HEAD (48c3dd2)
-Goldens: 2441 / 2441 match
+Full check: current v0.7.228.0 against HEAD (7be0868)
+Goldens: 2440 / 2441 match; 1 differ: Body:Semen Conversion|H (setup: state)
 Interactions: 26 / 26 match
 Tables: identical (479 entries)
-Rules: 2686 / 2686 pass
+Rules: 2688 / 2688 pass
 Files: 71 / 71 pass
-PASSED in 248 s
+FAILED in 249 s

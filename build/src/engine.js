@@ -1136,7 +1136,9 @@ function compute(st) {
     add("MR", st.base.MR, "Base");
     add("SP", st.base.SP, "Base");
     add("AP", st.base.AP, "Base");
-    add("TP", st.base.TP, "Base");
+    // Semen Conversion: "Her Default Amount of Traits will be Zero"
+    if (regRule(st, "semConvTP")) add("TP", 0, "Base (Semen Conversion: Default Traits Zero)");
+    else add("TP", st.base.TP, "Base");
     add("CORR", TYPE_CORR[t] || 0, t + " starting Corruption");
     if (st.cur.corrAdj) add("CORR", st.cur.corrAdj, "Gained/lost in play");
   }
@@ -1144,6 +1146,8 @@ function compute(st) {
   add("SD", st.base.SD || 0, "Base");
   // level ups
   if (!isEnemy) {
+    // Semen Conversion: "she will be unable to earn Traits through Level Ups or Sacrifice Exchange"
+    const semConv = regRule(st, "semConvTP");
     // Early Sacrifice Exchange: one exchange before the game begins (stored as level 1)
     const noSac = typeof noSacrifice === "function" && noSacrifice(st);
     if (regRule(st, "earlySacrifice") && !noSac) {
@@ -1152,7 +1156,7 @@ function compute(st) {
         const R = { HP: 40, MM: 100, MR: 10, SP: 4 };
         const sign = s.dir === "toStat" ? 1 : -1;
         add(s.stat, sign * R[s.stat], "Early Sacrifice Exchange (Lv 1)");
-        add("TP", -sign, "Early Sacrifice Exchange (Lv 1)");
+        if (!(semConv && sign < 0)) add("TP", -sign, "Early Sacrifice Exchange (Lv 1)");
       }
     }
     for (let L = 2; L <= st.lvl.level; L++) {
@@ -1181,7 +1185,7 @@ function compute(st) {
         const R = { HP: 40, MM: 100, MR: 10, SP: 4 };
         const sign = s.dir === "toStat" ? 1 : -1;
         add(s.stat, sign * R[s.stat], "Sacrifice Exchange (Lv " + L + ")");
-        add("TP", -sign, "Sacrifice Exchange (Lv " + L + ")");
+        if (!(semConv && sign < 0)) add("TP", -sign, "Sacrifice Exchange (Lv " + L + ")");
       }
     }
     // Idealized Form (lvl.ideal, kept when it reset them to Level 1): the stats earned from those Level Ups and the stats lost
@@ -1205,7 +1209,7 @@ function compute(st) {
         const s = I.sac[L];
         if (s && s.stat && s.dir !== "toStat" && SX[s.stat]) {
           add(s.stat, -SX[s.stat], "Sacrifice Exchange Lv " + L + " kept (Idealized Form)");
-          add("TP", 1, "Sacrifice Exchange Lv " + L + " kept (Idealized Form)");
+          if (!semConv) add("TP", 1, "Sacrifice Exchange Lv " + L + " kept (Idealized Form)");
         }
       });
     }
@@ -1226,7 +1230,7 @@ function compute(st) {
         next += interval;
       }
     }
-    if (earned) add("TP", earned, "Traits from levels");
+    if (earned && !semConv) add("TP", earned, "Traits from levels");
     C.levelTraits = earned;
   }
   // ---- entries ----
@@ -1811,7 +1815,9 @@ function compute(st) {
   C.dice = computeDice(st, C, F, S);
   // trait points used
   if (!isEnemy) {
-    C.tpUsed = st.traits.filter(o => !o.free).length;
+    // Traits assimilated with Semen Conversion are earned by it, not paid with Trait Points
+    const scv = regRule(st, "semConvTP");
+    C.tpUsed = st.traits.filter(o => !o.free && !(scv && o.by === "Semen Conversion")).length;
   } else {
     const ec = ENEMY[st.enemy.cat] || ENEMY.Devil;
     let lim = ec.traits;
