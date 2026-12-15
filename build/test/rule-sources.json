@@ -42677,5 +42677,155 @@
   {
    "a": "Claiming is marked by hand (an action on the Possessive character, again to release); the protection needs the claimed Ally Near."
   }
+ ],
+ "v210.ranger": [
+  {
+   "b": "Items",
+   "q": "Riding experts. When riding on an Ally with Carry, they can make Evasion Rolls against Offensive Rolls against themselves or the Character Carrying them. The Higher Roll is chosen from either the Wearer or the Character being rode upon."
+  },
+  {
+   "a": "The second character's Evasion Roll is made when the first one fails; it avoids the roll if it would have."
+  }
+ ],
+ "v210.sun": [
+  {
+   "b": "Items",
+   "q": "Helps keep the Sun out of your eye. Sacratus Rolls against Head is Halved (Rounded Down)."
+  },
+  {
+   "a": "A Sacratus Roll is one imbued with Sacratus, aimed at the wearer's Head."
+  }
+ ],
+ "v210.cap": [
+  {
+   "b": "Items",
+   "q": "Wear it backwards to look extra cool. Doubles the Evasion Bonus from Rad Wheels."
+  }
+ ],
+ "v210.chef": [
+  {
+   "b": "Items",
+   "q": "Skilled in the art of food. Turn Duration for Consumables made during a Rest with Brown Bagger are Doubled."
+  },
+  {
+   "a": "A Consumable is ticked as made with Brown Bagger in a Chef Hat (the Consumables Brown Bagger makes are a count, not items)."
+  }
+ ],
+ "v210.clergy": [
+  {
+   "b": "Items",
+   "q": "Heal those you met with the good word. All Vitakinesis Spells are Zero Mana when used with Incantation."
+  }
+ ],
+ "v210.ceremonial": [
+  {
+   "b": "Items",
+   "q": "Tears and smiles. +10 to Offensive and Reactionary Rolls. Will only come into Effect during Battle when One of the Conditions below are fulfilled. Only One Condition per Ceremonial Hat. Lasts until the End of Battle."
+  },
+  {
+   "b": "Items",
+   "q": "- One Opponent is Defeated."
+  },
+  {
+   "b": "Items",
+   "q": "- One Ally is Defeated."
+  },
+  {
+   "b": "Items",
+   "q": "- PP is Maxed."
+  },
+  {
+   "b": "Items",
+   "q": "- Last 3 Turns without taking Damage."
+  },
+  {
+   "b": "Items",
+   "q": "- Have 3 Sustained Spells Active."
+  },
+  {
+   "a": "The Condition is picked on the Hat; \"Damage Opponent with Legs 3 Times without having them Bound\" is ticked by hand (which limb an Attack uses isn't tracked)."
+  }
+ ],
+ "v211.empCyber": [
+  {
+   "b": "Items",
+   "q": "Cybernetics | Disables Humanoid Mods and Prevents Non-Human Cybernetics from being used. Lasts 1 Turn."
+  }
+ ],
+ "v211.empRape": [
+  {
+   "b": "Items",
+   "q": "R.A.P.E | Disables One Roll chosen by Character. Lasts 1 Turn."
+  },
+  {
+   "a": "The Character choosing is the one using the EMP Ray (picked on the item)."
+  }
+ ],
+ "v211.empMech": [
+  {
+   "b": "Items",
+   "q": "Transformative Mech Suit Compact Mode | Prevents transformation to Mech Mode. Lasts 1 Turn."
+  },
+  {
+   "b": "Items",
+   "q": "Transformative Mech Suit Mech Mode | Disables Roll Bonuses, Damage Bonuses, and switches C.O.C.B.L.O.C to Manual. Lasts 1 Turn."
+  },
+  {
+   "a": "Full Mech Mode's positive Roll and Damage modifiers (Offensive, Escape, Strength, BPD) are cancelled for 1 Turn; C.O.C.B.L.O.C stays on Manual until switched back."
+  }
+ ],
+ "v211.empPA": [
+  {
+   "b": "Items",
+   "q": "Power Armor | Deactivated. Lasts 1 Turn."
+  }
+ ],
+ "v211.empItems": [
+  {
+   "b": "Items",
+   "q": "Audio Recorder | All Recordings are wiped."
+  },
+  {
+   "b": "Items",
+   "q": "Professional Camera | Disables Item. Lasts 1 Turn."
+  },
+  {
+   "a": "Recordings aren't kept on the sheet: the EMP's result says they are wiped."
+  }
+ ],
+ "v211.visorXray": [
+  {
+   "b": "Items",
+   "q": "There are Four Modes that the Visor can be switched; Scanner, Aim Assist, Thermal, and X-Ray."
+  },
+  {
+   "a": "X-Ray: \"in exchange for limiting their vision to only Near Targets\": an action at a Far or Distant Target is refused (its Double Damage to Armor CD, Shields and Wall isn't built, so its line stays a gap)."
+  }
+ ],
+ "v211.visorThermal": [
+  {
+   "b": "Items",
+   "q": "Any use of the following either by them or Targeting them, regardless of Success, will overwhelm the Visor sensors and blind them. This will Disable their ability to use Offensive and Evasion Rolls for 1 Turn."
+  },
+  {
+   "b": "Items",
+   "q": "- Incendium: Pure"
+  },
+  {
+   "b": "Items",
+   "q": "- Incendium: Corrupted"
+  },
+  {
+   "b": "Items",
+   "q": "- Incendium: Corrupted … - Sacratus"
+  },
+  {
+   "b": "Items",
+   "q": "- Shinobi No Jutsu: Flashbang"
+  },
+  {
+   "b": "Items",
+   "q": "- Flasher"
+  }
  ]
 }

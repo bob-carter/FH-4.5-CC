@@ -13849,11 +13849,11 @@
   },
   "Items|Scanner|Analyzes an Opponent and displays helpful information about Any Body Characteristics they have. Usin": {
    "s": "gap",
-   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
+   "why": "Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0)"
   },
   "Items|Scanner|The Player or GM of a Scanned Opponent, if they wish, can provide extra information about their Char": {
    "s": "gap",
-   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
+   "why": "Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0)"
   },
   "Items|Aim Assist|An advanced program capable of judging distance, potential discrepancies caused by wind drift, and m": {
    "s": "built",
@@ -13893,31 +13893,31 @@
   },
   "Items|Thermal|Any use of the following either by them or Targeting them, regardless of Success, will overwhelm the": {
    "s": "gap",
-   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
+   "why": "Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0)"
   },
   "Items|Thermal|- Incendium: Pure": {
    "s": "gap",
-   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
+   "why": "Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0)"
   },
   "Items|Thermal|- Incendium: Corrupted": {
    "s": "gap",
-   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
+   "why": "Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0)"
   },
   "Items|Thermal|- Sacratus": {
    "s": "gap",
-   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
+   "why": "Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0)"
   },
   "Items|Thermal|- Shinobi No Jutsu: Flashbang": {
    "s": "gap",
-   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
+   "why": "Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0)"
   },
   "Items|Thermal|- Flasher": {
    "s": "gap",
-   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
+   "why": "Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0)"
   },
   "Items|X-Ray|Using high-energy electromagnetic radiation, the Visor can see through Characters and weak points in": {
    "s": "gap",
-   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
+   "why": "Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0)"
   },
   "Items|X-Ray|Can allow Character to inflict Broken and Concussed.": {
    "s": "built",

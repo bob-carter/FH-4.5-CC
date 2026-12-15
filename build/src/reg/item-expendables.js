@@ -195,7 +195,7 @@ function consApply(st, o, t, lt) {
   }
   if (fx === "other") return "apply its effect from the rule text";
   const k = fx === "roll" ? o.fxArg || "ATT" : fx,
-    turns = lt || consTier(o).turns;
+    turns = lt || consTier(o).turns * (o.chefHat ? 2 : 1); // Chef Hat: made during a Rest with Brown Bagger, Turn Duration doubled
   // The Turn Duration of the last Consumable will always replace the previous one (all Lingering Effect Consumables)
   if (fx !== "char")
     fxList(t)
@@ -290,6 +290,9 @@ REG("Consumable Connoisseur", {
       consFxUI(o, i, "") +
       (two ? consFxUI(o, i, "2") : "") +
       chk(`items.${i}.chef`, o.chef, "Made by a Gourmet Chef") +
+      (o.chefHat || [st].concat(TABS).some(t => hasName(t, "Brown Bagger"))
+        ? chk(`items.${i}.chefHat`, o.chefHat, "Made with Brown Bagger in a Chef Hat (Turns ×2)")
+        : "") +
       `<span class="muted">${usesOf(o, consTier(o).uses)} use(s) left</span>${targetPick(st, o, i, "Feed", "Violate")}`
     );
   },

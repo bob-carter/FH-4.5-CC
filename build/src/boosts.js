@@ -156,6 +156,8 @@ function tsMana(ts) {
     } else if (f > 0) i = Math.min(PK_NAMES.length - 1, i + 1);
   }
   if (ts.o && ts.o.item && (idealOn(ts.o.item, "One Spell Pony") || ospGoldFree(ST, ts.o.item))) free = true; // One Spell Pony · Ideal (reg/mods-tsuku.js), or improved by Refined Gold (reg/soul-i-r.js)
+  // Hat (Clergy): All Vitakinesis Spells are Zero Mana when used with Incantation (reg/item-apparel.js)
+  if (ts.e.g === "Vitakinesis" && ST.cur.incant && typeof hatOn === "function" && hatOn(ST, "Clergy")) free = true;
   if (free) return 0;
   let c = pkCost(PK_NAMES[i], tsType(ts), "Normal", 0);
   if ((n === "Armory Creation" || n === "Phantom Armor") && boosted(ST, n)) c = fl(c / 2);

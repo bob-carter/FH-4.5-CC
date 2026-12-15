@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.209.0",
+  "version": "0.7.210.0",
   "changelog": [
+    {
+      "v": "0.7.210.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Hat: Ranger (riding an Ally with Carry!, the higher of the two Evasion Rolls), Sun (Sacratus Rolls at the Head halved), Cap (Rad Wheels' Evasion doubled), Chef (a Consumable made with Brown Bagger in a Chef Hat lasts twice as long), Clergy (Vitakinesis Spells cost no Mana with Incantation)",
+        "Hat (Ceremonial): pick its Condition on the Hat; once met in Battle, +10 to Offensive and Reactionary Rolls until the End of Battle",
+        "EMP Ray: also disrupts Cybernetics (Mods disabled), R.A.P.E (the Roll picked on the EMP Ray Disabled), the Transformative Mech Suit (Compact: no transforming; Mech Mode: its Roll and Damage Bonuses off, C.O.C.B.L.O.C to Manual), Power Armor (deactivated), the Professional Camera (Disabled) and Audio Recorders (Recordings wiped), each for 1 Turn",
+        "Augmented Reality Visor: Thermal is overwhelmed by Incendium, Sacratus, Flashbang or Flasher (Offensive and Evasion Disabled for 1 Turn); X-Ray only sees Near Targets"
+      ]
+    },
     {
       "v": "0.7.209.0",
       "date": "2026-12-15",

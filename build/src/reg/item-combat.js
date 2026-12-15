@@ -273,6 +273,14 @@ REG("Flashlight", {
 const EMP_TECH = /High Tech/;
 REG("EMP Ray", {
   order: 5,
+  // R.A.P.E: Disables One Roll chosen by Character (the one using the EMP Ray picks it here)
+  itemUI: (st, o, i) =>
+    `<label class="inline">R.A.P.E roll ${sel(
+      `items.${i}.empRoll`,
+      ALL_ROLLS.filter(k => k !== "SHD").map(k => [k, RNAME[k]]),
+      o.empRoll || "ATT",
+      'style="width:auto"'
+    )}</label>`,
   // an item the EMP disabled works again once their next turn has passed
   always: {
     turnStart(st) {
@@ -289,11 +297,42 @@ REG("EMP Ray", {
   // table are rule text
   use: {
     cost: { AP: 1 },
-    run(st) {
+    run(st, o) {
       const L = nearTabs(st).filter(t => !allyOf(t, st));
       if (!L.length) return "no Near Opponent";
       return L.map(t => {
         const x = [];
+        const fx1 = (n, d) => addEffect(t, Object.assign({ name: "EMP: " + n, src: "EMP Ray", turns: 1 }, d));
+        if (hasName(t, "Cybernetics")) {
+          fx1("Cybernetics", {
+            flags: { empCyber: 1 },
+            note: "Humanoid Mods disabled; Non-Human Cybernetics can't be used"
+          });
+          x.push("Cybernetic Mods disabled for 1 turn");
+        }
+        if (hasName(t, "Refined Automatonic Pacification Equipment (R.A.P.E)")) {
+          const k = (o && o.empRoll) || "ATT";
+          fx1("R.A.P.E", { dis: [k], note: RNAME[k] + " Disabled" });
+          x.push(RNAME[k] + " Disabled for 1 turn");
+        }
+        if (mechRec(t)) {
+          if (mechFull(t)) {
+            const m = {};
+            for (const [k, v] of Object.entries((tierOf(BYKEY[mechRec(t).key], mechRec(t), 1) || [0, {}])[1] || {}))
+              if (["OFF", "ESC", "STR", "EVA", "BPD"].includes(k) && v > 0) m[k] = -v;
+            fx1("Mech Mode", { mods: m, note: "Roll and Damage Bonuses disabled" });
+            if (t.coc) t.coc = "";
+            x.push("Mech Mode's Roll and Damage Bonuses disabled for 1 turn, C.O.C.B.L.O.C on Manual");
+          } else {
+            fx1("Mech Suit", { flags: { mechLock: 1 }, note: "Can't transform to Mech Mode" });
+            x.push("can't transform to Mech Mode for 1 turn");
+          }
+        }
+        if (paPieces(t).length) {
+          fx1("Power Armor", { flags: { paOff: 1 }, note: "Power Armor deactivated" });
+          x.push("Power Armor deactivated for 1 turn");
+        }
+        if (itemsNamed(t, "Audio Recorder").length) x.push("Audio Recorder: all Recordings wiped");
         if (hasName(t, "Metallic Frame")) {
           addEffect(t, { name: "EMP: Traits disabled", src: "EMP Ray", turns: 1, flags: { traitsOff: 1 } });
           x.push("Traits disabled for 1 turn");
@@ -306,7 +345,7 @@ REG("EMP Ray", {
           .filter(
             o =>
               BYKEY[o.key] &&
-              (EMP_TECH.test(BYKEY[o.key].s || "") || /^Cellphone/.test(BYKEY[o.key].n)) && // a Cellphone is an Ordinary item in its own row
+              (EMP_TECH.test(BYKEY[o.key].s || "") || /^(Cellphone|Professional Camera)/.test(BYKEY[o.key].n)) && // a Cellphone is an Ordinary item in its own row
               !(REGS[BYKEY[o.key].n] && REGS[BYKEY[o.key].n].item && REGS[BYKEY[o.key].n].item.empProof)
           )
           .forEach(o => {
@@ -940,6 +979,18 @@ REG("Magnetic Rise", {
 // ---- Augmented Reality Visor: switched between modes for 1 AP (Use). Aim Assist: two Offensive rolls, the higher vs Far /
 // Distant targets and the lower vs Near ones; Thermal: unaffected by stealth and invisibility. Scanner and X-Ray are rule text.
 const VISOR = ["Off", "Scanner", "Aim Assist", "Thermal", "X-Ray"];
+const visorBlinds = (imb, label) =>
+  (imb || []).some(n => /^(Incendium|Sacratus)/.test(n)) || /Flashbang|Flasher/.test(label || "");
+function visorBlind(st, o) {
+  if (fxNamed(st, "Visor overwhelmed")) return;
+  addEffect(st, {
+    name: "Visor overwhelmed",
+    src: "Augmented Reality Visor (Thermal)",
+    turns: 1,
+    dis: OFFR.concat(["EVA"]),
+    note: "Thermal sensors overwhelmed: Offensive and Evasion Rolls Disabled"
+  });
+}
 REG("Augmented Reality Visor", {
   order: 5,
   // X-Ray: can inflict Broken and Concussed
@@ -970,6 +1021,23 @@ REG("Augmented Reality Visor", {
   },
   immuneTest(st, o, n) {
     return o.mode2 === "Thermal" && /^(Bael|Stealth|False Doll|Invisibility|Stalker Tentacle)/.test(n);
+  },
+  // X-Ray: their vision is limited to only Near Targets
+  actGate(st, o, key, spell, ts, T) {
+    if (o.mode2 !== "X-Ray" || !key) return;
+    const far = (T || []).filter(t => t !== st && rangeBetween(st, t) !== "Near");
+    if (far.length) return "X-Ray: the Visor only sees Near Targets (" + far.map(tabName).join(", ") + ")";
+  },
+  // Thermal: Incendium, Sacratus, Shinobi No Jutsu: Flashbang or Flasher used by them or Targeting them, regardless of Success,
+  // overwhelms the sensors: Offensive and Evasion Rolls Disabled for 1 Turn
+  afterRoll(st, o) {
+    if (o.mode2 === "Thermal" && visorBlinds(st.roll.imbue, st.roll.type || "")) visorBlind(st, o);
+  },
+  targeted(st, o, P) {
+    if (o.mode2 === "Thermal" && visorBlinds(P.imbue, P.label || "")) visorBlind(st, o);
+  },
+  abilityUsed(st, o, e) {
+    if (o.mode2 === "Thermal" && e && /^Flasher$/.test(e.n || e)) visorBlind(st, o);
   }
 });
 

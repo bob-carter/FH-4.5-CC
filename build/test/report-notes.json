@@ -1477,8 +1477,8 @@
   ],
   [
    "Hat",
-   "Tier modifiers and toggles; Tin Foil: immune to Pathokinesis and Telepathy.",
-   "Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand)."
+   "Tier modifiers and toggles; Tin Foil: immune to Pathokinesis and Telepathy; Ranger (the higher of the rider's and carrier's Evasion), Sun (Sacratus Rolls at the Head halved), Cap (Rad Wheels' Evasion doubled), Chef (a Consumable ticked as made with Brown Bagger lasts twice as long), Clergy (Vitakinesis Spells free with Incantation); Ceremonial's Conditions tracked (picked on the Hat) and kept until the End of Battle.",
+   "Novelty (an Item Effect from a Held Ordinary Item, its 0 AP use once per Turn, its Weight); Ceremonial's \"Damage Opponent with Legs 3 Times\" Condition (ticked by hand)."
   ],
   [
    "Unrefined Gemstone",
@@ -1491,14 +1491,9 @@
    "Its Elemental attunement and combinations."
   ],
   [
-   "EMP Ray",
-   "Use on Near Opponents: Metallic Frame's Traits off for 1 turn, Tool Conversion 5 True Damage, High Tech Items −5 OD (Cellphone 0).",
-   "Cybernetics, R.A.P.E, Mech Suit, Power Armor, Audio Recorder and Camera effects."
-  ],
-  [
    "Augmented Reality Visor",
-   "Use (1 AP) switches mode; Aim Assist; Thermal (unaffected by stealth / invisibility); X-Ray (Broken and Concussed).",
-   "Scanner; X-Ray's double damage to Armor, Shields and Wall; Thermal's blinding by fire / flash and not seeing Undead."
+   "Use (1 AP) switches mode; Aim Assist; Thermal (unaffected by stealth / invisibility; overwhelmed by Incendium, Sacratus, Flashbang or Flasher: Offensive and Evasion Disabled for 1 Turn); X-Ray (Broken and Concussed; only Near Targets).",
+   "Scanner; X-Ray's double damage to Armor, Shields and Wall; Thermal not seeing Undead."
   ],
   [
    "Musical Instrument",

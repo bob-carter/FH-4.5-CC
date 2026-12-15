@@ -270,8 +270,108 @@ const CLOTH_STORE_ACT = {
     commit();
   }
 };
+// ---- Hat tiers that do more than numbers
+const hatOn = (st, n) => !!st && itemsNamed(st, "Hat").some(o => tierName(o) === n);
+// Ceremonial: One Condition per Hat (o.cer); met during Battle, +10 to Offensive and Reactionary Rolls until the End of Battle
+// (its toggle; "Damage Opponent with Legs 3 Times without having them Bound" is ticked by hand)
+const CER_COND = [
+  "One Opponent is Defeated",
+  "One Ally is Defeated",
+  "PP is Maxed",
+  "Last 3 Turns without taking Damage",
+  "Damage Opponent with Legs 3 Times without having them Bound",
+  "Have 3 Sustained Spells Active"
+];
+const CER_KEY = "Condition met (+10 OFF & REACT)";
+function cerMet(st, o) {
+  const i = o.cer | 0,
+    s = o.s || {};
+  if (i === 0) return TABS.some(t => t !== st && !isAlly(t, st) && defeatedNow(t));
+  if (i === 1) return TABS.some(t => t !== st && isAlly(t, st) && defeatedNow(t));
+  if (i === 2) return (st.cur.pp | 0) >= computeFor(st).ppMax;
+  if (i === 3) return (s.calm | 0) >= 3;
+  if (i === 4) return false;
+  const id = TAB_ID(st),
+    L = new Set();
+  for (const t of TABS) for (const e of fxList(t)) if (e.sus && e.sus.by === id) L.add(e.sus.link || e.name);
+  return L.size >= 3;
+}
+// Rad Wheels' Evasion bonus (Roller Skates a pair, Kick Scooter, the Skateboard while Riding)
+const WHEEL_EVA = { "Roller Skates": 4, "Kick Scooter": 8, "Skateboard": 6 };
 REG("Hat", {
+  order: 5,
   immuneTest: tierImmune({ "Tin Foil": [/Pathokinesis/, ["Telepathy"]] }),
+  orders: { "always.defendResult": 30 },
+  itemUI: (st, o, i) =>
+    tierName(o) === "Ceremonial"
+      ? `<label class="inline">Condition ${sel(
+          `items.${i}.cer`,
+          CER_COND.map((c, j) => [String(j), c]),
+          String(o.cer | 0),
+          'style="width:auto"'
+        )}</label>` + (o.cerOn ? '<span class="muted">met: +10 until the End of Battle</span>' : "")
+      : "",
+  // Ceremonial: the Condition comes into Effect during Battle and lasts until its End
+  sync(st, o) {
+    if (tierName(o) !== "Ceremonial" || !st.cur.inBattle || o.cerOn || !cerMet(st, o)) return;
+    o.cerOn = 1;
+    (o.c = o.c || {})[CER_KEY] = true;
+  },
+  turnStart(st, o) {
+    if (tierName(o) === "Ceremonial" && st.cur.inBattle) (o.s = o.s || {}).calm = ((o.s || {}).calm | 0) + 1;
+  },
+  damaged(st, o, r) {
+    if (tierName(o) === "Ceremonial" && r && r.d > 0 && o.s) o.s.calm = 0;
+  },
+  battleEnd(st, o) {
+    if (o.s) delete o.s.calm;
+    if (o.cerOn) {
+      delete o.cerOn;
+      if (o.c) o.c[CER_KEY] = false;
+    }
+  },
+  // Cap: Doubles the Evasion Bonus from Rad Wheels
+  mods(st, o) {
+    if (tierName(o) !== "Cap") return;
+    const L = (st.items || []).filter(x => wheelOn(st, x));
+    const v = L.reduce((a, x) => a + (WHEEL_EVA[BYKEY[x.key].n] | 0), 0);
+    if (v) return [["EVA", v, "Hat (Cap): Rad Wheels' Evasion doubled"]];
+  },
+  // Sun: Sacratus Rolls against Head is Halved (Rounded Down)
+  targeted(st, o, P) {
+    if (tierName(o) !== "Sun" || P.part !== "Head" || !(P.imbue || []).some(n => /^Sacratus/.test(n))) return;
+    P.total = fl((P.total | 0) / 2);
+    P.label += " (½ Sun Hat)";
+  },
+  always: {
+    // Ranger: riding an Ally with Carry!, an Evasion Roll against an Offensive Roll at the rider or the carrier: the higher of the two
+    // characters' Evasion Rolls is chosen
+    defendResult(st, win, p, k) {
+      if (win || k !== "EVA" || !p || !OFFR.includes(p.type)) return;
+      const c = fxNamed(st, "Carried"),
+        by = c && tabOf(c.flags.carriedBy);
+      const x =
+        by && hatOn(st, "Ranger")
+          ? by
+          : TABS.find(
+              r =>
+                r !== st && hatOn(r, "Ranger") && ((fxNamed(r, "Carried") || {}).flags || {}).carriedBy === TAB_ID(st)
+            );
+      if (!x) return;
+      const t = rollTotal(x, "EVA"),
+        ok = st.id.type === "Enemy" ? t.total > p.total : t.total >= p.total;
+      log(
+        "Hat (Ranger)",
+        tabName(x) +
+          "'s Evasion " +
+          t.total +
+          " vs " +
+          p.total +
+          (ok ? ": the higher roll avoids it" : ": not enough either")
+      );
+      if (ok) return true;
+    }
+  },
   equipBlock(st, o) {
     return itemsNamed(st, "Hat").some(x => x !== o) ? "Only one Hat can be equipped to the Head at a time" : "";
   }

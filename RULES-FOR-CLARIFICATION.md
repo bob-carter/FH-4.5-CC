@@ -120,6 +120,12 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Spiral Pupils: Triggered (v0.7.208.0) | "Triggered | Every Successful Activation will lower Resistance by -1." | What is a Successful Activation? | A Phrase that takes effect while someone with Spiral Pupils on has eye contact with them. |
 | Chaste Blessings: Corrupt Transformation (v0.7.209.0) | "Any attempt to apply a Curse upon a Body Part where a Chaste Blessing dwells has the potential to Transform it into a Lewd Curse." | Which Curse does it become when the Curse rolled isn't its Counterpart? | The Blessing becomes its own Curse Counterpart ("it will Transform into its Curse Counterpart"), not the Curse rolled. |
 | Possessive: claiming an Ally (v0.7.209.0) | "This protection can be strengthened by fully taking their Ally for themselves." | How is the deed marked, and does the immunity need the claimed Ally Near? | An action on the Possessive character marks (or releases) the Ally; the immunity holds while they are Near ("Near Allies"). |
+| Hat: Ranger (v0.7.210.0) | "they can make Evasion Rolls against Offensive Rolls against themselves or the Character Carrying them. The Higher Roll is chosen" | When is the second roll made? | When the first character's Evasion fails, the other one rolls; it avoids the roll if it beats it. |
+| Hat: Sun (v0.7.210.0) | "Sacratus Rolls against Head is Halved (Rounded Down)." | What is a Sacratus Roll? | A roll imbued with Sacratus aimed at the wearer's Head. |
+| Hat: Chef (v0.7.210.0) | "Turn Duration for Consumables made during a Rest with Brown Bagger are Doubled." | Brown Bagger's Consumables are a count, not items: how is it marked? | A checkbox on the Consumable item ("Made with Brown Bagger in a Chef Hat"). |
+| Hat: Ceremonial (v0.7.210.0) | "Damage Opponent with Legs 3 Times without having them Bound." | Which limb an Attack uses isn't tracked. | That Condition is ticked by hand (the toggle); the other five are tracked. |
+| EMP Ray: R.A.P.E (v0.7.210.0) | "R.A.P.E | Disables One Roll chosen by Character." | Which Character chooses? | The one using the EMP Ray (picked on the item). |
+| EMP Ray: Mech Mode (v0.7.210.0) | "Disables Roll Bonuses, Damage Bonuses, and switches C.O.C.B.L.O.C to Manual. Lasts 1 Turn." | Which bonuses, and does C.O.C.B.L.O.C switch back? | Full Mech Mode's positive Offensive / Escape / Strength / BPD modifiers are cancelled for 1 Turn; C.O.C.B.L.O.C stays on Manual until switched. |
 
 ## Settled (user rulings)
 

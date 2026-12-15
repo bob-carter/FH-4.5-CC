@@ -452,7 +452,12 @@ REG("Brown Bagger", {
       const t = tabOf(i.t) || ST;
       trkAdd(t, "food", Math.max(1, +i.n || 1));
       return (
-        tabName(t) + " +" + (+i.n || 1) + " Consumables" + (hasName(ST, "Gourmet Chef") ? " (two effects each)" : "")
+        tabName(t) +
+        " +" +
+        (+i.n || 1) +
+        " Consumables" +
+        (hasName(ST, "Gourmet Chef") ? " (two effects each)" : "") +
+        (hatOn(ST, "Chef") ? " (Chef Hat: their Turn Durations are doubled)" : "")
       );
     }
   }

@@ -966,7 +966,7 @@ REG("Cybernetics", {
           X.C.notes.push("Cybernetics: " + mn + " requires " + m[4]);
           continue;
         }
-        if (fxFlag(X.st, "techOff") || fxFlag(X.st, "pulse")) continue; // Power Off / BSOD / Pulse Grenade: Mod Effects disabled
+        if (fxFlag(X.st, "techOff") || fxFlag(X.st, "pulse") || fxFlag(X.st, "empCyber")) continue; // Power Off / BSOD / Pulse Grenade / EMP Ray: Mod Effects disabled
         const related = X.parts.filter(p => g.host.test(p.n));
         if (part !== "*" && !X.parts.some(p => p.n === part)) {
           X.C.notes.push("Cybernetics: " + mn + " is on " + part + ", which this character doesn't have");

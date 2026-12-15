@@ -145,6 +145,7 @@ const techSavvyTech = st =>
 const paOn = st =>
   paPieces(st).length > 0 &&
   !fxFlag(st, "techOff") && // Power Off / BSOD
+  !fxFlag(st, "paOff") && // EMP Ray: deactivated for 1 Turn
   !(typeof artifactLost === "function" && artifactLost(st)) &&
   ((typeof artifactHeld === "function" && artifactHeld(st)) || (paPowered(st) && paPowMM(st) > 0));
 const techOn = st => mechFull(st) || paOn(st);

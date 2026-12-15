@@ -1,10 +1,8 @@
-Full check: current v0.7.209.0 against HEAD (59050e9)
+Full check: current v0.7.210.0 against HEAD (a3b06b5)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 3 differences (476 entries)
-  ABIL : key order differs
-  ABIL Possessive: added
-  RX Possessive: differs
-Rules: 2615 / 2615 pass
+Tables: 1 differences (477 entries)
+  ADV Cybernetics: differs
+Rules: 2628 / 2628 pass
 Files: 71 / 71 pass
-FAILED in 256 s
+FAILED in 254 s
