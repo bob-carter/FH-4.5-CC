@@ -544,6 +544,10 @@ REG("Sin Embodiment", {
       notes.push("Lust: +40 PP");
     }
   },
+  // Envy: The Default methods for gaining SP do not apply (spRegain: dealing damage, dodging, a top-20 % roll)
+  spDefaultOff(st, o) {
+    return embHas(st, o, 6);
+  },
   // Envy: SP from damaging items, stealing and inflicting Curses; full SP for taking a Virginity or Defeating someone
   clothHitBy(A, o) {
     if (embHas(A, o, 6)) addSP(A, 4, "Envy (damaged an item)");

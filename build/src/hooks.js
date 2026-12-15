@@ -11,8 +11,7 @@ const nearOf = st => TABS.filter(t => t !== st && rangeBetween(st, t) === "Near"
 // Near, plus Far when the boost on Trait n raises its range to "Near and Far"
 const reachOf = (st, n) =>
   TABS.filter(t => t !== st && (rangeBetween(st, t) === "Near" || (rangeBetween(st, t) === "Far" && boosted(st, n))));
-const blessingOn = (st, n) =>
-  st.bc.some(o => BYKEY[o.key] && BYKEY[o.key].n === n && !o.dis && ((o.temp ?? o.str) | 0) > 0);
+const blessingOn = (st, n) => st.bc.some(o => BYKEY[o.key] && BYKEY[o.key].n === n && !o.dis && bEff(st, o) > 0);
 // a character's Resistance Roll against a fixed number (On Your Knees, Heartthrob, Pheromone Attraction, Fatigue…)
 // "Has a Chance to inflict" a Special Status Effect: it lands when the Reactionary Roll against the Trait (the last resCheck) failed
 // in the bottom 20% of its dice (Base Mechanics, Special Status Effects). Returns the note, or ""

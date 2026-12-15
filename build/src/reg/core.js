@@ -101,6 +101,7 @@
 //                  abilityUsed  useAbility          entry, result            text: an ability was used (Silver Heart)
 //                  inflicted    incAccept (attacker) target, status names, p text: their roll added these Status Effects (Bulldozed)
 //                  spGain       addSP               n, why                   the SP gained (Style Is Substance)
+//                  spDefaultOff spRegain            why                      truthy: the default ways of gaining SP don't apply (Sin Embodiment: Envy)
 //                  armorDN      armorDie            die, clothing part, p    the armor Damage Negation die (Habitual Defense, Nitro Charge)
 //   Items          heldSlots    heldExtra (held items) —                     [{slot, multi, dropOn, noWeight}]: slots of its own for held items
 //                  curseOn      curseAct (others)   the cursed, curse name   —: a Curse activated on someone else (Sin Embodiment: Envy)
@@ -292,6 +293,7 @@ const REG_HOOKS = [
   "abilityUsed",
   "inflicted",
   "spGain",
+  "spDefaultOff",
   "curseOn",
   "armorDN",
   "semenGuard",
@@ -514,7 +516,7 @@ const regSig = st =>
             ":" +
             (o.dis ? 1 : 0) +
             ":" +
-            ((o.temp ?? o.str) | 0) +
+            bEff(st, o) +
             ":" +
             (o.eq === false ? 0 : o.eq ? 1 : 2) +
             ":" +
@@ -554,7 +556,7 @@ function regOwned(st) {
     if (off && off.on && off.why(o, e, kind)) continue; // Disabled (C2): its hooks stop
     const R = REGS[e.n];
     if (!R) continue;
-    if (kind === "bc" && (o.dis || (e.b === "Curse" ? (o.str | 0) <= 0 : ((o.temp ?? o.str) | 0) <= 0))) continue;
+    if (kind === "bc" && (o.dis || (e.b === "Curse" ? (o.str | 0) <= 0 : bEff(st, o) <= 0))) continue;
     if (e.b === "Blessing" && e.n !== "Ascension" && earthBound(st)) continue;
     seen.add(e.n);
     list.push([o, e, R]);
@@ -822,7 +824,7 @@ function regRuleRaw(st, k, skip) {
       if (x !== undefined) return x;
     }
   for (const o of st.bc || []) {
-    if (o.dis || !BYKEY[o.key] || ((o.temp ?? o.str) | 0) <= 0) continue; // an active Blessing or Curse (Reverence)
+    if (o.dis || !BYKEY[o.key] || bEff(st, o) <= 0) continue; // an active Blessing or Curse (Reverence)
     x = v(BYKEY[o.key].n);
     if (x !== undefined) return x;
   }

@@ -1077,6 +1077,7 @@ function moreDefended(p, k) {
 // SP regained (Base Mechanics, SP & CD): +2 for dealing damage, dodging, or a successful top-20 % Offensive or Resistance Roll; once a roll
 function spRegain(st, why) {
   if (!st || !why || !auto("spRegain")) return "";
+  if (REG_N && regFirst("spDefaultOff", st, why)) return ""; // Envy: the Default methods for gaining SP do not apply
   const b = st.cur.sp | 0;
   addSP(st, 2, why);
   return st.cur.sp > b ? " · " + tabName(st) + " +" + (st.cur.sp - b) + " SP (" + why + ")" : "";

@@ -1,12 +1,64 @@
+// Higher Dimensional Body (0–49 PP): Evasion can't be Disabled or Reduced by Opponents in Battle (engine.js computeDice) and can
+// Challenge anything Targeting them (encounter.js defenseChain); against something with no Roll, Evasion needs 50 or more
+function hdbOn(st) {
+  return !!st && !!st.cur && st.cur.pp <= 49 && !!regRule(st, "higherDim");
+}
+// Piece of Divine (0–299 PP): a Feathery item on their Soul, OD = Max SP; it can't be Taken (take.js), Unequipped (actions.js) or
+// Permanently Destroyed (clothaccess.js), and Physical damage doesn't touch it. At 300+ PP it disappears; it returns as it was
+function podSync(st) {
+  const L = st.items || [];
+  let o = L.find(x => x.pod);
+  if (!bOn(st, "Ascension") || st.cur.pp >= 300) {
+    if (!o || o.podAway) return "";
+    o.podAway = 1;
+    o.eq = false;
+    o.on = false;
+    return "Piece of Divine disappears";
+  }
+  if (!o) {
+    giveItem(st, "Something of Note", "Piece of Divine", { pod: 1, tier: 0 });
+    o = L.find(x => x.pod);
+    o.podOD = computeFor(st).stats.SP | 0;
+    return "Piece of Divine manifests (OD " + o.podOD + ")";
+  }
+  o.podOD = computeFor(st).stats.SP | 0;
+  if (!o.podAway) return "";
+  delete o.podAway;
+  o.eq = true;
+  o.on = true;
+  return "Piece of Divine returns";
+}
 REG("Ascension", {
   order: 10,
-  orders: { turnStart: 10.01, blessingDrop: 10 },
+  orders: { turnStart: 10.01, blessingDrop: 10, itemTargetHit: 10, defendResult: 10 },
+  rules: { higherDim: 1 },
+  blessing: {
+    on(st) {
+      const t = podSync(st);
+      if (t) log("Ascension", t);
+    }
+  },
+  // Piece of Divine: Immune to All Physical Damage
+  itemTargetHit(st, o, p) {
+    const it = p && p.item && (st.items || []).find(x => x.id === p.item.id);
+    if (it && it.pod && p.type !== "SPELL" && p.type !== "CUR")
+      return "Piece of Divine is Immune to All Physical Damage";
+  },
+  // Higher Dimensional Body: Evasion against an Action with no Roll needs 50 or more
+  defendResult(st, o, win, p, k, c) {
+    if (k === "EVA" && p && p.total == null && hdbOn(st) && c) return (c.total | 0) >= 50;
+    return win;
+  },
   // Downward (1000+ PP): a Curse Roll that hits a Blessing takes 20 Strength
   blessingDrop(st, o, v) {
     return st.cur.pp >= 1000 ? 20 : v;
   },
   // Overflowing Soul (0–99 PP): Mana over the cap burns every body part
   turnStart(st, o, notes) {
+    {
+      const t = podSync(st);
+      if (t) notes.push("Ascension: " + t);
+    }
     if (st.cur.pp > 99) return;
     const sC = computeFor(st);
     const over = fl((st.cur.mm + sC.stats.MR - sC.stats.MM) / 10);
@@ -298,7 +350,7 @@ REG("Loom", {
       const lo = bOn(st, "Loom");
       st.temps = st.temps.filter(e => e.name !== "Weaved Fate (Holy)");
       if (lo && boosted(st, "Weaved Fate"))
-        addEffect(st, { name: "Weaved Fate (Holy)", src: "Holy", mods: { SP: Math.ceil(bStr(lo) / 2) } });
+        addEffect(st, { name: "Weaved Fate (Holy)", src: "Holy", mods: { SP: Math.ceil(bEff(st, lo) / 2) } });
     }
   },
   rest(st) {
@@ -424,8 +476,8 @@ REG("Solomon", {
   // Grapples on a Demonic character or a summoned Demon (Pacification Equipment hold strength by hand)
   send(st, o, P, t) {
     if (P.type === "GRA" && t && (hasName(t, "Demonic") || entityOf(t))) {
-      P.bstr += bStr(o);
-      P.label += " (+" + bStr(o) + " Solomon)";
+      P.bstr += bEff(st, o);
+      P.label += " (+" + bEff(st, o) + " Solomon)";
     }
   }
 });
@@ -456,13 +508,13 @@ REG("Steadfast", {
   defeat(st, o) {
     const S = bcS(o);
     const need = S.need || 10;
-    const r = rnd(Math.max(1, bStr(o)));
+    const r = rnd(Math.max(1, bEff(st, o)));
     S.need = need + 10;
     if (r >= need) {
       addEffect(st, { name: "Steadfast", src: "Steadfast", unique: 1, turns: 1, note: "Defeat nullified this turn" });
-      return " · Steadfast: d" + bStr(o) + " = " + r + " vs " + need + ": Defeat nullified for 1 turn";
+      return " · Steadfast: d" + bEff(st, o) + " = " + r + " vs " + need + ": Defeat nullified for 1 turn";
     }
-    return " · Steadfast: d" + bStr(o) + " = " + r + " vs " + need + ": Defeated";
+    return " · Steadfast: d" + bEff(st, o) + " = " + r + " vs " + need + ": Defeated";
   },
   turnStart(st, o, notes) {
     if (!fxNamed(st, "Steadfast") && computeFor(st).hpOf("Main Body") <= 0 && bcS(o).need) {
@@ -548,7 +600,7 @@ REG("Violence", {
   // their hits on an opponent also deal Strength / 5 True Damage
   landed(st, o, T, p) {
     if (!T || isAlly(st, T)) return;
-    const n = fl(bStr(o) / 5);
+    const n = fl(bEff(st, o) / 5);
     if (n < 1) return;
     trueHit(
       T,

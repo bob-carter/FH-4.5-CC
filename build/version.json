@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.205.0",
+  "version": "0.7.206.0",
   "changelog": [
+    {
+      "v": "0.7.206.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Ascension: Higher Dimensional Body (0–49 PP): in Battle, Opponents can no longer Disable their Evasion or Reduce its Dice Size; Evasion can Challenge anything aimed at them (Curse Rolls too)",
+        "Ascension: Piece of Divine (0–299 PP) appears on their Soul (Feathery, OD = Max SP): it can’t be Taken or Unequipped and Physical damage doesn’t touch it; at 300+ PP it disappears and returns as it was",
+        "Ascension: Blessed Affinity (0–599 PP): their Chaste Blessings’ Strength changes by their Corruption Stage (Blessed +40 … Damned −40)",
+        "Sin Embodiment (Envy): the default ways of gaining SP (dealing damage, dodging, top-20 % rolls) no longer give SP"
+      ]
+    },
     {
       "v": "0.7.205.0",
       "date": "2026-12-14",

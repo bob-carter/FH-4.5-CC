@@ -1,9 +1,10 @@
-Full check: current v0.7.205.0 against HEAD (d305c4c)
+Full check: current v0.7.206.0 against HEAD (42f01a7)
 Goldens: 2441 / 2441 match
 Interactions: 25 / 26 match
-  incoming rules: tentacle rolls state log, accept rules state log, defences state, restraint state
-Tables: 1 differences (476 entries)
+  turn start: turns state log, all-mother state, radiance moved away state, battle end state
+Tables: 2 differences (476 entries)
+  SR Chi Block: differs
   SR Ritual Channeling: differs
-Rules: 2587 / 2587 pass
+Rules: 2597 / 2597 pass
 Files: 71 / 71 pass
-FAILED in 251 s
+FAILED in 253 s

@@ -235,6 +235,7 @@ function afterBind(path, val) {
       o = m && !val ? ST.items[+m[1]] : null,
       w =
         (o && isBadge(o) ? "A Challenge Badge can't be Removed once Equipped" : "") ||
+        (o && o.pod && !o.podAway ? "Piece of Divine can't be Unequipped while manifested" : "") ||
         (o && insEquipBlock(ST, o, false));
     if (w) {
       o.eq = true;
@@ -833,7 +834,7 @@ function doCombatRoll() {
   const imperious =
     ["BAR", "SHD", "CHA"].includes(type) &&
     regRule(ST, "imperiousBarrier") &&
-    (ST.bc.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Imperious" && !o.dis && ((o.temp ?? o.str) | 0) > 0) ||
+    (ST.bc.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Imperious" && !o.dis && bEff(ST, o) > 0) ||
       !!fxNamed(ST, "Imperious (Impeccable Timing)"));
   if (imperious && !R.override) dice = 200;
   {

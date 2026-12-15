@@ -147,15 +147,15 @@ REG("Adrenaline Rush", {
 function allMotherDrink(by, t) {
   const o = bOn(by, "Lajja");
   if (!o || !hasName(by, "All-Mother") || t === by) return "";
-  const n = Math.ceil(bStr(o) / 10);
+  const n = Math.ceil(bEff(by, o) / 10);
   const x = bcDisableTraits(t, "", n, "All-Mother");
   if (boosted(by, "All-Mother")) {
-    const L = t.bc.filter(c => BYKEY[c.key] && BYKEY[c.key].b === "Curse" && c.str <= bStr(o));
+    const L = t.bc.filter(c => BYKEY[c.key] && BYKEY[c.key].b === "Curse" && c.str <= bEff(by, o));
     if (L.length)
       t.prompts.push({
         id: uid(),
         title: "All-Mother",
-        text: "Remove Curses with Strength up to " + bStr(o) + " (only if you are willing).",
+        text: "Remove Curses with Strength up to " + bEff(by, o) + " (only if you are willing).",
         btns: L.map(c => ({ label: "Remove " + BYKEY[c.key].n, fn: "bcRemove", arg: c.id })).concat([
           { label: "Keep them", fn: "none" }
         ])
@@ -399,7 +399,7 @@ REG("Chi Block", {
       `<div><label>Pressure point</label>${sel("roll.srPoint", Object.keys(CHI), ST.roll.srPoint || "Shoulders")}</div>`,
     info: () => ({
       point: ST.roll.srPoint || "Shoulders",
-      chiTurns: Math.max(1, Math.ceil(bStr(bOn(ST, "Seal") || { str: 20 }) / 20))
+      chiTurns: Math.max(1, Math.ceil((bOn(ST, "Seal") ? bEff(ST, bOn(ST, "Seal")) : 20) / 20))
     }),
     // it lasts Seal's Blessing Strength ÷ 20 turns (rounded up)
     land: p => {
@@ -1934,7 +1934,7 @@ REG("Ritual Channeling", {
     ok: () => (trkGet(ST, "rite") > 0 ? "" : "No stored Special Attack"),
     dmg: () => {
       const o = bOn(ST, "Rite");
-      return 2 * ((o && (o.temp ?? o.str)) | 0);
+      return 2 * (o ? bEff(ST, o) : 0);
     },
     after: () => {
       trkAdd(ST, "rite", -1);
@@ -2023,7 +2023,7 @@ REG("Sacred Ground", {
     cost: { AP: 2 },
     ok: () => (bOn(ST, "Tithe") ? "" : "Needs Tithe"),
     use: () => {
-      const n = Math.ceil(bStr(bOn(ST, "Tithe")) / 10);
+      const n = Math.ceil(bEff(ST, bOn(ST, "Tithe")) / 10);
       (ENC.sacred = ENC.sacred || []).push({
         group: (groupOf(ST) || {}).id,
         turns: n,
@@ -2125,7 +2125,7 @@ REG("Spank Material", {
     once: "turn",
     use: () => {
       const s = ST.bc.find(o => BYKEY[o.key] && BYKEY[o.key].n === "Libido") || {};
-      const str = (s.temp ?? s.str) | 0 || 50;
+      const str = bEff(ST, s) || 50;
       const L = reachOf(ST, "Spank Material").filter(t => !isAlly(t, ST));
       const fx = t =>
         addEffect(t, {

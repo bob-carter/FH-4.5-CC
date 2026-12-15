@@ -412,7 +412,7 @@ function uiEnv(o) {
     LEGSBOUND: C.legsBound,
     BSTR: n => {
       const b = ST.bc.find(x => BYKEY[x.key] && BYKEY[x.key].n === n);
-      return b ? (b.temp ?? b.str) | 0 : 0;
+      return b ? bEff(ST, b) : 0;
     },
     floor: Math.floor,
     ceil: Math.ceil,
@@ -727,7 +727,7 @@ function renderS8() {
        BC_LOCS.map(x => x[0]),
        o.loc
      )}${e.b === "Curse" ? `<div class="tiny">Resist modifier ${sgn(locMod)}</div>` : ""}${isCovered(o.loc) ? '<div class="tiny muted">Hidden (covered)</div>' : ""}</td>
-     <td class="oc-h">${num(`bc.${i}.str`, o.str, "s")}${e.b === "Blessing" ? `<div class="tiny">Current ${num(`bc.${i}.temp`, o.temp ?? o.str, "s")}</div>` : ""}<div style="margin-top:4px"><button class="sm" data-a="resistCurse" data-i="${i}">${e.b === "Curse" ? "Resist" : "Resist curse here"}</button></div></td>
+     <td class="oc-h">${num(`bc.${i}.str`, o.str, "s")}${e.b === "Blessing" ? `<div class="tiny">Current ${num(`bc.${i}.temp`, o.temp ?? o.str, "s")}</div>${blessAff(ST) && e.n !== "Ascension" && bStr(o) > 0 ? `<div class="tiny">Blessed Affinity ${sgn(blessAff(ST))} → ${bEff(ST, o)}</div>` : ""}` : ""}<div style="margin-top:4px"><button class="sm" data-a="resistCurse" data-i="${i}">${e.b === "Curse" ? "Resist" : "Resist curse here"}</button></div></td>
      <td class="small oc-f" style="min-width:240px">${e.act ? "<b>Activation:</b> " + esc(e.act) + "<br>" : ""}<details class="more"><summary>Effects ▾</summary><div class="entry-text">${esc(e.x || "")}</div></details>${bcRowHTML(i, o, e)}</td>
      <td class="oc-f" style="min-width:180px">${entryModChips(e, o)}${entryControls("bc", i, o, e)}</td>
      <td class="oc-c">${chk(`bc.${i}.dis`, !o.dis ? false : true, "disabled")}${handChk("bc", i, o, e)}</td><td class="oc-c"><button class="sm danger" data-a="rmEntry" data-k="bc" data-i="${i}">✕</button></td></tr>`;

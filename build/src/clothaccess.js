@@ -504,12 +504,13 @@ function itemAccept(p) {
   if (o.od <= 0 && !o.broken) {
     o.broken = 1;
     const dx = itemEvent(ST, o, "destroyed");
-    if (o.eq) {
+    if (o.eq && !o.pod) {
       o.eq = false;
       itemEvent(ST, o, "unequip");
     }
     t += " · Destroyed (unusable until repaired)" + (dx ? " · " + dx : "");
   }
-  if (d > 0 && o.eq && !o.dropped && isHeldItem(o) && !itemIs(o, "shield")) t += " · " + heldDropOne(ST, o, "hit");
+  if (d > 0 && o.eq && !o.dropped && !o.pod && isHeldItem(o) && !itemIs(o, "shield"))
+    t += " · " + heldDropOne(ST, o, "hit");
   return t + (own && own.txt ? " · " + own.txt : "");
 }

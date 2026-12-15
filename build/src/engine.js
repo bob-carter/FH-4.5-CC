@@ -238,6 +238,8 @@ const TYPE_CORR = { Heroine: -20, Villain: 40, Distinguished: 0, Enemy: 0 };
 const CORR_STAGE = v =>
   v < 20 ? "Blessed" : v < 40 ? "Blemished" : v < 60 ? "Sinful" : v < 80 ? "Perverse" : "Damned";
 const STAGE_ORDER = ["Blessed", "Blemished", "Sinful", "Perverse", "Damned"];
+// each character's Corruption Stage at their last compute (Blessed Affinity reads it: bc.js blessAff)
+const STAGE_OF = new WeakMap();
 const HUMAN_PARTS = [
   ["Head", 20, -40],
   ["Main Body", 100, 0],
@@ -842,6 +844,7 @@ function itemProps(e, o) {
     const m = meta.match(/Weight: (\w+)/);
     w = m ? (WEIGHTS[m[1]] ?? 0) : 0;
   }
+  if (o && o.pod && o.podOD != null) od = o.podOD | 0; // Piece of Divine (Ascension): OD Based On Max SP
   if (od === null) {
     const m = meta.match(/OD:? (\d+)\/(\d+)/);
     od = m ? +m[2] : 0;
@@ -1251,7 +1254,7 @@ function compute(st) {
     }
     if (kind === "bc") {
       if (o.dis) continue;
-      if (e.b === "Blessing" && (o.temp ?? o.str) <= 0) continue;
+      if (e.b === "Blessing" && bEff(st, o) <= 0) continue;
       if (
         e.b === "Blessing" &&
         PP >= 600 &&
@@ -1620,7 +1623,7 @@ function compute(st) {
   const soulCount = st.chars.filter(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].b === "Soul").length;
   const bstr = name => {
     const o = st.bc.find(x => BYKEY[x.key] && BYKEY[x.key].n === name);
-    return o ? (o.temp ?? o.str) | 0 : 0;
+    return o ? bEff(st, o) : 0;
   };
   const mkEnv = (SS, o) => ({
     V: vOf(o),
@@ -1802,6 +1805,7 @@ function compute(st) {
   if (F.trulyBlessed) C.stage = "Blessed";
   else if (F.trulyDamned) C.stage = "Damned";
   if (st.conv && st.conv.stage) C.stage = st.conv.stage; // converted (Heroine Fallen): that Stage while it lasts
+  STAGE_OF.set(st, C.stage);
   // dice
   C.dice = computeDice(st, C, F, S);
   // trait points used
@@ -2057,9 +2061,13 @@ function computeDice(st, C, F, S) {
     why.ent = "Otherworldly Entity: d200";
     D.cap = 200;
   }
+  // Higher Dimensional Body (Ascension, 0–49 PP, in Battle): Opponents can't Disable their Evasion or Reduce its Dice Size
+  const hdb = typeof hdbOn === "function" && hdbOn(st) && !!st.cur.inBattle;
   // statuses
   if (st.status.some(s => s.name === "Lightheaded")) {
-    ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES"].forEach(r => (D[r] = diceTierDown(D[r], 1)));
+    ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES"]
+      .filter(r => !(hdb && r === "EVA"))
+      .forEach(r => (D[r] = diceTierDown(D[r], 1)));
     why.lh = "Lightheaded: −1 tier";
   }
   if (st.status.some(s => s.name === "Femininity/Masculinity berserk")) {
@@ -2075,6 +2083,7 @@ function computeDice(st, C, F, S) {
     D.EVA = 10;
     why.root = "Rooted: Evasion d10";
   }
+  const evaHDB = D.EVA; // their own Evasion die, before what Opponents do to it
   // binding → evasion dice
   const iceB = re =>
     C.parts.filter(p => re.test(p.n) && st.bound[p.n] && (((st.boundBy || {})[p.n] || {}).ice || boundFree(st, p.n)))
@@ -2211,6 +2220,13 @@ function computeDice(st, C, F, S) {
         why["fx" + t.id] = t.name + ": d" + t.dice[k];
       }
   });
+  if (hdb) {
+    if (dis.delete("EVA")) why.hdbDis = "Higher Dimensional Body: Evasion can't be Disabled";
+    if ((D.EVA | 0) < (evaHDB | 0)) {
+      D.EVA = evaHDB;
+      why.hdb = "Higher Dimensional Body: Evasion stays d" + evaHDB;
+    }
+  }
   // Special Note For Airborne Characters: one kept Airborne only by their grip on an Airborne character, and the one they hold:
   // both have their Evasion Disabled
   if (typeof elevGripLock === "function" && TABS.includes(st) && elevGripLock(st)) {

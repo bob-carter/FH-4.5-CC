@@ -72,6 +72,9 @@ function defenseChain(p, tC, tst, all) {
     chain = stg >= 5 ? ["BAR"] : stg > 0 ? ["STR", "BAR"] : ["EVA", "BAR"];
   } else chain = [];
   if (p.def) chain = p.def.slice();
+  // Higher Dimensional Body: Evasion can Challenge anything Targeting them
+  if (typeof hdbOn === "function" && hdbOn(tst) && !chain.some(g => g.split("|").includes("EVA")))
+    chain = chain.length ? ["EVA|" + chain[0]].concat(chain.slice(1)) : ["EVA"];
   // reactions the roll ignores (Autosuggestion: Curse past Resistance, Violate past Struggle)
   if (p.noDef && p.noDef.length)
     chain = chain
@@ -2522,7 +2525,8 @@ const ENC_ACT = {
       ST.cur.ap--;
       log("Broken Leg", "Evading costs 1 AP");
     }
-    if (p.defDice && p.defDice[k] === 0) {
+    const dd = k === "EVA" && hdbOn(ST) && ST.cur.inBattle ? null : p.defDice; // Higher Dimensional Body: no Dice Size Reduction
+    if (dd && dd[k] === 0) {
       log("✕ " + RNAME[k] + " disabled", "its dice size went below d10 against " + p.from);
       commit();
       return;
@@ -2557,9 +2561,9 @@ const ENC_ACT = {
     R.type = indo ? "RES" : k;
     R.vs = "";
     if (C.parts.some(x => x.n === p.part) && k === "ESC") R.part = p.part;
-    if (p.defDice && p.defDice[k]) {
+    if (dd && dd[k]) {
       R.override = true;
-      R.ovr = p.defDice[k];
+      R.ovr = dd[k];
     }
     const prev = R.lastC;
     R.noBonus = k === "EVA" && !!p.noEvaBonus;

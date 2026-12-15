@@ -12,9 +12,7 @@ const earthBound = st =>
   !regRule(st, "keepBlessings");
 function bOn(st, n) {
   const o = st && bcRec(st, n);
-  return o && BYKEY[o.key].b === "Blessing" && ((o.temp ?? o.str) | 0) > 0 && (n === "Ascension" || !earthBound(st))
-    ? o
-    : null;
+  return o && BYKEY[o.key].b === "Blessing" && bEff(st, o) > 0 && (n === "Ascension" || !earthBound(st)) ? o : null;
 }
 function cOn(st, n) {
   const o = st && bcRec(st, n);
@@ -24,6 +22,21 @@ const bcS = o => o.s || (o.s = {});
 const bcLocMod = o => (BC_LOCS.find(x => x[0] === o.loc) || [0, 0])[1];
 const bcLog = (st, title, body) => st.log.unshift({ title, body, turn: st.cur.turn, t: Date.now() });
 const bStr = o => (o.temp ?? o.str) | 0;
+// Blessed Affinity (Ascension, 0–599 PP): their Chaste Blessings' Strength by their Corruption Stage, from their last compute
+const BLESS_AFF = { Blessed: 40, Blemished: 20, Sinful: 0, Perverse: -20, Damned: -40 };
+function blessAff(st) {
+  if (!st || !st.cur || !st.bc || st.cur.pp > 599) return 0;
+  if (!st.bc.some(x => BYKEY[x.key] && BYKEY[x.key].n === "Ascension" && !x.dis)) return 0;
+  return BLESS_AFF[STAGE_OF.get(st)] || 0;
+}
+// a Blessing's Strength as its effects read it: its current Strength with Blessed Affinity (not below 0; one at 0 stays 0);
+// Curses and Ascension itself as they are
+function bEff(st, o) {
+  const v = o ? (o.temp ?? o.str) | 0 : 0,
+    e = o && BYKEY[o.key];
+  if (!e || e.b !== "Blessing" || e.n === "Ascension" || v <= 0) return v;
+  return Math.max(0, v + blessAff(st));
+}
 const inBattleOf = st => !!st.cur.inBattle;
 const bcFx = (st, n, o) => addEffect(st, Object.assign({ name: n, src: n }, o));
 const isOrgasm = (total, chart) => total >= 56 || (chart === "Cock" && total >= 51);
@@ -337,7 +350,7 @@ function curseLanded(p) {
   if (cp) {
     const drop = regReduce("blessingDrop", ST, 10, cp);
     cp.temp = Math.max(0, bStr(cp) - drop);
-    if (cp.temp > pStr)
+    if (bEff(ST, cp) > pStr)
       return (
         e.n +
         " (d" +

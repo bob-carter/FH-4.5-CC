@@ -42378,7 +42378,8 @@
    "q": "This can be done a Number of Ways: … - Character make themselves Roll for Sensitivity."
   },
   {
-   "a": "A Character with Lewd Healing makes themselves Roll for Sensitivity by Masturbating: they can choose to roll Sensitivity on that body part (it heals)."
+   "r": "A Character with Lewd Healing makes themselves Roll for Sensitivity by Masturbating: they can choose to roll Sensitivity on that body part (it heals).",
+   "d": "2026-12-15"
   }
  ],
  "v205.sisLevel": [
@@ -42391,7 +42392,8 @@
    "q": "SP cannot be gained during Battle and Level Up."
   },
   {
-   "a": "An SP Level Up is doubled or lost by the Flavor of the Moment when it is picked, and stays so."
+   "r": "An SP Level Up is doubled or lost by the Flavor of the Moment when it is picked, and stays so.",
+   "d": "2026-12-15"
   }
  ],
  "v205.riteAll": [
@@ -42414,7 +42416,96 @@
    "q": "| Direct Damage … HP | Physical … Mana | Spell"
   },
   {
-   "a": "Its Equipped Items take the same damage, as a Dense hit's do."
+   "r": "Its Equipped Items take the same damage, as a Dense hit's do.",
+   "d": "2026-12-15"
+  }
+ ],
+ "v206.affinity": [
+  {
+   "b": "Curses",
+   "q": "Blessed Affinity (≤599 PP) The Strength of their Chaste Blessings are Increased or Decreased depending on their Corruption."
+  },
+  {
+   "b": "Curses",
+   "q": "Blessed Affinity (≤599 PP) … Blessed | +40 … Blemished | +20 … Sinful | 0 … Perverse | -20 … Damned | -40"
+  },
+  {
+   "a": "The changed Strength is what the Blessing effects and the Curse contest read (its stored Strength is unchanged); a Blessing it brings to 0 does nothing while it is."
+  }
+ ],
+ "v206.affUse": [
+  {
+   "b": "Curses",
+   "q": "The Strength of their Chaste Blessings are Increased or Decreased depending on their Corruption."
+  },
+  {
+   "b": "Curses",
+   "q": "The Amount of True Damage is Determined by the Blessing Strength of Violence."
+  }
+ ],
+ "v206.hdbDice": [
+  {
+   "b": "Curses",
+   "q": "Higher Dimensional Body (≤49 PP) … Evasion cannot be Disabled or have its Dice Size Reduced by Opponents during Battle"
+  }
+ ],
+ "v206.hdbAny": [
+  {
+   "b": "Curses",
+   "q": "Evasion cannot be Disabled or have its Dice Size Reduced by Opponents during Battle and can be Rolled to Challenge Anything Targeting them."
+  }
+ ],
+ "v206.hdbNoRoll": [
+  {
+   "b": "Curses",
+   "q": "For Actions that do not use Rolls or have a Roll Strength, they must make a Roll that is Equal or Greater than 50."
+  },
+  {
+   "a": "\"They must make a Roll\" is their Evasion against an Action that has no Roll to Challenge: 50 or more evades it."
+  }
+ ],
+ "v206.podMake": [
+  {
+   "b": "Curses",
+   "q": "Piece of Divine (≤299 PP) Unique | Passive | Over Adornment | Weight: Feathery | Wearable OD: Based On Max SP"
+  },
+  {
+   "b": "Curses",
+   "q": "Piece of Divine will disappear anytime the Character is 300 PP or Higher, but any modifications done to it will remain when it returns."
+  },
+  {
+   "a": "Its OD is their Max SP."
+  }
+ ],
+ "v206.podGuard": [
+  {
+   "b": "Curses",
+   "q": "Impossible to Take and Immune to All Physical Damage. Will always be Equipped to their Soul while manifested and cannot be Unequipped or Permanently Destroyed."
+  },
+  {
+   "a": "At 0 OD it is Destroyed until repaired but stays Equipped (not Permanently Destroyed)."
+  }
+ ],
+ "v206.envyDefault": [
+  {
+   "b": "Soul",
+   "q": "Envy Always wanting what others have. The Default methods for gaining SP do not apply."
+  },
+  {
+   "b": "Base",
+   "q": "SP can be Recovered by Successfully during the following below. Each Action will Recover +2 SP."
+  }
+ ],
+ "v206.envyTrigger": [
+  {
+   "b": "Soul",
+   "q": "Instead, +4 SP is gained with the following criteria: … Triggering Any Curses on a Character other than themselves."
+  }
+ ],
+ "v206.envyMore": [
+  {
+   "b": "Soul",
+   "q": "Instead, +4 SP is gained with the following criteria: Damaging an Item. … Inflicting Curses. … SP can be fully restored by either taking the Virginity of a Character or Defeating them."
   }
  ]
 }
