@@ -1747,13 +1747,16 @@ function sensQueue(st, p) {
 // Level Drain: a Sensitivity Roll of 56+ from a Lewd / Violate of theirs costs a Level unless Resisted
 function levelDrainTxt(p) {
   const A2 = tabOf(p.fromId);
-  if (A2 && regRule(A2, "levelDrain") && !p.gentle && !p.noSens && !resCheck(ST, ST.roll.lastS.total, "Level Drain")) {
-    ST.lvl.level = Math.max(1, ST.lvl.level - 1);
-    ST.cur.drained = (ST.cur.drained | 0) + 1;
-    const sp = specialPick(A2, ST, "Level Drain"); // Each Successful use: One Special Status Effect of their choosing
-    return " · Level Drain: −1 Level (restored after battle)" + (sp ? " · " + sp : "");
-  }
-  return "";
+  if (!(A2 && regRule(A2, "levelDrain") && !p.gentle && !p.noSens)) return "";
+  // A Max of Five Levels can be Drained per Character per Battle (a Heroine, Villain or Distinguished; no Resistance Roll past it)
+  if (ST.id.type !== "Enemy" && (ST.cur.drained | 0) >= 5)
+    return " · Level Drain: already Drained of Five Levels this battle";
+  if (resCheck(ST, ST.roll.lastS.total, "Level Drain")) return "";
+  const L = ST.lvl.level | 0;
+  ST.lvl.level = Math.max(1, L - 1);
+  ST.cur.drained = (ST.cur.drained | 0) + 1;
+  const sp = specialPick(A2, ST, "Level Drain"); // Each Successful use: One Special Status Effect of their choosing
+  return " · Level Drain: −1 Level (restored after battle)" + levelDrainGain(A2, L) + (sp ? " · " + sp : "");
 }
 function takeIncoming(id) {
   const L = ST.incoming || [];

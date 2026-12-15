@@ -1,10 +1,9 @@
-Full check: current v0.7.213.0 against HEAD (fdbb5d6)
-Goldens: 2439 / 2441 match; 2 differ: Item:P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)|H (use it: state), Item:P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)|E (use it: state)
+Full check: current v0.7.214.0 against HEAD (849e44d)
+Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 3 differences (477 entries)
-  ABIL Gremlin: differs
-  ABIL Virtual Illness: differs
-  SR Time Shift: differs
-Rules: 2649 / 2649 pass
+Tables: 2 differences (477 entries)
+  SR Sticky Fingers: differs
+  RX Talisman User: differs
+Rules: 2657 / 2657 pass
 Files: 71 / 71 pass
-FAILED in 251 s
+FAILED in 249 s

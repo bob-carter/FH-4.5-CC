@@ -1595,6 +1595,7 @@ function compute(st) {
     armorW = 0;
   for (const o of st.items) {
     if (o.dropped || o.stored || o.hordeGained || (o.eq && noW.has(o.slot))) continue;
+    if (o.eq && o.uh && regRule(st, "unseenCarry")) continue; // carried with Unseen Hand: its Weight doesn't affect them
     const e = BYKEY[o.key];
     if (!e) continue;
     weight +=

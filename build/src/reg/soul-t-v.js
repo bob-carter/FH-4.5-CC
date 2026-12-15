@@ -441,7 +441,10 @@ REG("Talisman User", {
         ST.cur.shatterTurn !== ST.cur.turn
       ) {
         ST.cur.shatterTurn = ST.cur.turn;
-        return { negate: 1, txt: "1 Minor Barrier Talisman (Shatter Resistant): blocked" };
+        return {
+          negate: 1,
+          txt: "1 Minor Barrier Talisman (Shatter Resistant): blocked" + talCounter(p, t, TAL_STR[0] * (B.dbl ? 2 : 1))
+        };
       }
       const str = n * TAL_STR[TAL_T.indexOf(t)] * (B.dbl ? 2 : 1);
       return str >= (p.total | 0)
@@ -457,7 +460,8 @@ REG("Talisman User", {
               str +
               " ≥ " +
               p.total +
-              ", blocked"
+              ", blocked" +
+              talCounter(p, t, str)
           }
         : {
             txt:
@@ -476,6 +480,24 @@ REG("Talisman User", {
   }
 });
 
+// Counter Barrier with Barrier Talismans: Successfully blocking an Offensive Roll sends a Mana Blast at the Opponent who Targeted them
+// if they are Near: its Spell Damage by the Talismans' Tier (Minor 20 … Magnificent 100), at the Body Part chosen on Mana Barrier
+// (cbPartOf); avoided with a Reactionary Roll against the Barrier Talismans' Strength
+const TAL_CB = [20, 40, 60, 80, 100];
+function talCounter(p, tier, str) {
+  const A = tabOf(p.fromId);
+  if (!A || A === ST || !wallSpec(ST, "Counter Barrier") || !OFFR.includes(p.type) || rangeBetween(ST, A) !== "Near")
+    return "";
+  const d = TAL_CB[TAL_T.indexOf(tier)] || 20;
+  pushIncoming(A, ST, {
+    type: "SPELL",
+    label: "Counter Barrier (Mana Blast, " + tier + " Talismans)",
+    total: str,
+    dmg: d,
+    part: cbPartOf(ST, A)
+  });
+  return " · Counter Barrier: a " + d + " Mana Blast at " + tabName(A) + " (avoid: " + str + ")";
+}
 // Tarnished Heart: Malignus, Enthrallment and Curse Traits allowed, each use +1 AP and a Non-Erotic Sensitivity Roll
 const tarnishedUse = st => {
   const ts = curTraitSpell();

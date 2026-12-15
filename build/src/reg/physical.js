@@ -2862,6 +2862,9 @@ REG("Stealth", {
     }
   }
 });
+// Sticky Fingers can steal Equipped Items with Dedicated Warrior (~Deception~), or with Unseen Hand: "Sticky Fingers will allow the
+// Character to take Any Item from an Opponent as long as said Item isn't Hidden" (Hidden Stash's hidden Items stay safe)
+const sfEquipped = A => regRule(A, "dwUpgrades") || hasName(A, "Unseen Hand");
 REG("Sticky Fingers", {
   special: {
     roll: "GRA",
@@ -2871,8 +2874,8 @@ REG("Sticky Fingers", {
       const L = t
         ? t.items.filter(
             o =>
-              // Dedicated Warrior (~Deception~): Can steal Equipped Items
-              (!o.eq || regRule(ST, "dwUpgrades")) &&
+              // Dedicated Warrior (~Deception~) or Unseen Hand: Can steal Equipped Items
+              (!o.eq || sfEquipped(ST)) &&
               !o.dropped &&
               BYKEY[o.key] &&
               !o.hidden &&
@@ -2896,7 +2899,7 @@ REG("Sticky Fingers", {
     info: () => ({ item: ST.roll.srItem }),
     land: p => {
       const A = tabOf(p.fromId);
-      const i = ST.items.findIndex(o => o.id === p.item && (!o.eq || regRule(A, "dwUpgrades")) && !takeBlock(ST, o));
+      const i = ST.items.findIndex(o => o.id === p.item && (!o.eq || (A && sfEquipped(A))) && !takeBlock(ST, o));
       if (!A || i < 0) return "nothing stolen";
       const o = ST.items.splice(i, 1)[0];
       o.eq = true;
@@ -2908,8 +2911,10 @@ REG("Sticky Fingers", {
 // Sticky Goop: the ability spends HP (a Minimum of 1) to create a Sticky Rope, Clingy Glob or Gooey Trap: a Something of Note
 // (o.goop = {k, by, made: the turn}) whose OD is the HP spent, Automatically Equipped. Each is used with a Grapple Roll (goopUse):
 // the Rope and the Glob reach Far and Distant Opponents on the Same Turn they were created (Near after that); the Trap is Dropped at
-// the user's Position. Those who possess Sticky Goop are Immune to all its Effects (goopImmune). Left as rule text: aiming the Rope
-// or the Glob at Items, the stickiness of a goop Item someone else Equips
+// the user's Position. Those who possess Sticky Goop are Immune to all its Effects (goopImmune). The Rope or the Glob can be aimed at
+// an Item of the Target's instead (o.toItem): it sticks to it, gooping it (x.gooped; the Glob's Weight goes with it). A gooped Item,
+// or a Sticky Goop Item of someone else's, Equipped can't be Unequipped unless Destroyed or with an Escape Roll of 50+, Once per Turn
+// against One Item (goopStuckWhy, actions.js). Left as rule text: pulling an Item with the Rope
 const GOOP = { rope: "Sticky Rope", glob: "Clingy Glob", trap: "Gooey Trap" };
 const GOOP_LIMB = /Arm|Leg|Tail|Tentacle|Wing|Snake Body/;
 const goopImmune = t => !!t && hasName(t, "Sticky Goop");
@@ -2943,7 +2948,17 @@ function goopUI(st, o, i) {
     to,
     'style="width:auto"'
   )}</label>`;
-  if (G.k === "glob") {
+  {
+    const I = goopItems(t);
+    if (I.length)
+      h += `<label class="inline">aim at ${sel(
+        `items.${i}.toItem`,
+        [["", G.k === "glob" ? "a Limb" : "them"]].concat(I.map(x => [x.id, itemName(x)])),
+        I.some(x => x.id === o.toItem) ? o.toItem : "",
+        'style="width:auto"'
+      )}</label>`;
+  }
+  if (G.k === "glob" && !(o.toItem && goopItems(t).some(x => x.id === o.toItem))) {
     const P = computeFor(t)
       .parts.filter(p => GOOP_LIMB.test(p.n) && !t.bound[p.n])
       .map(p => p.n);
@@ -2957,6 +2972,23 @@ function goopUI(st, o, i) {
       : `<span class="tiny muted">no free Limb</span>`;
   }
   return h;
+}
+// the Items of t a Rope or a Glob can goop: on their person, not Hidden or stored, not gooped yet, not a Sticky Goop Item
+const goopItems = t => (t.items || []).filter(x => BYKEY[x.key] && !x.hidden && !x.stored && !x.gooped && !x.goop);
+// why st can't Unequip o now: a gooped Item, or a Sticky Goop Item that isn't theirs, sticks unless Destroyed; an Escape Roll of 50+
+// (Once per Turn, One Item) frees it. "" when it comes off
+function goopStuckWhy(st, o) {
+  const theirs = o.goop && o.goop.by && o.goop.by !== TAB_ID(st);
+  if (!(o.gooped || theirs) || o.broken || goopImmune(st)) return "";
+  if (inBattle() && st.cur.goopEsc === st.cur.turn)
+    return itemName(o) + " is stuck (Sticky Goop): Escape can be Rolled Once per Turn";
+  st.cur.goopEsc = st.cur.turn;
+  const r = rollTotal(st, "ESC").total;
+  if (r >= 50) {
+    log("Sticky Goop", "Escape " + r + " vs 50: " + itemName(o) + " Unequipped");
+    return "";
+  }
+  return "Escape " + r + " vs 50: " + itemName(o) + " stays stuck (Sticky Goop: Destroy it or Escape 50+)";
 }
 // the AP: a Grapple 1; pulling with the Rope Distant to Far 1, Far to Near 2
 function goopCost(o) {
@@ -2987,7 +3019,8 @@ function goopUse(st, o) {
     return false;
   }
   let part = "Main Body";
-  if (G.k === "glob") {
+  const toItem = o.toItem && goopItems(t).some(x => x.id === o.toItem) ? o.toItem : "";
+  if (G.k === "glob" && !toItem) {
     part = o.limb && computeFor(t).parts.some(p => p.n === o.limb) ? o.limb : "";
     if (!part || t.bound[part]) {
       note("Pick a free Limb.");
@@ -3003,7 +3036,7 @@ function goopUse(st, o) {
     bstr: r.total,
     part,
     landBy: "Sticky Goop",
-    goop: { k: G.k, id: o.id }
+    goop: { k: G.k, id: o.id, item: toItem }
   });
   if (G.k === "glob") {
     G.thrown = 1;
@@ -3126,6 +3159,28 @@ REG("Sticky Goop", {
       if (G.k === "glob") A.items.splice(A.items.indexOf(o), 1);
       else delete o.goop.out;
       return tabName(ST) + " possesses Sticky Goop: Immune to all its Effects";
+    }
+    // aimed at an Item: it sticks to it (the Item is gooped: sticky for whoever Equips it); the Glob goes with it (its Weight)
+    if (G.item) {
+      const x = ST.items.find(y => y.id === G.item);
+      if (!x) return "the Item is no longer there";
+      x.gooped = { k: G.k, by: TAB_ID(A) };
+      if (G.k === "glob") {
+        A.items.splice(A.items.indexOf(o), 1);
+        o.eq = false;
+        o.goop = { k: "glob", by: TAB_ID(A), onItem: x.id };
+        ST.items.push(o);
+      } else {
+        o.goop.onItem = x.id;
+        delete o.goop.out;
+      }
+      return (
+        GOOP[G.k] +
+        " stuck to " +
+        itemName(x) +
+        ": gooped (whoever Equips it can't Unequip it unless it is Destroyed or with an Escape Roll of 50+)" +
+        (G.k === "glob" ? "; the Glob's Weight added" : "")
+      );
     }
     if (G.k === "rope") {
       o.goop.on = TAB_ID(ST);

@@ -43057,5 +43057,88 @@
   {
    "a": "The Spell version costs 1 AP and the Spell Tier's Mana instead of the AP spent on the Virus."
   }
+ ],
+ "v214.ldMax": [
+  {
+   "b": "Magic",
+   "q": "A Max of Five Levels can be Drained per Character per Battle."
+  }
+ ],
+ "v214.ldEp": [
+  {
+   "b": "Magic",
+   "q": "They gain EP equivalent to the Max EP needed to reach the Level they stole from their Opponent. If they have enough to Level Up, they can do so immediately. Multiple consecutive Level Ups are possible."
+  },
+  {
+   "b": "Base",
+   "q": "Starting at Level 1, a Character will gain a Level Up upon earning 100 EP. Every Level afterwards will increase the Amount of EP required to Level Up by +20."
+  },
+  {
+   "a": "The EP to reach Level L is what Level L − 1 needs to Level Up: 100 + 20 × (L − 2). An Enemy Drainer gains no EP (its stolen Stat Bonuses and Traits stay rule text)."
+  }
+ ],
+ "v214.goopItem": [
+  {
+   "b": "Physical",
+   "q": "They can even be stuck onto other Items, giving the now gooped Items their sticky properties."
+  },
+  {
+   "b": "Physical",
+   "q": "Allows Character to Target Far or Distant both Characters and Items if used on the Same Turn it was created."
+  },
+  {
+   "b": "Physical",
+   "q": "A ball of adhesive that can be launched at Near, Far, and Distant Opponents to restrain Limbs or Items to goop them if used on the Same Turn it was created. Each Glob will add its Weight onto the Character or Item it is stuck to."
+  }
+ ],
+ "v214.goopStuck": [
+  {
+   "b": "Physical",
+   "q": "Because of how clingy they are, they will stick to anybody who attempts to Equip them, preventing them from being Unequipped unless they either Destroy them or make an Escape Roll Equal or Greater than 50. Escape can be Rolled Once per Turn against One Item."
+  },
+  {
+   "a": "Trying to Unequip a stuck Item makes the Escape Roll (Once per Turn, in Battle); 50+ and it comes off."
+  }
+ ],
+ "v214.goopTheirs": [
+  {
+   "b": "Physical",
+   "q": "they will stick to anybody who attempts to Equip them"
+  },
+  {
+   "a": "Its maker isn't stuck by their own Sticky Goop Items (those who possess Sticky Goop are Immune to all its Effects)."
+  }
+ ],
+ "v214.talCounter": [
+  {
+   "b": "Soul",
+   "q": "Successfully blocking Any Offensive Roll will send a Mana Blast at the Opponent who Targeted them if they are Near. The Character can choose which Body Part is Targeted and the Amount of Damage is Determined by the Talismans that were used."
+  },
+  {
+   "b": "Soul",
+   "q": "| Spell Damage … Minor | 20 … Moderate | 40 … Major | 60 … Monumental | 80 … Magnificent | 100"
+  },
+  {
+   "b": "Soul",
+   "q": "The Mana Blast can be avoided with a Reactionary Roll against the Strength of the Barrier Talismans or defended against."
+  },
+  {
+   "a": "The Spell Damage is the Talismans' Tier value once, however many were used (two Major: 60); the Reactionary Roll needs their combined Strength."
+  }
+ ],
+ "v214.uhFingers": [
+  {
+   "b": "Magic",
+   "q": "Sticky Fingers will allow the Character to take Any Item from an Opponent as long as said Item isn’t Hidden."
+  }
+ ],
+ "v214.uhCarry": [
+  {
+   "b": "Magic",
+   "q": "Items can be manipulated and carried with Unseen Hand for Zero Mana Cost. The Weight of Items carried in this matter will not affect the Character. They still, however, need to be Equipped to a Body Part and are subjected to the same rules as an Item that is physically Held."
+  },
+  {
+   "a": "Carrying with Unseen Hand is chosen per held Item (a checkbox)."
+  }
  ]
 }

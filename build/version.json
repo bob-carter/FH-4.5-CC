@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.213.0",
+  "version": "0.7.214.0",
   "changelog": [
+    {
+      "v": "0.7.214.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Level Drain: a Max of Five Levels per character per battle; a Heroine, Villain or Distinguished Drainer gains the EP needed to reach the Level they stole.",
+        "Sticky Goop: the Rope or the Glob can be aimed at an Item, gooping it; a gooped Item, or someone else's Sticky Goop Item, can't be Unequipped unless Destroyed or with an Escape Roll of 50+ (Once per Turn).",
+        "Talisman User: Barrier Talismans with Counter Barrier send a Mana Blast at a Near attacker they block (Minor 20 … Magnificent 100).",
+        "Unseen Hand: Sticky Fingers takes Equipped Items too; a held Item can be carried with Unseen Hand (no Weight)."
+      ]
+    },
     {
       "v": "0.7.213.0",
       "date": "2026-12-15",

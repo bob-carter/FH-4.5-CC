@@ -1517,6 +1517,9 @@ REG("Unseen Danger", {
 REG("Unseen Hand", {
   magicPierce: "attack",
   order: 20,
+  // Item Manipulation: an Item still Equipped to a limb can be carried with Unseen Hand (o.uh, a checkbox on the held item): for Zero
+  // Mana, and its Weight will not affect the Character (engine.js weight)
+  rules: { unseenCarry: 1 },
   // Item Manipulation with Motionless Casting: any number of items, not on a limb, weightless; dropped by a successful Attack or Grapple on the Head
   heldSlots(st) {
     return hasName(st, "Motionless Casting") ? [{ slot: "Unseen Hand", multi: 1, dropOn: "Head", noWeight: 1 }] : [];

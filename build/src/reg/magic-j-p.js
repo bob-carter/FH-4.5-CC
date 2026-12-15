@@ -67,6 +67,14 @@ REG("Leave Luck To The Heavens", {
 REG("Level Drain", {
   rules: { levelDrain: 1 }
 });
+// Level Drain: a Heroine, Villain or Distinguished Drainer gains the EP needed to reach the Level they stole (Level L: the EP to go
+// from L − 1 to L, 100 + 20 × (L − 2)); they can Level Up at once (the Level Up button)
+function levelDrainGain(A, L) {
+  if (!A || A.id.type === "Enemy" || L < 2) return "";
+  const ep = 100 + 20 * (L - 2);
+  A.lvl.ep = (A.lvl.ep | 0) + ep;
+  return " · " + tabName(A) + " +" + ep + " EP (the Level " + L + " stolen)";
+}
 REG("Levitation", {
   // Floating while it lasts (the means: flags.floating; an Airborne character under Flight stays up and can switch for 0 AP); 1 AP to
   // become Grounded, Cancelling it. Ended by someone else while Floating: Freefall (ruling 2026-12-08)

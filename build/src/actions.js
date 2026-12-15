@@ -236,6 +236,7 @@ function afterBind(path, val) {
       w =
         (o && isBadge(o) ? "A Challenge Badge can't be Removed once Equipped" : "") ||
         (o && o.pod && !o.podAway ? "Piece of Divine can't be Unequipped while manifested" : "") ||
+        (o && typeof goopStuckWhy === "function" && goopStuckWhy(ST, o)) || // Sticky Goop: stuck unless Escape 50+
         (o && insEquipBlock(ST, o, false));
     if (w) {
       o.eq = true;

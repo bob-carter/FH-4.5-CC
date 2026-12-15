@@ -1362,6 +1362,11 @@
    "lifetime": "saved",
    "note": "Ritual Channeling: each stored Special Attack's sacrifice (HP: Physical, MM: Spell), oldest first",
    "cleared": []
+  },
+  "goopEsc": {
+   "lifetime": "saved",
+   "note": "Sticky Goop: the turn they last Rolled Escape to Unequip a gooped Item (Once per Turn)",
+   "cleared": []
   }
  }
 }
