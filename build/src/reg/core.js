@@ -1026,6 +1026,10 @@ function immuneTo(st, n) {
     const l = typeof elevImmune === "function" ? elevImmune(st, n, b) : "";
     if (l) return l;
   }
+  {
+    const pc = typeof possessImmune === "function" ? possessImmune(st, n) : ""; // a claimed Ally (Possessive)
+    if (pc) return pc;
+  }
   for (const [, , R] of regOwned(st))
     if (Array.isArray(R.immune) && (R.immune.includes(n) || R.immune.includes(b))) return R.name;
   // worn Pacification Equipment (Blindfold): wornImmune lists

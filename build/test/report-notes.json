@@ -1441,11 +1441,6 @@
    "Comfy (free casts), Classy / Plain (CD restore) and Cool (SP from rolls) are still text."
   ],
   [
-   "Possessive",
-   "Near ally rolls Resistance against Curse Rolls; −5 Resistance per failure.",
-   "The claimed-ally protection (Enthrallment, Command, Task, the listed equipment) and protecting against Curse effects / equipment."
-  ],
-  [
    "Otherworldly Entity",
    "Summon / dismiss, d200, infinite HP and Mana, True Damage, turn limit, the summoner's penalties.",
    "Its Traits (TP ÷ 2) are picked by hand on its tab; \"any Spell Tier\" isn't enforced."
@@ -1724,11 +1719,6 @@
    "Projection",
    "High-Pitched Shriek, Ventriloquist, Draconic Spirit: Debilitating Roar, Hypnotic Suggestion, Hypnagogic Tone, Help Me, Command, Task and Triggered reaching Far and Distant Characters.",
    "Ronove: Dictate (the Seal of Ars Goetia's Ronove isn't built)."
-  ],
-  [
-   "Chaste Blessings",
-   "Blessing Strength by its level; −10 per failed Resistance Roll, restored by a Short or Long Rest.",
-   "A Blessing not placed on a Body Part with a Lewd Curse; Corrupt Transformation into a Lewd Curse."
   ],
   [
    "Prehensile Tail",

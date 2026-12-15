@@ -118,6 +118,8 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Come Get Some with Codependency (v0.7.208.0) | "Come Get Some | Affects Character if Ally is Targeted." | Who counts? | A Codependent character is taunted with the Group when one of their Allies is in the Group Targeted, wherever they stand. |
 | Spiral Pupils: Task (v0.7.208.0) | "Task | HP, Mana, and SP cannot be Recovered by Any Means until the Task is Completed or Canceled." | When does it apply, and how does the Task end? | When the one giving the Task has Spiral Pupils on with eye contact; a button on the Task row marks it Completed or Canceled. |
 | Spiral Pupils: Triggered (v0.7.208.0) | "Triggered | Every Successful Activation will lower Resistance by -1." | What is a Successful Activation? | A Phrase that takes effect while someone with Spiral Pupils on has eye contact with them. |
+| Chaste Blessings: Corrupt Transformation (v0.7.209.0) | "Any attempt to apply a Curse upon a Body Part where a Chaste Blessing dwells has the potential to Transform it into a Lewd Curse." | Which Curse does it become when the Curse rolled isn't its Counterpart? | The Blessing becomes its own Curse Counterpart ("it will Transform into its Curse Counterpart"), not the Curse rolled. |
+| Possessive: claiming an Ally (v0.7.209.0) | "This protection can be strengthened by fully taking their Ally for themselves." | How is the deed marked, and does the immunity need the claimed Ally Near? | An action on the Possessive character marks (or releases) the Ally; the immunity holds while they are Near ("Near Allies"). |
 
 ## Settled (user rulings)
 

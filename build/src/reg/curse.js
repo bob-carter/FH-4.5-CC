@@ -384,6 +384,7 @@ REG("Command", {
   turnStart(st, o, notes) {
     const S = bcS(o);
     if (!S.cmd) return;
+    if (possessImmune(st, "Command")) return notes.push("Command: no effect (" + possessImmune(st, "Command") + ")");
     const by = tabOf(S.cmd.by);
     if (!by || defeatedNow(by)) {
       delete S.cmd;
@@ -1342,7 +1343,8 @@ REG("Task", {
     }
   },
   restBlock(st, o) {
-    if (bcS(o).task) return "Task: an Assigned Objective is unfinished, so Resting gives no benefits";
+    if (bcS(o).task && !possessImmune(st, "Task"))
+      return "Task: an Assigned Objective is unfinished, so Resting gives no benefits";
   },
   mods(st, o) {
     if ((o.s || {}).task && hasName(st, "Codependency")) return [["RES", -10, "Task (Codependency)"]];

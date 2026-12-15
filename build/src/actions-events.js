@@ -909,6 +909,9 @@ const ACT = {
     const P = ST.ui.pick_bc;
     const e = BYKEY[P.sel];
     if (!e) return;
+    // Blessing Placement: A Chaste Blessing cannot be placed on a Body Part that has a Lewd Curse
+    if (e.b === "Blessing" && ST.bc.some(o => o.loc === P.loc && BYKEY[o.key] && BYKEY[o.key].b === "Curse"))
+      return note("A Chaste Blessing cannot be placed on a Body Part that has a Lewd Curse (" + P.loc + ").");
     if (
       ST.bc.some(o => o.loc === P.loc && BYKEY[o.key] && BYKEY[o.key].b !== e.b) &&
       !(await ask(

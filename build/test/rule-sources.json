@@ -42615,5 +42615,67 @@
    "b": "Magic",
    "q": "allowing them to use the following to effect Far and Distant Characters: … - Draconic Spirit: Debilitating Roar"
   }
+ ],
+ "v209.chasteLoc": [
+  {
+   "b": "Curses",
+   "q": "Chaste Blessings cannot be Removed once bestowed. They can, however, be Corrupted into their Lewd Counterpart. This can be accomplished by overwhelming the Chaste Blessing with a pinpointed concentrated manifestation of Miasma directed at the Tattoo on their Body."
+  },
+  {
+   "b": "Curses",
+   "q": "Any attempt to apply a Curse upon a Body Part where a Chaste Blessing dwells has the potential to Transform it into a Lewd Curse."
+  },
+  {
+   "b": "Curses",
+   "q": "If the Chaste Blessing is overcome by a Curse, it will Transform into its Curse Counterpart. The Curse Strength will be Equivalent to the Chaste Blessing at its Original Strength."
+  },
+  {
+   "a": "A Curse Roll aimed at the Body Part a Blessing dwells on (its Tattoo) meets that Blessing even when the Curse rolled isn't its Counterpart; overcome, the Blessing becomes its own Counterpart, not the Curse rolled."
+  }
+ ],
+ "v209.chasteHold": [
+  {
+   "b": "Curses",
+   "q": "Thankfully, Chaste Blessings have a natural resilience to being twisted by Miasma. Even if the Character Fails their Resistance Roll, the Lewd Curse will Fail to take hold as long as the Strength of the Chaste Blessing is Greater than the Curse."
+  }
+ ],
+ "v209.chastePlace": [
+  {
+   "b": "Curses",
+   "q": "Chaste Blessings manifest as benignant Tattoos on the Body of the Character. Their placement is Determined by the Character bestowing the Blessing. A Chaste Blessing cannot be placed on a Body Part that has a Lewd Curse."
+  }
+ ],
+ "v209.possFx": [
+  {
+   "b": "Body",
+   "q": "Anytime a Near Ally has to make a Resistance Roll against a Curse Roll or the Effects of a Curse, the Character can instead use their own Resistance Roll to protect them."
+  },
+  {
+   "b": "Body",
+   "q": "Failing will still allow their Ally to make a Resistance Roll of their own, but will weaken their own mind, giving them -5 Resistance. This Penalty is Cumulative and lasts until the End of Battle."
+  }
+ ],
+ "v209.possPE": [
+  {
+   "b": "Body",
+   "q": "This also includes protection from Certain Pacification Equipment such as: - Trance Goggles - Brainwashing Headphones - Obedience Collar"
+  }
+ ],
+ "v209.possClaim": [
+  {
+   "b": "Body",
+   "q": "This protection can be strengthened by fully taking their Ally for themselves. This can be done through consensual sex with their Ally."
+  },
+  {
+   "b": "Body",
+   "q": "Such ways include: - Challenging an Ally to a fight and Defeating them. - Use of Heroine Fallen or Heroic Brainwashing. - Transforming them into a Tool."
+  },
+  {
+   "b": "Body",
+   "q": "Once the deed is done, Opponents will no longer be able affect Near Allies with the following: - All Enthrallment Traits - Command - Task - Trance Goggles - Brainwashing Headphones - Obedience Collar"
+  },
+  {
+   "a": "Claiming is marked by hand (an action on the Possessive character, again to release); the protection needs the claimed Ally Near."
+  }
  ]
 }

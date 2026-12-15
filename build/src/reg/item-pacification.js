@@ -132,6 +132,10 @@ REG("Brainwashing Headphones", {
   // on a character with the Triggered Curse the steps are permanent (kept on the Curse, not the piece); Spiral Pupils on the placer: doubled
   applied: {
     turnStart(w, r, by, notes) {
+      if (possessImmune(w, "Brainwashing Headphones")) return;
+      const pg = possessRes(w, peStr(r));
+      if (pg) notes.push("Brainwashing Headphones: " + pg.txt);
+      if (pg && pg.ok) return;
       const t = rollTotal(w, "RES");
       if (t.total >= peStr(r)) {
         notes.push("Brainwashing Headphones: resisted (Resistance " + t.total + ")");
@@ -172,6 +176,9 @@ REG("Trance Goggles", {
   applied: {
     actGate(w, r, by, key) {
       if (w !== ST || !key) return;
+      if (possessImmune(w, "Trance Goggles")) return;
+      const pg = possessRes(w, 50);
+      if (pg && pg.ok) return;
       const t = rollTotal(w, "RES");
       if (t.total < 50) return "Trance Goggles: Resistance " + t.total + " < 50, the AP is wasted";
     }

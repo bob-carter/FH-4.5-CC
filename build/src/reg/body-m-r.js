@@ -464,7 +464,92 @@ REG("Please Be Gentle", {
   }
 });
 // Possessive: a Near ally rolls Resistance in their place against Curse Rolls
+// Possessive: the Near Ally who protects st (not st themselves)
+const possessorOf = st =>
+  TABS.find(
+    x => x !== st && isAlly(x, st) && rangeBetween(st, x) === "Near" && hasName(x, "Possessive") && !defeatedNow(x)
+  );
+// a failed protection: −5 Resistance, Cumulative until the End of Battle
+function possessStrain(t) {
+  const o = fxNamed(t, "Possessive strain");
+  if (o) o.mods.RES = (o.mods.RES | 0) - 5;
+  else
+    addEffect(t, {
+      name: "Possessive strain",
+      src: "Possessive",
+      mods: { RES: -5 },
+      flags: { battleOnly: 1 },
+      note: "Cumulative −5 Resistance until the battle ends"
+    });
+}
+// a Resistance Roll st has to make against the Effects of a Curse or Pacification Equipment: the protector rolls instead
+function possessRes(st, need) {
+  const t = st && possessorOf(st);
+  if (!t) return null;
+  const r = rollTotal(t, "RES");
+  if (r.total >= need)
+    return {
+      ok: true,
+      total: r.total,
+      txt: "Possessive: " + tabName(t) + "'s Resistance " + r.total + " ≥ " + need + ": protected"
+    };
+  possessStrain(t);
+  return {
+    ok: false,
+    txt: "Possessive: " + tabName(t) + "'s Resistance " + r.total + " < " + need + " (−5 Resistance for them)"
+  };
+}
+// a claimed Ally (fully taken for themselves): Near, Opponents can't affect them with Enthrallment Traits, Command, Task, Trance
+// Goggles, Brainwashing Headphones or an Obedience Collar. An Ally acting on them (ST) isn't stopped
+const POSSESS_GUARD = ["Command", "Task", "Trance Goggles", "Brainwashing Headphones", "Obedience Collar"];
+function possessImmune(st, n) {
+  if (!st || !n) return "";
+  const b = String(n)
+    .replace(/\s*\(.*\)$/, "")
+    .trim();
+  const en = E.find(x => x.n === b && x.b === "Magic");
+  if (!POSSESS_GUARD.includes(b) && !(en && en.g === "Enthrallment")) return "";
+  if (typeof ST !== "undefined" && ST && ST !== st && isAlly(ST, st)) return "";
+  const t = TABS.find(
+    x =>
+      x !== st &&
+      isAlly(x, st) &&
+      rangeBetween(st, x) === "Near" &&
+      ((recOf(x, "Possessive") || {}).s || {}).claimed &&
+      recOf(x, "Possessive").s.claimed.includes(TAB_ID(st))
+  );
+  return t ? "Possessive: claimed by " + tabName(t) : "";
+}
 REG("Possessive", {
+  // claiming an Ally (consensual sex, Defeating them in a challenge, Heroine Fallen / Heroic Brainwashing, making them a Tool):
+  // marked by hand; marking again releases them
+  ability: {
+    name: "Possessive: claim an Ally",
+    ui: () =>
+      sel(
+        "",
+        TABS.filter(t => t !== ST && isAlly(t, ST)).map(t => [TAB_ID(t), tabName(t)]),
+        "",
+        'class="abil-in" data-in="t" style="width:auto" aria-label="Ally"'
+      ),
+    use: i => {
+      const o = recOf(ST, "Possessive"),
+        t = i && tabOf(i.t);
+      if (!o || !t) return false;
+      const s = o.s || (o.s = {}),
+        L = s.claimed || (s.claimed = []),
+        j = L.indexOf(TAB_ID(t));
+      if (j >= 0) {
+        L.splice(j, 1);
+        return tabName(t) + " is no longer claimed";
+      }
+      L.push(TAB_ID(t));
+      return (
+        tabName(t) +
+        " is claimed: Near them, Opponents can't affect them with Enthrallment Traits, Command, Task, Trance Goggles, Brainwashing Headphones or an Obedience Collar"
+      );
+    }
+  },
   reaction: {
     has: () => TABS.some(t => t !== ST && isAlly(t, ST) && rangeBetween(ST, t) === "Near" && hasName(t, "Possessive")),
     when: p => p.type === "CUR",
@@ -474,16 +559,7 @@ REG("Possessive", {
       const r = rollTotal(t, "RES");
       if (r.total >= p.total)
         return { negate: 1, txt: tabName(t) + "'s Resistance " + r.total + " ≥ " + p.total + ": protected" };
-      const o = fxNamed(t, "Possessive strain");
-      if (o) o.mods.RES = (o.mods.RES | 0) - 5;
-      else
-        addEffect(t, {
-          name: "Possessive strain",
-          src: "Possessive",
-          mods: { RES: -5 },
-          flags: { battleOnly: 1 },
-          note: "Cumulative −5 Resistance until the battle ends"
-        });
+      possessStrain(t);
       return {
         txt:
           tabName(t) +

@@ -1,10 +1,10 @@
-Full check: current v0.7.208.0 against HEAD (e30fe54)
+Full check: current v0.7.209.0 against HEAD (59050e9)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
 Tables: 3 differences (476 entries)
-  SR Help Me: differs
-  FX_DEFS Heart Knight: differs
-  CURSE Task: differs
-Rules: 2609 / 2609 pass
+  ABIL : key order differs
+  ABIL Possessive: added
+  RX Possessive: differs
+Rules: 2615 / 2615 pass
 Files: 71 / 71 pass
 FAILED in 256 s

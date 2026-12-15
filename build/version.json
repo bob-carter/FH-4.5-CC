@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.208.0",
+  "version": "0.7.209.0",
   "changelog": [
+    {
+      "v": "0.7.209.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Chaste Blessings: a Curse Roll aimed at the Body Part a Blessing dwells on can Corrupt that Blessing into its own Curse Counterpart (at its Original Strength); a Blessing can no longer be placed on a Body Part with a Lewd Curse",
+        "Possessive: the Near Ally also protects against the Effects of Curses and against Trance Goggles and Brainwashing Headphones; a claimed Ally (an action on the Possessive character) is immune Near them to Opponents' Enthrallment Traits, Command, Task, Trance Goggles, Brainwashing Headphones and Obedience Collar"
+      ]
+    },
     {
       "v": "0.7.208.0",
       "date": "2026-12-15",

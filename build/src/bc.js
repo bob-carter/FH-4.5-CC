@@ -61,6 +61,9 @@ function resTotal(st, mod) {
 function curseResist(st, o, mod) {
   const v = regFirst("resistCurse", st, o);
   if (v) return v;
+  // Possessive: a Near Ally with it rolls first; failing, they still roll their own
+  const pg = typeof possessRes === "function" ? possessRes(st, o.str | 0) : null;
+  if (pg && pg.ok) return { ok: true, total: pg.total, txt: pg.txt };
   const sC = computeFor(st);
   const z = sC.g("RES", "CUR");
   const r = rnd(sC.dice.RES || 100);
@@ -73,7 +76,14 @@ function curseResist(st, o, mod) {
   return {
     ok,
     total: tot,
-    txt: "Resistance " + tot + " vs " + o.str + (mod ? " (" + sgn(mod) + ")" : "") + (ok ? ": resisted" : ": failed")
+    txt:
+      (pg ? pg.txt + " · " : "") +
+      "Resistance " +
+      tot +
+      " vs " +
+      o.str +
+      (mod ? " (" + sgn(mod) + ")" : "") +
+      (ok ? ": resisted" : ": failed")
   };
 }
 // trigger a Curse (mode "on" or "forced"); returns a log line
@@ -98,6 +108,12 @@ function curseAct(st, n, ctx, mode) {
     if (ig) {
       bcLog(st, "Curse: " + n, ig);
       return ig;
+    }
+    // Possessive: a claimed Near Ally can't be affected by an Opponent's Command or Task
+    const pc = by0 && !isAlly(by0, st) && typeof possessImmune === "function" ? possessImmune(st, n) : "";
+    if (pc) {
+      bcLog(st, "Curse: " + n, n + ": no effect (" + pc + ")");
+      return n + ": no effect (" + pc + ")";
     }
   }
   if (mode === "on" && D.can && !D.can(st, o, ctx)) return "";
@@ -352,8 +368,18 @@ function curseLanded(p) {
   // Friend Shaped (curseStrX): a Curse Inflicted by Malignus at half Strength (Rounded Down)
   let str = fl(pStr * (typeof curseStrX === "function" ? curseStrX(ST, p) : 1));
   const loc = partLoc(p.part);
-  const bn = blessingOf(e.n),
-    cp = bn ? ST.bc.find(o => BYKEY[o.key] && BYKEY[o.key].n === bn) : null;
+  const bn = blessingOf(e.n);
+  let cp = bn ? ST.bc.find(o => BYKEY[o.key] && BYKEY[o.key].n === bn) : null;
+  // Corrupt Transformation: a Curse applied upon a Body Part where a Chaste Blessing dwells can Transform that Blessing into its
+  // Curse Counterpart (the Curse becomes that Counterpart)
+  if (!cp) {
+    const at = ST.bc.find(o => BYKEY[o.key] && BYKEY[o.key].b === "Blessing" && !o.fromItem && o.loc === loc);
+    const ce = at && E.find(x => x.b === "Curse" && x.n === BYKEY[at.key].counter);
+    if (ce) {
+      cp = at;
+      e = ce;
+    }
+  }
   // a Blessing in the way: −10 Strength (it can't drop below 0); it holds while its Strength is still greater than the
   // Curse's, otherwise it turns into the Curse at the Blessing's original Strength
   let cStr = 0;
