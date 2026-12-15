@@ -827,8 +827,9 @@ REG("Disorientation", {
     }
   }
 });
+// Divine Healer (divineHealer): Heal Extra +20 %, Slow Heal Extra +5 %, Revive: Gain Half of Max HP (reg/magic-r-y.js)
 REG("Divine Healer", {
-  rules: { fullRevive: 1, aggressiveCareSafe: 1 }, // aggressiveCareSafe: Aggressive Care's Bottom Percent won't Damage Allies (encounter.js)
+  rules: { fullRevive: 1, aggressiveCareSafe: 1, divineHealer: 1 }, // aggressiveCareSafe: Aggressive Care's Bottom Percent won't Damage Allies (encounter.js)
   boostRules: { vitaTierDown: 1 }
 });
 REG("Don’t Feel A Thing", {

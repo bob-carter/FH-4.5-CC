@@ -7,8 +7,9 @@ REG("Sharpshooter", {
 // Disruption is an Attack Roll at a whole Group (themselves included); Distraction costs 1 AP, Near.
 // A laid Trap keeps its OD (Caltrops 4, Ball Bearings 10, Noise Maker 1, Explosive Powder 1): once sprung it can be Targeted with AOE and
 // Omni Actions (shinTrapsHit, from encounter.js sendIncoming): the damage comes off its OD, and at 0 it is gone.
-// Left as rule text: Caltrops' Toxin below 50, restarting after a Pulse Grenade, the Sonic Grenade
-// against Incendium Spells, Smoke Bomb's block on Neutral Spells / Physical Traits, changing Position while Threatened
+// A Distraction lets them freely Change Position while Threatened or Surrounded (flags.freeMove for the Turn); while Smoke Bomb is on
+// them, Characters can't be Targeted by Neutral Action Spells or Physical Traits (smokeBlock); the Sonic Grenade Negates an Incendium
+// Spell for 1 AP, no Roll (a reaction, using one up). Left as rule text: Caltrops' Toxin below 50, restarting after a Pulse Grenade
 const SHIN = {
   "Caltrops": { k: "trap", ev: 70, od: 4 },
   "Ball Bearings": { k: "trap", ev: 30, od: 10 },
@@ -100,8 +101,34 @@ function shinLegs(st, f) {
     .filter(Boolean)
     .join(", ");
 }
+// Smoke Bomb on t: the Physical Trait or Neutral Action Spell named n can't Target them (the reason, or "")
+function smokeBlock(t, n) {
+  if (!n || !fxFlag(t, "smoke")) return "";
+  const e = E.find(x => x.n === n && x.b !== "Item");
+  return e && (e.b === "Physical" || (e.b === "Magic" && /Neutral Action/.test(e.meta || ""))) ? "Smoke Bomb" : "";
+}
+// a Sonic Grenade in the Loadout with a use left, and an Arm to throw it
+const shinCan = (st, n) => {
+  const o = recOf(st, "Shinobi No Jutsu");
+  return !!o && (o.load || []).includes(n) && ((o.used || {})[n] | 0) < shinMax(st, o, "uses") && shinHand(st);
+};
+const incendiumSpell = p => p.type === "SPELL" && (p.imbue || []).some(n => /^Incendium/.test(n));
 REG("Shinobi No Jutsu", {
   order: 20,
+  // the Sonic Grenade deployed defensively against an Incendium Spell: Negated for 1 AP, without the need to Roll
+  reaction: {
+    has: () => shinCan(ST, "Sonic Grenade"),
+    when: incendiumSpell,
+    label: "Sonic Grenade (Negate the Incendium Spell, 1 AP)",
+    run: p => {
+      if (auto("abilityCost") && (ST.cur.ap | 0) < 1) return { txt: "the Sonic Grenade needs 1 AP" };
+      if (auto("abilityCost")) ST.cur.ap -= 1;
+      const o = recOf(ST, "Shinobi No Jutsu");
+      o.used = o.used || {};
+      o.used["Sonic Grenade"] = (o.used["Sonic Grenade"] | 0) + 1;
+      return { negate: 1, txt: "Sonic Grenade: the Incendium Spell is Negated (−1 AP, no Roll)" };
+    }
+  },
   ability: {
     name: "Specialized Equipment",
     ui: () => {
@@ -235,6 +262,18 @@ REG("Shinobi No Jutsu", {
       }
       if (S.k !== "trap" && auto("abilityCost")) ST.cur.ap -= 1;
       o.used[n] = (o.used[n] | 0) + 1;
+      // Distraction: All will allow them to freely Change Position while Threatened or Surrounded (this Turn)
+      if (S.k === "dist") {
+        addEffect(ST, {
+          name: "Distraction",
+          src: n,
+          unique: 1,
+          turns: 1,
+          flags: { freeMove: 1 },
+          note: "Can freely Change Position while Threatened or Surrounded"
+        });
+        out += " · free to Change Position while Threatened or Surrounded";
+      }
       return out + " (" + (shinMax(ST, o, "uses") - o.used[n]) + " " + n + " left)";
     }
   },

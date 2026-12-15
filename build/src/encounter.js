@@ -1576,6 +1576,11 @@ function sendIncoming(info) {
       immune.push(tabName(t));
       return;
     }
+    // Smoke Bomb on them: no Physical Trait or Neutral Action Spell can Target them (reg/soul-s.js)
+    if (t !== ST && info.sr && typeof smokeBlock === "function" && smokeBlock(t, info.sr.name)) {
+      immune.push(tabName(t) + " (Smoke Bomb)");
+      return;
+    }
     if (
       (type === "SPELL" || info.magic) &&
       (magicImmune(t, info.magic || "", type === "ATT") ||

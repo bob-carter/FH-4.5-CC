@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.214.0",
+  "version": "0.7.215.0",
   "changelog": [
+    {
+      "v": "0.7.215.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Shinobi No Jutsu: a Distraction lets them freely Change Position while Threatened or Surrounded for the Turn; Smoke Bomb stops Neutral Action Spells and Physical Traits Targeting those in it; the Sonic Grenade Negates an Incendium Spell for 1 AP, no Roll (a reaction).",
+        "Teleportation: freely Change Position while Threatened or Surrounded; Another Character only Once per Turn.",
+        "Divine Healer: Heal Extra +20%, Slow Heal Extra +5%, Revive at Half of Max HP."
+      ]
+    },
     {
       "v": "0.7.214.0",
       "date": "2026-12-15",

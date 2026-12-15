@@ -1597,8 +1597,8 @@
   ],
   [
    "Shinobi No Jutsu",
-   "Loadout and Uses (Enemies by Category, +1 every two Levels), Traps (laid on their Position, sprung Near / leaving, the Evasion Rolls), Caltrops, Ball Bearings, Noise Maker (Near characters), Explosive Powder, Disruption (an Attack Roll at a Group), Flashbang, Pulse Grenade (Tech bodies, Cybernetics), Gooey Bomb, Sonic Grenade, Smoke Bomb, Fake Threat, Firecracker, Glitter Bomb (2 AP to remove), −20 Attack and Grapple; the Gooey Bomb's goo (100 OD on each Bound Limb, a Target; Glacialis-imbued Attacks destroy it); the Pulse Grenade on Power Armor, Battery Bitch (any Tool Conversion), Cellphones, Audio Recorders and High Tech Items, and Restarting (1 AP, 1 Turn Cooldown); the Loadout changed only at a Long Rest; Specialized Equipment Held (an unbound Arm).",
-   "Caltrops' Toxin below 50, restarting after a Pulse Grenade, the Sonic Grenade against Incendium Spells, Smoke Bomb's block on Neutral Spells / Physical Traits, changing Position while Threatened."
+   "Loadout and Uses (Enemies by Category, +1 every two Levels), Traps (laid on their Position, sprung Near / leaving, the Evasion Rolls), Caltrops, Ball Bearings, Noise Maker (Near characters), Explosive Powder, Disruption (an Attack Roll at a Group), Flashbang, Pulse Grenade (Tech bodies, Cybernetics), Gooey Bomb, Sonic Grenade, Smoke Bomb, Fake Threat, Firecracker, Glitter Bomb (2 AP to remove), −20 Attack and Grapple; the Gooey Bomb's goo (100 OD on each Bound Limb, a Target; Glacialis-imbued Attacks destroy it); the Pulse Grenade on Power Armor, Battery Bitch (any Tool Conversion), Cellphones, Audio Recorders and High Tech Items, and Restarting (1 AP, 1 Turn Cooldown); the Loadout changed only at a Long Rest; Specialized Equipment Held (an unbound Arm); a Distraction’s free Change of Position while Threatened or Surrounded (that Turn); Smoke Bomb’s block on Neutral Action Spells and Physical Traits; the Sonic Grenade Negating Incendium Spells (1 AP, no Roll).",
+   "Caltrops’ Toxin below 50; restarting after a Pulse Grenade."
   ],
   [
    "Animalistic",
@@ -1682,8 +1682,8 @@
   ],
   [
    "Teleportation",
-   "Teleporting a Character it can Target; Teleporting away in place of an Evasion Roll (not against a top-20% roll).",
-   "Another Character only Once per Turn; Vertical Distance (Airborne, falling Items and Characters, catching them); freely Changing Position while Threatened or Surrounded."
+   "Teleporting a Character it can Target; Teleporting away in place of an Evasion Roll (not against a top-20% roll). Freely Changing Position while Threatened or Surrounded; Another Character only Once per Turn.",
+   "Vertical Distance (Airborne, falling Items and Characters, catching them)."
   ],
   [
    "Metallic Frame",
@@ -1717,8 +1717,8 @@
   ],
   [
    "Divine Healer",
-   "Auto-Revive at Max HP; Aggressive Care's bottom roll sparing Allies.",
-   "Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points; (Harm, Holy Version: Physical Status Effects are listed in Base Mechanics too.)"
+   "Auto-Revive at Max HP; Aggressive Care's bottom roll sparing Allies; Heal +20%, Slow Heal +5%, Revive at Half of Max HP.",
+   "Soothing Aura on Far, Necromancy’s Undead and Avatar, Harm’s Physical Status Effect, Overflowing Vitality ×3, Custom Spell points; (Harm, Holy Version: Physical Status Effects are listed in Base Mechanics too.)"
   ],
   [
    "Off With Their Head",

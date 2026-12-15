@@ -1367,6 +1367,11 @@
    "lifetime": "saved",
    "note": "Sticky Goop: the turn they last Rolled Escape to Unequip a gooped Item (Once per Turn)",
    "cleared": []
+  },
+  "tpOther": {
+   "lifetime": "saved",
+   "note": "Teleportation: the turn they last Teleported Another Character (Once per Turn)",
+   "cleared": []
   }
  }
 }

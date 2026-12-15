@@ -290,7 +290,7 @@ REG("Heal", {
   },
   spell: (t, tier) => {
     const tC = computeFor(t),
-      amt = fl(((tC.totalHPmax | 0) * (HEAL_PCT[tier] || 20)) / 100);
+      amt = fl(((tC.totalHPmax | 0) * ((HEAL_PCT[tier] || 20) + (regRule(ST, "divineHealer") ? 20 : 0))) / 100); // Divine Healer: Extra +20%
     if (undeadFoe(t)) return sendAtUndead(t, "Heal", { healAmt: amt });
     if (tC.hpOf("Main Body") < 1) return tabName(t) + ": no effect (Main Body at 0 HP)";
     if (fxFlag(t, "noHeal")) return tabName(t) + ": can't be healed";
@@ -325,14 +325,15 @@ REG("Revive", {
     });
     return "Revive: the Undead " + tabName(ST) + " is Defeated";
   },
-  // parts at 0 back to 1 HP; a revived Heroine's PP goes down to 500
+  // parts at 0 back to 1 HP (Divine Healer: Half of their Max HP, Rounded Down); a revived Heroine's PP goes down to 500
   spell: t => {
     if (undeadFoe(t)) return sendAtUndead(t, "Revive");
-    const tC = computeFor(t);
+    const tC = computeFor(t),
+      dh = regRule(ST, "divineHealer");
     let n = 0;
     tC.parts.forEach(p => {
       if (tC.hpOf(p.n) <= 0) {
-        t.hp[p.n] = 1;
+        t.hp[p.n] = dh ? Math.max(1, fl(tC.maxOf(p.n) / 2)) : 1;
         n++;
       }
     });
@@ -344,7 +345,7 @@ REG("Revive", {
       tabName(t) +
       " revived (" +
       n +
-      " parts at 1 HP" +
+      (regRule(ST, "divineHealer") ? " parts at Half of their Max HP (Divine Healer)" : " parts at 1 HP") +
       (pp ? ", PP 500" : "") +
       ")" +
       (ps.length ? " · " + [...new Set(ps.map(s => s.name))].join(", ") + " removed" : "")
@@ -801,13 +802,13 @@ REG("Slow Heal", {
     x && x.apply && undeadFoe(x.target)
       ? { skip: sendAtUndead(x.target, "Slow Heal", { healTier: tierIx(t) }) }
       : {
-          tick: { heal: HEALPCT[tierIx(t)], physEvery: 2 },
+          tick: { heal: HEALPCT[tierIx(t)] + (regRule(ST, "divineHealer") ? 5 : 0), physEvery: 2 }, // Divine Healer: Extra +5%
           unique: 1,
           sustained: false,
           flags: { battleOnly: 1 },
           note:
             "Restores " +
-            HEALPCT[tierIx(t)] +
+            (HEALPCT[tierIx(t)] + (regRule(ST, "divineHealer") ? 5 : 0)) +
             "% of Max Total HP at the start of every turn until the battle ends; one Physical Status Effect removed every second turn"
         }
 });
@@ -1180,6 +1181,13 @@ REG("Suckle", {
 });
 REG("Teleportation", {
   order: 5,
+  // "Can freely Change Position while Threatened or Surrounded" (positions.js freeMove)
+  rules: { freeMove: 1 },
+  // "they can only Teleport Another Character a Max of Once per Turn" (cur.tpOther: the turn it was done)
+  actGate(st, o, key, spell, ts, T) {
+    if (!ts || ts.name !== "Teleportation" || st.cur.tpOther !== st.cur.turn) return;
+    if ((T || []).some(t => t !== st)) return "Teleportation: Another Character only Once per Turn (nothing spent)";
+  },
   reaction: {
     dodge: 1,
     has: () => hasName(ST, "Teleportation"),
@@ -1216,6 +1224,7 @@ REG("Teleportation", {
       return "teleported (choose the new position with Move)" + (ev ? " · " + ev : "");
     }
     placeIn(t, same ? "new" : (groupOf(ST) || {}).id);
+    ST.cur.tpOther = ST.cur.turn;
     return tabName(t) + " teleported " + (same ? "away" : "to " + tabName(ST)) + (ev ? " · " + ev : "");
   }
 });

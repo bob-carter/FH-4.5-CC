@@ -999,6 +999,7 @@ function bcEjac(st, forced) {
 // Combat Spell), attack: it is an Attack. Returns why they are immune, or ""
 function magicImmune(st, spell, attack) {
   if (!st) return "";
+  if (st !== ST && typeof smokeBlock === "function" && smokeBlock(st, spell)) return "Smoke Bomb"; // Shinobi No Jutsu: Neutral Action Spells
   if (st !== ST && typeof succNear === "function" && succNear(st)) return "S.U.C.C: drawn into the device";
   // Magic Null improved by Refined Gold: they can allow Spells to affect them (the Magic Null record's o.mnLet)
   const mnLet =

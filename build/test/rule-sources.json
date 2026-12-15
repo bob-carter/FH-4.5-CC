@@ -43140,5 +43140,66 @@
   {
    "a": "Carrying with Unseen Hand is chosen per held Item (a checkbox)."
   }
+ ],
+ "v215.distract": [
+  {
+   "b": "Soul",
+   "q": "These are designed to direct attention away from yourself. They must be used Near them and Cost 1 AP to deploy. All will allow them to freely Change Position while Threatened or Surrounded."
+  },
+  {
+   "a": "The free movement lasts the Turn the Distraction is used."
+  }
+ ],
+ "v215.smoke": [
+  {
+   "b": "Soul",
+   "q": "While Smoke Bomb is Active, Characters cannot be Targeted by Any Neutral Action Spells or Physical Traits."
+  },
+  {
+   "a": "A character can still use their own on themselves inside the smoke."
+  }
+ ],
+ "v215.tpFree": [
+  {
+   "b": "Magic",
+   "q": "Can freely Change Position while Threatened or Surrounded."
+  }
+ ],
+ "v215.tpOnce": [
+  {
+   "b": "Magic",
+   "q": "While the Caster can freely Teleport themselves as many times they are able to on Their Turn, they can only Teleport Another Character a Max of Once per Turn."
+  }
+ ],
+ "v215.sonic": [
+  {
+   "b": "Soul",
+   "q": "It can also be deployed defensively against Incendium Spells, Negating them. This can be done for 1 AP without the need to Roll."
+  },
+  {
+   "a": "An Incendium Spell is a Combat Spell Imbued with Incendium (Pure or Corrupted); deploying it uses one Sonic Grenade."
+  }
+ ],
+ "v215.dhHeal": [
+  {
+   "b": "Magic",
+   "q": "Heal | Extra +20%."
+  },
+  {
+   "b": "Magic",
+   "q": "Slow Heal | Extra +5%."
+  },
+  {
+   "a": "Extra +20% adds 20 points to the Tier's percentage of Max Total HP (Minor 20% becomes 40%)."
+  }
+ ],
+ "v215.dhRevive": [
+  {
+   "b": "Magic",
+   "q": "Revive | Gain Half of Max HP (Rounded Down)."
+  },
+  {
+   "a": "Each revived Body Part at Zero comes back at Half of its own Max HP."
+  }
  ]
 }
