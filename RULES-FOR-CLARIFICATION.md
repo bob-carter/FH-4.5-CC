@@ -136,6 +136,9 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Exonerate: Purification (v0.7.217.0) | "A Blessed Spell that Removes One Curse or can perform Purification to transform a Lewd Curse back into a Chaste Blessing." | Which Blessing, at what Strength? | The Curse’s Counterpart Blessing, at the Curse’s Strength, on the same place; the willing Character picks it beside Remove. |
 | Off With Their Head: caught by a Grapple (v0.7.217.0) | "if an Opponent does manage to catch them with a Successful Grapple Roll, not only will their AP be reduced to Zero and Evasion Disabled, but they can be carried around without issue." | For how long? | AP set to 0 when caught; Evasion Disabled while their Head stays Bound. |
 | Multi-Headed: Animal Ears Extra Bonus (v0.7.218.0) | "Animal Ears \| +5 Evasion per Additional Head. Loud Noise Penalty is multiplied per Head." | Does the multiplied penalty apply only when Animal Ears is the chosen Extra Bonus, and is it × all Heads? | Only with that Bonus chosen; × (Extra Heads + 1). |
+| Talisman User: Two Specializations per Turn (v0.7.219.0) | "Only Two Specializations can be chosen per Turn." | Chosen in advance, or the first two used? | The first two that come into play that Turn; the others don’t apply until the next Turn. |
+| Talisman User: Elemental Absorption’s Mana (v0.7.219.0) | "This will earn the Character Mana Equivalent to the Cost of the Spell it absorbed." | And for an Imbued Attack (no Spell Cost)? | Blocked, but no Mana. |
+| Talisman User: Barrier Refund (v0.7.219.0) | "Gain Mana Equivalent to the Barrier Strength of the Talisman used." | Only when the block succeeds? | Whenever the set is used (blocked or not), the set’s combined Strength. |
 
 ## Settled (user rulings)
 

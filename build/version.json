@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.218.0",
+  "version": "0.7.219.0",
   "changelog": [
+    {
+      "v": "0.7.219.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Talisman User: Barrier Talismans gain Elemental Absorption (a Minor one Imbued with an Elemental they have blocks it, earning the Spell's Cost in Mana), Energy Efficient Barrier (a single Talisman used Twice a Turn), Barrier Refund (Mana equal to the Strength used) and the limit of Two Specializations per Turn."
+      ]
+    },
     {
       "v": "0.7.218.0",
       "date": "2026-12-15",

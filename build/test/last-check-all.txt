@@ -1,7 +1,9 @@
-Full check: current v0.7.218.0 against HEAD (ce760d1)
+Full check: current v0.7.219.0 against HEAD (5dff604)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: identical (479 entries)
-Rules: 2672 / 2672 pass
+Tables: 2 differences (479 entries)
+  ABIL Talisman User: differs
+  RX Talisman User: differs
+Rules: 2676 / 2676 pass
 Files: 71 / 71 pass
-PASSED in 247 s
+FAILED in 250 s

@@ -344,6 +344,10 @@ REG("Talisman User", {
         sel("cur.talBar.tier", TAL_T, B.tier || "Minor") +
         num("cur.talBar.n", B.n || 1, "s", 'min="1"') +
         chk("cur.talBar.dbl", !!B.dbl, "Pay Mana (×2)") +
+        (wallSpec(ST, "Elemental Absorption") && talElems(ST).length
+          ? `<span class="tiny muted">· a Minor one Imbued with</span>` +
+            sel("cur.talBar.el", [["", "—"]].concat(talElems(ST).map(e => [e, e])), B.el || "")
+          : "") +
         (hasName(ST, "Chastity Barrier")
           ? `<span class="tiny muted">· Chastity Talisman${c ? " " + c.str + (c.half ? " (half off)" : "") : ""}</span>` +
             sel(
@@ -423,22 +427,45 @@ REG("Talisman User", {
     has: () => hasName(ST, "Mana Barrier"),
     when: p => OFFR.includes(p.type) || p.type === "SPELL",
     label: "Barrier Talismans",
-    run: p => {
+    run: p => talAfter(talRun(p)),
+    // the reaction proper (talRun below); kept here as its body
+    _body: p => {
       const B = ST.cur.talBar || {},
         t = B.tier || "Minor",
         n = Math.max(1, B.n | 0 || 1);
       if (trkGet(ST, "tal_" + t) < n) return { txt: "needs " + n + " " + t + " Talisman" + (n > 1 ? "s" : "") };
       const mm = B.dbl ? n * talMana(t) : 0;
       if (mm && auto("spellMana") && manaHave(ST) < mm) return { txt: "needs " + mm + " Mana to double" };
-      trkAdd(ST, "tal_" + t, -n);
+      if (!(n === 1 && talEE(ST, t))) trkAdd(ST, "tal_" + t, -n);
       if (mm && auto("spellMana")) manaSpend(ST, mm);
+      TAL_USED = { t, n, str: n * TAL_STR[TAL_T.indexOf(t)] * (B.dbl ? 2 : 1) };
+      // Elemental Absorption: a Single Minor Talisman Imbued with an Elemental blocks Any Attack or Roll using it, earning Mana
+      // Equivalent to the Cost of the Spell it absorbed
+      if (
+        t === "Minor" &&
+        n === 1 &&
+        B.el &&
+        (p.imbue || []).some(x => elemOf(x) === B.el) &&
+        talSpec(ST, "Elemental Absorption")
+      ) {
+        const g =
+          p.type === "SPELL" && p.cost ? manaGain(ST, p.cost | 0, C.stats.MM, "Elemental Absorption") : { n: 0 };
+        return {
+          negate: 1,
+          txt:
+            "1 Minor Barrier Talisman (Elemental Absorption: " +
+            B.el +
+            "): blocked" +
+            (g.n ? " · +" + g.n + " Mana" : "")
+        };
+      }
       // Shatter Resistant: a Single Minor Talisman can defend against Any Offensive Roll, Once per Turn
       if (
         t === "Minor" &&
         n === 1 &&
         OFFR.includes(p.type) &&
-        wallSpec(ST, "Shatter Resistant") &&
-        ST.cur.shatterTurn !== ST.cur.turn
+        ST.cur.shatterTurn !== ST.cur.turn &&
+        talSpec(ST, "Shatter Resistant")
       ) {
         ST.cur.shatterTurn = ST.cur.turn;
         return {
@@ -484,9 +511,56 @@ REG("Talisman User", {
 // if they are Near: its Spell Damage by the Talismans' Tier (Minor 20 … Magnificent 100), at the Body Part chosen on Mana Barrier
 // (cbPartOf); avoided with a Reactionary Roll against the Barrier Talismans' Strength
 const TAL_CB = [20, 40, 60, 80, 100];
+// "Only Two Specializations can be chosen per Turn": a Specialization is usable if it's one of the (up to) two used this Turn
+// (cur.talSpecs {turn, list})
+function talSpec(st, n) {
+  if (!wallSpec(st, n)) return false;
+  const T = st.cur.talSpecs && st.cur.talSpecs.turn === st.cur.turn ? st.cur.talSpecs : { turn: st.cur.turn, list: [] };
+  if (!T.list.includes(n)) {
+    if (T.list.length >= 2) return false;
+    T.list.push(n);
+  }
+  st.cur.talSpecs = T;
+  return true;
+}
+// Energy Efficient Barrier: "A Single Barrier Talisman can be used Twice on the Same Turn" (cur.talEE: the Turn and Tier of the
+// one kept after its first use); true = not used up this time
+function talEE(st, t) {
+  const k = st.cur.talEE;
+  if (k && k.turn === st.cur.turn && k.t === t) {
+    delete st.cur.talEE;
+    return false;
+  }
+  if (!talSpec(st, "Energy Efficient Barrier")) return false;
+  st.cur.talEE = { turn: st.cur.turn, t };
+  return true;
+}
+// the set used by the last Barrier Talisman reaction; Barrier Refund: "Gain Mana Equivalent to the Barrier Strength of the Talisman
+// used"
+let TAL_USED = null;
+function talRun(p) {
+  TAL_USED = null;
+  return REGS["Talisman User"].reaction._body(p);
+}
+function talAfter(r) {
+  if (TAL_USED && talSpec(ST, "Barrier Refund")) {
+    const g = manaGain(ST, TAL_USED.str, C.stats.MM, "Barrier Refund");
+    if (g.n) r.txt += " · Barrier Refund: +" + g.n + " Mana";
+  }
+  TAL_USED = null;
+  return r;
+}
+// the Elementals the Character has access to (for an Imbued Barrier Talisman)
+const talElems = st => [
+  ...new Set(
+    Object.keys(IMBUE)
+      .filter(n => hasName(st, n))
+      .map(elemOf)
+  )
+];
 function talCounter(p, tier, str) {
   const A = tabOf(p.fromId);
-  if (!A || A === ST || !wallSpec(ST, "Counter Barrier") || !OFFR.includes(p.type) || rangeBetween(ST, A) !== "Near")
+  if (!A || A === ST || !OFFR.includes(p.type) || rangeBetween(ST, A) !== "Near" || !talSpec(ST, "Counter Barrier"))
     return "";
   const d = TAL_CB[TAL_T.indexOf(tier)] || 20;
   pushIncoming(A, ST, {

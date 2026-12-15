@@ -1372,6 +1372,16 @@
    "lifetime": "saved",
    "note": "Teleportation: the turn they last Teleported Another Character (Once per Turn)",
    "cleared": []
+  },
+  "talSpecs": {
+   "lifetime": "saved",
+   "note": "Talisman User: the Mana Barrier Specializations used with Barrier Talismans this Turn (Only Two)",
+   "cleared": []
+  },
+  "talEE": {
+   "lifetime": "saved",
+   "note": "Talisman User: Energy Efficient Barrier's single Talisman kept after its first use this Turn",
+   "cleared": []
   }
  }
 }

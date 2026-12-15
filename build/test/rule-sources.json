@@ -43268,5 +43268,35 @@
   {
    "a": "Multiplied per Head: ×(Extra Heads + 1)."
   }
+ ],
+ "v219.talAbsorb": [
+  {
+   "b": "Soul",
+   "q": "A Single Minor Talisman can be Imbued with Any Elemental the Character has access to. This will allow them to block Any Attack or Roll that utilizes the corresponding Elemental. This will earn the Character Mana Equivalent to the Cost of the Spell it absorbed."
+  },
+  {
+   "a": "Mana is earned only for an absorbed Spell (its Cost); an Attack gives none."
+  }
+ ],
+ "v219.talEE": [
+  {
+   "b": "Soul",
+   "q": "A Single Barrier Talisman can be used Twice on the Same Turn."
+  }
+ ],
+ "v219.talRefund": [
+  {
+   "b": "Soul",
+   "q": "Gain Mana Equivalent to the Barrier Strength of the Talisman used."
+  }
+ ],
+ "v219.talTwo": [
+  {
+   "b": "Soul",
+   "q": "Only Two Specializations can be chosen per Turn."
+  },
+  {
+   "a": "The first two Specializations that come into play in a Turn are the two; others don't apply that Turn."
+  }
  ]
 }
