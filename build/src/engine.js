@@ -1254,7 +1254,7 @@ function compute(st) {
     }
     if (kind === "bc") {
       if (o.dis) continue;
-      if (e.b === "Blessing" && bEff(st, o) <= 0) continue;
+      if (e.b === "Blessing" && !bLive(st, o)) continue;
       if (
         e.b === "Blessing" &&
         PP >= 600 &&

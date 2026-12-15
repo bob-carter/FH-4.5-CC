@@ -2990,6 +2990,11 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       const ph=itemAccept({type:"ATT",dmg:5,item:{id:pd.id,name:"Piece of Divine"},fromId:TAB_ID(A)}); const od1=pd.od??mx; itemAccept({type:"SPELL",dmg:mx+5,item:{id:pd.id,name:"Piece of Divine"},fromId:TAB_ID(A)});
       return [[true,true,true,mx,0,true],[tk,eq,/Immune/.test(ph),od1,pd.od,pd.eq]]; });
   }
+  // ---- Blessed Affinity ruling (v0.7.207.0)
+  { rule("v207.affZero","Chaste Blessings: Zero is the Minimal it can drop and once it does, the Blessing Effect it provides will be Disabled; with Blessed Affinity in effect a Blessing at 0 isn't (user ruling 2026-12-15: only Disabled when Blessed Affinity is also Disabled)",()=>{ fresh(); const X=h.mk("X","Heroine","Pussy"); const a=h.give(X,E.find(e=>e.n==="Ascension"&&e.b==="Blessing")); const v=h.give(X,"Violence"); v.str=50; v.temp=0; X.cur.pp=100; h.go(X); h.go(X);
+      const on=[!!bOn(X,"Violence"),bEff(X,v)]; v.temp=40; X.cur.corrAdj=0; h.go(X); X.cur.corrAdj=100-C.corr; h.go(X); const dam=[C.stage,!!bOn(X,"Violence"),bEff(X,v)]; v.temp=0; a.dis=1; h.go(X); const off=!!bOn(X,"Violence"); a.dis=0; X.cur.pp=650; h.go(X); const earth=!!bOn(X,"Violence");
+      return [[[true,40],["Damned",true,0],false,false],[on,dam,off,earth]]; });
+  }
   // ---- partial build-out 56b: Sin Embodiment (Envy) (v0.7.206.0)
   { const envy=tier=>{ fresh(); const A=h.mk("A","Heroine","Pussy"), X=h.mk("X","Enemy","Pussy"); h.near(A,X); const o=h.give(A,"Sin Embodiment",{tier}); [A,X].forEach(s=>{ h.go(s); ACT.startBattle(); }); A.cur.sp=0; h.go(A); return [A,X,o]; };
     rule("v206.envyDefault","Sin Embodiment: Envy: The Default methods for gaining SP do not apply (dealing damage, dodging, a top-20 % roll: +2 SP each; Lust keeps them)",()=>{ const go=tier=>{ const [A]=envy(tier); spRegain(A,"dealt damage"); spRegain(A,"dodged"); return A.cur.sp; }; return [[0,4],[go(6),go(1)]]; });

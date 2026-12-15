@@ -42430,7 +42430,8 @@
    "q": "Blessed Affinity (≤599 PP) … Blessed | +40 … Blemished | +20 … Sinful | 0 … Perverse | -20 … Damned | -40"
   },
   {
-   "a": "The changed Strength is what the Blessing effects and the Curse contest read (its stored Strength is unchanged); a Blessing it brings to 0 does nothing while it is."
+   "r": "Blessed Affinity's +40 … −40 is a modifier: effects read the changed Strength; the Blessing's own Strength is unchanged.",
+   "d": "2026-12-15"
   }
  ],
  "v206.affUse": [
@@ -42461,7 +42462,8 @@
    "q": "For Actions that do not use Rolls or have a Roll Strength, they must make a Roll that is Equal or Greater than 50."
   },
   {
-   "a": "\"They must make a Roll\" is their Evasion against an Action that has no Roll to Challenge: 50 or more evades it."
+   "r": "\"They must make a Roll\" is their Evasion against an Action aimed at them that has no Roll to Challenge: 50 or more evades it.",
+   "d": "2026-12-15"
   }
  ],
  "v206.podMake": [
@@ -42474,7 +42476,8 @@
    "q": "Piece of Divine will disappear anytime the Character is 300 PP or Higher, but any modifications done to it will remain when it returns."
   },
   {
-   "a": "Its OD is their Max SP."
+   "r": "Its OD is their Max SP.",
+   "d": "2026-12-15"
   }
  ],
  "v206.podGuard": [
@@ -42483,7 +42486,8 @@
    "q": "Impossible to Take and Immune to All Physical Damage. Will always be Equipped to their Soul while manifested and cannot be Unequipped or Permanently Destroyed."
   },
   {
-   "a": "At 0 OD it is Destroyed until repaired but stays Equipped (not Permanently Destroyed)."
+   "r": "At 0 OD it is Destroyed until repaired, as any item, but stays Equipped.",
+   "d": "2026-12-15"
   }
  ],
  "v206.envyDefault": [
@@ -42506,6 +42510,20 @@
   {
    "b": "Soul",
    "q": "Instead, +4 SP is gained with the following criteria: Damaging an Item. … Inflicting Curses. … SP can be fully restored by either taking the Virginity of a Character or Defeating them."
+  }
+ ],
+ "v207.affZero": [
+  {
+   "b": "Curses",
+   "q": "Zero is the Minimal it can drop and once it does, the Blessing Effect it provides will be Disabled."
+  },
+  {
+   "b": "Curses",
+   "q": "Blessed Affinity (≤599 PP) The Strength of their Chaste Blessings are Increased or Decreased depending on their Corruption."
+  },
+  {
+   "r": "A Blessing brought down to 0 is only Disabled when Blessed Affinity is also Disabled (not in effect).",
+   "d": "2026-12-15"
   }
  ]
 }

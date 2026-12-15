@@ -12,7 +12,7 @@ const earthBound = st =>
   !regRule(st, "keepBlessings");
 function bOn(st, n) {
   const o = st && bcRec(st, n);
-  return o && BYKEY[o.key].b === "Blessing" && bEff(st, o) > 0 && (n === "Ascension" || !earthBound(st)) ? o : null;
+  return o && BYKEY[o.key].b === "Blessing" && bLive(st, o) && (n === "Ascension" || !earthBound(st)) ? o : null;
 }
 function cOn(st, n) {
   const o = st && bcRec(st, n);
@@ -24,18 +24,28 @@ const bcLog = (st, title, body) => st.log.unshift({ title, body, turn: st.cur.tu
 const bStr = o => (o.temp ?? o.str) | 0;
 // Blessed Affinity (Ascension, 0–599 PP): their Chaste Blessings' Strength by their Corruption Stage, from their last compute
 const BLESS_AFF = { Blessed: 40, Blemished: 20, Sinful: 0, Perverse: -20, Damned: -40 };
-function blessAff(st) {
-  if (!st || !st.cur || !st.bc || st.cur.pp > 599) return 0;
-  if (!st.bc.some(x => BYKEY[x.key] && BYKEY[x.key].n === "Ascension" && !x.dis)) return 0;
-  return BLESS_AFF[STAGE_OF.get(st)] || 0;
+// Blessed Affinity is in effect: Ascension (not Disabled, Strength above 0) at 599 PP or less
+function blessAffOn(st) {
+  if (!st || !st.cur || !st.bc || st.cur.pp > 599) return false;
+  return st.bc.some(x => BYKEY[x.key] && BYKEY[x.key].n === "Ascension" && !x.dis && ((x.temp ?? x.str) | 0) > 0);
 }
-// a Blessing's Strength as its effects read it: its current Strength with Blessed Affinity (not below 0; one at 0 stays 0);
-// Curses and Ascension itself as they are
+function blessAff(st) {
+  return blessAffOn(st) ? BLESS_AFF[STAGE_OF.get(st)] || 0 : 0;
+}
+// a Blessing's Strength as its effects read it: its current Strength with Blessed Affinity as a modifier (not below 0);
+// Curses and Ascension itself as they are (user ruling 2026-12-15)
 function bEff(st, o) {
   const v = o ? (o.temp ?? o.str) | 0 : 0,
     e = o && BYKEY[o.key];
-  if (!e || e.b !== "Blessing" || e.n === "Ascension" || v <= 0) return v;
+  if (!e || e.b !== "Blessing" || e.n === "Ascension") return v;
   return Math.max(0, v + blessAff(st));
+}
+// whether a Blessing or Curse works: Strength above 0; a Blessing at 0 is only Disabled while Blessed Affinity isn't in effect
+// (user ruling 2026-12-15)
+function bLive(st, o) {
+  const e = o && BYKEY[o.key];
+  if (e && e.b === "Blessing" && e.n !== "Ascension" && blessAffOn(st)) return true;
+  return ((o.temp ?? o.str) | 0) > 0;
 }
 const inBattleOf = st => !!st.cur.inBattle;
 const bcFx = (st, n, o) => addEffect(st, Object.assign({ name: n, src: n }, o));

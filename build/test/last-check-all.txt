@@ -1,10 +1,7 @@
-Full check: current v0.7.206.0 against HEAD (42f01a7)
+Full check: current v0.7.207.0 against HEAD (42a2c07)
 Goldens: 2441 / 2441 match
-Interactions: 25 / 26 match
-  turn start: turns state log, all-mother state, radiance moved away state, battle end state
-Tables: 2 differences (476 entries)
-  SR Chi Block: differs
-  SR Ritual Channeling: differs
-Rules: 2597 / 2597 pass
+Interactions: 26 / 26 match
+Tables: identical (476 entries)
+Rules: 2598 / 2598 pass
 Files: 71 / 71 pass
-FAILED in 253 s
+PASSED in 252 s

@@ -556,7 +556,7 @@ function regOwned(st) {
     if (off && off.on && off.why(o, e, kind)) continue; // Disabled (C2): its hooks stop
     const R = REGS[e.n];
     if (!R) continue;
-    if (kind === "bc" && (o.dis || (e.b === "Curse" ? (o.str | 0) <= 0 : bEff(st, o) <= 0))) continue;
+    if (kind === "bc" && (o.dis || (e.b === "Curse" ? (o.str | 0) <= 0 : !bLive(st, o)))) continue;
     if (e.b === "Blessing" && e.n !== "Ascension" && earthBound(st)) continue;
     seen.add(e.n);
     list.push([o, e, R]);
@@ -824,7 +824,7 @@ function regRuleRaw(st, k, skip) {
       if (x !== undefined) return x;
     }
   for (const o of st.bc || []) {
-    if (o.dis || !BYKEY[o.key] || bEff(st, o) <= 0) continue; // an active Blessing or Curse (Reverence)
+    if (o.dis || !BYKEY[o.key] || !bLive(st, o)) continue; // an active Blessing or Curse (Reverence)
     x = v(BYKEY[o.key].n);
     if (x !== undefined) return x;
   }

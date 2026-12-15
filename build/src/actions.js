@@ -834,7 +834,7 @@ function doCombatRoll() {
   const imperious =
     ["BAR", "SHD", "CHA"].includes(type) &&
     regRule(ST, "imperiousBarrier") &&
-    (ST.bc.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Imperious" && !o.dis && bEff(ST, o) > 0) ||
+    (ST.bc.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Imperious" && !o.dis && bLive(ST, o)) ||
       !!fxNamed(ST, "Imperious (Impeccable Timing)"));
   if (imperious && !R.override) dice = 200;
   {
