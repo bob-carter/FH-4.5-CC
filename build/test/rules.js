@@ -5399,4 +5399,8 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
   {
     rule("v221.talBounce","Talisman User, Bounce: All Combat Spells can be Reflected back at an Opponent with. Non-Damaging Spells can be Reflected back as well with Any Moderate Talisman. Reflected Combat Spells can be avoided with a Reactionary Roll against the Talisman Strength used",()=>{ const [A,X]=pair(); h.give(A,"Talisman User"); const mb=h.give(A,"Mana Barrier"); advOf(mb,BYKEY[mb.key]).spec=["Bounce"]; h.go(A); commit(); trk(A).tal_Minor=5; trk(A).tal_Moderate=5; A.cur.talBar={tier:"Minor",n:1}; const R=RX["Talisman User"], n0=(X.incoming||[]).length; R.run({type:"SPELL",label:"Bolt",total:5,dmg:30,fromId:TAB_ID(X)}); const n1=(X.incoming||[]).length, last=(X.incoming||[])[n1-1]||{}; R.run({type:"SPELL",label:"Hex",total:5,dmg:0,fromId:TAB_ID(X)}); const n2=(X.incoming||[]).length; A.cur.talBar={tier:"Moderate",n:1}; R.run({type:"SPELL",label:"Hex",total:5,dmg:0,fromId:TAB_ID(X)}); return [[1,30,TAL_STR[0],0,1],[n1-n0,last.dmg,last.total,n2-n1,(X.incoming||[]).length-n2]]; });
   }
+  // ---- partial build-out 71: Ceremonial Hat's Legs Condition (v0.7.222.0)
+  {
+    rule("v222.cerLegs","Hat, Ceremonial: Damage Opponent with Legs 3 Times without having them Bound.",()=>{ const [A,X]=pair(); const o=h.give(A,E.find(e=>e.n==="Hat"&&e.b==="Item"),{eq:true}); o.tier=7; o.cer=4; h.go(A); ACT.startBattle(); const R=REGS.Hat, hit=(u)=>R.landed(A,o,X,{type:"ATT",using:u},10); hit("Left Leg"); hit("Right Arm"); X.boundBy={"Left Arm":{by:TAB_ID(A)}}; hit("Left Leg"); X.boundBy={}; hit("Right Leg"); const a=cerMet(A,o); hit("Left Leg"); return [[false,true],[a,cerMet(A,o)]]; });
+  }
   return out; };

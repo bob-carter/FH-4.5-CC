@@ -141,6 +141,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Talisman User: Barrier Refund (v0.7.219.0) | "Gain Mana Equivalent to the Barrier Strength of the Talisman used." | Only when the block succeeds? | Whenever the set is used (blocked or not), the set’s combined Strength. |
 | Talisman User: Barrier Guardian (v0.7.220.0) | "Characters can use a Barrier Talisman to protect an Ally." | Whose Talismans and Specializations apply? | The protecting Ally’s own set (Tier, count, Specializations); Barrier Guardian counts as one of their Two that Turn. |
 | Talisman User: Bounce (v0.7.221.0) | "All Combat Spells can be Reflected back at an Opponent with. Non-Damaging Spells can be Reflected back as well with Any Moderate Talisman." | Only when the Talismans block the Spell, and does "Any Moderate Talisman" include higher Tiers? | Reflected only when blocked; Moderate or higher. |
+| Hat, Ceremonial: the Legs Condition (v0.7.222.0) | "Damage Opponent with Legs 3 Times without having them Bound." | Is "them" the Opponent (not Bound by the wearer) or the wearer’s Legs? | The Opponent: a Leg Attack that deals Damage counts only if the wearer isn’t Binding that Opponent. |
 
 ## Settled (user rulings)
 

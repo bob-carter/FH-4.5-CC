@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.221.0",
+  "version": "0.7.222.0",
   "changelog": [
+    {
+      "v": "0.7.222.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Hat (Ceremonial): the Condition \"Damage Opponent with Legs 3 Times without having them Bound\" is counted automatically."
+      ]
+    },
     {
       "v": "0.7.221.0",
       "date": "2026-12-15",

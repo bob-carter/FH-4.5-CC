@@ -273,7 +273,8 @@ const CLOTH_STORE_ACT = {
 // ---- Hat tiers that do more than numbers
 const hatOn = (st, n) => !!st && itemsNamed(st, "Hat").some(o => tierName(o) === n);
 // Ceremonial: One Condition per Hat (o.cer); met during Battle, +10 to Offensive and Reactionary Rolls until the End of Battle
-// (its toggle; "Damage Opponent with Legs 3 Times without having them Bound" is ticked by hand)
+// (its toggle; "Damage Opponent with Legs 3 Times without having them Bound": o.s.legHits, counted when an Attack made with a Leg
+// deals Damage to an Opponent they aren't Binding)
 const CER_COND = [
   "One Opponent is Defeated",
   "One Ally is Defeated",
@@ -290,7 +291,7 @@ function cerMet(st, o) {
   if (i === 1) return TABS.some(t => t !== st && isAlly(t, st) && defeatedNow(t));
   if (i === 2) return (st.cur.pp | 0) >= computeFor(st).ppMax;
   if (i === 3) return (s.calm | 0) >= 3;
-  if (i === 4) return false;
+  if (i === 4) return (s.legHits | 0) >= 3;
   const id = TAB_ID(st),
     L = new Set();
   for (const t of TABS) for (const e of fxList(t)) if (e.sus && e.sus.by === id) L.add(e.sus.link || e.name);
@@ -323,8 +324,18 @@ REG("Hat", {
   damaged(st, o, r) {
     if (tierName(o) === "Ceremonial" && r && r.d > 0 && o.s) o.s.calm = 0;
   },
+  landed(A, o, T, p, dealt) {
+    if (tierName(o) !== "Ceremonial" || (o.cer | 0) !== 4 || !A.cur.inBattle || !T || isAlly(T, A)) return;
+    if (!(dealt > 0) || p.type !== "ATT" || !/Leg/.test(p.using || "")) return;
+    if (Object.values(T.boundBy || {}).some(b => b && b.by === TAB_ID(A))) return;
+    (o.s = o.s || {}).legHits = (o.s.legHits | 0) + 1;
+    return "Ceremonial Hat: Legs " + Math.min(3, o.s.legHits) + " / 3";
+  },
   battleEnd(st, o) {
-    if (o.s) delete o.s.calm;
+    if (o.s) {
+      delete o.s.calm;
+      delete o.s.legHits;
+    }
     if (o.cerOn) {
       delete o.cerOn;
       if (o.c) o.c[CER_KEY] = false;

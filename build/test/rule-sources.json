@@ -43329,5 +43329,14 @@
   {
    "a": "Reflected when the Talismans block it; Non-Damaging Spells need Moderate or higher Talismans."
   }
+ ],
+ "v222.cerLegs": [
+  {
+   "b": "Items",
+   "q": "Damage Opponent with Legs 3 Times without having them Bound."
+  },
+  {
+   "a": "Them is the Opponent: a hit counts only while they aren't Binding that Opponent."
+  }
  ]
 }
