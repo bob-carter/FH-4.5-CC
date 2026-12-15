@@ -1607,8 +1607,8 @@
   ],
   [
    "Exonerate",
-   "Removes One Curse from a willing Character (they choose it); Removing Curses, Malice Infused and Profane from Items (the caster chooses); Holy’s tier boost.",
-   "Purification (a Lewd Curse back into its Chaste Blessing); its Attack Roll against Certain Opponents; dismissing a Demon Summoned with a Seal of Ars Goetia."
+   "Removes One Curse from a willing Character (they choose it); Removing Curses, Malice Infused and Profane from Items (the caster chooses); Holy’s tier boost; Purification (a Lewd Curse back into its Chaste Blessing, offered beside Remove).",
+   "Its Attack Roll against Certain Opponents (applied directly, without the Roll); dismissing a Demon Summoned with a Seal of Ars Goetia."
   ],
   [
    "Cybernetics",
@@ -1719,11 +1719,6 @@
    "Divine Healer",
    "Auto-Revive at Max HP; Aggressive Care's bottom roll sparing Allies; Heal +20%, Slow Heal +5%, Revive at Half of Max HP; Overflowing Vitality up to Triple; Necromancy giving Undead and Avatar.",
    "Soothing Aura on Far, Harm’s Physical Status Effect, Custom Spell points; (Harm, Holy Version: Physical Status Effects are listed in Base Mechanics too.)"
-  ],
-  [
-   "Off With Their Head",
-   "A Head that acts, its Sensitivity dice, Defeat at Head 0 HP; Incompatible with the Lower Body Characteristics.",
-   "The Tentacle exception to the 50 cap on Sensitivity Rolls; a Successful Grapple taking their AP to Zero, Evasion Disabled and carrying them; the Head Immune to Severed (Cleave)."
   ],
   [
    "Shadow Puppetry",

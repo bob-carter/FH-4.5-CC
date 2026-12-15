@@ -1365,6 +1365,19 @@ REG("Exonerate", {
         if (c) log("Exonerate", BYKEY[c.key].n + " removed from " + itemName(o));
       }
       commit();
+    },
+    // Purification: "transform a Lewd Curse back into a Chaste Blessing" (its Counterpart; same Strength and place)
+    exonPurify(id) {
+      const o = ST.bc.find(x => x.id === id),
+        n = o && BYKEY[o.key] && BYKEY[o.key].n,
+        e = n && E.find(x => x.b === "Blessing" && x.n === blessingOf(n));
+      if (!e) return;
+      if (badgeOn(ST, "Forever Marked")) return log("Forever Marked (Challenge Badge)", n + " can't be Removed");
+      const i = ST.bc.indexOf(o),
+        s = o.str | 0;
+      ST.bc[i] = { id: uid(), key: e.key, str: s, temp: s, loc: o.loc, tier: 0, c: {}, k: {}, v: e.v ? e.v[1] : 0 };
+      log("Exonerate", n + " purified back into " + e.n);
+      commit();
     }
   },
   spell: t => {
@@ -1392,9 +1405,15 @@ REG("Exonerate", {
       id: uid(),
       title: "Exonerate",
       text: tabName(ST) + " offers to remove a Curse (only if you are willing).",
-      btns: L.map(([o]) => ({ label: "Remove " + BYKEY[o.key].n, fn: "bcRemove", arg: o.id })).concat([
-        { label: "Refuse", fn: "none" }
-      ])
+      btns: L.map(([o]) => ({ label: "Remove " + BYKEY[o.key].n, fn: "bcRemove", arg: o.id }))
+        .concat(
+          L.filter(([o]) => blessingOf(BYKEY[o.key].n)).map(([o]) => ({
+            label: "Purify " + BYKEY[o.key].n + " into " + blessingOf(BYKEY[o.key].n),
+            fn: "exonPurify",
+            arg: o.id
+          }))
+        )
+        .concat([{ label: "Refuse", fn: "none" }])
     });
     return tabName(t) + " may choose a Curse to remove" + (I.length ? " · choose what to remove from their Items" : "");
   }

@@ -332,11 +332,25 @@ REG("Nymphomaniac", {
     D.why.nympho = "Nymphomaniac: Lewd / Violate use the Attack dice (d" + D.ATT + ")";
   }
 });
+// a Tentacle Characteristic (Main or Secondary)
+const hasTentacleChar = st =>
+  (st.chars || []).some(
+    o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].b === "Body" && BYKEY[o.key].g === "Tentacle"
+  );
 REG("Off With Their Head", {
   order: 5,
-  // Sensitivity dice never above d50
+  // Sensitivity dice never above d50 ("This limitation is removed if they have a Tentacle Characteristic")
   senDice(st, o, sd) {
-    return Math.min(sd, 50);
+    return hasTentacleChar(st) ? sd : Math.min(sd, 50);
+  },
+  // caught with a Successful Grapple: "their AP will be reduced to Zero and Evasion Disabled" (while their Head is Bound)
+  bound(st, o, p) {
+    if (!st.bound.Head) return;
+    st.cur.ap = 0;
+    return " · Off With Their Head: caught (AP to 0, Evasion Disabled, carried around)";
+  },
+  dice(st, o, D) {
+    if (st.bound && st.bound.Head) D.disabled.add("EVA");
   },
   // no Main Body: the Head at 0 HP Defeats them
   defeatAt(st, o, sC) {

@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.216.0",
+  "version": "0.7.217.0",
   "changelog": [
+    {
+      "v": "0.7.217.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Exonerate: Purification turns a Lewd Curse back into its Chaste Blessing (the willing Character picks it beside Remove).",
+        "Off With Their Head: no Sensitivity cap with a Tentacle Characteristic; caught with a Grapple, AP to Zero and Evasion Disabled while their Head is Bound."
+      ]
+    },
     {
       "v": "0.7.216.0",
       "date": "2026-12-15",

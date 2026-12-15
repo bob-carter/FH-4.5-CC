@@ -43231,5 +43231,29 @@
   {
    "a": "1 Mana per HP, the Main Body first; their own Mana only."
   }
+ ],
+ "v217.purify": [
+  {
+   "b": "Magic",
+   "q": "A Blessed Spell that Removes One Curse or can perform Purification to transform a Lewd Curse back into a Chaste Blessing."
+  },
+  {
+   "a": "The Chaste Blessing is the Curse's Counterpart, at the Curse's Strength and place; offered to the willing Character beside Remove."
+  }
+ ],
+ "v217.owthTent": [
+  {
+   "b": "Body",
+   "q": "This limitation is removed if they have a Tentacle Characteristic."
+  }
+ ],
+ "v217.owthGrab": [
+  {
+   "b": "Body",
+   "q": "However, if an Opponent does manage to catch them with a Successful Grapple Roll, not only will their AP be reduced to Zero and Evasion Disabled, but they can be carried around without issue."
+  },
+  {
+   "a": "Evasion stays Disabled while their Head is Bound."
+  }
  ]
 }

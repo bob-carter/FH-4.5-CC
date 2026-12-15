@@ -1,9 +1,7 @@
-Full check: current v0.7.216.0 against HEAD (d69f948)
+Full check: current v0.7.217.0 against HEAD (9887ccc)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 2 differences (478 entries)
-  ABIL : key order differs
-  ABIL Metallic Frame: added
-Rules: 2668 / 2668 pass
+Tables: identical (479 entries)
+Rules: 2671 / 2671 pass
 Files: 71 / 71 pass
-FAILED in 247 s
+PASSED in 245 s
