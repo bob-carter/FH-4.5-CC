@@ -424,21 +424,24 @@ REG("Talisman User", {
     return { txt: n + " " + t + " Barrier Talisman" + (n > 1 ? "s" : "") + " (Strength " + str + " ≥ " + cost + ")" };
   },
   reaction: {
-    has: () => hasName(ST, "Mana Barrier"),
+    has: () => !!talHolder(ST),
     when: p => OFFR.includes(p.type) || p.type === "SPELL",
     label: "Barrier Talismans",
     run: p => talAfter(talRun(p)),
     // the reaction proper (talRun below); kept here as its body
     _body: p => {
-      const B = ST.cur.talBar || {},
+      const H = talHolder(ST) || ST,
+        B = H.cur.talBar || {},
         t = B.tier || "Minor",
         n = Math.max(1, B.n | 0 || 1);
-      if (trkGet(ST, "tal_" + t) < n) return { txt: "needs " + n + " " + t + " Talisman" + (n > 1 ? "s" : "") };
+      if (H !== ST && !talSpec(H, "Barrier Guardian"))
+        return { txt: tabName(H) + ": no more Specializations this Turn" };
+      if (trkGet(H, "tal_" + t) < n) return { txt: "needs " + n + " " + t + " Talisman" + (n > 1 ? "s" : "") };
       const mm = B.dbl ? n * talMana(t) : 0;
-      if (mm && auto("spellMana") && manaHave(ST) < mm) return { txt: "needs " + mm + " Mana to double" };
-      if (!(n === 1 && talEE(ST, t))) trkAdd(ST, "tal_" + t, -n);
-      if (mm && auto("spellMana")) manaSpend(ST, mm);
-      TAL_USED = { t, n, str: n * TAL_STR[TAL_T.indexOf(t)] * (B.dbl ? 2 : 1) };
+      if (mm && auto("spellMana") && manaHave(H) < mm) return { txt: "needs " + mm + " Mana to double" };
+      if (!(n === 1 && talEE(H, t))) trkAdd(H, "tal_" + t, -n);
+      if (mm && auto("spellMana")) manaSpend(H, mm);
+      TAL_USED = { h: H, t, n, str: n * TAL_STR[TAL_T.indexOf(t)] * (B.dbl ? 2 : 1) };
       // Elemental Absorption: a Single Minor Talisman Imbued with an Elemental blocks Any Attack or Roll using it, earning Mana
       // Equivalent to the Cost of the Spell it absorbed
       if (
@@ -446,10 +449,12 @@ REG("Talisman User", {
         n === 1 &&
         B.el &&
         (p.imbue || []).some(x => elemOf(x) === B.el) &&
-        talSpec(ST, "Elemental Absorption")
+        talSpec(H, "Elemental Absorption")
       ) {
         const g =
-          p.type === "SPELL" && p.cost ? manaGain(ST, p.cost | 0, C.stats.MM, "Elemental Absorption") : { n: 0 };
+          p.type === "SPELL" && p.cost
+            ? manaGain(H, p.cost | 0, computeFor(H).stats.MM, "Elemental Absorption")
+            : { n: 0 };
         return {
           negate: 1,
           txt:
@@ -464,13 +469,14 @@ REG("Talisman User", {
         t === "Minor" &&
         n === 1 &&
         OFFR.includes(p.type) &&
-        ST.cur.shatterTurn !== ST.cur.turn &&
-        talSpec(ST, "Shatter Resistant")
+        H.cur.shatterTurn !== H.cur.turn &&
+        talSpec(H, "Shatter Resistant")
       ) {
-        ST.cur.shatterTurn = ST.cur.turn;
+        H.cur.shatterTurn = H.cur.turn;
         return {
           negate: 1,
-          txt: "1 Minor Barrier Talisman (Shatter Resistant): blocked" + talCounter(p, t, TAL_STR[0] * (B.dbl ? 2 : 1))
+          txt:
+            "1 Minor Barrier Talisman (Shatter Resistant): blocked" + talCounter(p, H, t, TAL_STR[0] * (B.dbl ? 2 : 1))
         };
       }
       const str = n * TAL_STR[TAL_T.indexOf(t)] * (B.dbl ? 2 : 1);
@@ -488,7 +494,7 @@ REG("Talisman User", {
               " ≥ " +
               p.total +
               ", blocked" +
-              talCounter(p, t, str)
+              talCounter(p, H, t, str)
           }
         : {
             txt:
@@ -538,13 +544,24 @@ function talEE(st, t) {
 // the set used by the last Barrier Talisman reaction; Barrier Refund: "Gain Mana Equivalent to the Barrier Strength of the Talisman
 // used"
 let TAL_USED = null;
+// the Barrier Talismans that protect st: their own (Talisman User with Mana Barrier), or a Near Ally's with Barrier Guardian
+// ("Characters can use a Barrier Talisman to protect an Ally")
+function talHolder(st) {
+  const mine = x => hasName(x, "Talisman User") && hasName(x, "Mana Barrier");
+  if (mine(st)) return st;
+  const g = groupOf(st);
+  return g
+    ? g.members.map(tabOf).find(x => x && x !== st && isAlly(x, st) && mine(x) && wallSpec(x, "Barrier Guardian")) ||
+        null
+    : null;
+}
 function talRun(p) {
   TAL_USED = null;
   return REGS["Talisman User"].reaction._body(p);
 }
 function talAfter(r) {
-  if (TAL_USED && talSpec(ST, "Barrier Refund")) {
-    const g = manaGain(ST, TAL_USED.str, C.stats.MM, "Barrier Refund");
+  if (TAL_USED && talSpec(TAL_USED.h, "Barrier Refund")) {
+    const g = manaGain(TAL_USED.h, TAL_USED.str, computeFor(TAL_USED.h).stats.MM, "Barrier Refund");
     if (g.n) r.txt += " · Barrier Refund: +" + g.n + " Mana";
   }
   TAL_USED = null;
@@ -558,17 +575,17 @@ const talElems = st => [
       .map(elemOf)
   )
 ];
-function talCounter(p, tier, str) {
+function talCounter(p, H, tier, str) {
   const A = tabOf(p.fromId);
-  if (!A || A === ST || !OFFR.includes(p.type) || rangeBetween(ST, A) !== "Near" || !talSpec(ST, "Counter Barrier"))
+  if (!A || A === H || !OFFR.includes(p.type) || rangeBetween(H, A) !== "Near" || !talSpec(H, "Counter Barrier"))
     return "";
   const d = TAL_CB[TAL_T.indexOf(tier)] || 20;
-  pushIncoming(A, ST, {
+  pushIncoming(A, H, {
     type: "SPELL",
     label: "Counter Barrier (Mana Blast, " + tier + " Talismans)",
     total: str,
     dmg: d,
-    part: cbPartOf(ST, A)
+    part: cbPartOf(H, A)
   });
   return " · Counter Barrier: a " + d + " Mana Blast at " + tabName(A) + " (avoid: " + str + ")";
 }

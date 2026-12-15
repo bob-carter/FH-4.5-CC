@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.219.0",
+  "version": "0.7.220.0",
   "changelog": [
+    {
+      "v": "0.7.220.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Talisman User: Barrier Guardian - a Near Ally with Talisman User, Mana Barrier and Barrier Guardian protects them with their own Barrier Talismans; Mana Barrier alone no longer shows the Barrier Talismans reaction."
+      ]
+    },
     {
       "v": "0.7.219.0",
       "date": "2026-12-15",

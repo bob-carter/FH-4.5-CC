@@ -43298,5 +43298,23 @@
   {
    "a": "The first two Specializations that come into play in a Turn are the two; others don't apply that Turn."
   }
+ ],
+ "v220.talGuard": [
+  {
+   "b": "Soul",
+   "q": "Characters can use a Barrier Talisman to protect an Ally."
+  },
+  {
+   "a": "A Near Ally (same Group) with Talisman User, Mana Barrier and Barrier Guardian uses their own Barrier Talisman set; Barrier Guardian counts as one of their Two Specializations that Turn."
+  }
+ ],
+ "v220.talNeedsTU": [
+  {
+   "b": "Soul",
+   "q": "Barrier Talismans are capable of using All Nine Mana Barrier Specializations."
+  },
+  {
+   "a": "Barrier Talismans are Talisman User's: Mana Barrier alone has none."
+  }
  ]
 }
