@@ -43424,5 +43424,19 @@
   {
    "a": "Allies only: the Attack Order user participating keeps their own bonus."
   }
+ ],
+ "v227.soCorr": [
+  {
+   "b": "Items",
+   "q": "Pure is the default, but Corrupted can be used if the User has high enough Corruption."
+  },
+  {
+   "b": "Magic",
+   "q": "Corruption Stage: Sinful or Higher"
+  },
+  {
+   "b": "Base",
+   "q": "Although Enemies do not have Corruption, they are able to choose Traits regardless of their Corruption Requirement."
+  }
  ]
 }

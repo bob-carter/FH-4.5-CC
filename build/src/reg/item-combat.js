@@ -204,8 +204,11 @@ REG("Iron Bell", {
   }
 });
 // Spiritual Object: "Each Spiritual Object is attuned to One Elemental" (o.so: Wand, Cup, Dagger or Coin); Combat Spells cast with
-// them always use it (Pure; o.soVer Corrupted by choice); Equipped together: Wand + Dagger = Fulgur, Cup + Coin = Glacialis, All Four
+// them always use it (Pure; o.soVer Corrupted, which needs Corruption Stage Sinful or Higher by the user's ruling, like the Corrupted
+// Elemental Traits; Enemies have no Corruption and skip it); Equipped together: Wand + Dagger = Fulgur, Cup + Coin = Glacialis, All Four
 // = Sacratus or Malignus (picked on the first one, o.soUse)
+const soCorrOK = st =>
+  st.id.type === "Enemy" || STAGE_ORDER.indexOf(computeFor(st).stage) >= STAGE_ORDER.indexOf("Sinful");
 const SO_EL = { Wand: "Incendium", Cup: "Nympha", Dagger: "Ventus", Coin: "Terra" };
 function soElems(st) {
   const k = new Set(itemsNamed(st, "Spiritual Object").map(x => x.so || "Wand")),
@@ -224,7 +227,8 @@ REG("Spiritual Object", {
       `<label class="inline">Object ${sel(`items.${i}.so`, Object.keys(SO_EL), o.so || "Wand", 'style="width:auto"')}</label>` +
       (first
         ? `<label class="inline">Combat Spells use ${sel(`items.${i}.soUse`, L, L.includes(o.soUse) ? o.soUse : L[0], 'style="width:auto"')}</label>` +
-          chk(`items.${i}.soVer`, !!o.soVer, "Corrupted")
+          chk(`items.${i}.soVer`, !!o.soVer, "Corrupted") +
+          (o.soVer && !soCorrOK(st) ? '<span class="muted">needs Sinful or Higher: Pure is used</span>' : "")
         : "")
     );
   },
@@ -234,7 +238,7 @@ REG("Spiritual Object", {
     const L = soElems(st),
       el = L.includes(o.soUse) ? o.soUse : L[0];
     if (!el) return;
-    P.imbue = [/^(Sacratus|Malignus)$/.test(el) ? el : el + (o.soVer ? ": Corrupted" : ": Pure")];
+    P.imbue = [/^(Sacratus|Malignus)$/.test(el) ? el : el + (o.soVer && soCorrOK(st) ? ": Corrupted" : ": Pure")];
     P.label += " (" + P.imbue[0] + ", Spiritual Object)";
   },
   // Minor and Moderate Combat Spells cost no Mana
