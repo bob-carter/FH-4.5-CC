@@ -5403,4 +5403,8 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
   {
     rule("v222.cerLegs","Hat, Ceremonial: Damage Opponent with Legs 3 Times without having them Bound.",()=>{ const [A,X]=pair(); const o=h.give(A,E.find(e=>e.n==="Hat"&&e.b==="Item"),{eq:true}); o.tier=7; o.cer=4; h.go(A); ACT.startBattle(); const R=REGS.Hat, hit=(u)=>R.landed(A,o,X,{type:"ATT",using:u},10); hit("Left Leg"); hit("Right Arm"); X.boundBy={"Left Arm":{by:TAB_ID(A)}}; hit("Left Leg"); X.boundBy={}; hit("Right Leg"); const a=cerMet(A,o); hit("Left Leg"); return [[false,true],[a,cerMet(A,o)]]; });
   }
+  // ---- partial build-out 72: Spiritual Object's Elemental attunement (v0.7.223.0)
+  {
+    rule("v223.soAttune","Spiritual Object: Each Spiritual Object is attuned to One Elemental. Combat Spells with them will always use the Elemental attuned to them regardless of what Elementals or lack of the User has. Pure is the default. Wand + Dagger = Fulgur; Cup + Coin = Glacialis; All Four Spiritual Objects = Sacratus or Malignus",()=>{ const [A]=pair(); const SO=E.find(e=>e.n==="Spiritual Object"&&e.b==="Item"); const w=h.give(A,SO,{eq:true,so:"Wand"}); h.go(A); const R=REGS["Spiritual Object"]; const P1={type:"SPELL",dmg:20,label:"Bolt",imbue:["Glacialis: Pure"]}; R.send(A,w,P1); const d=h.give(A,SO,{eq:true,so:"Dagger"}); h.go(A); const L2=soElems(A); w.soUse="Fulgur"; const P2={type:"SPELL",dmg:20,label:"Bolt"}; R.send(A,w,P2); const P3={type:"SPELL",dmg:0,label:"Hex",imbue:[]}; R.send(A,w,P3); return [[["Incendium: Pure"],["Ventus","Incendium","Fulgur"].sort(),["Fulgur: Pure"],[]],[P1.imbue,L2.slice().sort(),P2.imbue,P3.imbue]]; });
+  }
   return out; };

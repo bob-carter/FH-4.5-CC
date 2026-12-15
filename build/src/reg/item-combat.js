@@ -176,9 +176,41 @@ REG("Iron Bell", {
     }
   }
 });
+// Spiritual Object: "Each Spiritual Object is attuned to One Elemental" (o.so: Wand, Cup, Dagger or Coin); Combat Spells cast with
+// them always use it (Pure; o.soVer Corrupted by choice); Equipped together: Wand + Dagger = Fulgur, Cup + Coin = Glacialis, All Four
+// = Sacratus or Malignus (picked on the first one, o.soUse)
+const SO_EL = { Wand: "Incendium", Cup: "Nympha", Dagger: "Ventus", Coin: "Terra" };
+function soElems(st) {
+  const k = new Set(itemsNamed(st, "Spiritual Object").map(x => x.so || "Wand")),
+    L = [...k].map(x => SO_EL[x]);
+  if (k.has("Wand") && k.has("Dagger")) L.push("Fulgur");
+  if (k.has("Cup") && k.has("Coin")) L.push("Glacialis");
+  if (k.size === 4) L.push("Sacratus", "Malignus");
+  return L;
+}
 REG("Spiritual Object", {
   order: 5,
-  // Minor and Moderate Combat Spells cost no Mana (its Elemental attunement is rule text)
+  itemUI(st, o, i) {
+    const first = firstCopy(st, o),
+      L = soElems(st);
+    return (
+      `<label class="inline">Object ${sel(`items.${i}.so`, Object.keys(SO_EL), o.so || "Wand", 'style="width:auto"')}</label>` +
+      (first
+        ? `<label class="inline">Combat Spells use ${sel(`items.${i}.soUse`, L, L.includes(o.soUse) ? o.soUse : L[0], 'style="width:auto"')}</label>` +
+          chk(`items.${i}.soVer`, !!o.soVer, "Corrupted")
+        : "")
+    );
+  },
+  // Combat Spells (a Spell roll with damage) carry the attuned Elemental, replacing any other
+  send(st, o, P) {
+    if (!firstCopy(st, o) || P.type !== "SPELL" || P.textSpell || !((P.dmg | 0) > 0)) return;
+    const L = soElems(st),
+      el = L.includes(o.soUse) ? o.soUse : L[0];
+    if (!el) return;
+    P.imbue = [/^(Sacratus|Malignus)$/.test(el) ? el : el + (o.soVer ? ": Corrupted" : ": Pure")];
+    P.label += " (" + P.imbue[0] + ", Spiritual Object)";
+  },
+  // Minor and Moderate Combat Spells cost no Mana
   castCost(st, o, c) {
     if (!firstCopy(st, o)) return;
     const t = (st.roll.type || "").replace("SPELL:", "");

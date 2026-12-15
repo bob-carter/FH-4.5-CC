@@ -142,6 +142,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Talisman User: Barrier Guardian (v0.7.220.0) | "Characters can use a Barrier Talisman to protect an Ally." | Whose Talismans and Specializations apply? | The protecting Ally’s own set (Tier, count, Specializations); Barrier Guardian counts as one of their Two that Turn. |
 | Talisman User: Bounce (v0.7.221.0) | "All Combat Spells can be Reflected back at an Opponent with. Non-Damaging Spells can be Reflected back as well with Any Moderate Talisman." | Only when the Talismans block the Spell, and does "Any Moderate Talisman" include higher Tiers? | Reflected only when blocked; Moderate or higher. |
 | Hat, Ceremonial: the Legs Condition (v0.7.222.0) | "Damage Opponent with Legs 3 Times without having them Bound." | Is "them" the Opponent (not Bound by the wearer) or the wearer’s Legs? | The Opponent: a Leg Attack that deals Damage counts only if the wearer isn’t Binding that Opponent. |
+| Spiritual Object: Corrupted and which Combat Spells (v0.7.223.0) | "Combat Spells with them will always use the Elemental attuned to them regardless of what Elementals or lack of the User has. Pure is the default, but Corrupted can be used if the User has high enough Corruption." | How much Corruption is "high enough", and does every Combat Spell cast while holding one count? | Corrupted is a toggle on the Item (no Corruption check); every Combat Spell cast while it is held uses the picked Elemental. |
 
 ## Settled (user rulings)
 
