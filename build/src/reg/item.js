@@ -90,7 +90,10 @@ function shieldTake(o, p, res, dub) {
   dnNote(itemName(o), Math.min(dn, p.dmg | 0));
   if (dn) out.push("Damage Negation d" + dnD + " = " + dn + dnTag("shield"));
   if (fulgur && dnD) out.push("Fulgur bypasses its Damage Negation");
-  if ((d > 0 || p.shatter) && (p.type === "ATT" || p.type === "SPELL")) {
+  // Anima: "Anima Shields are Invulnerable. They Cost 5 Max HP for Every Attack they endure" (Defense Shatter still bypasses it)
+  const animaShd = !dub && !!ST.cur.anima && !p.shatter;
+  if (animaShd && (p.type === "ATT" || p.type === "SPELL")) out.push(animaMaxHP(ST, 5, "Anima Shield: Invulnerable"));
+  else if ((d > 0 || p.shatter) && (p.type === "ATT" || p.type === "SPELL")) {
     const mx = dub ? o.odMax | 0 || o.od | 0 : ip.od || 0,
       cur = o.od ?? mx,
       idl = idealItemHit(o, d, p); // Tsukumogami · Ideal (reg/mods-tsuku.js)

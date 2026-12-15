@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.228.0",
+  "version": "0.7.229.0",
   "changelog": [
+    {
+      "v": "0.7.229.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Unrefined Gemstone: the absorbed action can be Released at a Target for 1 AP with the Original's Roll Strength (once; the Gemstone is then empty).",
+        "Anima: Imbued Mana Barriers always succeed and Imbued Shields are Invulnerable, each for 5 Max HP per Attack endured.",
+        "Heart Knight: every Status Effect is ignored during the trance."
+      ]
+    },
     {
       "v": "0.7.228.0",
       "date": "2026-12-15",

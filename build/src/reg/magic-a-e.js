@@ -35,9 +35,29 @@ REG("Amplify", {
     if (info && info.sr && info.sr.name === "Sticks & Stones") P.amp = 1;
   }
 });
+// Anima paid with Max HP (an "Anima cost" effect, restored when the battle ends), or another way (animaPay: Blessing)
+function animaMaxHP(st, n, why) {
+  if (REG_N && regFirst("animaPay", st, n)) return why + " (paid another way)";
+  const e = fxNamed(st, "Anima cost");
+  if (e) e.mods.HP = (e.mods.HP | 0) - n;
+  else
+    addEffect(st, {
+      name: "Anima cost",
+      src: "Anima",
+      mods: { HP: -n },
+      note: "Max HP spent on Anima (restored when the battle ends)"
+    });
+  return why + ": Max HP −" + n;
+}
 REG("Anima", {
   order: 5,
   magicPierce: true,
+  // "Anima Mana Barriers will Always Succeed regardless of Roll": 5 Max HP for Every Attack they endure
+  defendResult(st, o, win, p, k) {
+    if (k !== "BAR" || !st.cur.anima) return win;
+    log("Anima", animaMaxHP(st, 5, "Anima Mana Barrier: always succeeds"));
+    return true;
+  },
   // an Anima Imbued roll that lands: Any One Special Status Effect of Choice on the Opponent (Doc of 2026-12-07: no Top Twenty
   // Percent gate any more)
   landed(A, o, T, p) {

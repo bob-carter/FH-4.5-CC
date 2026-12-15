@@ -769,15 +769,46 @@ const GEMS_ELEM = {
 };
 REG("Unrefined Gemstone", {
   order: 5,
-  // 1 AP: absorbs an incoming action imbued with its gem's Elemental (negated); charged, it halves the damage of that
-  // Pure Elemental. Releasing the absorbed action is rule text.
-  itemUI: (st, o, i) =>
-    `<label class="inline">${sel(
-      `items.${i}.gem`,
-      Object.keys(GEMS_ELEM).map(g => [g, g + " (" + GEMS_ELEM[g] + ")"]),
-      o.gem || "Sunstone",
-      'style="width:auto"'
-    )}</label>${o.charged ? '<span class="chip">charged</span>' : ""}`,
+  // 1 AP: absorbs an incoming action imbued with its gem's Elemental (negated, kept in o.abs); charged, it halves the damage of
+  // that Pure Elemental. Its Use (1 AP) releases the absorbed action at a Target with the Original's Roll Strength, Once: the
+  // Gemstone is then empty and needs to Absorb another Elemental
+  itemUI: (st, o, i) => {
+    const L = TABS.filter(t => t !== st && !isAlly(t, st));
+    return (
+      `<label class="inline">${sel(
+        `items.${i}.gem`,
+        Object.keys(GEMS_ELEM).map(g => [g, g + " (" + GEMS_ELEM[g] + ")"]),
+        o.gem || "Sunstone",
+        'style="width:auto"'
+      )}</label>${o.charged ? '<span class="chip">charged</span>' : ""}` +
+      (o.abs && L.length
+        ? `<label class="inline">Release at ${sel(
+            `items.${i}.to`,
+            L.map(t => [TAB_ID(t), tabName(t)]),
+            o.to || TAB_ID(L[0]),
+            'style="width:auto"'
+          )}</label>`
+        : "")
+    );
+  },
+  use: {
+    cost: { AP: 1 },
+    avail: o => !!o.abs,
+    run(st, o) {
+      const L = TABS.filter(t => t !== st && !isAlly(t, st)),
+        t = tabOf(o.to) && L.includes(tabOf(o.to)) ? tabOf(o.to) : L[0];
+      if (!t || !o.abs) {
+        note("No Target to release the absorbed Elemental at.");
+        return false;
+      }
+      const a = o.abs;
+      pushIncoming(t, st, Object.assign({}, a, { label: a.label + " (released from an Unrefined Gemstone)" }));
+      delete o.abs;
+      delete o.charged;
+      delete o.to;
+      return "released " + (a.imbue || []).join(", ") + " at " + tabName(t) + " (Roll Strength " + (a.total | 0) + ")";
+    }
+  },
   reaction: {
     has: () => itemsNamed(ST, "Unrefined Gemstone").some(o => !o.charged),
     when: p => (p.imbue || []).length > 0,
@@ -789,6 +820,16 @@ REG("Unrefined Gemstone", {
       if (!o) return { txt: "no Gemstone of this Elemental" };
       ST.cur.ap = Math.max(0, ST.cur.ap - 1);
       o.charged = GEMS_ELEM[o.gem || "Sunstone"];
+      o.abs = {
+        type: p.type,
+        label: p.label || p.type,
+        total: p.total | 0,
+        dmg: p.dmg | 0,
+        tier: p.tier || null,
+        textSpell: p.textSpell || null,
+        imbue: (p.imbue || []).slice(),
+        part: p.part || "Main Body"
+      };
       return { negate: 1, txt: "absorbed " + o.charged + " · −1 AP" };
     }
   },

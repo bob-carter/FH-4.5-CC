@@ -1,7 +1,9 @@
-Full check: current v0.7.228.0 against HEAD (7be0868)
-Goldens: 2440 / 2441 match; 1 differ: Body:Semen Conversion|H (setup: state)
+Full check: current v0.7.229.0 against HEAD (60dbb3b)
+Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: identical (479 entries)
-Rules: 2688 / 2688 pass
+Tables: 1 differences (479 entries)
+  RX Unrefined Gemstone: differs
+Rules: 2690 / 2691 pass
+  sample.hand: expected [], got ["s23: expected [true,true,true], got [true,true,false]"]
 Files: 71 / 71 pass
-FAILED in 249 s
+FAILED in 250 s

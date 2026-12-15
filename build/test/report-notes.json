@@ -1482,8 +1482,8 @@
   ],
   [
    "Unrefined Gemstone",
-   "Reaction (1 AP): absorbs an action imbued with its gem's Elemental; charged, halves that Pure Elemental's damage.",
-   "Releasing the absorbed action; the Corrupted damage-potential halving."
+   "Reaction (1 AP): absorbs an action imbued with its gem's Elemental; charged, halves that Pure Elemental's damage; its Use (1 AP) releases the absorbed action at a chosen Opponent with the Original's Roll Strength, Once.",
+   "The Corrupted damage-potential halving."
   ],
   [
    "Augmented Reality Visor",
@@ -1567,8 +1567,8 @@
   ],
   [
    "Anima",
-   "Paying with Max HP; Anima imbues on Attacks and Spells; a Top 20% Imbued roll inflicts One Special Status Effect of Choice.",
-   "Imbued Mana Barriers always succeeding, Invulnerable Shields costing 5 Max HP per Attack; the Max HP loss from Sexual Damage of Sensitivity Rolls."
+   "Paying with Max HP; Anima imbues on Attacks and Spells; a Top 20% Imbued roll inflicts One Special Status Effect of Choice; Imbued Mana Barriers always succeeding and Imbued Shields Invulnerable (Defense Shatter aside), each for 5 Max HP per Attack.",
+   "The Max HP loss from Sexual Damage of Sensitivity Rolls."
   ],
   [
    "Suckle",
@@ -1682,8 +1682,8 @@
   ],
   [
    "Heart Knight",
-   "The d100 and doublings, damage received halved, Enduring Attacks during Penetration.",
-   "All Status Effects Ignored, and Sensitivity Roll results (Mana Loss, Damage, Additional Effects) Ignored: by hand."
+   "The d100 and doublings, damage received halved, Enduring Attacks during Penetration; All Status Effects Ignored (immune while in the trance).",
+   "Sensitivity Roll results (Mana Loss, Damage, Additional Effects) Ignored: by hand."
   ],
   [
    "Projection",

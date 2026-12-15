@@ -43454,5 +43454,23 @@
    "b": "Body",
    "q": "this makes Equipping Gloves impossible unless they are Disabled with Retractable."
   }
+ ],
+ "v229.gemRelease": [
+  {
+   "b": "Items",
+   "q": "They can release the Elemental within the Gemstone for 1 AP at a Target, mimicking the same Elemental Spell or Physical Action that had been Absorbed. The Roll Strength used will be the Same as the Original Action. This can only be used Once and the Gemstone will need to Absorb another Elemental."
+  }
+ ],
+ "v229.animaDef": [
+  {
+   "b": "Magic",
+   "q": "Anima Mana Barriers will Always Succeed regardless of Roll. Anima Shields are Invulnerable. They Cost 5 Max HP for Every Attack they endure."
+  }
+ ],
+ "v229.hkStatus": [
+  {
+   "b": "Magic",
+   "q": "All Status Effects are Ignored."
+  }
  ]
 }
