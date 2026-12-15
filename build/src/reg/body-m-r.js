@@ -102,6 +102,30 @@ REG("Metallic Frame", {
     return r;
   },
   rules: { scentless: 1 }, // Nosey Snout can't smell them
+  // "Any Damage sustained can be repaired by spending Mana Equivalent to the Amount of HP Lost … This can only be done after Battle":
+  // 1 Mana per HP, Main Body first, then the other parts (their own Mana, up to the amount asked)
+  ability: {
+    name: "Repair with Mana (after Battle)",
+    ok: () => (ST.cur.inBattle ? "Only after Battle" : (ST.cur.mm | 0) < 1 ? "No Mana" : ""),
+    ui: () => numIn("HP (blank: all)"),
+    use: i => {
+      const c = computeFor(ST),
+        L = ["Main Body"].concat(c.parts.map(p => p.n).filter(n => n !== "Main Body"));
+      let left = Math.min(ST.cur.mm | 0, +i.n > 0 ? +i.n : 1e9),
+        spent = 0;
+      L.forEach(n => {
+        const a = Math.min(left, Math.max(0, c.maxOf(n) - c.hpOf(n)));
+        if (a > 0) {
+          ST.hp[n] = c.hpOf(n) + a;
+          left -= a;
+          spent += a;
+        }
+      });
+      if (!spent) return "Metallic Frame: nothing to repair";
+      ST.cur.mm -= spent;
+      return "Metallic Frame repaired: +" + spent + " HP for " + spent + " Mana";
+    }
+  },
   // viruses hit the Main Body
   techPart() {
     return "Main Body";

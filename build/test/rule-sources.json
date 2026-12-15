@@ -43201,5 +43201,35 @@
   {
    "a": "Each revived Body Part at Zero comes back at Half of its own Max HP."
   }
+ ],
+ "v216.dhOverflow": [
+  {
+   "b": "Magic",
+   "q": "Overflowing Vitality | Can Restore HP up to over Triple of Max HP."
+  }
+ ],
+ "v216.dhNecro": [
+  {
+   "b": "Magic",
+   "q": "Necromancy | Revived Characters are given both Undead and Avatar."
+  }
+ ],
+ "v216.animal200": [
+  {
+   "b": "Curses",
+   "q": "Even after a Successful Resistance Roll, the Character will have to make an Additional Resistance Roll to prevent the Effect from Triggering for Every +200 PP above the Minimum Pleasure Threshold of the Effect."
+  },
+  {
+   "a": "One more Resistance Roll each time their PP rises past the Threshold +200, +400 …, while that Effect hasn't Triggered."
+  }
+ ],
+ "v216.mfRepair": [
+  {
+   "b": "Body",
+   "q": "Any Damage sustained can be repaired by spending Mana Equivalent to the Amount of HP Lost or with Tinker. This can only be done after Battle."
+  },
+  {
+   "a": "1 Mana per HP, the Main Body first; their own Mana only."
+  }
  ]
 }

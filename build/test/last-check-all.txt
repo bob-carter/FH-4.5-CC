@@ -1,10 +1,9 @@
-Full check: current v0.7.215.0 against HEAD (f35040b)
-Goldens: 2439 / 2441 match; 2 differ: Soul:Shinobi No Jutsu|H (entry action: state/log), Soul:Shinobi No Jutsu|E (entry action: state/log)
+Full check: current v0.7.216.0 against HEAD (d69f948)
+Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 3 differences (477 entries)
-  FX_DEFS Slow Heal: differs
-  RX : key order differs
-  RX Shinobi No Jutsu: added
-Rules: 2664 / 2664 pass
+Tables: 2 differences (478 entries)
+  ABIL : key order differs
+  ABIL Metallic Frame: added
+Rules: 2668 / 2668 pass
 Files: 71 / 71 pass
-FAILED in 250 s
+FAILED in 247 s

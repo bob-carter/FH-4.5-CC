@@ -396,10 +396,10 @@ function hibernateCheck(total) {
   hibernateApply(e);
   return " · Hibernate stage " + s0 + " → " + e.stage;
 }
-// Overflowing Vitality: the caster's heals may go up to double Max HP
+// Overflowing Vitality: the caster's heals may go up to double Max HP (Divine Healer: "up to over Triple of Max HP")
 function ovX(e, st) {
   const by = (e.sus && tabOf(e.sus.by)) || TABS.find(t => tabName(t) === e.src) || st;
-  return regRule(by, "vitalityX2") ? 2 : 1;
+  return regRule(by, "vitalityX2") ? (regRule(by, "divineHealer") ? 3 : 2) : 1;
 }
 
 // ---- roll hooks (doCombatRoll)

@@ -781,10 +781,14 @@ REG("Necromancy", {
       }
     });
     t.side = sideOf(ST);
-    const uk = Object.keys(BYKEY).find(k => BYKEY[k].n === "Undead");
-    if (uk && !t.chars.some(o => o.key === uk))
-      t.chars.push({ id: uid(), key: uk, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true });
-    return tabName(t) + " rises as an Undead ally (" + n + " parts at 1 HP)";
+    // Divine Healer: "Revived Characters are given both Undead and Avatar"
+    const give = ["Undead"].concat(regRule(ST, "divineHealer") ? ["Avatar"] : []);
+    give.forEach(nm => {
+      const uk = Object.keys(BYKEY).find(k => BYKEY[k].n === nm);
+      if (uk && !t.chars.some(o => o.key === uk))
+        t.chars.push({ id: uid(), key: uk, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true });
+    });
+    return tabName(t) + " rises as an " + give.join(" and ") + " ally (" + n + " parts at 1 HP)";
   }
 });
 REG("Nurse", {

@@ -41,12 +41,15 @@ REG("Animalistic", {
       return " · Animalistic (Breeder): Mindbreak";
     }
   },
-  // thresholds as PP rises; Mating Season (300): PP can't fall below 300
+  // thresholds as PP rises; "Even after a Successful Resistance Roll, the Character will have to make an Additional Resistance Roll
+  // to prevent the Effect from Triggering for Every +200 PP above the Minimum Pleasure Threshold of the Effect" (each +200 crossed);
+  // Mating Season (300): PP can't fall below 300
   ppChange(st, o, was, p) {
     if (p > was)
       [0, 50, 100, 300, 600, 1000].forEach(b => {
-        if (was < b + (b ? 0 : 1) && p >= b && b > 0 && !(bcS(o).bands || {})[b])
-          curseAct(st, "Animalistic", { band: b });
+        if (b <= 0) return;
+        for (let m = b; m <= p; m += 200)
+          if (was < m && !(bcS(o).bands || {})[b]) curseAct(st, "Animalistic", { band: b, extra: m > b ? m - b : 0 });
       });
     if ((bcS(o).bands || {})[300] && !bcS(o).seasonOff && st.cur.pp < 300) {
       st.cur.pp = 300;

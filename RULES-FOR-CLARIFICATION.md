@@ -131,6 +131,8 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Divine Healer: Heal and Slow Heal extras (v0.7.215.0) | "Heal \| Extra +20%." / "Slow Heal \| Extra +5%." | Added points (Minor Heal 20% becomes 40%) or 20% more of what was Restored (20% becomes 24%)? | Added points: Heal +20 points of Max Total HP %, Slow Heal +5 points. |
 | Divine Healer: Revive (v0.7.215.0) | "Revive \| Gain Half of Max HP (Rounded Down)." | Half of the Max Total HP spread over the parts, or each part at Zero back at Half of its own Max? | Each revived Body Part comes back at Half of its own Max HP. |
 | Teleportation: Once per Turn on Another Character (v0.7.215.0) | "they can only Teleport Another Character a Max of Once per Turn." | Does a second attempt cost anything? | It is refused before the roll; nothing is spent. |
+| Animalistic: the extra Resistance Rolls (v0.7.216.0) | "Even after a Successful Resistance Roll, the Character will have to make an Additional Resistance Roll to prevent the Effect from Triggering for Every +200 PP above the Minimum Pleasure Threshold of the Effect." | Is it rolled once on crossing each +200, or again on every PP gain while above it? | One more roll each time PP rises past the Threshold +200, +400 …; Strange Sensitivity (≥0 PP) has none. |
+| Metallic Frame: Repairing with Mana (v0.7.216.0) | "Any Damage sustained can be repaired by spending Mana Equivalent to the Amount of HP Lost or with Tinker. This can only be done after Battle." | Whose Mana, and which parts first? | Their own Mana, 1 per HP, the Main Body first, then the others; any amount up to what is lost. |
 
 ## Settled (user rulings)
 

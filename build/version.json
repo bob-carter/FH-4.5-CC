@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.215.0",
+  "version": "0.7.216.0",
   "changelog": [
+    {
+      "v": "0.7.216.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Divine Healer: Overflowing Vitality up to Triple of Max HP; Necromancy gives Undead and Avatar.",
+        "Animalistic: an Additional Resistance Roll for Every +200 PP above a Threshold not yet Triggered.",
+        "Metallic Frame: Repair with Mana after Battle (1 Mana per HP)."
+      ]
+    },
     {
       "v": "0.7.215.0",
       "date": "2026-12-15",
