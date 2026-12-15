@@ -42525,5 +42525,95 @@
    "r": "A Blessing brought down to 0 is only Disabled when Blessed Affinity is also Disabled (not in effect).",
    "d": "2026-12-15"
   }
+ ],
+ "v208.helpMe": [
+  {
+   "b": "Magic",
+   "q": "Their Voice can be used to compel an Opponent to use any of their Spells for their benefit."
+  },
+  {
+   "b": "Magic",
+   "q": "The Opponent will need to make a Resistance Roll against their Curse Roll. A Failed Roll will force them to Help them on their Next Turn, wasting an Action. The Enemy can choose what beneficial Spell they want."
+  },
+  {
+   "b": "Magic",
+   "q": "Any Spell that isn’t Cast at a Specific Tier will have its Tier decided randomly. The Opponent will Roll a 5 SIded Dice to Determine the Spell Tier it will be Cast at."
+  },
+  {
+   "b": "Magic",
+   "q": "Help Me … 1. Minor … 2. Moderate … 3. Major … 4. Monumental … 5. Magnificent"
+  }
+ ],
+ "v208.helpCod": [
+  {
+   "b": "Body",
+   "q": "Help Me | Waste Extra 1 AP using helpful Spells on Opponents."
+  },
+  {
+   "a": "The extra 1 AP comes off their next turn (when they help)."
+  }
+ ],
+ "v208.helpTwo": [
+  {
+   "b": "Body",
+   "q": "Help Me | Opponents can be forced to Cast Two Spells."
+  }
+ ],
+ "v208.projHelp": [
+  {
+   "b": "Magic",
+   "q": "Characters can magically send their Voice across great distances with crystal clear clarity, allowing them to use the following to effect Far and Distant Characters: … - Help Me"
+  }
+ ],
+ "v208.projVent": [
+  {
+   "b": "Magic",
+   "q": "allowing them to use the following to effect Far and Distant Characters: - High-Pitched Shriek - Ventriloquist"
+  }
+ ],
+ "v208.projCurse": [
+  {
+   "b": "Magic",
+   "q": "allowing them to use the following to effect Far and Distant Characters: … - Command - Task - Triggered"
+  }
+ ],
+ "v208.cgsCod": [
+  {
+   "b": "Body",
+   "q": "Come Get Some | Affects Character if Ally is Targeted."
+  },
+  {
+   "a": "A Codependent character is taunted with the Group when one of their Allies is in the Group Targeted, wherever they stand."
+  }
+ ],
+ "v208.spiralTask": [
+  {
+   "b": "Body",
+   "q": "Task | HP, Mana, and SP cannot be Recovered by Any Means until the Task is Completed or Canceled."
+  },
+  {
+   "a": "It applies when the one giving the Task has Spiral Pupils on and eye contact; a button on the Task row marks it Completed or Canceled."
+  }
+ ],
+ "v208.spiralTrig": [
+  {
+   "b": "Body",
+   "q": "Triggered | Every Successful Activation will lower Resistance by -1. This is Permanent until Triggered is Removed."
+  },
+  {
+   "a": "A Successful Activation is a Phrase that takes effect while someone with Spiral Pupils on has eye contact with them."
+  }
+ ],
+ "v208.spiralHK": [
+  {
+   "b": "Body",
+   "q": "Heart Knight | Can be Cast as an Immendate Spell that lasts until the Battle has Ended or they Remove the Effects by Recasting it."
+  }
+ ],
+ "v208.projRoar": [
+  {
+   "b": "Magic",
+   "q": "allowing them to use the following to effect Far and Distant Characters: … - Draconic Spirit: Debilitating Roar"
+  }
  ]
 }

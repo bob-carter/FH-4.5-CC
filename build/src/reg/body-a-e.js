@@ -802,6 +802,10 @@ REG("Come Get Some", {
       const g = ENC.groups.find(x => x.id === i.g);
       if (!g) return false;
       const L = g.members.map(tabOf).filter(t => t && t !== ST && !isAlly(t, ST));
+      // Codependency: Affects Character if Ally is Targeted (a Codependent opponent outside the group, Allied with someone in it)
+      TABS.filter(
+        t => t !== ST && !isAlly(t, ST) && !L.includes(t) && hasName(t, "Codependency") && L.some(u => isAlly(u, t))
+      ).forEach(t => L.push(t));
       L.forEach(t => {
         const o = fxNamed(t, "Come Get Some");
         if (o) {

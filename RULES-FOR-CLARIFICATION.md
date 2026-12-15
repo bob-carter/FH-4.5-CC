@@ -114,6 +114,10 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Taking Clothing from the Defeated (v0.7.201.0) | "Cannot be Taken during Battle even when Evasion is Disabled unless …" | Do the clothing groups' Take limits apply to a Defeated wearer while the battle lasts? | Yes: the limits hold for anyone while the battle lasts; outside battle there are none. |
 | Payload Vibrator: whose Semen (v0.7.202.0) | "Injects a combination of Semen from One of the following Balls Secondary Characteristics … Invigorating Cum (Willing Only)" | Whose Semen is it, and how much does its Invigorating Cum restore? | The Semen counts as from whoever placed it; Invigorating Cum gives the Willing amounts for the hole as a Level 1 Character's (Pussy +20 HP, +100 Mana). |
 | Birthing at a Short Rest (v0.7.202.0) | "Hostile Surroundings & Enemy Territory: Give Birth if a 1 or 2 is Rolled." | Which roll? | The Short Rest's own rest roll (d4 / d8); on a 1 or 2 she gives Birth and the Rest gives no Recovery. A Long Rest with a Birth due gives Birth and still recovers. |
+| Help Me with Codependency (v0.7.208.0) | "Help Me | Waste Extra 1 AP using helpful Spells on Opponents." | When is the extra AP lost? | It comes off their next turn (when they help). |
+| Come Get Some with Codependency (v0.7.208.0) | "Come Get Some | Affects Character if Ally is Targeted." | Who counts? | A Codependent character is taunted with the Group when one of their Allies is in the Group Targeted, wherever they stand. |
+| Spiral Pupils: Task (v0.7.208.0) | "Task | HP, Mana, and SP cannot be Recovered by Any Means until the Task is Completed or Canceled." | When does it apply, and how does the Task end? | When the one giving the Task has Spiral Pupils on with eye contact; a button on the Task row marks it Completed or Canceled. |
+| Spiral Pupils: Triggered (v0.7.208.0) | "Triggered | Every Successful Activation will lower Resistance by -1." | What is a Successful Activation? | A Phrase that takes effect while someone with Spiral Pupils on has eye contact with them. |
 
 ## Settled (user rulings)
 

@@ -1331,8 +1331,16 @@ REG("Sway", {
     }
   }
 });
+// Spiral Pupils on the one who gave the Task: HP, Mana and SP can't be Recovered by Any Means until it is Completed or Canceled
 REG("Task", {
   order: 10,
+  orders: { "always.turnStart": 10.16 },
+  always: {
+    turnStart(st) {
+      const o = (st.bc || []).find(x => BYKEY[x.key] && BYKEY[x.key].n === "Task" && !x.dis);
+      if (!(o && (o.s || {}).task)) taskSpiralEnd(st);
+    }
+  },
   restBlock(st, o) {
     if (bcS(o).task) return "Task: an Assigned Objective is unfinished, so Resting gives no benefits";
   },
@@ -1343,9 +1351,32 @@ REG("Task", {
     const S = o.s || {};
     if (S.task) return "Objective" + (S.task.what ? ": " + S.task.what : "");
   },
+  // the Assigned Objective done (or the Task Canceled): Resting works again; a Spiral Pupils block ends
+  rowUI(st, o) {
+    if (((o || {}).s || {}).task)
+      return `<button class="sm" data-a="taskDone" style="margin-top:4px">Objective completed / Task canceled</button>`;
+  },
+  actions: {
+    taskDone() {
+      const o = ST.bc.find(x => BYKEY[x.key] && BYKEY[x.key].n === "Task" && (x.s || {}).task);
+      if (!o) return;
+      delete o.s.task;
+      taskSpiralEnd(ST);
+      log("Task", "Objective completed: Resting and Recovery work again");
+      commit();
+    }
+  },
   curse: {
     on: (st, o, c) => {
       bcS(o).task = { by: c.by, what: c.order || "" };
+      const by = c.by ? tabOf(c.by) : null;
+      if (by && spiralOn(by, st) && !fxNamed(st, "Task (Spiral Pupils)"))
+        addEffect(st, {
+          name: "Task (Spiral Pupils)",
+          src: tabName(by),
+          flags: { noHeal: 1, noSPGain: 1, noMR: 1, noManaGain: 1 },
+          note: "HP, Mana and SP can't be Recovered by Any Means until the Task is Completed or Canceled"
+        });
       return "has an Assigned Objective: no benefits from Resting until it is done";
     },
     forced: () => "asks anyone for an objective to complete"
@@ -1358,6 +1389,7 @@ REG("Triggered", {
   mods(st, o) {
     const L = [],
       n = (o.s || {}).bwPerm | 0;
+    if ((o.s || {}).spiralRes) L.push(["RES", -o.s.spiralRes, "Triggered (Spiral Pupils, permanent)"]);
     if (n)
       L.push(
         ["SEN", n, "Brainwashing Headphones (Triggered, permanent ×" + n + ")"],
@@ -1406,6 +1438,9 @@ REG("Triggered", {
       if (u[j] === ST.cur.turn) return "That Phrase was already effective this turn (Once per Turn)";
       u[j] = ST.cur.turn;
       (o.k = o.k || {})[j] = ((o.k || {})[j] | 0) + 1;
+      // Spiral Pupils (someone looking into their eyes with it on): each Successful Activation −1 Resistance, until Triggered is Removed
+      const sp = TABS.find(t => t !== ST && spiralOn(t, ST));
+      if (sp) s.spiralRes = (s.spiralRes | 0) + 1;
       return (j ? "Submissive Phrase: Escape −" : "Horny Phrase: Sensitivity +") + o.k[j] + " in all";
     }
   },
@@ -1417,6 +1452,10 @@ REG("Triggered", {
   }
 });
 // Vibrancy: the Body Parts it can change (not the other genitals' ones)
+function taskSpiralEnd(st) {
+  const e = fxNamed(st, "Task (Spiral Pupils)");
+  if (e) removeEffect(st, e.id);
+}
 const vibOk = (st, o) =>
   BYKEY[o.key].k
     .map((k, i) => [k, i])

@@ -1483,6 +1483,7 @@ function manaRoom(st, cap, from) {
   return s ? Math.max(0, srcCap(s) - srcMM(s)) : cap == null ? Infinity : Math.max(0, cap - (st.cur.mm | 0));
 }
 function manaGain(st, n, cap, from) {
+  if (typeof fxFlag === "function" && fxFlag(st, "noManaGain")) return { n: 0, to: "" }; // Task (Spiral Pupils): no Mana Recovered
   n = Math.max(0, n | 0);
   n = fl(n * blessedF(st, "Overflowing Fountain")); // Sanctified: All Mana gained is Doubled
   const s = paFeeds(st, from) ? { kind: "pa", st } : drawSrc(st);

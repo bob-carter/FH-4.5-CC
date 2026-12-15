@@ -1018,7 +1018,10 @@ REG("Ventriloquist", {
     ok: voiceBlock,
     use: () => {
       const used = ST.cur.ventUsed || (ST.cur.ventUsed = []);
-      const O = nearOf(ST).filter(t => !isAlly(t, ST) && !used.includes(TAB_ID(t)));
+      // Projection: Far and Distant opponents too
+      const O = (hasName(ST, "Projection") ? TABS.filter(t => t !== ST) : nearOf(ST)).filter(
+        t => !isAlly(t, ST) && !used.includes(TAB_ID(t))
+      );
       if (!O.length) {
         note("Every Near opponent has already been distracted this battle.");
         return false;

@@ -708,15 +708,37 @@ REG("Haste", {
     note: "Offensive and Evasion ×2; AP ×2; can move while Threatened / Surrounded"
   })
 });
+// Spiral Pupils on the caster: cast as an Immediate Spell that lasts until the Battle has Ended (battleOnly), or until they Remove it
+// by Recasting it on the same character
 REG("Heart Knight", {
   // boosted: its Mana cost uses this Spell tier
   boostTier: "Major",
-  spellFx: () => ({
-    dice: { CORE: 100 },
-    mods: { "OFF*": 2, "EVA*": 2, "ESC*": 2, "STR*": 2, "BPD*": 2, "SP*": 2, "MR*": 2, "AP*": 2 },
-    flags: { dmgTakenHalf: 1, endure: 1 },
-    note: "Offensive / Evasion / Escape / Struggle use d100 and are doubled; BPD, SP, MR and AP doubled; damage received halved; can Endure Attacks during Penetration. Status Effects and Sensitivity results ignored (by hand); devoted to the caster"
-  })
+  spellFx: (t, x) => {
+    const sp = !!x && !!x.caster && spiralOn(x.caster, x.target);
+    if (sp && x.target) {
+      const old = fxList(x.target).find(e => e.name === "Heart Knight" && e.flags && e.flags.hkSpiral);
+      if (old) {
+        removeEffect(x.target, old.id);
+        return { skip: "Heart Knight Removed (Recast, Spiral Pupils)" };
+      }
+    }
+    return Object.assign(
+      hkFx(),
+      sp
+        ? {
+            sustained: false,
+            flags: Object.assign(hkFx().flags, { hkSpiral: 1, battleOnly: 1 }),
+            note: hkFx().note + " · Spiral Pupils: Immediate, until the Battle has Ended or Recast"
+          }
+        : {}
+    );
+  }
+});
+const hkFx = () => ({
+  dice: { CORE: 100 },
+  mods: { "OFF*": 2, "EVA*": 2, "ESC*": 2, "STR*": 2, "BPD*": 2, "SP*": 2, "MR*": 2, "AP*": 2 },
+  flags: { dmgTakenHalf: 1, endure: 1 },
+  note: "Offensive / Evasion / Escape / Struggle use d100 and are doubled; BPD, SP, MR and AP doubled; damage received halved; can Endure Attacks during Penetration. Status Effects and Sensitivity results ignored (by hand); devoted to the caster"
 });
 REG("Heartthrob", {
   order: 5,
@@ -828,29 +850,49 @@ REG("Help Me", {
       const t = tabOf(ST.roll.vs);
       if (t && (Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(x => (x | 0) > 0)))
         return "Can't be used on a Bound or Penetrated opponent";
-      if (t && rangeBetween(ST, t) !== "Near") return "The Opponent must be Near";
+      if (t && rangeBetween(ST, t) !== "Near" && !hasName(ST, "Projection"))
+        return "The Opponent must be Near (Projection: Far and Distant too)";
       if (t && !elevReach(ST, t)) return "Can't reach " + tabName(t) + " (" + elevOf(t) + ") from " + elevOf(ST);
       return "";
     },
     def: ["RES"],
     replace: 1,
+    // Spiral Pupils on the caster: Two Spells; Codependency on the Opponent: an extra 1 AP wasted (taken from their next turn)
     land: p => {
       const r = rnd(5),
-        tier = TIERS5[r - 1];
+        tier = TIERS5[r - 1],
+        A = tabOf(p.fromId),
+        two = !!A && spiralOn(A, ST),
+        cod = hasName(ST, "Codependency");
+      if (cod) ST.cur.apDebt = (ST.cur.apDebt | 0) + 1;
       addEffect(ST, {
         name: "Help Me",
         src: p.from,
         turns: 1,
+        flags: two ? { helpTwo: 1 } : {},
         note:
-          "Must use one of their Spells to benefit " +
+          "Must use " +
+          (two ? "two of their Spells (Spiral Pupils)" : "one of their Spells") +
+          " to benefit " +
           p.from +
           " next turn (a Spell without a set Tier: d5 = " +
           r +
           ", " +
           tier +
-          ")"
+          ")" +
+          (cod ? "; Codependency: 1 extra AP wasted" : "")
       });
-      return "Compelled to help " + p.from + " · d5 = " + r + ": " + tier + " if the Spell has no set Tier";
+      return (
+        "Compelled to help " +
+        p.from +
+        (two ? " with Two Spells (Spiral Pupils)" : "") +
+        " · d5 = " +
+        r +
+        ": " +
+        tier +
+        " if the Spell has no set Tier" +
+        (cod ? " · Codependency: −1 AP next turn" : "")
+      );
     }
   }
 });

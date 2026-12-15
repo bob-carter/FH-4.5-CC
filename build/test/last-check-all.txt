@@ -1,7 +1,10 @@
-Full check: current v0.7.207.0 against HEAD (42a2c07)
+Full check: current v0.7.208.0 against HEAD (e30fe54)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: identical (476 entries)
-Rules: 2598 / 2598 pass
+Tables: 3 differences (476 entries)
+  SR Help Me: differs
+  FX_DEFS Heart Knight: differs
+  CURSE Task: differs
+Rules: 2609 / 2609 pass
 Files: 71 / 71 pass
-PASSED in 252 s
+FAILED in 256 s

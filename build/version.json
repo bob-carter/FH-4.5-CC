@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.207.0",
+  "version": "0.7.208.0",
   "changelog": [
+    {
+      "v": "0.7.208.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Help Me: with Spiral Pupils on, the Opponent can be forced to Cast Two Spells; a Codependent Opponent wastes 1 extra AP (from their next turn)",
+        "Spiral Pupils: Heart Knight can be Cast as an Immediate Spell lasting until the Battle ends (Recasting removes it); a Task given with it blocks HP, Mana and SP Recovery until Completed or Canceled (a button on the Task row); each Triggered Phrase gives −1 Resistance until Triggered is Removed",
+        "Codependency: Come Get Some also taunts a Codependent character when one of their Allies is in the Group targeted",
+        "Projection: Help Me, Ventriloquist and Debilitating Roar reach Far and Distant Opponents"
+      ]
+    },
     {
       "v": "0.7.207.0",
       "date": "2026-12-15",

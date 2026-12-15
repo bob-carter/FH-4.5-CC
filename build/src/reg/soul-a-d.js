@@ -1058,7 +1058,9 @@ REG("Draconic Spirit", {
     ok: () => (drakeTal(ST) !== "Debilitating Roar" ? "Needs the Debilitating Roar talent" : roarShut()),
     use: () => {
       const r = rollTotal(ST, "ATT"),
-        L = TABS.filter(t => t !== ST && (megaphoneOn(ST) || rangeBetween(ST, t) === "Near"));
+        L = TABS.filter(
+          t => t !== ST && (megaphoneOn(ST) || hasName(ST, "Projection") || rangeBetween(ST, t) === "Near")
+        ); // Projection: Far and Distant too
       L.forEach(t =>
         pushIncoming(t, ST, {
           type: "ATT",

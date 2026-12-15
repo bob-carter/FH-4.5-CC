@@ -37108,15 +37108,15 @@
   },
   "Magic|Passive|- Ventriloquist": {
    "s": "gap",
-   "why": "Projection: Ventriloquist, Debilitating Roar, Ronove: Dictate, Command, Task and Triggered reaching Far and Distant Characters isn't built (only Shriek, Hypnotic Suggestion, Hypnagogic Tone and Help Me) (claim check v34)"
+   "why": "Projection: Ronove: Dictate reaching Far and Distant Characters isn't built (the Seal of Ars Goetia's Ronove isn't built) (v0.7.208.0)"
   },
   "Magic|Passive|- Draconic Spirit: Debilitating Roar": {
    "s": "gap",
-   "why": "Projection: Ventriloquist, Debilitating Roar, Ronove: Dictate, Command, Task and Triggered reaching Far and Distant Characters isn't built (only Shriek, Hypnotic Suggestion, Hypnagogic Tone and Help Me) (claim check v34)"
+   "why": "Projection: Ronove: Dictate reaching Far and Distant Characters isn't built (the Seal of Ars Goetia's Ronove isn't built) (v0.7.208.0)"
   },
   "Magic|Passive|- Ronove: Dictate": {
    "s": "gap",
-   "why": "Projection: Ventriloquist, Debilitating Roar, Ronove: Dictate, Command, Task and Triggered reaching Far and Distant Characters isn't built (only Shriek, Hypnotic Suggestion, Hypnagogic Tone and Help Me) (claim check v34)"
+   "why": "Projection: Ronove: Dictate reaching Far and Distant Characters isn't built (the Seal of Ars Goetia's Ronove isn't built) (v0.7.208.0)"
   },
   "Magic|Passive|- Hypnotic Suggestion": {
    "s": "built",
@@ -37132,15 +37132,15 @@
   },
   "Magic|Passive|- Command": {
    "s": "gap",
-   "why": "Projection: Ventriloquist, Debilitating Roar, Ronove: Dictate, Command, Task and Triggered reaching Far and Distant Characters isn't built (only Shriek, Hypnotic Suggestion, Hypnagogic Tone and Help Me) (claim check v34)"
+   "why": "Projection: Ronove: Dictate reaching Far and Distant Characters isn't built (the Seal of Ars Goetia's Ronove isn't built) (v0.7.208.0)"
   },
   "Magic|Passive|- Task": {
    "s": "gap",
-   "why": "Projection: Ventriloquist, Debilitating Roar, Ronove: Dictate, Command, Task and Triggered reaching Far and Distant Characters isn't built (only Shriek, Hypnotic Suggestion, Hypnagogic Tone and Help Me) (claim check v34)"
+   "why": "Projection: Ronove: Dictate reaching Far and Distant Characters isn't built (the Seal of Ars Goetia's Ronove isn't built) (v0.7.208.0)"
   },
   "Magic|Passive|- Triggered": {
    "s": "gap",
-   "why": "Projection: Ventriloquist, Debilitating Roar, Ronove: Dictate, Command, Task and Triggered reaching Far and Distant Characters isn't built (only Shriek, Hypnotic Suggestion, Hypnagogic Tone and Help Me) (claim check v34)"
+   "why": "Projection: Ronove: Dictate reaching Far and Distant Characters isn't built (the Seal of Ars Goetia's Ronove isn't built) (v0.7.208.0)"
   },
   "Magic|Detox|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Minor": {
    "s": "built",
