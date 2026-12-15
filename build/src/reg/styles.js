@@ -93,19 +93,20 @@ REG("Stunning Style", {
           ["VIO", -4, "Ugly style (Near)"]
         ];
     },
-    // Passé: Yourself and All Near Characters -4 SP per Turn (at each one's own turn, once)
+    // Passé: Yourself and All Near Characters -4 SP per Turn, at the start of the wearer's turn (user ruling 2026-12-15)
     turnStart(st, notes) {
-      const by = [st]
+      if (!styleWorn(st, "Passé").length || fcStyle(st, "Passé")) return;
+      [st]
         .concat((TABS || []).filter(t => t !== st && rangeBetween(st, t) === "Near"))
-        .find(t => styleWorn(t, "Passé").length && !fcStyle(t, "Passé"));
-      if (!by || !(st.cur.sp > 0)) return;
-      st.cur.sp = Math.max(0, (st.cur.sp | 0) - 4);
-      notes.push("Passé style (" + tabName(by) + "): −4 SP");
+        .forEach(t => (t.cur.sp = Math.max(0, (t.cur.sp | 0) - 4)));
+      notes.push("Passé style: −4 SP to them and everyone Near");
     },
-    // Cool: -4 SP on an Offensive / Resistance Roll in the Bottom Twenty Percent, and on Any Sensitivity Roll
+    // Cool: -4 SP on an Offensive (Combat Spells too: user ruling 2026-12-15) / Resistance Roll in the Bottom Twenty Percent,
+    // and on Any Sensitivity Roll
     afterRoll(st, res) {
-      const k = (st.roll || {}).type;
-      if (res && res.bot && (OFFR.includes(k) || k === "RES")) coolLose(st, "Bottom 20 % roll");
+      const k = (st.roll || {}).type || "";
+      if (res && res.bot && (OFFR.includes(k) || k === "RES" || k.startsWith("SPELL:")))
+        coolLose(st, "Bottom 20 % roll");
     },
     sensPost(st, res) {
       if (res && res.total) coolLose(st, "Sensitivity Roll");

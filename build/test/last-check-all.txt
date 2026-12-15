@@ -1,5 +1,5 @@
-Full check: current v0.7.211.0 against HEAD (bf54fe0)
-Goldens: 2436 / 2441 match; 5 differ: Style:Cute (clothing hit: state/log), Style:Fortified (owner is attacked: state/log), Style:Ugly (owner is attacked: state/log), Style:Cool (owner is attacked: state/log), Style:Passé (three turns: state/log)
+Full check: current v0.7.212.0 against HEAD (3c410c5)
+Goldens: 2440 / 2441 match; 1 differ: Style:Passé (three turns: log)
 Interactions: 26 / 26 match
 Tables: identical (477 entries)
 Rules: 2638 / 2638 pass

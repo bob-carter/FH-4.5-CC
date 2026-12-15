@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.211.0",
+  "version": "0.7.212.0",
   "changelog": [
+    {
+      "v": "0.7.212.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Cool style: a bottom-20 % Combat Spell also costs 4 SP (user ruling).",
+        "Passé style: the wearer and everyone Near lose 4 SP at the start of the wearer's turn (user ruling)."
+      ]
+    },
     {
       "v": "0.7.211.0",
       "date": "2026-12-15",
