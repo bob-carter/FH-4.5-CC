@@ -135,6 +135,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Metallic Frame: Repairing with Mana (v0.7.216.0) | "Any Damage sustained can be repaired by spending Mana Equivalent to the Amount of HP Lost or with Tinker. This can only be done after Battle." | Whose Mana, and which parts first? | Their own Mana, 1 per HP, the Main Body first, then the others; any amount up to what is lost. |
 | Exonerate: Purification (v0.7.217.0) | "A Blessed Spell that Removes One Curse or can perform Purification to transform a Lewd Curse back into a Chaste Blessing." | Which Blessing, at what Strength? | The Curse’s Counterpart Blessing, at the Curse’s Strength, on the same place; the willing Character picks it beside Remove. |
 | Off With Their Head: caught by a Grapple (v0.7.217.0) | "if an Opponent does manage to catch them with a Successful Grapple Roll, not only will their AP be reduced to Zero and Evasion Disabled, but they can be carried around without issue." | For how long? | AP set to 0 when caught; Evasion Disabled while their Head stays Bound. |
+| Multi-Headed: Animal Ears Extra Bonus (v0.7.218.0) | "Animal Ears \| +5 Evasion per Additional Head. Loud Noise Penalty is multiplied per Head." | Does the multiplied penalty apply only when Animal Ears is the chosen Extra Bonus, and is it × all Heads? | Only with that Bonus chosen; × (Extra Heads + 1). |
 
 ## Settled (user rulings)
 

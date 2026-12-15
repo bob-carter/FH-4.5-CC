@@ -264,9 +264,30 @@ REG("Multi-Armed", {
     return v + 5 * Math.min(6, o.v | 0);
   }
 });
+// the Extra Bonuses ("If a Character qualifies for Multiple Bonuses, only One Extra Bonus can be chosen"): o.mhBonus
+const MH_BONUS = [
+  "Motionless Casting",
+  "Incantation",
+  "Mana Porosity",
+  "Animal Ears",
+  "Horny",
+  "Beast Tongue",
+  "Sharp Fangs",
+  "Draconic Spirit"
+];
 REG("Multi-Headed", {
   order: 5,
   rules: { multiHeaded: 1 },
+  entryUI(st, o, list, i) {
+    const L = MH_BONUS.filter(n => hasName(st, n));
+    if (!L.length) return "";
+    return `<div class="small" style="margin-top:4px">Extra Bonus ${sel(`${list}.${i}.mhBonus`, [["", "none"]].concat(L.map(n => [n, n])), o.mhBonus || "")} <span class="tiny muted">(only One; Animal Ears applied, the others by hand)</span></div>`;
+  },
+  // Animal Ears: +5 Evasion per Additional Head
+  mods(st, o) {
+    if (o.mhBonus === "Animal Ears" && hasName(st, "Animal Ears") && (o.v | 0) > 0)
+      return [["EVA", 5 * (o.v | 0), "Multi-Headed (Animal Ears)"]];
+  },
   // +10 Attack per extra head when targeting any of their Heads
   targetPen(st, o, v, Rl) {
     const sr = curSR(),

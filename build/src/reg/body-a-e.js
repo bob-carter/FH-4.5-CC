@@ -177,7 +177,11 @@ REG("Animal Ears", {
       P.sonic ||
       /Shriek|Flashbang|Rune Trap|Egg Nuke|Explosive/.test(txt);
     if (!loud) return;
-    const v = hasName(st, "Blind Savant") ? -100 : -10;
+    // Multi-Headed with the Animal Ears Extra Bonus: "Loud Noise Penalty is multiplied per Head"
+    const mh = (st.chars || []).find(
+        x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].n === "Multi-Headed" && x.mhBonus === "Animal Ears"
+      ),
+      v = (hasName(st, "Blind Savant") ? -100 : -10) * (mh ? 1 + (mh.v | 0) : 1);
     addEffect(st, {
       name: "Loud noise",
       src: "Animal Ears",

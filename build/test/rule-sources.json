@@ -43255,5 +43255,18 @@
   {
    "a": "Evasion stays Disabled while their Head is Bound."
   }
+ ],
+ "v218.mhEars": [
+  {
+   "b": "Body",
+   "q": "If a Character qualifies for Multiple Bonuses, only One Extra Bonus can be chosen."
+  },
+  {
+   "b": "Body",
+   "q": "Animal Ears | +5 Evasion per Additional Head. Loud Noise Penalty is multiplied per Head."
+  },
+  {
+   "a": "Multiplied per Head: ×(Extra Heads + 1)."
+  }
  ]
 }

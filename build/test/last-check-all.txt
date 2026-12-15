@@ -1,7 +1,7 @@
-Full check: current v0.7.217.0 against HEAD (9887ccc)
+Full check: current v0.7.218.0 against HEAD (ce760d1)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
 Tables: identical (479 entries)
-Rules: 2671 / 2671 pass
+Rules: 2672 / 2672 pass
 Files: 71 / 71 pass
-PASSED in 245 s
+PASSED in 247 s

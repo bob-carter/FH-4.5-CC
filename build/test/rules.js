@@ -5379,4 +5379,8 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v217.owthTent","Off With Their Head: both the Results and Dice Size of Sensitivity Rolls are capped at 50. This limitation is removed if they have a Tentacle Characteristic.",()=>{ const [A]=pair(); const o=h.give(A,"Off With Their Head"); h.go(A); const R=REGS["Off With Their Head"]; const a=R.senDice(A,o,100); const t=E.find(e=>e.b==="Body"&&e.g==="Tentacle"); h.give(A,t.n); h.go(A); return [[50,100],[a,R.senDice(A,o,100)]]; });
     rule("v217.owthGrab","Off With Their Head: if an Opponent does manage to catch them with a Successful Grapple Roll, not only will their AP be reduced to Zero and Evasion Disabled, but they can be carried around without issue.",()=>{ const [A]=pair(); const o=h.give(A,"Off With Their Head"); h.go(A); A.cur.ap=4; const ev0=C.dice.disabled.has("EVA"); A.bound.Head={with:"Grapple"}; REGS["Off With Their Head"].bound(A,o,{part:"Head"}); h.go(A); return [[false,0,true],[ev0,A.cur.ap,C.dice.disabled.has("EVA")]]; });
   }
+  // ---- partial build-out 67: Multi-Headed's Extra Bonus (v0.7.218.0)
+  {
+    rule("v218.mhEars","Multi-Headed: If a Character qualifies for Multiple Bonuses, only One Extra Bonus can be chosen. Animal Ears | +5 Evasion per Additional Head. Loud Noise Penalty is multiplied per Head.",()=>{ const [A]=pair(); h.give(A,"Animal Ears"); const o=h.give(A,"Multi-Headed"); o.v=2; h.go(A); const e0=C.stats?0:0; const ev0=(C.rolls.EVA||{}).add|0; o.mhBonus="Animal Ears"; h.go(A); const ev1=(C.rolls.EVA||{}).add|0; REGS["Animal Ears"].targeted(A,null,{type:"ATT",sonic:1},null); const e=fxNamed(A,"Loud noise"); return [[10,-30],[ev1-ev0,e.mods.OFF]]; });
+  }
   return out; };
