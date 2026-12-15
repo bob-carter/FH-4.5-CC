@@ -140,6 +140,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Talisman User: Elemental Absorption’s Mana (v0.7.219.0) | "This will earn the Character Mana Equivalent to the Cost of the Spell it absorbed." | And for an Imbued Attack (no Spell Cost)? | Blocked, but no Mana. |
 | Talisman User: Barrier Refund (v0.7.219.0) | "Gain Mana Equivalent to the Barrier Strength of the Talisman used." | Only when the block succeeds? | Whenever the set is used (blocked or not), the set’s combined Strength. |
 | Talisman User: Barrier Guardian (v0.7.220.0) | "Characters can use a Barrier Talisman to protect an Ally." | Whose Talismans and Specializations apply? | The protecting Ally’s own set (Tier, count, Specializations); Barrier Guardian counts as one of their Two that Turn. |
+| Talisman User: Bounce (v0.7.221.0) | "All Combat Spells can be Reflected back at an Opponent with. Non-Damaging Spells can be Reflected back as well with Any Moderate Talisman." | Only when the Talismans block the Spell, and does "Any Moderate Talisman" include higher Tiers? | Reflected only when blocked; Moderate or higher. |
 
 ## Settled (user rulings)
 

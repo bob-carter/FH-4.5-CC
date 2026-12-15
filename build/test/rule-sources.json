@@ -43316,5 +43316,18 @@
   {
    "a": "Barrier Talismans are Talisman User's: Mana Barrier alone has none."
   }
+ ],
+ "v221.talBounce": [
+  {
+   "b": "Soul",
+   "q": "All Combat Spells can be Reflected back at an Opponent with. Non-Damaging Spells can be Reflected back as well with Any Moderate Talisman."
+  },
+  {
+   "b": "Soul",
+   "q": "Reflected Combat Spells can be avoided with a Reactionary Roll against the Talisman Strength used to Reflect the Spell or defended against."
+  },
+  {
+   "a": "Reflected when the Talismans block it; Non-Damaging Spells need Moderate or higher Talismans."
+  }
  ]
 }

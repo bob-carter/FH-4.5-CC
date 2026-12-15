@@ -1,8 +1,8 @@
-Full check: current v0.7.220.0 against HEAD (577cd4b)
+Full check: current v0.7.221.0 against HEAD (cd0f65d)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
 Tables: 1 differences (479 entries)
   RX Talisman User: differs
-Rules: 2678 / 2678 pass
+Rules: 2679 / 2679 pass
 Files: 71 / 71 pass
-FAILED in 248 s
+FAILED in 249 s

@@ -494,7 +494,8 @@ REG("Talisman User", {
               " ≥ " +
               p.total +
               ", blocked" +
-              talCounter(p, H, t, str)
+              talCounter(p, H, t, str) +
+              talBounce(p, H, t, str)
           }
         : {
             txt:
@@ -566,6 +567,23 @@ function talAfter(r) {
   }
   TAL_USED = null;
   return r;
+}
+// Bounce with Barrier Talismans: "All Combat Spells can be Reflected back at an Opponent with. Non-Damaging Spells can be Reflected
+// back as well with Any Moderate Talisman"; avoided with a Reactionary Roll against the Talisman Strength used, or defended against
+function talBounce(p, H, tier, str) {
+  const A = tabOf(p.fromId);
+  if (!A || A === H || p.type !== "SPELL") return "";
+  if (!((p.dmg | 0) > 0) && tier === "Minor") return "";
+  if (!talSpec(H, "Bounce")) return "";
+  pushIncoming(A, H, {
+    type: "SPELL",
+    label: "Bounce (" + p.label + ", Barrier Talismans)",
+    total: str,
+    dmg: p.dmg | 0,
+    part: "Main Body",
+    textSpell: p.textSpell || null
+  });
+  return " · Bounce: " + p.label + " reflected at " + tabName(A) + " (avoid: " + str + ")";
 }
 // the Elementals the Character has access to (for an Imbued Barrier Talisman)
 const talElems = st => [

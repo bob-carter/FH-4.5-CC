@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.220.0",
+  "version": "0.7.221.0",
   "changelog": [
+    {
+      "v": "0.7.221.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Talisman User: Bounce - a Combat Spell blocked by Barrier Talismans is Reflected back at the caster (avoided against the Talismans' Strength); Non-Damaging Spells need a Moderate or higher Talisman."
+      ]
+    },
     {
       "v": "0.7.220.0",
       "date": "2026-12-15",
