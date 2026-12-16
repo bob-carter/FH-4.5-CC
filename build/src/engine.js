@@ -1708,7 +1708,7 @@ function compute(st) {
     const sp = e && AP_ONLY[e.n];
     if (!sp || o.on === false || (kind === "trait" && traitsOff)) continue;
     if (CHARBOOK(e.b) && (F.blank[e.g] || (F.replaced || {})[e.g]) && e.s === "Main") continue;
-    const ap = (e.m && e.m.AP) | 0;
+    const ap = ((e.m && e.m.AP) | 0) + (sp.extra ? sp.extra(o) | 0 : 0); // extra: a tier's own AP on that part (Tail types)
     if (!ap) continue;
     if (sp.label === "Tentacle") {
       tentMains++;

@@ -151,6 +151,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Extreme Stretchiness: Tie Up (v0.7.230.0) | "They can be Tied as is, to the Environment, or together with Another Bound Limb. This will Cost 1 AP." | Is Tying to the Environment different from Tying as is, and do Limbs Tied together each keep their own Escape? | As is and to the Environment work the same (Escape 50, +10 per extra AP); Limbs Tied together share One Escape Roll per Turn, and one success frees both. |
 | Shinobi No Jutsu: Caltrops Toxin (v0.7.231.0) | "Can be used in conjunction with Toxicology to inflict a Toxin if the Character Rolls below a 50." | Whose roll is "the Character", and does it spend a Toxicology use? | The Evasion Roll of the one who steps on them; below 50, the setter's chosen Toxin, with no use spent. No Evasion Roll made: no Toxin. |
 | Scavenger: Dubious Elementals (v0.7.231.0) | "Elemental | Gives or Removes 1 Pure or Corrupted Elemental." | Positive gives it and Negative removes it, for how long? | Positive gives that Elemental, Negative removes it, for the d5 Turn Duration. |
+| Prehensile Tail: Tail types (v0.7.232.0) | "Thin +1 AP for Violate against Oral, Ass, or Pussy." / "Muscular +10 Extra Physical Damage." | Is the +1 AP a second Additional Action for those actions, and does Muscular add to every Attack or only the Tail's? | +1 AP on top of the Tail's own, lost with it (Bound or 0 HP); what it is spent on is by hand. Muscular adds +10 only to Physical Attacks made with the Tail. |
 
 ## Settled (user rulings)
 

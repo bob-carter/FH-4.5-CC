@@ -1,7 +1,9 @@
-Full check: current v0.7.231.0 against HEAD (23b6d4c)
+Full check: current v0.7.232.0 against HEAD (68a7bbf)
 Goldens: 2441 / 2441 match
-Interactions: 26 / 26 match
-Tables: identical (479 entries)
-Rules: 2694 / 2694 pass
+Interactions: 25 / 26 match
+  boosts: rolls state log, chained and moved state
+Tables: 1 differences (479 entries)
+  AP_ONLY Prehensile Tail: differs
+Rules: 2695 / 2695 pass
 Files: 71 / 71 pass
-PASSED in 251 s
+FAILED in 251 s

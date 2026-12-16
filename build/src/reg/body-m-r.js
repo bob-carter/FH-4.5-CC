@@ -668,7 +668,15 @@ REG("Prehensile Tail", {
       return r;
     }
   },
-  apOnly: { label: "Tail", re: /^Tail$/, lost: apPartLost }
+  // Thin, Milking Organ, Bouncy, Mesmerizing, Desirable: +1 AP (their tier) usable with the Tail only, lost with it
+  apOnly: { label: "Tail", re: /^Tail$/, lost: apPartLost, extra: o => ([1, 2, 3, 6, 7].includes(o.tier | 0) ? 1 : 0) },
+  // Muscular: "+10 Extra Physical Damage" on Physical Attacks made with the Tail ("These Effects are only usable with their Tail")
+  send(st, o, P) {
+    if ((o.tier | 0) === 0 && P.type === "ATT" && /^Tail/.test(P.using || "") && (P.dmg | 0) > 0) {
+      P.dmg = (P.dmg | 0) + 10;
+      P.label += " (Muscular Tail +10)";
+    }
+  }
 });
 REG("Prehensile Twintail", {
   order: 20,

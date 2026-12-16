@@ -43490,5 +43490,19 @@
    "b": "Soul",
    "q": "Can be used in conjunction with Toxicology to inflict a Toxin if the Character Rolls below a 50"
   }
+ ],
+ "v232.tailTypes": [
+  {
+   "b": "Body",
+   "q": "Different Tails have different Additional Effects. These Effects are only usable with their Tail"
+  },
+  {
+   "b": "Body",
+   "q": "+10 Extra Physical Damage."
+  },
+  {
+   "b": "Body",
+   "q": "+1 AP for Violate against Oral, Ass, or Pussy."
+  }
  ]
 }

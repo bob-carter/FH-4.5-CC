@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.231.0",
+  "version": "0.7.232.0",
   "changelog": [
+    {
+      "v": "0.7.232.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Prehensile Tail: Muscular adds +10 Damage to Tail Attacks; Thin, Milking Organ, Bouncy, Mesmerizing and Desirable give their +1 AP, lost with the Tail (Bound or at 0 HP)."
+      ]
+    },
     {
       "v": "0.7.231.0",
       "date": "2026-12-15",
