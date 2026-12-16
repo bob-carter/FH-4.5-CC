@@ -1218,7 +1218,12 @@ const WILLING_PCT = [20, 20, 40, 40, 60, 60, 80, 80, 100],
   WILLING_QS = [20, 40, 60, 80, 100];
 function willingChance(A, p) {
   if (!A || !p.rawDice || (A.ejac && A.ejac.refractory > 0)) return "";
-  if (["Bloom Tentacle", "Scrubber Tentacle"].some(n => tentWith(A, n, p.using))) return ""; // Incapable of Ejaculation
+  if (
+    ["Bloom Tentacle", "Scrubber Tentacle", "Modification Tentacle", "Milker Tentacle"].some(n =>
+      tentWith(A, n, p.using)
+    )
+  )
+    return ""; // Incapable of Ejaculation
   if (ejacStale(A)) delete A.cur.ejacRun; // the chance resets after 2 Turns without a trigger
   const r = A.cur.ejacRun && A.cur.ejacRun.part === p.using ? A.cur.ejacRun : { part: p.using, n: 0 };
   r.n++;

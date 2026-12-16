@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.239.0",
+  "version": "0.7.240.0",
   "changelog": [
+    {
+      "v": "0.7.240.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Vibrancy and the Modification Tentacle: every second change to the same Body Part moves its Main Characteristic one step along the chart, and Secondary Characteristics that needed the old one are lost.",
+        "Vibrancy: choose the Acceptable Body Parts and a maximum number of changes for each on the Curse's row.",
+        "Modification and Milker Tentacles can't Ejaculate or make Violate Rolls."
+      ]
+    },
     {
       "v": "0.7.239.0",
       "date": "2026-12-15",

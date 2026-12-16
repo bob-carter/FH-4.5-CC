@@ -1,10 +1,10 @@
-Full check: current v0.7.239.0 against HEAD (9cf4654)
+Full check: current v0.7.240.0 against HEAD (392caac)
 Goldens: 2441 / 2441 match
-Interactions: 26 / 26 match
+Interactions: 24 / 26 match
+  pp watch: pp up log
+  incoming rules: tentacle rolls log
 Tables: 1 differences (480 entries)
-  RX Wall: differs
-Rules: 2721 / 2721 pass
+  CURSE Vibrancy: differs
+Rules: 2724 / 2724 pass
 Files: 71 / 71 pass
-Registry warnings:
-  REG Exchange: hook slots need an order
-FAILED in 231 s
+FAILED in 230 s

@@ -1535,9 +1535,111 @@ function taskSpiralEnd(st) {
   const e = fxNamed(st, "Task (Spiral Pupils)");
   if (e) removeEffect(st, e.id);
 }
+// ---- the tier charts (Vibrancy, Modification Tentacle): "Every Two Activations of the Same Body Part will change the Character to the
+// Next Tier Down in the Chart. Any Secondary Characters that require a Specific Main Characteristic will be Lost"
+const TIER_CHART = {
+  Arms: ["Form", "Greek Statue", "Swole", "Athletic", "Healthy", "Dainty", "Delicate", "Porcelain Doll"],
+  Lips: ["Lips", "Thin", "Downturned", "Bow", "Round", "Full", "Bee-Stung", "Bimbo"],
+  Breast: [
+    "Breast",
+    "Ironing Board",
+    "Super Itty Bitty Tits",
+    "Itty Bitty Tits",
+    "Perfect Pear",
+    "Mana Jugs",
+    "Massive Mana Jugs",
+    "Gargantuan Mana Jugs"
+  ],
+  Nipples: [
+    "Nipples",
+    "Inverted",
+    "Pancake",
+    "Teensy Nub",
+    "Lovely Teat",
+    "Suckable Gumballs",
+    "Protruding Gumballs",
+    "Massive Gumballs"
+  ],
+  Pussy: [
+    "Pussy",
+    "Vice Grip",
+    "Extra Tight Pussy",
+    "Simply Tight",
+    "Nicely Lubricated",
+    "Slippery Entrance",
+    "Dripping Wet Pussy",
+    "Drooling Hole"
+  ],
+  Clit: [
+    "Clit",
+    "Hidden Button",
+    "Delicate Button",
+    "Cute Button",
+    "Love Button",
+    "Needy Bud",
+    "Swollen",
+    "Clitoromegaly"
+  ],
+  Ass: ["Ass", "Firm Glutes", "No Cake", "Tiny Tushie", "Cushioned Butt", "Plump Rump", "Dumptruck", "Cake Factory"],
+  Hips: ["Womb", "Desert", "Nearly Barren", "Unfruitful", "Fertile", "Breedable", "Nursery", "Baby Factory"],
+  Cock: ["Cock", "Baby Carrot", "Shy Snake", "Lil’ Guy", "Just Right", "Packing Heat", "Stallion", "Behemoth"],
+  Balls: [
+    "Balls",
+    "Pebbles",
+    "Dingleberries",
+    "Peanuts",
+    "Family Jewels",
+    "Sizeable Package",
+    "Massive Gonads",
+    "Colossal Stones"
+  ]
+};
+// move st's Main Characteristic of that Body Part one step along its chart (Permanent); the Secondary ones that needed it are lost
+function tierDown(st, part) {
+  const [g, ...L] = TIER_CHART[part] || [];
+  const o =
+    g &&
+    st.chars.find(x => BYKEY[x.key] && BYKEY[x.key].g === g && BYKEY[x.key].s === "Main" && L.includes(BYKEY[x.key].n));
+  if (!o) return "no " + (g || part) + " Main Characteristic to change";
+  const was = BYKEY[o.key].n,
+    i = L.indexOf(was);
+  if (i >= L.length - 1) return was + " is already the last in the chart";
+  const to = E.find(e => e.b === "Body" && e.g === g && e.s === "Main" && e.n === L[i + 1]);
+  if (!to) return "";
+  Object.assign(o, { key: to.key, tier: 0, tier2: 0, v: to.v ? to.v[1] : 0, k: {}, c: {} });
+  // a clause naming Characteristics of this chart ("Plump Rump|Dumptruck|Cake Factory") that the new one isn't in
+  const lost = st.chars.filter(x => {
+    const e = BYKEY[x.key];
+    return (
+      e &&
+      e.s === "Secondary" &&
+      String(e.req || "")
+        .split("&")
+        .map(c => c.split("|"))
+        .some(c => c.some(n => L.includes(n)) && !c.includes(to.n))
+    );
+  });
+  if (lost.length) st.chars = st.chars.filter(x => !lost.includes(x));
+  return (
+    was +
+    " → " +
+    to.n +
+    (lost.length
+      ? " · lost: " +
+        lost.map(x => BYKEY[x.key].n).join(", ") +
+        " (they may pick a different Secondary Characteristic in its place)"
+      : "")
+  );
+}
+// "The Player of the Cursed Character must make a List of Acceptable Body Parts … A Max Limit for how much a Body Part can be Changed can
+// be placed": o.s.no[i] (left off the list), o.s.max[i]
+const vibName = k => k[0].split(":")[0].replace(/ \(.*/, "");
 const vibOk = (st, o) =>
   BYKEY[o.key].k
     .map((k, i) => [k, i])
+    .filter(
+      ([, i]) => !((o.s || {}).no || {})[i] && !(+((o.s || {}).max || {})[i] > 0 && ((o.k || {})[i] | 0) >= +o.s.max[i])
+    )
     .filter(
       ([k]) =>
         !(/Pussy|Clit|Hips/.test(k[0]) && st.id.genitals === "Cock") &&
@@ -1547,6 +1649,15 @@ FA_PICK.Vibrancy = (t, o, a) => CURSE.Vibrancy.on(t, o, { pick: a.pick });
 REG("Vibrancy", {
   order: 10,
   orders: { pp100: 10.02 },
+  rowUI(st, o, i) {
+    o.s = o.s || {};
+    return `<details class="small" style="margin-top:4px"><summary>Acceptable Body Parts</summary>${BYKEY[o.key].k
+      .map(
+        (k, j) =>
+          `<div class="flex small prow">${chk(`bc.${i}.s.no.${j}`, !!(o.s.no || {})[j], "never " + vibName(k))}<label class="inline">Max changes ${num(`bc.${i}.s.max.${j}`, (o.s.max || {})[j] || "", "xs", 'min="0"')}</label></div>`
+      )
+      .join("")}</details>`;
+  },
   // every 100 PP earned (in battle)
   pp100(st) {
     curseAct(st, "Vibrancy");
@@ -1556,9 +1667,10 @@ REG("Vibrancy", {
     on: (st, o, c) => {
       const e = BYKEY[o.key];
       const ok = vibOk(st, o);
+      if (!ok.length) return "no Acceptable Body Part left to Change";
       const [k, i] = c.pick != null ? [e.k[c.pick], c.pick] : ok[rnd(ok.length) - 1];
       (o.k = o.k || {})[i] = ((o.k || {})[i] | 0) + 1;
-      return k[0] + (o.k[i] % 2 === 0 ? " · second change: move that Characteristic one tier down the chart" : "");
+      return k[0] + (o.k[i] % 2 === 0 ? " · second change: " + tierDown(st, vibName(k)) : "");
     },
     // "The Character who Triggered the Forced Activation can freely choose an Acceptable Body Parts to Change"
     forced: (st, o, c) =>

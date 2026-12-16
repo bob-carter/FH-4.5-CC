@@ -135,6 +135,11 @@ REG("Milker Tentacle", {
   order: 5,
   orders: { send: 5.01 },
   boostRules: { milkerLactates: 1 },
+  // "These specialized Tentacles can only make Lewd Rolls"; "Incapable of Ejaculation" (willingChance, encounter.js)
+  block(st) {
+    if (st.roll.type === "VIO" && tentWith(st, "Milker Tentacle", st.roll.part))
+      return ["Milker Tentacle", "A Milker Tentacle can only make Lewd Rolls"];
+  },
   send(st, o, P) {
     if (P.type === "LEW" && tentWith(st, "Milker Tentacle", st.roll.part)) {
       P.zone = "B";
@@ -143,7 +148,7 @@ REG("Milker Tentacle", {
     }
   }
 });
-// Modification Tentacle: the permanent change for each targeted body part (every two on one part: next tier down, by hand)
+// Modification Tentacle: the permanent change for each targeted body part (every two on one part: next tier down, tierDown in curse.js)
 const MODTENT = {
   O: ["Lips", "SEN_O", 2, "Oral Sensitivity"],
   B: ["Breast", "SEN_B", 2, "Breast Sensitivity"],
@@ -157,6 +162,13 @@ const MODTENT = {
   BALLS: ["Balls", "EVA", -2, "Evasion"]
 };
 REG("Modification Tentacle", {
+  order: 5,
+  // "Incapable of Ejaculation or making Violate Rolls": the end of its own entry, as the Scrubber's (Ejaculation: willingChance,
+  // encounter.js); Vibrancy's copy of the charts has no such line, so it isn't about Colossal Stones
+  block(st) {
+    if (st.roll.type === "VIO" && tentWith(st, "Modification Tentacle", st.roll.part))
+      return ["Modification Tentacle", "A Modification Tentacle can't make Violate Rolls"];
+  },
   special: {
     roll: "LEW",
     land: p => {
@@ -188,7 +200,7 @@ REG("Modification Tentacle", {
         M[3] +
         " (permanent)" +
         (x > 1 ? " (doubled: Singular Type)" : "") +
-        (n % 2 === 0 ? " · second change: the " + M[0] + " Characteristic drops one tier (rule table)" : "")
+        (n % 2 === 0 ? " · second change: " + tierDown(ST, M[0]) : "")
       );
     }
   }

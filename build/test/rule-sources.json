@@ -43756,5 +43756,27 @@
    "b": "Magic",
    "q": "instantaneously Switch the Positions of Two Different Characters or Items"
   }
+ ],
+ "v240.vibrancy": [
+  {
+   "b": "Curses",
+   "q": "Every Two Activations of the Same Body Part will change the Character to the Next Tier Down in the Chart"
+  },
+  {
+   "b": "Curses",
+   "q": "A Max Limit for how much a Body Part can be Changed can be placed"
+  }
+ ],
+ "v240.modTent": [
+  {
+   "b": "Body",
+   "q": "Every Two Successful Rolls with Modification Tentacle will change the Character to the Next Tier Down in the Chart"
+  }
+ ],
+ "v240.tentEjac": [
+  {
+   "b": "Body",
+   "q": "Incapable of Ejaculation or making Violate Rolls"
+  }
  ]
 }
