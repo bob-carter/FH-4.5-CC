@@ -41,7 +41,12 @@ const ACT = {
   },
   giveItem(el) {
     const s = el.parentNode && el.parentNode.querySelector('[data-in="giveItem"]');
-    handAct("give", el.dataset.t, s ? s.value : "");
+    handAct("give", el.dataset.t, s ? s.value : "", el.dataset.eq);
+    commit();
+  },
+  swapItem(el) {
+    const v = k => (el.parentNode.querySelector('[data-in="' + k + '"]') || {}).value || "";
+    swapAct(el.dataset.t, v("swapMine"), v("swapTheirs"));
     commit();
   },
   // Henshin A Go Go Baby! · Ideal Tsukumogami: switch to the item's other form (reg/mods-tsuku.js)

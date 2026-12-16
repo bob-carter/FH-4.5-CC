@@ -294,7 +294,7 @@ function embodyDeny(st, o) {
 // The Spells of the Magic Traits an equipped Enhanced Armory item grants are cast like the character's own (ownedTraitSpells)
 function itemTraitRecs(st) {
   const out = [];
-  const worn = st.simpleCloth ? [] : (st.clothes || []).filter(c => c.eq !== false && c.id); // Clothing houses Traits too
+  const worn = st.simpleCloth ? [] : (st.clothes || []).filter(c => c.eq !== false && c.id && !clothSpent(c)); // Clothing houses Traits too
   (st.items || [])
     .filter(itemActive)
     .concat(worn)

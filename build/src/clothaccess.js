@@ -286,7 +286,7 @@ const itemNoAim = (st, o) => {
     !regRule(ST, "truthSeer") &&
     regRule(st, "hiddenStash") &&
     BYKEY[o.key] &&
-    itemProps(BYKEY[o.key], o).w <= (regRule(st, "dwUpgrades") ? 2 : 1)
+    itemProps(BYKEY[o.key], o).w <= (dwFor(st, "hiddenStash") ? 2 : 1)
   )
     return true;
   return typeof n === "function" ? !!n(st, o) : !!n;

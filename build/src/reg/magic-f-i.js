@@ -737,10 +737,10 @@ REG("Heart Knight", {
 const hkFx = () => ({
   dice: { CORE: 100 },
   mods: { "OFF*": 2, "EVA*": 2, "ESC*": 2, "STR*": 2, "BPD*": 2, "SP*": 2, "MR*": 2, "AP*": 2 },
-  flags: { dmgTakenHalf: 1, endure: 1 },
+  flags: { dmgTakenHalf: 1, endure: 1, sensIgnore: 1 },
   // "All Status Effects are Ignored": immune to every Status Effect while in the trance
   immune: Object.keys(STATUS),
-  note: "Offensive / Evasion / Escape / Struggle use d100 and are doubled; BPD, SP, MR and AP doubled; damage received halved; can Endure Attacks during Penetration; Status Effects ignored. Sensitivity results ignored (by hand); devoted to the caster"
+  note: "Offensive / Evasion / Escape / Struggle use d100 and are doubled; BPD, SP, MR and AP doubled; damage received halved; can Endure Attacks during Penetration; Status Effects ignored. Sensitivity Roll results ignored except PP; devoted to the caster"
 });
 REG("Heartthrob", {
   order: 5,

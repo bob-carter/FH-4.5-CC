@@ -225,6 +225,9 @@ function cdFactor(c) {
   return (s && s.cdx) || 1;
 }
 function effMax(c, p) {
+  // Well-Worn: every Body Part's CD is the piece's universal value
+  const W = STYLES[styleOf(c)];
+  if (W && W.cdSet) return c.parts[p].max | 0 ? W.cdSet(c) * (c.cuffed && /Lower Arm/.test(p) ? 2 : 1) : 0;
   return Math.max(0, Math.floor((c.parts[p].max | 0) * cdFactor(c) * (c.cuffed && /Lower Arm/.test(p) ? 2 : 1)));
 }
 function effCd(c, p) {

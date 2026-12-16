@@ -159,7 +159,7 @@ function counterAoeOK() {
   const c = ST.roll.counter;
   return !!(
     c &&
-    regRule(ST, "dwUpgrades") &&
+    dwFor(ST, c.kind === "parry" ? "parry" : "counterDodge") &&
     regRule(ST, c.kind === "parry" ? "parry" : "counterDodge") &&
     ST.cur.cntAOE !== ST.cur.turn
   );

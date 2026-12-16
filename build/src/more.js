@@ -140,7 +140,9 @@ function devourStage(st, hole) {
 function devour(p, kind) {
   const n = "Devoured (" + kind + ")";
   const o = fxNamed(ST, n);
-  const s = Math.min(6, (o ? o.stage | 0 : 0) + 1);
+  // Vore-ior: a failed Escape Roll against it "will advance them by Two Stages"
+  const esc = kind === "Vore" && !!o && (p.done || []).includes("ESC");
+  const s = Math.min(6, (o ? o.stage | 0 : 0) + (esc ? 2 : 1));
   if (o) removeEffect(ST, o.id);
   const A = tabOf(p.fromId),
     emb = kind === "Vore" && !!A && voreEmbig(A); // swallowing under a Magnificent Embiggen (Vore-ior: spat out if it ends early)
@@ -154,7 +156,8 @@ function devour(p, kind) {
     flags: s >= 6 ? { noMove: 1, devoured: p.fromId } : {},
     note: "Stage " + s + ": " + DEVOUR[s]
   });
-  return kind + " Stage " + s + ": " + DEVOUR[s];
+  const more = kind === "Vore" ? (s >= 6 ? voreFull(A, ST) : "") + (esc ? voreSens(A) : "") : "";
+  return kind + " Stage " + s + ": " + DEVOUR[s] + (esc ? " (failed Escape: +2 Stages)" : "") + more;
 }
 
 // Embiggen / Miniaturize: the Height Characteristics they Disable (switched off while it lasts, like the Mech Suit's) and those

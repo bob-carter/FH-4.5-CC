@@ -1531,11 +1531,6 @@
    "MM and MR staying static through Amorphous Blob, the Shapeshifters, Cybernetics, Henshin, Magical Girl Transformation and Vibrancy. Upgrades not built: Devious Trap (two Items per AP), Dressed For The Occasion and Massage Therapist (only named), Sticky Goop (Double HP), Quick Draw (used Twice for 0 AP), Code Swap (Two Traits, only named), Demolition Delight (remote Detonation), Proper Cleaning (Gemstone Mana)."
   ],
   [
-   "General Item Mechanics (Swap)",
-   "Give, Place, Take (from the Defeated or an Opponent whose Evasion is Disabled, Hidden Items at double AP), Drop and Pick Up, in the Positions card.",
-   "Swap: two Allies switching an Equipped Item, both spending AP; Give handing the Item over Equipped (it goes into the Inventory only); Place made with a Grapple Roll (the sheet places it without one)."
-  ],
-  [
    "Modification Tentacle",
    "The permanent change for each targeted body part (Sensitivity, Struggle, Escape or Evasion), doubled for a Singular Type.",
    "Every second change on one body part dropping its Characteristic a tier (by hand), and with it the chart's end: Balls dropped to Colossal Stones can no longer Ejaculate or make Violate Rolls."
@@ -1611,11 +1606,6 @@
    "A Detached part acting on its own (Actions, Reactionary Rolls), the Lower Body / Hips against the Main Body's HP, Pull Off, Binding a Detached part, Detached parts as separate characters."
   ],
   [
-   "Stunning Style",
-   "Skimpy, Sexy, Slutty, Conservative, Classy, Practical, Plain (CD restored ×2, SP damage ×2), Cute (+4 Max SP, the hits at 0 SP before every Body Part drops to Zero CD), Fortified (+1 Weight, Max SP ÷ 4 negated on its Body Parts), Super (+4 BPD, the True Damage at half CD), Ugly (the wearer and Near Characters), Cool and Passé. Comfy (only Spells, their Cost Halved); Form Fitting houses only Technique and Deception Traits.",
-   "Form Fitting's Dedicated Warrior upgrades without that Soul, and Well-Worn (Traits active at 0 CD, the CD values)."
-  ],
-  [
    "Dangerous Claws",
    "Clawed Hands and Feet tiers (Short, Long, Pincers) and the Held Item penalties, as conditions; Bleed / Severed on claw attacks; Retractable's 0 AP Disable / Enable (a checkbox on the row: no claw effects while Disabled); Gloves (except Fingerless) and Footwear, Socks, Roller Skates, Jet Boots impossible to Equip unless Disabled.",
    "The damage when extending Claws with Gloves or footwear on; Clawed Feet's need for Battle Dancer."
@@ -1654,11 +1644,6 @@
    "Metallic Frame",
    "Halved Sensitivity, its immunities and incompatibilities, its Damage Negation die, Rest not restoring HP; Repairing HP with Mana after Battle (1 Mana per HP).",
    "Repairing with Tinker after Battle; Weapon, Shield, High Tech and Something Integration."
-  ],
-  [
-   "Heart Knight",
-   "The d100 and doublings, damage received halved, Enduring Attacks during Penetration; All Status Effects Ignored (immune while in the trance).",
-   "Sensitivity Roll results (Mana Loss, Damage, Additional Effects) Ignored: by hand."
   ],
   [
    "Projection",
@@ -1749,11 +1734,6 @@
    "Missing Parts",
    "Armless, Legless, Headless, Off With Their Head and Handicapped (the Missing Arm(s) / Leg(s); the single one is the Left) remove those parts, with no Zero HP Consequences. The Missing Leg's Prosthetic: its 20 OD, and no movement while Grounded or Leg Actions once Destroyed or Lost.",
    "The Prosthetic as a Wearable Item of its own (targeted by Attacks, repaired, its compatible Modifications): its OD is set by hand."
-  ],
-  [
-   "Vore-ior",
-   "The swallow roll and its stages: the swallower's Pleasure ×2 / ×3 / ×4, the Opponent's Attack Disabled from Stage 3 and Defeat at Stage 6 (Unbirth Reincarnation too).",
-   "The Escape Roll challenge, the full-stomach penalties (AP, Evasion, Offensive Rolls by Height) and releasing the Opponent."
   ],
   [
    "Vibrancy",

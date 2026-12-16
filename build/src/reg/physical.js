@@ -19,7 +19,7 @@ REG("Adoptive Muscle Memory", {
   },
   // Dedicated Warrior (~Technique~): Can mimic and keep Two Physical Traits (one earlier copy kept)
   copyKeep(st, o, v, src) {
-    return src === "Adoptive Muscle Memory" && regRule(st, "dwUpgrades") ? Math.max(v, 1) : v;
+    return src === "Adoptive Muscle Memory" && dwFor(st, "Adoptive Muscle Memory") ? Math.max(v, 1) : v;
   },
   ability: {
     cost: { AP: 1 },
@@ -51,7 +51,7 @@ REG("Afterimage", {
     ui: () => numIn("copies", 1),
     use: i => {
       const n = Math.max(1, +i.n || 1),
-        ap = regRule(ST, "dwUpgrades") ? Math.ceil(n / 2) : n; // Dedicated Warrior (~Deception~): 1 AP per 2 Copies
+        ap = dwFor(ST, "Afterimage") ? Math.ceil(n / 2) : n; // Dedicated Warrior (~Deception~): 1 AP per 2 Copies
       if (auto("abilityCost")) {
         if (ST.cur.ap < ap) {
           note("Afterimage needs " + ap + " AP.");
@@ -93,7 +93,7 @@ REG("Ambush", {
       const t = tabOf(i && i.t);
       if (!oncePerOpp(ST, "ambush", t ? TAB_ID(t) : ""))
         return "Ambush: already used against " + (t ? tabName(t) : "them") + " this turn";
-      const n = regRule(ST, "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Deception~): Two Extra AP
+      const n = dwFor(ST, "Ambush") ? 2 : 1; // Dedicated Warrior (~Deception~): Two Extra AP
       ST.cur.ap += n;
       return "+" + n + " AP this turn" + (t ? " (ambushed " + tabName(t) + ")" : "");
     }
@@ -1251,6 +1251,7 @@ REG("Flex", {
     st.cur.flexTurn = st.cur.turn;
   }
 });
+const dwFocus = st => dwFor(st, "Focused Release");
 REG("Focused Release", {
   ability: {
     ok: () => (ST.cur.ap > 0 ? "" : "No AP left"),
@@ -1723,7 +1724,7 @@ REG("Leave No Witnesses", {
       if (!A || !A.cur.lnw) return;
       // Dedicated Warrior (~Deception~): in Two Attacks (the next attack after the one that revealed them counts too)
       const L = A.cur.lnw,
-        dw = regRule(A, "dwUpgrades");
+        dw = dwFor(A, "Leave No Witnesses");
       if ((L.turn === A.cur.turn || (dw && L.hit)) && computeFor(st).hpOf("Main Body") <= 0) {
         addEffect(A, L.e);
         delete A.cur.lnw;
@@ -2001,7 +2002,7 @@ REG("Patience Is A Virtue", {
   // unused AP carries into the next turn; carried AP is spent first and isn't carried again
   carryAP(st) {
     // Dedicated Warrior (~Technique~): Can save AP for Two Turns (up to two turns' AP carried)
-    const k = regRule(st, "dwUpgrades") ? 2 : 1;
+    const k = dwFor(st, "Patience Is A Virtue") ? 2 : 1;
     return Math.max(0, Math.min(st.cur.ap | 0, k * (computeFor(st).stats.AP | 0)));
   }
 });
@@ -2094,7 +2095,7 @@ REG("Prepared", {
       t.cur.prepFrom = t.cur.prepFrom || {};
       if (t.cur.prepFrom[TAB_ID(st)] === t.cur.turn) return;
       t.cur.prepFrom[TAB_ID(st)] = t.cur.turn;
-      const n = regRule(t, "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Technique~): Increased to +2 AP
+      const n = dwFor(t, "Prepared") ? 2 : 1; // Dedicated Warrior (~Technique~): Increased to +2 AP
       t.cur.prepAP = (t.cur.prepAP | 0) + n;
       (t.log = t.log || []).unshift({
         title: "Prepared",
@@ -2194,7 +2195,7 @@ function qsRollOK(st) {
 }
 function qsUsedUp(st) {
   if ((st.cur.srUsed || {})["Quick Strike"] !== st.cur.turn) return false;
-  return !regRule(st, "dwUpgrades") || ((st.cur.srTwice || {})["Quick Strike"] | 0) >= 2;
+  return !dwFor(st, "Quick Strike") || ((st.cur.srTwice || {})["Quick Strike"] | 0) >= 2;
 }
 const quickStrikeNow = st => !!st.roll.qs && hasName(st, "Quick Strike") && qsRollOK(st) && !qsUsedUp(st);
 REG("Quick Strike", {
@@ -2300,7 +2301,7 @@ REG("Relentless", {
         id: uid(),
         name: "Relentless",
         src: "Relentless",
-        mods: { [key]: (regRule(st, "dwUpgrades") ? 10 : 5) * n }, // Dedicated Warrior (~Technique~): Bonus increased to +10
+        mods: { [key]: (dwFor(st, "Relentless") ? 10 : 5) * n }, // Dedicated Warrior (~Technique~): Bonus increased to +10
         next: true,
         note: n + " in a row on the same body part"
       });
@@ -2381,7 +2382,7 @@ REG("Reverse Pickpocketing", {
               'class="abil-in" data-in="k" style="width:auto"'
             ) +
             // Dedicated Warrior (~Deception~): Can give Two Items at Once
-            (regRule(ST, "dwUpgrades") && L.length > 1
+            (dwFor(ST, "Reverse Pickpocketing") && L.length > 1
               ? sel(
                   "",
                   [["", "(no second item)"]].concat(L.map(o => [o.id, o.label || BYKEY[o.key].n])),
@@ -2400,7 +2401,8 @@ REG("Reverse Pickpocketing", {
       o.eq = false;
       t.items.push(o);
       let x = "";
-      const j2 = i.k2 && i.k2 !== i.k && regRule(ST, "dwUpgrades") ? ST.items.findIndex(q => q.id === i.k2) : -1;
+      const j2 =
+        i.k2 && i.k2 !== i.k && dwFor(ST, "Reverse Pickpocketing") ? ST.items.findIndex(q => q.id === i.k2) : -1;
       if (j2 >= 0) {
         const o2 = ST.items.splice(j2, 1)[0];
         o2.eq = false;
@@ -2775,7 +2777,7 @@ REG("Stance Change", {
   },
   // Dedicated Warrior: 1 AP
   ability: {
-    cost: () => ({ AP: regRule(ST, "dwUpgrades") ? 1 : 2 }),
+    cost: () => ({ AP: dwFor(ST, "Stance Change") ? 1 : 2 }),
     ui: () => {
       const o = recOf(ST, "Stance Change");
       const k = (o && o.stanceKey) || "ATT";
@@ -2840,7 +2842,7 @@ REG("Stealth", {
     once: "battle",
     // Dedicated Warrior (~Deception~): Can Reactivate Stealth for 1 AP as long as they are not Near any Opponents
     dwAgain: () => !nearOf(ST).some(t => !isAlly(t, ST)),
-    cost: () => ((ST.cur.abilUsed || {})["Stealth"] != null && regRule(ST, "dwUpgrades") ? { AP: 1 } : {}),
+    cost: () => ((ST.cur.abilUsed || {})["Stealth"] != null && dwFor(ST, "Stealth") ? { AP: 1 } : {}),
     // hide at the beginning of Any Battle (its first turn; assumed ruling, RULES-FOR-CLARIFICATION.md)
     ok: () =>
       fxFlag(ST, "glow")
@@ -2865,7 +2867,7 @@ REG("Stealth", {
 });
 // Sticky Fingers can steal Equipped Items with Dedicated Warrior (~Deception~), or with Unseen Hand: "Sticky Fingers will allow the
 // Character to take Any Item from an Opponent as long as said Item isn't Hidden" (Hidden Stash's hidden Items stay safe)
-const sfEquipped = A => regRule(A, "dwUpgrades") || hasName(A, "Unseen Hand");
+const sfEquipped = A => dwFor(A, "Sticky Fingers") || hasName(A, "Unseen Hand");
 REG("Sticky Fingers", {
   special: {
     roll: "GRA",
@@ -2883,7 +2885,7 @@ REG("Sticky Fingers", {
               !(
                 hasName(t, "Hidden Stash") &&
                 !o.eq &&
-                itemProps(BYKEY[o.key], o).w <= (regRule(t, "dwUpgrades") ? 2 : 1)
+                itemProps(BYKEY[o.key], o).w <= (dwFor(t, "hiddenStash") ? 2 : 1)
               )
           )
         : [];
@@ -3602,7 +3604,7 @@ REG("Vacuum Blast", {
   },
   rangeMod(st, o, v, key, T) {
     // Dedicated Warrior (~Technique~): No Distant Penalty. +10 Attack Roll against Far & Distant Enemies
-    if (regRule(st, "dwUpgrades")) return T.some(t => rangeBetween(st, t) !== "Near") ? Math.max(0, v) + 10 : v;
+    if (dwFor(st, "Vacuum Blast")) return T.some(t => rangeBetween(st, t) !== "Near") ? Math.max(0, v) + 10 : v;
     if (T.some(t => rangeBetween(st, t) === "Distant" && !regRule(t, "seenFar")) && !regRule(st, "rangeMod"))
       return v - 10;
   },
@@ -3769,7 +3771,7 @@ REG("Weapon Mastery", {
   },
   // Dedicated Warrior (~Technique~): a Second Physical Attack as long as they Roll a 50 or Higher (hit or not)
   missed(A, o, p) {
-    if (!p.freeRoll && hitIsAtt(p) && !p.counter && !p.parry && (p.total | 0) >= 50 && regRule(A, "dwUpgrades"))
+    if (!p.freeRoll && hitIsAtt(p) && !p.counter && !p.parry && (p.total | 0) >= 50 && dwFor(A, "Weapon Mastery"))
       return freeNext(A, "ATT", "Weapon Mastery");
   }
 });

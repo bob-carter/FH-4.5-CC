@@ -125,7 +125,7 @@ function takeCardHTML() {
     if (F.length)
       h += `<div class="tiny muted">Clothing that can be Taken even with their Evasion working (${c} AP each)</div>${F.map(clothTakeRows).join("")}`;
   }
-  const row = (L2, act, lab, why) =>
+  const row = (L2, act, lab, why, two) =>
     L2.length && mine.length
       ? `<div class="tiny muted">${why}</div>${L2.map(
           t =>
@@ -134,11 +134,28 @@ function takeCardHTML() {
               mine.map(o => [o.id, itemName(o)]),
               "",
               'class="abil-in" data-in="' + act + '" style="width:auto"'
-            )}<button class="sm" data-a="${act}" data-t="${esc(TAB_ID(t))}" title="${lab} (${c} AP)">${lab}</button></div>`
+            )}<button class="sm" data-a="${act}" data-t="${esc(TAB_ID(t))}" title="${lab} (${c} AP)">${lab}</button>${two ? `<button class="sm" data-a="${act}" data-eq="1" data-t="${esc(TAB_ID(t))}" title="${lab} it Equipped onto them (${c} AP)">${lab} Equipped</button>` : ""}</div>`
         ).join("")}`
       : "";
   h += row(P, "placeItem", "Place", "Evasion Disabled: an Item can be Placed on them (Equipped if it is Wearable)");
-  h += row(G, "giveItem", "Give", "Allies here: Give an Item into their Inventory");
+  h += row(G, "giveItem", "Give", "Allies here: Give an Item into their Inventory, or Equipped onto them", 1);
+  {
+    const worn = t => (t.items || []).filter(o => o.eq && BYKEY[o.key] && !o.paIn),
+      M = worn(ST),
+      W = M.length ? G.filter(t => worn(t).length) : [];
+    const pick = (L3, k) =>
+      sel(
+        "",
+        L3.map(o => [o.id, itemName(o)]),
+        "",
+        'class="abil-in" data-in="' + k + '" style="width:auto"'
+      );
+    if (W.length)
+      h += `<div class="tiny muted">Allies here: Swap One Equipped Item each (${c} AP from both)</div>${W.map(
+        t =>
+          `<div class="flex small prow"><span>${esc(tabName(t))}</span>${pick(M, "swapMine")} for ${pick(worn(t), "swapTheirs")}<button class="sm" data-a="swapItem" data-t="${esc(TAB_ID(t))}" title="Swap (${c} AP each)">Swap</button></div>`
+      ).join("")}`;
+  }
   return h ? `<div class="ppile">${h}</div>` : "";
 }
 // the Take button: 1 AP in battle (a Neutral Action); Double for a Hidden Item
@@ -159,26 +176,89 @@ function takeAct(tid, id) {
   );
 }
 // Place (an Opponent with Evasion Disabled: Equipped if Wearable) or Give (an Ally: into their Inventory): 1 AP in battle
-function handAct(kind, tid, id) {
+// why t can't put o on now ("" = they can): what keeps an Item from being Equipped (equipDeny, the item's own equipBlock)
+function handEquipWhy(t, o) {
+  const was = ST,
+    R = BYKEY[o.key] && REGS[BYKEY[o.key].n];
+  ST = t;
+  compute_();
+  try {
+    return (
+      (R && typeof R.equipBlock === "function" ? R.equipBlock(t, o) : "") ||
+      (REG_N ? regFirst("equipDeny", t, o) : "") ||
+      ""
+    );
+  } finally {
+    ST = was;
+    compute_();
+  }
+}
+// put o on t: the arms are found as for any Held Item; with none free it stays in their Inventory
+function handPutOn(t, o) {
+  const was = ST;
+  ST = t;
+  compute_();
+  try {
+    o.eq = true;
+    const h = heldAssign(t, o);
+    if (h) {
+      o.eq = false;
+      return " (into the Inventory: " + h + ")";
+    }
+    itemEvent(t, o, "equip");
+    return " (Equipped)";
+  } finally {
+    ST = was;
+    compute_();
+  }
+}
+// Swap: "Two Allies switch One Equipped Item to each other. Requires Both Characters to spend AP and for them to be able to Unequip the Items"
+function swapAct(tid, id, id2) {
+  const t = tabOf(tid),
+    a = (ST.items || []).find(x => x.id === id && x.eq),
+    b = t && (t.items || []).find(x => x.id === id2 && x.eq);
+  if (!a || !b || !isAlly(t, ST) || !nearHere().includes(t)) return;
+  const off = (x, o) => takeBlock(x, o) || goopStuckWhy(x, o) || insEquipBlock(x, o, false);
+  const w = off(ST, a) || off(t, b);
+  if (w) return note(w);
+  const n = handEquipWhy(t, a) || handEquipWhy(ST, b);
+  if (n) return note(n);
+  const c = ST.cur.inBattle ? 1 : 0;
+  for (const x of [ST, t]) {
+    if (c && neutralOff(x)) return note(tabName(x) + ": " + neutralOff(x) + ".");
+    if (c && x.cur.ap < c) return note("Swapping an item costs " + tabName(x) + " " + c + " AP too.");
+  }
+  if (c) [ST, t].forEach(x => (x.cur.ap = Math.max(0, x.cur.ap - neutralAP(x, c)[0])));
+  takeItem(ST, t, a, "Swapped");
+  takeItem(t, ST, b, "Swapped");
+  const g = handPutOn(t, a),
+    r = handPutOn(ST, b);
+  log(
+    "Swapped " + itemName(a) + " for " + itemName(b),
+    "with " + tabName(t) + g + " · yours" + r + (c ? " · " + c + " AP each" : "")
+  );
+}
+function handAct(kind, tid, id, on) {
   const t = tabOf(tid),
     o = (ST.items || []).find(x => x.id === id);
   if (!t || !o) return;
   if (kind === "place" ? isAlly(t, ST) || !evaOff(t) : !isAlly(t, ST)) return;
   if (ST.cur.inBattle && neutralOff(ST)) return note(neutralOff(ST) + ".");
-  const b = takeBlock(ST, o);
+  const b = takeBlock(ST, o) || (on ? handEquipWhy(t, o) : "");
   if (b) return note(b);
   const c = ST.cur.inBattle ? 1 : 0;
   if (c && ST.cur.ap < c) return note((kind === "place" ? "Placing" : "Giving") + " an item costs " + c + " AP.");
   if (c) ST.cur.ap = Math.max(0, ST.cur.ap - neutralAP(ST, c)[0]);
   takeItem(ST, t, o, kind === "place" ? "Placed" : "Given");
   const ip = BYKEY[o.key] && itemProps(BYKEY[o.key], o);
+  const put = on ? handPutOn(t, o) : "";
   if (kind === "place" && ip && ip.wear) {
     o.eq = true;
     itemEvent(t, o, "equip");
   }
   log(
     (kind === "place" ? "Placed " : "Gave ") + itemName(o),
-    tabName(t) + (kind === "place" && o.eq ? " (Equipped: Wearable)" : "") + (c ? " · " + c + " AP" : "")
+    tabName(t) + (on ? put : kind === "place" && o.eq ? " (Equipped: Wearable)" : "") + (c ? " · " + c + " AP" : "")
   );
 }
 // a Grapple aimed at a 0 ID Wearable item takes it (clothaccess.js itemAccept; ST is the item's holder, A the Grappler)

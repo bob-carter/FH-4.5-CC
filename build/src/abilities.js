@@ -301,7 +301,7 @@ function manaAdj(c, spell) {
 }
 // AP for an action: Spells 1 / AOE 2 / Omni 4 (Boom Expert 1, Omni-Directional 3), Whirlwind Dance 2; Motionless Casting / Incantation 0; Showboasting −1
 function apCostOf(spell, ts) {
-  let w = rollMode() === "whirl" ? (regRule(ST, "dwUpgrades") ? 1 : 2) : 1; // Whirlwind Dance: 2 AP (Dedicated Warrior: 1)
+  let w = rollMode() === "whirl" ? (dwFor(ST, "whirlwind") ? 1 : 2) : 1; // Whirlwind Dance: 2 AP (Dedicated Warrior: 1)
   if (spell || ts) {
     const tp = ts ? tsType(ts) : ST.roll.spType || "Single";
     if (tp === "AOE") w = regRule(ST, "boomExpert") ? 1 : 2;
@@ -495,7 +495,7 @@ function abilUsed(e, A) {
   const u = (ST.cur.abilUsed || {})[e.n],
     o = abilOnce(e, A);
   // an ability Dedicated Warrior lets them use again (A.dwAgain(): true while a re-use is allowed)
-  if (A && A.dwAgain && regRule(ST, "dwUpgrades") && A.dwAgain()) return false;
+  if (A && A.dwAgain && dwFor(ST, e.n) && A.dwAgain()) return false;
   // an ability Dedicated Warrior lets them use twice a turn (A.dwTwice): used up after the second
   if (A && A.dwTwice && o === "turn" && regRule(ST, "dwUpgrades"))
     return u === ST.cur.turn && ((ST.cur.abilTwice || {})[e.n] | 0) >= 2;
@@ -504,7 +504,7 @@ function abilUsed(e, A) {
 // hover tip (the sheet's data-tip; title tooltips aren't used): the rule text, then what Use does on the sheet.
 // An entry without its own ability whose effect is a situational toggle (Flex) points at that toggle.
 function abilToggle(e, o) {
-  return o ? (entryConds(e, o, regRule(ST, "dwUpgrades"))[0] || [])[0] || "" : "";
+  return o ? (entryConds(e, o, dwFor(ST, e.n))[0] || [])[0] || "" : "";
 }
 function abilTip(e, A, c, tg) {
   const x = ((e.d ? e.d + "\n" : "") + (e.x || "")).replace(/\s+/g, " ").trim();

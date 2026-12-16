@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.237.0",
+  "version": "0.7.238.0",
   "changelog": [
+    {
+      "v": "0.7.238.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Vore-ior: while being Swallowed the Opponent can only contest with Escape Rolls (won: down one Stage, lost: two Stages further). A full stomach halves Evasion, doubles the AP to move and lowers Offensive Rolls by Height; a button releases everyone.",
+        "Well-Worn clothing has its fixed CD values and keeps its Traits at 0 CD; other clothing at 0 CD everywhere stops granting Traits. Form Fitting with Dedicated Warrior: +2 Evasion per Trait.",
+        "Heart Knight ignores Mana Loss, Damage and extra effects from Sensitivity Rolls; PP is still gained.",
+        "Allies can Swap Equipped Items, and Give an Item straight onto someone."
+      ]
+    },
     {
       "v": "0.7.237.0",
       "date": "2026-12-15",

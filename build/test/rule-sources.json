@@ -43644,5 +43644,75 @@
    "b": "Base",
    "q": "The Grappling Character will remain Airborne as long as they can keep their grip on the Airborne Character"
   }
+ ],
+ "v238.voreEscape": [
+  {
+   "b": "Body",
+   "q": "it is impossible for the Opponent to Challenge them with their own Violate Roll"
+  },
+  {
+   "b": "Body",
+   "q": "A Successful Escape Roll will put them down One Stage"
+  },
+  {
+   "b": "Body",
+   "q": "will advance them by Two Stages"
+  }
+ ],
+ "v238.voreFull": [
+  {
+   "b": "Body",
+   "q": "AP for Physically Changing Position is Doubled and Evasion is Halved"
+  },
+  {
+   "b": "Body",
+   "q": "The Offensive Rolls Penalties are Cumulative and last till the End of Battle"
+  },
+  {
+   "b": "Body",
+   "q": "Releasing All Swallowed Opponents during Battle will Remove All Penalties gained from Swallowing them"
+  }
+ ],
+ "v238.heartSens": [
+  {
+   "b": "Magic",
+   "q": "and Additional Effects from Sensitivity Roll Results are Ignored"
+  },
+  {
+   "b": "Magic",
+   "q": "PP is still gained"
+  }
+ ],
+ "v238.wellWorn": [
+  {
+   "b": "Items",
+   "q": "will remain Active even if the Outfit has all its CD reduced to Zero"
+  },
+  {
+   "b": "Items",
+   "q": "changing them to the following universal values"
+  }
+ ],
+ "v238.formDW": [
+  {
+   "b": "Items",
+   "q": "each Trait will instead give a Bonus of +2 Evasion"
+  }
+ ],
+ "v238.swap": [
+  {
+   "b": "Items",
+   "q": "Two Allies switch One Equipped Item to each other"
+  },
+  {
+   "b": "Items",
+   "q": "An Item is either Equipped onto or put into the Inventory of an Ally"
+  }
+ ],
+ "v238.formUp": [
+  {
+   "b": "Items",
+   "q": "Can use the Upgraded Version from Dedicated Warrior without the need to possess that Soul"
+  }
  ]
 }

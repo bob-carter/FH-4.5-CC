@@ -727,7 +727,7 @@ function ownedEntries(st) {
     out.push(...modVirtuals(o, o.label || BYKEY[o.key].n, o.eq || o.paIn ? "" : "Gift", st)); // integrated into Power Armor: On or Off
   }
   for (const c of st.simpleCloth ? [] : st.clothes) {
-    if (c.eq === false) continue;
+    if (c.eq === false || clothSpent(c)) continue;
     out.push(...modVirtuals(c, c.name, "", st));
   }
   // a Trait integrated into a Power Armor piece at 0 CD is disabled (reg/tech.js)
@@ -758,7 +758,7 @@ function itemGrantedKeys(st) {
   });
   only = "";
   (st.simpleCloth ? [] : st.clothes || []).forEach(c => {
-    if (c.eq !== false) scan(c);
+    if (c.eq !== false && !clothSpent(c)) scan(c);
   });
   return out;
 }
@@ -914,7 +914,8 @@ function compute(st) {
     const wg = weightGrant(st);
     if (wg) C.notes.push(wg.n + " from " + wg.via);
   }
-  const hasDW = regRule(st, "dwUpgrades");
+  const hasDW = regRule(st, "dwUpgrades"),
+    formUp = hasDW ? [] : formTraits(st); // Form Fitting: its housed Traits use the Upgraded Version (reg/styles.js)
   const traitsOff =
     (st.temps || []).some(t => t.flags && t.flags.traitsOff) ||
     statusOn("Airhead") ||
@@ -953,7 +954,7 @@ function compute(st) {
     if (kind === "trait" && traitsOff) continue;
     if (o.s && o.s.inert) continue; // a Curse resisted for this battle (Sensitivity at the Start of Battle) gives no flags
     let f = entryFlags(e, o);
-    if (hasDW && e.dw && e.dw.fl) f = Object.assign({}, f, e.dw.fl);
+    if ((hasDW || formUp.includes(e)) && e.dw && e.dw.fl) f = Object.assign({}, f, e.dw.fl);
     if (ADV[e.n] && ADV[e.n].flags) {
       f = Object.assign({}, f);
       ADV[e.n].flags(o, e, f);
@@ -1340,7 +1341,7 @@ function compute(st) {
       };
     }
     const gated = e.gate && !entryConds(e, o, false).some((c, i) => i === 0 && (o.c || {})[c[0]]);
-    let base = hasDW && e.dw && e.dw.m ? e.dw.m : e.m || {};
+    let base = (hasDW || formUp.includes(e)) && e.dw && e.dw.m ? e.dw.m : e.m || {};
     const heldPE = kind === "item" && e.g === "Pacification Equipment"; // its effects are for whoever it is applied to
     if (!gated) {
       if (!heldPE) addMods(base, src, { scale });
@@ -1362,7 +1363,7 @@ function compute(st) {
       for (const [bs, , b] of boostsFor(st, e))
         if (b.m && boostOn(o, bs)) addMods(b.m, src + " · " + boostLabel(bs) + " boost", { scale });
     }
-    const fsrc = hasDW && e.dw && e.dw.f ? e.dw.f : e.f || {};
+    const fsrc = (hasDW || formUp.includes(e)) && e.dw && e.dw.f ? e.dw.f : e.f || {};
     for (const k in fsrc) fpend.push([k, fsrc[k], src, o, scale]);
     if (ADV[e.n]) {
       const sc = (k, v) => (scale ? scale(k, v) : v);
@@ -1396,7 +1397,7 @@ function compute(st) {
     }
     if (e.cp) add("CORR", e.cp, src + " (Corruption Points)");
     // conditionals
-    entryConds(e, o, hasDW).forEach(c => {
+    entryConds(e, o, hasDW || formUp.includes(e)).forEach(c => {
       const [label, mods, def, cond, forms] = c;
       const user = (o.c || {})[label];
       const on = cond ? evalCond(cond, S) && user !== false : user === undefined ? !!def : !!user;
@@ -1438,6 +1439,7 @@ function compute(st) {
     cdCurTotal += cu;
     if (!(st2 && st2.nocd)) cdPenTotal += mx;
     if (st2) addMods(st2.m, c.name + " (" + sty + " style)");
+    if (st2 && st2.fx) st2.fx(st, c, add);
     if (c.mods) modEffects(c, c.name, true, add, addMods, {});
   }
   C.cd = { max: cdMaxTotal, cur: cdCurTotal, pen: fl(cdPenTotal / 30) };

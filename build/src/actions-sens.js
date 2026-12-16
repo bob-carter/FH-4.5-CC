@@ -449,7 +449,7 @@ ${applied.length ? "Applied: " + applied.join(" · ") : "(nothing auto-applied)"
 function superActive() {
   const o = ST.chars.find(o => BYKEY[o.key] && BYKEY[o.key].n === "Super Mode Transformation" && o.on !== false);
   if (o && (o.c || {})["Super Mode active (d100, ×2 rolls/BPD/SD/MR/AP)"]) return true;
-  return false;
+  return !!fxFlag(ST, "sensIgnore"); // Heart Knight: Mana Loss, Damage and Additional Effects Ignored, PP still gained
 }
 function heldItems() {
   return ST.items.filter(o => o.eq && !o.dropped && BYKEY[o.key] && itemProps(BYKEY[o.key], o).held);

@@ -1056,13 +1056,99 @@ const voreEmbig = A => {
   const e = fxNamed(A, "Embiggen");
   return !!e && e.tier === "Magnificent";
 };
+// Super Giant / Super Mini, or under a Monumental or Magnificent Embiggen / Miniaturize
+const voreBig = (x, n) => {
+  const e = fxNamed(x, n);
+  return !!e && ["Monumental", "Magnificent"].includes(e.tier);
+};
+const voreGiant = st => hasName(st, "Super Giant") || voreBig(st, "Embiggen"),
+  voreMini = st => hasName(st, "Super Mini") || voreBig(st, "Miniaturize");
+// the Offensive Roll Penalty of a swallowed Opponent by their Height (Mini … Giant)
+const VORE_PEN = [10, 15, 20, 25, 30, 35, 40];
+const VORE_FULL = "Full Stomach";
+// "Once they completely devour someone, the extra pounds on their stomach will take their toll": AP for Physically Changing Position
+// Doubled, Evasion Halved, Offensive Rolls −10 to −40 each (Cumulative, till the End of Battle)
+function voreFull(A, V) {
+  if (!A || voreGiant(A) || voreMini(V)) return "";
+  const pen = VORE_PEN[heightTier(V)],
+    old = fxNamed(A, VORE_FULL),
+    n = pen + (old ? old.pen | 0 : 0);
+  if (old) removeEffect(A, old.id);
+  addEffect(A, {
+    name: VORE_FULL,
+    src: "Swallowed Opponents",
+    pen: n,
+    mods: { OFF: -n, "EVA/": 2 },
+    flags: { moveX2: 1, battleOnly: 1 },
+    note: "Evasion Halved, AP for Physically Changing Position Doubled, Offensive Rolls −" + n
+  });
+  return " · " + tabName(A) + ": Full Stomach (−" + n + " Offensive Rolls)";
+}
+// "If the Character has the right conditions to trigger an Oral Sensitivity Roll they will be forced to make the Roll regardless of if
+// the Opponent Success or Fails their Escape Rolls"
+const voreSens = A => (A && oralSensOk(A) ? " · " + sensAs(A, "O", 0, "Swallowing (Oral)") : "");
+const vorePrey = A => TABS.filter(t => t !== A && (fxNamed(t, "Devoured (Vore)") || {}).by === TAB_ID(A));
+// release one: an Opponent not yet fully Swallowed is free; one at Stage 6 is out but stays Defeated
+function voreFree(V) {
+  const e = fxNamed(V, "Devoured (Vore)");
+  if (!e) return;
+  if ((e.stage | 0) < 6) return removeEffect(V, e.id);
+  e.flags = {};
+  e.by = "";
+  e.note = "Released after being Swallowed: Defeated";
+}
+function voreRelease(A, why) {
+  const L = vorePrey(A);
+  if (!L.length) return "";
+  L.forEach(voreFree);
+  const f = fxNamed(A, VORE_FULL);
+  if (f) removeEffect(A, f.id);
+  const b =
+    why + ": " + L.map(tabName).join(", ") + " released" + (f ? " · the Full Stomach Penalties are Removed" : "");
+  (A.log = A.log || []).unshift({ title: "Swallowed Opponents released", body: b, turn: A.cur.turn, t: Date.now() });
+  return b;
+}
 REG("Vore-ior", {
   order: 30,
+  // "Swallowed Opponents can be released either voluntarily or by them being Defeated"
+  ability: {
+    ok: () => (vorePrey(ST).length ? "" : "Nobody is being Swallowed"),
+    label: () => "Release All Swallowed Opponents",
+    use: () => voreRelease(ST, "Released voluntarily") || false
+  },
   always: {
+    // "it is impossible for the Opponent to Challenge them with their own Violate Roll. Instead, they can Challenge with Escape Rolls"
+    chain(st, L, p) {
+      if (p.sr !== "Vore-ior" || !((fxNamed(st, "Devoured (Vore)") || {}).by === p.fromId)) return;
+      const d = computeFor(st).dice;
+      return (p.done || []).includes("ESC") || d.disabled.has("ESC") || !((d.ESC | 0) > 0) ? [] : [["ESC"]];
+    },
+    // "A Successful Escape Roll will put them down One Stage"
+    defended(st, p, k, A) {
+      const e = k === "ESC" && p.sr === "Vore-ior" && fxNamed(st, "Devoured (Vore)");
+      if (!e) return;
+      const s = (e.stage | 0) - 1;
+      removeEffect(st, e.id);
+      if (s > 0)
+        addEffect(
+          st,
+          Object.assign({}, e, {
+            id: uid(),
+            stage: s,
+            dis: s >= 3 ? ["ATT"] : [],
+            note: "Stage " + s + ": " + DEVOUR[s]
+          })
+        );
+      return " · " + (s > 0 ? "down to Vore Stage " + s : "out of their mouth") + voreSens(A);
+    },
+    moveCost: (st, c) => (fxFlag(st, "moveX2") ? c * 2 : undefined),
     // the Opponent is Defeated at Stage 6 (Vore-ior and Unbirth Reincarnation)
     defeatAt: st =>
       ["Vore", "Unbirth"].some(k => ((fxNamed(st, "Devoured (" + k + ")") || {}).stage | 0) >= 6) ? "yes" : undefined,
     sync() {
+      TABS.forEach(A => {
+        if (vorePrey(A).length && defeatedNow(A)) voreRelease(A, "Defeated");
+      });
       TABS.forEach(V => {
         const e = fxNamed(V, "Devoured (Vore)");
         if (!e || !e.emb || (e.stage | 0) >= 6) return;
@@ -1090,13 +1176,8 @@ REG("Vore-ior", {
       let n = 0;
       if (heightTier(t) < heightTier(ST)) n++;
       if (heightTier(t) < 4 && heightTier(ST) >= 4) n++;
-      // Super Giant / Super Mini, or under a Monumental or Magnificent Embiggen / Miniaturize
-      const big = (x, n) => {
-        const e = fxNamed(x, n);
-        return !!e && ["Monumental", "Magnificent"].includes(e.tier);
-      };
-      if (hasName(ST, "Super Giant") || big(ST, "Embiggen")) n++;
-      if (hasName(t, "Super Mini") || big(t, "Miniaturize")) n++;
+      if (voreGiant(ST)) n++;
+      if (voreMini(t)) n++;
       if (computeFor(t).dice.disabled.has("EVA")) n++;
       return n >= 2 ? "" : "Needs two of the listed conditions";
     },

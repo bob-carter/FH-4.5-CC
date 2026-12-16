@@ -14,7 +14,14 @@ const styleRec = n => STYLE_RECS[n] || {};
 STYLE("Practical", { m: { EVA: -1 }, cdx: 2, d: "CD ×2 per body part; −1 Evasion." });
 STYLE("Skimpy", { m: { LEW: 1 }, cdx: 0.5, d: "CD halved per body part; +1 Lewd." });
 STYLE("Comfy", { d: "Can only be Enhanced or Integrated with Spells; Spells housed within cost half." });
-STYLE("Form Fitting", { d: "Can only be enhanced with Technique/Deception Physical Traits." });
+STYLE("Form Fitting", {
+  d: "Can only be enhanced with Technique/Deception Physical Traits, in their Dedicated Warrior version; with that Soul each also gives +2 Evasion.",
+  // "If they have Dedicated Warrior, each Trait will instead give a Bonus of +2 Evasion"
+  fx(st, c, add) {
+    const n = regRule(st, "dwUpgrades") ? housedKeys(c).length : 0;
+    if (n) add("EVA", 2 * n, c.name + " (Form Fitting, Dedicated Warrior)");
+  }
+});
 STYLE("Classy", { noSP: 1, spRepair: 10, d: "Always takes damage directly; SP×10 restores CD outside battle." });
 STYLE("Plain", { spX: 2, d: "CD restored ×2; SP damage ×2." });
 STYLE("Cute", {
@@ -31,7 +38,11 @@ STYLE("Cute", {
     return c.name + ": Cute, hit " + need + " of " + need + " at 0 SP: every Body Part drops to Zero CD";
   }
 });
-STYLE("Well-Worn", { d: "Effects stay active at 0 CD; CD permanently low." });
+STYLE("Well-Worn", {
+  d: "Effects stay active at 0 CD; CD per Body Part fixed: Underclothes 2, Outerwear 4, Overwear 6, Armor 2–10 by Weight.",
+  // the universal values are twice the hits Cute counts: 1 / 2 / 3 by layer, 1 to 5 by Armor Weight
+  cdSet: c => cuteNeed(c) * 2
+});
 STYLE("Fortified", { w: 1, d: "Damage negated = Max SP ÷ 4; +1 Weight." });
 STYLE("Super", { m: { BPD: 4 }, d: "+4 Base Physical Damage (true damage to self at half CD)." });
 STYLE("Sexy", {
@@ -80,6 +91,22 @@ function cuteNeed(c) {
 const FORT_COVER = Object.assign({}, ARMOR_COVER, {
   "Main Body": ["Shoulders", "Chest", "Stomach", "Hips", "Ass", "Genitalia"]
 });
+// a piece with all its CD at Zero: its Traits stop, except Well-Worn's ("will remain Active even if the Outfit has all its CD reduced to Zero")
+const clothSpent = c => paDead(c) && styleOf(c) !== "Well-Worn";
+// the Traits housed in a piece (its modifications that grant one)
+const housedKeys = c =>
+  (c.mods || []).flatMap(m => {
+    const M = m && typeof m !== "string" && !m.disabled && !m.supp && MODS[m.n];
+    return M && M.grantKeys ? M.grantKeys(m, c).filter(Boolean) : [];
+  });
+// Form Fitting: "Can use the Upgraded Version from Dedicated Warrior without the need to possess that Soul": the Traits housed in
+// the Form Fitting pieces worn now. dwFor(st, n): the Upgraded Version of one Trait (its name, or a rule or flag it gives)
+const formTraits = st =>
+  styleWorn(st, "Form Fitting").flatMap(c => (clothSpent(c) ? [] : housedKeys(c).map(k => BYKEY[k])));
+const dwFor = (st, n) =>
+  regRule(st, "dwUpgrades") ||
+  (!!st &&
+    formTraits(st).some(e => e && (e.n === n || (e.fl || {})[n] || ((REGS[e.n] || {}).rules || {})[n] !== undefined)));
 const pieceCd = c => Object.keys(c.parts).reduce((a, p) => a + effCd(c, p), 0),
   pieceMax = c => Object.keys(c.parts).reduce((a, p) => a + effMax(c, p), 0);
 // Comfy: "Can only be Enhanced or Integrated with Spells"; Form Fitting: "only … with Physical Traits from Technique and Deception"

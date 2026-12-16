@@ -314,7 +314,7 @@ function afterBind(path, val) {
         if (
           regRule(ST, "hiddenStash") &&
           BYKEY[it.key] &&
-          itemProps(BYKEY[it.key], it).w <= (regRule(ST, "dwUpgrades") ? 2 : 1)
+          itemProps(BYKEY[it.key], it).w <= (dwFor(ST, "hiddenStash") ? 2 : 1)
         )
           it.wasHidden = 1;
       }
@@ -976,7 +976,7 @@ function doCombatRoll() {
     lines = fxRawNotes.slice();
   if (R.feint && regRule(ST, "feint") && ["ATT", "GRA", "LEW", "VIO"].includes(key)) {
     // Dedicated Warrior (~Technique~): Two Additional Physical Offensive Rolls
-    const more = Array.from({ length: regRule(ST, "dwUpgrades") ? 2 : 1 }, () => rnd(dice));
+    const more = Array.from({ length: dwFor(ST, "feint") ? 2 : 1 }, () => rnd(dice));
     lines.push(
       "Feint: rolled " +
         (more.length > 1 ? [raw].concat(more).join(", ") + ", highest kept" : raw + " and " + more[0] + ", higher kept")
@@ -1151,10 +1151,10 @@ function doCombatRoll() {
     })(),
     rp = rangePenalty(!!(spell || ts), !!(spell || ts) || OFFR.includes(key), key);
   const foc = ST.cur.focus | 0,
-    focX = regRule(ST, "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Technique~): 1 AP = +10 To Roll & +20 Damage
+    focX = dwFocus(ST) ? 2 : 1; // Dedicated Warrior (~Technique~): 1 AP = +10 To Roll & +20 Damage
   if (foc) lines.push("+" + 5 * focX * foc + " Focused Release (" + foc + " AP)");
   // No Need for Spells with Dedicated Warrior (~Technique~): Immunity to Attack Penalties on Physical Attacks
-  const nnfs = key === "ATT" && !spell && !ts && C.flags.attackD100 && regRule(ST, "dwUpgrades");
+  const nnfs = key === "ATT" && !spell && !ts && C.flags.attackD100 && dwFor(ST, "attackD100");
   // a Marked target: Offensive Rolls against it ignore negative modifiers
   const mk =
       nnfs ||
@@ -1199,7 +1199,7 @@ function doCombatRoll() {
       regRule(ST, "concealedSurprise") &&
       w0.wasHidden &&
       w0.eqTurn === ST.cur.turn &&
-      ((w0.csUsed || {})[vs0] | 0) < (regRule(ST, "dwUpgrades") ? 2 : 1)
+      ((w0.csUsed || {})[vs0] | 0) < (dwFor(ST, "concealedSurprise") ? 2 : 1)
     ) {
       total *= 2;
       (w0.csUsed = w0.csUsed || {})[vs0] = (w0.csUsed[vs0] | 0) + 1;
@@ -1414,7 +1414,7 @@ function doCombatRoll() {
       }
     }
     if (R.assassin && regRule(ST, "assassin")) {
-      const ax = regRule(ST, "dwUpgrades") ? 3 : 2; // Dedicated Warrior (~Deception~): Triple Damage
+      const ax = dwFor(ST, "assassin") ? 3 : 2; // Dedicated Warrior (~Deception~): Triple Damage
       if (oncePerOpp(ST, "assassin", R.vs || "")) {
         dmg *= ax;
         extra.push("Assassin ×" + ax);
@@ -1455,7 +1455,7 @@ function doCombatRoll() {
       dmgTxt += " · Horde (" + C.horde.name + ") ×" + C.horde.idx;
     }
     if (R.assassin && regRule(ST, "assassin")) {
-      if (oncePerOpp(ST, "assassin", R.vs || "")) outDmg *= regRule(ST, "dwUpgrades") ? 3 : 2;
+      if (oncePerOpp(ST, "assassin", R.vs || "")) outDmg *= dwFor(ST, "assassin") ? 3 : 2;
       else dmgTxt += " · Assassin: once per Opponent per Turn (already used on them)";
       R.assassin = false;
     }

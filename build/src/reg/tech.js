@@ -226,7 +226,7 @@ const paIntN = (c, cat) => (paOf(c)["int" + cat] | 0) + paTraits(c).filter(k => 
 const paLive = st => paPieces(st).filter(c => !paDead(c));
 const paInt = (st, cat) => (paOn(st) ? paLive(st).reduce((a, c) => a + paIntN(c, cat), 0) : 0);
 // the Traits that are off: integrated into a piece at 0 CD
-const paDisKeys = st => new Set(paPieces(st).filter(paDead).flatMap(paTraits));
+const paDisKeys = st => new Set(paPieces(st).filter(clothSpent).flatMap(paTraits)); /* Well-Worn's stay Active */
 // Grounded (an effect with flags.ground: Gravity Well, Overwhelming Force, Weightless): Wondrous Wings, Artificial Lift, Levitation,
 // Flight, Jump! and Vacuum Jump! are Disabled; offKeys: every Disabled entry key (engine.js hasName,
 // ownedEntries)

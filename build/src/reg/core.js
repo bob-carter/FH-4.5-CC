@@ -528,7 +528,7 @@ const regSig = st =>
             (o.key ? "" : ":" + o.name) +
             (o.stored ? ":s" : "") +
             (o.paIn ? ":pi" + (o.paStop ? 1 : 0) : "") +
-            (o.parts && paOf(o) && paDead(o) ? ":x" : "") // a Power Armor piece at 0 CD disables its Integrated Traits
+            (o.parts && o.mods && o.mods.length && paDead(o) ? ":x" : "") // a piece at 0 CD disables the Traits it houses
         )
         .join(",")
     )
