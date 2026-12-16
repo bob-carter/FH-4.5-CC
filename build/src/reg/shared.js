@@ -49,7 +49,11 @@ const cyPart = (st, p) => {
 // (Power Armor Upgrade) or "Cybernetics: <group> Mod" (any Mod of that group installed)
 // Idealized Form: a Characteristic owned at the reset to Level 1 (lvl.ideal.keep) keeps the bonuses it gained by Leveling Up, so its
 // level-based bonuses count the Levels before the reset as well (only while the Characteristic isn't Removed)
+// "Minions with Characteristics that base certain aspects of it on the Level or Enemy Category of the bearer will defer to the Level
+// or Enemy Category of their Creator": whose Level / Category counts for st's Characteristics
+const rankOf = st => (st && st.cur && st.cur.minionOf && tabOf(st.cur.minionOf)) || st;
 function charLv(st, n) {
+  st = rankOf(st);
   const L = (st.lvl && st.lvl.level) | 0 || 1,
     I = st.lvl && st.lvl.ideal;
   return I && (I.keep || []).includes(n) && hasName(st, n) ? L + Math.max(0, (I.from | 0) - 1) : L;

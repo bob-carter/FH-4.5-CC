@@ -584,7 +584,26 @@ REG("Mana Barrier", {
 REG("Miasma Immunity", {
   rules: { curseImmune: 1 }
 });
+const MINION_TRAIT_NO = new Set([
+  "Heroine Fallen",
+  "Heroic Brainwashing",
+  "Life Devour",
+  "Level Drain",
+  "Idealized Form"
+]);
 REG("Minion Recruitment", {
+  // the Traits a Minion cannot be given (shown as a ban on the Minion's sheet)
+  boosts: {
+    on: st => !!(st.cur && st.cur.minionOf),
+    traits: {},
+    ban: [
+      [
+        "Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain or Idealized Form as a Minion",
+        e => MINION_TRAIT_NO.has(e.n)
+      ],
+      ["Vehement Traits as a Minion", e => e.g === "Vehement" || /^Vehement/.test(e.n)]
+    ]
+  },
   // the boost: HP spent ÷ 20 or Mana spent ÷ 100 multiplies the Minion's Max HP or MM (one of them)
   ability: {
     ui: () =>

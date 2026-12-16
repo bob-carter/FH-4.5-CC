@@ -110,6 +110,12 @@ const MINION_NO = new Set([
 function minionLock(st, e) {
   if (!(st.cur && st.cur.minionOf)) return "";
   if (MINION_NO.has(e.n)) return "A Minion cannot be given " + e.n;
+  // "Humanoid Characteristics (Exception: Super Giant Or Super Mini From Embiggen or Miniaturize)"; "Most Bestial, Fantastical, or
+  // Tentacle Characteristic" are fine
+  if (e.b === "Body" && !["Non-Human", "Tentacle"].includes(e.g)) {
+    const by = { "Super Giant": "Embiggen", "Super Mini": "Miniaturize" }[e.n];
+    if (!by || !fxNamed(st, by)) return "A Minion cannot be given Humanoid Characteristics";
+  }
   if (e.b === "Soul" && st.chars.some(o => o.key !== e.key && BYKEY[o.key] && BYKEY[o.key].b === "Soul"))
     return "A Minion can only hold a Single Soul Characteristic";
   return "";

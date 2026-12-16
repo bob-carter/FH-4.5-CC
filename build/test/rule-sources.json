@@ -43810,5 +43810,21 @@
    "b": "Magic",
    "q": "Can inflict One Physical Status Effect per Successful Cast"
   }
+ ],
+ "v242.minionNo": [
+  {
+   "b": "Soul",
+   "q": "Minions cannot be given the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "Humanoid Characteristics (Exception: Super Giant Or Super Mini From Embiggen or Miniaturize)"
+  }
+ ],
+ "v242.minionRank": [
+  {
+   "b": "Soul",
+   "q": "Minions with Characteristics that base certain aspects of it on the Level or Enemy Category of the bearer will defer to the Level or Enemy Category of their Creator"
+  }
  ]
 }

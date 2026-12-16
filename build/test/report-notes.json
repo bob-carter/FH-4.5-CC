@@ -1532,8 +1532,8 @@
   ],
   [
    "Minion Recruitment",
-   "The Minion (category, HP or MM by the cost, Mastery's doubled stats); what it can't be given: the listed Body and Soul Characteristics, and only One Soul Characteristic.",
-   "The Humanoid Characteristics exclusion (Super Giant / Super Mini from Embiggen or Miniaturize allowed); the Traits it can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits); Level / Category-based Characteristics deferring to the Creator; its Items staying in its Inventory."
+   "The Minion (category, HP or MM by the cost, Mastery's doubled stats); what it can't be given: Humanoid Characteristics, the listed Body and Soul Characteristics and Traits, and only One Soul Characteristic; its Level or Category based Characteristics use its Creator's.",
+   "Vehement Traits (which Traits those are is an Open rule question); Storing a Minion for 1 AP, with its Items staying in its Inventory."
   ],
   [
    "Talisman User",

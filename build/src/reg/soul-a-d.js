@@ -1,6 +1,7 @@
 // Apothecary: Vials holding a Concoction of up to N effects (the Consumable effects); counts by category for Enemies
 const APO_CAT = { Lowly: 0, Monstrous: 1, Devil: 2, Fiend: 3, Lord: 4 };
-const apoN = (st, base, up) => (st.id.type === "Enemy" ? base + (APO_CAT[st.enemy.cat] | 0) : base) + (up | 0); // vials 3–7, combined effects 2–6, Lingering turns 1–5
+const apoN = (st, base, up) =>
+  (rankOf(st).id.type === "Enemy" ? base + (APO_CAT[rankOf(st).enemy.cat] | 0) : base) + (up | 0); // vials 3–7, combined effects 2–6, Lingering turns 1–5
 // the Consumable effects plus Apothecary's own: immunity, a Sustained Spell, an Elemental, a Tainted Trait, a Characteristic (Lasting),
 // Milk (25 MJ: every effect of that Concoction ×2)
 const APO_FX = () =>
@@ -524,8 +525,8 @@ const SUPER = "Super Mode active (d100, ×2 rolls/BPD/SD/MR/AP)",
 const superOn = o => !!(o.c || {})[SUPER],
   superAft = o => !!(o.c || {})[SUPER_AFT];
 const superMax = st =>
-  (st.id.type === "Enemy"
-    ? Math.max(1, CAT.indexOf(st.enemy.cat) + 1)
+  (rankOf(st).id.type === "Enemy"
+    ? Math.max(1, CAT.indexOf(rankOf(st).enemy.cat) + 1)
     : 1 + fl(charLv(st, "Super Mode Transformation") / 4)) +
   (st.cur.superBonus | 0); // Resonate: +1 per Opponent Defeated while it is active (reg/mods-tsuku.js)
 // the Extra Traits while Super Mode is Active: One, and One more Every 2 Uses gained (the per-battle Max above One, from Levels);

@@ -61,8 +61,8 @@ const toxOf = st => {
 const toxMax = st =>
   endowOn(st, "Toxicology")
     ? 3 // Endow: always 3 uses
-    : st.id.type === "Enemy"
-      ? TOX_ENEMY[st.enemy.cat] || 3
+    : rankOf(st).id.type === "Enemy"
+      ? TOX_ENEMY[rankOf(st).enemy.cat] || 3
       : (TOX_MAX[toxOf(st)] || 1) + fl((charLv(st, "Toxicology") - 1) / 2);
 function toxEligible() {
   const R = ST.roll,
@@ -150,8 +150,8 @@ const TAL_T = ["Minor", "Moderate", "Major", "Monumental", "Magnificent"],
   TAL_CAT = { Lowly: 1, Monstrous: 2, Devil: 3, Fiend: 4, Lord: 5 };
 const talMax = (st, t) => {
   const j = TAL_T.indexOf(t);
-  return st.id.type === "Enemy"
-    ? TAL_BASE[j] * (TAL_CAT[st.enemy.cat] || 1)
+  return rankOf(st).id.type === "Enemy"
+    ? TAL_BASE[j] * (TAL_CAT[rankOf(st).enemy.cat] || 1)
     : TAL_BASE[j] + TAL_UP[j] * Math.max(0, charLv(st, "Talisman User") - 1);
 };
 const talNeed = st => {

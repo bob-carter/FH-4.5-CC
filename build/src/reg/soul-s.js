@@ -48,7 +48,8 @@ const shinUp = (st, o, k) => {
 // Heroines, Villains and Distinguished: the Loadout is set once it has gone into a Battle (o.loadSet) and changes only during a Long
 // Rest (cur.repaired._long, until the next Battle); Enemies aren't limited
 const shinLocked = (st, o) => st.id.type !== "Enemy" && !!o.loadSet && !(st.cur.repaired || {})._long;
-const shinMax = (st, o, k) => (st.id.type === "Enemy" ? CAT.indexOf(st.enemy.cat) + 3 : 3 + shinUp(st, o, k));
+const shinMax = (st, o, k) =>
+  rankOf(st).id.type === "Enemy" ? CAT.indexOf(rankOf(st).enemy.cat) + 3 : 3 + shinUp(st, o, k);
 const SHIN_TECH = [
   "Metallic Frame",
   "Refined Automatonic Pacification Equipment (R.A.P.E)",

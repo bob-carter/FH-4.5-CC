@@ -171,6 +171,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Modification Tentacle (v0.7.240.0) | "Incapable of Ejaculation or making Violate Rolls." | The line follows "Colossal Stones" in the chart: is it about the Tentacle or about a Character with Colossal Stones? | The Tentacle, as in the Scrubber Tentacle's entry; Vibrancy has the same chart without the line. |
 | Divide & Conquer: Mana (v0.7.241.0) | "Almost All Main Stats are shared between the Duplicates and the Original. … Only HP, AP, PP, Item Inventory, Status Effects, Body Parts Bound, Changes to Body Characteristics, and Temporary Roll Modifiers from Battle are individually tracked." | Is Mana (and SP) one shared pool, and does every Body regain MR on its own Turn? | One shared pool of Mana and SP; only the Original's Turn restores it (a Duplicate's once the Original is Defeated). |
 | Divide & Conquer: starting state (v0.7.241.0) | "Upon Creation Duplicates will always spawn Near the Character who created them and without Any Items." | Does Clothing count as Items here, and is a new Duplicate Bound or Penetrated like the Original? | No Clothing, and neither Bound nor Penetrated. |
+| Minion Recruitment, Otherworldly Entity: Vehement Traits (v0.7.242.0) | "Minions cannot be given the following: … Vehement Traits" | No Trait or Trait group is called Vehement. Are these the Blessing and Curse Traits? | Nothing is banned for it yet: only the Traits named in the list are. |
 
 ## Settled (user rulings)
 

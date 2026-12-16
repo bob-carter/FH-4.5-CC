@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.241.0",
+  "version": "0.7.242.0",
   "changelog": [
+    {
+      "v": "0.7.242.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Minions: Humanoid Characteristics and the Traits a Minion cannot be given are locked or flagged, and their Level or Category based Characteristics use their Creator's."
+      ]
+    },
     {
       "v": "0.7.241.0",
       "date": "2026-12-15",
