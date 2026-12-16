@@ -417,7 +417,8 @@ const seesThrough = (t, v) =>
     fxFlag(t, "glow") ||
     (fxFlag(t, "noise") && v && rangeBetween(t, v) === "Near") || // Noise Maker: against Near Characters
     (regRule(v, "seesHidden") && (!regRule(t, "scentless") || regBoost(v, "noseAll"))) ||
-    cursedSeen(v, t)
+    cursedSeen(v, t) ||
+    thermalSees(v, t) // the Visor's Thermal (reg/item-combat.js)
   );
 // a spiral (Spiral Pupils) from caster c works on t only while both can see each other: no worn rule noSight (Blindfold) or rule noSight
 // on either, neither hidden from the other, and t not immune to the effect (Headless, Blind Savant)
@@ -463,7 +464,7 @@ function fxHiddenDef(P, t, phys, spell, off) {
   const inv = HID_E && HID_E.flags && HID_E.flags.invisible ? HID_E : fxFlag(ST, "invisible"),
     stl = HID_E && HID_E.flags && HID_E.flags.stealth ? HID_E : fxFlag(ST, "stealth");
   const e = phys && inv ? inv : spell && fxFlag(ST, "unseen") ? fxFlag(ST, "unseen") : off && stl ? stl : null;
-  if (!e || (e !== fxFlag(ST, "unseen") && seesThrough(ST, t)) || immuneTo(t, e.name)) return;
+  if (!e || (e !== fxFlag(ST, "unseen") && seesThrough(ST, t)) || (immuneTo(t, e.name) && !thermalCold(t, ST))) return;
   P.defDice = Object.assign({}, P.defDice, e === stl && e !== inv ? { EVA: 10 } : { EVA: 10, SHD: 10, BAR: 10 });
   P.label += " (unseen: d10 " + (e === stl && e !== inv ? "Evasion" : "defences") + ")";
 }

@@ -43714,5 +43714,47 @@
    "b": "Items",
    "q": "Can use the Upgraded Version from Dedicated Warrior without the need to possess that Soul"
   }
+ ],
+ "v239.scanner": [
+  {
+   "b": "Items",
+   "q": "All Positive Roll Modifiers from Body Characteristics of a Scanned Opponent will be ignored"
+  },
+  {
+   "b": "Items",
+   "q": "Only One Opponent can be Scanned at a time"
+  }
+ ],
+ "v239.xray": [
+  {
+   "b": "Items",
+   "q": "Double Damage to All Armor CD, Shields, and Wall"
+  }
+ ],
+ "v239.thermal": [
+  {
+   "b": "Items",
+   "q": "Detects heat signatures and visualizes them for the Character to see"
+  },
+  {
+   "b": "Items",
+   "q": "Undead Characters are Immune"
+  }
+ ],
+ "v239.sanitize": [
+  {
+   "b": "Magic",
+   "q": "Can be used with an Attack Roll against Certain Opponents and Challenged with a Resistance or Struggle Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "Prematurely dismiss the Summoned Demon"
+  }
+ ],
+ "v239.exchange": [
+  {
+   "b": "Magic",
+   "q": "instantaneously Switch the Positions of Two Different Characters or Items"
+  }
  ]
 }

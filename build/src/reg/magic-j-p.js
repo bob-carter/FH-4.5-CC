@@ -1270,11 +1270,11 @@ REG("Purge", {
   }
 });
 REG("Purify", {
+  spellLand: p => sanitizeLand(p, "purify"),
   // boosted: its Mana cost uses this Spell tier
   boostTier: "Minor",
   spell: t => {
-    const h = sanitizeHit(t, "purify");
-    if (h) return tabName(t) + h;
+    if (sanitizeFoe(t)) return sanitizeSend(t, "Purify");
     const n0 = t.status.length + t.temps.length;
     t.status = t.status.filter(s => !SANIT_STATUS(s.name));
     t.temps = t.temps.filter(x => !SANIT_TEMP(x));

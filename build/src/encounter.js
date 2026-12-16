@@ -1137,8 +1137,10 @@ function armorHit(p, cp, d) {
   }
   const a = d - n,
     was = effCd(c, cp);
-  hitCloth(c, cp, a * (p.spiralX || 1)); // Horny · Spiral: Double Damage against Armor
-  txt += ST.ui.lastHit + (p.spiralX > 1 && a > 0 ? " (Spiral Horn: ×" + p.spiralX + " to the Armor)" : "");
+  hitCloth(c, cp, a * guardX(p)); // Horny · Spiral, the Visor's X-Ray: Double Damage against Armor
+  txt +=
+    ST.ui.lastHit +
+    (guardX(p) > 1 && a > 0 ? (p.xrayX ? " (X-Ray" : " (Spiral Horn") + ": ×" + guardX(p) + " to the Armor)" : "");
   const absorbed = a > 0 && effCd(c, cp) === was && was > 0; // SP took the hit: nothing reaches the body
   // Power Armor: a top-20% roll that damages the piece deals the same damage to the item Toggled On in it (reg/tech.js)
   if (p.top && !absorbed && a > 0)

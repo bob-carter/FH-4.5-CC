@@ -1085,7 +1085,9 @@ REG("Magnetic Rise", {
 });
 
 // ---- Augmented Reality Visor: switched between modes for 1 AP (Use). Aim Assist: two Offensive rolls, the higher vs Far /
-// Distant targets and the lower vs Near ones; Thermal: unaffected by stealth and invisibility. Scanner and X-Ray are rule text.
+// Distant targets and the lower vs Near ones; Thermal: unaffected by stealth and invisibility, except an
+// Undead's. Scanner: the Scanned Opponent's positive Roll Modifiers from Body Characteristics are ignored (effect "Scanned", flag
+// scanned: engine.js). X-Ray: Double Damage to Armor CD, Shields and Wall (P.xrayX), Near Targets only.
 const VISOR = ["Off", "Scanner", "Aim Assist", "Thermal", "X-Ray"];
 const visorBlinds = (imb, label) =>
   (imb || []).some(n => /^(Incendium|Sacratus)/.test(n)) || /Flashbang|Flasher/.test(label || "");
@@ -1099,8 +1101,31 @@ function visorBlind(st, o) {
     note: "Thermal sensors overwhelmed: Offensive and Evasion Rolls Disabled"
   });
 }
+const SCAN_KEYS = OFFR.concat(["OFF", "REACT", "CORE", "EVA", "RES", "ESC", "STR", "BAR", "SHD"]);
+const visorMode = (st, m) =>
+  !!st &&
+  (st.items || []).some(
+    o => o.eq && !o.dropped && o.mode2 === m && BYKEY[o.key] && BYKEY[o.key].n === "Augmented Reality Visor"
+  );
+// Thermal sees v through Stealth and Invisibility; "Undead Characters are Immune" (no heat signature)
+const thermalSees = (v, t) => visorMode(v, "Thermal") && !hasName(t, "Undead");
+const thermalCold = (v, t) => visorMode(v, "Thermal") && hasName(t, "Undead");
+// double damage to what protects the Target (the Horny Spiral's and the X-Ray's)
+const guardX = p => (p.spiralX || 1) * (p.xrayX || 1);
 REG("Augmented Reality Visor", {
   order: 5,
+  // X-Ray: Double Damage to All Armor CD, Shields and Wall
+  send(st, o, P) {
+    if (o.mode2 === "X-Ray" && (P.type === "ATT" || P.type === "SPELL")) P.xrayX = 2;
+  },
+  always: {
+    // the scan ends once the Visor is off, in another Mode, or not worn by them any more
+    sync(st) {
+      const e = fxNamed(st, "Scanned"),
+        A = e && tabOf(e.by);
+      if (e && !visorMode(A, "Scanner")) removeEffect(st, e.id);
+    }
+  },
   // X-Ray: can inflict Broken and Concussed
   physStatus(st, o, L, key) {
     if (key === "ATT" && o.mode2 === "X-Ray")
@@ -1110,12 +1135,28 @@ REG("Augmented Reality Visor", {
       ]);
   },
   itemUI: (st, o, i) =>
-    `<span class="muted">Mode: ${esc(o.mode2 || "Off")}</span><label class="inline">switch to ${sel(`items.${i}.next`, VISOR, o.next || "Aim Assist", 'style="width:auto"')}</label>`,
+    `<span class="muted">Mode: ${esc(o.mode2 || "Off")}${o.mode2 === "Scanner" ? " · Use again (1 AP) Scans the chosen target" : ""}</span><label class="inline">switch to ${sel(`items.${i}.next`, VISOR, o.next || "Aim Assist", 'style="width:auto"')}</label>`,
   use: {
     cost: { AP: 1 },
     run(st, o) {
       o.mode2 = o.next || "Aim Assist";
-      return "Visor: " + o.mode2;
+      // "Only One Opponent can be Scanned at a time. Switching to a Different Opponent will require 1 AP": using it again in Scanner
+      const me = TAB_ID(st),
+        t = st.roll.vs && tabOf(st.roll.vs);
+      TABS.forEach(x => {
+        const e = fxNamed(x, "Scanned");
+        if (e && e.by === me) removeEffect(x, e.id);
+      });
+      if (o.mode2 !== "Scanner") return "Visor: " + o.mode2;
+      if (!t || isAlly(t, st)) return "Visor: Scanner (pick an Opponent as the target and Use it again to Scan them)";
+      addEffect(t, {
+        name: "Scanned",
+        src: "Augmented Reality Visor",
+        by: me,
+        flags: { scanned: 1 },
+        note: "Positive Roll Modifiers from Body Characteristics are ignored"
+      });
+      return "Visor: Scanner, " + tabName(t) + " is Scanned";
     }
   },
   raw(st, o, r, dice, type) {

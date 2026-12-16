@@ -1476,11 +1476,6 @@
    "Novelty (an Item Effect from a Held Ordinary Item, its 0 AP use once per Turn, its Weight)."
   ],
   [
-   "Augmented Reality Visor",
-   "Use (1 AP) switches mode; Aim Assist; Thermal (unaffected by stealth / invisibility; overwhelmed by Incendium, Sacratus, Flashbang or Flasher: Offensive and Evasion Disabled for 1 Turn); X-Ray (Broken and Concussed; only Near Targets).",
-   "Scanner; X-Ray's double damage to Armor, Shields and Wall; Thermal not seeing Undead."
-  ],
-  [
    "Musical Instrument",
    "Played (1 AP) until the player's next turn: them and every Near / Far character get Sensational Dancer's, Battle Dancer's (+3 AP) and Whirlwind Dance's (every body part) improvements; the Pitch (the player’s combined Equipped Instrument weight): Hypnagogic Tone −10 at 0, Honeyed Words’ AP doubled at 0 ~ 2, Incantation 0 Mana at 4 ~ 8, Hypnotic Suggestion’s Resistance Halved at 2 ~ 4, Attack Order’s Ally bonuses Doubled at 8 ~ 16, Sonic Boom Double Damage at 16+.",
    "The other Pitch improvements (Come Get Some, Custom Acoustikinesis Spells); The Art of War."
@@ -1564,11 +1559,6 @@
    "Apparition",
    "No Body (Body Characteristics, Physical Traits, Mana, BPD and WC off); purely Physical actions pass through them both ways until they are Made Physical (automatically by Milk / Semen or an Anima Imbued action, for the Remainder of the Battle; a toggle for light); its immunities; Imbuement for 1 AP; only Anima Imbued Spells; only Soul Fragments / Apparition Tsukumogami carried; a Flashlight in range makes them affected by Physical Actions for 2 Turns. HP cannot be Restored (reset at the End of Battle). Incorporeal makes them Physical for its duration.",
    "Shared HP; Made Physical by a Cellphone Light (the toggle; an Open rule question)."
-  ],
-  [
-   "Exonerate",
-   "Removes One Curse from a willing Character (they choose it); Removing Curses, Malice Infused and Profane from Items (the caster chooses); Holy’s tier boost; Purification (a Lewd Curse back into its Chaste Blessing, offered beside Remove).",
-   "Its Attack Roll against Certain Opponents (applied directly, without the Roll); dismissing a Demon Summoned with a Seal of Ars Goetia."
   ],
   [
    "Cybernetics",
@@ -1692,8 +1682,8 @@
   ],
   [
    "Exchange",
-   "Switching places (not Bound / Penetrated / holding characters), free of Threatened / Surrounded; a Character made Airborne by the switch falls (20% of Max Total HP to All Body Parts, Knock Down).",
-   "Switching Two Other Characters or Items (only the Caster with the target), a Character with a Dropped Item, and redirecting Unresolved Spells and Ranged Physical Actions."
+   "Switching places (not Bound / Penetrated / holding characters), free of Threatened / Surrounded; a Character made Airborne by the switch falls (20% of Max Total HP to All Body Parts, Knock Down). Switching two other Characters.",
+   "Switching a Character with a Dropped Item, and redirecting Unresolved Spells and Ranged Physical Actions."
   ],
   [
    "Divide & Conquer",

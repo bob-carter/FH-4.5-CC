@@ -1713,6 +1713,10 @@ REG("Wall", {
         d = fl(d / 2);
         x.push("Elemental Protection: Elemental damage halved");
       }
+      if (d && p.xrayX) {
+        d *= p.xrayX;
+        x.push("X-Ray: ×2 to the Wall");
+      }
       W.hp -= d;
       if (W.hp <= 0 && wallSpec(O, "Shatter Resistant") && !W.held) {
         W.hp = 1;

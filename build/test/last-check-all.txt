@@ -1,14 +1,10 @@
-Full check: current v0.7.238.0 against HEAD (3e1a710)
-Goldens: 2440 / 2441 match; 1 differ: Style:Well-Worn (clothing hit: log)
+Full check: current v0.7.239.0 against HEAD (9cf4654)
+Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 7 differences (479 entries)
-  ABIL : key order differs
-  ABIL Stealth: differs
-  ABIL Reverse Pickpocketing: differs
-  ABIL Stance Change: differs
-  ABIL Vore-ior: added
-  SR Sticky Fingers: differs
-  SR Vore-ior: differs
-Rules: 2716 / 2716 pass
+Tables: 1 differences (480 entries)
+  RX Wall: differs
+Rules: 2721 / 2721 pass
 Files: 71 / 71 pass
-FAILED in 232 s
+Registry warnings:
+  REG Exchange: hook slots need an order
+FAILED in 231 s

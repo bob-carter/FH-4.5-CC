@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.238.0",
+  "version": "0.7.239.0",
   "changelog": [
+    {
+      "v": "0.7.239.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Augmented Reality Visor: Scanner ignores one Opponent's positive roll modifiers from Body Characteristics; X-Ray deals Double Damage to Armor CD, Shields and Wall; Thermal does not see Undead.",
+        "Cleanse, Purify and Exonerate against an Undead, Demonic or Fallen Opponent are Attack Rolls they can contest with Resistance or Struggle; Exonerate can dismiss a Seal's Demon.",
+        "Exchange can switch two other Characters."
+      ]
+    },
     {
       "v": "0.7.238.0",
       "date": "2026-12-15",

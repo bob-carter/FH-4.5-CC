@@ -540,10 +540,23 @@ REG("Chronic Wound", {
   spellFx: () => ({ flags: { noHeal: 1 }, note: "Can't recover HP or get rid of Bleed" })
 });
 // Cleanse / Purify / Exonerate used on an Undead, Demonic or Fallen Magical Girl opponent (after the Attack Roll beats their Resistance / Struggle)
-function sanitizeHit(t, how) {
-  if (isAlly(t, ST) || !unholy(t)) return "";
+// "Can be used with an Attack Roll against Certain Opponents and Challenged with a Resistance or Struggle Roll": sent as Heal is at the
+// Undead (sendAtUndead, reg/magic-r-y.js); sanitizeLand applies it once it lands (ST = the target)
+const sanitizeFoe = t => !!t && t !== ST && !isAlly(t, ST) && (unholy(t) || !!(t.cur.entity && t.cur.entity.seal));
+const sanitizeSend = (t, name) =>
+  sendAtUndead(t, name, { label: name + " (Attack Roll)", sanPart: ST.roll.vsPart || "Main Body" });
+function sanitizeLand(p, how) {
+  // Exonerate on the Demon of a Seal of Ars Goetia: "Prematurely dismiss the Summoned Demon"
+  if (how === "exonerate" && ST.cur.entity && ST.cur.entity.seal) {
+    ST.cur.entity.gone = 1; // the summoner's sheet puts it away (reg/soul-i-r.js)
+    return tabName(ST) + ": the Summoned Demon is dismissed";
+  }
+  return tabName(ST) + sanitizeHit(ST, how, tabOf(p.fromId) || ST, p.sanPart);
+}
+function sanitizeHit(t, how, A = ST, vsPart = ST.roll.vsPart) {
+  if ((t !== A && isAlly(t, A)) || !unholy(t)) return "";
   const c = computeFor(t),
-    part = c.parts.some(x => x.n === ST.roll.vsPart) ? ST.roll.vsPart : "Main Body",
+    part = c.parts.some(x => x.n === vsPart) ? vsPart : "Main Body",
     und = hasName(t, "Undead");
   if (how === "exonerate") {
     if (und) {
@@ -567,7 +580,7 @@ function sanitizeHit(t, how) {
       x += " · " + v + " to all rolls for the battle";
     }
   }
-  return x + " (the Attack Roll is contested by Resistance or Struggle)";
+  return x;
 }
 // Cleanse / Purify (Sanitization): Elemental or Special Status Effects, Toxicology, Sabnock: Strange Illness and Temporary Roll
 // Penalties earned during Battle; not Curses nor Roll Penalties caused by Curses or Characteristics
@@ -575,10 +588,10 @@ const SANIT_STATUS = n => /Elemental|Special/.test((STATUS[n] || {}).t || "") ||
 const SANIT_TEMP = x =>
   !!(x.flags && x.flags.toxin) || /Strange Illness/.test(x.name || "") || (NEG_TEMP(x) && !/Curse/i.test(x.src || ""));
 REG("Cleanse", {
+  spellLand: p => sanitizeLand(p, "cleanse"),
   boostRules: { freeCleanse: 1 },
   spell: t => {
-    const h = sanitizeHit(t, "cleanse");
-    if (h) return tabName(t) + h;
+    if (sanitizeFoe(t)) return sanitizeSend(t, "Cleanse");
     const i = t.status.findIndex(s => SANIT_STATUS(s.name)),
       st = i >= 0 ? t.status.splice(i, 1)[0] : null; // One Elemental or Special Status Effect
     const n = t.temps.length;
@@ -1335,34 +1348,54 @@ REG("Event Horizon", {
     }
   }
 });
+const exBound = t =>
+  holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0);
 REG("Exchange", {
+  order: 5,
+  // "instantaneously Switch the Positions of Two Different Characters": the second is the Caster, or another Character (roll.exWith)
+  rollUI(st, o, rtype, ts, R) {
+    if (!ts || ts.name !== "Exchange" || !R.vs) return;
+    const L = TABS.filter(x => x !== st && TAB_ID(x) !== R.vs && groupOf(x));
+    if (!L.length) return;
+    return `<div><label>Switches with</label>${sel("roll.exWith", [["", "you"]].concat(L.map(x => [TAB_ID(x), tabName(x)])), R.exWith || "")}</div>`;
+  },
   spellOk: t =>
-    holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0)
+    (ST.roll.exWith && ST.roll.exWith !== ST.roll.vs && tabOf(ST.roll.exWith) && exBound(tabOf(ST.roll.exWith))) ||
+    holdsAny(t) ||
+    Object.values(t.bound || {}).some(Boolean) ||
+    Object.values(t.pen || {}).some(v => v > 0)
       ? "can't Exchange a Bound / Penetrated character or one Binding / Penetrating"
       : "",
   spell: t => {
     if (holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0))
       return "can't Exchange a Bound / Penetrated character or one Binding / Penetrating";
-    const a = (groupOf(ST) || {}).id,
+    const x0 = ST.roll.exWith && ST.roll.exWith !== TAB_ID(t) && tabOf(ST.roll.exWith),
+      Z = x0 || ST;
+    if (exBound(Z)) return "can't Exchange a Bound / Penetrated character or one Binding / Penetrating";
+    const a = (groupOf(Z) || {}).id,
       b = (groupOf(t) || {}).id;
     if (a === b) return "already together";
     placeIn(t, a);
-    placeIn(ST, b);
+    placeIn(Z, b);
     // switching Positions switches Elevations too: "If a Character is made Airborne without a means to remain Airborne, they will Fall
     // after 1 Turn and become Forcibly Grounded" (a Freefall landing at the start of their next Turn: ruling 2026-12-08)
-    const ea = elevOf(ST),
+    const ea = elevOf(Z),
       eb = elevOf(t),
       fall = [];
     if (ea !== eb) {
       const x1 = elevForce(t, ea, "Exchange"),
-        x2 = elevForce(ST, eb, "Exchange");
+        x2 = elevForce(Z, eb, "Exchange");
       [x1, x2].forEach(x => x && fall.push(x));
     }
-    return "swapped places with " + tabName(t) + (fall.length ? " · " + fall.join(" · ") : "");
+    return (
+      (Z === ST ? "swapped places with " + tabName(t) : tabName(t) + " and " + tabName(Z) + " swapped places") +
+      (fall.length ? " · " + fall.join(" · ") : "")
+    );
   }
 });
 // Exonerate: the target chooses a Curse to remove (it must be willing)
 REG("Exonerate", {
+  spellLand: p => sanitizeLand(p, "exonerate"),
   // boosted: its Mana cost uses this Spell tier
   boostTier: "Major",
   prompts: {
@@ -1401,8 +1434,7 @@ REG("Exonerate", {
     }
   },
   spell: t => {
-    const h = sanitizeHit(t, "exonerate");
-    if (h) return tabName(t) + h;
+    if (sanitizeFoe(t)) return sanitizeSend(t, "Exonerate");
     const I = [];
     gearAll(t).forEach(o => {
       (o.curses || []).forEach(c => BYKEY[c.key] && I.push([o, c.key, BYKEY[c.key].n]));
