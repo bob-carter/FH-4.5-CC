@@ -44330,5 +44330,15 @@
    "b": "Items",
    "q": "There is a line of Exotic Dildos modeled after each of the Four Exotic Meat Cocks, allowing their Effects to be used."
   }
+ ],
+ "v253.morphSlow": [
+  {
+   "b": "Body",
+   "q": "One Main and Secondary Body Characteristic can be Added, Changed, or Removed for 1 AP."
+  },
+  {
+   "b": "Body",
+   "q": "but morphing it into a Weapon or Shield."
+  }
  ]
 }

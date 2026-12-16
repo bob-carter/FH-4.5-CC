@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.252.0",
+  "version": "0.7.253.0",
   "changelog": [
+    {
+      "v": "0.7.253.0",
+      "date": "2026-12-16",
+      "notes": [
+        "True Shapeshifter: morphing a Body Part into a Weapon or Shield is always a Slow Transformation, 1 AP (ruling)."
+      ]
+    },
     {
       "v": "0.7.252.0",
       "date": "2026-12-16",

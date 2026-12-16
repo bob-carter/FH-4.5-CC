@@ -1,8 +1,8 @@
-Full check: current v0.7.252.0 against HEAD (53a9b5d)
+Full check: current v0.7.253.0 against HEAD (fb01c41)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
 Tables: 1 differences (486 entries)
-  ABIL Devious Trap: differs
-Rules: 2786 / 2786 pass
+  ABIL True Shapeshifter: differs
+Rules: 2787 / 2787 pass
 Files: 71 / 71 pass
-FAILED in 239 s
+FAILED in 238 s

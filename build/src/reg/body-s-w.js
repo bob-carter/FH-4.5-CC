@@ -916,7 +916,7 @@ REG("True Shapeshifter", {
       const extra = [
         ["hp", "Move Max HP (Slow, 1 AP)"],
         ["phys", "Remove Physical Status Effects (Slow, 2 AP)"],
-        ["morph", "Morph a Body Part into a Weapon or Shield"]
+        ["morph", "Morph a Body Part into a Weapon or Shield (Slow, 1 AP)"]
       ];
       const cat = ST.ui.tsCat;
       return (
@@ -935,9 +935,9 @@ REG("True Shapeshifter", {
       );
     },
     use: i => {
-      const slowOnly = i.c === "hp" || i.c === "phys";
+      const slowOnly = i.c === "hp" || i.c === "phys" || i.c === "morph"; // morphing is a Slow Transformation (ruling)
       if (slowOnly && i.n === "fast") {
-        note("Only a Slow Transformation can move HP or remove Physical Status Effects.");
+        note("Only a Slow Transformation can move HP, remove Physical Status Effects or morph a Body Part.");
         return false;
       }
       if (i.c === "morph" && i.k) {
@@ -947,7 +947,7 @@ REG("True Shapeshifter", {
           return false;
         }
       }
-      if (!slowOnly && !i.k) {
+      if (i.c !== "hp" && i.c !== "phys" && !i.k) {
         note("Pick what to change.");
         return false;
       }
