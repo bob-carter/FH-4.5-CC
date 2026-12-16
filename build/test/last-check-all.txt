@@ -1,11 +1,8 @@
-Full check: current v0.7.249.0 against HEAD (eb9f6f2)
-Goldens: 2439 / 2441 match; 2 differ: Body:Metallic Frame|H (rests: state), Body:Metallic Frame|E (rests: state)
+Full check: current v0.7.250.0 against HEAD (f3f9137)
+Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 4 differences (485 entries)
-  ABIL Repair: differs
-  ABIL Blacksmith: differs
-  ABIL Handyman: differs
-  ABIL Tinker: differs
-Rules: 2759 / 2759 pass
+Tables: 1 differences (485 entries)
+  ABIL Devious Trap: differs
+Rules: 2764 / 2764 pass
 Files: 71 / 71 pass
 FAILED in 236 s

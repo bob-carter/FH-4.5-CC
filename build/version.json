@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.249.0",
+  "version": "0.7.250.0",
   "changelog": [
+    {
+      "v": "0.7.250.0",
+      "date": "2026-12-16",
+      "notes": [
+        "Devious Trap is made of Items: each Weapon or Pacification Equipment costs 1 AP, makes its Roll and gives the Trap an Action; Shields add HP and Damage Negation. Opponents make one Evasion Roll against its highest Roll; once Triggered it acts every Turn until they leave or it is Destroyed, and then its Items drop at 1 HP.",
+        "Dedicated Warrior: two Items per AP in a Devious Trap. Universal Screwdriver: doubles a Devious Trap's HP or dismantles one."
+      ]
+    },
     {
       "v": "0.7.249.0",
       "date": "2026-12-16",

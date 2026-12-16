@@ -1067,11 +1067,258 @@ REG("Determined", {
     return " · Determined: survives on 1 HP (once per battle)";
   }
 });
+// Devious Trap, made of Items (ENC.traps, devious: 1, keep: 1): acts [{type, total, dmg, item, name, part, zone}] one per AP, hp / max the
+// Total HP of its Items, dn the Damage Negation Dice a Shield gives it, victim the Opponent it works on, sprung once it has Activated.
+// Its Items stay in its maker's list as stored "trap:" + its id, until they go on the Opponent or it is Destroyed
+const DT_ROLLS = ["GRA", "LEW", "VIO", "ATT"];
+const dtPE = o => BYKEY[o.key].g === "Pacification Equipment";
+const dtRoll = o =>
+  itemIs(o, "weapon") ? "ATT" : dtPE(o) ? DT_ROLLS.find(k => peRolls(BYKEY[o.key]).includes(k)) || "" : "";
+const dtId = o => o.od ?? (itemProps(BYKEY[o.key], o).od || 0);
+const dtItems = st =>
+  st.items.filter(
+    o =>
+      BYKEY[o.key] &&
+      !o.dropped &&
+      !o.stored &&
+      !o.paIn &&
+      (itemIs(o, "shield") || !!dtRoll(o)) &&
+      !(dtId(o) <= 0 && itemProps(BYKEY[o.key], o).od)
+  );
+const dtHere = st =>
+  (ENC.traps || []).find(
+    t =>
+      t.devious && t.owner === TAB_ID(st) && t.group === (groupOf(st) || {}).id && !t.sprung && t.turn === st.cur.turn
+  );
+const DT_AT = [
+  ["", "where it goes"],
+  ["Left Arm", "Left Arm"],
+  ["Right Arm", "Right Arm"],
+  ["Left Leg", "Left Leg"],
+  ["Right Leg", "Right Leg"],
+  ["Head", "Head"],
+  ["z:O", "Oral"],
+  ["z:N", "Nipples"],
+  ["z:B", "Breasts"],
+  ["z:P", "Pussy"],
+  ["z:CT", "Clit"],
+  ["z:CK", "Cock"],
+  ["z:A", "Ass"]
+];
+// its Actions on t: every one when it Activates; "Only Actions tied to Attack, Lewd, and Violate Rolls can be done after the First Turn"
+function dtGo(t, tr, first) {
+  const O = tabOf(tr.owner) || t,
+    say = [],
+    atk = tr.acts.filter(a => a.type === "ATT" && a.dmg != null),
+    put = o => pushIncoming(t, O, Object.assign({ dmg: 0, def: [], bypass: ["Shield Bearer"] }, o));
+  // "Multiple Weapons can be used, adding to the Total Damage"
+  if (atk.length) {
+    put({
+      type: "ATT",
+      label: "Devious Trap (" + atk.map(a => a.name).join(", ") + ")",
+      total: Math.max(...atk.map(a => a.total)),
+      dmg: atk.reduce((s, a) => s + a.dmg, 0)
+    });
+    say.push("Attack");
+  }
+  tr.acts.forEach(a => {
+    if (atk.includes(a) || (!first && a.type === "GRA")) return;
+    const o = O.items.find(x => x.id === a.item),
+      r = !o && a.type === "VIO" && (t.peApplied || []).find(x => x.src && x.src.id === a.item);
+    if (!o && !r) return; // already placed on them, or gone
+    const p = { type: a.type, label: "Devious Trap (" + a.name + ")", total: a.total };
+    if (o) p.pe = { id: o.id, name: a.name, key: o.key, tape: 0 };
+    else p.peIn = r.id;
+    if (a.type === "GRA") p.part = a.part || "Left Arm";
+    else p.zone = a.zone || "P";
+    if (a.type === "VIO") {
+      p.using = "Item: " + a.name;
+      if (!first) p.def = ["STR"];
+    }
+    put(p);
+    say.push(RNAME[a.type] + " (" + a.name + ")");
+  });
+  return say.length ? say.join(", ") : "";
+}
+function dtDmg(tr, d) {
+  const n = tr.dn ? rnd(Math.max(1, fl(tr.max / 5))) : 0,
+    x = Math.max(0, d - n);
+  tr.hp = Math.max(0, tr.hp - x);
+  const s =
+    "Devious Trap −" + x + " HP (" + tr.hp + "/" + tr.max + ")" + (n ? ", its Shields negate " + Math.min(n, d) : "");
+  return tr.hp > 0 ? s : s + " · " + dtBreak(tr);
+}
+// "Destroying a Trap will Drop All the Items used to create it, leaving them at 1 HP"
+function dtBreak(tr) {
+  const O = tabOf(tr.owner),
+    L = O ? O.items.filter(o => o.stored === "trap:" + tr.id) : [];
+  L.forEach(o => {
+    delete o.stored;
+    o.eq = false;
+    o.dropped = true;
+    o.od = 1;
+  });
+  ENC.traps = (ENC.traps || []).filter(x => x !== tr);
+  return "Destroyed" + (L.length ? ": " + L.map(itemName).join(", ") + " dropped at 1 HP" : "");
+}
+// trapCheck (trackers.js): st enters or leaves its Position
+function dtSpring(st, tr) {
+  if (tr.victim === TAB_ID(st)) {
+    delete tr.victim;
+    return "Devious Trap: " + tabName(st) + " got away, it waits to be Triggered again";
+  }
+  if (!tr.acts.length) return "";
+  pushIncoming(st, tabOf(tr.owner) || st, {
+    type: "ATT",
+    label: "Devious Trap",
+    total: Math.max(...tr.acts.map(a => a.total)),
+    dmg: 0,
+    def: ["EVA"],
+    landBy: "Devious Trap",
+    dtrap: tr.id
+  });
+  return "Devious Trap triggered by " + tabName(st);
+}
 REG("Devious Trap", {
+  order: 20,
+  orders: { "always.turnStart": 20.32 },
+  // Accept after the one Evasion Roll: it Activates
+  spellLand(p) {
+    const tr = (ENC.traps || []).find(x => x.id === p.dtrap);
+    if (!tr) return "the Trap is gone";
+    tr.sprung = 1;
+    tr.victim = TAB_ID(ST);
+    return "Devious Trap Activated: " + dtGo(ST, tr, true);
+  },
+  always: {
+    turnStart(st, notes) {
+      (ENC.traps || []).forEach(tr => {
+        if (!tr.devious || tr.victim !== TAB_ID(st)) return;
+        if (tr.group !== (groupOf(st) || {}).id) return void delete tr.victim;
+        const s = dtGo(st, tr, false);
+        if (s) notes.push("Devious Trap: " + s);
+      });
+    },
+    sync(st) {
+      st.items.forEach(o => {
+        if (/^trap:/.test(o.stored || "") && !(ENC.traps || []).some(t => "trap:" + t.id === o.stored)) delete o.stored;
+      });
+      (st.peApplied || []).forEach(r => {
+        if (r.src && /^trap:/.test(r.src.stored || "")) delete r.src.stored;
+      });
+    },
+    // "Traps can be Destroyed, but cannot be Targeted until they have Activated at least Once": on whoever it works on, or on anyone
+    // at its Position while it works on nobody
+    itemTargets(t) {
+      const L = (ENC.traps || []).filter(
+        tr => tr.devious && tr.sprung && (tr.victim ? tr.victim === TAB_ID(t) : tr.group === (groupOf(t) || {}).id)
+      );
+      return L.map(tr => ({
+        id: "dtrap:" + tr.id,
+        label: "Devious Trap (" + tr.hp + "/" + tr.max + " HP)",
+        pen: 0,
+        dropped: true
+      }));
+    },
+    itemTargetHit(st, p) {
+      const id = ((p.item || {}).id || "").match(/^dtrap:(.*)$/);
+      if (!id) return;
+      const tr = (ENC.traps || []).find(x => x.id === id[1]);
+      if (!tr) return "The Devious Trap is no longer there";
+      if (p.type !== "ATT" && !String(p.type).startsWith("SPELL")) return "Devious Trap: no effect";
+      const x = (p.imbue || []).reduce((m, k) => m * ((IMBUE[k] && IMBUE[k].itemX) || 1), 1);
+      return dtDmg(tr, fl((p.dmg | 0) * x));
+    }
+  },
   ability: {
-    use: () => {
-      placeTrap("Devious Trap", {});
-      return "Trap set on " + groupLabel(groupOf(ST) || { id: "?" });
+    cost: { AP: 0 }, // 1 AP for each Item that makes a Roll, in use
+    ok: () => (dtItems(ST).length ? "" : "No Weapon, Shield or Pacification Equipment to make it of"),
+    ui: () => {
+      const tr = dtHere(ST);
+      return (
+        sel(
+          "",
+          dtItems(ST).map(o => [
+            o.id,
+            itemName(o) + (itemIs(o, "shield") && !dtRoll(o) ? " (Shield, 0 AP)" : " (" + RNAME[dtRoll(o)] + ", 1 AP)")
+          ]),
+          "",
+          'class="abil-in" data-in="w" style="width:auto"'
+        ) +
+        sel(
+          "",
+          DT_AT,
+          "",
+          'class="abil-in" data-in="at" style="width:auto" title="The Body Part its Pacification Equipment Targets"'
+        ) +
+        (tr
+          ? `<span class="tiny muted">adds to the Trap here: ${tr.acts.length} Action${tr.acts.length === 1 ? "" : "s"}, ${tr.hp} HP</span>`
+          : "")
+      );
+    },
+    use: i => {
+      let o = dtItems(ST).find(x => x.id === i.w);
+      if (!o) return false;
+      const k = dtRoll(o),
+        shield = itemIs(o, "shield") && !k,
+        // Dedicated Warrior (~Item Mastery~): Two Items can be used per AP
+        half = !shield && regRule(ST, "dwUpgrades") && ST.cur.dtHalf === ST.cur.turn;
+      if (!shield && !half && auto("abilityCost")) {
+        if ((ST.cur.ap | 0) < 1 && inBattle()) {
+          note("Needs 1 AP.");
+          return false;
+        }
+        ST.cur.ap = Math.max(0, (ST.cur.ap | 0) - 1);
+      }
+      if (!shield && regRule(ST, "dwUpgrades")) {
+        if (half) delete ST.cur.dtHalf;
+        else ST.cur.dtHalf = ST.cur.turn;
+      }
+      let tr = dtHere(ST);
+      if (!tr) {
+        placeTrap("Devious Trap", { devious: 1, keep: 1, turn: ST.cur.turn, acts: [], hp: 0, max: 0 });
+        tr = ENC.traps[ENC.traps.length - 1];
+      }
+      if ((o.qty || 1) > 1) {
+        o.qty--;
+        o = Object.assign(JSON.parse(JSON.stringify(o)), { id: uid(), qty: 1 });
+        ST.items.push(o);
+      }
+      const id = dtId(o) * (screwUp(ST) ? 2 : 1);
+      tr.hp += id;
+      tr.max += id;
+      if (shield) tr.dn = 1;
+      o.eq = false;
+      o.stored = "trap:" + tr.id;
+      if (!k)
+        return itemName(o) + " protects the Trap: " + tr.hp + " HP, Damage Negation d" + Math.max(1, fl(tr.max / 5));
+      const r = { total: Math.max(1, rollTotal(ST, k).total) },
+        at = i.at || "",
+        e = BYKEY[o.key],
+        dz = dtPE(o) && (peMeta(e).hole !== undefined ? INS_Z[insHoles(e)[0]] : "");
+      tr.acts.push({
+        type: k,
+        total: r.total,
+        dmg: dtPE(o) ? null : itemEPD(o),
+        item: o.id,
+        name: itemName(o),
+        part: /^z:/.test(at) ? "" : at,
+        zone: /^z:/.test(at) ? at.slice(2) : dz || ""
+      });
+      return (
+        itemName(o) +
+        " set in the Trap at " +
+        groupLabel(groupOf(ST) || { id: "?" }) +
+        ": " +
+        RNAME[k] +
+        " " +
+        r.total +
+        " · " +
+        tr.acts.length +
+        " Action(s), " +
+        tr.hp +
+        " HP"
+      );
     }
   }
 });

@@ -172,6 +172,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Border Crossing: Offensive Rolls (v0.7.248.0) | "The Strength of the Offensive Roll is Determined by the combined Number of the Two Rolls." and "All Rolls made Cost Mana Equivalent to the Number Rolled." | Can the Strength pass 100, do the Character's Roll Modifiers count, and what if they have less Mana than the Number Rolled? | The combined Number is the Strength, up to 200, with no Modifiers; with less Mana left, it is the Mana they have. |
 | Carry!: forcing an Opponent to ride (v0.7.248.0) | "This can be done with the use of the following: Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words, Stage 6 Penetration" | Does Teleportation or Exchange need its own AP or a Roll? | They cost their Mana within the 1 AP of Carry! and need no Roll; the others must already be working on that Opponent. |
 | Massage Therapist (v0.7.249.0) | "All Pacification Equipment initiated by Lewd Rolls can be initiated Twice in a Row for 1 AP." | Must both Rolls use the same piece on the same Opponent? | No: the next Lewd Roll with any Pacification Equipment costs 0 AP, unless another Offensive Roll comes between them. |
+| Devious Trap: Shields (v0.7.250.0) | "Roll Used: None." and "The Amount of Actions is Equivalent to the Number of AP spent creating the Trap." | Does adding a Shield, which makes no Roll and takes no Action, cost 1 AP? | No, 0 AP. Every other Item costs 1 AP and gives the Trap one Action. |
 
 ## Settled (user rulings)
 

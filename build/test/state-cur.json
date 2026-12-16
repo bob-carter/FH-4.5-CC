@@ -1500,6 +1500,13 @@
    "cleared": [
     "turnStart"
    ]
+  },
+  "dtHalf": {
+   "lifetime": "turn",
+   "note": "Devious Trap with Dedicated Warrior: the Turn an AP still has a second Item in it",
+   "cleared": [
+    "battleStart"
+   ]
   }
  }
 }

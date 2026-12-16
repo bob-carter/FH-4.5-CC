@@ -316,6 +316,11 @@ function trapCheck(st, fromG, toG) {
     if (tr.gooey) return; // the Gooey Trap stalls them at the Beginning of Every Turn (Sticky Goop's turnStart)
     // Floating, Airborne and Subsurface characters are Immune to the traps (Elevation Levels)
     if (regFirst("trapImmune", st, tr) || elevOf(st) !== "Grounded" || litAll()) return;
+    if (tr.devious) {
+      const s = dtSpring(st, tr); // made of Items: one Evasion Roll against every roll used (reg/physical.js)
+      if (s) out.push(s);
+      return;
+    }
     if (tr.keep) tr.sprung = 1;
     else ENC.traps = ENC.traps.filter(x => x !== tr); // tr.keep: it stays on its Position
     if (tr.prison) {

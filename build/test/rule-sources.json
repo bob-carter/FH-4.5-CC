@@ -44100,5 +44100,59 @@
    "b": "Body",
    "q": "This can only be done after Battle. Resting will not Restore HP."
   }
+ ],
+ "v250.trapMake": [
+  {
+   "b": "Physical",
+   "q": "Their HP is Equivalent to the Total HP of All Items used in its creation."
+  },
+  {
+   "b": "Physical",
+   "q": "Max Trap HP ÷ 5 = Damage Negation Dice Size (Rounded Down)"
+  },
+  {
+   "b": "Physical",
+   "q": "The Amount of Actions is Equivalent to the Number of AP spent creating the Trap."
+  },
+  {
+   "b": "Physical",
+   "q": "Opponents can only make One Evasion Roll and it must be Successful against Every Roll made in the creation of the Trap."
+  }
+ ],
+ "v250.trapAct": [
+  {
+   "b": "Physical",
+   "q": "Inflict Physical Damage Equivalent to the Weapon used. Multiple Weapons can be used, adding to the Total Damage."
+  },
+  {
+   "b": "Physical",
+   "q": "Once Triggered, the Trap will perform its Actions Once per Turn on the Opponent who Triggered it until they either move to a Different Position or the Trap is Destroyed."
+  }
+ ],
+ "v250.trapPE": [
+  {
+   "b": "Physical",
+   "q": "Each Pacification Equipment used must be assigned a Body Part to Target."
+  },
+  {
+   "b": "Physical",
+   "q": "Only Actions tied to Attack, Lewd, and Violate Rolls can be done after the First Turn the Trap is Activated."
+  }
+ ],
+ "v250.trapBreak": [
+  {
+   "b": "Physical",
+   "q": "Traps can be Destroyed, but cannot be Targeted until they have Activated at least Once. Destroying a Trap will Drop All the Items used to create it, leaving them at 1 HP."
+  },
+  {
+   "b": "Soul",
+   "q": "Two Items can be used per AP."
+  }
+ ],
+ "v250.trapScrew": [
+  {
+   "b": "Items",
+   "q": "it can help make Devious Traps extra sturdy, Doubling their OD. Or quickly dismantling them, Reducing them to 0 OD."
+  }
  ]
 }

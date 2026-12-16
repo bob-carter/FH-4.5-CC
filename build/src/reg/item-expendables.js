@@ -772,10 +772,22 @@ const repairTargets = (st, n) => {
     });
   return L;
 };
+// "it can help make Devious Traps extra sturdy, Doubling their OD. Or quickly dismantling them, Reducing them to 0 OD"
+const SCREW_N = "Universal Screwdriver";
+const screwUp = st => st.items.some(o => itemActive(o) && BYKEY[o.key].n === SCREW_N);
+const screwTraps = st =>
+  (ENC.traps || []).filter(
+    t =>
+      t.devious &&
+      t.group === (groupOf(st) || {}).id &&
+      (t.sprung || t.owner === TAB_ID(st) || isAlly(tabOf(t.owner) || st, st))
+  );
 const repairRec = n => ({
   order: 5,
   itemUI: (st, o, i) => {
-    const L = repairTargets(st, n);
+    const L = repairTargets(st, n).concat(
+      n === SCREW_N ? screwTraps(st).map(t => ["t:" + t.id, "Dismantle the Devious Trap here", 0]) : []
+    );
     return L.length
       ? `<label class="inline">Repair ${sel(`items.${i}.fix`, [["", "—"]].concat(L.map(([v, l, d]) => [v, l + " · " + fl(d / 2) + " Mana"])), o.fix || "", 'style="width:auto"')}</label>`
       : '<span class="tiny muted">nothing it can repair</span>';
@@ -783,6 +795,11 @@ const repairRec = n => ({
   use: {
     cost: { AP: 1 },
     run(st, o) {
+      const trap = n === SCREW_N && screwTraps(st).find(t => "t:" + t.id === o.fix);
+      if (trap) {
+        o.fix = "";
+        return SCREW_N + ": Devious Trap " + dtBreak(trap);
+      }
       if (inBattle()) {
         note("Repairing with Mana is done during a rest.");
         return false;
