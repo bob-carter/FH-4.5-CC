@@ -767,6 +767,10 @@ const GEMS_ELEM = {
   Labradorite: "Sacratus",
   Opal: "Malignus"
 };
+// charged, it halves "the Damage Potential used for the Effects of Corrupted Elementals" of its Elemental (encounter.js, imbue land)
+const gemCorrHalf = (st, n) =>
+  !!(IMBUE[n] && IMBUE[n].corrupt) &&
+  itemsNamed(st, "Unrefined Gemstone").some(o => o.charged && o.charged === elemOf(n));
 REG("Unrefined Gemstone", {
   order: 5,
   // 1 AP: absorbs an incoming action imbued with its gem's Elemental (negated, kept in o.abs); charged, it halves the damage of

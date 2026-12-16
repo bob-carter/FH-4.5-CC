@@ -12,6 +12,8 @@ function sensRollRaw(extra, label) {
     zone = R.zone || "P";
   const forcedBy = ST.cur.sensFrom;
   delete ST.cur.sensFrom;
+  const anima = !!ST.cur.sensAnima; // set by an Anima Imbued action (encounter.js): its Sexual Damage cuts Max HP
+  delete ST.cur.sensAnima;
   const ct = auto("corrTrack");
   if (forcedBy && ct) ST.cur.lastSensFrom = forcedBy; // an opponent's roll (encounter.js incAccept)
   {
@@ -202,8 +204,19 @@ function sensRollRaw(extra, label) {
   }
   if (auto("sensDmg") && dmg) {
     const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head";
-    ST.hp[mp] = Math.max(0, C.hpOf(mp) - dmg);
-    applied.push(mp + " −" + dmg + " HP");
+    // Anima (Magic, Damage): "both directly from Attacks and Sensitivity Rolls … reduce the Total Max HP they have for that Body
+    // Part": the Max drops by the Damage and HP only down to the new Max (as more.js does for Attacks); animaHit pays it another way
+    const at = anima ? (REG_N && regFirst("animaHit", ST, dmg, mp)) || "" : "";
+    if (anima && !at) {
+      const nm = Math.max(1, C.maxOf(mp) - dmg);
+      (ST.hpMax = ST.hpMax || {})[mp] = nm;
+      ST.hp[mp] = Math.min(C.hpOf(mp), nm);
+      (ST.cur.animaLoss = ST.cur.animaLoss || {})[mp] = (ST.cur.animaLoss[mp] | 0) + dmg;
+      applied.push("Anima: Max HP of " + mp + " −" + dmg);
+    } else {
+      ST.hp[mp] = Math.max(0, C.hpOf(mp) - dmg);
+      applied.push(mp + " −" + dmg + " HP" + (at ? " · " + at.replace(/ · $/, "") : ""));
+    }
     if (ct) ST.cur.sexHit = 1;
   }
   ST.cur.sensThisTurn++;

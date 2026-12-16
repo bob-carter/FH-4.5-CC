@@ -2729,6 +2729,7 @@ REG("Slap", {
       R.src = "Other / forced";
       const by = tabOf(p.fromId),
         n = by && regRule(by, "dwUpgrades") ? 10 : 5; // Dedicated Warrior (~Perversion~): a +10 Modifier
+      if (p.anima) ST.cur.sensAnima = 1; // Anima: its Sexual Damage cuts Max HP
       doSensRoll(n, "Slap from " + p.from);
       const s = R.lastS ? R.lastS.total : "";
       Object.assign(R, keep);

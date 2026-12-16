@@ -138,6 +138,8 @@ function curseAct(st, n, ctx, mode) {
 const curseForced = (st, n, ctx) => curseAct(st, n, ctx, "forced");
 // helpers used by several entries
 function sensAs(st, zone, extra, label, times) {
+  const anima = !!ST.cur.sensAnima; // every one of these rolls comes from an Anima Imbued action
+  delete ST.cur.sensAnima;
   if (st !== ST) {
     st.prompts.push({
       id: uid(),
@@ -161,6 +163,7 @@ function sensAs(st, zone, extra, label, times) {
   R.cloth = zone === "NE" ? "0" : "auto";
   const out = [];
   for (let i = 0; i < (times || 1); i++) {
+    if (anima) ST.cur.sensAnima = 1;
     doSensRoll(extra || 0, label);
     out.push(R.lastS ? R.lastS.total : "?");
   }

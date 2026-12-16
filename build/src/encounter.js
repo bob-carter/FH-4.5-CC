@@ -1723,6 +1723,7 @@ function sensLand(p) {
     } else if (lac) msg += "Milker Tentacle: Lactation Mana loss ×3 · ";
   }
   if (auto("corrTrack")) ST.cur.sensFrom = p.fromId;
+  if (p.anima) ST.cur.sensAnima = 1;
   doSensRoll(ex, "from " + p.from);
   const s1 = R.lastS ? R.lastS.total : "";
   if ((p.zone === "B" || p.zone === "N") && ST.status.some(s => s.name === "Lactating")) {
@@ -1732,6 +1733,7 @@ function sensLand(p) {
   }
   /* the sprayed Milk touches whoever stimulated them */ if (p.doubleSens) {
     if (p.ppX) ST.cur.ppX = p.ppX;
+    if (p.anima) ST.cur.sensAnima = 1;
     doSensRoll(ex, "from " + p.from + " (second roll)");
   }
   R.cloth = kc;
@@ -2480,8 +2482,12 @@ const ENC_ACT = {
       p.imbue.forEach(n => {
         const I = IMBUE[n];
         if (I && I.land) {
+          const pot = p.dmgPot,
+            half = gemCorrHalf(ST, n);
+          if (half) p.dmgPot = fl((p.dmgPot | 0) / 2); // Unrefined Gemstone charged with this Elemental (Round Down)
           const t = I.land(p, p.dmg | 0);
-          if (t) msg += " · " + t;
+          if (half) p.dmgPot = pot;
+          if (t) msg += " · " + t + (half ? " (Unrefined Gemstone: damage potential halved)" : "");
         }
       });
     {

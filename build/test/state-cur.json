@@ -1382,6 +1382,13 @@
    "lifetime": "saved",
    "note": "Talisman User: Energy Efficient Barrier's single Talisman kept after its first use this Turn",
    "cleared": []
+  },
+  "sensAnima": {
+   "lifetime": "scratch",
+   "note": "the Sensitivity Roll about to be made comes from an Anima Imbued action (its Sexual Damage cuts Max HP)",
+   "cleared": [
+    "doSensRoll"
+   ]
   }
  }
 }

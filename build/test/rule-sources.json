@@ -43538,5 +43538,21 @@
    "b": "Soul",
    "q": "Does Reset at the End of Battle."
   }
+ ],
+ "v235.gemCorr": [
+  {
+   "b": "Items",
+   "q": "the Damage Potential used for the Effects of Corrupted Elementals by Half"
+  }
+ ],
+ "v235.animaSens": [
+  {
+   "b": "Magic",
+   "q": "both directly from Attacks and Sensitivity Rolls"
+  },
+  {
+   "b": "Magic",
+   "q": "It will reduce the Total Max HP they have for that Body Part"
+  }
  ]
 }

@@ -1481,11 +1481,6 @@
    "Novelty (an Item Effect from a Held Ordinary Item, its 0 AP use once per Turn, its Weight)."
   ],
   [
-   "Unrefined Gemstone",
-   "Reaction (1 AP): absorbs an action imbued with its gem's Elemental; charged, halves that Pure Elemental's damage; its Use (1 AP) releases the absorbed action at a chosen Opponent with the Original's Roll Strength, Once.",
-   "The Corrupted damage-potential halving."
-  ],
-  [
    "Augmented Reality Visor",
    "Use (1 AP) switches mode; Aim Assist; Thermal (unaffected by stealth / invisibility; overwhelmed by Incendium, Sacratus, Flashbang or Flasher: Offensive and Evasion Disabled for 1 Turn); X-Ray (Broken and Concussed; only Near Targets).",
    "Scanner; X-Ray's double damage to Armor, Shields and Wall; Thermal not seeing Undead."
@@ -1564,11 +1559,6 @@
    "Talisman User",
    "Talisman stock per Tier (Enemy limits by Category, raised every Level); Single / AOE / Omni needs; doubling by Mana (damage, duration); Sustained upkeep; Barrier Talismans (Strength by Tier, combined, doubled; Shatter Resistant; Barrier Burst; Counter Barrier's Mana Blast at a Near Opponent by the Talismans' Tier, avoided against their Strength; Elemental Absorption with a Minor Talisman Imbued, earning the absorbed Spell’s Cost; Energy Efficient Barrier; Barrier Refund; Only Two Specializations per Turn; Barrier Guardian: a Near Ally’s Barrier Talismans protecting them; Bounce: a blocked Combat Spell reflected at the caster, Non-Damaging ones with Moderate or higher Talismans); the Chastity Talisman (made and strengthened at a Rest, −40 Sensitivity, Violate / Grapple / degradation and its True Damage, reapplied for 2 AP).",
    "Talismans Equipped to a Limb and combined there; four Spells at once; Heart Protection with Barrier Talismans; a Chastity Talisman worn by a character without Talisman User."
-  ],
-  [
-   "Anima",
-   "Paying with Max HP; Anima imbues on Attacks and Spells; a Top 20% Imbued roll inflicts One Special Status Effect of Choice; Imbued Mana Barriers always succeeding and Imbued Shields Invulnerable (Defense Shatter aside), each for 5 Max HP per Attack.",
-   "The Max HP loss from Sexual Damage of Sensitivity Rolls."
   ],
   [
    "Suckle",

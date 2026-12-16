@@ -1547,6 +1547,7 @@ REG("Ventus: Corrupted", {
       const n = fl((p.dmgPot | 0) / 10);
       if (n < 1) return "Ventus: no extra Sensitivity Rolls (damage potential " + (p.dmgPot | 0) + ")";
       ST.cur.sensNoPP = 1;
+      if (p.anima) ST.cur.sensAnima = 1;
       const t = sensAs(ST, p.zone || "P", 0, "Ventus: Corrupted", n);
       delete ST.cur.sensNoPP;
       return "Ventus: " + n + " Sensitivity Roll" + (n > 1 ? "s" : "") + " without PP (" + t + ")";
