@@ -1,7 +1,9 @@
-Full check: current v0.7.243.0 against HEAD (ef8c317)
+Full check: current v0.7.244.0 against HEAD (93a9cec)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: identical (481 entries)
+Tables: 2 differences (481 entries)
+  TRAIT_BOOSTS Minion Recruitment: differs
+  TRAIT_BOOSTS Otherworldly Entity: differs
 Rules: 2731 / 2731 pass
 Files: 71 / 71 pass
-PASSED in 231 s
+FAILED in 232 s

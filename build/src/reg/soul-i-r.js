@@ -601,7 +601,8 @@ REG("Minion Recruitment", {
         "Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain or Idealized Form as a Minion",
         e => MINION_TRAIT_NO.has(e.n)
       ],
-      ["Vehement Traits as a Minion", e => e.g === "Vehement" || /^Vehement/.test(e.n)]
+      // "Vehement Traits" are the Blessing and Curse Traits (user ruling 2026-12-16)
+      ["Vehement (Blessing and Curse) Traits as a Minion", e => e.b === "BCTrait"]
     ]
   },
   // the boost: HP spent ÷ 20 or Mana spent ÷ 100 multiplies the Minion's Max HP or MM (one of them)
@@ -789,7 +790,12 @@ REG("Otherworldly Entity", {
   boosts: {
     on: st => !!entityOf(st),
     traits: {},
-    ban: [["Sensitivity, Style or Vehement Traits", e => ["Sensitivity", "Style", "Vehement"].includes(e.g)]]
+    ban: [
+      [
+        "Sensitivity, Style or Vehement (Blessing and Curse) Traits",
+        e => ["Sensitivity", "Style"].includes(e.g) || e.b === "BCTrait"
+      ]
+    ]
   },
   orders: { "always.turnStart": 42 },
   sync(st, o) {

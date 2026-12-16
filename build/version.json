@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.243.0",
+  "version": "0.7.244.0",
   "changelog": [
+    {
+      "v": "0.7.244.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Augmented Reality Visor: the Scanner ignores the Scanned Opponent's Body Characteristic bonuses only in rolls against the wearer.",
+        "Minions and Otherworldly Entities cannot have Blessing and Curse Traits."
+      ]
+    },
     {
       "v": "0.7.243.0",
       "date": "2026-12-15",

@@ -1112,12 +1112,21 @@ function compute(st) {
   // that Tentacle's own (PART:Tentacle 2), so they apply only to rolls made with or aimed at it
   let curTent = null;
   // Scanned (the Visor's Scanner): "All Positive Roll Modifiers from Body Characteristics of a Scanned Opponent will be ignored"
-  const scanned = !!fxFlag(st, "scanned");
+  // Only in Rolls against the wearer (user ruling 2026-12-16): an Offensive Roll aimed at them, or a Reactionary Roll at theirs
+  // (roll._scanFrom: incDefend)
+  const scan = fxFlag(st, "scanned"),
+    scanOff = !!scan && !!scan.by && (st.roll || {}).vs === scan.by,
+    scanRx = !!scan && !!scan.by && (st.roll || {})._scanFrom === scan.by;
   let curBody = false;
   const add = (key, v, src, extra) => {
     if (!v && v !== 0) return;
     const p = parseKey(key);
-    if (scanned && curBody && SCAN_KEYS.includes(p.k) && (!p.op || p.op === "+" ? +v > 0 : p.op === "*" && +v > 1))
+    if (
+      (scanOff || scanRx) &&
+      curBody &&
+      (scanOff ? SCAN_OFF : SCAN_RX).includes(p.k) &&
+      (!p.op || p.op === "+" ? +v > 0 : p.op === "*" && +v > 1)
+    )
       return;
     const z = curTent && p.z === "TENT" ? "PART:" + curTent : p.z;
     C.contrib.push(Object.assign({ k: p.k, z, op: p.op, v: +v, src }, curIt ? { it: curIt } : {}, extra || {}));

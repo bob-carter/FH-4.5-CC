@@ -2608,10 +2608,19 @@ const ENC_ACT = {
     R.noBonus = k === "EVA" && !!p.noEvaBonus;
     R.vsKind = defKinds(p);
     R._rx = 1; // a reaction: not counted towards the Offensive Roll Limit
+    const scan = !!fxFlag(ST, "scanned");
+    if (scan) {
+      R._scanFrom = p.fromId; // the Visor's Scanner (engine.js)
+      C = compute(ST);
+    }
     try {
       doCombatRoll();
     } finally {
       delete R._rx;
+      if (scan) {
+        delete R._scanFrom;
+        C = compute(ST);
+      }
     }
     delete R.noBonus;
     delete R.vsKind;

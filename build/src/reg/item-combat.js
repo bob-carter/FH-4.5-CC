@@ -1101,7 +1101,8 @@ function visorBlind(st, o) {
     note: "Thermal sensors overwhelmed: Offensive and Evasion Rolls Disabled"
   });
 }
-const SCAN_KEYS = OFFR.concat(["OFF", "REACT", "CORE", "EVA", "RES", "ESC", "STR", "BAR", "SHD"]);
+const SCAN_OFF = OFFR.concat(["OFF", "CORE"]),
+  SCAN_RX = ["REACT", "CORE", "EVA", "RES", "ESC", "STR", "BAR", "SHD"];
 const visorMode = (st, m) =>
   !!st &&
   (st.items || []).some(
@@ -1154,7 +1155,7 @@ REG("Augmented Reality Visor", {
         src: "Augmented Reality Visor",
         by: me,
         flags: { scanned: 1 },
-        note: "Positive Roll Modifiers from Body Characteristics are ignored"
+        note: "Positive Roll Modifiers from Body Characteristics are ignored in Rolls against " + tabName(st)
       });
       return "Visor: Scanner, " + tabName(t) + " is Scanned";
     }
