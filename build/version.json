@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.230.0",
+  "version": "0.7.231.0",
   "changelog": [
+    {
+      "v": "0.7.231.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Scavenger: a Dubious Consumable's Elemental results (24 ~ 37) give or remove that Elemental for its d5 Turns.",
+        "Shinobi No Jutsu: Caltrops with Toxicology inflict the setter's Toxin when the Evasion Roll against them is below 50."
+      ]
+    },
     {
       "v": "0.7.230.0",
       "date": "2026-12-15",

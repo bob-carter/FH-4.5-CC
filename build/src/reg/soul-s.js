@@ -9,7 +9,7 @@ REG("Sharpshooter", {
 // Omni Actions (shinTrapsHit, from encounter.js sendIncoming): the damage comes off its OD, and at 0 it is gone.
 // A Distraction lets them freely Change Position while Threatened or Surrounded (flags.freeMove for the Turn); while Smoke Bomb is on
 // them, Characters can't be Targeted by Neutral Action Spells or Physical Traits (smokeBlock); the Sonic Grenade Negates an Incendium
-// Spell for 1 AP, no Roll (a reaction, using one up). Left as rule text: Caltrops' Toxin below 50, restarting after a Pulse Grenade
+// Spell for 1 AP, no Roll (a reaction, using one up). Caltrops' Toxin below 50 (p.evaT); restarting after a Pulse Grenade (techRestart)
 const SHIN = {
   "Caltrops": { k: "trap", ev: 70, od: 4 },
   "Ball Bearings": { k: "trap", ev: 30, od: 10 },
@@ -282,7 +282,14 @@ REG("Shinobi No Jutsu", {
     const n = p.shin,
       im = s => immuneTo(ST, s);
     if (n && im(n)) return n + ": " + tabName(ST) + " is immune"; // Blind Savant: Flashbang (and any listed by name)
-    if (n === "Caltrops")
+    if (n === "Caltrops") {
+      // "Can be used in conjunction with Toxicology to inflict a Toxin if the Character Rolls below a 50": the setter's Toxin when
+      // the Evasion Roll against them was below 50
+      const O = tabOf(p.fromId),
+        tox =
+          O && hasName(O, "Toxicology") && p.evaT != null && p.evaT < 50
+            ? " · " + (toxApply(ST, O, TOX[toxOf(O)], p.total) || "no Toxin")
+            : "";
       return (
         "Caltrops: " +
         (im("Bleed")
@@ -292,8 +299,10 @@ REG("Shinobi No Jutsu", {
               ST.status.push({ name: "Bleed", turns: null, part: l, dmg: 2 });
               statusHook(ST, "Bleed");
               return l + " Bleed";
-            }) || "no Legs")
+            }) || "no Legs") +
+        tox
       );
+    }
     if (n === "Ball Bearings") {
       if (im("Knock Down")) return "Ball Bearings: immune to Knock Down";
       if (!ST.status.some(x => x.name === "Knock Down")) {
@@ -430,8 +439,13 @@ REG("Shinobi No Jutsu", {
     }
     return "";
   },
-  // Glitter Bomb: an Offensive Roll in the top 20% fails
+  // Caltrops with Toxicology: the Evasion Roll made against them (p.evaT), read when they land
   always: {
+    defendResult(st, win, p, k, c) {
+      if (p && p.shin === "Caltrops" && k === "EVA" && c) p.evaT = c.total | 0;
+      return win;
+    },
+    // Glitter Bomb: an Offensive Roll in the top 20% fails
     raw(st, r, dice, type) {
       const g = fxFlag(st, "glitter");
       if (g && OFFR.includes(type) && dice && noseyOn(st))

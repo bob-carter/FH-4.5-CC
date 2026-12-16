@@ -178,8 +178,8 @@ REG("Shield Bearer", {
 });
 // Scavenger's Something Edible: the d60 Roll Table and what each Effect does (the Full Effect Table). Positive is the Effect that
 // helps the eater: HP / Mana restored, PP and Corruption down, Damage Received down, a Status Effect removed (assumed ruling,
-// RULES-FOR-CLARIFICATION.md). 1 ~ 23 are multiplied by the d5; the Elementals (24 ~ 37), the Chastity Barrier Roll and
-// Damage Negation are by hand
+// RULES-FOR-CLARIFICATION.md). 1 ~ 23 are multiplied by the d5; the Elementals (24 ~ 37) are given or removed for the Turns;
+// the Chastity Barrier Roll and Damage Negation (no roll or amount on the sheet) are by hand
 const DUB_FX = [
   "HP",
   "Mana",
@@ -275,7 +275,20 @@ function dubApply(st, D) {
     addEffect(st, { name: "Dubious Consumable: " + n, src: "Scavenger", turns: D.d, mods: { [M[0]]: v } });
     return n + " " + (v > 0 ? "+" : "−") + Math.abs(v) + " for " + D.d + " turns";
   }
-  if (D.e <= 37 || D.e === 21 || D.e === 23) return n + " (" + (D.pos ? "positive" : "negative") + "): by hand";
+  // 24 ~ 37: "Gives or Removes 1 Pure or Corrupted Elemental" for its d5 Turns (the Consumables' Lingering Elemental, apoApply)
+  if (D.e >= 24 && D.e <= 37)
+    return apoApply(
+      st,
+      {
+        fx: "elem",
+        sign: D.pos ? "+" : "-",
+        fxArg: n.replace(/^(Pure|Corrupted) (\w+)$/, "$2: $1"),
+        src: "Consumable"
+      },
+      st,
+      D.d | 0 || 1
+    );
+  if (D.e === 21 || D.e === 23) return n + " (" + (D.pos ? "positive" : "negative") + "): by hand";
   if (D.pos) return dropStatus(st, [n]).length ? n + " removed" : "no " + n + " to remove";
   if (immuneTo(st, n)) return "immune to " + n;
   // Consumed Status Effects behave differently (Frigid / Chilled halve all, Bleed / Brittle all parts …): as Apothecary's
