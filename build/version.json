@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.240.0",
+  "version": "0.7.241.0",
   "changelog": [
+    {
+      "v": "0.7.241.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Divide & Conquer: a Duplicate has a Single HP Pool and only the AP given to it, starts without Clothing, and is Defeated at Zero HP. Duplicates and the Original share Mana, SP, Curses, Blessings and Soul Characteristics, and Duplicates can Merge with each other.",
+        "Divine Healer: Harm can inflict a Physical Status Effect, picked in the roll setup."
+      ]
+    },
     {
       "v": "0.7.240.0",
       "date": "2026-12-15",

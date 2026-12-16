@@ -1,10 +1,8 @@
-Full check: current v0.7.240.0 against HEAD (392caac)
+Full check: current v0.7.241.0 against HEAD (582ebc4)
 Goldens: 2441 / 2441 match
-Interactions: 24 / 26 match
-  pp watch: pp up log
-  incoming rules: tentacle rolls log
+Interactions: 26 / 26 match
 Tables: 1 differences (480 entries)
-  CURSE Vibrancy: differs
-Rules: 2724 / 2724 pass
+  ABIL Divide & Conquer: differs
+Rules: 2728 / 2728 pass
 Files: 71 / 71 pass
-FAILED in 230 s
+FAILED in 231 s

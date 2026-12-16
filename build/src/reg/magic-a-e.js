@@ -863,7 +863,13 @@ REG("Disorientation", {
 // Divine Healer (divineHealer): Heal Extra +20 %, Slow Heal Extra +5 %, Revive: Gain Half of Max HP (reg/magic-r-y.js)
 REG("Divine Healer", {
   rules: { fullRevive: 1, aggressiveCareSafe: 1, divineHealer: 1 }, // aggressiveCareSafe: Aggressive Care's Bottom Percent won't Damage Allies (encounter.js)
-  boostRules: { vitaTierDown: 1 }
+  boostRules: { vitaTierDown: 1 },
+  order: 5,
+  // "Harm: Can inflict One Physical Status Effect per Successful Cast": picked in the roll setup, sure to land unless Struggled against
+  physStatus(st, o, L, key) {
+    const s = key === "SPELL" && st === ST && curTraitSpell();
+    if (s && s.name === "Harm") return L.concat(PHYS_ST.map(n => ({ n, g: 1, src: "Divine Healer: Harm" })));
+  }
 });
 REG("Don’t Feel A Thing", {
   spellFx: () => ({

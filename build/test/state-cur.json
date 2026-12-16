@@ -1397,6 +1397,21 @@
     "doSensRoll"
    ]
   },
+  "_dupHp": {
+   "lifetime": "saved",
+   "note": "a Duplicate's one HP pool as last synced (Divide & Conquer)",
+   "cleared": []
+  },
+  "_dupSoul": {
+   "lifetime": "saved",
+   "note": "Curses, Blessings and Soul Characteristics as last shared with its Duplicates",
+   "cleared": []
+  },
+  "_dupMm": {
+   "lifetime": "saved",
+   "note": "Mana and SP as last shared with its Duplicates, and the Turn",
+   "cleared": []
+  },
   "_ejacT": {
    "lifetime": "saved",
    "note": "the Turn something last could Trigger an Ejaculation (2 Turns without: Delays reset)",

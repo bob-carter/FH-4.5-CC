@@ -1652,8 +1652,8 @@
   ],
   [
    "Divine Healer",
-   "Auto-Revive at Max HP; Aggressive Care's bottom roll sparing Allies; Heal +20%, Slow Heal +5%, Revive at Half of Max HP; Overflowing Vitality up to Triple; Necromancy giving Undead and Avatar.",
-   "Soothing Aura on Far, Harm’s Physical Status Effect, Custom Spell points; (Harm, Holy Version: Physical Status Effects are listed in Base Mechanics too.)"
+   "Auto-Revive at Max HP; Aggressive Care's bottom roll sparing Allies; Heal +20%, Slow Heal +5%, Revive at Half of Max HP; Overflowing Vitality up to Triple; Necromancy giving Undead and Avatar; Harm inflicting one Physical Status Effect; Soothing Aura on any chosen Group.",
+   "Custom Spell Points from picking Vitakinesis being Zero (Custom Spells are by hand)."
   ],
   [
    "Shadow Puppetry",
@@ -1679,11 +1679,6 @@
    "Exchange",
    "Switching places (not Bound / Penetrated / holding characters), free of Threatened / Surrounded; a Character made Airborne by the switch falls (20% of Max Total HP to All Body Parts, Knock Down). Switching two other Characters.",
    "Switching a Character with a Dropped Item, and redirecting Unresolved Spells and Ranged Physical Actions."
-  ],
-  [
-   "Divide & Conquer",
-   "Creating Duplicates (AP and Total Max HP given); the Original Merging with its Duplicates.",
-   "A Duplicate Merging with Another Duplicate; Duplicates' Single HP Pool (each Body Part keeps its own HP; only the Main Body's Max HP is set); Duplicates sharing a Single Soul (Main Stats, Curses, Blessings and Soul Characteristics affect everyone) and a Single HP Pool; no EP for Defeating a Duplicate."
   ],
   [
    "Curse Sight",

@@ -43778,5 +43778,37 @@
    "b": "Body",
    "q": "Incapable of Ejaculation or making Violate Rolls"
   }
+ ],
+ "v241.dupPool": [
+  {
+   "b": "Body",
+   "q": "Duplicates do not have individual HP for each Body Part, but a Single HP Pool that is depleted regardless of what Body Part is Damaged"
+  },
+  {
+   "b": "Body",
+   "q": "Each Duplicate will be Defeated once they drop to Zero HP"
+  }
+ ],
+ "v241.dupSoul": [
+  {
+   "b": "Body",
+   "q": "If a Duplicate or the Original is afflicted with a Curse, given a Blessing, or has their Soul Characteristic Disabled or Changed, this will affect everyone"
+  }
+ ],
+ "v241.dupMerge": [
+  {
+   "b": "Body",
+   "q": "Duplicates can Merge with Another Duplicate or with the Original for 1 AP"
+  },
+  {
+   "b": "Body",
+   "q": "The one who initiated the Merge will receive the Items, Total Max HP, Any Remaining HP, and AP of the latter"
+  }
+ ],
+ "v241.harm": [
+  {
+   "b": "Magic",
+   "q": "Can inflict One Physical Status Effect per Successful Cast"
+  }
  ]
 }

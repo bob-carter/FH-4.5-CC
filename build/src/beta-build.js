@@ -68,7 +68,7 @@ function bbIdentity() {
        const x = ENEMY[c];
        return bbChip("enemy.cat", c, c, ST.enemy.cat === c, `d${x.dice} · ${x.MM} MM · ${x.AP} AP · EP ${x.ep}`);
      }).join("")}</div>
-     <div class="bbfields bbf3"><label>Main Body HP (GM set) ${num("enemy.hp", ST.enemy.hp)}</label><label>Trait limit <input class="n" value="${C.traitLimit}" disabled></label><label>EP reward <input class="n" value="${ec.ep * (regRule(ST, "doubleEP") ? 2 : 1)}" disabled></label></div>
+     <div class="bbfields bbf3"><label>Main Body HP (GM set) ${num("enemy.hp", ST.enemy.hp)}</label><label>Trait limit <input class="n" value="${C.traitLimit}" disabled></label><label>EP reward <input class="n" value="${ST.cur.dupOf ? 0 : ec.ep * (regRule(ST, "doubleEP") ? 2 : 1)}" disabled></label></div>
      <div class="small muted">SP ${ec.SP} · MM ${ec.MM} · MR ${ec.MR} · AP ${ec.AP} · dice d${ec.dice} · Spells up to ${ec.tier}</div>
      <div class="bbtoggles">${chk("enemy.infMana", ST.enemy.infMana, "Infinite Mana (no Mana spent; Spells up to the Category's tier)")}${chk("enemy.horde", ST.enemy.horde, "This is a Horde of identical members")}</div>
      ${ST.enemy.horde ? `<div class="bbfields bbf3"><label>Members ${num("enemy.members", ST.enemy.members, "", "min=1")}</label><label>Unit size <input value="${esc(u.name)} (${esc(u.size)})" disabled></label><label>Offensive dice <input value="d${ec.horde}" disabled></label></div><div class="small muted">One roll for the whole horde. Direct damage ×${u.idx}, part HP × ${ST.enemy.members}, AOE / Omni taken ×${u.idx} / ×${u.idx * 2}.</div>` : ""}

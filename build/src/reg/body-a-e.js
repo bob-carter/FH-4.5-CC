@@ -1293,16 +1293,127 @@ function disarmingSmile() {
 REG("Disarming Smile", {
   ability: { once: "battle", ok: () => (inBattle() ? "" : "Start the battle first"), use: () => disarmingSmile() }
 });
+// ---- Divide & Conquer: "ultimately a collection of Bodies all sharing a Single Soul". The group: the Original and every Duplicate
+const dupRoot = st => {
+  let t = st;
+  for (let i = 0; i < 20 && t && t.cur.dupOf; i++) {
+    const up = tabOf(t.cur.dupOf);
+    if (!up) return t.cur.dupOf;
+    t = up;
+  }
+  return TAB_ID(t);
+};
+const dupGroup = st => {
+  const r = dupRoot(st);
+  return TABS.filter(t => dupRoot(t) === r);
+};
+const isSoulChar = o => !!BYKEY[o.key] && BYKEY[o.key].b === "Soul";
+// Curses, Blessings and Soul Characteristics: "this will affect everyone". A change on one (against its last synced list) is made on
+// the others: added, removed, or changed entries
+function dupSoulSync(st, others) {
+  const now = { bc: st.bc || [], soul: st.chars.filter(isSoulChar) },
+    sig = JSON.stringify(now),
+    was = st.cur._dupSoul;
+  if (!was) {
+    st.cur._dupSoul = sig;
+    return;
+  }
+  if (was === sig) return;
+  const old = JSON.parse(was),
+    copy = o => JSON.parse(JSON.stringify(o));
+  const spread = (cur, prev, list, put) => {
+    const gone = prev.filter(p => !cur.some(o => o.id === p.id)).map(p => p.id),
+      diff = cur.filter(o => JSON.stringify(o) !== JSON.stringify(prev.find(p => p.id === o.id) || null));
+    const L = list.filter(o => !gone.includes(o.id));
+    diff.forEach(o => {
+      const i = L.findIndex(x => x.id === o.id || x.key === o.key);
+      if (i >= 0) L[i] = copy(o);
+      else L.push(copy(o));
+    });
+    put(L);
+  };
+  others.forEach(t => {
+    spread(now.bc, old.bc, t.bc || [], L => (t.bc = L));
+    spread(
+      now.soul,
+      old.soul,
+      t.chars.filter(isSoulChar),
+      L => (t.chars = t.chars.filter(o => !isSoulChar(o)).concat(L))
+    );
+    t.cur._dupSoul = JSON.stringify({ bc: t.bc, soul: t.chars.filter(isSoulChar) });
+  });
+  st.cur._dupSoul = sig;
+}
+// a Duplicate's one HP pool: what each part lost since the last time is summed; a heal of every part counts once
+function dupPoolSync(st) {
+  const mx = st.hpMax["Main Body"];
+  if (!st.cur.dupOf || mx == null) return;
+  const last = st.cur._dupHp ?? mx;
+  let lost = 0,
+    got = 0;
+  for (const n in st.hp) {
+    const d = st.hp[n] == null ? 0 : st.hp[n] - last;
+    if (d < 0) lost += d;
+    else got = Math.max(got, d);
+  }
+  const v = Math.max(0, Math.min(mx, last + got + lost));
+  st.hp = { "Main Body": v };
+  st.cur._dupHp = v;
+}
+// Mana and SP are shared too (only HP, AP, PP, Items, Status Effects, Bound parts, Body changes and battle modifiers aren't). Mana and
+// SP regained as a Duplicate's Turn starts don't count while the Original is up, or the one Mana pool would refill once per Body
+function dupManaSync(st, others, lead) {
+  const was = st.cur._dupMm;
+  const turned = was && was.turn !== st.cur.turn;
+  const d = {};
+  ["mm", "sp"].forEach(k => {
+    if (!was || typeof st.cur[k] !== "number" || typeof was[k] !== "number") return;
+    d[k] = st.cur[k] - was[k];
+    if (d[k] > 0 && turned && lead !== st) {
+      st.cur[k] = was[k];
+      d[k] = 0;
+    }
+  });
+  const mark = t =>
+    (t.cur._dupMm = { mm: t.cur.mm, sp: t.cur.sp, turn: t === st ? st.cur.turn : (t.cur._dupMm || t.cur).turn });
+  others.forEach(t => {
+    if (!t.cur._dupMm) return;
+    let moved = 0;
+    ["mm", "sp"].forEach(k => {
+      if (!d[k] || typeof t.cur[k] !== "number") return;
+      t.cur[k] = Math.max(0, t.cur[k] + d[k]);
+      t.cur._dupMm[k] = (t.cur._dupMm[k] | 0) + d[k];
+      moved = 1;
+    });
+    if (moved) C && t === ST && (C = compute(ST));
+  });
+  mark(st);
+}
+const dupMaxAP = t => Math.max(0, computeFor(t).stats.AP | 0);
 REG("Divide & Conquer", {
+  order: 5,
+  sync(st) {
+    const G = dupGroup(st);
+    if (G.length < 2 && !st.cur.dupOf) return;
+    const others = G.filter(t => t !== st);
+    dupPoolSync(st);
+    dupSoulSync(st, others);
+    const lead = G.find(t => !t.cur.dupOf && !defeatedNow(t)) || G.find(t => !defeatedNow(t)) || G[0];
+    dupManaSync(st, others, lead);
+  },
+  // "Each Duplicate will be Defeated once they drop to Zero HP"
+  defeatAt(st, o, sC) {
+    if (st.cur.dupOf && st.hpMax["Main Body"] != null && sC.hpOf("Main Body") <= 0) return "yes";
+  },
   ability: {
     ui: () =>
       sel(
         "",
         [["new", "Create a Duplicate"]].concat(
-          TABS.filter(t => t.cur.dupOf === TAB_ID(ST)).map(t => [
-            "merge:" + TAB_ID(t),
-            "Merge " + tabName(t) + " (1 AP)"
-          ])
+          // "Duplicates can Merge with Another Duplicate or with the Original"; "A Duplicate cannot initiate a Merge with the Original"
+          dupGroup(ST)
+            .filter(t => t !== ST && t.cur.dupOf)
+            .map(t => ["merge:" + TAB_ID(t), "Merge " + tabName(t) + " (1 AP)"])
         ),
         "new",
         'class="abil-in" data-in="k" style="width:auto"'
@@ -1320,14 +1431,47 @@ REG("Divide & Conquer", {
           }
           ST.cur.ap--;
         }
+        dupPoolSync(d);
+        const maxAP = dupMaxAP(d),
+          maxHP = (d.hpMax || {})["Main Body"] | 0,
+          left = computeFor(d).hpOf("Main Body"),
+          had = C.hpOf("Main Body");
         ST.items = ST.items.concat(d.items);
-        const e = fxNamed(ST, "Divided");
-        if (e) {
-          e.mods.AP = Math.min(0, (e.mods.AP | 0) + (d.cur.ap | 0));
-          e.mods.HP = Math.min(0, (e.mods.HP | 0) + ((d.hpMax || {})["Main Body"] | 0));
+        ST.clothes = (ST.clothes || []).concat(d.clothes || []);
+        if (ST.cur.dupOf) ST.hpMax["Main Body"] = (ST.hpMax["Main Body"] | 0) + maxHP;
+        // given back over every "Divided" (one for each Duplicate made)
+        let backAP = maxAP,
+          backHP = ST.cur.dupOf ? 0 : maxHP;
+        fxList(ST)
+          .filter(e => e.name === "Divided")
+          .forEach(e => {
+            const a = Math.min(backAP, -(e.mods.AP | 0)),
+              b = Math.min(backHP, -(e.mods.HP | 0));
+            if (a > 0) ((e.mods.AP += a), (backAP -= a));
+            if (b > 0) ((e.mods.HP += b), (backHP -= b));
+          });
+        // a Duplicate taking in another can go above what its own sheet gives
+        if (backAP > 0 && ST.cur.dupOf) {
+          const e = fxNamed(ST, "Divided");
+          if (e) e.mods.AP = (e.mods.AP | 0) + backAP;
+          else
+            addEffect(ST, {
+              name: "Divided",
+              src: "Divide & Conquer",
+              mods: { AP: backAP },
+              note: "Max AP: the AP given to it"
+            });
         }
+        // its own Duplicates now belong to the one who took it in
+        TABS.forEach(t => {
+          if (t.cur.dupOf === TAB_ID(d)) t.cur.dupOf = TAB_ID(ST);
+        });
         removeTab(d);
-        return tabName(d) + " merged back (items, Max HP and AP returned)";
+        C = compute(ST);
+        ST.hp["Main Body"] = Math.min(C.maxOf("Main Body"), had + left);
+        if (ST.cur.dupOf) ST.cur._dupHp = ST.hp["Main Body"];
+        ST.cur.ap += d.cur.ap | 0;
+        return tabName(d) + " merged (items, Max HP, " + left + " HP left and AP received)";
       }
       const ap = Math.max(1, +i.n || 1);
       const hp = Math.max(10, +i.t || 20);
@@ -1342,13 +1486,28 @@ REG("Divide & Conquer", {
       const d = JSON.parse(JSON.stringify(ST));
       d.id.name = tabName(ST) + " (Duplicate)";
       d.items = [];
+      d.clothes = [];
+      d.bound = {};
+      d.pen = {};
+      d.penBy = {};
+      delete d.peApplied;
+      ["_dupHp", "_dupSoul", "_dupMm"].forEach(k => delete d.cur[k]);
       d.hpMax = { "Main Body": hp };
       d.hp = { "Main Body": hp };
       d.cur.ap = ap;
       d.cur.dupOf = TAB_ID(ST);
       d.temps = [];
       d.status = [];
-      spawnTab(d, ST, sideOf(ST));
+      const D = spawnTab(d, ST, sideOf(ST));
+      // "The AP spent to create the Duplicate will be subtracted from the Max AP of the creator and given to the Duplicate"
+      const own = dupMaxAP(D);
+      if (own !== ap)
+        addEffect(D, {
+          name: "Divided",
+          src: "Divide & Conquer",
+          mods: { AP: ap - own },
+          note: "Max AP: the AP given to it"
+        });
       ST.cur.ap -= ap;
       addEffect(ST, {
         name: "Divided",

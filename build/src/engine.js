@@ -1027,9 +1027,13 @@ function compute(st) {
   C.parts = parts;
   // an Enemy Horde: every body part's HP × the number of members (Base Mechanics p.91)
   const hordeN = st.id.type === "Enemy" && st.enemy && st.enemy.horde ? Math.max(1, st.enemy.members | 0) : 1;
+  // a Duplicate (Divide & Conquer): "do not have individual HP for each Body Part, but a Single HP Pool": every part shows the Main
+  // Body's; dupSync (reg/body-a-e.js) gathers what each part took
+  const pool = !!st.cur.dupOf && st.hpMax["Main Body"] != null;
   const rawMax = n => {
     const p = parts.find(x => x.n === n);
     if (!p) return 0;
+    if (pool) n = "Main Body";
     // Baleful Transformation: every part's Max HP set to 1 or doubled while its Special Effect lasts
     const bal = typeof fxFlag === "function" ? (fxFlag(st, "hpSet1") ? 1 : fxFlag(st, "hpX2") ? 2 : 0) : 0;
     if (bal === 1) return 1;
@@ -1059,8 +1063,8 @@ function compute(st) {
   const hpOf = n => {
     const p = parts.find(x => x.n === n);
     if (!p) return 0;
-    const mx = (st.hpMax[n] ?? p.def) * hordeN;
-    const v = st.hp[n] ?? mx;
+    const mx = (st.hpMax[pool ? "Main Body" : n] ?? p.def) * hordeN;
+    const v = st.hp[n] ?? (pool ? (st.cur._dupHp ?? st.hp["Main Body"]) : null) ?? mx;
     return capMax ? Math.min(v, capMax[n]) : v;
   };
   const arms = parts.filter(p => /Arm/.test(p.n)),
@@ -1069,8 +1073,8 @@ function compute(st) {
     legsBound = legs.filter(p => st.bound[p.n]).length;
   const anyLimbBound = armsBound + legsBound > 0;
   const anyPen = Object.values(st.pen).some(v => v > 0);
-  const totalHPmax = parts.reduce((a, p) => a + maxOf(p.n), 0),
-    totalHP = parts.reduce((a, p) => a + Math.max(0, hpOf(p.n)), 0);
+  const totalHPmax = pool ? maxOf("Main Body") : parts.reduce((a, p) => a + maxOf(p.n), 0),
+    totalHP = pool ? Math.max(0, hpOf("Main Body")) : parts.reduce((a, p) => a + Math.max(0, hpOf(p.n)), 0);
   const mainMax = maxOf("Main Body") || maxOf("Head") || 1;
   const legDown = legs.some(p => hpOf(p.n) <= 0),
     limbDown = legDown || arms.some(p => hpOf(p.n) <= 0),
