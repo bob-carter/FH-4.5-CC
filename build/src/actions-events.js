@@ -204,6 +204,9 @@ const ACT = {
       ST.lvl.level += ST.cur.drained;
       ST.cur.drained = 0;
     }
+    delete ST.cur.drainBy;
+    delete ST.cur.ldN;
+    delete ST.cur.ldHP;
     bcBattleEnd(ST);
     moreBattleEnd(ST);
     ST.cur.imbued = {};

@@ -1720,6 +1720,7 @@ function sensLand(p) {
   const ex = p.sensBonus | 0;
   const top = p.rawDice || p.top != null ? (p.top ? 1 : 0) : null; // Forced Ejaculation reads it (actions-sens.js ejacAuto)
   if (top != null) ST.cur.sensTop = top;
+  if (p.rawDice && p.rawRoll != null) ST.cur.sensPct = p.rawRoll / p.rawDice;
   if (p.nePl) ST.cur.sensNe = p.nePl; // Strange Sensitivity's place
   ST.cur.lastHit = p.total | 0;
   if (p.ppX) ST.cur.ppX = p.ppX;
@@ -1758,6 +1759,7 @@ function sensLand(p) {
     if (p.ppX) ST.cur.ppX = p.ppX;
     if (p.anima) ST.cur.sensAnima = 1;
     if (top != null) ST.cur.sensTop = top;
+    if (p.rawDice && p.rawRoll != null) ST.cur.sensPct = p.rawRoll / p.rawDice;
     if (p.nePl) ST.cur.sensNe = p.nePl;
     doSensRoll(ex, "from " + p.from + " (second roll)");
   }
@@ -1784,11 +1786,18 @@ function levelDrainTxt(p) {
   if (ST.id.type !== "Enemy" && (ST.cur.drained | 0) >= 5)
     return " · Level Drain: already Drained of Five Levels this battle";
   if (resCheck(ST, ST.roll.lastS.total, "Level Drain")) return "";
+  if (ST.id.type === "Enemy") return drainEnemy(A2, ST);
   const L = ST.lvl.level | 0;
   ST.lvl.level = Math.max(1, L - 1);
-  ST.cur.drained = (ST.cur.drained | 0) + 1;
+  ST.cur.drained = (ST.cur.drained | 0) + (L > 1 ? 1 : 0);
+  if (L > 1) (ST.cur.drainBy = ST.cur.drainBy || {})[TAB_ID(A2)] = ((ST.cur.drainBy || {})[TAB_ID(A2)] | 0) + 1;
   const sp = specialPick(A2, ST, "Level Drain"); // Each Successful use: One Special Status Effect of their choosing
-  return " · Level Drain: −1 Level (restored after battle)" + levelDrainGain(A2, L) + (sp ? " · " + sp : "");
+  return (
+    " · Level Drain: −1 Level (restored after battle)" +
+    levelDrainGain(A2, L) +
+    drainStats(A2, ST, L) +
+    (sp ? " · " + sp : "")
+  );
 }
 function takeIncoming(id) {
   const L = ST.incoming || [];

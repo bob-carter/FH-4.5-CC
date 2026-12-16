@@ -322,7 +322,10 @@ function gagBlock(st) {
   const R = st.roll,
     k = R.type === "VIO" || (R.type.startsWith("SR:") && R.srRoll === "VIO");
   if (!k || R.vsZone !== "O") return;
-  const T = rollTargets().find(t => t !== st && wornRule(t, "noOral"));
+  // a Violate at the Mouth of somebody wearing a Strap-On Gag is against the Gag
+  const T = rollTargets().find(
+    t => t !== st && wornRule(t, "noOral") && !(R.type === "VIO" && wornRule(t, "headViolate"))
+  );
   if (T) return ["Oral Penetration blocked", tabName(T) + "'s mouth is blocked (" + wornRule(T, "noOral") + ")"];
 }
 REG("Ball Gag", {
@@ -350,7 +353,24 @@ REG("Ring Gag", {
     }
   }
 });
-REG("Strap-On Gag", { worn: { noOral: 1, noConsumables: 1 } });
+// Strap-On Gag: "Allows Characters to make Violate Rolls against the Strap-On Gag and the Wearer to make Violate Rolls with their Head" (ui.js,
+// the Use picker). "The Wearer can make Struggle Rolls to Challenge Violate Rolls against the Strap-On Gag, but Failing will not make
+// them Roll for Sensitivity": no Penetration of theirs either
+REG("Strap-On Gag", {
+  order: 5,
+  worn: { noOral: 1, noConsumables: 1, headViolate: 1 },
+  always: {
+    send(st, P, t) {
+      if (P.type !== "VIO" || P.zone !== "O") return;
+      const T = t || (st.roll.vs && tabOf(st.roll.vs));
+      if (!T || T === st || !wornRule(T, "headViolate")) return;
+      P.noSens = 1;
+      P.noPen = 1;
+      P.def = ["STR"];
+      P.label += " (against the Strap-On Gag)";
+    }
+  }
+});
 // Tentacle Gag: "Can perform One Violate Rolls and Ejaculate Once per Turn when Placed or Equipped. It will start at 0 PP, following
 // the Same Sensitivity and Ejaculation Rules as a Tentacle." Its row keeps its own PP (r.pp), its Violates in a row (r.run) and its
 // Refractory Period (r.refr). Each turn, at the wearer's turn start: its Violate (d80, its Roll Strength) makes the wearer roll Oral

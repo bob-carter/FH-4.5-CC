@@ -1507,6 +1507,39 @@
    "cleared": [
     "battleStart"
    ]
+  },
+  "drainBy": {
+   "lifetime": "battle",
+   "note": "Level Drain: how many Levels each Drainer took from this Character",
+   "cleared": [
+    "endBattle"
+   ]
+  },
+  "ldN": {
+   "lifetime": "battle",
+   "note": "Level Drain: successful Drains on this Enemy (every second takes a Trait)",
+   "cleared": [
+    "endBattle"
+   ]
+  },
+  "ldHP": {
+   "lifetime": "battle",
+   "note": "Level Drain: the percentage of Max HP this Enemy lost",
+   "cleared": [
+    "endBattle"
+   ]
+  },
+  "morph": {
+   "lifetime": "saved",
+   "note": "True Shapeshifter's Morphed Weapons and Shields ({part: {k, fx}})",
+   "cleared": "turned back, or a broken Shield"
+  },
+  "sensPct": {
+   "lifetime": "scratch",
+   "note": "the roll that brings the next Sensitivity Roll, as a share of its dice (Forced Direct's Top 20 ~ 100 %)",
+   "cleared": [
+    "doSensRoll"
+   ]
   }
  }
 }

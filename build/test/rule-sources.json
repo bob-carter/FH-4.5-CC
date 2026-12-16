@@ -44154,5 +44154,141 @@
    "b": "Items",
    "q": "it can help make Devious Traps extra sturdy, Doubling their OD. Or quickly dismantling them, Reducing them to 0 OD."
   }
+ ],
+ "v251.drainEnemy": [
+  {
+   "b": "Magic",
+   "q": "Which is selected is decided with a 2 Sided Dice. The Character will have their HP or Mana Recover based on what they took from the Enemy."
+  }
+ ],
+ "v251.drainTrait": [
+  {
+   "b": "Magic",
+   "q": "Every Second Successful Level Drain will instead force the Enemy to lose 1 Trait. The Character can freely choose what Trait is Lost."
+  },
+  {
+   "b": "Magic",
+   "q": "They are allowed to Permanently keep One"
+  }
+ ],
+ "v251.drainBack": [
+  {
+   "b": "Magic",
+   "q": "All stolen Stat Bonuses and Traits are added to the Enemy."
+  },
+  {
+   "b": "Magic",
+   "q": "If the Character is Defeated by the Opponent they Drained, All Levels taken from them will be returned."
+  }
+ ],
+ "v251.comboEffects": [
+  {
+   "b": "Physical",
+   "q": "The effects from Both Items are inherited by the Combo Item."
+  }
+ ],
+ "v251.comboUse": [
+  {
+   "b": "Physical",
+   "q": "This will trigger Both Effects from the Base and Craft Item at Once."
+  },
+  {
+   "b": "Physical",
+   "q": "Any Effect that will Permanently Destroy the Item upon use will not occur if it is inherited from a Craft Item."
+  }
+ ],
+ "v251.comboSpent": [
+  {
+   "b": "Physical",
+   "q": "How many times it can be used is Directly Equivalent to the Weight of the Combo Item."
+  },
+  {
+   "b": "Physical",
+   "q": "Uses can be Restored back to Max during a Successful Short Rest or Long Rest. Choosing to Restore their existing Combo Items will, however, prevent the Character from creating new ones during that Rest."
+  }
+ ],
+ "v251.comboWorn": [
+  {
+   "b": "Physical",
+   "q": "Will revert back into the Base Item upon having its ID reduced to Half or Below its Max Total."
+  }
+ ],
+ "v251.strapGag": [
+  {
+   "b": "Items",
+   "q": "Allows Characters to make Violate Rolls against the Strap-On Gag and the Wearer to make Violate Rolls with their Head."
+  },
+  {
+   "b": "Items",
+   "q": "The Wearer can make Struggle Rolls to Challenge Violate Rolls against the Strap-On Gag, but Failing will not make them Roll for Sensitivity."
+  }
+ ],
+ "v251.morphWeapon": [
+  {
+   "b": "Body",
+   "q": "The Damage from a Morphed Weapon is only added to Physical Attacks Rolled with it."
+  },
+  {
+   "b": "Body",
+   "q": "Morphed Weapons can be assigned One Physical Status Effect of choice"
+  }
+ ],
+ "v251.morphBlock": [
+  {
+   "b": "Body",
+   "q": "Only Body Parts capable of Equipping Weapons or Shields can Transform into one. This cannot be used if the Eligible Body Part has Items Equipped to it or Armor CD above Zero."
+  }
+ ],
+ "v251.morphShield": [
+  {
+   "b": "Body",
+   "q": "This Shield Roll will always be done with a 100 Sided Dice and is classified as a Reactionary Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Damage that exceeds its HP will break it, but it will still protect the Character from the Attack."
+  }
+ ],
+ "v251.forcedDirect": [
+  {
+   "b": "Base",
+   "q": "51 - 60 Result | Top 20 % Of Opponent Roll | -100 | +20%"
+  },
+  {
+   "b": "Base",
+   "q": "61 - 70 Result | Top 40 % Of Opponent Roll | -150 | +40%"
+  },
+  {
+   "b": "Base",
+   "q": "If they Fail to Ejaculate, their Ejaculation Chance is Increased on the next attempt for both Forced Direct and Willing."
+  }
+ ],
+ "v251.hyperPart": [
+  {
+   "b": "Body",
+   "q": "The Character can choose what that Body Part is and how Sensitive it is."
+  },
+  {
+   "b": "Body",
+   "q": "The Non-Erotic Sensitivity Roll for the Chosen Body Part will be given an Additive Modifier in exchange for a Bonus in either MM or MR."
+  }
+ ],
+ "v251.hyperCloth": [
+  {
+   "b": "Body",
+   "q": "For the Body Part, Lewd Rolls will be able to Target it whenever Non-Erotic is Exposed for the Appropriate Portion."
+  }
+ ],
+ "v251.sky": [
+  {
+   "b": "Magic",
+   "q": "Items can also be Teleported into the sky. They will receive 20 Physical Direct Damage upon plummeting into the ground"
+  }
+ ],
+ "v251.caught": [
+  {
+   "b": "Magic",
+   "q": "All Apparel, with the exception of Armor, will be left unharmed by the fall."
+  }
  ]
 }

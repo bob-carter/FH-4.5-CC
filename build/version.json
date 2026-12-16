@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.250.0",
+  "version": "0.7.251.0",
   "changelog": [
+    {
+      "v": "0.7.251.0",
+      "date": "2026-12-16",
+      "notes": [
+        "Level Drain works against Enemies (Max HP by Category or Max Mana; every second drain takes a Trait until a Rest). An Enemy Drainer gains the Level's Stat Bonuses, and the Levels come back when the one it drained Defeats it.",
+        "Combo Craft: the Combo Item has both Items' effects. A Held one loses a Use each time it is used, a Wearable one falls apart at Half ID, and a Rest can Restore Uses instead of making a new one.",
+        "Strap-On Gag: Violate Rolls against the Gag, and with the wearer's Head.",
+        "True Shapeshifter: Morphed Weapons and Shields.",
+        "Forced Ejaculation is read from the triggering roll (Top 20 to 100%) instead of asked.",
+        "Hyper Sensitive Body: choose the Body Part. Its Modifier counts only for rolls aimed there.",
+        "Teleportation moves Items, to the ground or into the sky."
+      ]
+    },
     {
       "v": "0.7.250.0",
       "date": "2026-12-16",

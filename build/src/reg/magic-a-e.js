@@ -1723,6 +1723,7 @@ function exgItem(t, v) {
   if (e0 === "Subsurface") x.elev = e0;
   else delete x.elev;
   delete x.hidden;
+  delete x.sky; // Exchange catches an Item falling from the sky
   pileOf(old).push(x);
   const out = [];
   (t.incoming || []).slice().forEach(p => {

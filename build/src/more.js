@@ -397,7 +397,7 @@ const extraOf = (st, s) => (!!s && heldExtra(st).find(x => x.slot === s)) || nul
 function heldLimbs(st, c) {
   c = c || computeFor(st);
   return c.parts
-    .filter(p => /Arm|Tail|Tentacle|Tongue/.test(p.n))
+    .filter(p => /Arm|Tail|Tentacle|Tongue/.test(p.n) && !(st.cur.morph || {})[p.n]) // a Morphed one is the Weapon / Shield itself
     .map(p => p.n)
     .sort((a, b) => (/Right Arm/.test(b) ? 1 : 0) - (/Right Arm/.test(a) ? 1 : 0))
     .concat(regRule(st, "legWeapons") ? c.parts.filter(p => /Leg/.test(p.n)).map(p => p.n) : [])

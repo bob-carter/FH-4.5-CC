@@ -830,7 +830,84 @@ REG("Through The Veil", {
     }
   }
 });
+// Morphed Weapons and Shields (cur.morph: {part: {k: "W" | "S", fx}}): "Only Body Parts capable of Equipping Weapons or Shields can
+// Transform into one. This cannot be used if the Eligible Body Part has Items Equipped to it or Armor CD above Zero"
+const morphOf = (st, k) => {
+  const M = st.cur.morph || {},
+    L = Object.keys(M).filter(n => M[n].k === k);
+  return L.length ? L.filter(n => computeFor(st).parts.some(p => p.n === n)) : L;
+};
+const morphEPD = (st, part) => (part && morphOf(st, "W").includes(part) ? computeFor(st).hpOf(part) * 2 : 0);
+const morphLimbs = st => {
+  const c = computeFor(st),
+    L = heldLimbs(st, c);
+  return c.parts.map(p => p.n).filter(n => L.includes(n) && !heldOn(st, n).length && !armorAt(st, n));
+};
+const morphName = (n, m) => n + ": Morphed " + (m.k === "W" ? "Weapon" + (m.fx ? " (" + m.fx + ")" : "") : "Shield");
+const morphDie = (st, n) => fl(computeFor(st).maxOf(n) / 5); // Max HP of Body Part ÷ 5 (Rounded Down)
+function morphTake(st, n, p) {
+  const c = computeFor(st),
+    D = morphDie(st, n),
+    hp = c.hpOf(n),
+    neg = D > 0 && dnOn() ? rnd(D) : 0,
+    d = p.shatter ? hp : Math.max(0, (p.dmg | 0) - neg);
+  p.shieldNeg = 1; // its Status Effects the Shield Negates, as with a Shield
+  if (p.type !== "ATT" && p.type !== "SPELL") return "blocked with the Morphed Shield (" + n + ")";
+  st.hp[n] = Math.max(0, hp - d);
+  let t =
+    "blocked with the Morphed Shield (" +
+    n +
+    "): " +
+    (D > 0 ? "Damage Negation d" + D + " = " + neg + ", " : "") +
+    n +
+    " −" +
+    (hp - st.hp[n]);
+  if (d > hp || st.hp[n] <= 0) {
+    delete st.cur.morph[n];
+    t += ", it breaks (it still protects this time)";
+  }
+  return t;
+}
+function morphUI(st) {
+  const M = st.cur.morph || {},
+    L = morphLimbs(st).flatMap(n =>
+      [[n + "|W", n + ": Weapon, no Status Effect"]]
+        .concat(PHYS_ST.map(s => [n + "|W|" + s, n + ": Weapon (" + s + ")"]))
+        .concat([[n + "|S", n + ": Shield (Damage Negation d" + morphDie(st, n) + ")"]])
+    ),
+    back = Object.keys(M).map(n => [n + "|x", morphName(n, M[n]) + ": back to normal"]);
+  return back.concat(L).length
+    ? sel("", back.concat(L), "", 'class="abil-in" data-in="k" style="width:auto" aria-label="Morph"')
+    : '<span class="small muted">No free Body Part that can hold a Weapon or Shield</span>';
+}
+function morphSet(st, v) {
+  const [n, k, fx] = v.split("|"),
+    M = (st.cur.morph = st.cur.morph || {});
+  if (k === "x") {
+    if (!M[n]) return "";
+    delete M[n];
+    return n + " back to normal";
+  }
+  M[n] = fx ? { k, fx } : { k };
+  return morphName(n, M[n]);
+}
 REG("True Shapeshifter", {
+  order: 30,
+  physStatus(st, o, L, key) {
+    const m = key === "ATT" && !st.roll.weapon && morphOf(st, "W").includes(st.roll.part) && st.cur.morph[st.roll.part];
+    if (m && m.fx) return L.concat([{ n: m.fx, src: "Morphed Weapon" }]);
+  },
+  // "Against Any Offensive Roll … An Additional Roll for their Shield … always be done with a 100 Sided Dice"
+  reaction: {
+    has: () => morphOf(ST, "S").some(n => !ST.bound[n] && C.hpOf(n) > 0),
+    when: p => REGS["Shield Bearer"].reaction.when(p),
+    roll: "SHD",
+    label: "Shield (Morphed, d100)",
+    win: p => {
+      const L = morphOf(ST, "S").filter(n => !ST.bound[n] && C.hpOf(n) > 0);
+      return L.length ? morphTake(ST, L.includes(p.part) ? p.part : L[0], p) : "";
+    }
+  },
   ability: {
     ok: () => (hasName(ST, "Preserved Form") && bOn(ST, "Figuration") ? "Preserved Form: your body can't change" : ""),
     // Slow Transformation also lets them "freely adjust the HP of Any Body Part to Another Body Part for 1 AP or Remove All
@@ -838,7 +915,8 @@ REG("True Shapeshifter", {
     ui: () => {
       const extra = [
         ["hp", "Move Max HP (Slow, 1 AP)"],
-        ["phys", "Remove Physical Status Effects (Slow, 2 AP)"]
+        ["phys", "Remove Physical Status Effects (Slow, 2 AP)"],
+        ["morph", "Morph a Body Part into a Weapon or Shield"]
       ];
       const cat = ST.ui.tsCat;
       return (
@@ -852,7 +930,8 @@ REG("True Shapeshifter", {
           'class="abil-in" data-in="n" style="width:auto" aria-label="Speed"'
         ) +
         shapeUI(ST, extra) +
-        (cat === "hp" ? shapeMoveUI(ST) : "")
+        (cat === "hp" ? shapeMoveUI(ST) : "") +
+        (cat === "morph" ? morphUI(ST) : "")
       );
     },
     use: i => {
@@ -860,6 +939,13 @@ REG("True Shapeshifter", {
       if (slowOnly && i.n === "fast") {
         note("Only a Slow Transformation can move HP or remove Physical Status Effects.");
         return false;
+      }
+      if (i.c === "morph" && i.k) {
+        const [n, k] = i.k.split("|");
+        if (k !== "x" && !morphLimbs(ST).includes(n)) {
+          note(n + " has an Item Equipped or Armor CD above Zero.");
+          return false;
+        }
       }
       if (!slowOnly && !i.k) {
         note("Pick what to change.");
@@ -893,7 +979,7 @@ REG("True Shapeshifter", {
       if (i.c === "hp") {
         return "Slow Transformation (−1 AP): " + shapeMove(ST, i.f, to, Math.floor(+i.a));
       }
-      const t = shapeApply(ST, i.k);
+      const t = i.c === "morph" ? morphSet(ST, i.k) : shapeApply(ST, i.k);
       if (!t) return false;
       if (i.n === "fast" && !hasName(ST, "Extreme Stretchiness") && !hasName(ST, "Amorphous Blob"))
         ST.hp["Main Body"] = Math.max(0, C.hpOf("Main Body") - 10);

@@ -373,6 +373,7 @@ function itemEPD(o) {
     const R = MODS[m.n];
     if (R && R.epd) ep += R.epd(o, m, base);
   }
+  if (o.combo && o.combo.craft) ep += itemEPD(o.combo.craft); // Combo Craft: both Items' effects
   return ep + idealEPD(o, base); // Tsukumogami · Ideal (reg/mods-tsuku.js)
 }
 function rollBreakdown(list) {
@@ -1303,6 +1304,11 @@ function doCombatRoll() {
     }
     const pe = R.part && !(C.flags && C.flags.pdFixed) ? C.g("EPD", "PART:" + R.part).add : 0;
     if (pe) epd += pe;
+    const mw = type === "ATT" && !spell && !R.weapon ? morphEPD(ST, R.part) : 0; // True Shapeshifter: only on Attacks made with it
+    if (mw) {
+      epd += mw;
+      lines.push("Morphed Weapon (" + R.part + "): +" + mw);
+    }
     const uhd = type === "ATT" && !spell ? uhWeaponDmg(ST, C) : null; // a Weapon wielded with Unseen Hand (reg/magic-r-y.js)
     let dmg = spell ? spell.dmg : uhd !== null ? uhd : fl((s.BPD + epd) * C.pdFactor);
     if (uhd !== null) lines.push("Unseen Hand: the Weapon's own damage (no BPD)");

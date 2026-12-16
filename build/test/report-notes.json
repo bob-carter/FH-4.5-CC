@@ -1437,8 +1437,8 @@
   ],
   [
    "Strap-On Gag",
-   "Blocks Oral Penetration and Consumables.",
-   "Violate Rolls against it and with the wearer's Head; Exotic / Cursed Dildo properties."
+   "Blocks Oral Penetration and Consumables; Violate Rolls against it (Struggle only, no Sensitivity Roll) and with the wearer's Head.",
+   "Exotic / Cursed Dildo properties."
   ],
   [
    "Consumable Connoisseur",
@@ -1531,11 +1531,6 @@
    "Propulsion's automatic Levitation / Flight and its disabling on a hit (a button); an Integrated Equipment's function on a Creature's Body Part; an Object's no Ejaculation; others Equipping an Object and using its Traits."
   ],
   [
-   "Combo Craft",
-   "Only at a Rest; Base / Craft Items; no Combo of a Combo; Stats from the Base, Weight of both; Held Uses = Weight (an Explosive Base: 1); the chart and Item Shift / Material Alteration.",
-   "Effects inherited from the Craft Item; the Method of Use; spending and Restoring Uses at a Rest; a Wearable reverting at Half ID."
-  ],
-  [
    "Tentacle Abomination",
    "Three Types; Singular Type's Tentacle boosts and Defeat at 0 HP; Hydra Type's Actions = Tentacles above 0 HP; Internal Organ Type's Main Body Max HP ÷ 10 Actions; Singular and Hydra Types: Require Armless, Legless and Headless, Incompatible with Koinos Kosmos and Humanoid Body Characteristics.",
    "Internal Organ Type: the Endless Tentacles (each 1 HP) and their targeting limits; pulling a Character with Evasion Disabled Inside its Main Body for 1 AP."
@@ -1552,13 +1547,8 @@
   ],
   [
    "Level Drain",
-   "An Opponent made to Orgasm loses 1 Level (and that Level's Stat Bonuses) unless their Resistance beats that Sensitivity Roll; One Special Status Effect of their choosing with each Successful Drain; a Max of Five per Character per Battle; a Heroine, Villain or Distinguished Drainer gains the EP needed to reach the stolen Level.",
-   "The Level's Traits; the Enemy Drainer keeping the stolen Stat Bonuses and Traits; the Levels returned when the Drainer is Defeated by the one they Drained; the Enemy table (Max HP / Mana Loss, a Trait every second Drain)."
-  ],
-  [
-   "Teleportation",
-   "Teleporting a Character it can Target; Teleporting away in place of an Evasion Roll (not against a top-20% roll). Freely Changing Position while Threatened or Surrounded; Another Character only Once per Turn.",
-   "Vertical Distance (Airborne, falling Items and Characters, catching them)."
+   "An Opponent made to Orgasm loses 1 Level (and that Level's Stat Bonuses) unless their Resistance beats that Sensitivity Roll; One Special Status Effect of their choosing with each Successful Drain; a Max of Five per Character per Battle; the EP needed to reach the stolen Level; an Enemy Drainer gains its Stat Bonuses; against an Enemy Max HP or Mana, and a Trait every second Drain; all returned when the Drainer is Defeated by the one they Drained.",
+   "The Level's Traits (the sheet doesn't record which Level a Trait came from)."
   ],
   [
    "Metallic Frame",
@@ -1589,11 +1579,6 @@
    "Divine Healer",
    "Auto-Revive at Max HP; Aggressive Care's bottom roll sparing Allies; Heal +20%, Slow Heal +5%, Revive at Half of Max HP; Overflowing Vitality up to Triple; Necromancy giving Undead and Avatar; Harm inflicting one Physical Status Effect; Soothing Aura on any chosen Group.",
    "Custom Spell Points from picking Vitakinesis being Zero (Custom Spells are by hand)."
-  ],
-  [
-   "Hyper Sensitive Body",
-   "A Non-Erotic Sensitivity modifier with its MM or MR bonus.",
-   "Choosing which Body Part and how Sensitive it is; The Upper / Lower Portion places a Lewd Roll can then Target."
   ],
   [
    "Lewd Healing",
@@ -1641,11 +1626,6 @@
    "The Prosthetic as a Wearable Item of its own (targeted by Attacks, repaired, its compatible Modifications): its OD is set by hand."
   ],
   [
-   "Ejaculation (Base Mechanics)",
-   "400 PP threshold, Forced Direct / Indirect checks, the Forced penalties (−100 Mana, −15 for a Turn), Delay (0 AP, 3 times), the Mana a Willing Ejaculation inside costs; Outside: on one Near Character of the ejaculator's choice, −25 Mana unless their Evasion beats the causing roll (ruling 2026-11-27). After a Delay anything that can cause it Triggers it; Delays and the Willing chance reset after 2 Turns without a trigger; Forced Indirect's Top 20% read from the triggering roll.",
-   "Forced Direct's range (Top 40% and wider) read from the triggering roll: asked unless it is in the Top 20%; the same for a Forced Indirect while a hole or worn piece widens it."
-  ],
-  [
    "Multiple Rolls (Action Order)",
    "Actions on several Characters (AOE, Omni, a Group): a Single Roll or up to Six Rolls (the Rolls choice on the roll panel; the targets after the first get their own roll, any past the sixth share the first).",
    "Several Body Parts of one Character (Dense, Whirlwind Dance with a Musical item) are still one roll."
@@ -1674,11 +1654,6 @@
    "Disenchant",
    "Disabling Enchanted Items' effects; undoing Fashionista and Item Shift; Enhanced Armory removed at a Rest.",
    "Undoing Berith: All That Glitters (Seal: Berith isn't built)."
-  ],
-  [
-   "True Shapeshifter",
-   "Slow and Fast Transformations (Add, Change, Remove, every Main and Secondary but Mind and Personality; new Body Parts take their Max HP from existing ones, a Removed one's Max HP is kept to share out, its Items Unequipped; moving Max HP; removing Physical Status Effects).",
-   "Morphed Weapons and Shields."
   ],
   [
    "Polemokinesis",

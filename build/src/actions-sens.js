@@ -16,6 +16,8 @@ function sensRollRaw(extra, label) {
   delete ST.cur.sensNe;
   const trigTop = ST.cur.sensTop; // the Roll that Triggered it was in the opponent's Top 20 % (1 / 0; unset: not known)
   delete ST.cur.sensTop;
+  const trigPct = ST.cur.sensPct; // its raw roll ÷ its dice (unset: not known): Forced Direct's Top 20 ~ 100 %
+  delete ST.cur.sensPct;
   const anima = !!ST.cur.sensAnima; // set by an Anima Imbued action (encounter.js): its Sexual Damage cuts Max HP
   delete ST.cur.sensAnima;
   const ct = auto("corrTrack");
@@ -47,7 +49,8 @@ function sensRollRaw(extra, label) {
     ST.cur.corrSpent = (ST.cur.corrSpent | 0) + Math.abs(corr);
     R.corr2 = 0;
   }
-  const sit = (+R.sit2 || 0) + corr,
+  const hyp = nePlaceOf(ST, zone, nePl) ? nePlaceOf(ST, zone, nePl)[3] | 0 : 0; // Hyper Sensitive Body: that Body Part's Additive Modifier
+  const sit = (+R.sit2 || 0) + corr + hyp,
     ex = extra || 0;
   const nn = ST.cur.noNegSens;
   delete ST.cur.noNegSens;
@@ -277,7 +280,10 @@ function sensRollRaw(extra, label) {
     if (/Convulsions|Contraction/.test(name)) effect += " (note for the opponent)";
   }
   if (chart === "Cock" && !ignore && !(violateEjacOnly(ST) && ST.roll.src !== "Violate")) {
-    if ((ST.cur.pp >= 400 || zone === "CK") && !ejacAuto(zone === "CK" ? COCK_CHART.indexOf(row) : -1, trigTop))
+    if (
+      (ST.cur.pp >= 400 || zone === "CK") &&
+      !ejacAuto(zone === "CK" ? COCK_CHART.indexOf(row) : -1, trigTop, trigPct)
+    )
       prompt_(
         "Ejaculation check",
         (zone === "CK"
@@ -294,7 +300,7 @@ function sensRollRaw(extra, label) {
         ]
       );
   }
-  if (genit === "Both" && chart === "Pussy" && ST.cur.pp >= 400 && !ignore && !ejacAuto(-1, trigTop))
+  if (genit === "Both" && chart === "Pussy" && ST.cur.pp >= 400 && !ignore && !ejacAuto(-1, trigTop, trigPct))
     prompt_(
       "Ejaculation check (Forced Indirect)",
       "51+ result not targeting the Cock: ejaculates if the triggering roll was in the opponent's top 20%.",
@@ -559,17 +565,28 @@ const dropWilling = st => {
 // A Forced Ejaculation's chance settled without asking (i: its Cock Chart row, −1 Forced Indirect; top: the triggering roll was in
 // the opponent's Top 20 %): yes after a Delay, or for a top roll (every row's range holds the Top 20 %); no for a Forced Indirect
 // whose roll wasn't, unless something could widen the range (a hole, a worn piece). "" = still to ask
-function ejacAuto(i, top) {
+// the Top … % of the opponent's roll that makes them Ejaculate: Forced Direct's row (Quick Shot: the next one's) and what earlier
+// failures added, Forced Indirect's 20 %; both widened by a hole or a worn piece (ejacHoleNote)
+function ejacPctOf(i) {
+  const plus = (ejacHoleNote(ST).match(/\+(\d+)%/g) || []).reduce((a, x) => a + parseInt(x.slice(1), 10), 0);
+  if (i < 0) return Math.min(100, 20 + plus);
+  return Math.min(100, 20 * (COCK_CHART.indexOf(quickShotRow(i)) + 1) + ((ST.ejac && ST.ejac.bonus) | 0) + plus);
+}
+function ejacAuto(i, top, pct) {
   if (ST.ejac && ST.ejac.refractory > 0) return "";
   ejacTrig(ST);
-  const held = ejacHeld(ST);
-  if (held || top) {
+  const held = ejacHeld(ST),
+    need = ejacPctOf(i),
+    hit = top || need >= 100 || (pct != null && pct > 1 - need / 100);
+  if (held || hit) {
     const left = delaysLeft(ST);
     prompt_(
       "Ejaculation check",
       (held
         ? "Delay was used: anything that can cause Ejaculation Automatically Triggers it."
-        : "The triggering roll was in the opponent's top 20%: they Ejaculate.") +
+        : need >= 100
+          ? "Their chance is 100%: they Ejaculate."
+          : "The triggering roll was in the opponent's top " + (top ? 20 : need) + "%: they Ejaculate.") +
         (left ? " They can Delay it for 0 AP (" + left + " left)." : ""),
       [{ label: "Ejaculated", fn: "ejacForced", arg: i, cls: "primary" }].concat(
         left ? [{ label: "Delay (0 AP)", fn: "willingDelay" }] : []
@@ -577,8 +594,12 @@ function ejacAuto(i, top) {
     );
     return "yes";
   }
-  if (i < 0 && top === 0 && !holdsOf(ST).pen.length && !ejacHoleNote(ST)) {
-    log("No Ejaculation", "Forced Indirect: the triggering roll wasn't in the opponent's top 20%");
+  if (pct != null || (top === 0 && need <= 20)) {
+    log(
+      "No Ejaculation",
+      (i < 0 ? "Forced Indirect" : "Forced Direct") + ": the triggering roll wasn't in the opponent's top " + need + "%"
+    );
+    if (i >= 0) PROMPT_FN.ejacNo(i); // "their Ejaculation Chance is Increased on the next attempt for both Forced Direct and Willing"
     return "no";
   }
   return "";

@@ -720,7 +720,19 @@ function ownedEntries(st) {
     for (const [o, via] of possessedTraits(st))
       if (!st.traits.some(x => x.key === o.key)) out.push([Object.assign({}, o, { _via: via }), BYKEY[o.key], "virt"]);
   for (const o of st.bc) out.push([o, BYKEY[o.key], "bc"]);
-  for (const o of st.items) out.push([o, BYKEY[o.key], "item"]);
+  for (const o of st.items) {
+    out.push([o, BYKEY[o.key], "item"]);
+    const c = o.combo && o.combo.craft; // Combo Craft: "The effects from Both Items are inherited by the Combo Item"
+    if (!c || !BYKEY[c.key]) continue;
+    Object.assign(c, {
+      eq: !!o.eq,
+      slot: o.slot || "",
+      dropped: !!o.dropped,
+      stored: o.stored || "",
+      holdWear: o.holdWear
+    });
+    out.push([c, BYKEY[c.key], "item"]);
+  }
   for (const o of st.items) {
     if (o.dropped || !BYKEY[o.key]) continue;
     // an unequipped item still lends a Gift Soul (Tsukumogami: anywhere in the inventory)
@@ -869,6 +881,8 @@ function itemProps(e, o) {
   if (o && o.odMax != null && o.wSet) od = o.odMax; // and its rolled OD
   if (o && o.combo && o.combo.craft && BYKEY[o.combo.craft.key])
     w += itemProps(BYKEY[o.combo.craft.key], o.combo.craft).w | 0; // Combo Craft: Base + Craft
+  if (dn === null && o && o.combo && o.combo.craft && BYKEY[o.combo.craft.key])
+    dn = itemProps(BYKEY[o.combo.craft.key], o.combo.craft).dn; // a Shield as its Craft Item
   w = modWeight(o, w, false);
   od = modOD(o, od);
   if (o && o.shiftOD != null) od = o.shiftOD; // Item Shift: always the OD of its Original Form
@@ -1037,7 +1051,9 @@ function compute(st) {
     // Baleful Transformation: every part's Max HP set to 1 or doubled while its Special Effect lasts
     const bal = typeof fxFlag === "function" ? (fxFlag(st, "hpSet1") ? 1 : fxFlag(st, "hpX2") ? 2 : 0) : 0;
     if (bal === 1) return 1;
-    return (st.hpMax[n] ?? p.def) * hordeN * (mechFull(st) ? 2 : 1) * (bal || 1);
+    const v = (st.hpMax[n] ?? p.def) * hordeN * (mechFull(st) ? 2 : 1) * (bal || 1),
+      cut = Math.min(100, (st.cur.ldHP || 0) | 0); // Level Drain on an Enemy: this percentage of it lost, Rounded Down
+    return cut ? Math.max(0, v - fl((v * cut) / 100)) : v;
   }; // Full Mech Mode: every part's Max HP doubled
   // Permanent HP caps, before any total is counted: Extra Extraordinary fixes every body part at 1 and overrides Ethereal
   // Beauty (Soul Characteristics, 2026-11-12 text; Immortal no longer overrides it); Ethereal Beauty sets the character's total

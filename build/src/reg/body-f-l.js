@@ -443,6 +443,36 @@ REG("Fuzzy Fluff", {
     return "Spines: " + tabName(A) + " takes 5 damage";
   }
 });
+// Hyper Sensitive Body: "The Character can choose what that Body Part is and how Sensitive it is" (o.hyp, its Modifier o.v). Lewd Rolls can
+// Target it "whenever Non-Erotic is Exposed for the Appropriate Portion": {place: [Portion, the clothing sections that cover it]}
+const HYPER_PLACES = {
+  "Ears": ["Upper", ["Head"]],
+  "Neck": ["Upper", ["Shoulders"]],
+  "Armpits": ["Upper", ["R Upper Arm", "L Upper Arm"]],
+  "Small of the Back": ["Upper", ["Stomach"]],
+  "Stomach": ["Lower", ["Stomach"]],
+  "Thighs": ["Lower", ["R Upper Leg", "L Upper Leg"]],
+  "Feet": ["Lower", ["R Lower Leg", "L Lower Leg"]]
+};
+const hyperOf = o => (HYPER_PLACES[o.hyp] ? o.hyp : "Neck");
+const hyperPlaces = st =>
+  Object.fromEntries(
+    (st.chars || [])
+      .filter(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === "Hyper Sensitive Body")
+      .map(o => [
+        "hyp:" + hyperOf(o),
+        [hyperOf(o) + " (Hyper Sensitive +" + vOf(o) + ")", PLEASURE.NE, HYPER_PLACES[hyperOf(o)][1], vOf(o)]
+      ])
+  );
+REG("Hyper Sensitive Body", {
+  entryUI: (st, o, list, i) =>
+    `<label class="inline">Body Part ${sel(
+      list + "." + i + ".hyp",
+      Object.entries(HYPER_PLACES).map(([n, x]) => [n, n + " (" + x[0] + ")"]),
+      hyperOf(o),
+      'style="width:auto"'
+    )}</label>`
+});
 // Legless: the AP Cost of Physically Changing Position Doubled, unless their Elevation is Subsurface, Floating or Airborne
 REG("Legless", {
   order: 30,

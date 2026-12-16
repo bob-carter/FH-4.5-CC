@@ -17,7 +17,7 @@ G("Form","Secondary",3);
 X("Hidden Strength",{},{t:[["I",{BPD:10,STR:5,MR:-10}],["II",{BPD:20,STR:10,MR:-15}],["III",{BPD:30,STR:15,MR:-20}]]});
 X("Magically Trained",{},{t:[["I",{TPM:1,RES:5,ESC:-5,STR:-5,GRA:-5}],["II",{TPM:2,RES:10,ESC:-10,STR:-10,GRA:-10}],["III",{TPM:3,RES:15,ESC:-15,STR:-15,GRA:-15}]]});
 X("Blank Slate: Form",{},{fl:{blank:"Form"}});
-X("Hyper Sensitive Body",{},{v:["Modifier",0,20],t:[["MM bonus",{},{SEN_NE:"V",MM:"V*10"}],["MR bonus",{},{SEN_NE:"V",MR:"V*2"}]]});
+X("Hyper Sensitive Body",{},{v:["Modifier",0,20],t:[["MM bonus",{},{MM:"V*10"}],["MR bonus",{},{MR:"V*2"}]]});
 X("Living Plushie",{HP:200,MM:1000,"EVA/":2});
 X("Handicapped",{},{t:[["Missing Arm (single)",{AP:-1}],["Missing Arms (both)",{AP:-1}],["Missing Leg (single)",{}],["Missing Legs (both)",{}]],inc:"Multi-Armed,Armless,Cybernetics: Arm Mod,Cybernetics: Leg Mod"});
 X("Beauty & Brawns",{},{fl:{anySec:"Form"}});

@@ -420,8 +420,32 @@ function itemsDashHTML() {
 }
 // Item records (Item registry plan): an Active Item's Use button and its own controls, from its record
 const itemUseCost = (U, o) => (typeof U.cost === "function" ? U.cost(o) : U.cost) || {};
-function itemUseBtn(o, i) {
+// Combo Craft, Method of Use: the Use of its Base Item, or its Craft Item's when only that one is Active
+const craftRec = o => {
+  const c = o && o.combo && o.combo.craft,
+    R = c && REGS[(BYKEY[c.key] || {}).n];
+  return R && R.use && (!R.use.avail || R.use.avail(c)) ? R : null;
+};
+function itemUseRec(o) {
   const R = REGS[(BYKEY[o.key] || {}).n];
+  return R && R.use && (!R.use.avail || R.use.avail(o)) ? R : craftRec(o) ? { use: craftRec(o).use, _craft: 1 } : R;
+}
+// the Craft Item's Use (in the list while it runs, so what it does to itself works): the Combo Item isn't used up by it
+function craftRun(o) {
+  const c = o.combo.craft,
+    R = craftRec(o);
+  if (!R || !R.use.run) return "";
+  ST.items.push(c);
+  let t;
+  try {
+    t = regSafe(R, "use", () => R.use.run(ST, c, ST.items.indexOf(c)));
+  } finally {
+    ST.items = ST.items.filter(x => x !== c);
+  }
+  return t;
+}
+function itemUseBtn(o, i) {
+  const R = itemUseRec(o);
   if (!R || !R.use || (R.use.avail && !R.use.avail(o)) || o.dropped || (o.eq && !heldReady(o))) return "";
   const c = Object.entries(itemUseCost(R.use, o))
     .map(([k, v]) => v + " " + k)
@@ -430,8 +454,13 @@ function itemUseBtn(o, i) {
 }
 function itemUIHTML(o, i) {
   const R = REGS[(BYKEY[o.key] || {}).n];
-  if (!R || typeof R.itemUI !== "function" || o.dropped) return "";
-  const h = regSafe(R, "itemUI", () => R.itemUI(ST, o, i));
+  if (o.dropped) return "";
+  let h = R && typeof R.itemUI === "function" ? regSafe(R, "itemUI", () => R.itemUI(ST, o, i)) || "" : "";
+  const c = o.combo && o.combo.craft,
+    Rc = c && REGS[(BYKEY[c.key] || {}).n];
+  if (Rc && typeof Rc.itemUI === "function")
+    h += regSafe(Rc, "itemUI", () => Rc.itemUI(ST, c, i + ".combo.craft")) || "";
+  if (o.combo && o.combo.max) h += `<span class="muted">${o.combo.uses} of ${o.combo.max} Combo use(s) left</span>`;
   return h ? `<span class="flex tiny itui">${h}</span>` : "";
 }
 // an item inside a Storage Item (Extra Storage) or a pocket (Pants, Shorts): it can't be used or equipped until taken out
@@ -471,8 +500,8 @@ function itemManaFix(st, o) {
 function useItem(i) {
   const o = ST.items[i],
     e = o && BYKEY[o.key],
-    R = e && REGS[e.n];
-  if (!R || !R.use || (R.use.avail && !R.use.avail(o)) || !o.eq || o.dropped || o.stored) return;
+    R = e && itemUseRec(o);
+  if (!R || !R.use || (!R._craft && R.use.avail && !R.use.avail(o)) || !o.eq || o.dropped || o.stored) return;
   if (defeatGate(ST)) {
     note(defeatGate(ST) + ".");
     return;
@@ -485,7 +514,7 @@ function useItem(i) {
     }
   }
   const U = R.use,
-    c = Object.assign({}, itemUseCost(U, o)),
+    c = Object.assign({}, itemUseCost(U, R._craft ? o.combo.craft : o)),
     ip = ipState(ST);
   if (e.s === "Something" && c.AP) {
     if (ip.bad.has("Something")) c.AP *= 2;
@@ -518,10 +547,18 @@ function useItem(i) {
       return;
     }
   }
-  const res = o.manual
+  let res = o.manual
     ? "used (by hand: apply its effect from the rule text)"
-    : regSafe(R, "use", () => (U.run ? U.run(ST, o, i) : "used"));
+    : R._craft
+      ? craftRun(o)
+      : regSafe(R, "use", () => (U.run ? U.run(ST, o, i) : "used"));
   if (res === false) return;
+  // Active / Active: the Base Item's AP and Rolls, "This will trigger Both Effects from the Base and Craft Item at Once"
+  if (o.combo && !R._craft && craftRec(o)) {
+    const t = craftRun(o);
+    if (t) res = (res || "used") + " · " + itemName(o.combo.craft) + ": " + t;
+  }
+  if (o.combo) res = (res || "used") + comboSpend(ST, o);
   if (e.s === "Something") o.usedTurn = ST.cur.turn;
   let ipx = "";
   if (qd) {
@@ -538,7 +575,7 @@ function useItem(i) {
     if (c.SP) ST.cur.sp = Math.max(0, ST.cur.sp - c.SP);
   }
   let gone = "";
-  if (typeof U.consume === "function" ? U.consume(o) : U.consume) {
+  if (!R._craft && (typeof U.consume === "function" ? U.consume(o) : U.consume)) {
     if ((o.qty || 1) > 1) o.qty = (o.qty || 1) - 1;
     else {
       ST.items.splice(i, 1);

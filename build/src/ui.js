@@ -276,7 +276,7 @@ function rollTypeOptions(kind) {
     .map(r => [r, RNAME[r]]);
   if (C.dice.BAR) o.push(["BAR", "Mana Barrier (d" + C.dice.BAR + ")"]);
   if (regRule(ST, "chastityBarrier")) o.push(["CHA", "Chastity Barrier"]);
-  if (ST.items.some(i => i.eq && itemIs(i, "shield"))) o.push(["SHD", "Shield (d100)"]);
+  if (ST.items.some(i => i.eq && itemIs(i, "shield")) || morphOf(ST, "S").length) o.push(["SHD", "Shield (d100)"]);
   if (!regRule(ST, "noCombatSpells"))
     C.spell.forEach(s => o.push(["SPELL:" + s.tier, "Combat Spell · " + s.tier + " (" + s.dmg + " dmg)"]));
   ownedTraitSpells(ST)
@@ -474,6 +474,11 @@ function renderS2() {
         ? ST.items
             .filter(o => o.eq && !o.dropped && BYKEY[o.key] && ((REGS[BYKEY[o.key].n] || {}).item || {}).violateWith)
             .map(o => ["Item: " + itemName(o), "Item: " + itemName(o)])
+        : []
+    )
+    .concat(
+      R.type === "VIO" && wornRule(ST, "headViolate") && C.hpOf("Head") > 0
+        ? [["Item: " + wornRule(ST, "headViolate"), wornRule(ST, "headViolate") + " (Head)"]]
         : []
     )
     .concat(

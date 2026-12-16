@@ -72,9 +72,11 @@ function pileDrop(st, o, why) {
 // Opponents or Allies, so only the one who dropped it can pick it up)
 const pileHiddenFrom = (x, st) => !!x.hidden && x.owner !== TAB_ID(st);
 const pileElevChip = x =>
-  x.elev === "Subsurface"
-    ? `<span class="chip" title="Dropped by a Subsurface Character${x.hidden ? " while Submerged: Hidden (can't be Targeted by Opponents or Allies)" : ""}">${x.hidden ? "Subsurface · Hidden" : "Subsurface"}</span>`
-    : "";
+  x.sky
+    ? '<span class="chip neg" title="Teleported into the sky: 20 Physical Direct Damage when it lands, at the end of the following Character\'s Turn, unless caught">Falling</span>'
+    : x.elev === "Subsurface"
+      ? `<span class="chip" title="Dropped by a Subsurface Character${x.hidden ? " while Submerged: Hidden (can't be Targeted by Opponents or Allies)" : ""}">${x.hidden ? "Subsurface · Hidden" : "Subsurface"}</span>`
+      : "";
 // st's own items lying at st's Position (they can still be aimed at: hit without a roll)
 function pileOwn(st) {
   const g = TABS.includes(st) && groupOf(st);

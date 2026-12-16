@@ -37,12 +37,15 @@ const NE_PLACES = {
   Back: ["Along The Back", [10, 15, 20, 25, 30], ["Chest", "Stomach"]],
   Chin: ["Under The Chin", [15, 20, 25, 30, 35], ["Head"]]
 };
-const strangeSens = t => !!t && !!cOn(t, "Animalistic");
-const nePlaceOf = (st, zone, pl) => (zone === "NE" && NE_PLACES[pl] && strangeSens(st) ? NE_PLACES[pl] : null);
+const strangeOn = t => !!t && !!cOn(t, "Animalistic");
+// Hyper Sensitive Body's chosen places (reg/body-f-l.js hyperPlaces) are places of the Non-Erotic zone too, with its usual PP
+const nePlacesOf = t => Object.assign({}, strangeOn(t) ? NE_PLACES : null, t ? hyperPlaces(t) : null);
+const strangeSens = t => Object.keys(nePlacesOf(t)).length > 0;
+const nePlaceOf = (st, zone, pl) => (zone === "NE" && pl && nePlacesOf(st)[pl]) || null;
 const pleasureOf = (st, zone, b, pl) => (nePlaceOf(st, zone, pl) || [0, PLEASURE[zone]])[1][b];
 // its clothing penalty: the lightest of its sections (Along The Back is covered by Chest & Stomach together)
-function nePlaceCloth(c, pl) {
-  const L = NE_PLACES[pl][2].map(s => {
+function nePlaceCloth(c, pl, st) {
+  const L = nePlacesOf(st || ST)[pl][2].map(s => {
     const x = c.cov.parts[s];
     if (!x || !x.covered || !x.top) return { v: 0, txt: "Exposed" };
     if (x.top.armor) return { v: 0, txt: "Armor (" + x.top.name + "): immune to Lewd", armor: true };
@@ -54,7 +57,7 @@ function nePlaceCloth(c, pl) {
 // the place picker beside the Non-Erotic zone (path: roll.vsNe for the attacker, roll.nePl for one's own Sensitivity Roll)
 const nePlaceSel = (t, path, v) =>
   strangeSens(t)
-    ? `<div><label>Non-Erotic place (Strange Sensitivity)</label>${sel(path, [["", "Another place"]].concat(Object.entries(NE_PLACES).map(([k, x]) => [k, x[0]])), v || "")}</div>`
+    ? `<div><label>Non-Erotic place</label>${sel(path, [["", "Another place"]].concat(Object.entries(nePlacesOf(t)).map(([k, x]) => [k, x[0]])), v || "")}</div>`
     : "";
 REG("Animalistic", {
   // Beast Transformation: choosing the Characteristic, gaining it, and Triggering again (beastOptions below)

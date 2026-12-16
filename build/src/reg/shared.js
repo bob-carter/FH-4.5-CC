@@ -124,7 +124,8 @@ function itemRec(e) {
 // an Explosive: the Explosive Item, or an Item given the Explosive Categorization (Egg Nuke's Curse Egg: o.explosive)
 const itemExplosive = o => !!o && (!!o.explosive || (BYKEY[o.key] || {}).s === "Explosive");
 function itemIs(o, flag) {
-  return !!itemRec(o && BYKEY[o.key])[flag];
+  const c = o && o.combo && o.combo.craft; // a Combo Item "has the properties of both"
+  return !!itemRec(o && BYKEY[o.key])[flag] || !!(c && itemRec(BYKEY[c.key])[flag]);
 }
 // Bound tables: Any Head Bound (Multi-Headed's extra Heads too) disables Horny, Prehensile Ponytail and Twintail
 const headBound = st => Object.entries(st.bound || {}).some(([p, b]) => b && /^Head( \d+)?$/.test(p));

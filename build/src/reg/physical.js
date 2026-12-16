@@ -917,11 +917,67 @@ function comboBlock(st, a, b) {
     ? ""
     : "A " + ca + " Base can't take a " + cb + " Craft Item (Combo Craft chart)";
 }
+// Stability. Held: combo.uses of combo.max; at 0 it "revert[s] back into the Base Item". Wearable: "upon having its ID reduced to Half or
+// Below its Max Total" (Dedicated Warrior: at Zero ID)
+function comboRevert(st, o) {
+  const n = itemName(o);
+  if (o.combo.label) o.label = o.combo.label;
+  else delete o.label;
+  delete o.combo;
+  delete o.uses;
+  return n + " falls apart, back into " + itemName(o);
+}
+function comboSpend(st, o) {
+  if (!o.combo || !o.combo.max) return "";
+  o.combo.uses = Math.max(0, (o.combo.uses | 0) - 1);
+  return o.combo.uses ? " · " + o.combo.uses + " Combo use(s) left" : " · " + comboRevert(st, o);
+}
+const comboWorn = st => st.items.filter(o => o.combo && o.combo.max);
 REG("Combo Craft", {
+  order: 20,
+  always: {
+    // an Attack with a Held Combo Item is a use of it
+    offensiveRoll(st, key) {
+      const o = key === "ATT" && st.roll.weapon && st.items.find(x => x.id === st.roll.weapon);
+      if (o && o.combo && o.combo.max) return comboSpend(st, o);
+    },
+    sync(st) {
+      st.items.forEach(o => {
+        if (!o.combo || o.combo.max || !o.combo.worn) return;
+        const mx = itemProps(BYKEY[o.key], o).od,
+          at = regRule(st, "dwUpgrades") ? 0 : fl(mx / 2);
+        if (!mx || (o.od ?? mx) > at) return;
+        (st.log = st.log || []).unshift({
+          title: "Combo Craft",
+          body: comboRevert(st, o),
+          turn: st.cur.turn,
+          t: Date.now()
+        });
+      });
+    }
+  },
   ability: {
-    ok: () => (inBattle() ? "Only during a Short or Long Rest" : ""),
+    ok: () => (inBattle() || !ST.cur.repaired ? "Only during a Long Rest or a Successful Short Rest" : ""),
     ui: () => {
-      const L = ST.items.filter(o => !o.combo && BYKEY[o.key]);
+      const L = ST.items.filter(o => !o.combo && BYKEY[o.key]),
+        spent = comboWorn(ST).some(o => o.combo.uses < o.combo.max);
+      if (spent && !(ST.cur.repaired || {})._combo)
+        return (
+          sel(
+            "",
+            [["", "Restore every Combo Item's Uses (no new one this Rest)"]].concat(
+              L.map(o => [o.id, "Base: " + itemName(o)])
+            ),
+            "",
+            'class="abil-in" data-in="k" style="width:auto"'
+          ) +
+          sel(
+            "",
+            L.map(o => [o.id, "Craft: " + itemName(o)]),
+            "",
+            'class="abil-in" data-in="t" style="width:auto"'
+          )
+        );
       return L.length > 1
         ? sel(
             "",
@@ -939,7 +995,23 @@ REG("Combo Craft", {
     },
     use: i => {
       const a = ST.items.find(x => x.id === i.k),
-        b = ST.items.find(x => x.id === i.t);
+        b = ST.items.find(x => x.id === i.t),
+        rep = (ST.cur.repaired = ST.cur.repaired || {});
+      // "Choosing to Restore their existing Combo Items will, however, prevent the Character from creating new ones during that Rest"
+      if (!i.k) {
+        const W = comboWorn(ST);
+        if (!W.length || rep._combo) {
+          note(rep._combo ? "Already done this Rest." : "No Combo Item with Uses.");
+          return false;
+        }
+        W.forEach(o => (o.combo.uses = o.combo.max));
+        rep._combo = "restored";
+        return W.map(itemName).join(", ") + ": Uses Restored; no new Combo Item this Rest";
+      }
+      if (rep._combo === "restored") {
+        note("Uses were Restored this Rest: no new Combo Item.");
+        return false;
+      }
       if (!a || !b || a === b) return false;
       if (a.combo || b.combo) {
         note("A Combo Item cannot be used in the creation of another Combo Item.");
@@ -953,12 +1025,19 @@ REG("Combo Craft", {
         }
       }
       ST.items = ST.items.filter(x => x !== b);
-      a.combo = { craft: b };
-      a.label = "Combo: " + itemName(a) + " + " + itemName(b);
-      a.uses =
+      const held = isHeldItem(a),
+        name = "Combo: " + itemName(a) + " + " + itemName(b);
+      a.combo = { craft: b, label: a.label || "" };
+      a.label = name;
+      rep._combo = "made"; // and the other way round: one of the two a Rest
+      if (!held) {
+        a.combo.worn = 1;
+        return a.label + " (Wearable: until its ID is at Half)";
+      }
+      a.combo.uses = a.combo.max =
         (comboCat(a) === "Explosive" ? 1 : Math.max(1, itemProps(BYKEY[a.key], a).w)) *
         (regRule(ST, "dwUpgrades") ? 2 : 1); // the Combo Item's Weight (Base + Craft); an Explosive Base: One Use; Dedicated Warrior: Uses Doubled
-      return a.label + " (" + a.uses + " uses)";
+      return a.label + " (" + a.combo.uses + " uses)";
     }
   }
 });

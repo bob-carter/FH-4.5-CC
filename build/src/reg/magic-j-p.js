@@ -64,8 +64,116 @@ REG("Leave Luck To The Heavens", {
     return "d8 = " + who + ", d100 = " + c + " → " + W.map(tabName).join(", ") + ": " + luckApply(c, W);
   }
 });
+// An Enemy Drained: "Which is selected is decided with a 2 Sided Dice": Max HP (by Category, %) or Max Mana, which the Drainer
+// Recovers; "Every Second Successful Level Drain will instead force the Enemy to lose 1 Trait" (cur.ldN counts them, cur.ldHP the
+// percentage of every part's Max HP lost: engine.js maxOf)
+const DRAIN_CAT = { Lowly: [100, 200], Monstrous: [80, 400], Devil: [60, 600], Fiend: [40, 800], Lord: [20, 1000] };
+const drainTraits = t =>
+  t.traits.filter(x => x.on !== false && !x.copied && BYKEY[x.key] && BYKEY[x.key].b !== "BCTrait");
+function drainEnemy(A, t) {
+  t.cur.ldN = (t.cur.ldN | 0) + 1;
+  const sp = specialPick(A, t, "Level Drain"),
+    end = sp ? " · " + sp : "",
+    tr = t.cur.ldN % 2 === 0 ? drainTraits(t) : [];
+  if (tr.length) {
+    (A.prompts = A.prompts || []).push({
+      id: uid(),
+      title: "Level Drain",
+      text: tabName(t) + " loses 1 Trait of your choice. You can use it until you Rest.",
+      btns: tr.map(x => ({ label: BYKEY[x.key].n, fn: "drainTake", arg: TAB_ID(t) + "|" + x.id }))
+    });
+    return " · Level Drain: 1 Trait lost, " + tabName(A) + " picks it" + end;
+  }
+  const [pc, mm] = DRAIN_CAT[(t.enemy || {}).cat] || DRAIN_CAT.Lowly,
+    aC = computeFor(A);
+  if (rnd(2) === 1) {
+    const b = compute(t),
+      was = b.parts.reduce((a, p) => a + b.maxOf(p.n), 0);
+    t.cur.ldHP = Math.min(100, (t.cur.ldHP | 0) + pc);
+    const c = compute(t);
+    c.parts.forEach(p => {
+      if (c.hpOf(p.n) > c.maxOf(p.n)) t.hp[p.n] = c.maxOf(p.n);
+    });
+    const lost = was - c.parts.reduce((a, p) => a + c.maxOf(p.n), 0);
+    if (!cyPart(A, "Main Body")) A.hp["Main Body"] = Math.min(aC.maxOf("Main Body"), aC.hpOf("Main Body") + lost);
+    return " · Level Drain: d2 = 1, Max HP −" + pc + "% (−" + lost + "), " + tabName(A) + " recovers as much HP" + end;
+  }
+  const had = computeFor(t).stats.MM | 0,
+    n = Math.min(had, mm);
+  addEffect(t, { name: "Level Drain (Max Mana)", src: tabName(A), mods: { MM: -n }, note: "Max Mana −" + n });
+  t.cur.mm = Math.min(t.cur.mm | 0, had - n);
+  const g = manaGain(A, n, aC.stats.MM, "Level Drain");
+  return " · Level Drain: d2 = 2, Max Mana −" + n + ", " + tabName(A) + " +" + g.n + " Mana" + g.to + end;
+}
+// an Enemy Drainer: "All stolen Stat Bonuses and Traits are added to the Enemy" (the Level Up's Stat Bonus; kept until it is
+// Defeated by the one it Drained or the battle ends)
+function drainStats(A, t, L) {
+  const m = { HP: ["HP", 20], MM: ["MM", 50], MR: ["MR", 5], SP: ["SP", 2] }[(t.lvl.ups || {})[L]];
+  if (!A || A.id.type !== "Enemy" || L < 2 || !m) return "";
+  addEffect(A, {
+    name: "Level Drain (Level " + L + " of " + tabName(t) + ")",
+    src: "Level Drain",
+    mods: { [m[0]]: m[1] },
+    flags: { drainOf: TAB_ID(t) },
+    note: "The stolen Level's Stat Bonus"
+  });
+  return " · " + tabName(A) + " +" + m[1] + " " + m[0] + " (its Stat Bonus)";
+}
+const drained = st => st.traits.filter(x => x.copied === "Level Drain");
 REG("Level Drain", {
-  rules: { levelDrain: 1 }
+  order: 20,
+  rules: { levelDrain: 1 },
+  // "All Traits stolen in this matter can be freely used until they Rest. They are allowed to Permanently keep One"
+  rest(st) {
+    const L = drained(st);
+    if (!L.length) return;
+    L.forEach(x => (x.on = false));
+    (st.prompts = st.prompts || []).push({
+      id: uid(),
+      title: "Level Drain",
+      text: "The Traits you stole are gone after a Rest. You may Permanently keep one of them.",
+      btns: L.map(x => ({ label: BYKEY[x.key].n, fn: "drainKeep", arg: x.id })).concat([
+        { label: "None", fn: "drainKeep", arg: "" }
+      ])
+    });
+  },
+  always: {
+    // "If the Character is Defeated by the Opponent they Drained, All Levels taken from them will be returned"
+    afterHit(st, p, A) {
+      const n = A && A !== st && (A.cur.drainBy || {})[TAB_ID(st)] | 0;
+      if (!n || !defeatedNow(st)) return;
+      A.lvl.level += n;
+      A.cur.drained = Math.max(0, (A.cur.drained | 0) - n);
+      delete A.cur.drainBy[TAB_ID(st)];
+      fxList(st)
+        .filter(e => e.flags && e.flags.drainOf === TAB_ID(A))
+        .forEach(e => removeEffect(st, e.id));
+      return " · Level Drain: " + n + " Level" + (n > 1 ? "s" : "") + " returned to " + tabName(A);
+    }
+  },
+  prompts: {
+    drainTake(a) {
+      const [id, x] = String(a).split("|"),
+        t = tabOf(id),
+        o = t && t.traits.find(y => y.id === x);
+      if (!o) return;
+      t.traits.splice(t.traits.indexOf(o), 1);
+      const n = BYKEY[o.key].n;
+      (t.log = t.log || []).unshift({ title: "Level Drain", body: n + " lost", turn: t.cur.turn, t: Date.now() });
+      if (!ST.traits.some(y => y.key === o.key))
+        ST.traits.push(Object.assign(JSON.parse(JSON.stringify(o)), { id: uid(), copied: "Level Drain", free: true }));
+      log("Level Drain", n + " taken from " + tabName(t) + ", until you Rest");
+    },
+    drainKeep(id) {
+      const o = ST.traits.find(y => y.id === id);
+      if (o) {
+        o.on = true;
+        delete o.copied; // theirs for good (free: it cost no Trait Points)
+      }
+      ST.traits = ST.traits.filter(y => y.copied !== "Level Drain");
+      log("Level Drain", o ? BYKEY[o.key].n + " kept Permanently" : "no stolen Trait kept");
+    }
+  }
 });
 // Level Drain: a Heroine, Villain or Distinguished Drainer gains the EP needed to reach the Level they stole (Level L: the EP to go
 // from L − 1 to L, 100 + 20 × (L − 2)); they can Level Up at once (the Level Up button)

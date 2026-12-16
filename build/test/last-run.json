@@ -1,1 +1,1 @@
-{"total":2441,"match":2441,"bad":[],"fresh":[],"gone":[]}
+{"total":2441,"match":2438,"bad":[{"id":"Body:True Shapeshifter|H","step":"entry action","i":14,"what":["state","log"],"err":"","was":""},{"id":"Body:True Shapeshifter|E","step":"entry action","i":14,"what":["state","log"],"err":"","was":""},{"id":"Curse:Sensitivity|E","step":"sensitivity rolls","i":11,"what":["state"],"err":"","was":""}],"fresh":[],"gone":[]}

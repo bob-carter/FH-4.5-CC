@@ -1267,13 +1267,92 @@ REG("Suckle", {
     return tabName(t) + "'s Nipple Sensitivity Roll cost " + lost + " Mana: +" + n + " MJ" + mc;
   }
 });
+// Teleportation's Items (roll.tpItem: "pile|Position|id" on the ground, or "Character|id" carried): "instantaneously move Any Character or
+// Item … If they can Target it, they can move it"
+function tpItems(st) {
+  const L = st.items
+    .filter(o => !o.stored && !o.paIn && !o.dropped)
+    .map(o => [TAB_ID(st) + "|" + o.id, itemName(o) + " (yours)"]);
+  const T = st.roll.vs && tabOf(st.roll.vs);
+  if (T && T !== st)
+    T.items
+      .filter(
+        o => itemActive(o) && !o.stored && !o.paIn && !(typeof itemIntegrated === "function" && itemIntegrated(T, o))
+      )
+      .forEach(o => L.push([TAB_ID(T) + "|" + o.id, itemName(o) + " (" + tabName(T) + "'s)"]));
+  for (const g in ENC.piles || {})
+    ENC.piles[g]
+      .filter(x => !pileHiddenFrom(x, st))
+      .forEach(x =>
+        L.push([
+          "pile|" + g + "|" + x.o.id,
+          itemName(x.o) + (x.sky ? " (falling, " : " (Dropped, ") + groupLabel({ id: g }) + ")"
+        ])
+      );
+  return L;
+}
+function tpItemMove(st, v, sky) {
+  const a = v.split("|"),
+    g = ENC.groups.find(y => y.id === st.roll.tpPos) || groupOf(st); // "they can freely choose what Position to place them"
+  let x;
+  if (!g) return "no Position to send it to";
+  if (a[0] === "pile") {
+    const P = (ENC.piles || {})[a[1]] || [];
+    x = P.find(y => y.o.id === a[2]);
+    if (!x) return "that Item is gone";
+    P.splice(P.indexOf(x), 1);
+  } else {
+    const T = tabOf(a[0]),
+      o = T && T.items.find(y => y.id === a[1]);
+    if (!o) return "that Item is gone";
+    if (o.eq) itemEvent(T, o, "unequip");
+    const at = pileDrop(T, o, "Teleported");
+    if (!at) return itemName(o) + " can't be moved";
+    const P = pileOf(at.id);
+    x = P.splice(
+      P.findIndex(y => y.o === o),
+      1
+    )[0];
+  }
+  delete x.elev;
+  delete x.hidden;
+  delete x.sky;
+  if (sky) x.sky = { by: TAB_ID(st) };
+  pileOf(g.id).push(x);
+  return itemName(x.o) + (sky ? " teleported into the sky above " : " teleported to ") + groupLabel(g);
+}
+// "They will receive 20 Physical Direct Damage upon plummeting into the ground at the end of the Following Character's Turn unless
+// caught … All Apparel, with the exception of Armor, will be left unharmed by the fall"
+function tpFall(st, notes) {
+  for (const g in ENC.piles || {})
+    ENC.piles[g]
+      .filter(x => x.sky && (x.sky.by !== TAB_ID(st) || TABS.length < 2))
+      .forEach(x => {
+        delete x.sky;
+        const o = x.o,
+          e = BYKEY[o.key] || {},
+          mx = itemProps(e, o).od;
+        if (e.g === "Apparel" && !/Armor/.test((e.s || "") + (e.n || "")))
+          return notes.push(itemName(o) + " lands unharmed (Apparel)");
+        if (!mx) return notes.push(itemName(o) + " lands");
+        o.od = Math.max(0, (o.od ?? mx) - 20);
+        if (o.od <= 0) o.broken = 1;
+        notes.push(
+          itemName(o) + " plummets into the ground: −20 OD (" + o.od + "/" + mx + ")" + (o.od <= 0 ? ", Destroyed" : "")
+        );
+      });
+}
 REG("Teleportation", {
   order: 5,
+  always: {
+    turnEnd: (st, notes) => tpFall(st, notes)
+  },
   // "Can freely Change Position while Threatened or Surrounded" (positions.js freeMove)
   rules: { freeMove: 1 },
   // "they can only Teleport Another Character a Max of Once per Turn" (cur.tpOther: the turn it was done)
   actGate(st, o, key, spell, ts, T) {
     if (!ts || ts.name !== "Teleportation" || st.cur.tpOther !== st.cur.turn) return;
+    if (st.roll.tpItem) return; // an Item, not a Character
     if ((T || []).some(t => t !== st)) return "Teleportation: Another Character only Once per Turn (nothing spent)";
   },
   reaction: {
@@ -1294,17 +1373,42 @@ REG("Teleportation", {
   // 1 Turn before going into Freefall unless they have the means to remain Airborne" (roll.tpElev)
   rollUI(st, o, rtype, ts, R) {
     if (!ts || ts.name !== "Teleportation") return;
-    return `<div><label>Vertical Distance</label>${sel(
-      "roll.tpElev",
-      [
-        ["", "keep their Elevation"],
-        ["Grounded", "to Grounded"],
-        ["Airborne", "to Airborne"]
-      ],
-      R.tpElev || ""
-    )}</div>`;
+    const L = tpItems(st);
+    const it = L.length
+      ? `<div><label>Teleports</label>${sel("roll.tpItem", [["", "the Character"]].concat(L), R.tpItem || "")}</div>`
+      : "";
+    if (it && L.some(x => x[0] === R.tpItem))
+      return (
+        it +
+        `<div><label>Position</label>${sel("roll.tpPos", [["", "yours"]].concat(ENC.groups.map(g => [g.id, groupLabel(g)])), R.tpPos || "")}</div>` +
+        `<div><label>Vertical Distance</label>${sel(
+          "roll.tpElev",
+          [
+            ["", "to the ground here (or caught)"],
+            ["Airborne", "into the sky (20 Damage when it lands)"]
+          ],
+          R.tpElev === "Airborne" ? "Airborne" : ""
+        )}</div>`
+      );
+    return (
+      it +
+      `<div><label>Vertical Distance</label>${sel(
+        "roll.tpElev",
+        [
+          ["", "keep their Elevation"],
+          ["Grounded", "to Grounded"],
+          ["Airborne", "to Airborne"]
+        ],
+        R.tpElev || ""
+      )}</div>`
+    );
   },
   spell: t => {
+    const ti = ST.roll.tpItem;
+    if (ti && tpItems(ST).some(x => x[0] === ti)) {
+      ST.roll.tpItem = "";
+      return tpItemMove(ST, ti, ST.roll.tpElev === "Airborne");
+    }
     const same = groupOf(t) === groupOf(ST);
     const lv = ST.roll.tpElev,
       ev = lv && elevOf(t) !== lv ? elevForce(t, lv, "Teleportation", { grace: 1 }) : "";
