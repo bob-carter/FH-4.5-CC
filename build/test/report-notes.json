@@ -1426,16 +1426,6 @@
  ],
  "partial": [
   [
-   "Devious Trap",
-   "Made of Weapons, Shields and Pacification Equipment, 1 AP and one Roll for each; its HP, Damage Negation and Actions; one Evasion Roll against every Roll used; acting every Turn until they leave; being Targeted and Destroyed.",
-   "The Launcher (Triggering on an Opponent who becomes Far, sending every Restraint at once)."
-  ],
-  [
-   "Otherworldly Entity",
-   "Summon / dismiss, d200, infinite HP and Mana, True Damage, turn limit, the summoner's penalties.",
-   "Its Traits (TP ÷ 2) are picked by hand on its tab; \"any Spell Tier\" isn't enforced."
-  ],
-  [
    "Consumable Connoisseur",
    "Uses and AP by type and weight; HP / Mana / PP, a Status Effect, and the Lingering stat / roll effects, Elemental, Tainted Trait, Status Effect and Toxin immunity (the last one sets the duration of all); Lasting Characteristics (gain, a Main replacing the Same Category's, Lead / Feather Weight) removed on a Short Rest (Light), a Long Rest (Medium) or never (Heavy); gags block it; fed to a willing ally; force-fed to a Near Opponent with a Violate Roll (Oral Struggle can Challenge it); the Sustained Spell Lingering Effect Cast Immediately (no Mana or AP, for its Lingering Turns).",
    "Lasting: choosing what a Secondary replaces past the Max, prerequisites, Subcategory replacements (Bestial, Multi, Missing Limb), a removed Tentacle Main taking its Secondaries; the Single-Turn Toxin effect; Item Proficiency's AP change."
@@ -1446,29 +1436,14 @@
    "Ivermectin's Parasitization (no Parasitization in the sheet)."
   ],
   [
-   "Special Ammo",
-   "Its EPD counts only while a Ranged Weapon is equipped; one is used up with each ranged weapon Attack; its Era picked on the item, Energy Ammo still Equipped thrown away on a Rest. Its Era must match the Weapon's; Modern 2 AP to Equip (up to 20), Antiquated One at a time. Imbued with a Pure Elemental (carried by the Ranged Attack).",
-   "Its Physical Trait."
-  ],
-  [
    "Earwear",
    "Earplugs negate voice effects and come out on a Grapple; Earmuffs prevent Frigid / Chilled; Headphones keep Sensational Dancer's rhythm.",
    "Headphones' The Art of War boost (Custom Traits aren't built); Earplugs don't negate Custom Acoustikinesis Audible Spells."
   ],
   [
-   "Hat",
-   "Tier modifiers and toggles; Tin Foil: immune to Pathokinesis and Telepathy; Ranger (the higher of the rider's and carrier's Evasion), Sun (Sacratus Rolls at the Head halved), Cap (Rad Wheels' Evasion doubled), Chef (a Consumable ticked as made with Brown Bagger lasts twice as long), Clergy (Vitakinesis Spells free with Incantation); Ceremonial's Conditions tracked (picked on the Hat) and kept until the End of Battle; Ceremonial’s Legs Condition counted (3 Leg hits that deal Damage to an Opponent they aren’t Binding).",
-   "Novelty (an Item Effect from a Held Ordinary Item, its 0 AP use once per Turn, its Weight)."
-  ],
-  [
    "Musical Instrument",
    "Played (1 AP) until the player's next turn: them and every Near / Far character get Sensational Dancer's, Battle Dancer's (+3 AP) and Whirlwind Dance's (every body part) improvements; the Pitch (the player’s combined Equipped Instrument weight): Hypnagogic Tone −10 at 0, Honeyed Words’ AP doubled at 0 ~ 2, Incantation 0 Mana at 4 ~ 8, Hypnotic Suggestion’s Resistance Halved at 2 ~ 4, Attack Order’s Ally bonuses Doubled at 8 ~ 16, Sonic Boom Double Damage at 16+.",
    "The other Pitch improvements (Come Get Some, Custom Acoustikinesis Spells); The Art of War."
-  ],
-  [
-   "Scavenger",
-   "Scavenge rolls each find (its Weight and OD too) and hands it out as an item; a Dubious Consumable is eaten for 1 AP (or force-fed to a Near Opponent with a Violate Roll) and its Full Effect Table Effect applied for its d5 turns (HP, Mana, PP, stats, Rolls, Status Effects); Junk's Category is rolled, with 1 OD, Held, and Viscous, Unnecessarily Big, Horribly Smelly, Cursed and Jagged applied; the Dubious Shield: its d100 Shield Roll, no Damage Negation, its OD worn by Spells and Physical Attacks and broken past it, a Quarter of the Damage to its Limb (Fulgur's in full unless Imbued with Fulgur), dropped at 0 HP on the Limb, Rune / Devious Trap bypass, the Negations. The Elementals (24 ~ 37) given or removed for the Turns.",
-   "The Dubious Consumable's Chastity Barrier Roll (21) and Damage Negation (23)."
   ],
   [
    "Soul Rend",
@@ -1496,14 +1471,9 @@
    "Talismans Equipped to a Limb and combined there; four Spells at once; Heart Protection with Barrier Talismans; a Chastity Talisman worn by a character without Talisman User."
   ],
   [
-   "Suckle",
-   "Milk gathered from a Lactating target (MJ), with whose Milk it is.",
-   "Milk Imbued with the target's Elementals, and using it to enhance Attacks (Creampuff) and Rolls (White Armoury)."
-  ],
-  [
    "Mouthful",
-   "Held Items Equipped to the Mouth (a held slot); Oral Penetration and the listed voice actions blocked while one is there; not with a Mask.",
-   "Ronove: Dictate (no Seal record); a Wearable Item held in the Mouth (its claim not yet re-read after Held Wearables)."
+   "Held Items and Held Wearables Equipped to the Mouth (a held slot); Oral Penetration and the listed voice actions blocked while one is there; not with a Mask.",
+   "Ronove: Dictate (no Seal record)."
   ],
   [
    "Apparition",
@@ -1644,11 +1614,6 @@
    "Disenchant",
    "Disabling Enchanted Items' effects; undoing Fashionista and Item Shift; Enhanced Armory removed at a Rest.",
    "Undoing Berith: All That Glitters (Seal: Berith isn't built)."
-  ],
-  [
-   "Polemokinesis",
-   "Combat Spell Tiers, Single-Target / AOE / Omni at Characters, the Casting Modes.",
-   "AOE Spells Targeting Items (only Main Body items)."
   ]
  ],
  "boosts": [

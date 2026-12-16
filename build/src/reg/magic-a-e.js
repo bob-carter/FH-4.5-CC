@@ -901,25 +901,42 @@ REG("Copycat", {
     use: i => (i.k ? copyTrait(i.k, "Copycat") : false)
   }
 });
+// the Imbued Milk a Creampuff is made of (roll.milkEl)
+const creamEl = () => milkElPick(ST, ST.roll.milkEl, +ST.roll.mjSpend || 0);
 REG("Creampuff", {
+  order: 20,
+  // "Can use Elemental Imbued Milk to enhance Attacks"
+  send(st, o, P) {
+    if (P.sr !== "Creampuff" && P.textSpell !== "Creampuff") return;
+    const m = creamEl();
+    if (!m) return;
+    imbueCarry(P, m.el);
+    P.mjSrc = m.src;
+    P.label += " (" + m.el + " Milk)";
+  },
   special: {
     spell: 1,
     roll: "ATT",
     ui: () =>
-      `<div><label>MJ to spend</label>${num("roll.mjSpend", ST.roll.mjSpend || 0, "s", 'min="0" max="' + trkGet(ST, "mj") + '"')}</div>`,
+      `<div><label>MJ to spend</label>${num("roll.mjSpend", ST.roll.mjSpend || 0, "s", 'min="0" max="' + trkGet(ST, "mj") + '"')}</div>` +
+      (milkElems(ST).length
+        ? `<div><label>Imbued Milk</label>${sel("roll.milkEl", [["", "plain"]].concat(milkElems(ST)), ST.roll.milkEl || "")}</div>`
+        : ""),
     ok: () =>
-      (+ST.roll.mjSpend || 0) > 0 && +ST.roll.mjSpend <= trkGet(ST, "mj")
-        ? ""
-        : "Set the MJ to spend (have " + trkGet(ST, "mj") + ")",
+      ST.roll.milkEl && milkElems(ST).some(x => x[0] === ST.roll.milkEl) && !creamEl()
+        ? "Not that much Imbued Milk"
+        : (+ST.roll.mjSpend || 0) > 0 && +ST.roll.mjSpend <= trkGet(ST, "mj")
+          ? ""
+          : "Set the MJ to spend (have " + trkGet(ST, "mj") + ")",
     dmg: () => +ST.roll.mjSpend || 0,
     note: "MJ spent",
     info: () => ({ mj: +ST.roll.mjSpend || 0 }),
     after: () => {
-      if (!boosted(ST, "Creampuff")) trkAdd(ST, "mj", -(+ST.roll.mjSpend || 0));
+      if (!boosted(ST, "Creampuff")) mjSpend(ST, +ST.roll.mjSpend || 0, (creamEl() || {}).src);
     },
     land: p => {
       const A = tabOf(p.fromId);
-      if (A && boosted(A, "Creampuff")) trkAdd(A, "mj", -(p.mj | 0));
+      if (A && boosted(A, "Creampuff")) mjSpend(A, p.mj | 0, p.mjSrc);
       return "";
     }
   }

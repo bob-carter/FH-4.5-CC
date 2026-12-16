@@ -1263,8 +1263,20 @@ REG("Suckle", {
       );
     const n = lost * (boosted(ST, "Suckle") ? 2 : 1);
     if (n) mjGain(ST, n, TAB_ID(t));
+    // "Using Suckle on a Target in possession of Any Elemental will allow the Character to use Milk Imbued with their Elementals"
+    const el = n ? Object.keys(IMBUE).filter(x => hasName(t, x)) : [];
+    if (el.length) (trk(ST).mjEl = trk(ST).mjEl || {})[TAB_ID(t)] = el;
     const mc = milkContact(ST, t, true);
-    return tabName(t) + "'s Nipple Sensitivity Roll cost " + lost + " Mana: +" + n + " MJ" + mc;
+    return (
+      tabName(t) +
+      "'s Nipple Sensitivity Roll cost " +
+      lost +
+      " Mana: +" +
+      n +
+      " MJ" +
+      (el.length ? " (Imbued with " + el.join(", ") + ")" : "") +
+      mc
+    );
   }
 });
 // Teleportation's Items (roll.tpItem: "pile|Position|id" on the ground, or "Character|id" carried): "instantaneously move Any Character or
@@ -2251,6 +2263,14 @@ REG("White Armoury", {
     hasName(st, "Motionless Casting")
       ? [{ slot: "White Armoury", multi: 1, dropOn: "Head", noWeight: 1, only: o => !!o.milkMade }]
       : [],
+  // "Can use Elemental Imbued Milk to enhance Rolls": a roll made with a Weapon of Imbued Milk carries its Elemental (o.milkEl)
+  send(st, o, P) {
+    const w = P.type === "ATT" && !P.textSpell && st.roll.weapon && st.items.find(x => x.id === st.roll.weapon);
+    if (w && w.milkMade && w.milkEl) {
+      imbueCarry(P, w.milkEl);
+      P.label += " (" + w.milkEl + " Milk)";
+    }
+  },
   // Dropping a White Armoury Item instantly Destroys it
   always: {
     sync(st) {
@@ -2282,7 +2302,10 @@ REG("White Armoury", {
         ),
         "W",
         'class="abil-in" data-in="k" style="width:auto"'
-      ),
+      ) +
+      (milkElems(ST).length
+        ? sel("", [["", "plain Milk"]].concat(milkElems(ST)), "", 'class="abil-in" data-in="el" style="width:auto"')
+        : ""),
     // MJ ÷ 2 = its Damage and OD (OD at least 1); Light, Equipped on creation (Maternal Symbol: MJ = Damage or HP)
     use: i => {
       // "Equipped Shields can block Offensive Rolls for Near, Far & Distant Allies"
@@ -2297,7 +2320,14 @@ REG("White Armoury", {
         note("Needs enough Milk Jugs for OD 1 (MJ ÷ 2).");
         return false;
       }
-      trkAdd(ST, "mj", -n);
+      const me = milkElPick(ST, i.el, n),
+        el = me ? me.el : "",
+        eTxt = el ? ", " + el : "";
+      if (i.el && !me) {
+        note("Not that much Imbued Milk.");
+        return false;
+      }
+      mjSpend(ST, n, me && me.src);
       if (auto("abilityCost")) ST.cur.ap -= neutralAP(ST, 1)[0];
       const sh = i.k === "S",
         w = WEIGHTS.Light;
@@ -2308,9 +2338,10 @@ REG("White Armoury", {
           tierSet: ["Milk", {}, {}, [], [], { w, od: v }]
         });
       else
-        giveItem(ST, "Weapon User", "Milk Weapon (" + n + " MJ: +" + v + " EPD, OD " + v + ")", {
+        giveItem(ST, "Weapon User", "Milk Weapon (" + n + " MJ: +" + v + " EPD, OD " + v + eTxt + ")", {
           od: v,
           milkMade: 1,
+          ...(el ? { milkEl: el } : {}),
           tierSet: ["Milk", { EPD: v }, {}, [], [], { w, od: v }]
         });
       return (

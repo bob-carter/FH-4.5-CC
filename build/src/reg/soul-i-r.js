@@ -820,7 +820,10 @@ REG("Otherworldly Entity", {
       });
       if (by) {
         const o = recOf(by, "Otherworldly Entity");
-        if (o) setCond(o, "Entity summoned", false);
+        if (o) {
+          setCond(o, "Entity summoned", false);
+          o.entTraits = JSON.parse(JSON.stringify(t.traits || [])); // the next one starts with them ("can be freely changed")
+        }
       }
     });
   },
@@ -913,6 +916,9 @@ REG("Otherworldly Entity", {
       e.base.AP = ap;
       e.base.TP = traits;
       e.cur.entity = { by: TAB_ID(ST), turns, phys, spell };
+      e.traits = ((recOf(ST, "Otherworldly Entity") || {}).entTraits || [])
+        .slice(0, traits)
+        .map(o => Object.assign(JSON.parse(JSON.stringify(o)), { id: uid() }));
       e.cur.ap = ap;
       e.cur.inBattle = true;
       e.cur.turn = 1;

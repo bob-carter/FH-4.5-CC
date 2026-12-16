@@ -1,8 +1,14 @@
-Full check: current v0.7.253.0 against HEAD (fb01c41)
-Goldens: 2441 / 2441 match
+Full check: current v0.7.254.0 against HEAD (591a733)
+Goldens: 2440 / 2441 match; 1 differ: setup:otherworldly entity (entity turns: state)
 Interactions: 26 / 26 match
-Tables: 1 differences (486 entries)
-  ABIL True Shapeshifter: differs
-Rules: 2787 / 2787 pass
+Tables: 7 differences (486 entries)
+  ABIL Devious Trap: differs
+  ABIL White Armoury: differs
+  SR Creampuff: differs
+  RX Chastity Barrier: differs
+  RX Mirror: differs
+  TRAIT_BOOSTS : key order differs
+  TRAIT_BOOSTS Special Ammo: added
+Rules: 2799 / 2799 pass
 Files: 71 / 71 pass
-FAILED in 238 s
+FAILED in 241 s

@@ -1830,8 +1830,9 @@ function compute(st) {
   // spell tiers
   C.spell = [];
   const pole = st.chars.find(o => BYKEY[o.key] && BYKEY[o.key].n === "Polemokinesis" && o.on !== false);
-  if (pole) C.spell = ADV.Polemokinesis.spells(pole, SS, g);
-  else if (endowOn(st, "Polemokinesis")) C.spell = ADV.Polemokinesis.spells(pkEndowRec(), SS, g); // Endow: every tier, no bonuses
+  if (pole && !(st.cur && st.cur.entity)) C.spell = ADV.Polemokinesis.spells(pole, SS, g);
+  else if ((st.cur && st.cur.entity) || endowOn(st, "Polemokinesis"))
+    C.spell = ADV.Polemokinesis.spells(pkEndowRec(), SS, g); // Endow: every tier, no bonuses; an Entity: "Any Spell Tier can be Cast"
   // PP multipliers
   C.pp = {};
   const ppAll = g("PP");

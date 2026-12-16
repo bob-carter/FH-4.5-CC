@@ -991,6 +991,10 @@ function doCombatRoll() {
     if (dn) lines.push(dn);
   }
   let total;
+  if (type === "CHA") {
+    add = C.g("CHA").add | 0; // Item Modifications, a Dubious Consumable
+    lines.push(rollBreakdown(C.g("CHA").list));
+  }
   if (sk) {
     const tt = C.g(sk);
     add = tt.add;

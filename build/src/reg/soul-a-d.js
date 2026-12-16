@@ -682,7 +682,8 @@ REG("Chastity Barrier", {
     run: p => {
       const o = recOf(ST, "Chastity Barrier"),
         d = chaDice(),
-        r = rnd(d);
+        md = C.g("CHA").add | 0, // Item Modifications, a Dubious Consumable
+        r = Math.max(1, rnd(d) + md);
       if (!o) return { txt: "" };
       if (ST.id.type === "Enemy" ? r > (p.total | 0) : r >= (p.total | 0)) {
         const A = tabOf(p.fromId);

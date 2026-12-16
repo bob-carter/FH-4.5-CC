@@ -685,7 +685,8 @@ function bpTargets(s) {
         "Targets",
         `<span class="small">Omni: everyone${R.omniSelf ? "" : " except " + esc(tabName(s))} (Main Body)</span>`
       ) +
-      tg("roll.omniSelf", R.omniSelf, "Include yourself")
+      tg("roll.omniSelf", R.omniSelf, "Include yourself") +
+      (aoeItemsCan() ? tg("roll.aoeItems", R.aoeItems, "Target Items (on the Main Body)") : "")
     );
   if (mode === "near")
     return (
@@ -707,7 +708,8 @@ function bpTargets(s) {
             )
           )
           .join("")
-      )
+      ) +
+      (aoeItemsCan() ? tg("roll.aoeItems", R.aoeItems, "Target Items (on the Main Body)") : "")
     );
   bpTargetDefault(s);
   const selfOK = isSpellRoll() || (peUsing() && R.type !== "LEW");

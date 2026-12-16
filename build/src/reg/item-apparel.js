@@ -299,8 +299,51 @@ function cerMet(st, o) {
 }
 // Rad Wheels' Evasion bonus (Roller Skates a pair, Kick Scooter, the Skateboard while Riding)
 const WHEEL_EVA = { "Roller Skates": 4, "Kick Scooter": 8, "Skateboard": 6 };
+// Novelty: "Can be given Any One Item Effect from Any Held Ordinary Item" (o.nov: its key). The Effect is an Item record of its own
+// (novHat: the Hat's id) in a slot only the Hat has: no limb, not a Target, gone when the Hat comes off; what breaks it breaks the Hat.
+// "Effects that Cost AP … can be done for 0 AP Once per Turn" (novTurn: the turn it was)
+const NOV_SLOT = "Novelty Hat";
+const novItems = () =>
+  E.filter(e => e.b === "Item" && e.s === "Ordinary" && itemProps(e, {}).held).map(e => [e.key, e.n]);
+const novHats = st =>
+  (st.items || []).filter(
+    o => BYKEY[o.key] && BYKEY[o.key].n === "Hat" && itemActive(o) && tierName(o) === "Novelty" && o.nov
+  );
+const novFree = (st, o) => !!o && !!o.novHat && !(st.cur.inBattle && o.novTurn === st.cur.turn);
+// "For Items that come in Multiple Weight Tiers"
+const novVaries = o => /Weight: Varies/.test((BYKEY[o.key] || {}).meta || "");
+function novSync(st) {
+  const H = novHats(st);
+  if (!H.length && !(st.items || []).some(o => o.novHat)) return;
+  st.items = st.items.filter(o => {
+    if (!o.novHat) return true;
+    const h = H.find(x => x.id === o.novHat && x.nov === o.key);
+    if (h && (o.broken || o.od === 0)) {
+      Object.assign(h, { od: 0, broken: 1, eq: false });
+      return false;
+    }
+    return !!h;
+  });
+  novHats(st).forEach(h => {
+    let p = st.items.find(o => o.novHat === h.id);
+    if (!p) {
+      p = { id: uid(), key: h.nov, novHat: h.id, label: "Novelty Hat: " + BYKEY[h.nov].n };
+      st.items.push(Object.assign(p, { tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true, qty: 1 }));
+    }
+    p.eq = true;
+    p.slot = NOV_SLOT;
+    delete p.dropped;
+  });
+}
 REG("Hat", {
   order: 5,
+  heldSlots: st => (novHats(st).length ? [{ slot: NOV_SLOT, multi: 1, noWeight: 1, only: o => !!o.novHat }] : []),
+  extraWeight(st, o, w) {
+    const p = tierName(o) === "Novelty" && st.items.find(x => x.novHat === o.id);
+    return p && novVaries(p)
+      ? w + (itemProps(BYKEY[p.key], p).w || 0) - (itemProps(BYKEY[o.key], o).w || 0) * (o.qty || 1)
+      : w;
+  },
   immuneTest: tierImmune({ "Tin Foil": [/Pathokinesis/, ["Telepathy"]] }),
   orders: { "always.defendResult": 30 },
   itemUI: (st, o, i) =>
@@ -311,7 +354,9 @@ REG("Hat", {
           String(o.cer | 0),
           'style="width:auto"'
         )}</label>` + (o.cerOn ? '<span class="muted">met: +10 until the End of Battle</span>' : "")
-      : "",
+      : tierName(o) === "Novelty"
+        ? `<label class="inline">Item Effect ${sel(`items.${i}.nov`, [["", "— none —"]].concat(novItems()), o.nov || "", 'style="width:auto"')}</label>`
+        : "",
   // Ceremonial: the Condition comes into Effect during Battle and lasts until its End
   sync(st, o) {
     if (tierName(o) !== "Ceremonial" || !st.cur.inBattle || o.cerOn || !cerMet(st, o)) return;
@@ -355,6 +400,7 @@ REG("Hat", {
     P.label += " (½ Sun Hat)";
   },
   always: {
+    sync: novSync,
     // Ranger: riding an Ally with Carry!, an Evasion Roll against an Offensive Roll at the rider or the carrier: the higher of the two
     // characters' Evasion Rolls is chosen
     defendResult(st, win, p, k) {

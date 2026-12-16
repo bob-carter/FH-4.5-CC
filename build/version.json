@@ -1,7 +1,21 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.253.0",
+  "version": "0.7.254.0",
   "changelog": [
+    {
+      "v": "0.7.254.0",
+      "date": "2026-12-16",
+      "notes": [
+        "Devious Trap: a Launcher can be added (1 AP, a Grapple Roll). It fires every Restraint in the Trap at an Opponent who becomes Far from it, flying ones too, then stays Deactivated until given more Restraints.",
+        "Otherworldly Entity: can Cast every Combat Spell Tier, and starts with the Traits the last one had.",
+        "Special Ammo: can be given a Physical Trait (Full Force, Up Close & Personal, Armor Piercing Blow, No Need for Spells, Quick Strike, Whirlwind Dance) instead of an Elemental.",
+        "Special Ammo and the Spiritual Object: their Elemental now uses the Attack's Damage as its Potency (it was 0).",
+        "Hat: Novelty takes the Item Effect of a Held Ordinary Item, with its Weight and one use for 0 AP each Turn.",
+        "Dubious Consumable: Chastity Barrier Roll and Damage Negation are applied.",
+        "Suckle: Milk from a Target with an Elemental is Imbued with it; Creampuff and White Armoury can use it.",
+        "Polemokinesis: AOE and Omni Combat Spells can Target the Items Equipped to the Main Body."
+      ]
+    },
     {
       "v": "0.7.253.0",
       "date": "2026-12-16",

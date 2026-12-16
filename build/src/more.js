@@ -552,6 +552,7 @@ function itemDrop(st, o, why) {
   return g ? " in " + groupLabel(g) : "";
 }
 function heldDropOne(st, o, why) {
+  if (o.novHat) return itemName(o) + " stays on (it is the Hat's)";
   if (st.id.type === "Enemy" && st.enemy && st.enemy.horde)
     return itemName(o) + " stays Equipped (an Enemy Horde only unequips its own items)";
   return itemName(o) + " dropped (" + why + ")" + itemDrop(st, o, why);

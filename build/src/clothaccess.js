@@ -268,6 +268,7 @@ const ITEM_AIM_PEN = -20;
 // item.noAim (a value or a function (st, o)): it can't be aimed at (Cufflink; Eyewear under an Enclosed Helmet; loaded Special Ammo)
 const itemNoAim = (st, o) => {
   const n = itemRec(BYKEY[o.key]).noAim;
+  if (o.novHat) return true; // a Novelty Hat's Item Effect isn't an Item of its own
   if (sizeNoAim(st, o)) return true; // Size Matters: an unsuitable Shrunken item can't be targeted
   if (typeof tapeGuards === "function" && tapeGuards(st, o)) return true; // Adhesive Surgical Tape over a Dressing
   // an Insertable in a Covered Orifice can't be Targeted
@@ -443,6 +444,17 @@ function itemAimControls(t) {
     R.vsItem
   )}</div>${x && x.dropped ? '<div class="tiny muted" style="flex-basis:100%">Dropped: hit without a roll.</div>' : ""}`;
 }
+// Polemokinesis: an AOE or Omni Combat Spell can Target Items instead of Characters; "only those Equipped to the Main Body can be Targeted"
+const aoeItemsCan = () => (ST.roll.type || "").startsWith("SPELL:") && ["group", "omni"].includes(rollMode());
+const aoeItemsOn = () => !!ST.roll.aoeItems && aoeItemsCan();
+function mainItems(t) {
+  return itemAimList(t)
+    .filter(x => {
+      const o = !x.dropped && (t.items || []).find(y => y.id === x.id);
+      return !!o && !!o.eq && (BYKEY[o.key].s === "Accessories: Main Body" || slotParts(o.slot).includes("Main Body"));
+    })
+    .map(x => ({ id: x.id, name: x.label.replace(/ \(.*$/, ""), dropped: false }));
+}
 function itemAimPenalty() {
   const R = ST.roll,
     T = rollTargets();
@@ -468,6 +480,11 @@ const itemAimDef = P => {
 };
 // the defender accepts a roll aimed at one of their items
 function itemAccept(p) {
+  if (p.itemsMore && p.itemsMore.length)
+    return [p.item]
+      .concat(p.itemsMore)
+      .map(x => itemAccept(Object.assign({}, p, { item: x, itemsMore: null })))
+      .join(" · ");
   const k = p.item,
     A = tabOf(p.fromId);
   {

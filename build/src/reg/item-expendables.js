@@ -2223,8 +2223,34 @@ const AMMO_EL = [
   "Nympha: Pure",
   "Sacratus"
 ];
+// "Each individual piece of Ammo can be given a Physical Trait or Imbued with a Pure Elemental" (o.ammoTr / o.ammoEl): the Attack
+// made with the Ranged Weapon it is loaded in has that Trait (granted like a Characteristic's Traits, boosts.js)
+const AMMO_TR = [
+  "Full Force",
+  "Up Close & Personal",
+  "Armor Piercing Blow",
+  "No Need for Spells",
+  "Quick Strike",
+  "Whirlwind Dance"
+];
+function ammoTraits(st) {
+  if (!st.roll || st.roll.type !== "ATT" || !st.roll.weapon) return [];
+  const w = rangedWeapons(st).find(x => x.id === st.roll.weapon);
+  if (!w) return [];
+  return (st.items || [])
+    .filter(
+      o =>
+        itemIs(o, "loaded") &&
+        itemActive(o) &&
+        AMMO_TR.includes(o.ammoTr) &&
+        (!o.load || o.load === w.id) &&
+        ammoFits(o, w)
+    )
+    .map(o => o.ammoTr);
+}
 REG("Special Ammo", {
   order: 5,
+  boosts: { on: st => ammoTraits(st).length > 0, traits: {}, grant: ammoTraits },
   // loaded into a Ranged Weapon (equipped), it can't be aimed at
   // eqAP: Antiquated "1 AP to Equip Ammo", Modern "2 AP to Equip up to 20 Ammo", Energy "1 AP to Equip up to Any Amount"
   item: { noAim: (st, o) => !!o.eq, loaded: 1, eqAP: o => (o.era === "Modern" ? 2 : 1) }, // loaded: Equipped to a Ranged Weapon, not held (more.js isAmmo)
@@ -2272,7 +2298,10 @@ REG("Special Ammo", {
     (ipState(st).pro.has("Special Ammo")
       ? `<label class="inline">Per Attack ${num(`items.${i}.volley`, o.volley || 1, "s", 'min="1"')}</label>`
       : "") +
-    `<label class="inline">Imbued ${sel(`items.${i}.ammoEl`, [["", "none"]].concat(AMMO_EL.map(n => [n, n])), o.ammoEl || "", 'style="width:auto"')}</label>`,
+    `<label class="inline">Imbued ${sel(`items.${i}.ammoEl`, [["", "none"]].concat(AMMO_EL.map(n => [n, n])), o.ammoEl || "", 'style="width:auto"')}</label>` +
+    (o.ammoEl
+      ? ""
+      : `<label class="inline">Trait ${sel(`items.${i}.ammoTr`, [["", "none"]].concat(AMMO_TR.map(n => [n, n])), o.ammoTr || "", 'style="width:auto"')}</label>`),
   // "Each individual piece of Ammo can be … Imbued with a Pure Elemental": a Ranged Attack firing it carries that Elemental
   send(st, o, P) {
     if (!o.ammoEl || !AMMO_EL.includes(o.ammoEl) || P.type !== "ATT" || !st.roll.weapon) return;
@@ -2284,7 +2313,7 @@ REG("Special Ammo", {
       !ammoFits(o, w)
     )
       return;
-    if (!(P.imbue || []).includes(o.ammoEl)) P.imbue = (P.imbue || []).concat(o.ammoEl);
+    imbueCarry(P, o.ammoEl);
     P.label += " (" + o.ammoEl + " Ammo)";
   },
   // Energy: Any Ammo still Equipped in the Weapon will become useless and need to be thrown away any time they have a Rest
@@ -2294,7 +2323,14 @@ REG("Special Ammo", {
     if (i >= 0) st.items.splice(i, 1);
     return "Special Ammo (Energy) still Equipped is useless after the Rest: thrown away";
   },
+  sync(st, o) {
+    if (o.ammoEl && o.ammoTr) delete o.ammoTr; // one or the other
+  },
+  afterRoll(st, o) {
+    if (o.lastShot) st.items = st.items.filter(x => x !== o);
+  },
   preRoll(st, o) {
+    if (o.ammoTr) C = compute(st);
     const n = Math.min(o.volley | 0, o.qty || 1);
     st.temps = st.temps.filter(t => t.name !== "Special Ammo volley");
     if (n > 1 && ipState(st).pro.has("Special Ammo") && (st.roll.type || "") === "ATT" && rangedHeld(st)) {
@@ -2319,7 +2355,7 @@ REG("Special Ammo", {
     for (let k = 0; k < vol; k++) {
       if ((o.qty || 1) > 1) o.qty--;
       else {
-        st.items.splice(st.items.indexOf(o), 1);
+        o.lastShot = 1; // the last one: gone once the roll is out (afterRoll), which still carries its Trait or Elemental
         break;
       }
     }

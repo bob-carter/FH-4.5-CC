@@ -51,6 +51,26 @@ function mjBy(st) {
   }
   return B;
 }
+// the Elementals in the Milk held (trk mjEl: source id → its Elementals, from Suckle): [value "source|Elemental", label]
+function milkElems(st) {
+  const B = mjBy(st),
+    L = trk(st).mjEl || {};
+  return Object.keys(L)
+    .filter(s => (B[s] | 0) > 0)
+    .flatMap(s =>
+      L[s].map(n => [
+        s + "|" + n,
+        n + " (" + (tabOf(s) ? tabName(tabOf(s)) + "'s" : "Imbued") + " Milk, " + B[s] + " MJ)"
+      ])
+    );
+}
+// the Imbued Milk picked (v), if n MJ of it are held: {src, el}
+function milkElPick(st, v, n) {
+  if (!v || !milkElems(st).some(x => x[0] === v)) return null;
+  const i = v.indexOf("|"),
+    src = v.slice(0, i);
+  return (mjBy(st)[src] | 0) >= n ? { src, el: v.slice(i + 1) } : null;
+}
 function mjSpend(st, n, src) {
   const B = mjBy(st);
   trkAdd(st, "mj", -n);
@@ -312,6 +332,10 @@ function trapCheck(st, fromG, toG) {
   (ENC.traps = ENC.traps || []).slice().forEach(tr => {
     const O = tabOf(tr.owner);
     if (!O || O === st || (isAlly(O, st) && !tr.allies)) return;
+    if (tr.devious && tr.launch) {
+      const s = dtLaunch(st, tr, fromG, toG); // the Launcher: it reaches whoever becomes Far, whatever their Elevation
+      if (s) return void out.push(s);
+    }
     if (tr.group !== fromG && tr.group !== toG) return;
     if (tr.gooey) return; // the Gooey Trap stalls them at the Beginning of Every Turn (Sticky Goop's turnStart)
     // Floating, Airborne and Subsurface characters are Immune to the traps (Elevation Levels)

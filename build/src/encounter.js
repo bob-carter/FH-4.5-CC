@@ -572,6 +572,8 @@ function vsControls() {
   if (isHordeT(ST)) h += hordeControls(mode);
   if ((R.type === "ATT" || srWhirl()) && regRule(ST, "whirlwind"))
     h += `<div class="shrink"><label>&nbsp;</label>${chk("roll.whirl", R.whirl, "Whirlwind Dance (AOE, 2 AP)")}</div>`;
+  if (aoeItemsCan())
+    h += `<div class="shrink"><label>&nbsp;</label>${chk("roll.aoeItems", R.aoeItems, "Target Items (on the Main Body)")}</div>`;
   const T = rollTargets();
   if (mode !== "single" && T.length > 1) h += `<div class="shrink"><label>Rolls</label>${nRollsSel(R)}</div>`;
   const t = mode === "single" ? T[0] : null;
@@ -1361,7 +1363,7 @@ function buildPayload(info, type, t, multi, tC) {
     ),
     multi,
     cloth: multi ? null : clothPayload(t),
-    item: multi ? null : itemPayload(t),
+    item: multi ? (aoeItemsOn() && mainItems(t)[0]) || null : itemPayload(t),
     zone: R.vsZone || "P",
     bstr: (REG_N ? regReduce("bindBase", t, 50, ST) : 50) + ((C.stats.BPD | 0) - (tC.stats.BPD | 0)), // Bound Roll Strength (bindBase: Super Gelatinous)
     fromEnemy: ST.id.type === "Enemy",
@@ -1372,6 +1374,10 @@ function buildPayload(info, type, t, multi, tC) {
     undodge: !!(info.counter || info.unavoid),
     parry: !!info.parry
   };
+  if (multi && P.item && mainItems(t).length > 1) {
+    P.itemsMore = mainItems(t).slice(1);
+    P.item.name += " and " + P.itemsMore.map(x => x.name).join(", ");
+  }
   if (type === "CUR" && info.relent > 0) P.relent = info.relent; // Relentless: the Bonus is kept, but not in the Curse's Strength (bc.js curseLanded)
   if (info.disoHi != null) P.disoHi = info.disoHi; // Disoriented attacker: the higher roll's total
   itemAimDef(P);
@@ -1645,6 +1651,10 @@ function sendIncoming(info) {
         immune.push(tabName(t) + " (" + hf + ")");
         return;
       }
+    }
+    if (multi && aoeItemsOn() && !mainItems(t).length) {
+      immune.push(tabName(t) + " (no Item on the Main Body)");
+      return;
     }
     const k = sentK++,
       P = buildPayload(infoFor(k), type, t, multi, tC);

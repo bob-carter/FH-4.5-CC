@@ -534,6 +534,7 @@ const regSig = st =>
     )
     .join("|") +
   (st.bc && earthBound(st) ? "|eb" : "") +
+  (typeof ammoTraits === "function" ? ammoTraits(st).map(n => "|am" + n) : []).join("") + // the Trait of the Ammo this roll fires
   (st.temps || [])
     .filter(t => t.flags && (t.flags.lead || t.flags.feather))
     .map(t => "|gs" + t.name)

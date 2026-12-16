@@ -44340,5 +44340,97 @@
    "b": "Body",
    "q": "but morphing it into a Weapon or Shield."
   }
+ ],
+ "v254.launcher": [
+  {
+   "b": "Physical",
+   "q": "Allows Trap to Trigger against Any Opponent who changes their Position and becomes Far from it."
+  },
+  {
+   "b": "Physical",
+   "q": "Trap will Deactivate and will not Trigger again unless given more Restraint Pacification Equipment."
+  }
+ ],
+ "v254.launcherAir": [
+  {
+   "b": "Physical",
+   "q": "Can be used to Target Characters with Wondrous Wings or under the Effects of Levitation / Flight / Vacuum Jump."
+  }
+ ],
+ "v254.entity": [
+  {
+   "b": "Soul",
+   "q": "Any Spell Tier can be Cast."
+  },
+  {
+   "b": "Soul",
+   "q": "Traits can be freely changed each time an Entity is Summoned."
+  }
+ ],
+ "v254.ammoTrait": [
+  {
+   "b": "Items",
+   "q": "Each individual piece of Ammo can be given a Physical Trait or Imbued with a Pure Elemental."
+  }
+ ],
+ "v254.ammoOne": [
+  {
+   "b": "Items",
+   "q": "Each individual piece of Ammo can be given a Physical Trait or Imbued with a Pure Elemental."
+  }
+ ],
+ "v254.novelty": [
+  {
+   "b": "Items",
+   "q": "Can be given Any One Item Effect from Any Held Ordinary Item. Effects that Cost AP or require a Roll to use can be done for 0 AP Once per Turn."
+  }
+ ],
+ "v254.noveltyWeight": [
+  {
+   "b": "Items",
+   "q": "For Items that come in Multiple Weight Tiers, the Weight of the Novelty Hat will change to the Weight tied to the Item Effect."
+  }
+ ],
+ "v254.dubious": [
+  {
+   "b": "Physical",
+   "q": "21 | Chastity Barrier"
+  },
+  {
+   "b": "Physical",
+   "q": "23 | Damage Negation"
+  }
+ ],
+ "v254.suckle": [
+  {
+   "b": "Magic",
+   "q": "Using Suckle on a Target in possession of Any Elemental will allow the Character to use Milk Imbued with their Elementals."
+  },
+  {
+   "b": "Magic",
+   "q": "Can use Elemental Imbued Milk to enhance Attacks."
+  }
+ ],
+ "v254.milkWeapon": [
+  {
+   "b": "Magic",
+   "q": "Can use Elemental Imbued Milk to enhance Rolls."
+  }
+ ],
+ "v254.aoeItems": [
+  {
+   "b": "Soul",
+   "q": "An Area-of-Effect (AOE) Combat Spell can Target All Characters or Items within a Group with either a Single Roll or a Roll for Each Target."
+  },
+  {
+   "b": "Soul",
+   "q": "For Items, only those Equipped to the Main Body can be Targeted."
+  }
+ ],
+ "v254.mouthWear": [
+  {
+   "b": "Physical",
+   "q": "If willing, Wearable Items can be Held."
+  }
  ]
 }

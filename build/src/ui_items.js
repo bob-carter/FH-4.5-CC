@@ -419,7 +419,10 @@ function itemsDashHTML() {
   return `<div class="card itemsdash" data-j="items"><h4>Items <span class="r tiny ${over ? "warnline" : "muted"}">weight ${C.weight} / ${C.stats.WC}${over ? " · over capacity" : ""}</span></h4>${hostGemRow()}${rows.join("")}${pileHere()}</div>`;
 }
 // Item records (Item registry plan): an Active Item's Use button and its own controls, from its record
-const itemUseCost = (U, o) => (typeof U.cost === "function" ? U.cost(o) : U.cost) || {};
+const itemUseCost = (U, o) => {
+  const c = (typeof U.cost === "function" ? U.cost(o) : U.cost) || {};
+  return c.AP && novFree(ST, o) ? Object.assign({}, c, { AP: 0 }) : c;
+};
 // Combo Craft, Method of Use: the Use of its Base Item, or its Craft Item's when only that one is Active
 const craftRec = o => {
   const c = o && o.combo && o.combo.craft,
@@ -553,6 +556,7 @@ function useItem(i) {
       ? craftRun(o)
       : regSafe(R, "use", () => (U.run ? U.run(ST, o, i) : "used"));
   if (res === false) return;
+  if (o.novHat) o.novTurn = ST.cur.turn;
   // Active / Active: the Base Item's AP and Rolls, "This will trigger Both Effects from the Base and Craft Item at Once"
   if (o.combo && !R._craft && craftRec(o)) {
     const t = craftRun(o);

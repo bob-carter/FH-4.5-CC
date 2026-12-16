@@ -1,1 +1,1 @@
-{"total":2441,"match":2441,"bad":[],"fresh":[],"gone":[]}
+{"total":2441,"match":2440,"bad":[{"id":"setup:otherworldly entity","step":"entity turns","i":3,"what":["state"],"err":"","was":""}],"fresh":[],"gone":[]}

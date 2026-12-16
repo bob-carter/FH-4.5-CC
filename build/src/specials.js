@@ -231,6 +231,14 @@ function imbuePay(due) {
     (ST.cur.inBattle ? " for the rest of the battle" : "")
   );
 }
+// an Elemental carried by what the roll is made with (Ammo, Imbued Milk) and not by the Character's own imbue: no AP
+function imbueCarry(P, n) {
+  if (!IMBUE[n] || (P.imbue || []).includes(n)) return;
+  P.imbue = (P.imbue || []).concat(n);
+  if (IMBUE[n].send) Object.assign(P, IMBUE[n].send);
+  if (n === "Glacialis: Pure" && !P.iceRoll) P.iceRoll = ST.roll.iceRoll || "EVA";
+  if (P.dmgPot == null) P.dmgPot = P.dmgPotBase = P.dmg | 0;
+}
 // the roll currently set up in Actions and Reactions (for End Turn)
 function imbueRollKey() {
   const R = ST.roll,

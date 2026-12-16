@@ -732,10 +732,13 @@ REG("Mirror", {
     label: "Mirror (reflect, 1 AP)",
     run: p => {
       const o = itemsNamed(ST, "Mirror")[0];
-      const ap = spendDTF();
+      const nov = novFree(ST, o),
+        ap = nov ? "0 AP (Novelty Hat)" : spendDTF();
+      if (nov) o.novTurn = ST.cur.turn;
       const tier = p.tier || "Minor";
       if (MIRROR_TIERS.indexOf(tier) > MIRROR_TIERS.indexOf(mirrorMax(o))) {
-        ST.items.splice(ST.items.indexOf(o), 1);
+        if (o.novHat) o.od = 0;
+        else ST.items.splice(ST.items.indexOf(o), 1);
         return { txt: ap + " · the Mirror shatters (" + tier + " is too strong)" };
       }
       const A = tabOf(p.fromId);
