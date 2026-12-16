@@ -1208,6 +1208,10 @@ REG(ROCKET_N, {
 // Umbrella (Feather Weight): stays Airborne after Flight / Vacuum Jump! end (Teleportation, Toss!, Jump! too when they fall the same way)
 // for up to 3 (Toss! / Jump!: 2) turns, then falls
 const UMB_MAX = { Flight: 3, Teleportation: 3, "Toss!": 2, "Jump!": 2, "Vacuum Jump!": 3 };
+// "Vacuum Jump! | 0 AP to remain Airborne" for a Feather Weight Character with one Equipped (effects.js fxTurnStart)
+const umbUp = st =>
+  hasName(st, "Feather Weight") &&
+  st.items.some(o => o.eq && !o.dropped && BYKEY[o.key] && BYKEY[o.key].n === "Umbrella");
 REG("Umbrella", {
   order: 5,
   staysAirborne(st, o, src) {

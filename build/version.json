@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.247.0",
+  "version": "0.7.248.0",
   "changelog": [
+    {
+      "v": "0.7.248.0",
+      "date": "2026-12-16",
+      "notes": [
+        "Carry!: a Rider uses the Evasion of the one they ride, anyone can get on or off for 1 AP, Opponents can be forced to ride (Sinful or higher) with their Evasion Disabled, and Dangerous Claws: Feet adds one to the limit.",
+        "Border Crossing: Offensive Rolls through Portals (two d100 as the Strength and the Mana) reach Far and Distant Targets; Penetration and Binds kept up that way cost the same Mana each Turn; the Portals stay open for others this Turn and can be closed.",
+        "Umbrella: Jump!, Toss! and Teleportation keep a Feather Weight Character Airborne for 2 or 3 Turns, and Vacuum Jump! costs 0 AP to keep up."
+      ]
+    },
     {
       "v": "0.7.247.0",
       "date": "2026-12-15",
@@ -10,7 +19,8 @@
         "False Shapeshifter: alterations are undone at the End of Battle (what was Removed comes back), can be changed back, or kept.",
         "Baleful Transformation: the Caster changes the Transformed Character's Body Characteristics; they come back when it ends.",
         "Exchange: switch with a Dropped Item; Unresolved rolls follow the Switch.",
-        "Baleful Transformation, Time Shift and Phantom Pain roll their Special 100 Sided Dice.", "White Armoury: Weapons at any range, Shields for Allies at any range, Motionless Casting."
+        "Baleful Transformation, Time Shift and Phantom Pain roll their Special 100 Sided Dice.",
+        "White Armoury: Weapons at any range, Shields for Allies at any range, Motionless Casting."
       ]
     },
     {

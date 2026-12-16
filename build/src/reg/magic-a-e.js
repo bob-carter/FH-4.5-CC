@@ -485,33 +485,200 @@ REG("Boom Expert", {
   boostRules: { aoeHalf: 1 },
   rules: { boomExpert: 1 }
 });
+// the Portals open now (cur.bcPortal {turn, a, b: Positions, lv: the Exit's Elevation}), by whoever opened them
+const bcOpen = () =>
+  TABS.filter(t => t.cur && t.cur.bcPortal && t.cur.bcPortal.turn === t.cur.turn).map(t => [t, t.cur.bcPortal]);
+// the ends x stands at: [[the opener, the other end's Position, its Elevation or ""]]
+const bcEnds = x => {
+  const g = (groupOf(x) || {}).id;
+  return bcOpen().flatMap(([t, p]) => (p.a === g ? [[t, p.b, p.lv]] : p.b === g ? [[t, p.a, ""]] : []));
+};
+const bcMoveWhy = st => {
+  const nm = noMoveFx(st),
+    held = moveHeld(st);
+  return nm ? "Can't Change Position (" + nm.name + ")" : held.length ? "Can't Change Position: " + held[0] : "";
+};
+function bcStep(x, to, lv) {
+  BC_VOLUNTARY++;
+  try {
+    placeIn(x, to);
+  } finally {
+    BC_VOLUNTARY--;
+  }
+  return lv && lv !== elevOf(x) ? elevForce(x, lv, "Border Crossing") : "";
+}
+// "Characters can be forcibly pulled or pushed through Portals with the following"
+const BC_PUSH = ["Push & Pull", "Fling", "Shove!", "Toss!", "Slam!", "Drag!", "Lift", "Sticky Goop"];
+const BC_PUSH_ITEM = /T\.I\.E\.D\.U\.P|^Rope$|Leather Bullwhip/;
+const bcPusher = st =>
+  BC_PUSH.some(n => hasName(st, n)) ||
+  st.items.some(o => o.eq && !o.dropped && BYKEY[o.key] && BC_PUSH_ITEM.test(BYKEY[o.key].n));
+// Offensive Rolls through Portals: "Two Rolls with a 100 Sided Dice … The Strength of the Offensive Roll is Determined by the combined
+// Number of the Two Rolls", for as much Mana (with less Mana left, the Strength is what they can pay)
+const BC_KEYS = ["ATT", "GRA", "LEW", "VIO"];
+const bcRolling = st =>
+  !!st.roll.bcross &&
+  BC_KEYS.includes(st.roll.type) &&
+  hasName(st, "Border Crossing") &&
+  hasName(st, "Portal Creation");
+function bcRoll(st) {
+  if (!bcRolling(st)) return null;
+  const a = rnd(100),
+    b = rnd(100),
+    have = manaHave(st),
+    v = auto("spellMana") ? Math.min(a + b, have) : a + b;
+  if (auto("spellMana")) manaSpend(st, v);
+  st.roll._bcN = v;
+  return {
+    v,
+    txt:
+      "Portals d100 + d100 = " +
+      a +
+      " + " +
+      b +
+      (v < a + b ? ", held to the " + v + " Mana left" : "") +
+      " (−" +
+      v +
+      " Mana)"
+  };
+}
+// a hold kept up through Portals (cur.bcHold [{t, k: "pen" | "bind", at, cost}]): "spend Mana Equivalent to the Original Two Portal
+// Rolls Once per Turn"
+const bcHeld = h => {
+  const t = tabOf(h.t);
+  return !!t && (h.k === "pen" ? (t.pen[h.at] | 0) > 0 : !!t.bound[h.at]);
+};
 REG("Border Crossing", {
+  order: 20,
+  orders: { "always.turnStart": 20.31 },
+  rollUI(st, o, rtype, ts, R) {
+    if (BC_KEYS.includes(rtype) && !ts && hasName(st, "Portal Creation"))
+      return `<div class="shrink"><label>&nbsp;</label>${chk("roll.bcross", R.bcross, "Through Portals (two d100 as the Strength and the Mana)")}</div>`;
+  },
+  // Far and Distant Targets: with the Portals, or through ones they keep up on them
+  rangeOK(st, o, key) {
+    if (bcRolling(st)) return true;
+    const T = rollTargets();
+    return (
+      BC_KEYS.includes(key) &&
+      T.length > 0 &&
+      T.every(t => rangeBetween(st, t) === "Near" || (st.cur.bcHold || []).some(h => h.t === TAB_ID(t) && bcHeld(h)))
+    );
+  },
+  block(st) {
+    if (bcRolling(st) && auto("spellMana") && manaHave(st) < 2)
+      return ["Border Crossing", "Not enough Mana for the Portals"];
+  },
+  preRoll(st) {
+    delete st.roll._bcN;
+  },
+  send(st, o, P) {
+    if (st.roll._bcN) P.bcN = st.roll._bcN;
+  },
+  landed(A, o, T, p) {
+    if (!T || !p.bcN || rangeBetween(A, T) === "Near") return;
+    const h = p.type === "VIO" && holeFor(p.zone),
+      x =
+        h && (T.pen[h] | 0) > 0
+          ? { t: TAB_ID(T), k: "pen", at: h, cost: p.bcN }
+          : p.type === "GRA" && T.bound[p.part]
+            ? { t: TAB_ID(T), k: "bind", at: p.part, cost: p.bcN }
+            : null;
+    if (!x) return;
+    A.cur.bcHold = (A.cur.bcHold || []).filter(y => !(y.t === x.t && y.at === x.at)).concat([x]);
+    return "Portals kept open for it: " + x.cost + " Mana each Turn";
+  },
+  always: {
+    turnStart(st, notes) {
+      delete st.cur.bcPortal; // "The Portals will only remain open for the duration of their Turn"
+      const L = (st.cur.bcHold || []).filter(h => bcHeld(h) && rangeBetween(st, tabOf(h.t)) !== "Near");
+      const keep = [];
+      L.forEach(h => {
+        const t = tabOf(h.t);
+        if (manaHave(st) >= h.cost) {
+          if (auto("spellMana")) manaSpend(st, h.cost);
+          keep.push(h);
+          notes.push("Portals on " + tabName(t) + " kept open (−" + h.cost + " Mana)");
+          return;
+        }
+        if (h.k === "pen") endPen(t, h.at, "the Portals closed");
+        else freeLimb(t, h.at);
+        notes.push("Portals on " + tabName(t) + " closed (needs " + h.cost + " Mana): " + h.at + " let go");
+      });
+      if (keep.length) st.cur.bcHold = keep;
+      else delete st.cur.bcHold;
+    }
+  },
   ability: {
-    once: "turn",
-    // Character must be able to Change Positions to use Portals (Threatened or Surrounded doesn't stop them)
-    ok: () => {
-      if (!hasName(ST, "Portal Creation")) return "Needs Portal Creation";
-      const nm = noMoveFx(ST),
-        held = moveHeld(ST);
-      return nm ? "Can't Change Position (" + nm.name + ")" : held.length ? "Can't Change Position: " + held[0] : "";
+    // "can allow for Multiple Characters to step through them": whoever is at one of the Portals
+    open: () => bcEnds(ST).length > 0,
+    ok: () =>
+      bcOpts().length
+        ? ""
+        : !hasName(ST, "Portal Creation")
+          ? "Needs Portal Creation"
+          : bcMoveWhy(ST) || "Already opened this Turn",
+    ui: () => {
+      const L = bcOpts(),
+        pos = ENC.groups.map(g => [g.id, groupLabel(g) + (g === groupOf(ST) ? " (here)" : "")]);
+      return (
+        sel("", L, "", 'class="abil-in" data-in="m" style="width:auto"') +
+        (L.some(x => x[0] === "open")
+          ? sel(
+              "",
+              pos,
+              (groupOf(ST) || {}).id,
+              'class="abil-in" data-in="from" style="width:auto" title="The Entrance"'
+            ) +
+            sel(
+              "",
+              pos
+                .filter(x => x[0] !== (groupOf(ST) || {}).id)
+                .concat([["new", "A new position"]], [pos.find(x => x[0] === (groupOf(ST) || {}).id)].filter(Boolean)),
+              "",
+              'class="abil-in" data-in="k" style="width:auto" title="The Exit"'
+            ) +
+            sel(
+              "",
+              ["Airborne", "Floating", "Grounded"].map(l => [l, "exit " + l]),
+              elevOf(ST) === "Subsurface" ? "Grounded" : elevOf(ST),
+              'class="abil-in" data-in="lv" style="width:auto" title="The Portal\'s Elevation Level (never Subsurface: no Portal inside solid matter)"'
+            )
+          : "")
+      );
     },
-    ui: () =>
-      sel(
-        "",
-        ENC.groups
-          .filter(g => g !== groupOf(ST))
-          .map(g => [g.id, groupLabel(g)])
-          .concat([["new", "A new position"]]),
-        "",
-        'class="abil-in" data-in="k" style="width:auto"'
-      ) +
-      sel(
-        "",
-        ["Airborne", "Floating", "Grounded"].map(l => [l, "exit " + l]),
-        elevOf(ST) === "Subsurface" ? "Grounded" : elevOf(ST),
-        'class="abil-in" data-in="lv" style="width:auto" title="The Portal\'s Elevation Level (never Subsurface: no Portal inside solid matter)"'
-      ),
     use: i => {
+      const m = i.m || (bcOpts().some(x => x[0] === "open") ? "open" : (bcOpts()[0] || [""])[0]);
+      if (m === "close") {
+        delete ST.cur.bcPortal;
+        return "Portals closed (0 AP)";
+      }
+      if (m === "step" || /^push\|/.test(m)) {
+        const x = m === "step" ? ST : tabOf(m.slice(5)),
+          e = x && bcEnds(x)[0];
+        if (!e) return false;
+        if (m === "step" && bcMoveWhy(ST)) {
+          note(bcMoveWhy(ST) + ".");
+          return false;
+        }
+        const ev = bcStep(x, e[1], e[2]);
+        return (
+          (m === "step" ? "Stepped" : tabName(x) + " forced") + " through the portals (0 AP)" + (ev ? " · " + ev : "")
+        );
+      }
+      if (m !== "open") return false;
+      const g = groupOf(ST),
+        from = i.from || (g || {}).id,
+        here = from === (g || {}).id;
+      // Character must be able to Change Positions to use Portals (Threatened or Surrounded doesn't stop them)
+      if (here && bcMoveWhy(ST)) {
+        note(bcMoveWhy(ST) + ".");
+        return false;
+      }
+      if (from === i.k) {
+        note("The two Portals need two Positions.");
+        return false;
+      }
       const r = rnd(100) + rnd(100);
       if (auto("spellMana")) {
         if (manaHave(ST) < r) {
@@ -520,23 +687,41 @@ REG("Border Crossing", {
         }
         manaSpend(ST, r);
       }
-      BC_VOLUNTARY++;
-      try {
-        placeIn(ST, i.k || "new");
-      } finally {
-        BC_VOLUNTARY--;
-      }
+      ST.cur.bcT = ST.cur.turn;
       // the exit Portal's Elevation Level: Airborne, Floating or Grounded (impossible inside solid matter)
       const lv = ["Airborne", "Floating", "Grounded"].includes(i.lv)
         ? i.lv
         : elevOf(ST) === "Subsurface"
           ? "Grounded"
           : elevOf(ST);
-      const ev = lv !== elevOf(ST) ? elevForce(ST, lv, "Border Crossing") : "";
-      return "Stepped through the portals (−" + r + " Mana, 0 AP)" + (ev ? " · " + ev : "");
+      const ev = here ? bcStep(ST, i.k || "new", lv) : "",
+        to = here ? (groupOf(ST) || {}).id : i.k;
+      // both ends stay open for the others while there is a Position at each
+      if (ENC.groups.some(x => x.id === from) && ENC.groups.some(x => x.id === to))
+        ST.cur.bcPortal = { turn: ST.cur.turn, a: from, b: to, lv };
+      return (
+        (here ? "Stepped through the portals" : "Portals opened") +
+        " (−" +
+        r +
+        " Mana, 0 AP)" +
+        (ev ? " · " + ev : "") +
+        (ST.cur.bcPortal ? " · open to others this Turn" : "")
+      );
     }
   }
 });
+function bcOpts() {
+  const L = [],
+    own = hasName(ST, "Border Crossing") && hasName(ST, "Portal Creation");
+  if (own && ST.cur.bcT !== ST.cur.turn && !bcMoveWhy(ST)) L.push(["open", "Open two Portals"]);
+  if (bcEnds(ST).length && !bcMoveWhy(ST)) L.push(["step", "Step through " + tabName(bcEnds(ST)[0][0]) + "'s Portals"]);
+  if (bcPusher(ST))
+    nearOf(ST)
+      .filter(t => !isAlly(t, ST) && bcEnds(t).length)
+      .forEach(t => L.push(["push|" + TAB_ID(t), "Force " + tabName(t) + " through (with their own Trait or Item)"]));
+  if (ST.cur.bcPortal) L.push(["close", "Close the Portals"]);
+  return L;
+}
 REG("Careful Casting", {
   order: 20,
   orders: { targets: 20.01 },

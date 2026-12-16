@@ -43980,5 +43980,79 @@
    "b": "Magic",
    "q": "This is done with a Special 100 Sided Dice"
   }
+ ],
+ "v248.carryEva": [
+  {
+   "b": "Physical",
+   "q": "Characters Targeted by Offensive Rolls while Riding will use the Evasion Roll of the one being ridden upon."
+  },
+  {
+   "b": "Physical",
+   "q": "Getting off or on a Character with ‘Carry!’ will Cost 1 AP."
+  }
+ ],
+ "v248.carryForce": [
+  {
+   "b": "Physical",
+   "q": "Opponents can be forcibly placed on the Character, Disabling their Evasion and allowing any Allies riding with them to make Actions against them without the restrictions of ‘Carry!’."
+  },
+  {
+   "b": "Physical",
+   "q": "Opponents who have been forced to ride can remove themselves at the cost of 1 AP. However, if they are Bound, they will be unable to get off."
+  }
+ ],
+ "v248.carryClaws": [
+  {
+   "b": "Physical",
+   "q": "+1. Must be capable of becoming Airborne. Will Disable Battle Dancer."
+  }
+ ],
+ "v248.portalRoll": [
+  {
+   "b": "Magic",
+   "q": "The Strength of the Offensive Roll is Determined by the combined Number of the Two Rolls. Additionally, this allows them to Target Far and Distant Opponents with Physical Actions."
+  },
+  {
+   "b": "Magic",
+   "q": "All Rolls made Cost Mana Equivalent to the Number Rolled."
+  }
+ ],
+ "v248.portalHold": [
+  {
+   "b": "Magic",
+   "q": "This will require the Character to spend Mana Equivalent to the Original Two Portal Rolls Once per Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "If they can no longer afford to maintain the Portals, Penetration will be forcibly ended."
+  },
+  {
+   "b": "Magic",
+   "q": "If they can no longer afford to maintain the Portals, they will be forced to let go."
+  }
+ ],
+ "v248.portalOthers": [
+  {
+   "b": "Magic",
+   "q": "The Portals will only remain open for the duration of their Turn, but can allow for Multiple Characters to step through them. They can be prematurely closed whenever the Character wishes for 0 AP."
+  },
+  {
+   "b": "Magic",
+   "q": "Characters can be forcibly pulled or pushed through Portals with the following:"
+  }
+ ],
+ "v248.umbrella": [
+  {
+   "b": "Items",
+   "q": "Can last a Max of 2 Turns before becoming Grounded."
+  },
+  {
+   "b": "Items",
+   "q": "Can last a Max of 3 Turns before becoming Grounded."
+  },
+  {
+   "b": "Items",
+   "q": "0 AP to remain Airborne."
+  }
  ]
 }

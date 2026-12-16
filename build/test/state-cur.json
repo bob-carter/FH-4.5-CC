@@ -1472,6 +1472,27 @@
    "cleared": [
     "moreBattleEnd"
    ]
+  },
+  "bcPortal": {
+   "lifetime": "turn",
+   "note": "Border Crossing: the two Portals open this Turn (Positions, the Exit's Elevation)",
+   "cleared": [
+    "turnStart"
+   ]
+  },
+  "bcT": {
+   "lifetime": "turn",
+   "note": "Border Crossing: the Turn the Portals were opened (once per Turn)",
+   "cleared": [
+    "battleStart"
+   ]
+  },
+  "bcHold": {
+   "lifetime": "battle",
+   "note": "Border Crossing: Penetrations and Binds kept up through Portals, with their Mana per Turn",
+   "cleared": [
+    "turnStart"
+   ]
   }
  }
 }

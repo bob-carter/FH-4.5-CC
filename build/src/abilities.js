@@ -477,6 +477,12 @@ function abilEntries() {
       out.push([e, known ? ABIL[e.n] : null, o]);
     }
   }
+  // an ability someone without the entry can use now (open: getting on or off a Carrier, stepping through an open Portal)
+  for (const n in ABIL)
+    if (ABIL[n].open && !seen.has(n) && ABIL[n].open()) {
+      const e = E.find(x => x.n === n && x.b !== "Item");
+      if (e) out.push([e, ABIL[n], null]);
+    }
   return out;
 }
 function abilCost(e, A) {

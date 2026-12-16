@@ -471,17 +471,104 @@ const CARRY_REACH = [
   "Sharpshooter",
   "Vacuum Blast"
 ];
+const carriedBy = t => {
+  const c = fxNamed(t, "Carried");
+  return (c && tabOf(c.flags.carriedBy)) || null;
+};
+const carryRiders = st => TABS.filter(t => t !== st && carriedBy(t) === st);
+const carryForced = t => !!(fxNamed(t, "Carried") || { flags: {} }).flags.forced;
+// Dangerous Claws: Feet: "+1. Must be capable of becoming Airborne. Will Disable Battle Dancer"
+const carryClaws = st => clawedFeet(st) && !clawsIn(st) && (elevOf(st) === "Airborne" || !!elevWays(st).Airborne);
+// how many st can Carry (t: who is next); a Super Mini doesn't count unless the Carrier is one
+function carryLimit(st, t, noClaws) {
+  const sg = x => hasName(x, "Super Giant") || !!fxFlag(x, "bigMax");
+  return sg(st) && sg(t)
+    ? 1
+    : 1 +
+        (sg(st) ? 5 : 0) +
+        (hasName(st, "Multi-Legged") ? (hasName(st, "Giant") ? 2 : 1) : 0) +
+        (!noClaws && carryClaws(st) ? 1 : 0);
+}
+function carryWhy(st, t) {
+  const sm = x => hasName(x, "Super Mini") || !!fxFlag(x, "miniMax"),
+    sg = x => hasName(x, "Super Giant") || !!fxFlag(x, "bigMax");
+  if (sm(st) && !sm(t)) return "A Super Mini can only carry Super Mini allies.";
+  if (sg(t) && !sg(st)) return "Only another Super Giant can carry a Super Giant.";
+  const lim = carryLimit(st, t);
+  return !(sm(t) && !sm(st)) && carryRiders(st).length >= lim ? "Carry limit reached (" + lim + ")." : "";
+}
+function carryPut(st, t, forced) {
+  addEffect(t, {
+    name: "Carried",
+    src: tabName(st),
+    dis: forced ? ["EVA"] : [],
+    flags: Object.assign({ carriedBy: TAB_ID(st) }, forced ? { forced: 1 } : {}),
+    note: forced
+      ? "Forced to ride " + tabName(st) + ": Evasion Disabled; 1 AP to get off (not while Bound)"
+      : "Riding " + tabName(st) + ": uses their Evasion; moves with them, Position and Elevation Level"
+  });
+  if (rangeBetween(st, t) !== "Near") placeIn(t, (groupOf(st) || {}).id);
+  if (elevOf(t) !== elevOf(st)) elevSet(t, elevOf(st), "Carry!");
+}
+// "Opponents can be forcibly placed on the Character … with the use of the following": the ways st has for t now [[name, Mana]]
+function carryForce(st, t) {
+  const L = [],
+    by = (e, k) => !!e && !!e.flags && e.flags[k] === TAB_ID(st),
+    by2 = (x, n) => fxList(x).some(e => e.name === n && e.src === tabName(st)),
+    mana = tier => manaAdj(pkCost(tier, "Single", "Normal", 0), true),
+    free = !Object.values(t.bound || {}).some(Boolean) && !Object.values(t.pen || {}).some(v => v > 0) && !holdsAny(t);
+  if (by(fxNamed(t, "Lifted"), "lifted")) L.push(["Lift", 0]);
+  if (Object.entries(t.penBy || {}).some(([h, b]) => b && b.by === TAB_ID(st) && (t.pen[h] | 0) >= 6))
+    L.push(["Stage 6 Penetration", 0]);
+  if (by(fxNamed(t, "Honeyed Words"), "hwBy")) L.push(["Honeyed Words", 0]);
+  if (hasName(st, "Hypnotic Suggestion") && by2(t, "Hypnotic Suggestion")) L.push(["Hypnotic Suggestion", 0]);
+  ["Teleportation", "Exchange"].forEach(n => {
+    if (!hasName(st, n) || !free || magicImmune(t, n, false)) return;
+    const e = E.find(x => x.n === n && x.b === "Magic"),
+      m = /Tier: (Minor|Moderate|Major|Monumental|Magnificent)/.exec((e && e.meta) || "");
+    L.push([n, mana(m ? m[1] : "Monumental")]);
+  });
+  return L;
+}
 REG("Carry!", {
   order: 30,
-  orders: { "always.actGate": 20.02 },
+  orders: { "always.actGate": 20.02, "always.dice": 91, "always.caps": 91 },
   always: {
     // Riding Character cannot Target Opponents with Physical Actions unless they possess one of CARRY_REACH
     actGate(st, key, spell, ts, T) {
+      // Carrying one more with Clawed Feet Disables Battle Dancer
+      if (
+        !spell &&
+        !ts &&
+        /Leg/.test(st.roll.part || "") &&
+        hasName(st, "Battle Dancer") &&
+        carryRiders(st).length > 0 &&
+        carryRiders(st).length > carryLimit(st, carryRiders(st)[0], true)
+      )
+        return "Battle Dancer is Disabled while their Clawed Feet Carry someone";
       if (spell || ts || !fxNamed(st, "Carried") || !["ATT", "GRA", "LEW", "VIO"].includes(key)) return;
       if (CARRY_REACH.some(n => hasName(st, n))) return;
       if (key === "LEW" && hasName(st, "Trick Riding")) return; // Trick Riding: Lewd Rolls without the need for Additional Traits
-      if ((T || []).some(t => t !== st && !isAlly(t, st)))
+      // an Opponent forced onto the same Carrier: "without the restrictions of 'Carry!'"
+      const by = carriedBy(st);
+      if ((T || []).some(t => t !== st && !isAlly(t, st) && !(carryForced(t) && carriedBy(t) === by)))
         return "Carry!: while Riding, Physical Actions can't Target Opponents (needs a Prehensile Tail, Ponytail, Weapon User, Sharpshooter or Vacuum Blast)";
+    },
+    // "Characters Targeted by Offensive Rolls while Riding will use the Evasion Roll of the one being ridden upon"
+    dice(st, D) {
+      const by = !carryForced(st) && carriedBy(st);
+      if (!by || by === st || carriedBy(by) || hatOn(st, "Ranger")) return; // Ranger Hat: their own, then the Carrier's too
+      const bD = computeFor(by).dice;
+      D.EVA = bD.EVA;
+      if (bD.disabled.has("EVA")) D.disabled.add("EVA");
+      else D.disabled.delete("EVA");
+      D.why.carry = "Evasion: " + tabName(by) + "'s (Riding)";
+    },
+    caps(st, C0) {
+      const by = !carryForced(st) && carriedBy(st);
+      if (!by || by === st || carriedBy(by) || hatOn(st, "Ranger")) return;
+      const r = computeFor(by).rolls.EVA;
+      if (r) C0.rolls.EVA = Object.assign({}, r);
     },
     // forced to drop their Allies if their Evasion is Disabled or they are Defeated; an Ally is forced off by Knock Down
     sync(st) {
@@ -490,11 +577,11 @@ REG("Carry!", {
       const by = tabOf(c.flags.carriedBy);
       const why = !by
         ? "carrier gone"
-        : st.status.some(s => s.name === "Knock Down")
+        : !c.flags.forced && st.status.some(s => s.name === "Knock Down")
           ? "Knocked Down"
           : defeatedNow(by)
             ? tabName(by) + " Defeated"
-            : by !== st && compute(by).dice.disabled.has("EVA")
+            : !c.flags.forced && by !== st && compute(by).dice.disabled.has("EVA")
               ? tabName(by) + "'s Evasion Disabled"
               : "";
       if (why) {
@@ -504,52 +591,78 @@ REG("Carry!", {
     }
   },
   ability: {
-    cost: () => ({ AP: regRule(ST, "dwUpgrades") ? 0 : 1 }), // Dedicated Warrior (~Movement~): 0 AP
-    ui: () =>
-      pickTab(
-        nearOf(ST).filter(t => isAlly(t, ST) && nearReach(ST, t)),
-        "Near ally"
-      ),
+    cost: () => ({ AP: hasName(ST, "Carry!") && regRule(ST, "dwUpgrades") ? 0 : 1 }), // Dedicated Warrior (~Movement~): 0 AP
+    // "Getting off or on a Character with 'Carry!' will Cost 1 AP": for the Riders, with or without the Trait
+    open: () => !!fxNamed(ST, "Carried") || carryOn(ST).length > 0,
+    ok: () => (carryOpts().length ? "" : "nobody to Carry, set down or ride"),
+    ui: () => sel("", carryOpts(), "", 'class="abil-in" data-in="k" style="width:auto"'),
     use: i => {
-      const t = tabOf(i.t);
+      const [m, id, how] = String(i.k || (i.t ? "put|" + i.t : (carryOpts()[0] || [""])[0])).split("|"),
+        t = tabOf(id),
+        c = m === "off" ? fxNamed(ST, "Carried") : t && fxNamed(t, "Carried");
+      if (m === "off") {
+        if (!c) return false;
+        if (c.flags.forced && Object.values(ST.bound || {}).some(Boolean)) {
+          note("Bound: they can't get off.");
+          return false;
+        }
+        removeEffect(ST, c.id);
+        return "Got off " + (c.src || "the Carrier");
+      }
       if (!t) return false;
-      const o = fxNamed(t, "Carried");
-      if (o) {
-        removeEffect(t, o.id);
+      if ((m === "down" || m === "put") && c && c.flags.carriedBy === TAB_ID(ST)) {
+        removeEffect(t, c.id);
         return tabName(t) + " set down";
       }
-      const n = TABS.filter(x => {
-        const c = fxNamed(x, "Carried");
-        return c && c.flags.carriedBy === TAB_ID(ST);
-      }).length;
-      const sm = x => hasName(x, "Super Mini") || !!fxFlag(x, "miniMax"),
-        sg = x => hasName(x, "Super Giant") || !!fxFlag(x, "bigMax");
-      if (sm(ST) && !sm(t)) {
-        note("A Super Mini can only carry Super Mini allies.");
+      const [by, who] = m === "on" ? [t, ST] : [ST, t];
+      const why = carryWhy(by, who);
+      if (why) {
+        note(why);
         return false;
       }
-      if (sg(t) && !sg(ST)) {
-        note("Only another Super Giant can carry a Super Giant.");
-        return false;
+      if (m === "force") {
+        const w = carryForce(ST, t).find(x => x[0] === how);
+        if (!w) return false;
+        if (w[1] && auto("spellMana")) {
+          if (manaHave(ST) < w[1]) {
+            note(how + " needs " + w[1] + " Mana.");
+            return false;
+          }
+          manaSpend(ST, w[1]);
+        }
+        carryPut(ST, t, true);
+        return tabName(t) + " is forced to ride (" + how + (w[1] ? ", −" + w[1] + " Mana" : "") + "): Evasion Disabled";
       }
-      // carry limit: 1, Super Giant +5 (1 if the ally is a Super Giant), Multi-Legged +1 (+2 with Giant); Super Mini allies don't count unless they carry
-      const lim =
-        sg(ST) && sg(t) ? 1 : 1 + (sg(ST) ? 5 : 0) + (hasName(ST, "Multi-Legged") ? (hasName(ST, "Giant") ? 2 : 1) : 0);
-      if (!(sm(t) && !sm(ST)) && n >= lim) {
-        note("Carry limit reached (" + lim + ").");
-        return false;
-      }
-      addEffect(t, {
-        name: "Carried",
-        src: tabName(ST),
-        flags: { carriedBy: TAB_ID(ST) },
-        note: "Riding " + tabName(ST) + ": uses their Evasion; moves with them, Position and Elevation Level"
-      });
-      if (elevOf(t) !== elevOf(ST)) elevSet(t, elevOf(ST), "Carry!");
-      return tabName(t) + " is carried";
+      carryPut(by, who);
+      return m === "on" ? "Riding " + tabName(t) : tabName(t) + " is carried";
     }
   }
 });
+// the Near Allies with Carry! st can get on
+const carryOn = st =>
+  fxNamed(st, "Carried") ? [] : nearOf(st).filter(t => isAlly(t, st) && hasName(t, "Carry!") && nearReach(st, t));
+function carryOpts() {
+  const L = [];
+  if (fxNamed(ST, "Carried")) L.push(["off", "Get off " + (fxNamed(ST, "Carried").src || "the Carrier")]);
+  if (hasName(ST, "Carry!")) {
+    nearOf(ST)
+      .filter(t => isAlly(t, ST) && nearReach(ST, t) && !carriedBy(t))
+      .forEach(t => L.push(["put|" + TAB_ID(t), "Carry " + tabName(t)]));
+    carryRiders(ST).forEach(t => L.push(["down|" + TAB_ID(t), "Set down " + tabName(t)]));
+    // "Corruption Stage: Sinful Or Higher: Opponents can be forcibly placed on the Character"
+    if (soCorrOK(ST))
+      TABS.filter(t => t !== ST && !isAlly(t, ST) && !carriedBy(t)).forEach(t =>
+        carryForce(ST, t).forEach(([n, m]) =>
+          L.push([
+            "force|" + TAB_ID(t) + "|" + n,
+            "Force " + tabName(t) + " to ride (" + n + (m ? ", −" + m + " Mana" : "") + ")"
+          ])
+        )
+      );
+  }
+  carryOn(ST).forEach(t => L.push(["on|" + TAB_ID(t), "Get on " + tabName(t)]));
+  return L;
+}
 REG("Charge!", {
   rules: { charge: 1 }
 });
@@ -1822,6 +1935,9 @@ REG("Jump!", {
       ST.cur.jumpT = ST.cur.turn | 0;
       if (elevOf(ST) !== "Airborne") {
         elevSet(ST, "Airborne", "Jump!");
+        // an Umbrella keeps a Feather Weight Character up for 2 Turns
+        const up = elevMeans(ST, "Airborne", "Jump!").find(x => x === "Umbrella");
+        if (up) return "Jumped" + where + ": Airborne, floating on with the Umbrella" + dw;
         freefallStart(ST, "Jump!", "jump");
       }
       return "Jumped" + where + ": Airborne this Turn, Grounded at the start of the next" + dw;

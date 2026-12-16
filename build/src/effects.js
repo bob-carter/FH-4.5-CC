@@ -278,6 +278,10 @@ function fxTurnStart(st, notes) {
       } else notes.push(sustainCancel(st, s.link, "not enough Mana"));
     }
   for (const e of fxList(st).filter(e => e.upkeepAP)) {
+    if (e.flags && e.flags.airborne && umbUp(st)) {
+      notes.push(e.name + " kept up (0 AP: Umbrella)");
+      continue;
+    }
     if (st.cur.ap >= e.upkeepAP) {
       st.cur.ap -= e.upkeepAP;
       notes.push(e.name + " kept up (−" + e.upkeepAP + " AP)");

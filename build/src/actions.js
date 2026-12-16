@@ -1213,6 +1213,13 @@ function doCombatRoll() {
   }
   if (!fxFlag(ST, "noClamp")) total = clamp(total, 1, d.noCap && d.noCap.has(key) ? Infinity : cap); // dice noCap: those rolls can pass the cap
   {
+    const bc = !spell && !ts && bcRoll(ST); // through Portals: two d100 are the Strength (Border Crossing, reg/magic-a-e.js)
+    if (bc) {
+      total = bc.v;
+      staticNote = bc.txt;
+    }
+  }
+  {
     const T0 = rollTargets()[0],
       sn = t => {
         staticNote = (staticNote ? staticNote + "; " : "") + t;
