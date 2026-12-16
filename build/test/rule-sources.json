@@ -43608,5 +43608,41 @@
    "b": "Body",
    "q": "The Destruction or Loss of their Prosthetic will result in their inability to Physically Changing Position while Grounded and use Any Actions associated with Legs"
   }
+ ],
+ "v237.strange": [
+  {
+   "b": "Curses",
+   "q": "The following Non-Erotic Body Parts gain Alternate Pleasure Results if Successfully Targeted and forced to make a Sensitivity Roll"
+  }
+ ],
+ "v237.comfy": [
+  {
+   "b": "Items",
+   "q": "Can only be Enhanced or Integrated with Spells"
+  },
+  {
+   "b": "Items",
+   "q": "but Any Spells housed within them will have their Cost Halved"
+  },
+  {
+   "b": "Physical",
+   "q": "Can Cast each Enhanced or Integrated Spell for Zero Mana Once per battle"
+  }
+ ],
+ "v237.formfit": [
+  {
+   "b": "Items",
+   "q": "Can only be Enhanced or Integrated with Physical Traits from Technique and Deception"
+  }
+ ],
+ "v237.airGrip": [
+  {
+   "b": "Base",
+   "q": "Successfully Grappled by a Character who managed to become Airborne but is incapable of remaining Airborne themselves"
+  },
+  {
+   "b": "Base",
+   "q": "The Grappling Character will remain Airborne as long as they can keep their grip on the Airborne Character"
+  }
  ]
 }

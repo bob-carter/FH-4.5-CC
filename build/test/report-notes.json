@@ -1436,11 +1436,6 @@
    "No roll flow for applying equipment yet."
   ],
   [
-   "Fashion Coordinator",
-   "Counts only with a full matching outfit; Ugly / Slutty / Passé turn effects, Well-Worn SP refill, Fortified negation, the plain-number styles; Practical (every Body Part CD Zero before a piece can be Taken in Battle); Classy SP × 20, Plain CD restored × 4, Cool +4 SP.",
-   "Comfy (each Enhanced or Integrated Spell cast for Zero Mana once per battle) is still text."
-  ],
-  [
    "Otherworldly Entity",
    "Summon / dismiss, d200, infinite HP and Mana, True Damage, turn limit, the summoner's penalties.",
    "Its Traits (TP ÷ 2) are picked by hand on its tab; \"any Spell Tier\" isn't enforced."
@@ -1576,11 +1571,6 @@
    "Shared HP; Made Physical by a Cellphone Light (the toggle; an Open rule question)."
   ],
   [
-   "Animalistic",
-   "The Pleasure Thresholds and their Resistance Roll; Mating Season's 300 floor; Instinctive Need's −50s; Breeder's Mindbreak; the Forced Activation table; Animal Babble Disabling voice actions at 600+; Animal Babble's +1 / +2 AP on the voice actions it lists; the Additional Resistance Roll for Every +200 PP above a Threshold. Beast Transformation: the chosen Bestial Characteristic gained, its d100 Sensitivity Roll, and Triggering again every +200 PP when wanted.",
-   "Strange Sensitivity (the Non-Erotic places’ Alternate Pleasure table)."
-  ],
-  [
    "Exonerate",
    "Removes One Curse from a willing Character (they choose it); Removing Curses, Malice Infused and Profane from Items (the caster chooses); Holy’s tier boost; Purification (a Lewd Curse back into its Chaste Blessing, offered beside Remove).",
    "Its Attack Roll against Certain Opponents (applied directly, without the Roll); dismissing a Demon Summoned with a Seal of Ars Goetia."
@@ -1622,8 +1612,8 @@
   ],
   [
    "Stunning Style",
-   "Skimpy, Sexy, Slutty, Conservative, Classy, Practical, Plain (CD restored ×2, SP damage ×2), Cute (+4 Max SP, the hits at 0 SP before every Body Part drops to Zero CD), Fortified (+1 Weight, Max SP ÷ 4 negated on its Body Parts), Super (+4 BPD, the True Damage at half CD), Ugly (the wearer and Near Characters), Cool and Passé.",
-   "Comfy (only Spells, their Cost Halved), Form Fitting (Technique / Deception only, Dedicated Warrior upgrades) and Well-Worn (Traits active at 0 CD, the CD values)."
+   "Skimpy, Sexy, Slutty, Conservative, Classy, Practical, Plain (CD restored ×2, SP damage ×2), Cute (+4 Max SP, the hits at 0 SP before every Body Part drops to Zero CD), Fortified (+1 Weight, Max SP ÷ 4 negated on its Body Parts), Super (+4 BPD, the True Damage at half CD), Ugly (the wearer and Near Characters), Cool and Passé. Comfy (only Spells, their Cost Halved); Form Fitting houses only Technique and Deception Traits.",
+   "Form Fitting's Dedicated Warrior upgrades without that Soul, and Well-Worn (Traits active at 0 CD, the CD values)."
   ],
   [
    "Dangerous Claws",
@@ -1744,11 +1734,6 @@
    "Lactation and Milk",
    "Impregnation, the Lactation Curse, White Fountain, Dribble and D.R.A.I.N cause it; Milk Jugs and Mana lost; Dribble gathers Milk; Lactokinesis Spells spend it.",
    "Cybernetics: Breast Mod (Dispenser, Milk Tap); the Thermos and S.P.L.U.R (no records)."
-  ],
-  [
-   "Airborne (Key Terms)",
-   "Airborne as a status (any effect keeping them in the air gives it: Flight, Vacuum Jump!, Artificial Lift); a Grounded Character can't move Near an Airborne one (they must become Airborne, Jump!, or be Pulled / Teleported).",
-   "A Grapple by a Character who can't stay Airborne: both Evasion Disabled, the Grappler kept Airborne by the grip."
   ],
   [
    "Gags (Items)",

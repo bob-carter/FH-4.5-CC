@@ -12,6 +12,8 @@ function sensRollRaw(extra, label) {
     zone = R.zone || "P";
   const forcedBy = ST.cur.sensFrom;
   delete ST.cur.sensFrom;
+  const nePl = ST.cur.sensNe ?? (label ? "" : R.nePl); // Strange Sensitivity's place: the attacker's, or picked for one's own roll
+  delete ST.cur.sensNe;
   const trigTop = ST.cur.sensTop; // the Roll that Triggered it was in the opponent's Top 20 % (1 / 0; unset: not known)
   delete ST.cur.sensTop;
   const anima = !!ST.cur.sensAnima; // set by an Anima Imbued action (encounter.js): its Sexual Damage cuts Max HP
@@ -33,7 +35,12 @@ function sensRollRaw(extra, label) {
   const sa = C.sen.SEN,
     sz = C.sen[SENKEY[zone]] || { add: 0, list: [] };
   const factor = sa.factor;
-  const cp = R.cloth === "auto" ? clothPenaltyFor(C, zone) : { v: +R.cloth, txt: "manual" };
+  const cp =
+    R.cloth === "auto"
+      ? nePlaceOf(ST, zone, nePl)
+        ? nePlaceCloth(C, nePl)
+        : clothPenaltyFor(C, zone)
+      : { v: +R.cloth, txt: "manual" };
   // Corruption spent on this Sensitivity Roll (with the character's own sign: Negative Corruption lowers it)
   const corr = sensCorr(R);
   if (R.corr2) {
@@ -107,7 +114,7 @@ function sensRollRaw(extra, label) {
     ST.cur.sensNoPP || fxFlag(ST, "noPPGain") // Paroxetine: Prevent PP Gain
       ? 0
       : fl(
-          PLEASURE[zone][b] *
+          pleasureOf(ST, zone, b, nePl) *
             ppF *
             pm *
             (+R.ppMult || 1) *
@@ -383,7 +390,7 @@ function sensRollRaw(extra, label) {
   }
   const calc = `d${dice} → ${raw}${factor !== 1 ? " " + factorTxt(factor) + " = " + fl(raw * factor) : ""}${sa.add ? "  " + sgn(sa.add) + " SEN" : ""}${sz.add ? "  " + sgn(sz.add) + " " + ZONENAME[zone] : ""}${cp.v ? "  " + sgn(cp.v) + " clothing" : ""}${sit - corr ? "  " + sgn(sit - corr) + " situational" : ""}${corr ? "  " + sgn(corr) + " Corruption" : ""}${ex ? "  " + sgn(ex) + " " + (label || "extra") : ""} = ${total}${nat ? " (NATURAL 100)" : ""}
 ${chart} chart ${total > 50 ? "(51+)" : ""}: ${name}${effect ? " — " + effect : ""}
-PP:   ${PLEASURE[zone][b]} (${ZONENAME[zone] || zone} band ${["1–10", "11–25", "26–50", "51–75", "76+"][b]})${ppF !== 1 ? " ×" + ppF + " PP mods" : ""}${pm !== 1 ? " ×" + pm + " " + hole + " stage " + stg : ""}${(+R.ppMult || 1) !== 1 ? " ×" + R.ppMult + " mult" : ""}${sexX !== 1 ? " ×" + sexX : ""} = +${pp}
+PP:   ${pleasureOf(ST, zone, b, nePl)} (${ZONENAME[zone] || zone} band ${["1–10", "11–25", "26–50", "51–75", "76+"][b]})${ppF !== 1 ? " ×" + ppF + " PP mods" : ""}${pm !== 1 ? " ×" + pm + " " + hole + " stage " + stg : ""}${(+R.ppMult || 1) !== 1 ? " ×" + R.ppMult + " mult" : ""}${sexX !== 1 ? " ×" + sexX : ""} = +${pp}
 Mana: −${manaLoss}${pm !== 1 && mana ? " (×" + pm + " " + hole + " stage)" : ""}   Damage: ${dmg}${pm !== 1 && dmg ? " (×" + pm + " " + hole + " stage)" : ""}${ignore ? " (ignored: Super Mode / Heart Knight)" : ""}
 ${applied.length ? "Applied: " + applied.join(" · ") : "(nothing auto-applied)"}`;
   R.lastS = { total, calc, zone, dmg }; // dmg: the Sexual Damage this roll dealt (Milk Drink, Hold It In)
@@ -419,7 +426,7 @@ ${applied.length ? "Applied: " + applied.join(" · ") : "(nothing auto-applied)"
   });
   log(
     "Sensitivity · " + (ZONENAME[zone] || zone) + (label ? " (" + label + ")" : ""),
-    `d${dice}=${raw} → ${total} ${name} · +${pp} PP${sensX(pp, PLEASURE[zone][b])}, −${manaLoss} MM${sensX(manaLoss, mana)}, −${dmg} HP${sensX(dmg, SEXDMG[b])}${nat ? " · NATURAL 100" : ""}`,
+    `d${dice}=${raw} → ${total} ${name} · +${pp} PP${sensX(pp, pleasureOf(ST, zone, b, nePl))}, −${manaLoss} MM${sensX(manaLoss, mana)}, −${dmg} HP${sensX(dmg, SEXDMG[b])}${nat ? " · NATURAL 100" : ""}`,
     [
       rollBreakdown(sa.list),
       rollBreakdown(sz.list),

@@ -771,6 +771,8 @@ function bpTargets(s) {
         tC.parts.map(p => p.n),
         { zones: Z.filter(([z]) => z !== "NE"), zon, zattr: za }
       );
+    if (R.type === "LEW" && zon === "NE" && strangeSens(t))
+      h += `<div class="bpx">${nePlaceSel(t, "roll.vsNe", R.vsNe)}</div>`;
     // Lewd: slip inside the clothing (more AP, no layer penalty)
     if (R.type === "LEW") {
       const sl = slipLayers(t, ZONE_PART[zon] || "");
@@ -933,6 +935,7 @@ function bpSens(s) {
         return `<button class="bppart ${zone === z ? "on" : ""}" data-a="bpSet" data-k="zone" data-v="${z}"><b>${esc(l)}</b>${cp ? (cp.txt === "Exposed" ? `<span class="bptag bad">Exposed</span>` : `<span class="bptag">Covered${cp.v ? " " + cp.v : ""}</span>`) : ""}</button>`;
       }).join("")}</div>`
     ) +
+    (zone === "NE" && strangeSens(s) ? `<div class="bpx">${nePlaceSel(s, "roll.nePl", R.nePl)}</div>` : "") +
     bpRow("Source", ["Lewd", "Violate", "Other / forced"].map(v => opt("src", v, v, (R.src || "Lewd") === v)).join(""));
   // clothing on the zone (Auto or by hand), the Penetration multiplier, the PP multiplier; warnings; More: dice override
   const S = S2_PARTS.sens || {};

@@ -139,11 +139,12 @@ function reqItemOnly(st, n) {
 }
 MOD("Enhanced Armory", {
   grants(o, m, v, label) {
-    v(m.trait, m.traitTier, label + " (Enhanced Armory)");
-    if (idealOn(o, "Special")) v(m.trait2, m.trait2Tier, label + " (Enhanced Armory · Special)");
+    if (styleTraitOK(o, m.trait)) v(m.trait, m.traitTier, label + " (Enhanced Armory)");
+    if (idealOn(o, "Special") && styleTraitOK(o, m.trait2))
+      v(m.trait2, m.trait2Tier, label + " (Enhanced Armory · Special)");
   },
-  grantKeys: traitGrant,
-  ui: x => `<label>Granted trait</label>${entryGroupSelect(x.b + ".trait", e => e.b === "Physical" || e.b === "Magic", x.m.trait || "", "— choose a Magic or Physical Trait —")}${x.m.trait ? grantedEntryHTML(x.m.trait, x.m.traitTier, x.b + ".traitTier") : ""}
+  grantKeys: (m, o) => traitGrant(m).filter(k => !o || styleTraitOK(o, k)), // a Comfy or Form Fitting piece: only its kind
+  ui: x => `${[x.m.trait, x.m.trait2].some(k => k && !styleTraitOK(x.o, k)) ? `<div class="badline">✕ ${esc(styleOf(x.o))}: can only be Enhanced or Integrated with ${styleOf(x.o) === "Comfy" ? "Spells" : "Physical Traits from Technique and Deception"}.</div>` : ""}<label>Granted trait</label>${entryGroupSelect(x.b + ".trait", e => e.b === "Physical" || e.b === "Magic", x.m.trait || "", "— choose a Magic or Physical Trait —")}${x.m.trait ? grantedEntryHTML(x.m.trait, x.m.traitTier, x.b + ".traitTier") : ""}
         <label style="margin-top:6px">Second trait (only with a Special · Ideal Tsukumogami)</label>${entryGroupSelect(x.b + ".trait2", e => e.b === "Physical" || e.b === "Magic", x.m.trait2 || "", "— none —")}${x.m.trait2 ? grantedEntryHTML(x.m.trait2, x.m.trait2Tier, x.b + ".trait2Tier") : ""}`
 });
 // Malice / Miracle Infused: a Curse / Blessing Trait, plus its Curse / Blessing at Strength 50

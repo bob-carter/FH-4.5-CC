@@ -13,7 +13,7 @@ function STYLE(name, rec) {
 const styleRec = n => STYLE_RECS[n] || {};
 STYLE("Practical", { m: { EVA: -1 }, cdx: 2, d: "CD ×2 per body part; −1 Evasion." });
 STYLE("Skimpy", { m: { LEW: 1 }, cdx: 0.5, d: "CD halved per body part; +1 Lewd." });
-STYLE("Comfy", { d: "Spells housed within cost half." });
+STYLE("Comfy", { d: "Can only be Enhanced or Integrated with Spells; Spells housed within cost half." });
 STYLE("Form Fitting", { d: "Can only be enhanced with Technique/Deception Physical Traits." });
 STYLE("Classy", { noSP: 1, spRepair: 10, d: "Always takes damage directly; SP×10 restores CD outside battle." });
 STYLE("Plain", { spX: 2, d: "CD restored ×2; SP damage ×2." });
@@ -82,9 +82,50 @@ const FORT_COVER = Object.assign({}, ARMOR_COVER, {
 });
 const pieceCd = c => Object.keys(c.parts).reduce((a, p) => a + effCd(c, p), 0),
   pieceMax = c => Object.keys(c.parts).reduce((a, p) => a + effMax(c, p), 0);
+// Comfy: "Can only be Enhanced or Integrated with Spells"; Form Fitting: "only … with Physical Traits from Technique and Deception"
+const styleTraitOK = (c, k) => {
+  const s = styleOf(c),
+    e = BYKEY[k];
+  if (!e) return true;
+  if (s === "Comfy") return e.b === "Magic" && /Spell/.test(e.meta || "");
+  if (s === "Form Fitting") return e.b === "Physical" && /^(Technique|Deception)/.test(e.g || "");
+  return true;
+};
+// the Traits housed in a Comfy piece worn now (Enhanced / Integrated: the modifications that grant one)
+const comfyHas = (st, key) =>
+  styleWorn(st, "Comfy").some(c =>
+    (c.mods || []).some(m => {
+      const M = m && typeof m !== "string" && !m.disabled && !m.supp && MODS[m.n];
+      return !!(M && M.grantKeys && M.grantKeys(m, c).includes(key));
+    })
+  );
+// the Comfy Spell the roll is casting now: its key, or ""
+const comfyKey = st => {
+  const ts = st === ST ? curTraitSpell() : null;
+  return ts && ts.e && comfyHas(st, ts.e.key) ? ts.e.key : "";
+};
+// Fashion Coordinator (Comfy): "Can Cast each Enhanced or Integrated Spell for Zero Mana Once per battle"
+const comfyFree = (st, k) => fcStyle(st, "Comfy") && inBattle() && !(st.cur.comfyUsed || {})[k];
+const comfyCast = st => {
+  const k = comfyKey(st);
+  if (!k || !comfyFree(st, k)) return;
+  (st.cur.comfyUsed = st.cur.comfyUsed || {})[k] = 1;
+  log("Fashion Coordinator (Comfy)", BYKEY[k].n + " cast for Zero Mana (Once per battle)");
+};
 REG("Stunning Style", {
   order: 30,
   always: {
+    // Comfy: "Any Spells housed within them will have their Cost Halved (Rounded Down)"
+    manaCost(st, v, c, spell) {
+      const k = spell ? comfyKey(st) : "";
+      if (k) return comfyFree(st, k) ? 0 : fl(v / 2);
+    },
+    spellCast(st) {
+      comfyCast(st);
+    },
+    battleStart(st) {
+      delete st.cur.comfyUsed;
+    },
     // Ugly: All Near Characters receive -4 Lewd and Violate (the wearer's own is the style's modifier)
     mods(st) {
       if ((TABS || []).some(t => t !== st && styleWorn(t, "Ugly").length && rangeBetween(st, t) === "Near"))
@@ -105,6 +146,7 @@ REG("Stunning Style", {
     // and on Any Sensitivity Roll
     afterRoll(st, res) {
       const k = (st.roll || {}).type || "";
+      if (k.startsWith("TSPELL:")) comfyCast(st);
       if (res && res.bot && (OFFR.includes(k) || k === "RES" || k.startsWith("SPELL:")))
         coolLose(st, "Bottom 20 % roll");
     },

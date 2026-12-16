@@ -744,7 +744,7 @@ function itemGrantedKeys(st) {
       if (m.disabled || m.supp) return;
       const R = MODS[m.n];
       if (!R) return;
-      if (R.grantKeys && !only) R.grantKeys(m).forEach(k => out.push(k));
+      if (R.grantKeys && !only) R.grantKeys(m, o).forEach(k => out.push(k));
       if (R.soulKey) {
         const k = R.soulKey(m, o, only, st);
         if (k) out.push(k);

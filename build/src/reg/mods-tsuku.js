@@ -294,17 +294,21 @@ function embodyDeny(st, o) {
 // The Spells of the Magic Traits an equipped Enhanced Armory item grants are cast like the character's own (ownedTraitSpells)
 function itemTraitRecs(st) {
   const out = [];
-  (st.items || []).filter(itemActive).forEach(o => {
-    const m = modOn(o, "Enhanced Armory");
-    if (!m) return;
-    [
-      [m.trait, m.traitTier],
-      [idealOn(o, "Special") ? m.trait2 : "", m.trait2Tier]
-    ].forEach(([k, t], j) => {
-      if (k && BYKEY[k])
-        out.push({ id: "ea." + o.id + "." + j, key: k, tier: t | 0, tier2: 0, k: {}, c: {}, on: true, item: o });
+  const worn = st.simpleCloth ? [] : (st.clothes || []).filter(c => c.eq !== false && c.id); // Clothing houses Traits too
+  (st.items || [])
+    .filter(itemActive)
+    .concat(worn)
+    .forEach(o => {
+      const m = modOn(o, "Enhanced Armory");
+      if (!m) return;
+      [
+        [m.trait, m.traitTier],
+        [idealOn(o, "Special") ? m.trait2 : "", m.trait2Tier]
+      ].forEach(([k, t], j) => {
+        if (k && BYKEY[k] && styleTraitOK(o, k))
+          out.push({ id: "ea." + o.id + "." + j, key: k, tier: t | 0, tier2: 0, k: {}, c: {}, on: true, item: o });
+      });
     });
-  });
   return out;
 }
 

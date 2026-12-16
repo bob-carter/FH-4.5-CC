@@ -650,6 +650,7 @@ function vsControls() {
         .filter(([z]) => (!t || !zoneBlock(t, R.type, z)) && (!hz || z === hz.zone)),
       R.vsZone || "P"
     )}</div>`;
+  if (T.length && R.type === "LEW" && t && R.vsZone === "NE") h += nePlaceSel(t, "roll.vsNe", R.vsNe);
   if (t && t !== ST && R.type === "VIO") {
     const L = peInserted(t, R.vsZone);
     if (!L.some(r => r.id === R.vsPeIn)) R.vsPeIn = "";
@@ -1461,6 +1462,7 @@ function buildPayload(info, type, t, multi, tC) {
   if (R._free) P.freeRoll = 1;
   P.pct = info.pct;
   if (info.anima) P.anima = 1;
+  if (type === "LEW" && P.zone === "NE" && nePlaceOf(t, "NE", R.vsNe)) P.nePl = R.vsNe; // Strange Sensitivity's place
   if (rollMode() === "whirl" && typeof musicOn === "function" && musicOn(ST))
     P.multiParts = computeFor(t).parts.map(x => x.n);
   if (info.dense) {
@@ -1711,6 +1713,7 @@ function sensLand(p) {
   const ex = p.sensBonus | 0;
   const top = p.rawDice || p.top != null ? (p.top ? 1 : 0) : null; // Forced Ejaculation reads it (actions-sens.js ejacAuto)
   if (top != null) ST.cur.sensTop = top;
+  if (p.nePl) ST.cur.sensNe = p.nePl; // Strange Sensitivity's place
   ST.cur.lastHit = p.total | 0;
   if (p.ppX) ST.cur.ppX = p.ppX;
   if (p.sexDmgX) {
@@ -1748,6 +1751,7 @@ function sensLand(p) {
     if (p.ppX) ST.cur.ppX = p.ppX;
     if (p.anima) ST.cur.sensAnima = 1;
     if (top != null) ST.cur.sensTop = top;
+    if (p.nePl) ST.cur.sensNe = p.nePl;
     doSensRoll(ex, "from " + p.from + " (second roll)");
   }
   R.cloth = kc;

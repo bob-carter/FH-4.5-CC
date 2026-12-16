@@ -1401,6 +1401,20 @@
    "lifetime": "saved",
    "note": "the Turn something last could Trigger an Ejaculation (2 Turns without: Delays reset)",
    "cleared": []
+  },
+  "sensNe": {
+   "lifetime": "scratch",
+   "note": "Strange Sensitivity: the Non-Erotic place the next Sensitivity Roll is for",
+   "cleared": [
+    "doSensRoll"
+   ]
+  },
+  "comfyUsed": {
+   "lifetime": "battle",
+   "note": "Fashion Coordinator (Comfy): the housed Spells already cast for Zero Mana this battle",
+   "cleared": [
+    "battleStart"
+   ]
   }
  }
 }

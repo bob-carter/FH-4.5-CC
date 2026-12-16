@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.236.0",
+  "version": "0.7.237.0",
   "changelog": [
+    {
+      "v": "0.7.237.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Animalistic, Strange Sensitivity: the Belly, Along The Back and Under The Chin can be picked with the Non-Erotic zone and use their own Pleasure results.",
+        "Comfy clothing houses only Spells and halves their Cost; with Fashion Coordinator each is cast for Zero Mana Once per battle. Form Fitting houses only Technique and Deception Traits.",
+        "A Spell Trait housed in worn Clothing can be cast from the roll list."
+      ]
+    },
     {
       "v": "0.7.236.0",
       "date": "2026-12-15",
