@@ -1453,6 +1453,7 @@ REG("Time Shift", {
     aimItem: 1,
     immuneWhy: t => timeShiftImmune(t, ST.roll.shiftDir || "back"),
     roll: "CUR",
+    dice: 100, // "a Special 100 Sided Dice"
     def: ["RES"],
     replace: 1,
     ui: () =>
@@ -1721,19 +1722,7 @@ REG("Unseen Hand", {
       ),
     use: i => {
       const [m, a, b] = String(i.k || "").split("|");
-      if (m === "s") {
-        const t = tabOf(a),
-          p = t && (t.incoming || []).find(x => x.id === b),
-          sh = uhShield(ST);
-        if (!p || !sh) return false;
-        const r = rollTotal(ST, "SHD").total;
-        if (ST.id.type === "Enemy" ? r <= p.total : r < p.total) {
-          (p.tried = p.tried || []).push("Shield " + r + " (" + tabName(ST) + ", Unseen Hand)");
-          return "Shield " + r + " vs " + p.total + ": " + tabName(t) + " isn't covered";
-        }
-        t.incoming = t.incoming.filter(x => x !== p);
-        return "Shield " + r + " vs " + p.total + ": " + tabName(t) + " is covered, " + shieldTake(sh, p);
-      }
+      if (m === "s") return guardUse(ST, i.k, uhGuards(ST));
       const f = uhPiles(ST).find(([g, x]) => g === a && x.o.id === b) || (!m && uhPiles(ST)[0]);
       if (!f) return false;
       ACT.pileTake({ dataset: { g: f[0], id: f[1].o.id } });
@@ -1780,12 +1769,30 @@ const uhPiles = st => {
     .flatMap(([id, L]) => L.filter(x => !pileHiddenFrom(x, st)).map(x => [id, x]));
 };
 const uhShield = st => st.items.find(o => itemActive(o) && itemIs(o, "shield") && heldReady(o) && uhHeld(st, o));
-const uhGuards = st =>
-  uhShield(st)
+const uhGuards = st => guardRolls(st, () => uhShield(st));
+// a remotely controlled Shield defending an Ally at any range (Unseen Hand, White Armoury): the Allies' rolls it can meet [[ally, roll,
+// the Shield]], and the Shield Roll itself (v: "s|ally|roll")
+function guardRolls(st, shield) {
+  const sh = shield();
+  return sh
     ? TABS.filter(t => t !== st && isAlly(t, st)).flatMap(t =>
-        (t.incoming || []).filter(p => REGS["Shield Bearer"].reaction.when(p)).map(p => [t, p])
+        (t.incoming || []).filter(p => REGS["Shield Bearer"].reaction.when(p)).map(p => [t, p, sh])
       )
     : [];
+}
+function guardUse(st, v, L) {
+  const [, a, b] = v.split("|"),
+    g = L.find(([t, p]) => TAB_ID(t) === a && p.id === b);
+  if (!g) return false;
+  const [t, p, sh] = g,
+    r = rollTotal(st, "SHD").total;
+  if (st.id.type === "Enemy" ? r <= p.total : r < p.total) {
+    (p.tried = p.tried || []).push("Shield " + r + " (" + tabName(st) + ")");
+    return "Shield " + r + " vs " + p.total + ": " + tabName(t) + " isn't covered";
+  }
+  t.incoming = t.incoming.filter(x => x !== p);
+  return "Shield " + r + " vs " + p.total + ": " + tabName(t) + " is covered, " + shieldTake(sh, p);
+}
 REG("Ventus: Corrupted", {
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
   // damage potential ÷ 10 Sensitivity Rolls without PP
@@ -2127,8 +2134,19 @@ REG("Weightless", {
     note: "Feather Weight bonuses ×2 (Evasion / Attack / Lewd +50), Escape / Struggle penalties ×2 (−50), damage taken ×4, WC ÷4"
   })
 });
+const milkHeld = o => !!o && !!o.milkMade && o.eq && !o.dropped;
+const milkGuards = st =>
+  guardRolls(st, () => st.items.find(o => milkHeld(o) && itemActive(o) && itemIs(o, "shield") && heldReady(o)));
 REG("White Armoury", {
   order: 5,
+  // "the Character can remotely control White Armoury Items without the need for Unseen Hand. Equipped Weapons / Pacification Equipment can
+  // Target Far & Distant Opponents … Motionless Casting will allow the Character to remotely control an Unlimited Number of White
+  // Armoury Items without the need to Assign them a Limb"
+  rangeOK: (st, o, key) => key === "ATT" && !!st.roll.weapon && milkHeld(st.items.find(x => x.id === st.roll.weapon)),
+  heldSlots: st =>
+    hasName(st, "Motionless Casting")
+      ? [{ slot: "White Armoury", multi: 1, dropOn: "Head", noWeight: 1, only: o => !!o.milkMade }]
+      : [],
   // Dropping a White Armoury Item instantly Destroys it
   always: {
     sync(st) {
@@ -2144,20 +2162,31 @@ REG("White Armoury", {
     }
   },
   ability: {
-    cost: { AP: 1 },
+    cost: () => ({}), // 1 AP to create an Item (use); blocking for an Ally is a reaction
     ui: () =>
       numIn("MJ") +
       sel(
         "",
         [
-          ["W", "Weapon"],
-          ["S", "Shield"]
-        ],
+          ["W", "Weapon (1 AP)"],
+          ["S", "Shield (1 AP)"]
+        ].concat(
+          milkGuards(ST).map(([t, p]) => [
+            "s|" + TAB_ID(t) + "|" + p.id,
+            "Shield " + tabName(t) + " from " + p.label + " " + p.total
+          ])
+        ),
         "W",
         'class="abil-in" data-in="k" style="width:auto"'
       ),
     // MJ ÷ 2 = its Damage and OD (OD at least 1); Light, Equipped on creation (Maternal Symbol: MJ = Damage or HP)
     use: i => {
+      // "Equipped Shields can block Offensive Rolls for Near, Far & Distant Allies"
+      if (/^s\|/.test(i.k || "")) return guardUse(ST, i.k, milkGuards(ST));
+      if (ST.cur.inBattle && auto("abilityCost") && ST.cur.ap < 1) {
+        note("Needs 1 AP.");
+        return false;
+      }
       const n = Math.min(+i.n || 0, trkGet(ST, "mj"));
       const v = boosted(ST, "White Armoury") ? n : fl(n / 2);
       if (v < 1) {
@@ -2165,6 +2194,7 @@ REG("White Armoury", {
         return false;
       }
       trkAdd(ST, "mj", -n);
+      if (auto("abilityCost")) ST.cur.ap -= neutralAP(ST, 1)[0];
       const sh = i.k === "S",
         w = WEIGHTS.Light;
       if (sh)

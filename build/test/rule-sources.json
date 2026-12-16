@@ -43928,5 +43928,57 @@
    "b": "Magic",
    "q": "can be augmented with the same Traits as Unseen Hand"
   }
+ ],
+ "v247.shapeHP": [
+  {
+   "b": "Body",
+   "q": "The HP for All Newly Added Body Parts must be taken from Any Existing Body Parts they have. Inversely, the HP from All Removed Body Parts is preserved and can be freely distributed"
+  },
+  {
+   "b": "Body",
+   "q": "Any Items Equipped to a Body Part that has been Removed will be Unequipped"
+  }
+ ],
+ "v247.falseShape": [
+  {
+   "b": "Magic",
+   "q": "All alterations can be Removed by either changing it back with False Shapeshifter or at the End of Battle. Characters are, however, free to keep any alterations"
+  }
+ ],
+ "v247.baleful": [
+  {
+   "b": "Magic",
+   "q": "the Caster can force the Character to use a completely different set of Body Characteristics"
+  },
+  {
+   "b": "Magic",
+   "q": "the Second will remove the Spell altogether"
+  }
+ ],
+ "v247.exchange": [
+  {
+   "b": "Magic",
+   "q": "All Unresolved Spells and Physical Actions made with a Ranged Weapon"
+  },
+  {
+   "b": "Magic",
+   "q": "Only Dropped Items can be Switched with a Character"
+  }
+ ],
+ "v247.milkRemote": [
+  {
+   "b": "Magic",
+   "q": "the Character can remotely control White Armoury Items without the need for Unseen Hand"
+  },
+  {
+   "b": "Magic",
+   "q": "an Unlimited Number of White Armoury Items without the need to Assign them a Limb"
+  }
+ ],
+ "v247.special100": [
+  {
+   "b": "Magic",
+   "q": "This is done with a Special 100 Sided Dice"
+  }
  ]
 }

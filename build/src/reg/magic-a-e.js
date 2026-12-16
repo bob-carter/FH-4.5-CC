@@ -341,10 +341,49 @@ REG("Auto-Revive", {
     note: "Revived at their next turn if Defeated (once per battle)"
   })
 });
+// the ones "they" can be given, besides the Humanoid ones: Bestial, Multi-Armed … Detachable, Tentacle
+const BALEFUL_FANT = /^(Multi-|Armless|Legless|Headless|Extreme Stretchiness|Amorphous Blob|Detachable)/;
+const balefulOn = t => fxNamed(t, "Baleful Transformation");
+const balefulMine = st => TABS.filter(t => (balefulOn(t) || {}).by === TAB_ID(st) && balefulOn(t).open);
 REG("Baleful Transformation", {
+  // "the Caster can force the Character to use a completely different set of Body Characteristics": the Caster changes them here until the
+  // Transformed Character's next Turn; what was there comes back when the Transformation ends (its sync)
+  ability: {
+    cost: () => ({}),
+    ok: () => (balefulMine(ST).length ? "" : "Transform someone first (until their next Turn)"),
+    ui: () => {
+      const L = balefulMine(ST).map(t => [TAB_ID(t), tabName(t)]),
+        t = tabOf(ST.ui.fsT && L.some(x => x[0] === ST.ui.fsT) ? ST.ui.fsT : (L[0] || [])[0]) || ST;
+      return sel("ui.fsT", L, TAB_ID(t), 'class="abil-in" data-in="t" style="width:auto"') + shapeUI(t);
+    },
+    use: i => {
+      const t = tabOf(i.t) || balefulMine(ST)[0];
+      if (!t || !balefulMine(ST).includes(t)) return false;
+      const e = BYKEY[String(i.k || "").replace(/^add:|\*.*$/g, "")];
+      if (e && e.g === "Non-Human" && e.s === "Fantastical" && !BALEFUL_FANT.test(e.n)) {
+        note("Baleful Transformation can't give " + e.n + ".");
+        return false;
+      }
+      const r = shapeApply(t, i.k, 3);
+      return r ? tabName(t) + ": " + r : false;
+    }
+  },
+  order: 5,
+  orders: { "always.turnStart": 20.3 },
+  always: {
+    turnStart(st) {
+      const e = balefulOn(st);
+      if (e) delete e.open;
+    },
+    sync(st) {
+      if (!balefulOn(st) && (st.chars.some(o => o.shaped === 3) || (st.cur.shapeOff || []).some(x => x.m === 3)))
+        shapeUndo(st, 3);
+    }
+  },
   special: {
     spell: 1,
     roll: "CUR",
+    dice: 100, // "a Special 100 Sided Dice"
     def: ["RES"],
     replace: 1,
     land: p => {
@@ -371,6 +410,8 @@ REG("Baleful Transformation", {
       addEffect(ST, {
         name: "Baleful Transformation",
         src: p.from,
+        by: p.fromId,
+        open: 1,
         unique: 1,
         flags: Object.assign(
           { resistStr: p.total },
@@ -382,7 +423,7 @@ REG("Baleful Transformation", {
         mods: FX.mods || {},
         dis: FX.dis || [],
         note:
-          "Body Characteristics replaced by the caster. Mind: " +
+          "Body Characteristics replaced by the caster (their Baleful Transformation ability). Mind: " +
           (m === 1 ? "under the caster's control" : "keeps their personality") +
           ". d10 = " +
           s +
@@ -1369,9 +1410,13 @@ REG("Exchange", {
   // "instantaneously Switch the Positions of Two Different Characters": the second is the Caster, or another Character (roll.exWith)
   rollUI(st, o, rtype, ts, R) {
     if (!ts || ts.name !== "Exchange" || !R.vs) return;
-    const L = TABS.filter(x => x !== st && TAB_ID(x) !== R.vs && groupOf(x));
-    if (!L.length) return;
-    return `<div><label>Switches with</label>${sel("roll.exWith", [["", "you"]].concat(L.map(x => [TAB_ID(x), tabName(x)])), R.exWith || "")}</div>`;
+    const L = TABS.filter(x => x !== st && TAB_ID(x) !== R.vs && groupOf(x)).map(x => [TAB_ID(x), tabName(x)]),
+      I = exgItems(st).map(([g, x]) => [
+        "i|" + g + "|" + x.o.id,
+        itemName(x.o) + " (Dropped, " + groupLabel({ id: g }) + ")"
+      ]);
+    if (!L.length && !I.length) return;
+    return `<div><label>Switches with</label>${sel("roll.exWith", [["", "you"]].concat(L, I), R.exWith || "")}</div>`;
   },
   spellOk: t =>
     (ST.roll.exWith && ST.roll.exWith !== ST.roll.vs && tabOf(ST.roll.exWith) && exBound(tabOf(ST.roll.exWith))) ||
@@ -1383,6 +1428,7 @@ REG("Exchange", {
   spell: t => {
     if (holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0))
       return "can't Exchange a Bound / Penetrated character or one Binding / Penetrating";
+    if (/^i\|/.test(ST.roll.exWith || "")) return exgItem(t, ST.roll.exWith);
     const x0 = ST.roll.exWith && ST.roll.exWith !== TAB_ID(t) && tabOf(ST.roll.exWith),
       Z = x0 || ST;
     if (exBound(Z)) return "can't Exchange a Bound / Penetrated character or one Binding / Penetrating";
@@ -1401,12 +1447,121 @@ REG("Exchange", {
         x2 = elevForce(Z, eb, "Exchange");
       [x1, x2].forEach(x => x && fall.push(x));
     }
+    const red = exgRedirect(t, Z);
     return (
       (Z === ST ? "swapped places with " + tabName(t) : tabName(t) + " and " + tabName(Z) + " swapped places") +
-      (fall.length ? " · " + fall.join(" · ") : "")
+      (fall.length ? " · " + fall.join(" · ") : "") +
+      (red.length ? " · " + red.join(" · ") : "")
     );
+  },
+  prompts: {
+    // the attacker was Switched: "Any Character of their choice Near them"; arg "where it is|the roll|who"
+    exPick(a) {
+      const [from, id, to] = String(a).split("|"),
+        f = tabOf(from),
+        t = tabOf(to),
+        p = f && (f.incoming || []).find(x => x.id === id);
+      if (!p || !t) return;
+      if (t !== f) exgMove(p, f, t);
+      log("Exchange", p.label + " continues at " + tabName(t));
+    }
   }
 });
+// "Only Dropped Items can be Switched with a Character": the Items lying at another Position
+const exgItems = st => {
+  const g = groupOf(tabOf(st.roll.vs) || st);
+  return Object.entries(ENC.piles || {})
+    .filter(([id]) => !g || id !== g.id)
+    .flatMap(([id, L]) => L.filter(x => !pileHiddenFrom(x, st)).map(x => [id, x]));
+};
+// Spells and Ranged Physical Actions, which follow the Switch (a Ranged Weapon, Sharpshooter, Vacuum Blast, Think Fast)
+const exgRanged = p => p.type === "SPELL" || !!p.textSpell || /^Spell\b/.test(p.label || "") || isRanged(p);
+const exgMove = (p, from, to) => {
+  from.incoming = from.incoming.filter(x => x !== p);
+  if (p.part && !computeFor(to).parts.some(x => x.n === p.part)) p.part = "Main Body";
+  p.done = [];
+  p.tried = [];
+  p.cloth = null;
+  (to.incoming = to.incoming || []).push(p);
+};
+// "All Unresolved Spells and Physical Actions made with a Ranged Weapon … Targeting the Character who was Switched are Redirected to
+// whomever they have Switched with and vice versa. Physical Actions that require the Target to be Near will continue unhindered to either
+// Any Character of their choice Near them if they are the ones who have been Switched or the Character who Switched with the one they
+// were Targeting"
+function exgRedirect(t, Z) {
+  const out = [];
+  // [whose roll it is at, who they Switched with (null: a bystander, for the rolls of the two themselves), the rolls]
+  TABS.map(x => [x, x === t ? Z : x === Z ? t : null, (x.incoming || []).slice()]).forEach(([from, to, L]) =>
+    L.forEach(p => {
+      const A = tabOf(p.fromId);
+      if (!exgRanged(p) && !["ATT", "GRA", "LEW", "VIO"].includes(p.type)) return; // a Curse isn't bound to a Position
+      if (!to && (exgRanged(p) || !A || (A !== t && A !== Z))) return;
+      if (to && (exgRanged(p) || A !== to)) {
+        exgMove(p, from, to);
+        out.push(p.label + " redirected to " + tabName(to));
+        return;
+      }
+      const N = nearOf(A).filter(x => x !== A);
+      if (!N.length) {
+        from.incoming = from.incoming.filter(x => x !== p);
+        out.push(p.label + ": nobody is Near " + tabName(A) + " now");
+        return;
+      }
+      (A.prompts = A.prompts || []).push({
+        id: uid(),
+        title: "Exchange",
+        text: "You were Switched: your " + p.label + " (" + p.total + ") continues at any Character Near you. Who?",
+        btns: N.map(x => ({
+          label: tabName(x),
+          fn: "exPick",
+          arg: TAB_ID(from) + "|" + p.id + "|" + TAB_ID(x),
+          cls: "primary"
+        }))
+      });
+      out.push(tabName(A) + " picks who their " + p.label + " hits");
+    })
+  );
+  return out;
+}
+// t Switched with the Dropped Item of "i|Position|item"; what was coming at t by Spell or Ranged Action meets the Item
+function exgItem(t, v) {
+  const [, gid, iid] = v.split("|"),
+    L = (ENC.piles || {})[gid] || [],
+    i = L.findIndex(x => x.o.id === iid),
+    g = groupOf(t);
+  if (i < 0 || !g) return "the Item isn't there any more";
+  const x = L.splice(i, 1)[0],
+    old = g.id,
+    e0 = elevOf(t);
+  placeIn(t, gid);
+  const fall = elevForce(t, x.elev || "Grounded", "Exchange");
+  if (e0 === "Subsurface") x.elev = e0;
+  else delete x.elev;
+  delete x.hidden;
+  pileOf(old).push(x);
+  const out = [];
+  (t.incoming || []).slice().forEach(p => {
+    if (!exgRanged(p) && !["ATT", "GRA", "LEW", "VIO"].includes(p.type)) return;
+    t.incoming = t.incoming.filter(y => y !== p);
+    const od = x.o.od ?? itemProps(BYKEY[x.o.key], x.o).od;
+    if (od && (p.dmg | 0) > 0) x.o.od = Math.max(0, od - (p.dmg | 0));
+    out.push(p.label + " meets " + itemName(x.o) + (od ? " (OD " + od + " → " + (x.o.od ?? od) + ")" : ""));
+    if (od && x.o.od === 0) {
+      const P = pileOf(old);
+      if (P.includes(x)) P.splice(P.indexOf(x), 1);
+      out.push(itemName(x.o) + " is destroyed");
+    }
+  });
+  encNormalize();
+  return (
+    tabName(t) +
+    " and " +
+    itemName(x.o) +
+    " swapped places" +
+    (fall ? " · " + fall : "") +
+    (out.length ? " · " + out.join(" · ") : "")
+  );
+}
 // Exonerate: the target chooses a Curse to remove (it must be willing)
 REG("Exonerate", {
   spellLand: p => sanitizeLand(p, "exonerate"),

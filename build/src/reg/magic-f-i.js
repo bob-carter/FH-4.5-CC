@@ -61,23 +61,54 @@ REG("False Doll", {
 REG("False Shapeshifter", {
   ability: {
     ok: () =>
-      Object.values(ST.cur.fsLeft || {}).some(v => v > 0)
+      Object.keys(ST.cur.fsLeft || {}).some(id => tabOf(id))
         ? ""
         : "Cast False Shapeshifter first (each cast gives changes by tier)",
     ui: () => {
       const L = Object.entries(ST.cur.fsLeft || {})
-        .filter(([, v]) => v > 0)
-        .map(([id, v]) => [id, tabName(tabOf(id) || ST) + " (" + v + " left)"]);
-      const t = tabOf((L[0] || [])[0]) || ST;
-      return sel("", L, "", 'class="abil-in" data-in="t" style="width:auto"') + shapeUI(t);
+        .filter(([id]) => tabOf(id))
+        .map(([id, v]) => [id, tabName(tabOf(id)) + " (" + v + " left)"]);
+      const t = tabOf(ST.ui.fsT && L.some(x => x[0] === ST.ui.fsT) ? ST.ui.fsT : (L[0] || [])[0]) || ST;
+      return (
+        sel("ui.fsT", L, TAB_ID(t), 'class="abil-in" data-in="t" style="width:auto"') +
+        shapeUI(t, [
+          ["hp", "Share out Max HP"],
+          ["undo", "Change it all back"],
+          ["keep", t.cur.shapeKeep ? "Don't keep the alterations" : "Keep the alterations after Battle"]
+        ]) +
+        (ST.ui.tsCat === "hp" ? shapeMoveUI(t) : "")
+      );
     },
     use: i => {
       const t = tabOf(i.t);
       if (!t) return false;
-      const r = shapeApply(t, i.k, true);
+      // "Characters are, however, free to keep any alterations made to them after Battle"
+      if (i.c === "keep") {
+        t.cur.shapeKeep = t.cur.shapeKeep ? 0 : 1;
+        return tabName(t) + (t.cur.shapeKeep ? " keeps" : " doesn't keep") + " the alterations after Battle";
+      }
+      if (i.c === "undo") {
+        shapeUndo(t, 1);
+        return tabName(t) + ": changed back";
+      }
+      // "The HP for All Newly Added Body Parts have to be taken from Any Existing Body Parts they have": not a change of its own
+      if (i.c === "hp") {
+        const a = Math.floor(+i.a || 0),
+          why = shapeMoveBlock(t, i.f, i.t2, a);
+        if (why) {
+          note(why);
+          return false;
+        }
+        return tabName(t) + ": " + shapeMove(t, i.f, i.t2, a);
+      }
+      if (!((ST.cur.fsLeft[i.t] | 0) > 0)) {
+        note("No changes left: cast it again.");
+        return false;
+      }
+      const r = shapeApply(t, i.k, 1);
       if (!r) return false;
       ST.cur.fsLeft[i.t]--;
-      return tabName(t) + ": " + r + " (until the battle ends)";
+      return tabName(t) + ": " + r + (t.cur.shapeKeep ? "" : " (until the battle ends)");
     }
   },
   spell: (t, tier) => {

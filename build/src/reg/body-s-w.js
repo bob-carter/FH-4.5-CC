@@ -836,7 +836,6 @@ REG("True Shapeshifter", {
     // Slow Transformation also lets them "freely adjust the HP of Any Body Part to Another Body Part for 1 AP or Remove All
     // Physical Status Effects for 2 AP"
     ui: () => {
-      const P = C.parts.map(p => [p.n, p.n + " (Max " + C.maxOf(p.n) + ")"]);
       const extra = [
         ["hp", "Move Max HP (Slow, 1 AP)"],
         ["phys", "Remove Physical Status Effects (Slow, 2 AP)"]
@@ -853,14 +852,7 @@ REG("True Shapeshifter", {
           'class="abil-in" data-in="n" style="width:auto" aria-label="Speed"'
         ) +
         shapeUI(ST, extra) +
-        (cat === "hp" && !C.hpCap
-          ? sel("", P, P[0] && P[0][0], 'class="abil-in" data-in="f" style="width:auto" aria-label="From"') +
-            `<span class="small">→</span>` +
-            sel("", P, P[1] && P[1][0], 'class="abil-in" data-in="t" style="width:auto" aria-label="To"') +
-            `<input type="number" class="n s abil-in" data-in="a" min="1" value="10" aria-label="Max HP to move">`
-          : cat === "hp"
-            ? `<span class="small muted">Max HP here is set by ${esc(C.hpCap.why)}</span>`
-            : "")
+        (cat === "hp" ? shapeMoveUI(ST) : "")
       );
     },
     use: i => {
@@ -878,17 +870,11 @@ REG("True Shapeshifter", {
         note("No Physical Status Effects to remove.");
         return false;
       }
+      const to = i.t2 || i.t;
       if (i.c === "hp") {
-        const a = Math.floor(+i.a || 0),
-          f = i.f,
-          t = i.t;
-        if (C.hpCap || !f || !t || f === t || a < 1) {
-          note("Pick two different body parts and how much Max HP to move.");
-          return false;
-        }
-        const mf = C.maxOf(f);
-        if (a >= mf) {
-          note("The " + f + " would be left with no Max HP (it has " + mf + ").");
+        const why = shapeMoveBlock(ST, i.f, to, Math.floor(+i.a || 0));
+        if (why) {
+          note(why);
           return false;
         }
       }
@@ -905,14 +891,7 @@ REG("True Shapeshifter", {
         return "Slow Transformation (−2 AP): removed " + L.join(", ");
       }
       if (i.c === "hp") {
-        // the Max moves; a lowered part loses any HP over its new Max, a raised one recovers nothing
-        const a = Math.floor(+i.a),
-          pf = C.parts.find(p => p.n === i.f),
-          pt = C.parts.find(p => p.n === i.t);
-        ST.hpMax[i.f] = (ST.hpMax[i.f] ?? pf.def) - a;
-        ST.hpMax[i.t] = (ST.hpMax[i.t] ?? pt.def) + a;
-        ST.hp[i.f] = Math.min(C.hpOf(i.f), ST.hpMax[i.f]);
-        return "Slow Transformation (−1 AP): " + a + " Max HP from the " + i.f + " to the " + i.t;
+        return "Slow Transformation (−1 AP): " + shapeMove(ST, i.f, to, Math.floor(+i.a));
       }
       const t = shapeApply(ST, i.k);
       if (!t) return false;

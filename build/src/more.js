@@ -489,6 +489,8 @@ function heldChoices(st, o, c) {
     });
   let L = bothArmsItem(o) ? armPairs(c).concat(X.map(x => x.slot)) : heldLimbs(st, c);
   if (o.holdWear) L = wearHoldSlots(st, c); // a Held Wearable: one limb
+  // a record slot for some Items only (only: White Armoury's)
+  L = L.filter(s => !(xs(s) && xs(s).only && !xs(s).only(o)));
   return L.filter(s => ok(s) && ((xs(s) || {}).multi || (!used.has(s) && !slotParts(s).some(p => used.has(p)))));
 }
 // give a held item a limb (keeps a valid one); "" or why it can't be held
@@ -897,6 +899,12 @@ const SHAPE_CATS = [
   ],
   ["tentacle", "Tentacle", e => e.g === "Tentacle"],
   ["breast", "Breast", e => e.g === "Breast"],
+  // the other General, Upper and Lower Main Characteristics ("Mind and Personality cannot be altered")
+  [
+    "main",
+    "Other Main (General / Upper / Lower)",
+    e => e.s === "Main" && !["Form", "Breast", "Tentacle", "Non-Human", "Mind", "Personality"].includes(e.g)
+  ],
   [
     "secondary",
     "Other Secondary",
@@ -919,7 +927,17 @@ function shapeOptions(st, cat) {
     .map(o => ["rm:" + o.id, "Remove " + shapeName(BYKEY[o.key]) + grp(BYKEY[o.key])]);
   const add = E.filter(e => inCat(e) && !st.chars.some(o => o.key === e.key))
     .slice(0, 300)
-    .map(e => ["add:" + e.key, (e.s === "Main" ? "Change to " : "Add ") + shapeName(e) + grp(e)]);
+    .flatMap(e => {
+      const t = (e.s === "Main" ? "Change to " : "Add ") + shapeName(e);
+      // one that comes in an amount (Multi-Armed: 2 to 6 Extra Arms): one option for each ("add:key*n")
+      const many = e.b === "Body" && /^Multi-/.test(e.n) && e.v;
+      return many
+        ? Array.from({ length: e.v[2] - e.v[1] + 1 }, (_, i) => [
+            "add:" + e.key + (i ? "*" + (e.v[1] + i) : ""),
+            t + (i ? " ×" + (e.v[1] + i) : "") + grp(e)
+          ])
+        : [["add:" + e.key, t + grp(e)]];
+    });
   return own.concat(add);
 }
 // the two drop-downs: a category (kept in ST.ui.tsCat, so the second list follows it), then what to change. extra: more
@@ -937,23 +955,147 @@ function shapeUI(st, extra) {
       : `<span class="small muted">Nothing to change here</span>`)
   );
 }
-// temp: False Shapeshifter's alterations (shaped 1, removed at the End of Battle); True Shapeshifter's stay (shaped 2)
-function shapeApply(st, v, temp) {
-  const [k, x] = (v || "").split(/:(.*)/);
+// mode: 1 False Shapeshifter's alterations (o.shaped 1: undone at the End of Battle), 3 Baleful Transformation's (undone with it), else
+// True Shapeshifter's, which stay (o.shaped 2). What a temporary alteration removes waits in cur.shapeOff ([{o, m}]) until it is undone
+function shapeApply(st, v, mode) {
+  const [k, x0] = (v || "").split(/:(.*)/),
+    [x, n] = (x0 || "").split("*"),
+    m = mode === true ? 1 : mode | 0 || 2;
+  const off = L => {
+    if (m !== 2) L.filter(o => !o.shaped).forEach(o => (st.cur.shapeOff = st.cur.shapeOff || []).push({ o, m }));
+    st.chars = st.chars.filter(c => !L.includes(c));
+  };
   if (k === "rm") {
     const o = st.chars.find(c => c.id === x);
     if (!o) return "";
-    st.chars = st.chars.filter(c => c !== o);
-    return "removed " + BYKEY[o.key].n;
+    const t = shapeHP(st, m, () => off([o]));
+    return "removed " + BYKEY[o.key].n + t;
   }
   if (k === "add" && BYKEY[x]) {
     const e = BYKEY[x];
-    if (e.s === "Main")
-      st.chars = st.chars.filter(c => !(BYKEY[c.key] && BYKEY[c.key].g === e.g && BYKEY[c.key].s === "Main"));
-    st.chars.push({ id: uid(), key: x, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true, shaped: temp ? 1 : 2 });
-    return "added " + e.n;
+    const t = shapeHP(st, m, () => {
+      if (e.s === "Main")
+        off(st.chars.filter(c => BYKEY[c.key] && BYKEY[c.key].g === e.g && BYKEY[c.key].s === "Main"));
+      st.chars.push({
+        id: uid(),
+        key: x,
+        tier: 0,
+        tier2: 0,
+        v: +n || (e.v ? e.v[1] : 0),
+        k: {},
+        c: {},
+        on: true,
+        shaped: m
+      });
+    });
+    return "added " + e.n + (n ? " ×" + n : "") + t;
   }
   return "";
+}
+// "The HP for All Newly Added Body Parts must be taken from Any Existing Body Parts they have. Inversely, the HP from All Removed Body
+// Parts is preserved and can be freely distributed" (cur.shapeHP, shared out with Move Max HP); "Any Items Equipped to a Body Part
+// that has been Removed will be Unequipped". change() alters st.chars. Max HP set another way (Duplicates, Enemies: hpCap) is left alone
+function shapeHP(st, m, change) {
+  const a = compute(st),
+    was = Object.fromEntries(a.parts.map(p => [p.n, a.maxOf(p.n)]));
+  if (m !== 2 && !st.cur.shapeSnap) st.cur.shapeSnap = { m, max: Object.assign({}, st.hpMax) };
+  change();
+  const b = compute(st),
+    now = b.parts.map(p => p.n),
+    gone = Object.keys(was).filter(n => !now.includes(n)),
+    came = now.filter(n => !(n in was)),
+    out = [];
+  st.items
+    .filter(o => o.eq && !o.dropped && o.slot && gone.length && slotParts(o.slot).some(n => gone.includes(n)))
+    .forEach(o => {
+      o.eq = false;
+      delete o.slot;
+      out.push(itemName(o) + " Unequipped");
+    });
+  if (b.hpCap || m === 3) return out.length ? " (" + out.join(", ") + ")" : "";
+  if (gone.length) {
+    const v = gone.reduce((s, n) => s + was[n], 0);
+    gone.forEach(n => {
+      delete st.hpMax[n];
+      delete st.hp[n];
+    });
+    st.cur.shapeHP = (st.cur.shapeHP | 0) + v;
+    out.push(v + " Max HP kept to share out");
+  }
+  came.forEach(n => {
+    let need = b.maxOf(n);
+    const pool = Math.min(need, st.cur.shapeHP | 0);
+    if (pool) st.cur.shapeHP -= pool;
+    need -= pool;
+    if (need <= 0) return;
+    const from = b.parts.filter(p => p.n in was).sort((x, y) => b.maxOf(y.n) - b.maxOf(x.n))[0];
+    if (!from || b.maxOf(from.n) <= need) return;
+    st.hpMax[from.n] = (st.hpMax[from.n] ?? from.def) - need;
+    st.hp[from.n] = Math.min(b.hpOf(from.n), st.hpMax[from.n]);
+    out.push(n + ": " + need + " Max HP from the " + from.n);
+  });
+  return out.length ? " (" + out.join(", ") + ")" : "";
+}
+// undoes the alterations of one kind (mode 1 or 3); keep: they stay for good instead
+function shapeUndo(st, m, keep) {
+  const L = (st.cur.shapeOff || []).filter(x => x.m === m);
+  if (keep) st.chars.forEach(o => o.shaped === m && (o.shaped = 2));
+  else {
+    st.chars = st.chars.filter(o => o.shaped !== m);
+    L.forEach(x => st.chars.some(o => o.key === x.o.key) || st.chars.push(x.o));
+  }
+  const rest = (st.cur.shapeOff || []).filter(x => x.m !== m);
+  if (rest.length) st.cur.shapeOff = rest;
+  else delete st.cur.shapeOff;
+  const S0 = st.cur.shapeSnap;
+  if (S0 && S0.m === m) {
+    if (!keep) {
+      st.hpMax = Object.assign({}, S0.max);
+      delete st.cur.shapeHP;
+      const c = computeFor(st);
+      c.parts.forEach(p => {
+        if (st.hp[p.n] != null) st.hp[p.n] = Math.min(st.hp[p.n], c.maxOf(p.n));
+      });
+    }
+    delete st.cur.shapeSnap;
+  }
+}
+// moving Max HP between Body Parts (from "" = what Removed parts left): the controls, and the move itself (the reason it can't, or "")
+function shapeMoveUI(st) {
+  const c = compute(st);
+  if (c.hpCap) return `<span class="small muted">Max HP here is set by ${esc(c.hpCap.why)}</span>`;
+  const P = c.parts.map(p => [p.n, p.n + " (Max " + c.maxOf(p.n) + ")"]),
+    F = (st.cur.shapeHP | 0 ? [["*", "Removed parts' HP (" + st.cur.shapeHP + ")"]] : []).concat(P);
+  return (
+    sel("", F, F[0] && F[0][0], 'class="abil-in" data-in="f" style="width:auto" aria-label="From"') +
+    `<span class="small">→</span>` +
+    sel("", P, P[1] && P[1][0], 'class="abil-in" data-in="t2" style="width:auto" aria-label="To"') +
+    `<input type="number" class="n s abil-in" data-in="a" min="1" value="10" aria-label="Max HP to move">`
+  );
+}
+function shapeMoveBlock(st, f, t, a) {
+  const c = compute(st);
+  if (c.hpCap || !f || !t || f === t || a < 1 || !c.parts.some(p => p.n === t))
+    return "Pick two different body parts and how much Max HP to move.";
+  if (f === "*")
+    return a > (st.cur.shapeHP | 0) ? "Only " + (st.cur.shapeHP | 0) + " Max HP was kept from Removed parts." : "";
+  const mf = c.maxOf(f);
+  return a >= mf ? "The " + f + " would be left with no Max HP (it has " + mf + ")." : "";
+}
+// the Max moves; a lowered part loses any HP over its new Max, a raised one recovers nothing
+function shapeMove(st, f, t, a) {
+  const c = compute(st),
+    pt = c.parts.find(p => p.n === t),
+    ht = c.hpOf(t);
+  if (f === "*") st.cur.shapeHP -= a;
+  else {
+    const pf = c.parts.find(p => p.n === f);
+    st.hpMax[f] = (st.hpMax[f] ?? pf.def) - a;
+    st.hp[f] = Math.min(c.hpOf(f), st.hpMax[f]);
+  }
+  st.hpMax[t] = (st.hpMax[t] ?? pt.def) + a;
+  st.hp[t] = ht;
+  return a + " Max HP from " + (f === "*" ? "Removed parts" : "the " + f) + " to the " + t;
 }
 
 // ======================= EXTRA SHEETS =======================
@@ -1246,7 +1388,8 @@ function moreBattleEnd(st) {
       delete c.styleWas;
     }
   });
-  st.chars = st.chars.filter(o => o.shaped !== 1); // False Shapeshifter's alterations end with the battle
+  shapeUndo(st, 1, st.cur.shapeKeep); // False Shapeshifter's alterations end with the battle, unless they keep them
+  delete st.cur.shapeKeep;
   delete st.cur.fsLeft;
   delete st.cur.rewound;
   delete st.cur.phaseInv;

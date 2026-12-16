@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.246.0",
+  "version": "0.7.247.0",
   "changelog": [
+    {
+      "v": "0.7.247.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Shapeshifting: every General, Upper and Lower Main Characteristic; a new Body Part takes its Max HP from the others, a Removed one leaves its Max HP to share out, and Items on it are Unequipped.",
+        "False Shapeshifter: alterations are undone at the End of Battle (what was Removed comes back), can be changed back, or kept.",
+        "Baleful Transformation: the Caster changes the Transformed Character's Body Characteristics; they come back when it ends.",
+        "Exchange: switch with a Dropped Item; Unresolved rolls follow the Switch.",
+        "Baleful Transformation, Time Shift and Phantom Pain roll their Special 100 Sided Dice.", "White Armoury: Weapons at any range, Shields for Allies at any range, Motionless Casting."
+      ]
+    },
     {
       "v": "0.7.246.0",
       "date": "2026-12-15",

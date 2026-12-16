@@ -1501,11 +1501,6 @@
    "Several Tsukumogami Items at once with one Dense Single-Target cast; the Animated Object using its Enhanced Item's Traits (Spell Traits on a Gemstone Accessory's Mana); its immunity to Resistance / Struggle / Sensitivity effects; being Grappled and Equipped by an Opponent (Escape with EPD, jerking them around, removed by an Escape against its ID); its Rolls by Item Classification (it gets every roll)."
   ],
   [
-   "White Armoury",
-   "Milk Weapons and Shields (MJ ÷ 2 = Damage and OD), Light, Equipped on creation, destroyed when Dropped.",
-   "Remote control: Weapons at Far / Distant, Shields blocking for Far / Distant Allies, Motionless Casting's unlimited Items."
-  ],
-  [
    "Dedicated Warrior",
    "The Mana exchange (MM / MR for Physical Traits, Roll Bonuses, BPD, SP, HP), the no-Mana rule and the Trait upgrades.",
    "MM and MR staying static through Amorphous Blob, the Shapeshifters, Cybernetics, Henshin, Magical Girl Transformation and Vibrancy. Upgrades not built: Devious Trap (two Items per AP); Dressed For The Occasion, Massage Therapist and Code Swap (Two Traits) are only named."
@@ -1576,19 +1571,9 @@
    "The damage when extending Claws with Gloves or footwear on; Clawed Feet's need for Battle Dancer."
   ],
   [
-   "Baleful Transformation",
-   "The Special Effect roll (d10) and the Mind roll, applied as an effect.",
-   "The Caster adding, changing or removing the target's Body Characteristics (only noted on the effect)."
-  ],
-  [
    "Level Drain",
    "An Opponent made to Orgasm loses 1 Level (and that Level's Stat Bonuses) unless their Resistance beats that Sensitivity Roll; One Special Status Effect of their choosing with each Successful Drain; a Max of Five per Character per Battle; a Heroine, Villain or Distinguished Drainer gains the EP needed to reach the stolen Level.",
    "The Level's Traits; the Enemy Drainer keeping the stolen Stat Bonuses and Traits; the Levels returned when the Drainer is Defeated by the one they Drained; the Enemy table (Max HP / Mana Loss, a Trait every second Drain)."
-  ],
-  [
-   "False Shapeshifter",
-   "Changes per cast by Tier; Bestial, Multi-* and Tentacle Characteristics and the Secondaries (not Mind or Personality); its alterations end with the battle.",
-   "General / Upper / Lower Main Characteristics other than Form and Breast; Removed ones restored at the End of Battle; keeping the alterations."
   ],
   [
    "Teleportation",
@@ -1639,11 +1624,6 @@
    "Tsukumogami",
    "Bestow / Endow / Gift granting the Soul; a Bestowed Soul incompatible with the Character’s Characteristics refused.",
    "Some Souls’ specifics: Ideal Spellbound; Mastery (Clothing Powered, Master of One); Endow (Dedicated Warrior, Apothecary, Talisman User, Item Proficiency, Habitual Defense, Tainted, Otherworldly Entity, Master of One, Early Sacrifice Exchange); Gift (Transformative Mech Suit, Inked)."
-  ],
-  [
-   "Exchange",
-   "Switching places (not Bound / Penetrated / holding characters), free of Threatened / Surrounded; a Character made Airborne by the switch falls (20% of Max Total HP to All Body Parts, Knock Down). Switching two other Characters.",
-   "Switching a Character with a Dropped Item, and redirecting Unresolved Spells and Ranged Physical Actions."
   ],
   [
    "Curse Sight",
@@ -1722,8 +1702,8 @@
   ],
   [
    "True Shapeshifter",
-   "Slow and Fast Transformations (Add, Change, Remove; moving Max HP; removing Physical Status Effects).",
-   "HP for Newly Added parts taken from existing ones, a Removed part's HP kept to share out; Morphed Weapons and Shields."
+   "Slow and Fast Transformations (Add, Change, Remove, every Main and Secondary but Mind and Personality; new Body Parts take their Max HP from existing ones, a Removed one's Max HP is kept to share out, its Items Unequipped; moving Max HP; removing Physical Status Effects).",
+   "Morphed Weapons and Shields."
   ],
   [
    "Polemokinesis",

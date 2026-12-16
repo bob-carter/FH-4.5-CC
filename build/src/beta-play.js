@@ -435,7 +435,9 @@ function bpCompose(s, open, spells, specials, reac) {
   h += step(++n, "Options", bpOptions(s, extra));
   // Roll
   const key = ROLLS.includes(R.type) ? R.type : R.type.startsWith("SPELL:") ? "ATT" : null;
-  const dice = key && C.dice[key] ? "d" + C.dice[key] : "";
+  const srD = (curSR() || {}).dice, // a special roll with dice of its own
+    srN = typeof srD === "function" ? srD() : srD;
+  const dice = srN ? "d" + srN : key && C.dice[key] ? "d" + C.dice[key] : "";
   const T = offensive ? rollTargets() : [];
   const tName =
     T.length === 1

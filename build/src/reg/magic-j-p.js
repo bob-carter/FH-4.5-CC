@@ -1068,6 +1068,7 @@ REG("Phantom Pain", {
   special: {
     spell: 1,
     roll: "CUR",
+    dice: 100, // "a Special 100 Sided Dice"
     def: ["RES"],
     replace: 1,
     land: p => {

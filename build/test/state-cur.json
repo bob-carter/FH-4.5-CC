@@ -1444,6 +1444,34 @@
    "cleared": [
     "battleStart"
    ]
+  },
+  "shapeOff": {
+   "lifetime": "saved",
+   "note": "the Body Characteristics a temporary alteration removed, with its kind (1 False Shapeshifter, 3 Baleful Transformation)",
+   "cleared": [
+    "shapeUndo"
+   ]
+  },
+  "shapeSnap": {
+   "lifetime": "saved",
+   "note": "Max HP by Body Part from before the first temporary alteration",
+   "cleared": [
+    "shapeUndo"
+   ]
+  },
+  "shapeHP": {
+   "lifetime": "saved",
+   "note": "Max HP kept from Body Parts that shapeshifting Removed",
+   "cleared": [
+    "shapeUndo"
+   ]
+  },
+  "shapeKeep": {
+   "lifetime": "battle",
+   "note": "False Shapeshifter: they keep the alterations after the battle",
+   "cleared": [
+    "moreBattleEnd"
+   ]
   }
  }
 }

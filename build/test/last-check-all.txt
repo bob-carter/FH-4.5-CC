@@ -1,12 +1,15 @@
-Full check: current v0.7.246.0 against HEAD (8848321)
+Full check: current v0.7.247.0 against HEAD (97b64b4)
 Goldens: 2441 / 2441 match
-Interactions: 25 / 26 match
-  boosts: abilities state, rolls state, chained and moved state, turns state log, battle end state
-Tables: 4 differences (483 entries)
+Interactions: 26 / 26 match
+Tables: 8 differences (484 entries)
   ABIL : key order differs
-  ABIL Reverse Shadow Puppetry: differs
-  ABIL Unseen Hand: added
-  SR Unseen Hand: differs
-Rules: 2741 / 2741 pass
+  ABIL White Armoury: differs
+  ABIL True Shapeshifter: differs
+  ABIL False Shapeshifter: differs
+  ABIL Baleful Transformation: added
+  SR Phantom Pain: differs
+  SR Time Shift: differs
+  SR Baleful Transformation: differs
+Rules: 2747 / 2747 pass
 Files: 71 / 71 pass
-FAILED in 232 s
+FAILED in 233 s
