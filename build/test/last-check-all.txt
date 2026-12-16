@@ -1,9 +1,7 @@
-Full check: current v0.7.242.0 against HEAD (dc6a6a2)
+Full check: current v0.7.243.0 against HEAD (ef8c317)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 2 differences (480 entries)
-  TRAIT_BOOSTS : key order differs
-  TRAIT_BOOSTS Minion Recruitment: added
-Rules: 2730 / 2730 pass
+Tables: identical (481 entries)
+Rules: 2731 / 2731 pass
 Files: 71 / 71 pass
-FAILED in 232 s
+PASSED in 231 s

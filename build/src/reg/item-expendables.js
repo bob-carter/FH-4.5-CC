@@ -1234,8 +1234,47 @@ REG("Strap-On Dildo", {
   }
 });
 // Double-Sided Dildo: once it has them at Stage 3 or deeper, the user inserts the other end: their own Pussy at Stage 5
+const DSD = "Item: Double-Sided Dildo";
+// "All Violate Rolls with the Dildo while it is inserted into Both Pussies are made with their Pussy. This applies to the Opponent as
+// well": the part st's Violate Roll at roll.vs uses ("Pussy"), or "". The one holding it: when the Roll uses the Dildo; the Opponent has
+// nothing else to pick, so when no other part is chosen
+function dsdPart(st) {
+  const R = st.roll,
+    t = R.type === "VIO" && R.vs && tabOf(R.vs);
+  if (!t) return "";
+  const isD = r => !!r && !!BYKEY[r.key] && BYKEY[r.key].n === "Double-Sided Dildo";
+  // v took the other end of u's Dildo: it is in u's hands and in both Pussies
+  const held = (u, v) => {
+    const b = (u.penBy || {}).Pussy;
+    return (
+      (v.peApplied || []).some(r => isD(r) && r.by === TAB_ID(u)) &&
+      !!b &&
+      b.with === DSD &&
+      b.by === TAB_ID(v) &&
+      (u.pen.Pussy | 0) > 0 &&
+      (v.pen.Pussy | 0) > 0
+    );
+  };
+  if (held(st, t))
+    return isD(st.items.find(o => o.id === R.peUse)) || isD((t.peApplied || []).find(r => r.id === R.vsPeIn))
+      ? "Pussy"
+      : "";
+  return held(t, st) && (!R.part || R.part === "Pussy") ? "Pussy" : "";
+}
 REG("Double-Sided Dildo", {
   order: 5,
+  always: {
+    preRoll(st) {
+      const p = dsdPart(st);
+      if (p) st.roll.part = p;
+    },
+    send(st, P) {
+      if (P.type === "VIO" && !P.pe && !P.peIn && dsdPart(st)) {
+        P.using = DSD;
+        P.label += " (the Double-Sided Dildo)";
+      }
+    }
+  },
   use: {
     cost: { AP: 0 },
     run(st, o) {

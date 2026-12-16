@@ -730,6 +730,7 @@ const HELD_ACTS = ["GRA", "LEW", "VIO"];
 function heldBlock(st) {
   const R = st.roll || {};
   if (!HELD_ACTS.includes(R.type) || !R.part || typeof heldOn !== "function") return;
+  if (dsdPart(st)) return; // the Dildo in both: the roll is the Pussy's, whatever part is still picked (item-expendables.js)
   const H = heldOn(st, R.part);
   if (!H.length) return;
   const ids = new Set(Object.values(R).filter(v => typeof v === "string" || typeof v === "number"));

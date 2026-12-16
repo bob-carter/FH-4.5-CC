@@ -450,6 +450,7 @@ function renderS2() {
     return sr && !sr.spell && sr.using ? sr.using : "";
   })();
   if (srUse) R.part = srUse;
+  else if (dsdPart(ST)) R.part = dsdPart(ST); // the Double-Sided Dildo in both: their Pussies do the Violating (reg/item-expendables.js)
   const usingParts = C.parts
     .filter(p => !/Main Body|Head/.test(p.n) || /Head/.test(p.n))
     .map(p => [
