@@ -515,9 +515,9 @@ function textSheet(st) {
     "HP: " + c.parts.map(p => p.n + " " + hpNow(p.n) + "/" + c.maxOf(p.n)).join(", "),
     (isE ? "an Enemy's maximum per part is read back; " : "") +
       "total " +
-      c.parts.reduce((a, p) => a + hpNow(p.n), 0) +
+      (c.hpPool ? hpNow("Main Body") : c.parts.reduce((a, p) => a + hpNow(p.n), 0)) +
       "/" +
-      c.parts.reduce((a, p) => a + c.maxOf(p.n), 0)
+      hpSum(c)
   );
   ln("MM: " + st.cur.mm + "/" + c.stats.MM, "MR " + sg(c.stats.MR) + " per post");
   if (c.stats.HAIRMM || st.cur.hair) ln("Hair MP: " + st.cur.hair + "/" + (c.stats.HAIRMM | 0));
@@ -1491,7 +1491,7 @@ function compSum(s) {
     level: st.lvl.level,
     cat: st.enemy.cat,
     horde: st.enemy.horde ? st.enemy.members : 0,
-    hp: c ? c.parts.reduce((a, p) => a + c.maxOf(p.n), 0) : 0,
+    hp: c ? hpSum(c) : 0,
     traits: nm(st.traits),
     ents: nm(st.chars).concat(nm(st.items), nm(st.bc)),
     img: !!st.id.img
@@ -1543,7 +1543,7 @@ function compDetail(n, s, m) {
   const saved = m.savedAt ? new Date(m.savedAt).toISOString().slice(0, 16).replace("T", " ") : "before v0.5.32";
   return `<div class="compsum flex small">${st.id.img ? `<img src="${esc(st.id.img)}" alt="">` : ""}<div>
     <div>${esc(st.id.type)}${st.id.type === "Enemy" ? " · " + esc(st.enemy.cat) + (st.enemy.horde ? " · Horde of " + st.enemy.members : "") : " · Level " + st.lvl.level + " · EP " + st.lvl.ep + "/" + c.epNeed}${st.id.player ? " · " + esc(st.id.player) : ""} · <span class="muted">saved ${esc(saved)}</span></div>
-    <div>HP ${c.parts.reduce((a, p) => a + c.maxOf(p.n), 0)} <span class="muted">(${c.parts.map(p => esc(p.n) + " " + c.maxOf(p.n)).join(", ")})</span> · MM ${c.stats.MM} · SP ${c.stats.SP} · AP ${c.stats.AP}</div>
+    <div>HP ${hpSum(c)} <span class="muted">(${c.parts.map(p => esc(p.n) + " " + c.maxOf(p.n)).join(", ")})</span> · MM ${c.stats.MM} · SP ${c.stats.SP} · AP ${c.stats.AP}</div>
     <div><b>Traits:</b> ${esc(cut(m.sum.traits, 40))}</div>
     <div><b>Characteristics:</b> ${esc(cut(st.chars.map(o => BYKEY[o.key] && BYKEY[o.key].n).filter(Boolean), 12))}</div>
   </div></div>`;

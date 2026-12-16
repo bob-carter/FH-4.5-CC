@@ -18,7 +18,9 @@ const voiceBlock = () =>
         ? "Mouth is penetrated"
         : mouthItem(ST)
           ? "An item is held in their Mouth"
-          : animalBabble();
+          : gagged(ST)
+            ? "Gagged (" + gagged(ST) + ")"
+            : animalBabble();
 const SR = {};
 // Chi Block pressure points (Seal): body part → disabled action
 const CHI = {
@@ -231,7 +233,7 @@ function imbuePay(due) {
     (ST.cur.inBattle ? " for the rest of the battle" : "")
   );
 }
-// an Elemental carried by what the roll is made with (Ammo, Imbued Milk) and not by the Character's own imbue: no AP
+// an Elemental carried by what the roll is made with (Ammo, Imbued Milk, a Spiritual Object) and not by the Character's own imbue: no AP
 function imbueCarry(P, n) {
   if (!IMBUE[n] || (P.imbue || []).includes(n)) return;
   P.imbue = (P.imbue || []).concat(n);

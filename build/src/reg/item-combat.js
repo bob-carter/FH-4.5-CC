@@ -238,7 +238,8 @@ REG("Spiritual Object", {
     const L = soElems(st),
       el = L.includes(o.soUse) ? o.soUse : L[0];
     if (!el) return;
-    P.imbue = [/^(Sacratus|Malignus)$/.test(el) ? el : el + (o.soVer && soCorrOK(st) ? ": Corrupted" : ": Pure")];
+    P.imbue = [];
+    imbueCarry(P, /^(Sacratus|Malignus)$/.test(el) ? el : el + (o.soVer && soCorrOK(st) ? ": Corrupted" : ": Pure"));
     P.label += " (" + P.imbue[0] + ", Spiritual Object)";
   },
   // Minor and Moderate Combat Spells cost no Mana
@@ -297,42 +298,48 @@ REG("Professional Camera", {
     }
   }
 });
+// a light's Use: what it is (src), how many Turns an Apparition is lit, how far it reaches (far: Near or Far, else Near only)
+const lightUse = (src, turns, far) => ({
+  cost: { AP: 1 },
+  run(st) {
+    const out = [],
+      rangeOf = t => (rangeBetween(st, t) === "Near" || (far && rangeBetween(st, t) === "Far") ? "in" : "Distant");
+    TABS.filter(t => t !== st && rangeOf(t) !== "Distant" && recOf(t, "Apparition")).forEach(t => {
+      const e = fxNamed(t, src + " (Apparition)");
+      if (e) removeEffect(t, e.id);
+      addEffect(t, {
+        name: src + " (Apparition)",
+        src,
+        turns,
+        flags: { appLit: 1 },
+        note: "Lit by a " + src + ": affected by Physical Actions for " + turns + " Turn" + (turns > 1 ? "s" : "")
+      });
+      out.push(tabName(t) + " affected by Physical Actions for " + turns + " Turn" + (turns > 1 ? "s" : ""));
+    });
+    // a Shadow in range is dispersed too (darkDisperse, reg/magic-r-y.js)
+    TABS.filter(t => t !== st && rangeOf(t) !== "Distant" && t.cur && t.cur.shadowAP).forEach(t => {
+      const d = darkDisperse(t, src);
+      if (d) out.push(d);
+    });
+    TABS.filter(t => rangeOf(t) !== "Distant").forEach(t =>
+      fxList(t)
+        .filter(x => x.sus && (E.find(e => e.n === x.sus.spell) || {}).g === "Umbrakinesis")
+        .forEach(x => {
+          fxEnd(t, x, src);
+          out.push(x.name + " on " + tabName(t));
+        })
+    );
+    return out.length ? "ended: " + out.join(", ") : "no Umbrakinesis Spell in range";
+  }
+});
 REG("Flashlight", {
   // cancels Umbrakinesis Sustained Spells on Near or Far characters; an Apparition Near or Far is affected by Physical Actions
   // for 2 Turns (the Flashlight's own line, ruling 2026-11-27; appGhost reads the flag appLit)
-  use: {
-    cost: { AP: 1 },
-    run(st) {
-      const out = [];
-      TABS.filter(t => t !== st && rangeBetween(st, t) !== "Distant" && recOf(t, "Apparition")).forEach(t => {
-        const e = fxNamed(t, "Flashlight (Apparition)");
-        if (e) removeEffect(t, e.id);
-        addEffect(t, {
-          name: "Flashlight (Apparition)",
-          src: "Flashlight",
-          turns: 2,
-          flags: { appLit: 1 },
-          note: "Lit by a Flashlight: affected by Physical Actions for 2 Turns"
-        });
-        out.push(tabName(t) + " affected by Physical Actions for 2 Turns");
-      });
-      // a Shadow in range is dispersed too (darkDisperse, reg/magic-r-y.js)
-      TABS.filter(t => t !== st && rangeBetween(st, t) !== "Distant" && t.cur && t.cur.shadowAP).forEach(t => {
-        const d = darkDisperse(t, "Flashlight");
-        if (d) out.push(d);
-      });
-      TABS.filter(t => rangeBetween(st, t) !== "Distant").forEach(t =>
-        fxList(t)
-          .filter(x => x.sus && (E.find(e => e.n === x.sus.spell) || {}).g === "Umbrakinesis")
-          .forEach(x => {
-            fxEnd(t, x, "Flashlight");
-            out.push(x.name + " on " + tabName(t));
-          })
-      );
-      return out.length ? "ended: " + out.join(", ") : "no Umbrakinesis Spell in range";
-    }
-  }
+  use: lightUse("Flashlight", 2, true)
 });
+// Cellphone, Flashlight: "Destroying Umbrakinesis Spells requires you to be right Near them … It's barely good enough to be used on
+// Apparition Characters. The effect only lasts 1 Turn and they must be Near"
+REG("Cellphone", { use: lightUse("Cellphone Light", 1, false) });
 const EMP_TECH = /High Tech/;
 REG("EMP Ray", {
   order: 5,

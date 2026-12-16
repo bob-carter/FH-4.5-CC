@@ -799,7 +799,8 @@ REG("Otherworldly Entity", {
   },
   orders: { "always.turnStart": 42 },
   sync(st, o) {
-    setCond(o, "Entity summoned", !!entOf(st));
+    const en = entOf(st);
+    setCond(o, "Entity summoned", !!en && !en.cur.entity.partial); // a Partial Summon: "the Summoner will not suffer Any Penalties"
   },
   rest(st, o) {
     if (st.cur.entUses) {
@@ -829,6 +830,11 @@ REG("Otherworldly Entity", {
   },
   // the Entity itself (st.cur.entity): True Damage (Physical = summoner Max HP ÷ 10, Spell = Max MM ÷ 50), infinite HP and Mana, a turn limit
   always: {
+    // a Partial Summon: "Only their Authority will be usable" (unless the Seal lets it act: entity.acts)
+    block(st) {
+      const en = entityOf(st);
+      if (en && en.partial && !en.acts) return ["Partial Summon", "only the Demon's Authority is usable"];
+    },
     send(st, P) {
       const en = entityOf(st);
       if (en && (P.type === "ATT" || P.type === "SPELL") && !P.textSpell) {
@@ -884,7 +890,19 @@ REG("Otherworldly Entity", {
     toggle: () => !!entOf(ST),
     ui: () => {
       const e = entOf(ST);
-      return `<span class="tiny muted">${e ? esc(e.cur.entity.turns + " turns left") : esc((ST.cur.entUses | 0) + " / " + soulCount(ST) + " summons used")}</span>`;
+      return `<span class="tiny muted">${e ? esc(e.cur.entity.turns + " turns left") : esc((ST.cur.entUses | 0) + " / " + soulCount(ST) + " summons used")}</span>${
+        !e && sealHeld(ST)
+          ? sel(
+              "",
+              [
+                ["", "Complete Summon"],
+                ["half", "Partial Summon (" + fl((C.stats.AP | 0) / 2) + " AP)"]
+              ],
+              "",
+              'class="abil-in" data-in="m" style="width:auto"'
+            )
+          : ""
+      }`;
     },
     ok: () =>
       entOf(ST)
@@ -894,13 +912,15 @@ REG("Otherworldly Entity", {
           : auto("abilityCost") && ST.cur.ap < 1
             ? "Summoning costs all AP"
             : "",
-    use: () => {
+    use: i => {
       const old = entOf(ST);
       if (old) {
         old.cur.entity.gone = 1;
         return "Entity dismissed (its unused turns are lost)";
       }
       const s = C.stats,
+        partial = !!(i && i.m === "half" && sealHeld(ST)), // "Summoned for Half (Rounded Down) the Summoner's Total AP"
+        cost = fl((s.AP | 0) / 2),
         ap = fl((s.AP | 0) / 2),
         turns = fl((s.SP | 0) / 10),
         phys = fl((s.HP | 0) / 10), // Max Total HP: the HP stat
@@ -910,12 +930,17 @@ REG("Otherworldly Entity", {
         note("Max SP ÷ 10 is 0: the Entity would have no turns.");
         return false;
       }
+      if (partial && auto("abilityCost") && ST.cur.ap < cost) {
+        note("A Partial Summon needs " + cost + " AP.");
+        return false;
+      }
       const e = newState();
       e.id.name = "Entity of " + tabName(ST);
       e.id.type = "Distinguished";
       e.base.AP = ap;
       e.base.TP = traits;
       e.cur.entity = { by: TAB_ID(ST), turns, phys, spell };
+      if (partial) e.cur.entity.partial = 1;
       e.traits = ((recOf(ST, "Otherworldly Entity") || {}).entTraits || [])
         .slice(0, traits)
         .map(o => Object.assign(JSON.parse(JSON.stringify(o)), { id: uid() }));
@@ -923,25 +948,51 @@ REG("Otherworldly Entity", {
       e.cur.inBattle = true;
       e.cur.turn = 1;
       const sx = sealSummon(ST, e);
+      e.cur.ap = e.base.AP;
+      e.traits = e.traits.slice(0, e.base.TP);
+      const en = e.cur.entity;
       spawnTab(e, ST, sideOf(ST));
-      const spent = auto("abilityCost") ? ST.cur.ap : 0;
-      if (auto("abilityCost")) ST.cur.ap = 0;
-      ST.cur.entUses = (ST.cur.entUses | 0) + 1;
-      return (
+      const spent = !auto("abilityCost") ? 0 : partial ? cost : ST.cur.ap;
+      ST.cur.ap -= spent;
+      if (partial)
+        return finish(
+          "Partial Summon, " +
+            en.turns +
+            " turns, no Penalties: " +
+            (en.acts
+              ? e.base.AP +
+                " AP, " +
+                en.phys +
+                " Physical / " +
+                en.spell +
+                " Spell True Damage, up to " +
+                e.base.TP +
+                " Traits"
+              : "only the Demon's Authority is usable") +
+            " · −" +
+            spent +
+            " AP" +
+            sx
+        );
+      return finish(
         "Entity summoned Near them for " +
-        turns +
-        " turns: d200, infinite HP and Mana, " +
-        ap +
-        " AP, " +
-        phys +
-        " Physical / " +
-        spell +
-        " Spell True Damage, up to " +
-        traits +
-        " Traits (not Sensitivity, Style or Vehement)" +
-        (spent ? " · −" + spent + " AP (all)" : "") +
-        sx
+          turns +
+          " turns: d200, infinite HP and Mana, " +
+          ap +
+          " AP, " +
+          phys +
+          " Physical / " +
+          spell +
+          " Spell True Damage, up to " +
+          traits +
+          " Traits (not Sensitivity, Style or Vehement)" +
+          (spent ? " · −" + spent + " AP (all)" : "") +
+          sx
       );
+      function finish(t) {
+        ST.cur.entUses = (ST.cur.entUses | 0) + 1;
+        return t;
+      }
     }
   }
 });

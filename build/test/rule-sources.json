@@ -44432,5 +44432,123 @@
    "b": "Physical",
    "q": "If willing, Wearable Items can be Held."
   }
+ ],
+ "v255.partial": [
+  {
+   "b": "Items",
+   "q": "A Demon can be Summoned for Half (Rounded Down) the Summoner’s Total AP."
+  },
+  {
+   "b": "Items",
+   "q": "During a Partial Summon they are still able to act, albeit with reduced capabilities."
+  }
+ ],
+ "v255.clawsOut": [
+  {
+   "b": "Body",
+   "q": "Keep in mind, if they extend their Claws while still having Any Gloves Equipped, this will inflict Damage on them."
+  }
+ ],
+ "v255.clawedFeet": [
+  {
+   "b": "Body",
+   "q": "Additional Effects can be given if the Character has Battle Dancer."
+  },
+  {
+   "b": "Body",
+   "q": "Jagged | Battle Dancer Penalty for Rolling within the Bottom Percent of Dice is Removed."
+  }
+ ],
+ "v255.tail": [
+  {
+   "b": "Body",
+   "q": "This Additional Action must be done with their Tail. Only One Can Be Chosen."
+  },
+  {
+   "b": "Body",
+   "q": "Talented | Can use both Physical Offensive Rolls and Spells."
+  }
+ ],
+ "v255.tailType": [
+  {
+   "b": "Body",
+   "q": "Thin | +1 AP for Violate against Oral, Ass, or Pussy."
+  },
+  {
+   "b": "Body",
+   "q": "Bouncy | +1 AP for Position Changing."
+  }
+ ],
+ "v255.tailSpend": [
+  {
+   "b": "Body",
+   "q": "This Additional Action must be done with their Tail."
+  }
+ ],
+ "v255.drainTraits": [
+  {
+   "b": "Magic",
+   "q": "They will Lose 1 Level along with All Stat Bonuses and Traits that they had gained with that Level."
+  },
+  {
+   "b": "Magic",
+   "q": "All stolen Stat Bonuses and Traits are added to the Enemy."
+  }
+ ],
+ "v255.appHP": [
+  {
+   "b": "Soul",
+   "q": "All Body Parts share the Same HP."
+  },
+  {
+   "b": "Soul",
+   "q": "HP cannot be Restored. Does Reset at the End of Battle."
+  }
+ ],
+ "v255.cellLight": [
+  {
+   "b": "Items",
+   "q": "The effect only lasts 1 Turn and they must be Near."
+  }
+ ],
+ "v255.dwStatic": [
+  {
+   "b": "Soul",
+   "q": "Their MM or MR will remain static regardless of the changes made by the following during the game:"
+  }
+ ],
+ "v255.gags": [
+  {
+   "b": "Items",
+   "q": "All Gags prevent the following:"
+  }
+ ],
+ "v255.jewelry": [
+  {
+   "b": "Items",
+   "q": "Accessory [Name of Body Part its Equipped To] [MP] : X/X"
+  },
+  {
+   "b": "Items",
+   "q": "If the Item has its ID reduced to Zero, the Attached Jewelry will Drop onto the ground Near the Character."
+  }
+ ],
+ "v255.tailBattle": [
+  {
+   "b": "Body",
+   "q": "This Additional Action must be done with their Tail."
+  }
+ ],
+ "v255.appReset": [
+  {
+   "b": "Soul",
+   "q": "HP cannot be Restored. Does Reset at the End of Battle."
+  }
+ ],
+ "v255.soPotency": [
+  {
+   "b": "Items",
+   "q": "Each Spiritual Object is attuned to One Elemental"
+  }
  ]
 }

@@ -666,8 +666,114 @@ REG("Possessive Hold", {
 REG("Prehensile Ponytail", {
   apOnly: { label: "Hair", re: /^$/, lost: st => (st.bound.Hair ? "Hair Bound" : headBound(st) ? "Head Bound" : "") } // Bound table: Hair or (Any) Head Bound
 });
+// The Tail's Additional Action: "in either Physical Offensive Rolls or Spells … must be done with their Tail. Only One Can Be Chosen"
+// (Physical Only and Spell Only types settle it; an Any type chooses, o.tailK; Talented: both), and the type's own +1 AP (Thin, Milking
+// Organ, Bouncy, Mesmerizing, Desirable) held to its listed Actions. cur.tailAP {turn, m, x}: which of the two is spent this Turn
+const TAIL_X = {
+  1: (st, t) => t === "VIO" && ["O", "A", "P"].includes(st.roll.vsZone),
+  2: (st, t) => t === "VIO" && /^(CK|TENT)/.test(st.roll.vsZone || ""),
+  3: (st, t) => t === "MOVE",
+  6: (st, t, g) => g === "Hallucikinesis",
+  7: (st, t, g) => g === "Erokinesis"
+};
+const tailKinds = o => {
+  const t = o.tier | 0;
+  return t <= 3
+    ? ["PHYS"]
+    : t <= 7
+      ? ["SPELL"]
+      : t === 8
+        ? ["PHYS", "SPELL"]
+        : [o.tailK === "SPELL" ? "SPELL" : "PHYS"];
+};
+// what the Tail still holds and what this Action (t: a roll type, or "MOVE") can use: {m, x, um, ux}
+function tailPool(st, o, t) {
+  const u = st.cur.tailAP && st.cur.tailAP.turn === st.cur.turn ? st.cur.tailAP : {},
+    sp = (computeFor(st).apSpec || []).find(x => x.src === "Prehensile Tail"),
+    on = !!sp && !sp.lost,
+    m = on && !u.m ? 1 : 0,
+    x = on && TAIL_X[o.tier | 0] && !u.x ? 1 : 0,
+    ts = t === "MOVE" ? null : curTraitSpell(),
+    spell = t !== "MOVE" && rollIsSpell(),
+    tail = spell || t === "MOVE" || /^Tail/.test(st.roll.part || "");
+  return {
+    m,
+    x,
+    um: m && t !== "MOVE" && tail && tailKinds(o).includes(spell ? "SPELL" : "PHYS") ? 1 : 0,
+    ux: x && tail && TAIL_X[o.tier | 0](st, t, ts && ts.e && ts.e.g) ? 1 : 0
+  };
+}
+// AP left for an Action the Tail's own AP can't pay
+const tailFree = (st, P) => (st.cur.ap | 0) - Math.min(st.cur.ap | 0, P.m - P.um + (P.x - P.ux));
+const tailOn = st => st === ST && !!st.cur.inBattle && auto("actAP") && (st.cur.ap | 0) > 0;
+function tailSpend(st, o, t, n, P) {
+  const u =
+    st.cur.tailAP && st.cur.tailAP.turn === st.cur.turn ? st.cur.tailAP : (st.cur.tailAP = { turn: st.cur.turn });
+  if (n > 0 && P.ux) {
+    u.x = 1;
+    n--;
+  }
+  if (n > 0 && P.um) u.m = 1;
+}
+let TAIL_WAS = null;
 REG("Prehensile Tail", {
   order: 20,
+  entryUI(st, o, list, i) {
+    if ((o.tier | 0) < 9) return "";
+    return `<label class="inline small" style="margin-top:4px">Additional Action ${sel(
+      `${list}.${i}.tailK`,
+      [
+        ["", "Physical Offensive Rolls"],
+        ["SPELL", "Spells"]
+      ],
+      o.tailK || "",
+      'style="width:auto"'
+    )}</label>`;
+  },
+  block(st, o) {
+    const t = st.roll.type || "",
+      sp = rollIsSpell();
+    if (!tailOn(st) || st.roll.counter || st.roll.autoAP === false || !(OFFR.includes(t) || sp)) return;
+    if (((st.cur.free || {})[sp ? "SPELL" : t] | 0) > 0 || st.cur.wombCast || (st.cur.freeCast || {}).noAP) return;
+    const bd = st.cur.bdraw;
+    if (t === "ATT" && bd && bd.id === st.roll.weapon && bd.turn === st.cur.turn) return;
+    const P = tailPool(st, o, t),
+      w = rollAPBase(curSR(), sp && t.startsWith("SPELL:") ? t.slice(6) : null, curTraitSpell()) * cmbN(st);
+    if (w > 0 && w > tailFree(st, P))
+      return [
+        "Prehensile Tail",
+        "The AP left is the Tail's own: " +
+          (P.m
+            ? tailKinds(o)
+                .map(k => (k === "PHYS" ? "a Physical Offensive Roll" : "a Spell"))
+                .join(" or ") + " with the Tail"
+            : "") +
+          (P.x ? (P.m ? ", and " : "") + "its type's +1 AP" : "")
+      ];
+  },
+  // a new battle's Turn 1 isn't the last one's
+  battleStart(st) {
+    delete st.cur.tailAP;
+  },
+  preRoll(st, o) {
+    TAIL_WAS = tailOn(st) ? { st, ap: st.cur.ap | 0, t: st.roll.type, P: tailPool(st, o, st.roll.type || "") } : null;
+  },
+  afterRoll(st, o) {
+    const W = TAIL_WAS;
+    TAIL_WAS = null;
+    if (W && W.st === st && W.ap > (st.cur.ap | 0)) tailSpend(st, o, W.t, W.ap - (st.cur.ap | 0), W.P);
+  },
+  // changing Positions: only Bouncy's own AP is for it
+  moveStop(st, o) {
+    if (!tailOn(st)) return;
+    const P = tailPool(st, o, "MOVE");
+    if (tailFree(st, P) < 1) return "The AP left is the Prehensile Tail's own (not for changing Positions).";
+  },
+  moved(st, o, voluntary) {
+    if (!voluntary || !tailOn(st) || (o.tier | 0) !== 3) return;
+    const P = tailPool(st, o, "MOVE");
+    if (P.ux) tailSpend(st, o, "MOVE", 1, P);
+  },
   orders: { "always.damaged": 20.5 },
   // Draconic: Tail Attacks can Knock Down
   always: {

@@ -1000,7 +1000,8 @@ function shapeHP(st, m, change) {
   const a = compute(st),
     was = Object.fromEntries(a.parts.map(p => [p.n, a.maxOf(p.n)]));
   if (m !== 2 && !st.cur.shapeSnap) st.cur.shapeSnap = { m, max: Object.assign({}, st.hpMax) };
-  change();
+  if (m === 3) change();
+  else dwKeep(st, m, change); // True and False Shapeshifter (3: another Spell's)
   const b = compute(st),
     now = b.parts.map(p => p.n),
     gone = Object.keys(was).filter(n => !now.includes(n)),
@@ -1039,6 +1040,7 @@ function shapeHP(st, m, change) {
 }
 // undoes the alterations of one kind (mode 1 or 3); keep: they stay for good instead
 function shapeUndo(st, m, keep) {
+  dwDrop(st, m, keep ? 2 : null);
   const L = (st.cur.shapeOff || []).filter(x => x.m === m);
   if (keep) st.chars.forEach(o => o.shaped === m && (o.shaped = 2));
   else {
@@ -1556,6 +1558,21 @@ function gemCap(st, o) {
   // Tsukumogami · Ideal (reg/mods-tsuku.js): Extra Extraordinary doubles it, Fundamental Force Imbalance's Max MM lowers it
   return v > 0 ? Math.max(0, v * (idealOn(o, "Extra Extraordinary") ? 2 : 1) + ffiItem(o).MM) : v;
 }
+// where an Accessory storing Mana sits: the Wearable Item it is Attached to, the Body Part picked for it, its slot, else its name
+const jewHosts = st =>
+  (st.items || [])
+    .filter(x => x.eq && !x.dropped && BYKEY[x.key] && BYKEY[x.key].g === "Apparel" && !regRec(x, "jewelry"))
+    .map(x => [x.id, itemName(x), (x.od ?? itemProps(BYKEY[x.key], x).od) !== 0 && !x.broken])
+    .concat(
+      (st.clothes || [])
+        .filter(c => c.eq !== false)
+        .map(c => [c.id, c.name, !c.parts || Object.keys(c.parts).some(p => effCd(c, p) > 0)])
+    );
+const regRec = (x, k) => !!((REGS[BYKEY[x.key].n] || {}).rules || {})[k];
+const gemPlace = (st, o) => {
+  const h = o.attTo && jewHosts(st).find(x => x[0] === o.attTo);
+  return h ? h[1] : o.jewPart || o.slot || itemName(o);
+};
 const gemItems = st => (st.items || []).filter(o => itemActive(o) && gemCap(st, o) > 0);
 // Mana stores (user ruling 2026-11-27): filling and absorbing cost 0 AP, but 1 AP for a character with Energy Blast or Dedicated
 // Warrior (rule gemTransfer). The Hair of a Rapunzel character (rule hairStore) is a store too: st.cur.hair, up to Hair MM

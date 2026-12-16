@@ -511,6 +511,7 @@ REG("Command", {
     if (S.cmd) return "Order" + (S.cmd.order ? ": " + S.cmd.order : "") + " · " + S.cmd.succ + "/3 Resistances";
   },
   curse: {
+    spoken: 1,
     can: (st, o) => !(bcS(o).cd > st.cur.turn),
     on: (st, o, c) => {
       bcS(o).cmd = { by: c.by, succ: (bcS(o).cmd || {}).succ | 0, order: c.order || "" };
@@ -1449,6 +1450,7 @@ REG("Task", {
     }
   },
   curse: {
+    spoken: 1,
     on: (st, o, c) => {
       bcS(o).task = { by: c.by, what: c.order || "" };
       const by = c.by ? tabOf(c.by) : null;

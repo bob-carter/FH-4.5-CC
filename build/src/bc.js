@@ -116,6 +116,16 @@ function curseAct(st, n, ctx, mode) {
       return n + ": no effect (" + pc + ")";
     }
   }
+  // Gags: no Command or Task from a gagged Character (but in a Magical Bond, where the words go mind to mind)
+  if (mode === "on" && ctx.by && D.spoken) {
+    const by1 = tabOf(ctx.by),
+      gg = by1 && by1 !== st && !telepathic(by1) && gagged(by1);
+    if (gg) {
+      const t = n + ": " + tabName(by1) + " is gagged (" + gg + ")";
+      bcLog(st, "Curse: " + n, t);
+      return t;
+    }
+  }
   if (mode === "on" && D.can && !D.can(st, o, ctx)) return "";
   const r =
     D.noRoll && mode === "on"

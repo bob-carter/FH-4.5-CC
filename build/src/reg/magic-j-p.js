@@ -88,13 +88,13 @@ function drainEnemy(A, t) {
     aC = computeFor(A);
   if (rnd(2) === 1) {
     const b = compute(t),
-      was = b.parts.reduce((a, p) => a + b.maxOf(p.n), 0);
+      was = hpSum(b);
     t.cur.ldHP = Math.min(100, (t.cur.ldHP | 0) + pc);
     const c = compute(t);
     c.parts.forEach(p => {
       if (c.hpOf(p.n) > c.maxOf(p.n)) t.hp[p.n] = c.maxOf(p.n);
     });
-    const lost = was - c.parts.reduce((a, p) => a + c.maxOf(p.n), 0);
+    const lost = was - hpSum(c);
     if (!cyPart(A, "Main Body")) A.hp["Main Body"] = Math.min(aC.maxOf("Main Body"), aC.hpOf("Main Body") + lost);
     return " · Level Drain: d2 = 1, Max HP −" + pc + "% (−" + lost + "), " + tabName(A) + " recovers as much HP" + end;
   }
@@ -118,6 +118,42 @@ function drainStats(A, t, L) {
     note: "The stolen Level's Stat Bonus"
   });
   return " · " + tabName(A) + " +" + m[1] + " " + m[0] + " (its Stat Bonus)";
+}
+// "They will Lose 1 Level along with All Stat Bonuses and Traits that they had gained with that Level": as many of their newest Traits
+// as Trait Points that Level gave (n), while they have spent them; Off until the Level comes back. An Enemy Drainer can use them
+function drainLose(t, A, n) {
+  const c = compute(t),
+    k = Math.min(n, Math.max(0, c.tpUsed - (c.stats.TP | 0) - (c.stats.TPM | 0) - (c.stats.TPP | 0)));
+  if (!(k > 0)) return "";
+  const L = t.traits.filter(x => x.on !== false && !x.free && !x.copied && BYKEY[x.key]).slice(-k);
+  L.forEach(x => {
+    x.on = false;
+    x.drainTo = TAB_ID(A);
+    if (A.id.type === "Enemy" && !A.traits.some(y => y.key === x.key))
+      A.traits.push(
+        Object.assign(JSON.parse(JSON.stringify(x)), {
+          id: uid(),
+          on: true,
+          drainTo: undefined,
+          copied: "Level Drain (Level)",
+          drainOf: TAB_ID(t),
+          free: true
+        })
+      );
+  });
+  return L.length ? " · Trait" + (L.length > 1 ? "s" : "") + " lost: " + L.map(x => BYKEY[x.key].n).join(", ") : "";
+}
+// the Levels returned (by: the Drainer, or every one): their Traits too
+function drainBack(t, by) {
+  t.traits.forEach(x => {
+    if (x.drainTo && (!by || x.drainTo === by)) {
+      x.on = true;
+      delete x.drainTo;
+    }
+  });
+  TABS.forEach(A => {
+    if (!by || TAB_ID(A) === by) A.traits = A.traits.filter(x => x.drainOf !== TAB_ID(t));
+  });
 }
 const drained = st => st.traits.filter(x => x.copied === "Level Drain");
 REG("Level Drain", {
@@ -143,6 +179,7 @@ REG("Level Drain", {
       const n = A && A !== st && (A.cur.drainBy || {})[TAB_ID(st)] | 0;
       if (!n || !defeatedNow(st)) return;
       A.lvl.level += n;
+      drainBack(A, TAB_ID(st));
       A.cur.drained = Math.max(0, (A.cur.drained | 0) - n);
       delete A.cur.drainBy[TAB_ID(st)];
       fxList(st)
@@ -290,7 +327,7 @@ REG("Life Devour", {
       }
       const pc = devourPct(ST, t),
         tC = computeFor(t),
-        hp = fl((tC.parts.reduce((a, p) => a + tC.maxOf(p.n), 0) * pc) / 100),
+        hp = fl((hpSum(tC) * pc) / 100),
         mm = fl((tC.stats.MM * pc) / 100);
       ST.cur.devoured = (ST.cur.devoured || []).concat(TAB_ID(t));
       const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head";

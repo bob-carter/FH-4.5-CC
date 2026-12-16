@@ -878,7 +878,7 @@ REG("Wordless Connection", {
         t = tabOf(el.value),
         me = TAB_ID(ST);
       if (!b || !t || t === ST || !b.members.includes(TAB_ID(t))) return;
-      const shut = s => (wornRule(s, "noOral") ? "gagged" : (s.pen.Oral | 0) > 0 ? "Mouth is penetrated" : "");
+      const shut = s => (gagged(s) ? "gagged" : (s.pen.Oral | 0) > 0 ? "Mouth is penetrated" : "");
       const w = shut(ST) || (shut(t) && tabName(t) + ": " + shut(t));
       if (w) {
         note("No Special Kiss: " + w + ".");

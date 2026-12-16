@@ -372,7 +372,7 @@ function apoDrink(by, f, t) {
 // Lewd, Violate without an Elemental imbue) pass through them both ways until they are Made Physical (its toggle); the
 // immunities below; "Can only Cast Anima Imbued Spells"; "Cannot carry Any Items except Soul Fragments or Apparition Tsukumogami";
 // Made Physical by Contact with Milk or Semen, or Any Anima Imbued Physical Action or Spell (for the Remainder of the Battle).
-// Still open (the partial table): shared HP, no healing
+// One HP pool for every Body Part (engine.js appHP)
 const APP_PHYS = ["ATT", "GRA", "LEW", "VIO"];
 const appGhost = t => {
   const o = recOf(t, "Apparition");
@@ -422,6 +422,21 @@ REG("Apparition", {
       ? ["Cannot carry Any Items except Soul Fragments or Apparition Tsukumogami (" + L.map(itemName).join(", ") + ")"]
       : [];
   },
+  // one HP pool (engine.js appHP), gathered as a Duplicate's is
+  sync(st) {
+    if (st.cur.dupOf) return;
+    const c = compute(st);
+    if (!c.hpPool) return;
+    if (!st.cur.appPool) {
+      // just became one: what their Body Parts have left together
+      st.hp = {
+        "Main Body": c.parts.reduce((a, p) => a + Math.max(0, st.hp[p.n] ?? st.hpMax[p.n] ?? p.def), 0)
+      };
+      st.cur._dupHp = st.hp["Main Body"];
+      st.cur.appPool = 1;
+    }
+    dupPoolSync(st, 1);
+  },
   semen(st, o) {
     return appMakePhys(st, o, "Semen");
   },
@@ -432,6 +447,18 @@ REG("Apparition", {
     if (p && p.anima) return appMakePhys(st, o, "an Anima Imbued action");
   },
   always: {
+    // no longer an Apparition: each Body Part keeps the same share of its Max HP
+    sync(st) {
+      if (!st.cur.appPool) return;
+      const c = compute(st);
+      if (c.hpPool) return;
+      const mx = hpSum(c),
+        f = mx > 0 ? Math.min(1, Math.max(0, (st.cur._dupHp ?? mx) / mx)) : 1;
+      delete st.cur.appPool;
+      delete st.cur._dupHp;
+      st.hp = {};
+      if (f < 1) c.parts.forEach(p => (st.hp[p.n] = fl(c.maxOf(p.n) * f)));
+    },
     block(st) {
       if (!physRoll(st)) return;
       const T = rollTargets().find(t => t !== st && appGhost(t));
@@ -445,6 +472,11 @@ REG("Apparition", {
   // Made Physical (Milk / Semen, Anima, light) lasts for the Remainder of the Battle
   battleEnd(st, o) {
     if (o.c) delete o.c["Made Physical (Milk / Semen / Anima / light)"];
+    // "HP cannot be Restored. Does Reset at the End of Battle."
+    if (!st.cur.dupOf) {
+      st.hp = {};
+      delete st.cur._dupHp;
+    }
   }
 });
 REG("Battle Dancer", {
@@ -453,6 +485,9 @@ REG("Battle Dancer", {
   missed(A, o, p, k, T) {
     if (p.type !== "ATT" || k !== "EVA" || !p.bot || !/Leg/.test(p.using || "") || !T || rangeBetween(A, T) !== "Near")
       return;
+    // Clawed Feet, Jagged: "Battle Dancer Penalty for Rolling within the Bottom Percent of Dice is Removed"
+    const dc = recOf(A, "Dangerous Claws");
+    if (dc && /Feet: Jagged/.test((tierOf(BYKEY[dc.key], dc, 1) || [""])[0])) return;
     // Right To Bear Legs with Dedicated Warrior (~Item Mastery~): disabled for Any Leg Equipped with a Weapon
     if (
       regRule(A, "legWeapons") &&
@@ -762,6 +797,31 @@ function dwFreeCast(st) {
     return false;
   }
 }
+// a Transformation (change) that mustn't change a Dedicated Warrior's MM or MR: what it changed is kept in cur.dwAdj[slot] and taken
+// back in compute. dwDrop: the Transformation is undone
+function dwKeep(st, slot, change) {
+  const on = !!regRule(st, "dwUpgrades"),
+    at = () => {
+      const c = compute(st);
+      return { MM: c.g("MM").add, MR: c.g("MR").add };
+    },
+    a = on && at();
+  const r = change();
+  if (on && regRule(st, "dwUpgrades")) {
+    const b = at(),
+      w = ((st.cur.dwAdj = st.cur.dwAdj || {})[slot] = st.cur.dwAdj[slot] || { MM: 0, MR: 0 });
+    w.MM += a.MM - b.MM;
+    w.MR += a.MR - b.MR;
+  }
+  return r;
+}
+function dwDrop(st, slot, to) {
+  const D = st.cur.dwAdj,
+    w = D && D[slot];
+  if (!w) return;
+  delete D[slot];
+  if (to != null) D[to] = { MM: (D[to] ? D[to].MM : 0) + w.MM, MR: (D[to] ? D[to].MR : 0) + w.MR };
+}
 REG("Dedicated Warrior", {
   order: 0, // explicit since v0.7.41.0: the default it always ran at
   rules: { dwUpgrades: 1, gemTransfer: 1 },
@@ -984,8 +1044,7 @@ const drakeTal = st => {
 const mouthShut = () =>
   hasName(ST, "Headless") ? "Headless: no Mouth" : (ST.pen.Oral | 0) > 0 ? "Mouth is penetrated" : "";
 // Debilitating Roar: an Item held in the Mouth (Mouthful) blocks it as well, and so does a Gag (Items, Gags)
-const roarShut = () =>
-  mouthShut() || (mouthItem(ST) ? "An item is held in their Mouth" : wornRule(ST, "noOral") ? "Gagged" : "");
+const roarShut = () => mouthShut() || (mouthItem(ST) ? "An item is held in their Mouth" : gagged(ST) ? "Gagged" : "");
 REG("Draconic Spirit", {
   order: 20,
   special: {

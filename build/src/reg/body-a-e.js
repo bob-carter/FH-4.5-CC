@@ -503,7 +503,7 @@ REG("Bite Down", {
   reaction: {
     // Sharp Fangs: "Automatically grants Bite Down"
     // Gags prevent Bite Down (Items: Gags)
-    has: () => (hasName(ST, "Bite Down") || hasName(ST, "Sharp Fangs")) && !wornRule(ST, "noOral"),
+    has: () => (hasName(ST, "Bite Down") || hasName(ST, "Sharp Fangs")) && !gagged(ST),
     when: p => p.type === "VIO" && p.zone === "O",
     roll: "ATT",
     label: "Bite Down (Attack)",
@@ -1208,6 +1208,29 @@ REG("Surgical Precision", {
     if (key === "SPELL" && l && (o.c || {})[l]) return L.concat(PHYS_ST.map(n => ({ n, src: "Surgical Precision" })));
   }
 });
+function clawExtend(st) {
+  const feet = clawedFeet(st),
+    c = computeFor(st),
+    d = c.stats.BPD | 0,
+    L = (st.items || []).filter(o => {
+      if (!itemActive(o)) return false;
+      const n = BYKEY[o.key].n;
+      return feet
+        ? ["Footwear", "Socks", "Rad Wheels", "Artificial Lift"].includes(n) &&
+            !/Skateboard|Wings|Jetpack/i.test(tierName(o))
+        : n === "Gloves" && !/Fingerless/.test(tierName(o));
+    });
+  if (!L.length || d <= 0) return;
+  const P = c.parts.map(p => p.n).filter(n => (feet ? /Leg/ : /Arm/).test(n));
+  P.forEach(n => (st.hp[n] = Math.max(0, c.hpOf(n) - d)));
+  (st.log = st.log || []).unshift({
+    title: "Dangerous Claws",
+    body:
+      "Claws extended through their " + L.map(itemName).join(", ") + ": " + P.map(n => n + " −" + d + " HP").join(", "),
+    turn: st.cur.turn,
+    t: Date.now()
+  });
+}
 REG("Dangerous Claws", {
   order: 30,
   // Retractable: "Can Disable and Enable Clawed Hands (Feet) for 0 AP"
@@ -1215,9 +1238,22 @@ REG("Dangerous Claws", {
     if (!/Retractable/.test((tierOf(BYKEY[o.key], o, 1) || [""])[0])) return "";
     return `<div class="small" style="margin-top:4px">${chk(`${list}.${i}.retr`, !!o.retr, "Claws Disabled (Retractable, 0 AP)")}</div>`;
   },
+  // Clawed Feet: "Additional Effects can be given if the Character has Battle Dancer"
+  ownWarn(st, o) {
+    return clawedFeet(st) && !hasName(st, "Battle Dancer")
+      ? ["Clawed Feet's Additional Effects need Battle Dancer"]
+      : [];
+  },
   // Disabled Clawed Hands: the "while Clawed Hands are Enabled" penalty is off
   sync(st, o) {
     if (clawsIn(st) && o.c) for (const k of Object.keys(o.c)) if (/while enabled/.test(k)) o.c[k] = false;
+    if (o.c && o.c["Leg attack"] && clawedFeet(st) && !hasName(st, "Battle Dancer")) o.c["Leg attack"] = false;
+    // "if they extend their Claws while still having Any Gloves Equipped, this will inflict Damage on them" (Clawed Feet: Footwear,
+    // Socks, Roller Skates, Jet Boots): their own Base Physical Damage to each Arm / Leg wearing one (assumption: no amount is given)
+    const inn = clawsIn(st);
+    if (o.retrIn && !inn) clawExtend(st);
+    if (inn) o.retrIn = 1;
+    else delete o.retrIn;
   },
   physStatus(st, o, L, key) {
     if (key !== "ATT" && key !== "GRA") return;
@@ -1345,10 +1381,10 @@ function dupSoulSync(st, others) {
   st.cur._dupSoul = sig;
 }
 // a Duplicate's one HP pool: what each part lost since the last time is summed; a heal of every part counts once
-function dupPoolSync(st) {
-  const mx = st.hpMax["Main Body"];
-  if (!st.cur.dupOf || mx == null) return;
-  const last = st.cur._dupHp ?? mx;
+function dupPoolSync(st, app) {
+  const mx = app ? compute(st).maxOf("Main Body") : st.hpMax["Main Body"];
+  if ((!st.cur.dupOf && !app) || mx == null) return;
+  const last = app && !Object.values(st.hp).some(v => v != null) ? mx : (st.cur._dupHp ?? mx); // st.hp emptied: HP Reset
   let lost = 0,
     got = 0;
   for (const n in st.hp) {

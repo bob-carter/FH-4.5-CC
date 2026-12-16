@@ -438,7 +438,7 @@ function immDamage(st, part, d) {
   const K = immTurn(st);
   K.dmg += d;
   const c = computeFor(st),
-    tot = c.parts.reduce((t, p) => t + (c.maxOf(p.n) | 0), 0);
+    tot = hpSum(c);
   return K.dmg >= Math.max(1, tot) ? immMark(st, "dmg") : "";
 } // Max Total HP with the Immutable parts at their battle-start Max
 // Habitual Defense: the Body Part wears a Destroyed Armor Piece

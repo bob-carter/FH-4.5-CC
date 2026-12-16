@@ -330,7 +330,7 @@ function gagBlock(st) {
 }
 REG("Ball Gag", {
   order: 5,
-  worn: { noOral: 1, noConsumables: 1 },
+  worn: { gag: 1, noOral: 1, noConsumables: 1 },
   // the check for every gag sits here (the attacker's roll), reading each target's worn rules
   always: {
     block(st) {
@@ -338,11 +338,11 @@ REG("Ball Gag", {
     }
   }
 });
-REG("Dildo Gag", { worn: { noOral: 1, noConsumables: 1 } });
-REG("Funnel Gag", { worn: { noOral: 1, noSolid: 1, funnel: 1 } });
+REG("Dildo Gag", { worn: { gag: 1, noOral: 1, noConsumables: 1 } });
+REG("Funnel Gag", { worn: { gag: 1, noOral: 1, noSolid: 1, funnel: 1 } });
 REG("Ring Gag", {
   order: 5,
-  worn: { noSolid: 1 },
+  worn: { gag: 1, noSolid: 1 },
   // no Struggle Rolls until Oral Penetration Stage 3
   applied: {
     dice(w, r, by, D) {
@@ -358,7 +358,7 @@ REG("Ring Gag", {
 // them Roll for Sensitivity": no Penetration of theirs either
 REG("Strap-On Gag", {
   order: 5,
-  worn: { noOral: 1, noConsumables: 1, headViolate: 1 },
+  worn: { gag: 1, noOral: 1, noConsumables: 1, headViolate: 1 },
   itemUI: (st, o, i) => exoUI(true)(st, o, i),
   always: {
     send(st, P, t) {
@@ -419,7 +419,7 @@ function tentGagTurn(w, r, by) {
 }
 REG("Tentacle Gag", {
   order: 5,
-  worn: { noOral: 1, noConsumables: 1 },
+  worn: { gag: 1, noOral: 1, noConsumables: 1 },
   peUI: (st, r, j) =>
     `<span class="muted">${r.pp | 0} PP${r.refr > 0 ? " · refractory" : ""}</span> <label class="inline">Semen ${sel(`peApplied.${j}.balls`, [["", "—"]].concat(PAYLOAD_BALLS.map(n => [n, n])), r.balls || "", 'style="width:auto"')}</label>`,
   applied: {

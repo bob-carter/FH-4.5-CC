@@ -1798,7 +1798,9 @@ function levelDrainTxt(p) {
   if (resCheck(ST, ST.roll.lastS.total, "Level Drain")) return "";
   if (ST.id.type === "Enemy") return drainEnemy(A2, ST);
   const L = ST.lvl.level | 0;
+  const lt0 = compute(ST).levelTraits | 0;
   ST.lvl.level = Math.max(1, L - 1);
+  const lost = L > 1 ? drainLose(ST, A2, lt0 - (compute(ST).levelTraits | 0)) : "";
   ST.cur.drained = (ST.cur.drained | 0) + (L > 1 ? 1 : 0);
   if (L > 1) (ST.cur.drainBy = ST.cur.drainBy || {})[TAB_ID(A2)] = ((ST.cur.drainBy || {})[TAB_ID(A2)] | 0) + 1;
   const sp = specialPick(A2, ST, "Level Drain"); // Each Successful use: One Special Status Effect of their choosing
@@ -1806,6 +1808,7 @@ function levelDrainTxt(p) {
     " · Level Drain: −1 Level (restored after battle)" +
     levelDrainGain(A2, L) +
     drainStats(A2, ST, L) +
+    lost +
     (sp ? " · " + sp : "")
   );
 }

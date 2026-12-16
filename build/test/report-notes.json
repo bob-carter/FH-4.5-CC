@@ -1457,8 +1457,8 @@
   ],
   [
    "Dedicated Warrior",
-   "The Mana exchange (MM / MR for Physical Traits, Roll Bonuses, BPD, SP, HP), the no-Mana rule and the Trait upgrades.",
-   "MM and MR staying static through Amorphous Blob, the Shapeshifters, Cybernetics, Henshin, Magical Girl Transformation and Vibrancy. Upgrades not built: Dressed For The Occasion and Code Swap (Two Traits) are only named."
+   "The Mana exchange (MM / MR for Physical Traits, Roll Bonuses, BPD, SP, HP), the no-Mana rule and the Trait upgrades. MM and MR stay static through Amorphous Blob, the Shapeshifters, Cybernetics, Henshin, Magical Girl Transformation and Vibrancy.",
+   "Upgrades to Dressed For The Occasion and Code Swap (Two Traits): the swap itself is made by hand."
   ],
   [
    "Refined Gold",
@@ -1474,11 +1474,6 @@
    "Mouthful",
    "Held Items and Held Wearables Equipped to the Mouth (a held slot); Oral Penetration and the listed voice actions blocked while one is there; not with a Mask.",
    "Ronove: Dictate (no Seal record)."
-  ],
-  [
-   "Apparition",
-   "No Body (Body Characteristics, Physical Traits, Mana, BPD and WC off); purely Physical actions pass through them both ways until they are Made Physical (automatically by Milk / Semen or an Anima Imbued action, for the Remainder of the Battle; a toggle for light); its immunities; Imbuement for 1 AP; only Anima Imbued Spells; only Soul Fragments / Apparition Tsukumogami carried; a Flashlight in range makes them affected by Physical Actions for 2 Turns. HP cannot be Restored (reset at the End of Battle). Incorporeal makes them Physical for its duration.",
-   "Shared HP; Made Physical by a Cellphone Light (the toggle; an Open rule question)."
   ],
   [
    "Cybernetics",
@@ -1502,13 +1497,8 @@
   ],
   [
    "Dangerous Claws",
-   "Clawed Hands and Feet tiers (Short, Long, Pincers) and the Held Item penalties, as conditions; Bleed / Severed on claw attacks; Retractable's 0 AP Disable / Enable (a checkbox on the row: no claw effects while Disabled); Gloves (except Fingerless) and Footwear, Socks, Roller Skates, Jet Boots impossible to Equip unless Disabled.",
-   "The damage when extending Claws with Gloves or footwear on; Clawed Feet's need for Battle Dancer."
-  ],
-  [
-   "Level Drain",
-   "An Opponent made to Orgasm loses 1 Level (and that Level's Stat Bonuses) unless their Resistance beats that Sensitivity Roll; One Special Status Effect of their choosing with each Successful Drain; a Max of Five per Character per Battle; the EP needed to reach the stolen Level; an Enemy Drainer gains its Stat Bonuses; against an Enemy Max HP or Mana, and a Trait every second Drain; all returned when the Drainer is Defeated by the one they Drained.",
-   "The Level's Traits (the sheet doesn't record which Level a Trait came from)."
+   "Clawed Hands and Feet tiers (Short, Long, Pincers, Jagged) and the Held Item penalties, as conditions; Clawed Feet's Additional Effects only with Battle Dancer; Bleed / Severed on claw attacks; Retractable's 0 AP Disable / Enable (a checkbox on the row: no claw effects while Disabled), with Damage when extended through Gloves or footwear; Gloves (except Fingerless) and Footwear, Socks, Roller Skates, Jet Boots impossible to Equip unless Disabled.",
+   "Clawed Feet spending 1 AP to prevent being moved by the listed Traits, Spells and Items."
   ],
   [
    "Metallic Frame",
@@ -1519,11 +1509,6 @@
    "Projection",
    "High-Pitched Shriek, Ventriloquist, Draconic Spirit: Debilitating Roar, Hypnotic Suggestion, Hypnagogic Tone, Help Me, Command, Task and Triggered reaching Far and Distant Characters.",
    "Ronove: Dictate (the Seal of Ars Goetia's Ronove isn't built)."
-  ],
-  [
-   "Prehensile Tail",
-   "The Tail body part and its Tail AP (lost while Bound or at 0 HP); Serpentine Creature incompatibility; a Bound Tail can't be freed with an Escape Roll and Disables Evasion; the Tail's +20 Evasion against rolls aimed at it. Muscular's +10 Damage on Tail Attacks; Thin, Milking Organ, Bouncy, Mesmerizing and Desirable's +1 AP (lost with the Tail).",
-   "Talented (the Tail's Action isn't held to Physical or Spells, so it changes nothing yet); the type AP isn't held to its listed actions (by hand)."
   ],
   [
    "Multi-Headed",
@@ -1561,19 +1546,14 @@
    "Super Gelatinous's other rules: Stuck, halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle."
   ],
   [
-   "Enchanted Jewelry",
-   "Storing Mana in Accessories (excess Mana, filling and absorbing for 0 AP, 1 AP with Energy Blast / Dedicated Warrior) and drawing from them, Spells included.",
-   "One text-sheet line per Accessory with its Body Part; Attached Jewelry Equipped onto another Wearable Item, Dropping Near the Character when that Item’s ID reaches Zero."
-  ],
-  [
    "Lactation and Milk",
    "Impregnation, the Lactation Curse, White Fountain, Dribble and D.R.A.I.N cause it; Milk Jugs and Mana lost; Dribble gathers Milk; Lactokinesis Spells spend it.",
    "Cybernetics: Breast Mod (Dispenser, Milk Tap); the Thermos and S.P.L.U.R (no records)."
   ],
   [
    "Gags (Items)",
-   "Blocking Oral Penetration and Consumables; the Voice actions, Bite Down and the listed Specials while gagged.",
-   "Autosuggestion, Command and Task while gagged; Custom Acoustikinesis Spells while gagged (Custom Spells are by hand)."
+   "Blocking Oral Penetration and Consumables; the Voice actions, Bite Down, Autosuggestion, Command, Task and the listed Specials while gagged, by every Gag but the Bridle.",
+   "Custom Acoustikinesis Spells while gagged (Custom Spells are by hand); the Bridle (not built) as a Gag."
   ],
   [
    "Wearable Items",
@@ -1604,11 +1584,6 @@
    "False Doll",
    "Decoys against Single-Target rolls (d(Dolls + 1)), moving freely while Threatened.",
    "Dolls as separate Characters (Position, Group Dynamics, shared AP); the AOE roll; not usable while Hidden."
-  ],
-  [
-   "Seal: Marchosias (Loyalty of the Fallen)",
-   "A Complete Summon's Damage Doubled.",
-   "A Partial Summon: Damage, AP and Traits Halved."
   ],
   [
    "Disenchant",

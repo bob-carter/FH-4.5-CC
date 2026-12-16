@@ -204,6 +204,7 @@ const ACT = {
       ST.lvl.level += ST.cur.drained;
       ST.cur.drained = 0;
     }
+    drainBack(ST);
     delete ST.cur.drainBy;
     delete ST.cur.ldN;
     delete ST.cur.ldHP;

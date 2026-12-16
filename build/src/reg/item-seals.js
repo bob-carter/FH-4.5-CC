@@ -12,8 +12,9 @@ const sealHits = (t, o) => !hasItem(t, BYKEY[o.key].n) && !immuneTo(t, BYKEY[o.k
 const anySeal = s => TABS.find(t => demonOf(t) === sealFull(s));
 const foeOf = (a, b) => a !== b && !isAlly(a, b);
 // the Demon's own events on summoning (Otherworldly Entity calls these): change the Entity, then act on the battle
+const sealHeld = st => (st.items || []).find(x => itemActive(x) && /^Seal: /.test(BYKEY[x.key].n));
 function sealSummon(st, e) {
-  const o = (st.items || []).find(x => itemActive(x) && /^Seal: /.test(BYKEY[x.key].n));
+  const o = sealHeld(st);
   if (!o) return "";
   const R = REGS[BYKEY[o.key].n];
   e.cur.entity.seal = BYKEY[o.key].n;
@@ -526,7 +527,17 @@ REG("Seal: Orobas (Faithful)", {
 REG("Seal: Marchosias (Loyalty of the Fallen)", {
   order: 5,
   summon(st, o, e) {
-    e.cur.entity.phys *= 2;
-    e.cur.entity.spell *= 2;
+    const en = e.cur.entity;
+    en.phys *= 2;
+    en.spell *= 2;
+    // "During a Partial Summon they are still able to act … Their Damage, AP, and Number of Traits they would normally have during a
+    // Complete Summon are Halved (Rounded Down)": half of the Doubled Damage
+    if (en.partial) {
+      en.acts = 1;
+      en.phys = fl(en.phys / 2);
+      en.spell = fl(en.spell / 2);
+      e.base.AP = fl(e.base.AP / 2);
+      e.base.TP = fl(e.base.TP / 2);
+    }
   }
 });

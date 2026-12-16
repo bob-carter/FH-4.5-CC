@@ -1552,6 +1552,25 @@
     "the Penetration's end"
    ],
    "note": "{hole: {fx, id, keep, pend}}: the Exotic / Cursed Dildo inside them"
+  },
+  "dwAdj": {
+   "lifetime": "saved",
+   "note": "Dedicated Warrior: the MM and MR each Transformation changed, taken back",
+   "cleared": []
+  },
+  "tailAP": {
+   "lifetime": "battle",
+   "note": "Prehensile Tail: which of its AP is spent on turn .turn",
+   "cleared": [
+    "battleStart"
+   ]
+  },
+  "appPool": {
+   "lifetime": "saved",
+   "note": "An Apparition's Body Parts share one HP pool (_dupHp)",
+   "cleared": [
+    "sync"
+   ]
   }
  }
 }

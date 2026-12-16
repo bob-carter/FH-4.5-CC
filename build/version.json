@@ -1,7 +1,22 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.254.0",
+  "version": "0.7.255.0",
   "changelog": [
+    {
+      "v": "0.7.255.0",
+      "date": "2026-12-16",
+      "notes": [
+        "Otherworldly Entity: with a Seal Equipped, a Partial Summon (half your Total AP, no Penalties, only the Demon's Authority). Marchosias still acts, at half strength.",
+        "Apparition: all Body Parts share one HP pool, full again when a battle ends. A Cellphone Light makes them Physical for 1 Turn, Near only.",
+        "Prehensile Tail: its own AP is only for its Tail Action (Physical or Spell, Talented both) and its type's +1 AP only for its listed Actions.",
+        "Level Drain: the Traits gained with that Level are lost too, and return with it; an Enemy Drainer can use them.",
+        "Dedicated Warrior: MM and MR stay static through Transformations, Cybernetics and Amorphous Blob.",
+        "Dangerous Claws: extending Claws through Gloves or footwear hurts; Clawed Feet's Effects need Battle Dancer; Jagged removes Battle Dancer's penalty.",
+        "Gags: every Gag, the Ring Gag too, stops Voice Actions, Autosuggestion, Command and Task.",
+        "Enchanted Jewelry: pick the Body Part it is worn on (one line each in the text sheet), or Attach it to a Wearable Item: it Drops when that Item breaks.",
+        "Spiritual Object: its Elemental now uses the Spell's Damage as its Potency (it was 0). The v0.7.254.0 notes listed this, but it was only fixed here."
+      ]
+    },
     {
       "v": "0.7.254.0",
       "date": "2026-12-16",
@@ -9,7 +24,7 @@
         "Devious Trap: a Launcher can be added (1 AP, a Grapple Roll). It fires every Restraint in the Trap at an Opponent who becomes Far from it, flying ones too, then stays Deactivated until given more Restraints.",
         "Otherworldly Entity: can Cast every Combat Spell Tier, and starts with the Traits the last one had.",
         "Special Ammo: can be given a Physical Trait (Full Force, Up Close & Personal, Armor Piercing Blow, No Need for Spells, Quick Strike, Whirlwind Dance) instead of an Elemental.",
-        "Special Ammo and the Spiritual Object: their Elemental now uses the Attack's Damage as its Potency (it was 0).",
+        "Special Ammo: its Elemental now uses the Attack's Damage as its Potency (it was 0).",
         "Hat: Novelty takes the Item Effect of a Held Ordinary Item, with its Weight and one use for 0 AP each Turn.",
         "Dubious Consumable: Chastity Barrier Roll and Damage Negation are applied.",
         "Suckle: Milk from a Target with an Elemental is Imbued with it; Creampuff and White Armoury can use it.",

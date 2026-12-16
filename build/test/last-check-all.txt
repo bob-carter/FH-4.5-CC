@@ -1,14 +1,18 @@
-Full check: current v0.7.254.0 against HEAD (591a733)
-Goldens: 2440 / 2441 match; 1 differ: setup:otherworldly entity (entity turns: state)
-Interactions: 26 / 26 match
-Tables: 7 differences (486 entries)
-  ABIL Devious Trap: differs
-  ABIL White Armoury: differs
-  SR Creampuff: differs
-  RX Chastity Barrier: differs
-  RX Mirror: differs
-  TRAIT_BOOSTS : key order differs
-  TRAIT_BOOSTS Special Ammo: added
-Rules: 2799 / 2799 pass
+Full check: current v0.7.255.0 against HEAD (c6bdb36)
+Goldens: 2435 / 2441 match; 6 differ: Body:Prehensile Tail|H (owner attacks: state), Body:Prehensile Tail|E (owner attacks: state), Soul:Apparition|H (setup: state), Soul:Apparition|E (setup: state), Item:Cellphone|H (use it: state/log), Item:Cellphone|E (use it: state/log)
+Interactions: 24 / 26 match
+  casting: setup state, values state, rows state
+  boosts: rolls state, chained and moved state, turns state, battle end state
+Tables: 9 differences (487 entries)
+  ABIL Come Get Some: differs
+  ABIL Attack Order: differs
+  ABIL Ventriloquist: differs
+  ABIL Otherworldly Entity: differs
+  SR Sticks & Stones: differs
+  SR High-Pitched Shriek: differs
+  RX Bite Down: differs
+  CURSE Command: differs
+  CURSE Task: differs
+Rules: 2814 / 2814 pass
 Files: 71 / 71 pass
-FAILED in 241 s
+FAILED in 240 s

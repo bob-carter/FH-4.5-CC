@@ -38,7 +38,11 @@ function rawSheet() {
   );
   L.push("Mana Meter [MM] : " + ST.cur.mm + "/" + s.MM);
   if (s.HAIRMM) L.push("Hair [MP] : " + ST.cur.hair + "/" + s.HAIRMM);
-  if (s.ACCMM) L.push("Accessory [MP] : " + gemItems(ST).reduce((a, o) => a + (o.gemMM | 0), 0) + "/" + s.ACCMM);
+  // "place the additional Mana in its own section below their Main Mana Meter": Accessory [Name of Body Part its Equipped To] [MP] : X/X
+  if (s.ACCMM)
+    gemItems(ST).forEach(o =>
+      L.push("Accessory [" + gemPlace(ST, o) + "] [MP] : " + (o.gemMM | 0) + "/" + gemCap(ST, o))
+    );
   L.push("Mana Recover [MR]: " + sgn(s.MR) + " per Post");
   L.push("Style Points [SP]: " + ST.cur.sp + "/" + s.SP);
   L.push("Weight Capacity [WC]: " + C.weight + "/" + s.WC);

@@ -299,6 +299,37 @@ function cerMet(st, o) {
 }
 // Rad Wheels' Evasion bonus (Roller Skates a pair, Kick Scooter, the Skateboard while Riding)
 const WHEEL_EVA = { "Roller Skates": 4, "Kick Scooter": 8, "Skateboard": 6 };
+// Enchanted Jewelry: where each piece is worn (o.jewPart, the sheet's "Accessory [Body Part]" line), or the Wearable Item it is Attached
+// to (o.attTo): "If the Item has its ID reduced to Zero, the Attached Jewelry will Drop onto the ground Near the Character"
+REG("Enchanted Jewelry", {
+  order: 20,
+  rules: { jewelry: 1 },
+  itemUI: (st, o, i) =>
+    `<label class="inline">Worn on ${sel(
+      `items.${i}.jewPart`,
+      [["", "—"]].concat(computeFor(st).parts.map(p => [p.n, p.n])),
+      o.jewPart || "",
+      'style="width:auto"'
+    )}</label><label class="inline">Attached to ${sel(
+      `items.${i}.attTo`,
+      [["", "nothing"]].concat(jewHosts(st).map(h => [h[0], h[1]])),
+      o.attTo || "",
+      'style="width:auto"'
+    )}</label>`,
+  sync(st, o) {
+    if (!o.attTo || !o.eq || o.dropped) return;
+    const h = jewHosts(st).find(x => x[0] === o.attTo);
+    if (h && h[2]) return;
+    const held = h || (st.items || []).concat(st.clothes || []).find(x => x.id === o.attTo),
+      name = h ? h[1] : "the Item it was Attached to";
+    const broke = h ? !h[2] : !held || held.od === 0 || held.broken;
+    delete o.attTo;
+    if (!broke) return; // only taken off: the Jewelry isn't Attached to it any more
+    const t =
+      itemName(o) + " dropped Near them (" + name + " was Destroyed)" + itemDrop(st, o, "its Item was Destroyed");
+    (st.log = st.log || []).unshift({ title: "Attached Jewelry", body: t, turn: st.cur.turn, t: Date.now() });
+  }
+});
 // Novelty: "Can be given Any One Item Effect from Any Held Ordinary Item" (o.nov: its key). The Effect is an Item record of its own
 // (novHat: the Hat's id) in a slot only the Hat has: no limb, not a Target, gone when the Hat comes off; what breaks it breaks the Hat.
 // "Effects that Cost AP … can be done for 0 AP Once per Turn" (novTurn: the turn it was)

@@ -906,6 +906,9 @@ const apPartLost = (st, P, hpOf, need) => {
   return z ? z.n + " at 0 HP" : "";
 };
 const AP_ONLY = {};
+// Max Total HP: every Body Part's Max HP, or the one pool they share (a Duplicate, an Apparition)
+const hpSum = c => (c.hpPool ? c.maxOf("Main Body") : c.parts.reduce((a, p) => a + (c.maxOf(p.n) | 0), 0));
+const DW_STATIC = ["Amorphous Blob", "Cybernetics", "Magical Girl Transformation", "Vibrancy"];
 
 // ======================= COMPUTE =======================
 function compute(st) {
@@ -1043,7 +1046,10 @@ function compute(st) {
   const hordeN = st.id.type === "Enemy" && st.enemy && st.enemy.horde ? Math.max(1, st.enemy.members | 0) : 1;
   // a Duplicate (Divide & Conquer): "do not have individual HP for each Body Part, but a Single HP Pool": every part shows the Main
   // Body's; dupSync (reg/body-a-e.js) gathers what each part took
-  const pool = !!st.cur.dupOf && st.hpMax["Main Body"] != null;
+  // An Apparition: "All Body Parts share the Same HP": one pool of what its Body Parts' Max HP add up to (appHP)
+  const appHP = !st.cur.dupOf && F.apparition ? parts.reduce((a, p) => a + (st.hpMax[p.n] ?? p.def), 0) : 0;
+  const pool = (!!st.cur.dupOf && st.hpMax["Main Body"] != null) || appHP > 0;
+  C.hpPool = pool;
   const rawMax = n => {
     const p = parts.find(x => x.n === n);
     if (!p) return 0;
@@ -1051,7 +1057,7 @@ function compute(st) {
     // Baleful Transformation: every part's Max HP set to 1 or doubled while its Special Effect lasts
     const bal = typeof fxFlag === "function" ? (fxFlag(st, "hpSet1") ? 1 : fxFlag(st, "hpX2") ? 2 : 0) : 0;
     if (bal === 1) return 1;
-    const v = (st.hpMax[n] ?? p.def) * hordeN * (mechFull(st) ? 2 : 1) * (bal || 1),
+    const v = (appHP || (st.hpMax[n] ?? p.def)) * hordeN * (mechFull(st) ? 2 : 1) * (bal || 1),
       cut = Math.min(100, (st.cur.ldHP || 0) | 0); // Level Drain on an Enemy: this percentage of it lost, Rounded Down
     return cut ? Math.max(0, v - fl((v * cut) / 100)) : v;
   }; // Full Mech Mode: every part's Max HP doubled
@@ -1079,7 +1085,7 @@ function compute(st) {
   const hpOf = n => {
     const p = parts.find(x => x.n === n);
     if (!p) return 0;
-    const mx = (st.hpMax[pool ? "Main Body" : n] ?? p.def) * hordeN;
+    const mx = (appHP || (st.hpMax[pool ? "Main Body" : n] ?? p.def)) * hordeN;
     const v = st.hp[n] ?? (pool ? (st.cur._dupHp ?? st.hp["Main Body"]) : null) ?? mx;
     return capMax ? Math.min(v, capMax[n]) : v;
   };
@@ -1144,6 +1150,9 @@ function compute(st) {
       (!p.op || p.op === "+" ? +v > 0 : p.op === "*" && +v > 1)
     )
       return;
+    // Dedicated Warrior: "Their MM or MR will remain static regardless of the changes made by" these (the Shapeshifters and the forms:
+    // cur.dwAdj, reg/soul-a-d.js dwKeep)
+    if (hasDW && (p.k === "MM" || p.k === "MR") && DW_STATIC.some(n => (src || "").startsWith(n))) return;
     const z = curTent && p.z === "TENT" ? "PART:" + curTent : p.z;
     C.contrib.push(Object.assign({ k: p.k, z, op: p.op, v: +v, src }, curIt ? { it: curIt } : {}, extra || {}));
   };
@@ -1785,6 +1794,11 @@ function compute(st) {
     // Hydra Type: the Number of Actions is the Number of Tentacles above Zero HP
     if (abom && (abom[0].tier | 0) === 1 && tP.length) hydraAP = tP.filter(p => hpOf(p.n) > 0).length;
   }
+  if (hasDW)
+    for (const w of Object.values(st.cur.dwAdj || {}))
+      ["MM", "MR"].forEach(
+        k => w[k] && add(k, w[k], "Dedicated Warrior: " + k + " kept static through a Transformation")
+      );
   const T = totals(C.contrib);
   const SS = statsFrom(T);
   if (allTentDown) {

@@ -459,6 +459,8 @@ function soulReqBlock(st, e) {
   if (/Requires an Equipped Soul Fragment/.test(m) && !soulFragOn(st)) return e.n + " needs an Equipped Soul Fragment";
   return "";
 }
+// "All Gags prevent the following": Voice actions, whichever Gag it is (worn: {gag: 1})
+const gagged = st => wornRule(st, "gag");
 function metaBlock(st, e) {
   if (mustGround(e) && elevOf(st) !== "Grounded") return e.n + " Must Be Grounded (" + elevOf(st) + ")";
   const sb = (e && silenceBlock(st, e.n)) || soulReqBlock(st, e);
@@ -468,7 +470,7 @@ function metaBlock(st, e) {
   if (k === "Mind" && (st.cur.pp | 0) >= 600) return e.n + " (Metaphysical: Mind) can't be used at 600 PP or more";
   if (k === "Voice") {
     if ((st.pen.Oral | 0) > 0) return e.n + " (Metaphysical: Voice) is disabled during Oral Penetration";
-    if (wornRule(st, "noOral")) return e.n + " (Metaphysical: Voice) is disabled while gagged";
+    if (gagged(st)) return e.n + " (Metaphysical: Voice) is disabled while gagged";
     if (fxFlag(st, "silenced")) return e.n + " (Metaphysical: Voice) is disabled by Silence";
     const u = META_USED.get(TAB_ID(st));
     if (u && u.turn === st.cur.turn && u.n !== e.n) return "Only one Voice action a turn (" + u.n + " was used)";
