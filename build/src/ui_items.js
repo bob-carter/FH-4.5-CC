@@ -491,6 +491,8 @@ function useItem(i) {
     if (ip.bad.has("Something")) c.AP *= 2;
     else if (ip.pro.has("Something") && o.usedTurn === ST.cur.turn && ST.cur.inBattle) c.AP = 0;
   }
+  const qd = !!c.AP && qdFree(ST, o); // Quick Draw with Dedicated Warrior: 0 AP, Twice
+  if (qd) c.AP = 0;
   if (auto("abilityCost")) {
     if ((c.AP | 0) > ST.cur.ap) {
       note(e.n + " needs " + c.AP + " AP.");
@@ -522,9 +524,13 @@ function useItem(i) {
   if (res === false) return;
   if (e.s === "Something") o.usedTurn = ST.cur.turn;
   let ipx = "";
+  if (qd) {
+    o.qdN = (o.qdN | 0) + 1;
+    ipx = " · Quick Draw: 0 AP (" + o.qdN + " of 2)";
+  }
   if (e.s === "Ordinary" && ip.pro.has("Ordinary")) {
     ST.cur.sp = Math.min(C.stats.SP, (ST.cur.sp | 0) + 2);
-    ipx = " · Ordinary proficiency: +2 SP";
+    ipx += " · Ordinary proficiency: +2 SP";
   }
   if (auto("abilityCost")) {
     if (c.AP) ST.cur.ap -= c.AP + (fxFlag(ST, "apPlus") ? 1 : 0); // Caffeine: +1 AP

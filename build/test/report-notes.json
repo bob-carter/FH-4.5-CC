@@ -1456,11 +1456,6 @@
    "Ivermectin's Parasitization (no Parasitization in the sheet)."
   ],
   [
-   "Explosive Crash",
-   "An Attack special roll: damage by weight; Blast Radius Tiny one body part, Small every body part, Medium / Large / Massive every character in the group / the group and those Far from it / everyone; pick which Explosive; Physical (a guaranteed Physical Status Effect) or Magical (Spell damage, one Elemental); used up; damage to its carrier sets it off early (damage to the carrier).",
-   "damage to others caught in an early blast; Item Proficiency."
-  ],
-  [
    "Special Ammo",
    "Its EPD counts only while a Ranged Weapon is equipped; one is used up with each ranged weapon Attack; its Era picked on the item, Energy Ammo still Equipped thrown away on a Rest. Its Era must match the Weapon's; Modern 2 AP to Equip (up to 20), Antiquated One at a time. Imbued with a Pure Elemental (carried by the Ranged Attack).",
    "Its Physical Trait."
@@ -1518,7 +1513,7 @@
   [
    "Dedicated Warrior",
    "The Mana exchange (MM / MR for Physical Traits, Roll Bonuses, BPD, SP, HP), the no-Mana rule and the Trait upgrades.",
-   "MM and MR staying static through Amorphous Blob, the Shapeshifters, Cybernetics, Henshin, Magical Girl Transformation and Vibrancy. Upgrades not built: Devious Trap (two Items per AP), Dressed For The Occasion and Massage Therapist (only named), Sticky Goop (Double HP), Quick Draw (used Twice for 0 AP), Code Swap (Two Traits, only named), Demolition Delight (remote Detonation), Proper Cleaning (Gemstone Mana)."
+   "MM and MR staying static through Amorphous Blob, the Shapeshifters, Cybernetics, Henshin, Magical Girl Transformation and Vibrancy. Upgrades not built: Devious Trap (two Items per AP); Dressed For The Occasion, Massage Therapist and Code Swap (Two Traits) are only named."
   ],
   [
    "Refined Gold",
@@ -1584,11 +1579,6 @@
    "Dangerous Claws",
    "Clawed Hands and Feet tiers (Short, Long, Pincers) and the Held Item penalties, as conditions; Bleed / Severed on claw attacks; Retractable's 0 AP Disable / Enable (a checkbox on the row: no claw effects while Disabled); Gloves (except Fingerless) and Footwear, Socks, Roller Skates, Jet Boots impossible to Equip unless Disabled.",
    "The damage when extending Claws with Gloves or footwear on; Clawed Feet's need for Battle Dancer."
-  ],
-  [
-   "Technokinesis",
-   "Code Swap at any time (its Spell version); Gremlin and Virtual Illness Cast as Single-Target Spells (no roll: the Spell Tier sets the Instruction Threshold or the Virus HP).",
-   "Gremlin and Virtual Illness as AOE / Omni Spells; Nitro Charge and Energy Conserver as Sustained Spells (without drawing from a Mana Battery)."
   ],
   [
    "Baleful Transformation",

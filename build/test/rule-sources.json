@@ -43836,5 +43836,39 @@
    "b": "Items",
    "q": "This applies to the Opponent as well"
   }
+ ],
+ "v245.tkScope": [
+  {
+   "b": "Magic",
+   "q": "Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate"
+  },
+  {
+   "b": "Magic",
+   "q": "Both Spells can be Cast without needing to draw from a Mana Battery"
+  }
+ ],
+ "v245.blast": [
+  {
+   "b": "Items",
+   "q": "Damaging the Character carrying it and Anyone around them depending on its Blast Radius"
+  },
+  {
+   "b": "Items",
+   "q": "The Attack Roll Strength of a prematurely detonated Explosive is 50"
+  }
+ ],
+ "v245.dw": [
+  {
+   "b": "Soul",
+   "q": "Newly Equipped Items can be used Twice immediately afterwards for 0 AP"
+  },
+  {
+   "b": "Soul",
+   "q": "Can Remotely Detonate Explosives they create for 1 AP"
+  },
+  {
+   "b": "Soul",
+   "q": "Item Gemstone Mana is Fully Recovered"
+  }
  ]
 }

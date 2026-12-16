@@ -1,9 +1,13 @@
-Full check: current v0.7.244.0 against HEAD (93a9cec)
+Full check: current v0.7.245.0 against HEAD (6c3b55e)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 2 differences (481 entries)
-  TRAIT_BOOSTS Minion Recruitment: differs
-  TRAIT_BOOSTS Otherworldly Entity: differs
-Rules: 2731 / 2731 pass
+Tables: 6 differences (481 entries)
+  ABIL : key order differs
+  ABIL Gremlin: differs
+  ABIL Virtual Illness: differs
+  ABIL Technokinesis: added
+  ABIL Demolition Delight: added
+  SR Explosive Crash: differs
+Rules: 2734 / 2734 pass
 Files: 71 / 71 pass
-FAILED in 232 s
+FAILED in 233 s

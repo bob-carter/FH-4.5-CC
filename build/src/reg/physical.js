@@ -1082,24 +1082,106 @@ REG("Dressed For The Occasion", {
       ")"
   }
 });
+// the two Mana Battery modes, as the effect on t (the Trait's toggle, and their Technokinesis Spell version)
+const TECH_FX = {
+  "Energy Conserver": () => ({
+    name: "Energy Conserver",
+    src: "Energy Conserver",
+    flags: { batteryX: 0.5 },
+    note: "Mana Battery costs halved"
+  }),
+  "Nitro Charge": t => {
+    const pa =
+      t.items.some(x => x.eq && /Power Armor/.test(itemName(x))) ||
+      t.items.some(x => x.eq && (x.mods || []).some(m => m && m.n === "Power Armor Upgrade")); // at least One Power Armor Piece Equipped
+    return {
+      name: "Nitro Charge",
+      src: "Nitro Charge",
+      flags: { batteryX: 2 },
+      mods: pa
+        ? { ATT: 20, GRA: 20, LEW: 20, CUR: 20, VIO: 20, EVA: 20, ESC: 20, STR: 20, BPD: 20, "SD*": 2, "WC*": 3 }
+        : {},
+      note:
+        "Mana Battery costs doubled" +
+        (pa
+          ? "; Power Armor: +20 rolls, +20 BPD, ×3 Weight Capacity, Spell Damage ×2"
+          : "; R.A.P.E: PP they cause doubled; Mech Suit defences per the rule text")
+    };
+  }
+};
+// ends it on t; one kept up as a Spell is Canceled for everyone it is on
+function techFxOff(t, n) {
+  const e = fxNamed(t, n);
+  if (!e) return false;
+  const by = e.sus && tabOf(e.sus.by);
+  if (by) sustainCancel(by, e.sus.link, "toggled off");
+  else removeEffect(t, e.id);
+  return true;
+}
+// Technokinesis, "Nitro Charge & Energy Conserver: Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate. Both
+// Spells can be Cast without needing to draw from a Mana Battery": the Caster's own Mana, and as much at the start of each Turn
+REG("Technokinesis", {
+  ability: {
+    ok: () => (Object.keys(TECH_FX).some(n => hasName(ST, n)) ? "" : "Needs Nitro Charge or Energy Conserver"),
+    ui: () =>
+      sel(
+        "",
+        Object.keys(TECH_FX)
+          .filter(n => hasName(ST, n))
+          .map(n => [n, n + " (Sustained Spell)"]),
+        "",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ) +
+      pickTab(TABS, "on") +
+      tkScopeSel(),
+    use: i => {
+      const n = TECH_FX[i.k] && hasName(ST, i.k) ? i.k : Object.keys(TECH_FX).find(x => hasName(ST, x)),
+        t = tabOf(i.t) || ST,
+        sc = tkScope(i);
+      if (!n) return false;
+      const cd = fxCooldown(ST, n);
+      if (cd || (ST.cur.sustain || []).some(s => s.name === n)) {
+        note(n + (cd ? " was cancelled: it can be cast again in " + cd + " turn(s)." : " is already being sustained."));
+        return false;
+      }
+      const paid = tkPay("Moderate", sc);
+      if (paid === false) return false;
+      const cost = manaAdj(pkCost("Moderate", sc, "Normal", 0), true),
+        link = uid(),
+        L =
+          sc === "Single"
+            ? [t]
+            : sc === "AOE"
+              ? ((groupOf(t) || {}).members || [TAB_ID(t)]).map(tabOf).filter(Boolean)
+              : TABS.slice(),
+        on = L.filter(x => !magicImmune(x, n, false));
+      on.forEach(x => {
+        Object.keys(TECH_FX).forEach(y => techFxOff(x, y));
+        addEffect(
+          x,
+          Object.assign(TECH_FX[n](x), {
+            sus: { link, by: TAB_ID(ST), byName: tabName(ST), spell: n, tier: "Moderate", cost }
+          })
+        );
+      });
+      if (!on.length) return n + ": no effect (immune)" + paid;
+      (ST.cur.sustain = ST.cur.sustain || []).push({ link, name: n, tier: "Moderate", cost, targets: on.map(TAB_ID) });
+      return (
+        n + " on " + on.map(tabName).join(", ") + paid + " · sustained: " + cost + " Mana at the start of each turn"
+      );
+    }
+  }
+});
 REG("Energy Conserver", {
   ability: {
     cost: () => (regRule(ST, "dwUpgrades") ? {} : { AP: 1 }), // Dedicated Warrior (~Tech Savvy~): Toggling On or Off Cost 0 AP
     toggle: () => !!fxNamed(ST, "Energy Conserver"),
     use: () => {
-      const o = fxNamed(ST, "Energy Conserver");
-      if (o) {
-        removeEffect(ST, o.id);
+      if (techFxOff(ST, "Energy Conserver")) {
         return "Energy Conserver off";
       }
-      const n = fxNamed(ST, "Nitro Charge");
-      if (n) removeEffect(ST, n.id);
-      addEffect(ST, {
-        name: "Energy Conserver",
-        src: "Energy Conserver",
-        flags: { batteryX: 0.5 },
-        note: "Mana Battery costs halved"
-      });
+      techFxOff(ST, "Nitro Charge");
+      addEffect(ST, TECH_FX["Energy Conserver"](ST));
       return "Energy Conserver on";
     }
   }
@@ -1386,7 +1468,7 @@ const gremTech = t => {
       })
   };
 };
-// Technokinesis: Gremlin and Virtual Illness Cast as Spells (Single-Target here): no Roll; the Spell Tier sets the highest Instruction
+// Technokinesis: Gremlin and Virtual Illness Cast as Spells (Single-Target, AOE or Omni): no Roll; the Spell Tier sets the highest Instruction
 // Threshold (Minor 10 … Magnificent 90) or the Virus HP (Minor 10 … Magnificent 160); its Mana is the Spell's (tkPay)
 const TK_TIERS = ["Minor", "Moderate", "Major", "Monumental", "Magnificent"],
   TK_GREM = { Minor: 10, Moderate: 30, Major: 50, Monumental: 70, Magnificent: 90 },
@@ -1400,16 +1482,39 @@ const tkSel = () =>
         'class="abil-in" data-in="sp" style="width:auto"'
       )
     : "";
+const tkScopeSel = () =>
+  hasName(ST, "Technokinesis")
+    ? sel(
+        "",
+        [
+          ["Single", "Spell: Single-Target"],
+          ["AOE", "Spell: AOE (their Group)"],
+          ["Omni", "Spell: Omni"]
+        ],
+        "Single",
+        'class="abil-in" data-in="sc" style="width:auto"'
+      )
+    : "";
+const tkScope = i => (["AOE", "Omni"].includes(i.sc) ? i.sc : "Single");
+// who the Spell version reaches: the chosen character, everyone in their Group (Allies included), or everyone but the Caster
+function tkReach(t, sc) {
+  if (sc === "Omni") return TABS.filter(x => x !== ST);
+  if (sc === "AOE") {
+    const g = groupOf(t);
+    return g ? g.members.map(tabOf).filter(x => x && x !== ST) : [t];
+  }
+  return [t];
+}
 // the Spell version's Mana (and its 1 AP), paid before it lands; false when they can't
-function tkPay(tier) {
-  const m = manaAdj(pkCost(tier, "Single", "Normal", 0), true);
+function tkPay(tier, sc) {
+  const m = manaAdj(pkCost(tier, sc || "Single", "Normal", 0), true);
   if (auto("abilityCost")) {
     if ((ST.cur.ap | 0) < 1) return (note("Casting it costs 1 AP."), false);
     if (manaHave(ST) < m) return (note("Casting it at " + tier + " costs " + m + " Mana."), false);
     ST.cur.ap -= 1;
     manaSpend(ST, m);
   }
-  return " (Technokinesis: " + tier + " Spell, −1 AP, −" + m + " Mana)";
+  return " (Technokinesis: " + tier + (sc && sc !== "Single" ? " " + sc : "") + " Spell, −1 AP, −" + m + " Mana)";
 }
 function gremBlock(t, j) {
   const T = gremTech(t),
@@ -1454,24 +1559,24 @@ REG("Gremlin", {
         "",
         'class="abil-in" data-in="k" style="width:auto"'
       ) +
-      tkSel(),
+      tkSel() +
+      tkScopeSel(),
     use: i => {
       const t = tabOf(i.t),
         g = GREMLIN[+i.k];
       if (!t || !g) return false;
-      {
-        const why = gremBlock(t, +i.k);
-        if (why) {
-          note(why + ".");
-          return false;
-        }
+      const sc = TK_GREM[i.sp] && hasName(ST, "Technokinesis") ? tkScope(i) : "Single";
+      const L = tkReach(t, sc).filter(x => !gremBlock(x, +i.k));
+      if (!L.length) {
+        note((gremBlock(t, +i.k) || "nobody there has Tech these Instructions can Target") + ".");
+        return false;
       }
       const sp = TK_GREM[i.sp] && hasName(ST, "Technokinesis") ? i.sp : "";
       if (sp && TK_GREM[sp] < g[1]) {
         note(g[0] + " (" + g[1] + ") needs a higher Spell Tier than " + sp + " (" + TK_GREM[sp] + " or below).");
         return false;
       }
-      const paid = sp ? tkPay(sp) : "";
+      const paid = sp ? tkPay(sp, sc) : "";
       if (paid === false) return false;
       const comp = fxNamed(t, "Virus: Companion");
       const bonus = comp ? (+(comp.flags || {}).companion || 5) * (comp.age | 0) : 0;
@@ -1480,6 +1585,15 @@ REG("Gremlin", {
       const slack = regRule(ST, "dwUpgrades") ? 10 : 0;
       if (r + slack < g[1])
         return "Attack " + r + (bonus ? " (+" + bonus + " Companion)" : "") + " vs " + g[1] + ": the hack fails";
+      L.forEach(x => gremHack(x, g));
+      return (sp ? sp + " Spell" + paid : "Attack " + r) + ": " + L.map(tabName).join(", ") + " hacked (" + g[0] + ")";
+    }
+  }
+});
+// t's Tech is hacked with the Instruction g (the latest replaces the one before)
+function gremHack(t, g) {
+  {
+    {
       t.temps = t.temps.filter(e => !e.name.startsWith("Hacked:"));
       const flags = { hackStr: g[1] };
       const mods = {};
@@ -1518,10 +1632,9 @@ REG("Gremlin", {
           g[1] +
           "+, or 2 AP with Tech Savvy."
       });
-      return (sp ? sp + " Spell" + paid : "Attack " + r) + ": " + tabName(t) + " hacked (" + g[0] + ")";
     }
   }
-});
+}
 REG("Handyman", {
   ability: ABIL.Repair
 });
@@ -1940,29 +2053,11 @@ REG("Nitro Charge", {
     cost: { AP: 1 },
     toggle: () => !!fxNamed(ST, "Nitro Charge"),
     use: () => {
-      const o = fxNamed(ST, "Nitro Charge");
-      if (o) {
-        removeEffect(ST, o.id);
+      if (techFxOff(ST, "Nitro Charge")) {
         return "Nitro Charge off";
       }
-      const e = fxNamed(ST, "Energy Conserver");
-      if (e) removeEffect(ST, e.id);
-      const pa =
-        ST.items.some(x => x.eq && /Power Armor/.test(itemName(x))) ||
-        ST.items.some(x => x.eq && (x.mods || []).some(m => m && m.n === "Power Armor Upgrade")); // at least One Power Armor Piece Equipped
-      addEffect(ST, {
-        name: "Nitro Charge",
-        src: "Nitro Charge",
-        flags: { batteryX: 2 },
-        mods: pa
-          ? { ATT: 20, GRA: 20, LEW: 20, CUR: 20, VIO: 20, EVA: 20, ESC: 20, STR: 20, BPD: 20, "SD*": 2, "WC*": 3 }
-          : {},
-        note:
-          "Mana Battery costs doubled" +
-          (pa
-            ? "; Power Armor: +20 rolls, +20 BPD, ×3 Weight Capacity, Spell Damage ×2"
-            : "; R.A.P.E: PP they cause doubled; Mech Suit defences per the rule text")
-      });
+      techFxOff(ST, "Energy Conserver");
+      addEffect(ST, TECH_FX["Nitro Charge"](ST));
       return "Nitro Charge on";
     }
   }
@@ -2148,7 +2243,15 @@ REG("Professional Dom", {
   }
 });
 REG("Proper Cleaning", {
-  rules: { properCleaning: 1 }
+  rules: { properCleaning: 1 },
+  order: 5,
+  // Dedicated Warrior (~Item Mastery~): "Item Gemstone Mana is Fully Recovered" with a Long Rest
+  rest(st, o, kind) {
+    if (kind !== "long" || !dwFor(st, "Proper Cleaning")) return;
+    const L = gemItems(st).filter(o => (o.gemMM | 0) < gemCap(st, o));
+    L.forEach(o => (o.gemMM = gemCap(st, o)));
+    if (L.length) return "Proper Cleaning: Gemstone Mana Fully Recovered (" + L.map(itemName).join(", ") + ")";
+  }
 });
 // Proper Cleaning after a Long Rest: the Artificial Body (Metallic Frame: every body part; Cybernetics: the cybernetic parts) with HP lost
 function artBodyLost() {
@@ -2177,8 +2280,29 @@ REG("Protector", {
 REG("Quick Change", {
   rules: { quickChange: 1 }
 });
+// Dedicated Warrior: "Newly Equipped Items can be used Twice immediately afterwards for 0 AP": on the Turn it was Equipped (o.eqTurn),
+// its Use button or an Attack with the Weapon, counted in o.qdN (reset as it is Equipped: actions.js)
+const qdFree = (st, o) =>
+  !!o &&
+  !!st.cur.inBattle &&
+  o.eqTurn === st.cur.turn &&
+  (o.qdN | 0) < 2 &&
+  hasName(st, "Quick Draw") &&
+  dwFor(st, "Quick Draw");
+const qdWeapon = (st, key) => key === "ATT" && !!st.roll.weapon && st.items.find(o => o.id === st.roll.weapon);
 REG("Quick Draw", {
-  rules: { quickDraw: 1 }
+  rules: { quickDraw: 1 },
+  order: 20,
+  orders: { apCost: 20.02, offensiveRoll: 20.02 },
+  apCost(st, o, w, spell, ts) {
+    if (w && !spell && !ts && qdFree(st, qdWeapon(st, st.roll.type))) return 0;
+  },
+  offensiveRoll(st, o, key, sr) {
+    const it = !(sr && sr.spell) && qdWeapon(st, key);
+    if (!qdFree(st, it)) return;
+    it.qdN = (it.qdN | 0) + 1;
+    return " · Quick Draw: newly Equipped, 0 AP (" + it.qdN + " of 2)";
+  }
 });
 REG("Quick Retrieval", {
   rules: { quickRetrieval: 1 }
@@ -3142,12 +3266,19 @@ REG("Sticky Goop", {
       giveItem(ST, "Something of Note", GOOP[k] + " (Sticky Goop)", { eq: true });
       const o = ST.items[ST.items.length - 1];
       o.goop = { k, by: TAB_ID(ST), made: ST.cur.turn };
-      o.od = o.odMax = n;
+      o.od = o.odMax = n * (dwFor(ST, "Sticky Goop") ? 2 : 1); // Dedicated Warrior: Double HP
       if (k !== "rope") o.wSet = k === "glob" ? "Medium" : "Heavy";
       const h = heldAssign(ST, o);
       if (h) o.eq = false;
       return (
-        GOOP[k] + " created: " + n + " HP spent, OD " + n + "/" + n + (h ? " (carried: " + h + ")" : " (Equipped)")
+        GOOP[k] +
+        " created: " +
+        n +
+        " HP spent, OD " +
+        o.od +
+        "/" +
+        o.od +
+        (h ? " (carried: " + h + ")" : " (Equipped)")
       );
     }
   },
@@ -3683,12 +3814,15 @@ REG("Virtual Illness", {
         "",
         'class="abil-in" data-in="k" style="width:auto"'
       ) +
-      tkSel(),
+      tkSel() +
+      tkScopeSel(),
     use: i => {
       const t = tabOf(i.t);
       if (!t) return false;
       const sp = TK_VIRUS[i.sp] && hasName(ST, "Technokinesis") ? i.sp : "";
-      const paid = sp ? tkPay(sp) : "";
+      const sc = sp ? tkScope(i) : "Single",
+        L = sc === "Single" ? [t] : tkReach(t, sc).filter(techOf);
+      const paid = sp ? tkPay(sp, sc) : "";
       if (paid === false) return false;
       const ap = Math.max(1, +i.n || 1);
       if (!sp && auto("abilityCost")) {
@@ -3698,6 +3832,14 @@ REG("Virtual Illness", {
         }
         ST.cur.ap -= ap;
       }
+      return L.map(x => virusOn(x, i, sp, ap)).join(" · ") + (paid || "");
+    }
+  }
+});
+// t is infected (One Virus at a Time)
+function virusOn(t, i, sp, ap) {
+  {
+    {
       t.temps = t.temps.filter(e => !e.name.startsWith("Virus"));
       const tech = techOf(t);
       const vf =
@@ -3746,10 +3888,10 @@ REG("Virtual Illness", {
           (i.k === "Multipartite" ? " · " + (regRule(ST, "dwUpgrades") ? 10 : 5) + " True Damage per turn" : "") +
           (i.k === "Companion" ? " · +" + (regRule(ST, "dwUpgrades") ? 10 : 5) + " to Gremlin per turn" : "")
       });
-      return tabName(t) + " infected (" + tech + ", " + vhp + " HP)" + (paid || "");
+      return tabName(t) + " infected (" + tech + ", " + vhp + " HP)";
     }
   }
-});
+}
 REG("Waist Grab", {
   special: {
     roll: "GRA",

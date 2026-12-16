@@ -1800,8 +1800,51 @@ REG("Quick Treatments", {
 
 // ---- Explosives: an Attack special roll with fixed damage by weight; set off early when its carrier takes damage
 // the Explosive the roll uses: the one picked on the roll panel (roll.boomId), else the first one carried
-// Demolition Delight: the Explosives they make deal Double Damage (an Explosive they carry counts as theirs: the sheet doesn't record who made it)
-const demoX = st => (st && hasName(st, "Demolition Delight") ? 2 : 1);
+// Demolition Delight: "All Explosives created by them will have their Damage Doubled": its maker's (o.madeBy: Explosive Cook), else (added
+// by hand) its carrier's
+const boomMaker = (o, st) => (o && o.madeBy && tabOf(o.madeBy)) || st;
+const demoX = (st, o) => {
+  const m = boomMaker(o, st);
+  return m && hasName(m, "Demolition Delight") ? 2 : 1;
+};
+// everyone a blast at T reaches: Medium its Group, Large the Group and those Far from it, Massive everyone
+const boomReach = (T, o) => {
+  const r = boomRadius(o);
+  if (r === "Massive") return TABS.slice();
+  if (r !== "Medium" && r !== "Large") return [T];
+  return TABS.filter(x => x === T || rangeBetween(T, x) === "Near" || (r === "Large" && rangeBetween(T, x) === "Far"));
+};
+REG("Demolition Delight", {
+  // Dedicated Warrior (~Item Mastery~): "Can Remotely Detonate Explosives they create for 1 AP"
+  ability: {
+    cost: { AP: 1 },
+    ok: () =>
+      !dwFor(ST, "Demolition Delight")
+        ? "Needs Dedicated Warrior"
+        : myBooms(ST).length
+          ? ""
+          : "none of their Explosives around",
+    ui: () =>
+      sel(
+        "",
+        myBooms(ST).map(([t, o]) => [TAB_ID(t) + "|" + o.id, tabName(t) + ": " + boomLabel(o)]),
+        "",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ),
+    use: i => {
+      const L = myBooms(ST),
+        x = L.find(([t, o]) => TAB_ID(t) + "|" + o.id === i.k) || (!i.k && L[0]);
+      if (!x) return false;
+      return "Remotely Detonated: " + REGS["Explosive Crash"].struck(x[0], x[1], ST, { part: "Main Body" }, 1);
+    }
+  }
+});
+const myBooms = st =>
+  TABS.flatMap(t =>
+    (t.items || [])
+      .filter(o => BYKEY[o.key] && BYKEY[o.key].n === "Explosive Crash" && boomMaker(o, t) === st)
+      .map(o => [t, o])
+  );
 const boomOf = st => {
   const L = itemsNamed(st, "Explosive Crash");
   return L.find(o => o.id === st.roll.boomId) || L[0];
@@ -1877,7 +1920,7 @@ REG("Explosive Crash", {
     },
     dmg: () => {
       const o = boomOf(ST);
-      return o ? boomDmg(o) * demoX(ST) : 0;
+      return o ? boomDmg(o) * demoX(ST, o) : 0;
     },
     land: p => {
       const n = p.boomFx;
@@ -1913,7 +1956,8 @@ REG("Explosive Crash", {
   },
   struck(T, o, A, p, dealt) {
     if (!(dealt > 0)) return;
-    const d = ipState(T).pro.has("Explosive Crash") ? 0 : boomDmg(o) * demoX(T);
+    const full = boomDmg(o) * demoX(T, o),
+      d = ipState(T).pro.has("Explosive Crash") ? 0 : full;
     const i = T.items.indexOf(o);
     if (i >= 0) {
       if ((o.qty || 1) > 1) o.qty--;
@@ -1926,13 +1970,36 @@ REG("Explosive Crash", {
         T.hp[x.n] = Math.max(0, c.hpOf(x.n) - d);
       });
     else T.hp[part] = Math.max(0, c.hpOf(part) - d);
+    // "Damaging the Character carrying it and Anyone around them depending on its Blast Radius. The Attack Roll Strength of a prematurely
+    // detonated Explosive is 50"
+    const others = boomReach(T, o).filter(x => x !== T),
+      M = boomMaker(o, T);
+    others.forEach(x =>
+      pushIncoming(
+        x,
+        T,
+        Object.assign(
+          {
+            type: "ATT",
+            label: "Explosive set off early (" + tabName(T) + "'s)",
+            total: 50,
+            dmg: ipState(x).pro.has("Explosive Crash") && x === M ? 0 : full,
+            def: ["EVA"],
+            multi: 1,
+            multiParts: computeFor(x).parts.map(y => y.n)
+          },
+          o.boomKind === "Magical"
+            ? Object.assign({ magDmg: 1 }, o.boomEl ? { imbue: [o.boomEl] } : {})
+            : { boomFx: o.fxArg || "", sr: "Explosive Crash" }
+        )
+      )
+    );
     return (
       "Explosive set off early: " +
       d +
-      " damage" +
-      (boomWide(o)
-        ? " to " + tabName(T) + " and everyone in its blast (apply to the others by hand)"
-        : " to " + tabName(T))
+      " damage to " +
+      tabName(T) +
+      (others.length ? "; a Strength 50 roll (" + full + " damage) to " + others.map(tabName).join(", ") : "")
     );
   }
 });

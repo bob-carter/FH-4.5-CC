@@ -310,6 +310,7 @@ function afterBind(path, val) {
       if (!cl && val) {
         const it = ST.items[+m[2]];
         it.eqTurn = ST.cur.turn;
+        delete it.qdN; // Quick Draw with Dedicated Warrior (reg/physical.js)
         // Hidden Stash: Weight 1 or lighter (Dedicated Warrior: up to 2 Weight)
         if (
           regRule(ST, "hiddenStash") &&
@@ -1937,6 +1938,7 @@ function offRollExempt(R, key, spell) {
   if (R.autoAP === false || R._interrupt || R._rf || R._rx || R._reroll || R._sloth) return true;
   if (R.counter && R.vs && R.vs === R.counter.vs) return true;
   if (((ST.cur.free || {})[spell ? "SPELL" : key] | 0) > 0) return true; // a free follow-up (Beastly Desire, Molester …)
+  if (!spell && qdFree(ST, qdWeapon(ST, key))) return true;
   const bd = ST.cur.bdraw;
   return !!(
     key === "ATT" &&

@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.244.0",
+  "version": "0.7.245.0",
   "changelog": [
+    {
+      "v": "0.7.245.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Technokinesis: Gremlin and Virtual Illness can be Cast as AOE or Omni Spells, and Nitro Charge and Energy Conserver as Sustained Spells.",
+        "An Explosive set off early sends a Strength 50 roll to everyone in its Blast Radius; Demolition Delight doubles the Explosives its owner made, whoever carries them.",
+        "Dedicated Warrior: Sticky Goop Double HP, Quick Draw two 0 AP uses, Demolition Delight remote Detonation, Proper Cleaning Gemstone Mana."
+      ]
+    },
     {
       "v": "0.7.244.0",
       "date": "2026-12-15",
