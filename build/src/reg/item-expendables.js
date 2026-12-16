@@ -1903,6 +1903,15 @@ const rangedHeld = st =>
   (st.items || []).some(
     o => itemActive(o) && itemIs(o, "weapon") && /^Ranged/.test((tierOf(BYKEY[o.key], o, 2) || [""])[0])
   );
+const AMMO_EL = [
+  "Incendium: Pure",
+  "Fulgur: Pure",
+  "Glacialis: Pure",
+  "Terra: Pure",
+  "Ventus: Pure",
+  "Nympha: Pure",
+  "Sacratus"
+];
 REG("Special Ammo", {
   order: 5,
   // loaded into a Ranged Weapon (equipped), it can't be aimed at
@@ -1951,7 +1960,22 @@ REG("Special Ammo", {
     )}</label>` +
     (ipState(st).pro.has("Special Ammo")
       ? `<label class="inline">Per Attack ${num(`items.${i}.volley`, o.volley || 1, "s", 'min="1"')}</label>`
-      : ""),
+      : "") +
+    `<label class="inline">Imbued ${sel(`items.${i}.ammoEl`, [["", "none"]].concat(AMMO_EL.map(n => [n, n])), o.ammoEl || "", 'style="width:auto"')}</label>`,
+  // "Each individual piece of Ammo can be … Imbued with a Pure Elemental": a Ranged Attack firing it carries that Elemental
+  send(st, o, P) {
+    if (!o.ammoEl || !AMMO_EL.includes(o.ammoEl) || P.type !== "ATT" || !st.roll.weapon) return;
+    const w = (st.items || []).find(x => x.id === st.roll.weapon);
+    if (
+      !w ||
+      !/^Ranged/.test((tierOf(BYKEY[w.key], w, 2) || [""])[0]) ||
+      (o.load && o.load !== w.id) ||
+      !ammoFits(o, w)
+    )
+      return;
+    if (!(P.imbue || []).includes(o.ammoEl)) P.imbue = (P.imbue || []).concat(o.ammoEl);
+    P.label += " (" + o.ammoEl + " Ammo)";
+  },
   // Energy: Any Ammo still Equipped in the Weapon will become useless and need to be thrown away any time they have a Rest
   rest(st, o) {
     if (o.era !== "Energy" || !o.eq) return;

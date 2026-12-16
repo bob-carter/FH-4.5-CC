@@ -43522,5 +43522,21 @@
    "b": "Items",
    "q": "2 AP to Equip up to 20 Ammo to a Weapon."
   }
+ ],
+ "v234.ammoElem": [
+  {
+   "b": "Items",
+   "q": "Each individual piece of Ammo can be given a Physical Trait or Imbued with a Pure Elemental"
+  }
+ ],
+ "v234.appNoHeal": [
+  {
+   "b": "Soul",
+   "q": "HP cannot be Restored"
+  },
+  {
+   "b": "Soul",
+   "q": "Does Reset at the End of Battle."
+  }
  ]
 }

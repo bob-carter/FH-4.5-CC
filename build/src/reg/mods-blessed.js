@@ -105,6 +105,8 @@ const blessedN = (st, n) => blessedOn(st, n).length;
 const blessedF = (st, up, down) => {
   // every HP recovery passes through "Loved Existence": Chronic Wound (noHeal) rejects all of it
   if (up === "Loved Existence" && st && typeof fxFlag === "function" && fxFlag(st, "noHeal")) return 0;
+  // Apparition: "HP cannot be Restored. Does Reset at the End of Battle." (the reset doesn't come through here)
+  if (up === "Loved Existence" && st && typeof regRule === "function" && regRule(st, "noHPRestore")) return 0;
   // Ferrous Sulfate (Pills & Injectables): Double All HP Recovered
   const u =
       (up ? blessedN(st, up) : 0) +

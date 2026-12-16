@@ -1467,8 +1467,8 @@
   ],
   [
    "Special Ammo",
-   "Its EPD counts only while a Ranged Weapon is equipped; one is used up with each ranged weapon Attack; its Era picked on the item, Energy Ammo still Equipped thrown away on a Rest. Its Era must match the Weapon's; Modern 2 AP to Equip (up to 20), Antiquated One at a time.",
-   "Its Trait or Elemental."
+   "Its EPD counts only while a Ranged Weapon is equipped; one is used up with each ranged weapon Attack; its Era picked on the item, Energy Ammo still Equipped thrown away on a Rest. Its Era must match the Weapon's; Modern 2 AP to Equip (up to 20), Antiquated One at a time. Imbued with a Pure Elemental (carried by the Ranged Attack).",
+   "Its Physical Trait."
   ],
   [
    "Earwear",
@@ -1582,8 +1582,8 @@
   ],
   [
    "Apparition",
-   "No Body (Body Characteristics, Physical Traits, Mana, BPD and WC off); purely Physical actions pass through them both ways until they are Made Physical (automatically by Milk / Semen or an Anima Imbued action, for the Remainder of the Battle; a toggle for light); its immunities; Imbuement for 1 AP; only Anima Imbued Spells; only Soul Fragments / Apparition Tsukumogami carried; a Flashlight in range makes them affected by Physical Actions for 2 Turns.",
-   "Shared HP, HP not Restored (reset at the End of Battle); Made Physical by a Cellphone Light (the toggle; an Open rule question); Incorporeal making them Physical for its duration."
+   "No Body (Body Characteristics, Physical Traits, Mana, BPD and WC off); purely Physical actions pass through them both ways until they are Made Physical (automatically by Milk / Semen or an Anima Imbued action, for the Remainder of the Battle; a toggle for light); its immunities; Imbuement for 1 AP; only Anima Imbued Spells; only Soul Fragments / Apparition Tsukumogami carried; a Flashlight in range makes them affected by Physical Actions for 2 Turns. HP cannot be Restored (reset at the End of Battle).",
+   "Shared HP; Made Physical by a Cellphone Light (the toggle; an Open rule question); Incorporeal making them Physical for its duration."
   ],
   [
    "Animalistic",

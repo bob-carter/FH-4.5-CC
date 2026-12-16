@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.233.0",
+  "version": "0.7.234.0",
   "changelog": [
+    {
+      "v": "0.7.234.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Special Ammo can be Imbued with a Pure Elemental: a Ranged Attack firing it carries that Elemental.",
+        "Apparition: HP cannot be Restored (it still Resets at the End of Battle)."
+      ]
+    },
     {
       "v": "0.7.233.0",
       "date": "2026-12-15",

@@ -398,7 +398,7 @@ const physRoll = st => {
 };
 REG("Apparition", {
   order: 5,
-  rules: { scentless: 1 }, // Nosey Snout can't smell them
+  rules: { scentless: 1, noHPRestore: 1 }, // Nosey Snout can't smell them; HP cannot be Restored (reg/mods-blessed.js blessedF)
   immune: ["Unseen Hand", "Stop", "Time Shift", "Sonic Boom", "Earthquake"],
   immuneTest(st, o, n, b, e) {
     return !!(e && e.b === "Magic" && ["Gyrokinesis", "Vitakinesis", "Polymorphism"].includes(e.g));
