@@ -1,8 +1,10 @@
-Full check: current v0.7.235.0 against HEAD (3b79550)
-Goldens: 2441 / 2441 match
-Interactions: 26 / 26 match
-Tables: 1 differences (479 entries)
-  IMBUE Ventus: Corrupted: differs
-Rules: 2700 / 2700 pass
+Full check: current v0.7.236.0 against HEAD (4ed8f36)
+Goldens: 2437 / 2441 match; 4 differ: Body:Primal Desire: Wet|H (owner is groped: state), Body:Primal Desire: Rock Hard|H (owner is groped: state), Body:Primal Desire: Rock Hard|E (owner is groped: state/log), Curse:Animalistic|E (sensitivity rolls: state)
+Interactions: 25 / 26 match
+  pp watch: pp up state, pp down state, turn state
+Tables: 2 differences (479 entries)
+  FX_DEFS Incorporeal: differs
+  CURSE Animalistic: differs
+Rules: 2705 / 2705 pass
 Files: 71 / 71 pass
-FAILED in 230 s
+FAILED in 229 s

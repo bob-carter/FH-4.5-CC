@@ -1216,9 +1216,13 @@ const WILLING_PCT = [20, 20, 40, 40, 60, 60, 80, 80, 100],
 function willingChance(A, p) {
   if (!A || !p.rawDice || (A.ejac && A.ejac.refractory > 0)) return "";
   if (["Bloom Tentacle", "Scrubber Tentacle"].some(n => tentWith(A, n, p.using))) return ""; // Incapable of Ejaculation
+  if (ejacStale(A)) delete A.cur.ejacRun; // the chance resets after 2 Turns without a trigger
   const r = A.cur.ejacRun && A.cur.ejacRun.part === p.using ? A.cur.ejacRun : { part: p.using, n: 0 };
   r.n++;
   A.cur.ejacRun = r;
+  ejacTrig(A);
+  const held = ejacHeld(A), // after a Delay anything that can cause it triggers it
+    left = delaysLeft(A);
   // a failed Forced Direct raises the next Willing chance as well (Base Mechanics, Forced Direct: ejac.bonus)
   // Quick Shot: its own Willing table, one row better (1 Roll top 20 %, 2 Rolls 40 % … 5 Rolls 100 %)
   const W = regRule(A, "quickShot") ? WILLING_QS : WILLING_PCT;
@@ -1226,7 +1230,7 @@ function willingChance(A, p) {
       100,
       W[Math.min(W.length - 1, r.n - 1)] + (A.cur.ejacBoost | 0) + ((A.ejac && A.ejac.bonus) | 0)
     ),
-    hit = pct >= 100 || p.rawRoll > p.rawDice * (1 - pct / 100);
+    hit = held || pct >= 100 || p.rawRoll > p.rawDice * (1 - pct / 100);
   if (!hit) return "";
   delete A.cur.ejacBoost; /* Handjob (Hypnotic Suggestion): one roll's chance 20 % higher */
   dropWilling(A); // one chance pending at a time: the newest replaces an unanswered one
@@ -1234,25 +1238,32 @@ function willingChance(A, p) {
     id: uid(),
     kind: "willing",
     title: "Willing Ejaculation",
-    text:
-      "Your " +
-      p.using +
-      "'s roll " +
-      p.rawRoll +
-      " (d" +
-      p.rawDice +
-      ") is in the top " +
-      pct +
-      " % for roll " +
-      r.n +
-      " in a row with it: you can Ejaculate (Willing), or Delay it for 0 AP.",
+    text: held
+      ? "Delay was used: your " +
+        p.using +
+        "'s roll Automatically Triggers the Ejaculation" +
+        (left ? ", or Delay it again for 0 AP (" + left + " left)." : "; no Delays left.")
+      : "Your " +
+        p.using +
+        "'s roll " +
+        p.rawRoll +
+        " (d" +
+        p.rawDice +
+        ") is in the top " +
+        pct +
+        " % for roll " +
+        r.n +
+        " in a row with it: you can Ejaculate (Willing), or Delay it for 0 AP.",
     // arg: the roll that caused it (an Outside Ejaculation's Evasion must beat it, ruling 2026-11-27)
-    btns: [
-      { label: "Ejaculate", fn: "willingEjac", arg: p.total | 0 },
-      { label: "Delay (0 AP)", fn: "willingDelay" }
-    ]
+    btns: [{ label: "Ejaculate", fn: "willingEjac", arg: p.total | 0 }].concat(
+      held && !left ? [] : [{ label: "Delay (0 AP)", fn: "willingDelay" }]
+    )
   });
-  return " · " + tabName(A) + ": Willing Ejaculation chance (top " + pct + " %)";
+  return (
+    " · " +
+    tabName(A) +
+    (held ? ": Ejaculation triggered (Delay was used)" : ": Willing Ejaculation chance (top " + pct + " %)")
+  );
 }
 // a Horde and a roll's reach (Base Mechanics, Reaction Against …): Status Effects from Dense Single-Target (Small only), AOE (Small / Medium),
 // Omni (all); non-damaging effects: never Single-Target, AOE Small / Medium, Omni all
@@ -1698,6 +1709,8 @@ function sensLand(p) {
   if (p.bareSkin) R.cloth = "0";
   if (p.noNegSens) ST.cur.noNegSens = 1;
   const ex = p.sensBonus | 0;
+  const top = p.rawDice || p.top != null ? (p.top ? 1 : 0) : null; // Forced Ejaculation reads it (actions-sens.js ejacAuto)
+  if (top != null) ST.cur.sensTop = top;
   ST.cur.lastHit = p.total | 0;
   if (p.ppX) ST.cur.ppX = p.ppX;
   if (p.sexDmgX) {
@@ -1734,6 +1747,7 @@ function sensLand(p) {
   /* the sprayed Milk touches whoever stimulated them */ if (p.doubleSens) {
     if (p.ppX) ST.cur.ppX = p.ppX;
     if (p.anima) ST.cur.sensAnima = 1;
+    if (top != null) ST.cur.sensTop = top;
     doSensRoll(ex, "from " + p.from + " (second roll)");
   }
   R.cloth = kc;

@@ -43554,5 +43554,59 @@
    "b": "Magic",
    "q": "It will reduce the Total Max HP they have for that Body Part"
   }
+ ],
+ "v236.ejacDelay": [
+  {
+   "b": "Base",
+   "q": "Once Delay is used, anything that can cause Ejaculation will Automatically Trigger it"
+  },
+  {
+   "b": "Base",
+   "q": "for a Total of 3 Times before they inevitably blow their load"
+  },
+  {
+   "b": "Base",
+   "q": "if they manage to avoid anything that can Trigger Ejaculation for 2 Turns"
+  }
+ ],
+ "v236.forcedTop": [
+  {
+   "b": "Base",
+   "q": "Any Sensitivity Roll Result of 51 Or Above that doesn’t Target their Cock has a Chance to force an Ejaculation"
+  },
+  {
+   "b": "Base",
+   "q": "If the Roll that Triggered the Sensitivity is within the Top 20 %"
+  }
+ ],
+ "v236.appIncorp": [
+  {
+   "b": "Soul",
+   "q": "will only make them Physical for the duration"
+  }
+ ],
+ "v236.beast": [
+  {
+   "b": "Curses",
+   "q": "They will gain One Bestial Characterstic"
+  },
+  {
+   "b": "Curses",
+   "q": "they will be forced to make a Non-Sexual Sensitivity Roll with a 100 Sided Dice"
+  },
+  {
+   "b": "Curses",
+   "q": "Every Additional +200 PP above 100 PP can cause the Effect to Trigger"
+  }
+ ],
+ "v236.prosthetic": [
+  {
+   "b": "Body",
+   "q": "This Prosthetic is considered a Wearable Unique Item with 20 OD for their Main Body"
+  },
+  {
+   "b": "Body",
+   "q": "The Destruction or Loss of their Prosthetic will result in their inability to Physically Changing Position while Grounded and use Any Actions associated with Legs"
+  }
  ]
 }

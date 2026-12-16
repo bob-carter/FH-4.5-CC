@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.235.0",
+  "version": "0.7.236.0",
   "changelog": [
+    {
+      "v": "0.7.236.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Ejaculation: once Delay is used, anything that can cause one Triggers it (up to the 3 Delays); 2 Turns without a trigger reset the Delays and the Willing chance. Forced Indirect reads the opponent's top 20% from their roll.",
+        "Apparition: Incorporeal makes them Physical while it lasts.",
+        "Animalistic: Beast Transformation gives the chosen Bestial Characteristic, rolls Sensitivity with a d100, and can Trigger again every +200 PP.",
+        "Missing Leg: the Prosthetic's 20 OD; Destroyed or Lost, no movement while Grounded and no Leg Actions."
+      ]
+    },
     {
       "v": "0.7.235.0",
       "date": "2026-12-15",

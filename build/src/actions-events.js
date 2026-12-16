@@ -1071,15 +1071,19 @@ const ACT = {
       climax();
       t += " · Orgasm (PP −800, no negative effects)";
     } else if (z === "CK" && !(ST.ejac.refractory > 0)) {
-      const hit = raw > d * 0.8;
+      const held = ejacHeld(ST),
+        hit = held || raw > d * 0.8;
+      ejacTrig(ST);
       if (hit)
         prompt_(
           "Willing Ejaculation",
-          "Masturbating: roll " + raw + " is in the top 20 %. Ejaculate, or Delay it for 0 AP.",
-          [
-            { label: "Ejaculate", fn: "willingEjac", cls: "primary", arg: raw }, // arg: the roll that caused it
-            { label: "Delay (0 AP)", fn: "willingDelay" }
-          ]
+          held
+            ? "Masturbating after a Delay: it Automatically Triggers the Ejaculation."
+            : "Masturbating: roll " + raw + " is in the top 20 %. Ejaculate, or Delay it for 0 AP.",
+          [{ label: "Ejaculate", fn: "willingEjac", cls: "primary", arg: raw }].concat(
+            // arg: the roll that caused it
+            held && !delaysLeft(ST) ? [] : [{ label: "Delay (0 AP)", fn: "willingDelay" }]
+          )
         );
       t += hit ? " · Willing Ejaculation chance" : "";
     }
@@ -1119,6 +1123,7 @@ const ACT = {
       return;
     }
     ST.ejac.delays++;
+    ejacTrig(ST);
     log("Ejaculation delayed", ST.ejac.delays + "/" + mx);
     commit();
   },

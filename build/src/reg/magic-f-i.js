@@ -1441,12 +1441,20 @@ REG("Incendium: Pure", {
 REG("Incorporeal", {
   // boosted: its Mana cost uses this Spell tier
   boostTier: "Moderate",
-  spellFx: () => ({
-    dis: ROLLSETS.PHYS,
-    flags: { immunePhys: 1 },
-    immune: ["Sonic Boom", "Earthquake", "Terra", "Unseen Hand"], // Bestows Immunity to the following Magic (Unseen Hand added: claim check v26)
-    note: "Immune to Physical actions, Sonic Boom, Earthquake and Terra; can't use Physical actions"
-  })
+  // on an Apparition it does the opposite (Apparition: "The Fourth Method, Incorporeal, will only make them Physical for the
+  // duration the Spell is in effect"): the flag appLit (appGhost, reg/soul-a-d.js), no Physical immunity
+  spellFx: (tier, x) =>
+    x && x.target && recOf(x.target, "Apparition")
+      ? {
+          flags: { appLit: 1 },
+          note: "Made Physical while Incorporeal lasts: affected by Physical actions and able to use them"
+        }
+      : {
+          dis: ROLLSETS.PHYS,
+          flags: { immunePhys: 1 },
+          immune: ["Sonic Boom", "Earthquake", "Terra", "Unseen Hand"], // Bestows Immunity to the following Magic (Unseen Hand added: claim check v26)
+          note: "Immune to Physical actions, Sonic Boom, Earthquake and Terra; can't use Physical actions"
+        }
 });
 REG("Independence", {
   order: 20,

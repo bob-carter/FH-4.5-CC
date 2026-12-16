@@ -12,6 +12,8 @@ function sensRollRaw(extra, label) {
     zone = R.zone || "P";
   const forcedBy = ST.cur.sensFrom;
   delete ST.cur.sensFrom;
+  const trigTop = ST.cur.sensTop; // the Roll that Triggered it was in the opponent's Top 20 % (1 / 0; unset: not known)
+  delete ST.cur.sensTop;
   const anima = !!ST.cur.sensAnima; // set by an Anima Imbued action (encounter.js): its Sexual Damage cuts Max HP
   delete ST.cur.sensAnima;
   const ct = auto("corrTrack");
@@ -268,7 +270,7 @@ function sensRollRaw(extra, label) {
     if (/Convulsions|Contraction/.test(name)) effect += " (note for the opponent)";
   }
   if (chart === "Cock" && !ignore && !(violateEjacOnly(ST) && ST.roll.src !== "Violate")) {
-    if (ST.cur.pp >= 400 || zone === "CK")
+    if ((ST.cur.pp >= 400 || zone === "CK") && !ejacAuto(zone === "CK" ? COCK_CHART.indexOf(row) : -1, trigTop))
       prompt_(
         "Ejaculation check",
         (zone === "CK"
@@ -285,7 +287,7 @@ function sensRollRaw(extra, label) {
         ]
       );
   }
-  if (genit === "Both" && chart === "Pussy" && ST.cur.pp >= 400 && !ignore)
+  if (genit === "Both" && chart === "Pussy" && ST.cur.pp >= 400 && !ignore && !ejacAuto(-1, trigTop))
     prompt_(
       "Ejaculation check (Forced Indirect)",
       "51+ result not targeting the Cock: ejaculates if the triggering roll was in the opponent's top 20%.",
@@ -519,9 +521,61 @@ function ejacRefused(st, what) {
   log("✕ " + what, "Refractory Period: Ejaculation is disabled for " + st.ejac.refractory + " more turn(s)");
   return true;
 }
+// Delays they may still use ("a Total of 3 Times before they inevitably blow their load"; Hold It In 6; Firehose and the like none)
+const delaysLeft = st =>
+  regRule(st, "noEjacDelay") || wornRule(st, "noEjacDelay")
+    ? 0
+    : Math.max(0, (regRule(st, "longEjacDelay") ? 6 : 3) - ((st.ejac && st.ejac.delays) | 0));
+// "Once Delay is used, anything that can cause Ejaculation will Automatically Trigger it"
+const ejacHeld = st => ((st.ejac && st.ejac.delays) | 0) > 0;
+// anything that can Trigger Ejaculation happened this Turn (read by ejacCalm)
+const ejacTrig = st => {
+  st.cur._ejacT = st.cur.turn | 0;
+};
+// "The limit for Delay and chance for a Willing Ejaculation can be Reset if they manage to avoid anything that can Trigger
+// Ejaculation for 2 Turns" (turn start, after the Turn counts up)
+function ejacCalm(st) {
+  if ((st.cur._ejacT | 0) > (st.cur.turn | 0)) st.cur._ejacT = st.cur.turn | 0; // a new battle counts its Turns from 1
+  if (!ejacStale(st) || !(st.ejac.delays || st.ejac.bonus || st.ejac.consec)) return "";
+  st.ejac.delays = 0;
+  st.ejac.bonus = 0;
+  st.ejac.consec = 0;
+  delete st.cur.ejacRun;
+  return "2 Turns without anything that can Trigger Ejaculation: Delays and Willing chance reset";
+}
+// two whole Turns have passed since the last trigger (a new battle restarts the count). A run of rolls on its own is only dropped when
+// the next one would add to it (encounter.js willingChance)
+const ejacStale = st => st.cur._ejacT != null && (st.cur.turn | 0) - st.cur._ejacT > 2;
 const dropWilling = st => {
   st.prompts = (st.prompts || []).filter(p => p.kind !== "willing");
 };
+// A Forced Ejaculation's chance settled without asking (i: its Cock Chart row, −1 Forced Indirect; top: the triggering roll was in
+// the opponent's Top 20 %): yes after a Delay, or for a top roll (every row's range holds the Top 20 %); no for a Forced Indirect
+// whose roll wasn't, unless something could widen the range (a hole, a worn piece). "" = still to ask
+function ejacAuto(i, top) {
+  if (ST.ejac && ST.ejac.refractory > 0) return "";
+  ejacTrig(ST);
+  const held = ejacHeld(ST);
+  if (held || top) {
+    const left = delaysLeft(ST);
+    prompt_(
+      "Ejaculation check",
+      (held
+        ? "Delay was used: anything that can cause Ejaculation Automatically Triggers it."
+        : "The triggering roll was in the opponent's top 20%: they Ejaculate.") +
+        (left ? " They can Delay it for 0 AP (" + left + " left)." : ""),
+      [{ label: "Ejaculated", fn: "ejacForced", arg: i, cls: "primary" }].concat(
+        left ? [{ label: "Delay (0 AP)", fn: "willingDelay" }] : []
+      )
+    );
+    return "yes";
+  }
+  if (i < 0 && top === 0 && !holdsOf(ST).pen.length && !ejacHoleNote(ST)) {
+    log("No Ejaculation", "Forced Indirect: the triggering roll wasn't in the opponent's top 20%");
+    return "no";
+  }
+  return "";
+}
 const PROMPT_FN = {
   // a Forced Activation's pick by the Character who Triggered it (reg/curse.js faChoose)
   faPick(a) {
@@ -833,6 +887,10 @@ function endTurn() {
     }
   }
   ST.cur.turn++;
+  if (auto("turnOther")) {
+    const ec = ejacCalm(ST);
+    if (ec) notes.push(ec);
+  }
   ST.cur.sensThisTurn = 0;
   ST.cur.discount = 0;
   // outside battle, Pleasure goes down 10 every Post (Base Mechanics, Pleasure Reduction)

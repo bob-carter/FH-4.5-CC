@@ -1389,6 +1389,18 @@
    "cleared": [
     "doSensRoll"
    ]
+  },
+  "sensTop": {
+   "lifetime": "scratch",
+   "note": "the roll that brings the next Sensitivity Roll was in the opponent's Top 20 % (1 / 0)",
+   "cleared": [
+    "doSensRoll"
+   ]
+  },
+  "_ejacT": {
+   "lifetime": "saved",
+   "note": "the Turn something last could Trigger an Ejaculation (2 Turns without: Delays reset)",
+   "cleared": []
   }
  }
 }

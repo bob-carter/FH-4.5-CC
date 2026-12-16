@@ -344,8 +344,21 @@ function handicapGone(st, owned) {
   if (!h) return [];
   return [["Left Arm"], ["Left Arm", "Right Arm"], ["Left Leg"], ["Left Leg", "Right Leg"]][h[0].tier | 0] || [];
 }
+// "This Prosthetic is considered a Wearable Unique Item with 20 OD for their Main Body" (o.pros: its OD left, 20 when unset)
+const prosOD = o => ((o.tier | 0) >= 2 ? (o.pros == null || o.pros === "" ? 20 : Math.max(0, o.pros | 0)) : 0);
+// "The Destruction or Loss of their Prosthetic will result in their inability to Physically Changing Position while Grounded and use
+// Any Actions associated with Legs"
+const prosGone = o => (o.tier | 0) >= 2 && (prosOD(o) <= 0 || !!o.prosLost);
 REG("Handicapped", {
   order: 30,
+  entryUI(st, o, list, i) {
+    if ((o.tier | 0) < 2) return "";
+    return `<div class="small" style="margin-top:4px"><label class="inline">Prosthetic OD ${num(`${list}.${i}.pros`, prosOD(o), "xs", 'min="0" max="20"')} / 20</label> ${chk(`${list}.${i}.prosLost`, !!o.prosLost, "Lost")}${prosGone(o) ? ' <span class="chip neg">can\'t move while Grounded or use Legs</span>' : ""}</div>`;
+  },
+  moveStop(st, o) {
+    if (prosGone(o) && grounded(st))
+      return tabName(st) + "'s Prosthetic is Destroyed or Lost: can't Physically Change Position while Grounded.";
+  },
   // missing both Arms: no holding or equipping Items
   equipDeny(st, o) {
     if ((o.tier | 0) === 1) return "Missing both Arms: they can't hold or equip Items";
@@ -355,6 +368,8 @@ REG("Handicapped", {
       k = o.tier | 0;
     if (k === 1 && (OFFR.includes(t) || t.startsWith("SPELL:") || t.startsWith("TSPELL:")))
       return ["Missing both Arms", "No Offensive Rolls or Spells"];
+    if (prosGone(o) && /Leg/.test(st.roll.part || ""))
+      return ["Prosthetic", "Destroyed or Lost: no Actions associated with Legs"];
     if (k === 3 && /Leg/.test(st.roll.part || "")) return ["Missing both Legs", "Rolls with Legs are disabled"];
   },
   raw(st, o, r) {

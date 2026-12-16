@@ -1572,13 +1572,13 @@
   ],
   [
    "Apparition",
-   "No Body (Body Characteristics, Physical Traits, Mana, BPD and WC off); purely Physical actions pass through them both ways until they are Made Physical (automatically by Milk / Semen or an Anima Imbued action, for the Remainder of the Battle; a toggle for light); its immunities; Imbuement for 1 AP; only Anima Imbued Spells; only Soul Fragments / Apparition Tsukumogami carried; a Flashlight in range makes them affected by Physical Actions for 2 Turns. HP cannot be Restored (reset at the End of Battle).",
-   "Shared HP; Made Physical by a Cellphone Light (the toggle; an Open rule question); Incorporeal making them Physical for its duration."
+   "No Body (Body Characteristics, Physical Traits, Mana, BPD and WC off); purely Physical actions pass through them both ways until they are Made Physical (automatically by Milk / Semen or an Anima Imbued action, for the Remainder of the Battle; a toggle for light); its immunities; Imbuement for 1 AP; only Anima Imbued Spells; only Soul Fragments / Apparition Tsukumogami carried; a Flashlight in range makes them affected by Physical Actions for 2 Turns. HP cannot be Restored (reset at the End of Battle). Incorporeal makes them Physical for its duration.",
+   "Shared HP; Made Physical by a Cellphone Light (the toggle; an Open rule question)."
   ],
   [
    "Animalistic",
-   "The Pleasure Thresholds and their Resistance Roll; Mating Season's 300 floor; Instinctive Need's −50s; Breeder's Mindbreak; the Forced Activation table; Animal Babble Disabling voice actions at 600+; Animal Babble's +1 / +2 AP on the voice actions it lists; the Additional Resistance Roll for Every +200 PP above a Threshold.",
-   "Strange Sensitivity (the Non-Erotic places’ Alternate Pleasure table); Beast Transformation giving the Bestial Characteristic (a prompt)."
+   "The Pleasure Thresholds and their Resistance Roll; Mating Season's 300 floor; Instinctive Need's −50s; Breeder's Mindbreak; the Forced Activation table; Animal Babble Disabling voice actions at 600+; Animal Babble's +1 / +2 AP on the voice actions it lists; the Additional Resistance Roll for Every +200 PP above a Threshold. Beast Transformation: the chosen Bestial Characteristic gained, its d100 Sensitivity Roll, and Triggering again every +200 PP when wanted.",
+   "Strange Sensitivity (the Non-Erotic places’ Alternate Pleasure table)."
   ],
   [
    "Exonerate",
@@ -1762,8 +1762,8 @@
   ],
   [
    "Missing Parts",
-   "Armless, Legless, Headless, Off With Their Head and Handicapped (the Missing Arm(s) / Leg(s); the single one is the Left) remove those parts, with no Zero HP Consequences.",
-   "The Missing Leg's Prosthetic (a Wearable Unique Item with 20 OD for the Main Body)."
+   "Armless, Legless, Headless, Off With Their Head and Handicapped (the Missing Arm(s) / Leg(s); the single one is the Left) remove those parts, with no Zero HP Consequences. The Missing Leg's Prosthetic: its 20 OD, and no movement while Grounded or Leg Actions once Destroyed or Lost.",
+   "The Prosthetic as a Wearable Item of its own (targeted by Attacks, repaired, its compatible Modifications): its OD is set by hand."
   ],
   [
    "Vore-ior",
@@ -1777,8 +1777,8 @@
   ],
   [
    "Ejaculation (Base Mechanics)",
-   "400 PP threshold, Forced Direct / Indirect checks, the Forced penalties (−100 Mana, −15 for a Turn), Delay (0 AP, 3 times), the Mana a Willing Ejaculation inside costs; Outside: on one Near Character of the ejaculator's choice, −25 Mana unless their Evasion beats the causing roll (ruling 2026-11-27).",
-   "Forced Indirect's Top 20% read from the triggering roll (it is asked); after a Delay, anything that can cause Ejaculation triggering it Automatically."
+   "400 PP threshold, Forced Direct / Indirect checks, the Forced penalties (−100 Mana, −15 for a Turn), Delay (0 AP, 3 times), the Mana a Willing Ejaculation inside costs; Outside: on one Near Character of the ejaculator's choice, −25 Mana unless their Evasion beats the causing roll (ruling 2026-11-27). After a Delay anything that can cause it Triggers it; Delays and the Willing chance reset after 2 Turns without a trigger; Forced Indirect's Top 20% read from the triggering roll.",
+   "Forced Direct's range (Top 40% and wider) read from the triggering roll: asked unless it is in the Top 20%; the same for a Forced Indirect while a hole or worn piece widens it."
   ],
   [
    "Multiple Rolls (Action Order)",

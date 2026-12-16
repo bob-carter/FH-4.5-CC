@@ -30,6 +30,37 @@ function babbleAP(st, n) {
 // ======================= REGISTRY: Curses =======================
 // One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
 REG("Animalistic", {
+  // Beast Transformation: choosing the Characteristic, gaining it, and Triggering again (beastOptions below)
+  prompts: {
+    beastPick() {
+      const L = beastOptions();
+      if (!L.length) return log("Beast Transformation", "no Bestial Characteristic left to gain");
+      prompt_(
+        "Beast Transformation",
+        "Choose the Bestial Characteristic they gain (Permanent).",
+        L.map(e => ({ label: e.n, fn: "beastGain", arg: e.key }))
+      );
+    },
+    beastGain(key) {
+      const e = BYKEY[key];
+      if (!e || ST.chars.some(o => o.key === key)) return;
+      ST.chars.push({ id: uid(), key, tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {}, on: true });
+      C = compute(ST);
+      const R = ST.roll,
+        keep = { sovr: R.sovr, sovrD: R.sovrD };
+      R.sovr = true;
+      R.sovrD = 100;
+      const t = sensAs(ST, "NE", 0, "Beast Transformation");
+      Object.assign(R, keep);
+      log(
+        "Beast Transformation",
+        e.n + " gained (Permanent" + (e.t ? ": pick its type on the sheet" : "") + ") · " + t
+      );
+    },
+    beastAgain(extra) {
+      curseAct(ST, "Animalistic", { band: 100, extra: extra | 0 });
+    }
+  },
   order: 10,
   orders: { lewdHit: 10.04, ppChange: 10.02 },
   // Breeder (1000 PP): Stage 1 Penetration means Mindbreak
@@ -50,6 +81,18 @@ REG("Animalistic", {
         if (b <= 0) return;
         for (let m = b; m <= p; m += 200)
           if (was < m && !(bcS(o).bands || {})[b]) curseAct(st, "Animalistic", { band: b, extra: m > b ? m - b : 0 });
+          // "After their first Bestial Characteristic, it can be Triggered again if transforming into a Beast is something the
+          // Character deeply wants. Every Additional +200 PP above 100 PP can cause the Effect to Trigger"
+          else if (was < m && b === 100 && m > b)
+            st.prompts.push({
+              id: uid(),
+              title: "Animalistic: Beast Transformation",
+              text: m + " PP reached: it can Trigger again if they deeply want to become a Beast.",
+              btns: [
+                { label: "Let it Trigger", fn: "beastAgain", arg: m - b },
+                { label: "No", fn: "none" }
+              ]
+            });
       });
     if ((bcS(o).bands || {})[300] && !bcS(o).seasonOff && st.cur.pp < 300) {
       st.cur.pp = 300;
@@ -70,7 +113,7 @@ REG("Animalistic", {
           id: uid(),
           title: "Animalistic: Beast Transformation",
           text: "Gain one Bestial Characteristic (permanent), then make a Non-Sexual Sensitivity Roll with a 100-sided die.",
-          btns: [{ label: "OK", fn: "none" }]
+          btns: [{ label: "Choose the Characteristic", fn: "beastPick", cls: "primary" }]
         });
       if (c.band === 1000) S.breeder = 1;
       return {
@@ -117,6 +160,10 @@ REG("Animalistic", {
     }
   }
 });
+// Beast Transformation: "They will gain One Bestial Characteristic … forced to make a Non-Sexual Sensitivity Roll with a 100 Sided
+// Dice. Once the transformation has happened, it is Permanent." The ones they lack and qualify for (reqCheck), one button each
+const beastOptions = () =>
+  E.filter(e => e.b === "Body" && e.s === "Bestial" && !ST.chars.some(o => o.key === e.key) && !reqCheck(e).length);
 REG("Attraction", {
   order: 10,
   orders: { turnStart: 10.11 },
