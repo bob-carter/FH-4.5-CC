@@ -1,11 +1,8 @@
-Full check: current v0.7.251.0 against HEAD (cef3e6f)
-Goldens: 2438 / 2441 match; 3 differ: Body:True Shapeshifter|H (entry action: state/log), Body:True Shapeshifter|E (entry action: state/log), Curse:Sensitivity|E (sensitivity rolls: state)
+Full check: current v0.7.252.0 against HEAD (53a9b5d)
+Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 4 differences (485 entries)
-  ABIL Combo Craft: differs
-  ABIL True Shapeshifter: differs
-  RX : key order differs
-  RX True Shapeshifter: added
-Rules: 2780 / 2780 pass
+Tables: 1 differences (486 entries)
+  ABIL Devious Trap: differs
+Rules: 2786 / 2786 pass
 Files: 71 / 71 pass
-FAILED in 253 s
+FAILED in 239 s

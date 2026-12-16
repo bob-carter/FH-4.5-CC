@@ -1078,6 +1078,22 @@ function doCombatRoll() {
         mulL.push({ src: "Long Reach", op: "*", v: 2 });
       }
     }
+    // an Exotic Dildo's (or a Strap-On's) Exotic Meat: Drill Bit, Prehensile Worm, Bumpy Ride (reg/item-expendables.js exoUse)
+    const exo = key === "VIO" && !spell && !ts ? exoUse(ST).fx : "";
+    if (exo === "drill") {
+      mul += 2;
+      lines.push("×2 Drill Bit");
+      mulL.push({ src: "Drill Bit", op: "*", v: 2 });
+    }
+    if (exo === "worm") {
+      div += 2;
+      lines.push("÷2 Prehensile Worm");
+      mulL.push({ src: "Prehensile Worm", op: "/", v: 2 });
+    }
+    if (exo === "bumpy") {
+      add -= 5;
+      lines.push("−5 Bumpy Ride");
+    }
     if (
       OFFR.includes(key) &&
       /Arm/.test(R.part) &&

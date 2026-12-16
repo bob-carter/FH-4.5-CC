@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.251.0",
+  "version": "0.7.252.0",
   "changelog": [
+    {
+      "v": "0.7.252.0",
+      "date": "2026-12-16",
+      "notes": [
+        "Massage Therapist: both Rolls in a row must use the same Equipment (ruling).",
+        "Devious Trap: a Trap costs at least 1 AP, even one started with a Shield (ruling).",
+        "Exotic Dildo: choose its Exotic Meat (Tying The Knot, Bumpy Ride, Drill Bit, Prehensile Worm). The Strap-On Dildo and Strap-On Gag can have those or the Cursed Dildo's properties."
+      ]
+    },
     {
       "v": "0.7.251.0",
       "date": "2026-12-16",

@@ -359,6 +359,7 @@ REG("Ring Gag", {
 REG("Strap-On Gag", {
   order: 5,
   worn: { noOral: 1, noConsumables: 1, headViolate: 1 },
+  itemUI: (st, o, i) => exoUI(true)(st, o, i),
   always: {
     send(st, P, t) {
       if (P.type !== "VIO" || P.zone !== "O") return;

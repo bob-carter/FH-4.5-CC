@@ -1540,6 +1540,18 @@
    "cleared": [
     "doSensRoll"
    ]
+  },
+  "exoWorm": {
+   "lifetime": "saved",
+   "cleared": [],
+   "note": "the turn an Exotic Dildo's Prehensile Worm gave its 0 AP Violate Roll"
+  },
+  "exoIn": {
+   "lifetime": "saved",
+   "cleared": [
+    "the Penetration's end"
+   ],
+   "note": "{hole: {fx, id, keep, pend}}: the Exotic / Cursed Dildo inside them"
   }
  }
 }

@@ -44290,5 +44290,45 @@
    "b": "Magic",
    "q": "All Apparel, with the exception of Armor, will be left unharmed by the fall."
   }
+ ],
+ "v252.exoDildo": [
+  {
+   "b": "Items",
+   "q": "There is a line of Exotic Dildos modeled after each of the Four Exotic Meat Cocks, allowing their Effects to be used."
+  }
+ ],
+ "v252.exoCursed": [
+  {
+   "b": "Items",
+   "q": "Can have the same properties as an Exotic or Cursed Dildo."
+  },
+  {
+   "b": "Items",
+   "q": "A newly afflicted Curse will disappear upon removal of the Cursed Dildo."
+  }
+ ],
+ "v252.exoKnot": [
+  {
+   "b": "Body",
+   "q": "Violate Rolls cannot be interrupted once Stage 4 Penetration has been reached due to their Knot"
+  }
+ ],
+ "v252.trapMin": [
+  {
+   "b": "Physical",
+   "q": "The Amount of Actions is Equivalent to the Number of AP spent creating the Trap."
+  }
+ ],
+ "v252.massageSame": [
+  {
+   "b": "Physical",
+   "q": "All Pacification Equipment initiated by Lewd Rolls can be initiated Twice in a Row for 1 AP."
+  }
+ ],
+ "v252.exoDeeper": [
+  {
+   "b": "Items",
+   "q": "There is a line of Exotic Dildos modeled after each of the Four Exotic Meat Cocks, allowing their Effects to be used."
+  }
  ]
 }

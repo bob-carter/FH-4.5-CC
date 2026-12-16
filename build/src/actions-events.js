@@ -1923,6 +1923,10 @@ Object.assign(ACT, {
       return;
     }
     const e = BYKEY[r.key];
+    if (exoKnotted(ST, r)) {
+      note("Knotted: the " + e.n + " can't be taken out until one of them is Defeated (Tying The Knot).");
+      return;
+    }
     // Placement & Removal: anything Placed that isn't a Restraint is Unequipped for AP like any other Item (one Placed by a
     // Violate Roll stays inside or on them until Unequipped for 1 AP)
     let ap = "";

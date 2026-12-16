@@ -1310,9 +1310,130 @@ REG("Umbrella", {
     if (f) notes.push(f);
   }
 });
+// "There is a line of Exotic Dildos modeled after each of the Four Exotic Meat Cocks, allowing their Effects to be used. Only One
+// Exotic Meat per Exotic Dildo" (o.exo). The Strap-On Dildo and the Strap-On Gag "can have the same properties as an Exotic or Cursed
+// Dildo" (o.exo "cursed")
+const EXO_FX = [
+  ["knot", "Tying The Knot"],
+  ["bumpy", "Bumpy Ride"],
+  ["drill", "Drill Bit"],
+  ["worm", "Prehensile Worm"]
+];
+const exoUI = cursed => (st, o, i) =>
+  `<label class="inline">${cursed ? "Properties" : "Exotic Meat"} ${sel(
+    "items." + i + ".exo",
+    [["", "— none —"]].concat(
+      EXO_FX.map(([k, n]) => [k, (cursed ? "Exotic Dildo: " : "") + n]),
+      cursed ? [["cursed", "Cursed Dildo"]] : []
+    ),
+    o.exo || "",
+    'style="width:auto"'
+  )}</label>`;
+// the one this Violate Roll is made with: {fx, n: the part the Roll uses}, or {}
+function exoUse(st) {
+  const R = st.roll;
+  if (R.type !== "VIO") return {};
+  if (R.peUse) {
+    const o = st.items.find(x => x.id === R.peUse);
+    return o && o.exo ? { fx: o.exo, n: "Item: " + itemName(o) } : {};
+  }
+  // an Exotic Dildo already inside, pushed deeper
+  const T = R.vsPeIn && tabOf(R.vs),
+    q = T && (T.peApplied || []).find(x => x.id === R.vsPeIn);
+  if (q) return q.src && q.src.exo ? { fx: q.src.exo, n: "Item: " + BYKEY[q.key].n } : {};
+  if (!/^Item: /.test(R.part || "")) return {};
+  const o = st.items.find(
+    x => x.exo && itemActive(x) && (REGS[BYKEY[x.key].n].item || {}).violateWith && "Item: " + itemName(x) === R.part
+  );
+  if (o) return { fx: o.exo, n: R.part };
+  const r = (st.peApplied || []).find(x => x.src && x.src.exo && BYKEY[x.key] && "Item: " + BYKEY[x.key].n === R.part);
+  return r ? { fx: r.src.exo, n: R.part } : {};
+}
+// Tying The Knot on an inserted Exotic Dildo: from Stage 4 it can't be taken out
+const exoKnotted = (st, r) => {
+  const h = r.part === "Mouth" ? "Oral" : r.part,
+    A = r.by && tabOf(r.by);
+  return (
+    inBattle() && !!r.src && r.src.exo === "knot" && (st.pen[h] | 0) >= 4 && !defeatedNow(st) && !(A && defeatedNow(A))
+  );
+};
+const CURSED_D = () => REGS["Cursed Dildo"].applied;
+REG("Exotic Dildo", {
+  order: 5,
+  itemUI: exoUI(false),
+  // shared by the three (the roller's, then the one penetrated)
+  always: {
+    // Prehensile Worm: "One Extra Lewd or Violate Roll can be performed … Once per Turn for 0 AP"
+    apCost(st, w) {
+      if (w && exoUse(st).fx === "worm" && st.cur.exoWorm !== st.cur.turn) return 0;
+    },
+    offensiveRoll(st) {
+      if (exoUse(st).fx === "worm" && st.cur.exoWorm !== st.cur.turn) {
+        st.cur.exoWorm = st.cur.turn;
+        return " · Prehensile Worm: 0 AP (once per turn)";
+      }
+    },
+    send(st, P) {
+      if (P.type !== "VIO") return;
+      const x = exoUse(st);
+      if (!x.fx) return;
+      P.exo = x.fx;
+      if (x.fx === "bumpy") P.sensBonus = (P.sensBonus | 0) + 5;
+    },
+    landed(A, T, p) {
+      if (!T || !p.exo || p.noPen) return;
+      if (p.exo === "bumpy") {
+        trueHit(T, "Main Body", 2, "Bumpy Ride (" + tabName(A) + ")");
+        return "Bumpy Ride: 2 damage";
+      }
+      const h = holeFor(p.zone);
+      if (!h) return;
+      if (p.exo === "knot") (T.cur.exoIn = T.cur.exoIn || {})[h] = { fx: "knot" };
+      if (p.exo === "cursed" && !((T.cur.exoIn || {})[h] || {}).id)
+        (T.cur.exoIn = T.cur.exoIn || {})[h] = { fx: "cursed", id: uid(), pend: 1 };
+    },
+    // the Cursed one: "Upon Penetration, the Opponent is afflicted with a Random Curse … will disappear upon removal"
+    sync(st) {
+      const I = st.cur.exoIn;
+      if (!I) return;
+      const say = t => t && st.log.unshift({ title: "Cursed Dildo", body: t, turn: st.cur.turn, t: Date.now() });
+      for (const h in I) {
+        const r = I[h],
+          inside = (st.pen[h] | 0) > 0;
+        if (inside && r.pend) {
+          delete r.pend;
+          say(CURSED_D().placed(st, r));
+        } else if (!inside) {
+          delete I[h];
+          if (r.fx === "cursed" && !r.pend) say(CURSED_D().removed(st, r));
+        }
+      }
+      if (!Object.keys(I).length) delete st.cur.exoIn;
+    },
+    orgasm(st) {
+      for (const r of Object.values(st.cur.exoIn || {})) r.keep = 1;
+    },
+    ejac(st) {
+      for (const r of Object.values(st.cur.exoIn || {})) r.keep = 1;
+    },
+    // Tying The Knot: from Stage 4 "Release is not possible"; a Dildo doesn't Ejaculate, so until one of the two is Defeated
+    releaseBlockBy(A, t, hole) {
+      if (
+        (A.cur.inBattle || t.cur.inBattle) &&
+        ((t.cur.exoIn || {})[hole] || {}).fx === "knot" &&
+        (t.pen[hole] | 0) >= 4 &&
+        /^Item: /.test(((t.penBy || {})[hole] || {}).with || "") &&
+        !defeatedNow(A) &&
+        !defeatedNow(t)
+      )
+        return "Knotted: can't be released until one of them is Defeated (Tying The Knot)";
+    }
+  }
+});
 REG("Strap-On Dildo", {
   order: 5,
   item: { violateWith: 1 },
+  itemUI: exoUI(true),
   equipBlock(st) {
     return (st.pen.Pussy | 0) > 0 ? "A Strap-On Dildo can't be put on while the Pussy is penetrated" : "";
   }

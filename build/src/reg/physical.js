@@ -1310,7 +1310,7 @@ REG("Devious Trap", {
     }
   },
   ability: {
-    cost: { AP: 0 }, // 1 AP for each Item that makes a Roll, in use
+    cost: { AP: 0 }, // 1 AP for each Item that makes a Roll, at least 1 AP for a Trap (user ruling 2026-12-16), in use
     ok: () => (dtItems(ST).length ? "" : "No Weapon, Shield or Pacification Equipment to make it of"),
     ui: () => {
       const tr = dtHere(ST);
@@ -1319,7 +1319,10 @@ REG("Devious Trap", {
           "",
           dtItems(ST).map(o => [
             o.id,
-            itemName(o) + (itemIs(o, "shield") && !dtRoll(o) ? " (Shield, 0 AP)" : " (" + RNAME[dtRoll(o)] + ", 1 AP)")
+            itemName(o) +
+              (itemIs(o, "shield") && !dtRoll(o)
+                ? " (Shield, " + (tr ? 0 : 1) + " AP)"
+                : " (" + RNAME[dtRoll(o)] + ", " + (tr && tr.pre ? 0 : 1) + " AP)")
           ]),
           "",
           'class="abil-in" data-in="w" style="width:auto"'
@@ -1341,8 +1344,10 @@ REG("Devious Trap", {
       const k = dtRoll(o),
         shield = itemIs(o, "shield") && !k,
         // Dedicated Warrior (~Item Mastery~): Two Items can be used per AP
-        half = !shield && regRule(ST, "dwUpgrades") && ST.cur.dtHalf === ST.cur.turn;
-      if (!shield && !half && auto("abilityCost")) {
+        half = !shield && regRule(ST, "dwUpgrades") && ST.cur.dtHalf === ST.cur.turn,
+        // a Trap costs at least 1 AP: a Shield that starts one pays it, and it covers the first Item that makes a Roll (tr.pre)
+        was = dtHere(ST);
+      if ((shield ? !was : !half && !(was && was.pre)) && auto("abilityCost")) {
         if ((ST.cur.ap | 0) < 1 && inBattle()) {
           note("Needs 1 AP.");
           return false;
@@ -1366,7 +1371,10 @@ REG("Devious Trap", {
       const id = dtId(o) * (screwUp(ST) ? 2 : 1);
       tr.hp += id;
       tr.max += id;
-      if (shield) tr.dn = 1;
+      if (shield) {
+        tr.dn = 1;
+        if (!was) tr.pre = 1;
+      } else if (!half) delete tr.pre;
       o.eq = false;
       o.stored = "trap:" + tr.id;
       if (!k)
@@ -2339,7 +2347,8 @@ REG("Lift", {
   }
 });
 // Massage Therapist (Corruption Stage: Blemished Or Higher): the Lewd Roll with the piece this Character has in Use (advanced2.js
-// peUseCtl) comes with another for 0 AP, in a row: any other Offensive Roll between them ends it (cur.mtRow {turn, left})
+// peUseCtl) comes with another for 0 AP, in a row, with the same piece (user ruling 2026-12-16): any other Offensive Roll between them
+// ends it (cur.mtRow {turn, left, id})
 const mtPE = st => {
   const o = st.roll.type === "LEW" && st.roll.peUse && st.items.find(x => x.id === st.roll.peUse);
   return (
@@ -2348,7 +2357,10 @@ const mtPE = st => {
     (st.id.type === "Enemy" || STAGE_ORDER.indexOf(computeFor(st).stage) >= STAGE_ORDER.indexOf("Blemished"))
   );
 };
-const mtLeft = st => (st.cur.mtRow && st.cur.mtRow.turn === st.cur.turn ? st.cur.mtRow.left : 0);
+const mtLeft = st => {
+  const m = st.cur.mtRow;
+  return m && m.turn === st.cur.turn && m.id === st.roll.peUse ? m.left : 0;
+};
 REG("Massage Therapist", {
   order: 5,
   apCost(st, o, w, spell, ts) {
@@ -2362,11 +2374,11 @@ REG("Massage Therapist", {
     const had = mtLeft(st);
     // Dedicated Warrior (~Item Mastery~): Three Times in a Row for 1 AP
     const left = had > 0 ? had - 1 : regRule(st, "dwUpgrades") ? 2 : 1;
-    if (left) st.cur.mtRow = { turn: st.cur.turn, left };
+    if (left) st.cur.mtRow = { turn: st.cur.turn, left, id: st.roll.peUse };
     else delete st.cur.mtRow;
     return had > 0
       ? " · Massage Therapist: 0 AP"
-      : " · Massage Therapist: " + left + " more in a row with Pacification Equipment for 0 AP";
+      : " · Massage Therapist: " + left + " more in a row with the same Equipment for 0 AP";
   }
 });
 REG("Mobile Pharmacy", {
