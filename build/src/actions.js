@@ -302,7 +302,11 @@ function afterBind(path, val) {
     const m = path.match(/^(items|clothes)\.(\d+)\.eq$/);
     if (m && auto("equipAP") && ST.cur.inBattle) {
       const cl = m[1] === "clothes";
-      let c = cl ? ((clothR(ST.clothes[+m[2]]) || {}).eqAP ?? 2) : 1;
+      let c = cl
+        ? ((clothR(ST.clothes[+m[2]]) || {}).eqAP ?? 2)
+        : val && typeof (itemRec(BYKEY[ST.items[+m[2]].key]) || {}).eqAP === "function"
+          ? itemRec(BYKEY[ST.items[+m[2]].key]).eqAP(ST.items[+m[2]]) // an item's own Equip cost (Special Ammo: Modern 2 AP)
+          : 1;
       if (!cl && val) {
         const it = ST.items[+m[2]];
         it.eqTurn = ST.cur.turn;

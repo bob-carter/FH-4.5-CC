@@ -152,6 +152,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Shinobi No Jutsu: Caltrops Toxin (v0.7.231.0) | "Can be used in conjunction with Toxicology to inflict a Toxin if the Character Rolls below a 50." | Whose roll is "the Character", and does it spend a Toxicology use? | The Evasion Roll of the one who steps on them; below 50, the setter's chosen Toxin, with no use spent. No Evasion Roll made: no Toxin. |
 | Scavenger: Dubious Elementals (v0.7.231.0) | "Elemental | Gives or Removes 1 Pure or Corrupted Elemental." | Positive gives it and Negative removes it, for how long? | Positive gives that Elemental, Negative removes it, for the d5 Turn Duration. |
 | Prehensile Tail: Tail types (v0.7.232.0) | "Thin +1 AP for Violate against Oral, Ass, or Pussy." / "Muscular +10 Extra Physical Damage." | Is the +1 AP a second Additional Action for those actions, and does Muscular add to every Attack or only the Tail's? | +1 AP on top of the Tail's own, lost with it (Bound or 0 HP); what it is spent on is by hand. Muscular adds +10 only to Physical Attacks made with the Tail. |
+| Special Ammo: Era (v0.7.233.0) | "Antiquated … Only One Ammo can be Equipped at a time." / "Modern … 2 AP to Equip up to 20 Ammo to a Weapon." | Is a stack of Antiquated Ammo one Ammo, and is a Weapon with no Era open to any Ammo? | A stack on the sheet counts as one entry (only one Antiquated entry Equipped at a time); a Modern stack over 20 can't be Equipped at once; a Ranged Weapon with no Era takes any Ammo. |
 
 ## Settled (user rulings)
 

@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.232.0",
+  "version": "0.7.233.0",
   "changelog": [
+    {
+      "v": "0.7.233.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Special Ammo: it must match the Era of the Ranged Weapon it is loaded into; Modern costs 2 AP to Equip (up to 20 at a time); only one Antiquated Ammo can be Equipped at a time."
+      ]
+    },
     {
       "v": "0.7.232.0",
       "date": "2026-12-15",

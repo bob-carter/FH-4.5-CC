@@ -1467,8 +1467,8 @@
   ],
   [
    "Special Ammo",
-   "Its EPD counts only while a Ranged Weapon is equipped; one is used up with each ranged weapon Attack; its Era picked on the item, Energy Ammo still Equipped thrown away on a Rest.",
-   "Era (the equip AP, how many fit, matching the Weapon's Era), its Trait or Elemental."
+   "Its EPD counts only while a Ranged Weapon is equipped; one is used up with each ranged weapon Attack; its Era picked on the item, Energy Ammo still Equipped thrown away on a Rest. Its Era must match the Weapon's; Modern 2 AP to Equip (up to 20), Antiquated One at a time.",
+   "Its Trait or Elemental."
   ],
   [
    "Earwear",

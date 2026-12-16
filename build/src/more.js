@@ -432,10 +432,18 @@ const rangedWeapons = st =>
   (st.items || []).filter(
     o => itemActive(o) && itemIs(o, "weapon") && /^Ranged/.test((tierOf(BYKEY[o.key], o, 2) || [""])[0])
   );
+// a Weapon's Era (its second tier: "Ranged · Modern"); "" when it has none (it takes any Ammo)
+const weaponEra = w => (((tierOf(BYKEY[w.key], w, 2) || [""])[0] || "").match(/Antiquated|Modern|Energy/) || [""])[0];
+// "The Era of the Ammo must match the Era of the Weapon" (o.era, Antiquated by default)
+const ammoFits = (o, w) => !weaponEra(w) || weaponEra(w) === (o.era || "Antiquated");
 function ammoLoad(st, o) {
-  const W = rangedWeapons(st);
+  const all = rangedWeapons(st),
+    W = all.filter(w => ammoFits(o, w));
   if (o.load && W.some(w => w.id === o.load)) return "";
-  if (!W.length) return itemName(o) + " is Equipped to a Ranged Weapon: equip one first";
+  if (!W.length)
+    return all.length
+      ? itemName(o) + " (" + (o.era || "Antiquated") + ") must match the Era of the Ranged Weapon"
+      : itemName(o) + " is Equipped to a Ranged Weapon: equip one first";
   o.load = W[0].id;
   return "";
 }

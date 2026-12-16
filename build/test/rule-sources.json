@@ -43504,5 +43504,23 @@
    "b": "Body",
    "q": "+1 AP for Violate against Oral, Ass, or Pussy."
   }
+ ],
+ "v233.ammoEra": [
+  {
+   "b": "Items",
+   "q": "The Era of the Ammo must match the Era of the Weapon"
+  },
+  {
+   "b": "Items",
+   "q": "1 AP to Equip Ammo"
+  },
+  {
+   "b": "Items",
+   "q": "Only One Ammo can be Equipped at a time."
+  },
+  {
+   "b": "Items",
+   "q": "2 AP to Equip up to 20 Ammo to a Weapon."
+  }
  ]
 }
