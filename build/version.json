@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.248.0",
+  "version": "0.7.249.0",
   "changelog": [
+    {
+      "v": "0.7.249.0",
+      "date": "2026-12-16",
+      "notes": [
+        "Blacksmith, Handyman and Tinker repair clothing, Armor Pieces, Power Armor and Artificial Bodies (their own or a Near Ally's) during a rest, not only Items.",
+        "Massage Therapist: a second Lewd Roll in a row with Pacification Equipment costs 0 AP (a third with Dedicated Warrior).",
+        "Rough Master: a Lewd or Violate Roll with Pacification Equipment can be rolled with Attack.",
+        "Metallic Frame: a Rest no longer restores HP."
+      ]
+    },
     {
       "v": "0.7.248.0",
       "date": "2026-12-16",

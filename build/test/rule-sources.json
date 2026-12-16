@@ -44054,5 +44054,51 @@
    "b": "Items",
    "q": "0 AP to remain Airborne."
   }
+ ],
+ "v249.repairCloth": [
+  {
+   "b": "Physical",
+   "q": "A Character can repair Weapons, Shields, and Armor Pieces without using Mana with a little bit of hard work and ingenuity."
+  },
+  {
+   "b": "Physical",
+   "q": "The Amount of ID regained is Determined by a Dice Roll and its Size is Equivalent to its Max Total ID."
+  },
+  {
+   "b": "Physical",
+   "q": "Can Only be used Once Per Item during a Successful Short Rest or Long Rest."
+  }
+ ],
+ "v249.repairBody": [
+  {
+   "b": "Physical",
+   "q": "A Character can restore High Tech, Metallic Frame, Cybernetic Body Parts, R.A.P.E, Transformative Mech Suit, and Power Armor without using Mana with their technical knowledge."
+  },
+  {
+   "b": "Physical",
+   "q": "The Amount of HP or ID regained is Determined by a Dice Roll and its Size is Equivalent to its Max Total HP or ID."
+  }
+ ],
+ "v249.massage": [
+  {
+   "b": "Physical",
+   "q": "All Pacification Equipment initiated by Lewd Rolls can be initiated Twice in a Row for 1 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "All Pacification Equipment initiated by Lewd Rolls can be used Three Times in a Row for 1 AP."
+  }
+ ],
+ "v249.roughMaster": [
+  {
+   "b": "Body",
+   "q": "All Pacification Equipment initiated by Lewd or Violate can be Rolled with Attack instead."
+  }
+ ],
+ "v249.frameRest": [
+  {
+   "b": "Body",
+   "q": "This can only be done after Battle. Resting will not Restore HP."
+  }
  ]
 }

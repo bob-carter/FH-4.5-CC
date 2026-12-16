@@ -1431,11 +1431,6 @@
    "Apply its effect from the trap record on Accept; its Shields (the Shield's HP added to the Trap, Damage Negation Dice of Max Trap HP ÷ 5): the trap has no HP; Traps made of Items (Weapons, Shields, Pacification Equipment), their HP and Set Up Time Actions, Evasion against every roll used, Escape / Struggle against an Item."
   ],
   [
-   "Massage Therapist / Rough Master",
-   "Logged when they apply Pacification Equipment.",
-   "No roll flow for applying equipment yet."
-  ],
-  [
    "Otherworldly Entity",
    "Summon / dismiss, d200, infinite HP and Mana, True Damage, turn limit, the summoner's penalties.",
    "Its Traits (TP ÷ 2) are picked by hand on its tab; \"any Spell Tier\" isn't enforced."
@@ -1567,8 +1562,8 @@
   ],
   [
    "Metallic Frame",
-   "Halved Sensitivity, its immunities and incompatibilities, its Damage Negation die, Rest not restoring HP; Repairing HP with Mana after Battle (1 Mana per HP).",
-   "Repairing with Tinker after Battle; Weapon, Shield, High Tech and Something Integration."
+   "Halved Sensitivity, its immunities and incompatibilities, its Damage Negation die, Rest not restoring HP; Repairing HP with Mana after Battle (1 Mana per HP) or with Tinker during a rest.",
+   "Weapon, Shield, High Tech and Something Integration."
   ],
   [
    "Projection",
@@ -1679,11 +1674,6 @@
    "Disenchant",
    "Disabling Enchanted Items' effects; undoing Fashionista and Item Shift; Enhanced Armory removed at a Rest.",
    "Undoing Berith: All That Glitters (Seal: Berith isn't built)."
-  ],
-  [
-   "Blacksmith / Handyman / Tinker",
-   "The repair roll (Max Total ID), Once Per Item at a Successful Rest; each Trait's own item categories (Blacksmith Weapons and Shields, Handyman Apparel / Ordinary / Pacification Equipment / Something items, Tinker High Tech).",
-   "Blacksmith's Armor Pieces, Handyman's Clothing, and Tinker's Metallic Frame, Cybernetic Body Parts, R.A.P.E, Mech Suit and Power Armor (the repair Roll reaches Items only)."
   ],
   [
    "True Shapeshifter",

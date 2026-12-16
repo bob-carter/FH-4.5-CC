@@ -2012,16 +2012,35 @@ REG("Lift", {
     }
   }
 });
+// Massage Therapist (Corruption Stage: Blemished Or Higher): the Lewd Roll with the piece this Character has in Use (advanced2.js
+// peUseCtl) comes with another for 0 AP, in a row: any other Offensive Roll between them ends it (cur.mtRow {turn, left})
+const mtPE = st => {
+  const o = st.roll.type === "LEW" && st.roll.peUse && st.items.find(x => x.id === st.roll.peUse);
+  return (
+    !!o &&
+    peRolls(BYKEY[o.key]).includes("LEW") &&
+    (st.id.type === "Enemy" || STAGE_ORDER.indexOf(computeFor(st).stage) >= STAGE_ORDER.indexOf("Blemished"))
+  );
+};
+const mtLeft = st => (st.cur.mtRow && st.cur.mtRow.turn === st.cur.turn ? st.cur.mtRow.left : 0);
 REG("Massage Therapist", {
   order: 5,
-  orders: { peApplied: 5.02 },
-  peApplied(by, o, r, init) {
+  apCost(st, o, w, spell, ts) {
+    if (w && !spell && !ts && mtLeft(st) > 0 && mtPE(st)) return 0;
+  },
+  offensiveRoll(st, o, key, sr) {
+    if (key !== "LEW" || (sr && sr.spell) || !mtPE(st)) {
+      delete st.cur.mtRow;
+      return;
+    }
+    const had = mtLeft(st);
     // Dedicated Warrior (~Item Mastery~): Three Times in a Row for 1 AP
-    if (/Lewd/.test(init))
-      log(
-        "Massage Therapist",
-        tabName(by) + " may apply it " + (regRule(by, "dwUpgrades") ? "three times" : "twice") + " in a row for 1 AP"
-      );
+    const left = had > 0 ? had - 1 : regRule(st, "dwUpgrades") ? 2 : 1;
+    if (left) st.cur.mtRow = { turn: st.cur.turn, left };
+    else delete st.cur.mtRow;
+    return had > 0
+      ? " · Massage Therapist: 0 AP"
+      : " · Massage Therapist: " + left + " more in a row with Pacification Equipment for 0 AP";
   }
 });
 REG("Mobile Pharmacy", {

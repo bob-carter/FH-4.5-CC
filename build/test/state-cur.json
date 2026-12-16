@@ -1493,6 +1493,13 @@
    "cleared": [
     "turnStart"
    ]
+  },
+  "mtRow": {
+   "lifetime": "turn",
+   "note": "Massage Therapist: Lewd Rolls with Pacification Equipment left in a row for 0 AP",
+   "cleared": [
+    "turnStart"
+   ]
   }
  }
 }

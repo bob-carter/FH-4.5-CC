@@ -361,12 +361,14 @@ const ABIL = {
     ok: () => (inBattle() || !ST.cur.repaired ? "Only during a Short or Long Rest" : ""),
     ui: () => {
       const L = repairable(),
-        B = artBodyLost();
-      return L.length || B.length
+        B = artBodyLost(),
+        M = repairMore(ST).filter(x => !(B.length && x[0] === "b:" + TAB_ID(ST)));
+      return L.length || B.length || M.length
         ? sel(
             "",
             (B.length ? [["body", "Artificial Body (" + B.map(x => x[0]).join(", ") + ")"]] : []).concat(
-              L.map(([o, mx]) => [o.id, (o.label || BYKEY[o.key].n) + " " + (o.od ?? mx) + "/" + mx])
+              L.map(([o, mx]) => [o.id, (o.label || BYKEY[o.key].n) + " " + (o.od ?? mx) + "/" + mx]),
+              M.map(x => [x[0], x[1]])
             ),
             "",
             'class="abil-in" data-in="w" style="width:auto"'
@@ -382,8 +384,24 @@ const ABIL = {
           return false;
         }
         B.forEach(([p]) => (ST.hp[p] = C.maxOf(p)));
-        rep.body = 1;
+        rep.body = rep["b:" + TAB_ID(ST)] = 1;
         return "Artificial Body fully restored (Proper Cleaning): " + B.map(x => x[0] + " +" + x[1]).join(", ");
+      }
+      if (/^[bc]:/.test(i.w || "")) {
+        if (rep[i.w]) {
+          note("Already repaired this rest.");
+          return false;
+        }
+        const x = repairMore(ST).find(y => y[0] === i.w);
+        if (!x) return false;
+        const all = regRule(ST, "properCleaning") && !!rep._long && x[0] !== "b:" + TAB_ID(ST),
+          two = !all && x[0][0] === "c" && regRule(ST, "blacksmithX") && regRule(ST, "dwUpgrades"), // Double HP / CD earned for Roll. Can exceed Max
+          n = all ? x[2] : rnd(x[3]) * (two ? 2 : 1);
+        x[4](n, two);
+        rep[i.w] = 1;
+        return (
+          x[1].replace(/ \d+\/\d+ (CD|HP)$/, "") + (all ? " fully restored" : " d" + x[3] + " = " + n + " restored")
+        );
       }
       const o = ST.items.find(x => x.id === i.w);
       if (!o) return false;

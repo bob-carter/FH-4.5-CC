@@ -691,6 +691,69 @@ const REPAIR_TOOL = {
 // Blacksmith (Weapons, Shields), Handyman (Apparel, Ordinary, Pacification Equipment, Something), Tinker (High Tech): a repair Roll
 // reaches the item categories of the Traits the Character has (their tools' lists above)
 const repairCatOk = (st, e) => Object.values(REPAIR_TOOL).some(T => T.item && hasName(st, T.trait) && T.item(e));
+// what else the three Traits repair besides Items: [[id, text, HP / CD lost, its Max, run(n)]]. Clothing (Handyman: "Apparel"), Armor
+// Pieces (Blacksmith), Power Armor and Mech Armor (Tinker), each piece's CD over every part; an Artificial Body (Tinker: Metallic
+// Frame, Cybernetic Body Parts, R.A.P.E), their own or a Near Ally's, its HP over the parts concerned
+const repairCloth = (st, c) =>
+  (hasName(st, "Tinker") && (!!paOf(c) || !!c.integ)) ||
+  (hasName(st, "Blacksmith") && c.layer === "Armor" && !paOf(c)) ||
+  (hasName(st, "Handyman") && c.layer !== "Armor" && !paOf(c));
+function artParts(t) {
+  const c = computeFor(t),
+    all = hasName(t, "Metallic Frame") || hasName(t, "Refined Automatonic Pacification Equipment (R.A.P.E)");
+  return c.parts.map(p => p.n).filter(n => all || c.cyber.parts.has(n));
+}
+function repairMore(st) {
+  const L = [];
+  // n points over the parts, in order: each takes what it misses; past: what is left goes on the first (Dedicated Warrior's Exceed Max)
+  const spread = (P, miss, add, n, past) => {
+    let left = n;
+    P.forEach(p => {
+      const a = Math.min(left, miss(p));
+      if (a > 0) add(p, a);
+      left -= Math.max(0, a);
+    });
+    if (past && left > 0 && P.length) add(P[0], left);
+  };
+  if (!st.simpleCloth)
+    (st.clothes || []).forEach(c => {
+      if (!repairCloth(st, c)) return;
+      const P = Object.keys(c.parts || {}),
+        miss = p => Math.max(0, effMax(c, p) - effCd(c, p)),
+        lost = P.reduce((a, p) => a + miss(p), 0),
+        mx = P.reduce((a, p) => a + effMax(c, p), 0);
+      if (lost > 0)
+        L.push([
+          "c:" + c.id,
+          c.name + " " + (mx - lost) + "/" + mx + " CD",
+          lost,
+          mx,
+          (n, past) => {
+            spread(P, miss, (p, a) => (c.parts[p].cd = effCd(c, p) + a), n * cdRestoreX(st, c), past);
+            regFire("clothRepaired", st, c);
+          }
+        ]);
+    });
+  if (hasName(st, "Tinker"))
+    [st].concat(nearOf(st).filter(t => isAlly(t, st))).forEach(t => {
+      const P = artParts(t);
+      if (!P.length) return;
+      P.sort((a, b) => (b === "Main Body") - (a === "Main Body"));
+      const c = computeFor(t),
+        miss = p => Math.max(0, c.maxOf(p) - c.hpOf(p)),
+        lost = P.reduce((a, p) => a + miss(p), 0),
+        mx = P.reduce((a, p) => a + c.maxOf(p), 0);
+      if (lost > 0)
+        L.push([
+          "b:" + TAB_ID(t),
+          (t === st ? "Artificial Body" : tabName(t) + "'s Artificial Body") + " " + (mx - lost) + "/" + mx + " HP",
+          lost,
+          mx,
+          n => spread(P, miss, (p, a) => (t.hp[p] = c.hpOf(p) + a), n, false)
+        ]);
+    });
+  return L;
+}
 const repairTargets = (st, n) => {
   const R = REPAIR_TOOL[n],
     L = [];

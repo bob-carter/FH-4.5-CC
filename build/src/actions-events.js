@@ -263,7 +263,8 @@ const ACT = {
       if (b) log("Long Rest", b);
     }
     C.parts.forEach(p => {
-      if (!C.cyber.parts.has(p.n) && !(ST.cur.lasting || {})[p.n]) ST.hp[p.n] = C.maxOf(p.n); // Lasting Damage stays (Portal Slice)
+      if (!regRule(ST, "restNoHP") && !C.cyber.parts.has(p.n) && !(ST.cur.lasting || {})[p.n])
+        ST.hp[p.n] = C.maxOf(p.n); // Lasting Damage stays (Portal Slice)
     });
     ST.cur.mm = C.stats.MM;
     ST.cur.sp = C.stats.SP;

@@ -101,7 +101,7 @@ REG("Metallic Frame", {
     }
     return r;
   },
-  rules: { scentless: 1 }, // Nosey Snout can't smell them
+  rules: { scentless: 1, restNoHP: 1 }, // Nosey Snout can't smell them; "Resting will not Restore HP"
   // "Any Damage sustained can be repaired by spending Mana Equivalent to the Amount of HP Lost … This can only be done after Battle":
   // 1 Mana per HP, Main Body first, then the other parts (their own Mana, up to the amount asked)
   ability: {
@@ -952,10 +952,31 @@ REG("Roper Tentacle", {
     }
   }
 });
+// Rough Master: the Lewd or Violate Roll with the piece in Use takes the Attack Roll's dice and modifiers (roll.rmAtt); what it does
+// to the Opponent stays the piece's
+const rmOn = st =>
+  !!st.roll.rmAtt && !!st.roll.peUse && ["LEW", "VIO"].includes(st.roll.type) && hasName(st, "Rough Master");
 REG("Rough Master", {
   order: 5,
-  orders: { peApplied: 5.03 },
-  peApplied(by, o, r, init) {
-    if (/Lewd|Violate/.test(init)) log("Rough Master", tabName(by) + " may roll Attack instead of " + init);
+  orders: { "always.dice": 92, "always.caps": 92 },
+  rollUI(st, o, rtype, ts, R) {
+    if (!ts && ["LEW", "VIO"].includes(rtype) && R.peUse)
+      return `<div class="shrink"><label>&nbsp;</label>${chk("roll.rmAtt", R.rmAtt, "Rolled with Attack (Rough Master)")}</div>`;
+  },
+  send(st, o, P) {
+    if (rmOn(st) && P.pe) P.label += " (rolled with Attack)";
+  },
+  always: {
+    dice(st, D) {
+      if (!rmOn(st)) return;
+      const k = st.roll.type;
+      D[k] = D.ATT;
+      if (D.disabled.has("ATT")) D.disabled.add(k);
+      else D.disabled.delete(k);
+      D.why.rm = "Rough Master: rolled with Attack";
+    },
+    caps(st, C0) {
+      if (rmOn(st) && C0.rolls.ATT) C0.rolls[st.roll.type] = Object.assign({}, C0.rolls.ATT);
+    }
   }
 });
