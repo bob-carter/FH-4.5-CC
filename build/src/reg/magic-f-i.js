@@ -244,43 +244,79 @@ REG("Fling", {
     const ts = curTraitSpell();
     return ts && ts.name === "Fling" ? false : ok;
   },
+  // "can be augmented with the same Traits as Unseen Hand": Whirlwind Dance (everyone in the Second Opponent's Group, +1 AP), Full Force,
+  // Armor Piercing Blow, Reversal and Weapon Mastery
+  rollUI(st, o, rtype, ts, R) {
+    if (!ts || ts.name !== "Fling") return;
+    const L = TABS.filter(x => x !== st && !isAlly(x, st) && TAB_ID(x) !== R.vs);
+    return `<div><label>Smash them into</label>${sel(
+      "roll.flingAt",
+      L.map(x => [TAB_ID(x), tabName(x)]),
+      R.flingAt || ""
+    )}</div>${regRule(st, "whirlwind") ? `<div class="shrink"><label>&nbsp;</label>${chk("roll.flingW", R.flingW, "Whirlwind Dance (their whole Group, +1 AP)")}</div>` : ""}`;
+  },
+  apCost(st, o, w, spell, ts) {
+    if (ts && ts.name === "Fling" && flingWhirl(st)) return w + (dwFor(st, "whirlwind") ? 0 : 1);
+  },
   spell: t => {
-    const second = TABS.find(x => x !== t && x !== ST && !isAlly(x, ST));
-    const dmg = PK_BASE("Major") + (C.stats.SD | 0);
+    const foes = TABS.filter(x => x !== t && x !== ST && !isAlly(x, ST)),
+      first = foes.find(x => TAB_ID(x) === ST.roll.flingAt) || foes[0],
+      L = first && flingWhirl(ST) ? foes.filter(x => groupOf(x) === groupOf(first)) : first ? [first] : [];
     const sep = hasName(ST, "Separate") ? (releaseAll(t) ? " · Separate: everyone it held is freed" : "") : "";
-    if (!second) {
+    const hit = (x, d) => {
+      x.hp["Main Body"] = Math.max(0, computeFor(x).hpOf("Main Body") - d);
+    };
+    if (!first) {
       placeIn(t, "new");
-      const tC = computeFor(t);
-      t.hp["Main Body"] = Math.max(0, tC.hpOf("Main Body") - 5);
+      hit(t, 5);
       return tabName(t) + " flung (5 True Damage, no second opponent)" + sep;
     }
-    const r = rollTotal(ST, "ATT").total,
-      ev = rollTotal(second, "EVA").total;
-    placeIn(t, (groupOf(second) || {}).id);
-    if (r >= ev) {
-      [t, second].forEach(x => {
-        const xC = computeFor(x);
-        x.hp["Main Body"] = Math.max(0, xC.hpOf("Main Body") - dmg);
-      });
-      return (
-        tabName(t) +
-        " smashed into " +
-        tabName(second) +
-        " (Attack " +
-        r +
-        " vs " +
-        ev +
-        "): " +
-        dmg +
-        " Spell Damage to both" +
-        sep
-      );
+    const a = rollTotal(ST, "ATT"),
+      r = a.total,
+      ff = (C.pdList || []).find(c => /^Full Force/.test(c.src) && c.op === "*"),
+      rvO = recOf(ST, "Reversal"),
+      rv =
+        rvO && (rvO.c || {})[condLabel(rvO, "Unleash")]
+          ? regRule(ST, "dwUpgrades")
+            ? ST.cur.revLost | 0
+            : fl((ST.cur.revLost | 0) / 2)
+          : 0,
+      apb = regRule(ST, "armorPiercing") && a.raw > a.dice - fl(a.dice * (regRule(ST, "dwUpgrades") ? 0.6 : 0.2));
+    if (rv) {
+      ST.cur.revLost = 0; // "will reset even if they miss"
+      setCond(rvO, "Unleash", false);
     }
-    const tC = computeFor(t);
-    t.hp["Main Body"] = Math.max(0, tC.hpOf("Main Body") - 5);
-    return tabName(t) + " flung, " + tabName(second) + " dodged (" + r + " vs " + ev + "): 5 True Damage" + sep;
+    const dmg = ((PK_BASE("Major") + (C.stats.SD | 0)) * (ff ? ff.v : 1) + rv) * (apb ? 2 : 1);
+    placeIn(t, (groupOf(first) || {}).id);
+    const R = L.map(x => [x, rollTotal(x, "EVA").total]),
+      got = R.filter(([, e]) => r >= e);
+    got.forEach(([x]) => hit(x, dmg));
+    hit(t, got.length ? dmg : 5);
+    const why = [
+        ff ? "Full Force ×" + ff.v : "",
+        rv ? "Reversal +" + rv : "",
+        apb ? "Armor Piercing Blow ×2" : ""
+      ].filter(Boolean),
+      wm = got.length && hasName(ST, "Weapon Mastery") ? " · " + freeNext(ST, "ATT", "Weapon Mastery") : "";
+    return (
+      tabName(t) +
+      (got.length
+        ? " smashed into " +
+          got.map(([x, e]) => tabName(x) + " (Attack " + r + " vs " + e + ")").join(", ") +
+          ": " +
+          dmg +
+          " Spell Damage to " +
+          (got.length > 1 ? "each" : "both") +
+          (why.length ? " (" + why.join(", ") + ")" : "")
+        : " flung, " +
+          R.map(([x, e]) => tabName(x) + " dodged (" + r + " vs " + e + ")").join(", ") +
+          ": 5 True Damage") +
+      wm +
+      sep
+    );
   }
 });
+const flingWhirl = st => !!st.roll.flingW && !!regRule(st, "whirlwind");
 // Forge's raw material: an item on their person that uses OD with at least the Weight of what is Forged (Item Recycling), or their own
 // Clothes with the CD the Weight needs (Feathery 5, Light 10, Medium 20, Heavy 40, Cumbersome 80, Leaden 160); "" = it can be used
 const FORGE_CD = { 0: 5, 1: 10, 2: 20, 4: 40, 8: 80, 16: 160 }; // Feathery … Leaden

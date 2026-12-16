@@ -2459,16 +2459,17 @@ const revTrack = st => {
   st.cur._revHP = hp;
   if (st.cur.inBattle && was != null && hp < was) st.cur.revLost = (st.cur.revLost | 0) + (was - hp);
 };
+const revAttack = () => physAttack() || (curSR() || {}).name === "Unseen Hand"; // Unseen Hand can be augmented with it
 REG("Reversal", {
   order: 30,
   preRoll(st, o) {
-    if (physAttack() && (o.c || {})[condLabel(o, "Unleash")]) {
+    if (revAttack() && (o.c || {})[condLabel(o, "Unleash")]) {
       const v = regRule(st, "dwUpgrades") ? st.cur.revLost | 0 : fl((st.cur.revLost | 0) / 2); // Dedicated Warrior (~Damage~): HP Loss = Bonus
       if (v) st.cur.xDmg = { v, src: "Reversal" };
     }
   },
   afterRoll(st, o) {
-    if (physAttack() && (o.c || {})[condLabel(o, "Unleash")]) {
+    if (revAttack() && (o.c || {})[condLabel(o, "Unleash")]) {
       st.cur.revLost = 0;
       setCond(o, "Unleash", false);
     }
@@ -3909,7 +3910,11 @@ REG("Weapon Mastery", {
   orders: { landed: 5.06, missed: 5.06 },
   // not by a Counter Dodge or Parry (neither can Activate Weapon Mastery)
   landed(A, o, T, p) {
-    if (!p.freeRoll && hitIsAtt(p) && !p.counter && !p.parry) return freeNext(A, "ATT", "Weapon Mastery");
+    if (!p.freeRoll && hitIsAtt(p) && !p.counter && !p.parry) {
+      const t = freeNext(A, "ATT", "Weapon Mastery");
+      // "Weapon Mastery and Double Cast can be used together, giving Two Additional Unseen Hand Offensive Rolls"
+      return p.sr === "Unseen Hand" && hasName(A, "Double Cast") ? t + " · " + freeNext(A, "ATT", "Double Cast") : t;
+    }
   },
   // Dedicated Warrior (~Technique~): a Second Physical Attack as long as they Roll a 50 or Higher (hit or not)
   missed(A, o, p) {

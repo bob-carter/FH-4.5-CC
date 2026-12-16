@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.245.0",
+  "version": "0.7.246.0",
   "changelog": [
+    {
+      "v": "0.7.246.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Shadow Puppetry: the Shadow rolls d100, has its Caster's Main Body Characteristics and Physical Damage, makes only Physical Offensive Rolls, and is defended with Resistance only.",
+        "Reverse Shadow Puppetry repeats the Shadow's last roll at its Roll Strength, for the AP and Mana the Shadow spent.",
+        "Unseen Hand: its Physical Traits, Weapons and Shields at any range, Dropped Items picked up from afar, and its Sinful Lewd and Violate use.",
+        "Fling: pick the Second Opponent; Unseen Hand's Traits apply to it."
+      ]
+    },
     {
       "v": "0.7.245.0",
       "date": "2026-12-15",

@@ -230,26 +230,50 @@ REG("Reverse", {
     }
   }
 });
+// "will Cost the Caster the Same Amount of AP and Mana as the Shadow that initiated the Action. The Roll Strength of an Action for the
+// Caster will be the same as their Shadow": the Shadow's last roll this Turn (cur.shLast) goes out again as the Caster's own. Not
+// "as long as the Shadow does not share the Same Amount of Body Parts as its Caster" (Advanced Puppetry)
 REG("Reverse Shadow Puppetry", {
   ability: {
-    ok: () =>
-      TABS.some(t => t.id.name === "Shadow of " + tabName(ST) && rangeBetween(ST, t) === "Near")
-        ? ""
-        : "Your Shadow must be Near",
+    ok: () => {
+      const sh = shadowOf(ST);
+      if (!sh || rangeBetween(ST, sh) !== "Near") return "Your Shadow must be Near";
+      if (fxNamed(sh, "Advanced Puppetry"))
+        return "The Shadow was reshaped (Advanced Puppetry): it must share the Same Amount of Body Parts";
+      const a = shadowLast(sh);
+      return a && ST.cur.inBattle && (ST.cur.ap < a.ap || manaHave(ST) < a.mana)
+        ? "Needs " + a.ap + " AP" + (a.mana ? " and " + a.mana + " Mana" : "") + " (what the Shadow spent)"
+        : "";
+    },
     use: () => {
-      const sh = TABS.find(t => t.id.name === "Shadow of " + tabName(ST));
-      const L = sh && sh.roll && sh.roll.lastC;
+      const sh = shadowOf(ST),
+        a = sh && shadowLast(sh);
       Object.keys(ST.bound || {}).forEach(l => {
         ST.bound[l] = false;
       });
+      if (!a) return "Mimics the Shadow: bound parts freed (it has made no roll this Turn to repeat)";
+      delete sh.cur.shLast;
+      if (ST.cur.inBattle) ST.cur.ap = Math.max(0, ST.cur.ap - a.ap);
+      if (a.mana) manaSpend(ST, a.mana);
+      const to = a.L.map(([id, P]) => [tabOf(id), P]).filter(x => x[0]);
+      to.forEach(([t, P]) => {
+        ["id", "fromId", "from", "done", "tried", "t"].forEach(k => delete P[k]);
+        pushIncoming(t, ST, P);
+      });
       return (
-        "Mimics the Shadow" +
-        (L ? " (its last roll " + L.total + ")" : "") +
-        ": bound parts freed, AP and Mana as the Shadow spent"
+        "Mimics the Shadow: " +
+        (to.length
+          ? to[0][1].label + " " + a.total + " at " + to.map(x => tabName(x[0])).join(", ")
+          : "its last roll") +
+        " · bound parts freed · −" +
+        a.ap +
+        " AP" +
+        (a.mana ? ", −" + a.mana + " Mana" : "")
       );
     }
   }
 });
+const shadowLast = sh => (sh.cur.shLast && sh.cur.shLast.turn === sh.cur.turn ? sh.cur.shLast : null);
 REG("Reversed Fortune", {
   spellFx: () => ({ flags: { reverse: 1 }, note: "Their contests are reversed: wins become losses and vice versa" })
 });
@@ -523,18 +547,78 @@ REG("Selective Casting", {
 });
 // "Being the Shadow of the Caster, they possess the Same Number of Body Parts as them. As such, they follow the same rules for
 // Grappling and Penetration": a Shadow (cur.shadowAP) takes its Caster's body parts (engine.js compute)
-function shadowParts(st) {
+function shadowCaster(st) {
   if (!st.cur || !st.cur.shadowAP || typeof TABS === "undefined") return null;
-  const c = TABS.find(x => x !== st && !(x.cur && x.cur.shadowAP) && shadowOf(x) === st);
+  return TABS.find(x => x !== st && !(x.cur && x.cur.shadowAP) && shadowOf(x) === st) || null;
+}
+function shadowParts(st) {
+  const c = shadowCaster(st);
   return c ? computeFor(c).parts : null;
 }
+// what the Shadow's roll cost it (always.preRoll → afterRoll), for Reverse Shadow Puppetry
+let SHADOW_PRE = null;
 REG("Shadow Puppetry", {
   order: 5,
-  orders: { "always.damaged": 29.99 }, // after every other damage step: the Shadow takes nothing
+  // after every other damage, dice, stat and defence step
+  orders: {
+    "always.damaged": 29.99,
+    "always.dice": 90,
+    "always.caps": 90,
+    "always.chain": 90,
+    "always.afterRoll": 90,
+    "always.preRoll": 0.5
+  },
   // the Shadow's AP per turn: 1 / 2 / 3 / 4 / 5 by Spell Tier (cur.shadowAP, set again at the start of each of its turns)
   always: {
     turnStart(st) {
       if (st.cur.shadowAP) st.cur.ap = st.cur.shadowAP;
+    },
+    // "All Rolls made by the Shadow will always be done with a 100 Sided Dice"
+    dice(st, D) {
+      if (!st.cur || !st.cur.shadowAP) return;
+      ROLLS.forEach(k => {
+        if (D[k]) D[k] = 100;
+      });
+      D.why.shadow = "Shadow: d100";
+    },
+    // "… and Physical Damage will mimic that of the Caster"
+    caps(st, C0) {
+      const c = shadowCaster(st);
+      if (!c) return;
+      const cC = computeFor(c);
+      C0.stats.BPD = cC.stats.BPD;
+      C0.stats.EPD = cC.stats.EPD;
+      C0.pdFactor = cC.pdFactor;
+    },
+    // "the Shadow is capable of making Physical Offensive Rolls": no Curses, and Spells only with Twilight
+    actGate(st, key, spell, ts) {
+      if (!st.cur || !st.cur.shadowAP) return;
+      if ((spell || ts) && !st.cur.manaFrom)
+        return "A Shadow can only make Physical Offensive Rolls (Twilight lets it Cast)";
+      if (key === "CUR" && !spell && !ts) return "A Shadow can only make Physical Offensive Rolls";
+    },
+    // "All Rolls made against the Shadow must be made with Resistance"
+    chain(st, L, p) {
+      if (!st.cur || !st.cur.shadowAP || !L.length) return;
+      const d = computeFor(st).dice;
+      return (p.done || []).includes("RES") || d.disabled.has("RES") ? [] : [["RES"]];
+    },
+    preRoll(st) {
+      const c = shadowCaster(st);
+      SHADOW_PRE = c ? { ap: st.cur.ap, mm: st.cur.manaFrom ? manaHave(c) : 0 } : null;
+    },
+    // the Action Reverse Shadow Puppetry can make the Caster mimic
+    afterRoll(st, res, sent) {
+      const c = shadowCaster(st);
+      if (!c || !SHADOW_PRE || !sent || !sent.length) return;
+      st.cur.shLast = {
+        turn: st.cur.turn,
+        total: sent[0][1].total,
+        ap: Math.max(0, SHADOW_PRE.ap - st.cur.ap),
+        mana: st.cur.manaFrom ? Math.max(0, SHADOW_PRE.mm - manaHave(c)) : 0,
+        L: sent.map(([t, P]) => [TAB_ID(t), JSON.parse(JSON.stringify(P))])
+      };
+      SHADOW_PRE = null;
     },
     // "they possess no HP and cannot be harmed by any means": damage to the Shadow comes to nothing
     damaged(st, r) {
@@ -553,7 +637,11 @@ REG("Shadow Puppetry", {
     c.id.name = "Shadow of " + tabName(ST);
     c.side = sideOf(ST);
     c.id.type = ST.id.type;
-    c.chars = JSON.parse(JSON.stringify(ST.chars.filter(o => BYKEY[o.key] && BYKEY[o.key].g === "Form")));
+    c.id.genitals = ST.id.genitals;
+    // "Any Roll Modifiers from the Main Body Characteristics of the Caster are given to them"
+    c.chars = JSON.parse(
+      JSON.stringify(ST.chars.filter(o => BYKEY[o.key] && BYKEY[o.key].b === "Body" && BYKEY[o.key].s === "Main"))
+    );
     TABS.push(migrate(c));
     const g = groupOf(ST);
     if (g) g.members.push(TAB_ID(c));
@@ -1534,8 +1622,170 @@ REG("Unseen Hand", {
     return hasName(st, "Motionless Casting") ? [{ slot: "Unseen Hand", multi: 1, dropOn: "Head", noWeight: 1 }] : [];
   },
   // "Elemental Magic cannot be applied to Unseen Hand" (noImbue)
-  special: { spell: 1, noImbue: 1, dmg: x => fl((PK_BASE(x.tier) + C.stats.SD) * C.pdFactor), note: "Physical damage" }
+  // "considered Physical and can be augmented with Certain Physical Traits": Whirlwind Dance (whirlOK), Full Force (uhFactor), Armor
+  // Piercing Blow (send: past defences; Double Damage in the Top Twenty Percent), Reversal, Weapon Mastery (its landed) and Deflect
+  special: {
+    spell: 1,
+    noImbue: 1,
+    whirlOK: () => true,
+    dmg: x => {
+      const apb =
+        regRule(ST, "armorPiercing") && (x.top || (regRule(ST, "dwUpgrades") && x.raw > x.dice - fl(x.dice * 0.6)));
+      const rv = ST.cur.xDmg && ST.cur.xDmg.src === "Reversal" ? ST.cur.xDmg.v | 0 : 0;
+      return (fl((PK_BASE(x.tier) + C.stats.SD) * uhFactor(C)) + rv) * (apb ? 2 : 1);
+    },
+    note: "Physical damage"
+  },
+  always: {
+    battleStart(st) {
+      delete st.cur.uhStage;
+    }
+  },
+  rangeOK(st, o, key) {
+    if (["LEW", "VIO"].includes(key)) return uhLewd(st);
+    return key === "ATT" && !!uhWeapon(st);
+  },
+  rollUI(st, o, rtype, ts, R) {
+    if (rtype === "ATT" && !ts && uhWeapon(st))
+      return `<div><label>Unseen Hand: add Spell damage</label>${sel(
+        "roll.uhTier",
+        [["", "None (the Weapon's own damage)"]].concat(
+          PK_TIERS.map(t => [t[0], t[0] + " (−" + manaAdj(pkCost(t[0], "Single", "Normal", 0), true) + " Mana)"])
+        ),
+        R.uhTier || ""
+      )}</div>`;
+    if (["LEW", "VIO"].includes(rtype) && !ts && soCorrOK(st))
+      return `<div class="shrink"><label>&nbsp;</label>${chk(
+        "roll.uhLew",
+        R.uhLew,
+        "Unseen Hand (any range, −" + manaAdj(pkCost("Moderate", "Single", "Normal", 0), true) + " Mana)"
+      )}</div>`;
+  },
+  block(st) {
+    const c = uhCost(st);
+    if (c && auto("spellMana") && manaHave(st) < c) return ["Unseen Hand", "Not enough Mana (" + c + ")"];
+    if (uhLewd(st) && rollTargets().some(t => magicImmune(t, "Unseen Hand", false)))
+      return ["Unseen Hand", "the target is immune to Magic"];
+  },
+  preRoll(st) {
+    const c = uhCost(st);
+    if (c && auto("spellMana")) payMana(c);
+  },
+  offensiveRoll(st) {
+    const c = uhCost(st);
+    if (c) return " · Unseen Hand −" + c + " Mana";
+  },
+  // "Unlike regular Violate Rolls, Opponents can still make Evasion Rolls"
+  send(st, o, P, t) {
+    if (!uhLewd(st) || P.type !== st.roll.type) return;
+    P.using = "Unseen Hand";
+    P.uhLew = 1;
+    P.label = RNAME[P.type] + " with Unseen Hand";
+    const h = P.type === "VIO" && holeFor(P.zone),
+      stg = h ? t.pen[h] | 0 : 0;
+    if (stg > 0) P.def = stg >= 5 ? ["EVA", "BAR"] : ["EVA|STR", "BAR"];
+  },
+  // "Every Successful Violate Roll with Unseen Hand that advances a Stage of Penetration will allow All Future Violate Rolls from that
+  // Character to start at that Stage" (the target's cur.uhStage)
+  landed(A, o, T, p) {
+    const h = T && p.type === "VIO" && holeFor(p.zone);
+    if (!h || !(h in T.pen)) return;
+    const U = T.cur.uhStage || {},
+      k = TAB_ID(A) + "|" + h,
+      was = U[k] | 0;
+    let txt = "";
+    if (was > (T.pen[h] | 0)) {
+      T.pen[h] = was;
+      txt = "Unseen Hand: starts at Stage " + was;
+    }
+    if (p.uhLew) T.cur.uhStage = Object.assign(U, { [k]: Math.max(was, T.pen[h] | 0) });
+    return txt;
+  },
+  // Item Manipulation: "Dropped Far or Distant Items can be picked up … Equipped Shields can be used to defend Near, Far and Distant Allies"
+  ability: {
+    ok: () =>
+      uhPiles(ST).length || uhGuards(ST).length ? "" : "No Dropped Item elsewhere, and no Ally's roll to Shield",
+    ui: () =>
+      sel(
+        "",
+        uhPiles(ST)
+          .map(([g, x]) => ["p|" + g + "|" + x.o.id, "Pick up " + itemName(x.o) + " (" + groupLabel({ id: g }) + ")"])
+          .concat(
+            uhGuards(ST).map(([t, p]) => [
+              "s|" + TAB_ID(t) + "|" + p.id,
+              "Shield " + tabName(t) + " from " + p.label + " " + p.total
+            ])
+          ),
+        "",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ),
+    use: i => {
+      const [m, a, b] = String(i.k || "").split("|");
+      if (m === "s") {
+        const t = tabOf(a),
+          p = t && (t.incoming || []).find(x => x.id === b),
+          sh = uhShield(ST);
+        if (!p || !sh) return false;
+        const r = rollTotal(ST, "SHD").total;
+        if (ST.id.type === "Enemy" ? r <= p.total : r < p.total) {
+          (p.tried = p.tried || []).push("Shield " + r + " (" + tabName(ST) + ", Unseen Hand)");
+          return "Shield " + r + " vs " + p.total + ": " + tabName(t) + " isn't covered";
+        }
+        t.incoming = t.incoming.filter(x => x !== p);
+        return "Shield " + r + " vs " + p.total + ": " + tabName(t) + " is covered, " + shieldTake(sh, p);
+      }
+      const f = uhPiles(ST).find(([g, x]) => g === a && x.o.id === b) || (!m && uhPiles(ST)[0]);
+      if (!f) return false;
+      ACT.pileTake({ dataset: { g: f[0], id: f[1].o.id } });
+      if (!ST.items.includes(f[1].o)) return false;
+      f[1].o.uh = true;
+      return itemName(f[1].o) + " is drawn in with Unseen Hand";
+    }
+  }
 });
+// an Item kept in the air with Unseen Hand: ticked on the held Item (o.uh), or in Motionless Casting's slot
+const uhHeld = (st, o) => !!o && !!regRule(st, "unseenCarry") && (!!o.uh || o.slot === "Unseen Hand");
+const uhWeapon = st => {
+  const w = st.roll.weapon && st.items.find(o => o.id === st.roll.weapon && o.eq && !o.dropped);
+  return uhHeld(st, w) ? w : null;
+};
+// the Lewd or Violate use: "Corruption Stage: Sinful Or Higher … Tier: Moderate"
+const uhLewd = st =>
+  ["LEW", "VIO"].includes(st.roll.type) && !!st.roll.uhLew && !!regRule(st, "unseenCarry") && soCorrOK(st);
+const uhCost = st => {
+  const t = uhLewd(st) ? "Moderate" : st.roll.type === "ATT" && uhWeapon(st) ? st.roll.uhTier : "";
+  return t ? manaAdj(pkCost(t, "Single", "Normal", 0), true) : 0;
+};
+// the Physical Damage multiplier without the Physical Traits Unseen Hand isn't compatible with (Full Force is)
+const uhFactor = C0 => {
+  const L = (C0.pdList || []).filter(
+      c => /^Full Force/.test(c.src) || !E.some(e => e.b === "Physical" && String(c.src).startsWith(e.n))
+    ),
+    sum = op => L.filter(c => c.op === op).reduce((a, c) => a + c.v, 0);
+  if (L.length === (C0.pdList || []).length) return C0.pdFactor;
+  return (sum("*") || 1) / (sum("/") || 1);
+};
+// "Weapons manipulated with Unseen Hand will only use the Damage from the Weapon itself and Physical Traits compatible with Unseen Hand.
+// Additional Damage can be added by Spending Mana on Any Spell Tier" (roll.uhTier)
+const uhWeaponDmg = (st, C0) => {
+  const w = uhWeapon(st);
+  if (!w) return null;
+  const t = st.roll.uhTier;
+  return fl((itemEPD(w) + (t ? PK_BASE(t) + C0.stats.SD : 0)) * uhFactor(C0));
+};
+const uhPiles = st => {
+  const g = groupOf(st);
+  return Object.entries(ENC.piles || {})
+    .filter(([id]) => g && id !== g.id)
+    .flatMap(([id, L]) => L.filter(x => !pileHiddenFrom(x, st)).map(x => [id, x]));
+};
+const uhShield = st => st.items.find(o => itemActive(o) && itemIs(o, "shield") && heldReady(o) && uhHeld(st, o));
+const uhGuards = st =>
+  uhShield(st)
+    ? TABS.filter(t => t !== st && isAlly(t, st)).flatMap(t =>
+        (t.incoming || []).filter(p => REGS["Shield Bearer"].reaction.when(p)).map(p => [t, p])
+      )
+    : [];
 REG("Ventus: Corrupted", {
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
   // damage potential ÷ 10 Sensitivity Rolls without PP

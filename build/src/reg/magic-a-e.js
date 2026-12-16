@@ -13,9 +13,17 @@ REG("Advanced Puppetry", {
     once: "turn",
     ok: () => (shadowOf(ST) ? "" : "Needs your Shadow"),
     use: () => {
-      const s = shadowOf(ST);
+      const s = shadowOf(ST),
+        was = fxNamed(s, "Advanced Puppetry");
+      if (was) {
+        s.id.genitals = was.gen || ST.id.genitals;
+        removeEffect(s, was.id);
+        return "The Shadow takes its Caster's form again";
+      }
+      const gen = s.id.genitals;
       s.id.genitals = "Both";
       addEffect(s, {
+        gen,
         name: "Advanced Puppetry",
         src: tabName(ST),
         unique: 1,

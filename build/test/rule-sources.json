@@ -43870,5 +43870,63 @@
    "b": "Soul",
    "q": "Item Gemstone Mana is Fully Recovered"
   }
+ ],
+ "v246.shadow": [
+  {
+   "b": "Magic",
+   "q": "All Rolls made by the Shadow will always be done with a 100 Sided Dice and Physical Damage will mimic that of the Caster"
+  },
+  {
+   "b": "Magic",
+   "q": "All Rolls made against the Shadow must be made with Resistance"
+  }
+ ],
+ "v246.reverse": [
+  {
+   "b": "Magic",
+   "q": "will Cost the Caster the Same Amount of AP and Mana as the Shadow that initiated the Action. The Roll Strength of an Action for the Caster will be the same as their Shadow"
+  }
+ ],
+ "v246.unseen": [
+  {
+   "b": "Magic",
+   "q": "but is considered Physical and can be augmented with Certain Physical Traits"
+  },
+  {
+   "b": "Magic",
+   "q": "Weapon Mastery and Double Cast can be used together"
+  }
+ ],
+ "v246.unseenWeapon": [
+  {
+   "b": "Magic",
+   "q": "Equipped Items can Target Far and Distant Opponents. Weapons manipulated with Unseen Hand will only use the Damage from the Weapon itself"
+  },
+  {
+   "b": "Magic",
+   "q": "Dropped Far or Distant Items can be picked up"
+  }
+ ],
+ "v246.unseenLewd": [
+  {
+   "b": "Magic",
+   "q": "Lewd or Violate Rolls can be used against Far & Distant Characters to molest them"
+  },
+  {
+   "b": "Magic",
+   "q": "will allow All Future Violate Rolls from that Character to start at that Stage"
+  }
+ ],
+ "v246.unseenShield": [
+  {
+   "b": "Magic",
+   "q": "Equipped Shields can be used to defend Near, Far and Distant Allies"
+  }
+ ],
+ "v246.fling": [
+  {
+   "b": "Magic",
+   "q": "can be augmented with the same Traits as Unseen Hand"
+  }
  ]
 }

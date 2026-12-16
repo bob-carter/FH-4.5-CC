@@ -1296,7 +1296,9 @@ function doCombatRoll() {
     }
     const pe = R.part && !(C.flags && C.flags.pdFixed) ? C.g("EPD", "PART:" + R.part).add : 0;
     if (pe) epd += pe;
-    let dmg = spell ? spell.dmg : fl((s.BPD + epd) * C.pdFactor);
+    const uhd = type === "ATT" && !spell ? uhWeaponDmg(ST, C) : null; // a Weapon wielded with Unseen Hand (reg/magic-r-y.js)
+    let dmg = spell ? spell.dmg : uhd !== null ? uhd : fl((s.BPD + epd) * C.pdFactor);
+    if (uhd !== null) lines.push("Unseen Hand: the Weapon's own damage (no BPD)");
     const md = R.spMode || "Normal";
     if (spell && /Rapid/.test(md)) dmg = fl(dmg / 4);
     if (spell && /Power/.test(md)) dmg *= 3;

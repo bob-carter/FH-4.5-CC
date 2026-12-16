@@ -730,7 +730,7 @@ const POS_ACT = {
     }
   },
   pileTake(el) {
-    const g = groupOf(ST),
+    const g = el.dataset.g && regRule(ST, "unseenCarry") ? { id: el.dataset.g } : groupOf(ST), // at any range: magic-r-y.js
       L = g && (ENC.piles || {})[g.id],
       i = L ? L.findIndex(x => x.o.id === el.dataset.id) : -1;
     if (i < 0) return;

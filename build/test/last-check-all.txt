@@ -1,13 +1,12 @@
-Full check: current v0.7.245.0 against HEAD (6c3b55e)
+Full check: current v0.7.246.0 against HEAD (8848321)
 Goldens: 2441 / 2441 match
-Interactions: 26 / 26 match
-Tables: 6 differences (481 entries)
+Interactions: 25 / 26 match
+  boosts: abilities state, rolls state, chained and moved state, turns state log, battle end state
+Tables: 4 differences (483 entries)
   ABIL : key order differs
-  ABIL Gremlin: differs
-  ABIL Virtual Illness: differs
-  ABIL Technokinesis: added
-  ABIL Demolition Delight: added
-  SR Explosive Crash: differs
-Rules: 2734 / 2734 pass
+  ABIL Reverse Shadow Puppetry: differs
+  ABIL Unseen Hand: added
+  SR Unseen Hand: differs
+Rules: 2741 / 2741 pass
 Files: 71 / 71 pass
-FAILED in 233 s
+FAILED in 232 s

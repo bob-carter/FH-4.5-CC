@@ -1430,6 +1430,20 @@
    "cleared": [
     "battleStart"
    ]
+  },
+  "shLast": {
+   "lifetime": "turn",
+   "note": "on a Shadow: its last roll this Turn (Turn, Roll Strength, AP and Mana spent, the rolls sent), for Reverse Shadow Puppetry",
+   "cleared": [
+    "ability"
+   ]
+  },
+  "uhStage": {
+   "lifetime": "battle",
+   "note": "on the target: the Penetration Stage Unseen Hand reached, per Character and hole: their Violate Rolls start there",
+   "cleared": [
+    "battleStart"
+   ]
   }
  }
 }
