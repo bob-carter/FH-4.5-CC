@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.259.0",
+  "version": "0.7.260.0",
   "changelog": [
+    {
+      "v": "0.7.260.0",
+      "date": "2026-12-17",
+      "notes": [
+        "Cybernetics, Cannon Blast: White Projectile's Extra Physical Damage now also hits an Exposed Body Part, on top of the Mana Loss (ruling)."
+      ]
+    },
     {
       "v": "0.7.259.0",
       "date": "2026-12-17",

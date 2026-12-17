@@ -44990,5 +44990,15 @@
    "b": "Magic",
    "q": "A Miraculous Spell that can be placed on a Character and Triggered to Revive them on their Next Turn if they were to be Defeated."
   }
+ ],
+ "v260.cannonBare": [
+  {
+   "b": "Body",
+   "q": "Cannon Blast (Requires White Projectile) | White Projectile can inflict Extra Physical Damage Equivalent to Half (Rounded Down) its CD Damage. | 1"
+  },
+  {
+   "b": "Body",
+   "q": "PP = Mana Loss Against Exposed"
+  }
  ]
 }

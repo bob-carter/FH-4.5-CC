@@ -1328,13 +1328,13 @@ REG("White Projectile", {
       if (c && n) {
         hitCloth(c, part, n * 2);
         out.push(ST.ui.lastHit || c.name + " −" + n * 2 + " CD");
-        // Cannon Blast (Cybernetics): Extra Physical Damage, Half (Rounded Down) its CD Damage
-        if (p.wpCannon) out.push("Cannon Blast: " + hitTab(ST, p.part || "Main Body", fl((n * 2) / 2)));
       } else if (n) {
         const b = ST.cur.mm;
         ST.cur.mm = Math.max(0, b - n);
         out.push(part + " Exposed: Mana −" + (b - ST.cur.mm));
       }
+      // Cannon Blast (Cybernetics): Extra Physical Damage, Half (Rounded Down) its CD Damage; an Exposed part too (user 2026-12-17)
+      if (p.wpCannon && n) out.push("Cannon Blast: " + hitTab(ST, p.part || "Main Body", fl((n * 2) / 2)));
       if (/Wing/.test(p.part || "")) {
         addEffect(ST, {
           name: "White Projectile (Wings)",
