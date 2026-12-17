@@ -574,6 +574,13 @@ function cyBreastPairs(st) {
 function cyLimit(st, g, m) {
   return m[2] * (g.pairs && /per pair/i.test(m[3]) ? cyBreastPairs(st) : 1);
 }
+// whether a Mod's Body Part is there: its own part, or (a Multi Mod) any of its parts. One Removed (True / False Shapeshifter, Baleful
+// Transformation) takes its Mods with it until it is back
+function cyThere(key, parts) {
+  const [part, gid] = key.split("|"),
+    g = CY_BY[gid];
+  return !g || (part === "*" ? parts.some(p => g.host.test(p.n)) : parts.some(p => p.n === part));
+}
 // which body parts count as cybernetic, given the current mod table
 function cyParts(cy, parts) {
   const out = new Set();
@@ -583,7 +590,7 @@ function cyParts(cy, parts) {
     const g = CY_BY[gid];
     if (!g || g.cyb === false) continue;
     if (part === "*") parts.filter(p => g.host.test(p.n)).forEach(p => out.add(p.n));
-    else out.add(part);
+    else if (cyThere(key, parts)) out.add(part);
   }
   return out;
 }

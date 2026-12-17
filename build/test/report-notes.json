@@ -1477,8 +1477,8 @@
   ],
   [
    "Cybernetics",
-   "Mods and their limits, part-only Mods, the Resistance / MR penalty, Overclock and Soul Lifter, the Multi Mods; halved damage; no restoring by Resting, Consumables, Concoctions, Regeneration, Life Drain or Life Devour; Mana repair; Integrated Items can't be Dropped or Taken; Power Off / BSOD / Pulse disable Mod Effects; Inflicting Severed (Metal Aliment on a Tail, Razor Edge on the Fangs); Metal Aliment's Spell side (Elemental Status Effects in the top 40%).",
-   "Removing a Cybernetic part by True / False Shapeshifter or Baleful Transformation; True Shapeshifter and Vitakinesis still heal them; Integrated Items: the 1 AP toggle, one per part and no Held Items, restoring their HP / ID, Enhanced / Malice Traits and Tsukumogami toggles."
+   "Mods and their limits, part-only Mods, the Resistance / MR penalty, Overclock and Soul Lifter, the Multi Mods; halved damage; no restoring by Resting, Consumables, Concoctions, the shapeshifting Spells, Vitakinesis, Regeneration, Life Drain or Life Devour; parts Temporarily Removed by those Spells, with their Mods; Mana repair; Integrated Items in full; Power Off / BSOD / Pulse disable Mod Effects; Inflicting Severed (Metal Aliment on a Tail, Razor Edge on the Fangs); Metal Aliment's Spell side (Elemental Status Effects in the top 40%).",
+   "The Mods with special effects are text only: Antivirus, Firewall, Encryption, LCD Color Shift, Light Filter, Heart, Spine, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, both Auto-Stimulates, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, Frequency Dial, Hydra, Scent Dial, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved."
   ],
   [
    "Refined Automatonic Pacification Equipment (R.A.P.E)",
@@ -1499,11 +1499,6 @@
    "Dangerous Claws",
    "Clawed Hands and Feet tiers (Short, Long, Pincers, Jagged) and the Held Item penalties, as conditions; Clawed Feet's Additional Effects only with Battle Dancer; Bleed / Severed on claw attacks; Retractable's 0 AP Disable / Enable (a checkbox on the row: no claw effects while Disabled), with Damage when extended through Gloves or footwear; Gloves (except Fingerless) and Footwear, Socks, Roller Skates, Jet Boots impossible to Equip unless Disabled.",
    "Clawed Feet spending 1 AP to prevent being moved by the listed Traits, Spells and Items."
-  ],
-  [
-   "Metallic Frame",
-   "Halved Sensitivity, its immunities and incompatibilities, its Damage Negation die, Rest not restoring HP; Repairing HP with Mana after Battle (1 Mana per HP) or with Tinker during a rest.",
-   "Weapon, Shield, High Tech and Something Integration."
   ],
   [
    "Projection",

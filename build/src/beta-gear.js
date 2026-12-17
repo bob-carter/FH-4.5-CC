@@ -59,25 +59,29 @@ function bgItemRow(o, i) {
   const e = BYKEY[o.key],
     ip = itemProps(e, o),
     open = !!(ST.ui.bgOpen || {})["i:" + (o.id || i)];
-  const where = o.dropped
-    ? "on the ground"
-    : o.stored
-      ? "stored"
-      : o.eq
-        ? ip.held
-          ? "held · " + (o.slot || "no free limb")
-          : ip.ins
-            ? "inserted · " + (o.slot || "Pussy")
-            : "worn"
-        : "carried";
+  const where = isInteg(o)
+    ? "Integrated" + (o.bpIn ? " · " + o.bpIn : "") + (o.eq ? " · On" : " · Off")
+    : o.dropped
+      ? "on the ground"
+      : o.stored
+        ? "stored"
+        : o.eq
+          ? ip.held
+            ? "held · " + (o.slot || "no free limb")
+            : ip.ins
+              ? "inserted · " + (o.slot || "Pussy")
+              : "worn"
+          : "carried";
   const q = o.qty || 1;
   const quick = [
     !o.dropped && !o.stored
-      ? `<button class="sm" data-a="bgEq" data-i="${i}">${o.eq ? "Unequip" : "Equip"}</button>`
+      ? o.paIn
+        ? `<button class="sm" data-a="paItemTog" data-id="${o.id}">${o.eq ? "Toggle Off" : "Toggle On"}</button>`
+        : `<button class="sm" data-a="bgEq" data-i="${i}">${o.bpIn ? (o.eq ? "Toggle Off" : "Toggle On") : o.eq ? "Unequip" : "Equip"}</button>`
       : "",
     o.dropped ? `<button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>` : "",
     itemUseBtn(o, i),
-    !o.dropped && !(o.eq && e.g === "Apparel")
+    !o.dropped && !isInteg(o) && !(o.eq && e.g === "Apparel")
       ? `<button class="sm" data-a="dropOwn" data-i="${i}" title="Put it on the ground at your Position (0 AP)">Drop</button>`
       : "",
     `<button class="sm danger" data-a="rmEntry" data-k="items" data-i="${i}" aria-label="Remove ${esc(itemName(o))}">✕</button>`
@@ -261,7 +265,7 @@ function bgItemDetail(o, i) {
   const ip = itemProps(e, o),
     q = o.qty || 1;
   const where =
-    o.eq && !o.dropped && !o.stored && ip.held
+    o.eq && !o.dropped && !o.stored && ip.held && !o.bpIn
       ? (() => {
           const L = heldPicker(ST, o, C);
           return L.length

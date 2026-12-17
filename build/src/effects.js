@@ -322,6 +322,7 @@ function fxTurnStart(st, notes) {
       const hf = blessedF(st, "Loved Existence"); // Sanctified: All HP Recovered is Doubled
       if (e.tick.all) {
         sC.parts.forEach(p => {
+          if (cyPart(st, p.n)) return; // Vitakinesis never Restores a Cybernetic part
           const mx = sC.maxOf(p.n);
           st.hp[p.n] = Math.min(mx * ovX(e, st), sC.hpOf(p.n) + Math.ceil((mx * e.tick.heal * hf) / 100));
         });
@@ -330,8 +331,21 @@ function fxTurnStart(st, notes) {
         const h =
           Math.ceil((sC.totalHPmax * e.tick.heal * hf) / 100) *
           (typeof gauzeX === "function" ? gauzeX(st, "Main Body") : 1);
-        st.hp["Main Body"] = Math.min(sC.maxOf("Main Body") * ovX(e, st), sC.hpOf("Main Body") + h);
-        notes.push(e.name + ": +" + h + " HP");
+        // a Cybernetic Main Body isn't Restored: the other part that misses the most takes it
+        const to = !cyPart(st, "Main Body")
+          ? "Main Body"
+          : (
+              sC.parts
+                .filter(p => !cyPart(st, p.n) && sC.hpOf(p.n) < sC.maxOf(p.n))
+                .sort((a, b) => sC.maxOf(b.n) - sC.hpOf(b.n) - (sC.maxOf(a.n) - sC.hpOf(a.n)))[0] || {}
+            ).n;
+        if (to) st.hp[to] = Math.min(sC.maxOf(to) * ovX(e, st), sC.hpOf(to) + h);
+        notes.push(
+          e.name +
+            (to
+              ? ": +" + h + " HP" + (to === "Main Body" ? "" : " (" + to + ")")
+              : ": the Cybernetic parts aren't restored")
+        );
       }
       // an ally's healing Spell restored their HP: Tribute (reg/blessing.js)
       {
@@ -344,11 +358,15 @@ function fxTurnStart(st, notes) {
       st.cur.revived = 1; // Will Only Activate Once Per Battle (cleared at battle start / end: Auto-Revive's record)
       const full = regRule(tabOf(e.sus && e.sus.by) || st, "fullRevive");
       sC.parts.forEach(p => {
-        if (sC.hpOf(p.n) <= 0) st.hp[p.n] = full ? sC.maxOf(p.n) : 1;
+        if (sC.hpOf(p.n) <= 0 && !cyPart(st, p.n)) st.hp[p.n] = full ? sC.maxOf(p.n) : 1;
       });
       st.status = st.status.filter(s => !(STATUS[s.name] && STATUS[s.name].t === "Physical"));
       removeEffect(st, e.id);
-      notes.push("Auto-Revive: revived, Physical Status Effects removed");
+      notes.push(
+        cyPart(st, "Main Body")
+          ? "Auto-Revive: the Main Body is Cybernetic and isn't restored"
+          : "Auto-Revive: revived, Physical Status Effects removed"
+      );
     }
   }
 }

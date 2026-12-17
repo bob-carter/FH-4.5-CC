@@ -112,6 +112,7 @@ REG("Photoacoustic Microphone", {
 // O.R.A.L.: Prevents Oral Penetration (a gag's noOral) and its immunities
 REG("O.R.A.L. (Oxygen Recycler Artificial Lung)", {
   order: 5,
+  item: { on: /^(Extra )?Head/ }, // the Body Part it is worn on (Integrated Items)
   worn: { noOral: 1 },
   immune: [
     "Lightheaded",
@@ -890,6 +891,7 @@ const LIFT_USE = {
   }
 };
 REG("Jet Boots", {
+  item: { on: /Leg/ },
   order: 0, // explicit: the default its reaction always ran at
   equipBlock(st, o) {
     return hasItem(st, "Footwear")
@@ -1125,6 +1127,7 @@ const thermalCold = (v, t) => visorMode(v, "Thermal") && hasName(t, "Undead");
 const guardX = p => (p.spiralX || 1) * (p.xrayX || 1);
 REG("Augmented Reality Visor", {
   order: 5,
+  item: { on: /^(Extra )?Head/ },
   // X-Ray: Double Damage to All Armor CD, Shields and Wall
   send(st, o, P) {
     if (o.mode2 === "X-Ray" && (P.type === "ATT" || P.type === "SPELL")) P.xrayX = 2;

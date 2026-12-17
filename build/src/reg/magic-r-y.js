@@ -322,7 +322,7 @@ REG("Heal", {
     const got = [];
     ["Main Body"].concat(tC.parts.map(p => p.n).filter(n => n !== "Main Body")).forEach(n => {
       const gx = typeof gauzeX === "function" ? gauzeX(t, n) : 1,
-        room = Math.max(0, tC.maxOf(n) - tC.hpOf(n)),
+        room = cyPart(t, n) ? 0 : Math.max(0, tC.maxOf(n) - tC.hpOf(n)), // "All Vitakinesis Traits" never Restore a Cybernetic part
         a = Math.min(room, left * gx);
       if (a > 0) {
         t.hp[n] = tC.hpOf(n) + a;
@@ -356,11 +356,13 @@ REG("Revive", {
       dh = regRule(ST, "divineHealer");
     let n = 0;
     tC.parts.forEach(p => {
-      if (tC.hpOf(p.n) <= 0) {
+      if (tC.hpOf(p.n) <= 0 && !cyPart(t, p.n)) {
         t.hp[p.n] = dh ? Math.max(1, fl(tC.maxOf(p.n) / 2)) : 1;
         n++;
       }
     });
+    if (cyPart(t, "Main Body") && tC.hpOf("Main Body") <= 0)
+      return tabName(t) + ": Revive can't restore a Cybernetic Main Body";
     const pp = n && t.id.type === "Heroine" && (t.cur.pp | 0) > 500;
     if (pp) t.cur.pp = 500;
     const ps = t.status.filter(s => (STATUS[s.name] || {}).t === "Physical");
@@ -1283,14 +1285,12 @@ REG("Suckle", {
 // Item … If they can Target it, they can move it"
 function tpItems(st) {
   const L = st.items
-    .filter(o => !o.stored && !o.paIn && !o.dropped)
+    .filter(o => !o.stored && !isInteg(o) && !o.dropped)
     .map(o => [TAB_ID(st) + "|" + o.id, itemName(o) + " (yours)"]);
   const T = st.roll.vs && tabOf(st.roll.vs);
   if (T && T !== st)
     T.items
-      .filter(
-        o => itemActive(o) && !o.stored && !o.paIn && !(typeof itemIntegrated === "function" && itemIntegrated(T, o))
-      )
+      .filter(o => itemActive(o) && !o.stored && !isInteg(o))
       .forEach(o => L.push([TAB_ID(T) + "|" + o.id, itemName(o) + " (" + tabName(T) + "'s)"]));
   for (const g in ENC.piles || {})
     ENC.piles[g]

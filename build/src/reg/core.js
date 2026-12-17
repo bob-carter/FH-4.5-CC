@@ -165,6 +165,7 @@
 //                  magicPierce  magicImmune: this Spell still reaches characters immune to Magic (Magic Null, Anti-Magic): true, or "attack" (only its Attacks)
 //                  spellForm    doCombatRoll (a Combat Spell cast in this form: roll.spForm = the record's name)   {dice, noMods, noImbue, dmgX(), info()}
 //                  entryUI      entryControls (own Characteristic / Trait row)  list, row index   HTML under the row's tier selects
+//                  integrates   reg/integ.js (Integrated Items)  {parts(st, c) → the parts that house them, max(st, c) → how many}
 //                  tipNote      entrySummary (a string, not a function)                       a ruling added to every tooltip / summary
 //                  rowUI        bcRowHTML (own row) row index                HTML under the row's buttons
 //                  manualUI     bcRowHTML (own row) row index                HTML before a Blessing's trigger button
@@ -415,6 +416,8 @@ const REG_SLOTS = new Set(
     "manualUI",
     "rowStatus",
     "entryUI",
+    "integrates",
+    "partMods",
     "tipNote",
     "ability",
     "special",
@@ -527,7 +530,7 @@ const regSig = st =>
             (o.manual ? ":m" : "") +
             (o.key ? "" : ":" + o.name) +
             (o.stored ? ":s" : "") +
-            (o.paIn ? ":pi" + (o.paStop ? 1 : 0) : "") +
+            (isInteg(o) ? ":pi" + (o.bpIn || "") + (o.paStop ? 1 : 0) : "") +
             (o.parts && o.mods && o.mods.length && paDead(o) ? ":x" : "") // a piece at 0 CD disables the Traits it houses
         )
         .join(",")
@@ -684,7 +687,7 @@ function itemActive(o) {
     !o.pulseOff && // shut down by a Pulse Grenade until Restarted (reg/soul-s.js)
     !(o.broken && !(o.od > 0)) &&
     BYKEY[o.key]
-  ); // paStop: integrated into Power Armor that can't use it now (reg/tech.js)
+  ); // paStop: an Integrated Item that can't be used now (reg/tech.js, reg/integ.js)
 }
 REG_LIVE = true;
 const regOrd = (R, key) => (R.orders && R.orders[key] != null ? R.orders[key] : +R.order || 0);

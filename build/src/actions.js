@@ -145,6 +145,18 @@ function afterBind(path, val) {
       ST.cur.corrAdj = ST.cur.corrAdj || 0;
     }
   }
+  {
+    // an Integrated Item is Toggled instead of Equipped (reg/integ.js)
+    const m = path.match(/^items\.(\d+)\.eq$/),
+      o = m && ST.items[+m[1]],
+      why = o && o.bpIn ? integToggle(ST, o, !!val) : "";
+    if (why) {
+      o.eq = !val;
+      note(why);
+      return;
+    }
+    if (o && o.bpIn && val && isHeldItem(o)) o.slot = o.bpIn;
+  }
   if (path.startsWith("bound.") && !val) {
     if (ST.boundStr) delete ST.boundStr[path.slice(6)];
     if (ST.boundBy) delete ST.boundBy[path.slice(6)];
@@ -226,7 +238,9 @@ function afterBind(path, val) {
     if (lp) ST.roll.part = lp;
   }
   if (path === "roll.part" && val) {
-    const w = heldNow(ST).find(o => itemIs(o, "weapon") && slotParts(o.slot).includes(val));
+    const w = heldNow(ST)
+      .concat(integOn(ST, val).filter(itemActive))
+      .find(o => itemIs(o, "weapon") && slotParts(o.slot).includes(val));
     if (w) ST.roll.weapon = w.id;
   }
   {

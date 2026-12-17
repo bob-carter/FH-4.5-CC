@@ -633,7 +633,7 @@ REG("Hidden Compartment", {
     // "One Unequipped Item": an equipped one is offered too and unequipped when hidden (user ruling 2026-11-12)
     ui: () => {
       const mx = hasName(ST, "Gargantuan Mana Jugs") ? 8 : hasName(ST, "Massive Mana Jugs") ? 4 : 2;
-      const all = ST.items.filter(o => !o.dropped && !o.paIn && BYKEY[o.key]);
+      const all = ST.items.filter(o => !o.dropped && !isInteg(o) && BYKEY[o.key]);
       const L = all.filter(o => itemProps(BYKEY[o.key], o).w <= mx);
       return L.length
         ? sel(

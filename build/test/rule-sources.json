@@ -44642,5 +44642,133 @@
    "b": "Items",
    "q": "Far Opponents will need to make a Roll of 70 or Greater to Successfully avoid the projectiles being launched at them. Distant Characters will have an easier time defending themselves, only requiring them to make a Roll of 50 or Greater."
   }
+ ],
+ "v257.integFit": [
+  {
+   "b": "Body",
+   "q": "Weapons, Shields, High Tech, and Something Items earned during Character Creation or during roleplay can be made a part of a Cybernetic Body Part. It will need to be Assigned to a Cybernetic Body Part and can be used as long as the Body Part has at least 1 HP. Items can only be Assigned to a Body Part they are capable of being Equipped to. This has the benefit of preventing it from being Dropped or Taken. Multiple Items can be Assigned the Same Body Part. Keep in mind that Integrated Items still retain their Weight. The Number of Items that can be Integrated is Equivalent to the Number of Mods a Character has."
+  },
+  {
+   "b": "Body",
+   "q": "Weapon, Shield, High Tech, & Something Integration"
+  },
+  {
+   "b": "Body",
+   "q": "Weapons, Shields, High Tech, and Something Items earned during Character Creation or during roleplay can be made a part of them. It will need to be Assigned to a Body Part and can be used as long as the Body Part has at least 1 HP. Items can only be Assigned to a Body Part they are capable of being Equipped to. This has the benefit of preventing it from being Dropped or Taken. Multiple Items can be Assigned the Same Body Part. Keep in mind that Integrated Items still retain their Weight. There is no limit to the Number of Items that can be Integrated."
+  },
+  {
+   "b": "Body",
+   "q": "Any Damage sustained can be repaired by spending Mana Equivalent to the Amount of HP Lost or with Tinker. This can only be done after Battle. Resting will not Restore HP.\nWeapon, Shield, High Tech, & Something Integration\nWeapons, Shields, High Tech, and Something Items earned during Character Creation or during roleplay can be made a part of them. It will need to be Assigned to a Body Part and can be used as long as the Body Part has at least 1 HP. Items can only be Assigned to a Body Part they are capable of being Equipped to. This has the benefit of preventing it from being Dropped or Taken. Multiple Items can be Assigned the Same Body Part. Keep in mind that Integrated Items still retain their Weight. There is no limit to the Number of Items that can be Integrated."
+  }
+ ],
+ "v257.integTog": [
+  {
+   "b": "Body",
+   "q": "Instead of Equipping, they can be Toggled On and Off. Toggling Cost 1 AP. The Item can only be Integrated into a Body Part that it can be Equipped to. Only One Item can be Toggled On per Body Part. The Body Part must not have Any Held Items Equipped to be able to use its Integrated Item."
+  },
+  {
+   "b": "Body",
+   "q": "Instead of Equipping, they can be Toggled On and Off. Toggling Cost 1 AP. The Item can only be Integrated into a Body Part that it can be Equipped to. Only One Item can be Toggled On per Body Part. The Body Part must not have Any Held Items Equipped to be able to use its Integrated Item."
+  },
+  {
+   "b": "Physical",
+   "q": "Equipping Items or Toggling Integrated Items On requires One Less AP."
+  },
+  {
+   "b": "Physical",
+   "q": "Unequipping Items or Toggling Integrated Items Off requires One Less AP."
+  },
+  {
+   "b": "Body",
+   "q": "There is no limit to the Number of Items that can be Integrated.\nInstead of Equipping, they can be Toggled On and Off. Toggling Cost 1 AP. The Item can only be Integrated into a Body Part that it can be Equipped to. Only One Item can be Toggled On per Body Part. The Body Part must not have Any Held Items Equipped to be able to use its Integrated Item."
+  }
+ ],
+ "v257.integUse": [
+  {
+   "b": "Body",
+   "q": "Instead of Equipping, they can be Toggled On and Off. Toggling Cost 1 AP. The Item can only be Integrated into a Body Part that it can be Equipped to. Only One Item can be Toggled On per Body Part. The Body Part must not have Any Held Items Equipped to be able to use its Integrated Item."
+  },
+  {
+   "b": "Body",
+   "q": "While Toggled On, there is a chance it can be Damaged whenever the Body Part it is Integrated with is Damaged. Successful Rolls that inflict Damage within the Top Twenty Percent of their Dice will Damage the Integrated Item along with the Body Part. The Integrated Item cannot be used once either its ID is Reduced to Zero or the Body Part it is Integrated into has Zero HP."
+  }
+ ],
+ "v257.integHit": [
+  {
+   "b": "Body",
+   "q": "While Toggled On, there is a chance it can be Damaged whenever the Body Part it is Integrated with is Damaged. Successful Rolls that inflict Damage within the Top Twenty Percent of their Dice will Damage the Integrated Item along with the Body Part. The Integrated Item cannot be used once either its ID is Reduced to Zero or the Body Part it is Integrated into has Zero HP."
+  },
+  {
+   "b": "Body",
+   "q": "While Toggled On, there is a chance it can be Damaged whenever the Body Part it is Integrated with is Damaged. Successful Rolls that inflict Damage within the Top Twenty Percent of their Dice will Damage the Integrated Item along with the Body Part. The Integrated Item cannot be used once either its ID is Reduced to Zero or the Body Part it is Integrated into has Zero HP."
+  },
+  {
+   "b": "Body",
+   "q": "Instead of Equipping, they can be Toggled On and Off. Toggling Cost 1 AP. The Item can only be Integrated into a Body Part that it can be Equipped to. Only One Item can be Toggled On per Body Part. The Body Part must not have Any Held Items Equipped to be able to use its Integrated Item.\nWhile Toggled On, there is a chance it can be Damaged whenever the Body Part it is Integrated with is Damaged. Successful Rolls that inflict Damage within the Top Twenty Percent of their Dice will Damage the Integrated Item along with the Body Part. The Integrated Item cannot be used once either its ID is Reduced to Zero or the Body Part it is Integrated into has Zero HP.\nHP / ID can be Restored using anything that Affects Items or Themselves."
+  }
+ ],
+ "v257.integKeep": [
+  {
+   "b": "Body",
+   "q": "Weapons, Shields, High Tech, and Something Items earned during Character Creation or during roleplay can be made a part of them. It will need to be Assigned to a Body Part and can be used as long as the Body Part has at least 1 HP. Items can only be Assigned to a Body Part they are capable of being Equipped to. This has the benefit of preventing it from being Dropped or Taken. Multiple Items can be Assigned the Same Body Part. Keep in mind that Integrated Items still retain their Weight. There is no limit to the Number of Items that can be Integrated."
+  }
+ ],
+ "v257.integFix": [
+  {
+   "b": "Body",
+   "q": "HP / ID can be Restored using anything that Affects Items or Cybernetics."
+  },
+  {
+   "b": "Body",
+   "q": "HP / ID can be Restored using anything that Affects Items or Themselves."
+  }
+ ],
+ "v257.integSoul": [
+  {
+   "b": "Body",
+   "q": "Traits from Enhanced or Malice Infused Items can be used regardless if the Item itself is Toggled On or Off."
+  },
+  {
+   "b": "Body",
+   "q": "Characteristics from Tsukumogami Items can be Disabled or Enabled for 1 AP regardless if the Item itself is Toggled On or Off."
+  },
+  {
+   "b": "Body",
+   "q": "Traits from Enhanced or Malice Infused Items can be used regardless if the Item itself is Toggled On or Off."
+  },
+  {
+   "b": "Body",
+   "q": "Characteristics from Tsukumogami Items can be Disabled or Enabled for 1 AP regardless if the Item itself is Toggled On or Off."
+  },
+  {
+   "b": "Body",
+   "q": "HP / ID can be Restored using anything that Affects Items or Themselves.\nTraits from Enhanced or Malice Infused Items can be used regardless if the Item itself is Toggled On or Off.\nCharacteristics from Tsukumogami Items can be Disabled or Enabled for 1 AP regardless if the Item itself is Toggled On or Off.\nCannot Integrate Power Armor Pieces."
+  }
+ ],
+ "v257.integNo": [
+  {
+   "b": "Body",
+   "q": "Cannot Integrate Power Armor Pieces."
+  },
+  {
+   "b": "Body",
+   "q": "HP / ID can be Restored using anything that Affects Items or Themselves.\nTraits from Enhanced or Malice Infused Items can be used regardless if the Item itself is Toggled On or Off.\nCharacteristics from Tsukumogami Items can be Disabled or Enabled for 1 AP regardless if the Item itself is Toggled On or Off.\nCannot Integrate Power Armor Pieces."
+  }
+ ],
+ "v257.cyShape": [
+  {
+   "b": "Body",
+   "q": "Cybernetic Body Parts, with the exception of the Main Body, can be Temporarily Removed by Removing the corresponding Body Part with the following:"
+  },
+  {
+   "b": "Body",
+   "q": "- True Shapeshifter\n- False Shapeshifter\n- Baleful Transformation"
+  }
+ ],
+ "v257.cyHeal": [
+  {
+   "b": "Body",
+   "q": "- True Shapeshifter\n- All Vitakinesis Traits"
+  }
  ]
 }

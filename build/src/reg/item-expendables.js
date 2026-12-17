@@ -740,16 +740,18 @@ function repairMore(st) {
       if (!P.length) return;
       P.sort((a, b) => (b === "Main Body") - (a === "Main Body"));
       const c = computeFor(t),
-        miss = p => Math.max(0, c.maxOf(p) - c.hpOf(p)),
-        lost = P.reduce((a, p) => a + miss(p), 0),
-        mx = P.reduce((a, p) => a + c.maxOf(p), 0);
+        I = integLost(t), // its Integrated Items' OD too: "HP / ID can be Restored using anything that Affects Items or Cybernetics"
+        miss = p => (Array.isArray(p) ? p[1] : Math.max(0, c.maxOf(p) - c.hpOf(p))),
+        mx = P.reduce((a, p) => a + c.maxOf(p), 0) + I.reduce((a, x) => a + x[2], 0);
+      P.push(...I);
+      const lost = P.reduce((a, p) => a + miss(p), 0);
       if (lost > 0)
         L.push([
           "b:" + TAB_ID(t),
           (t === st ? "Artificial Body" : tabName(t) + "'s Artificial Body") + " " + (mx - lost) + "/" + mx + " HP",
           lost,
           mx,
-          n => spread(P, miss, (p, a) => (t.hp[p] = c.hpOf(p) + a), n, false)
+          n => spread(P, miss, (p, a) => (Array.isArray(p) ? integFix(p[0], a) : (t.hp[p] = c.hpOf(p) + a)), n, false)
         ]);
     });
   return L;
@@ -1766,11 +1768,13 @@ const onaRec = n => ({
 Object.keys(ONA_MODELS).forEach(n => REG(n, onaRec(n)));
 // Integrated into Cybernetics (o.cyIn, ticked on the row) or Power Armor (o.paIn): always on, can't be Detached, and the Nipples
 // needn't be Exposed
-const cupsIn = (st, o) => !!o.paIn || (!!o.cyIn && hasName(st, "Cybernetics"));
+const cupsIn = (st, o) => isInteg(o) || (!!o.cyIn && hasName(st, "Cybernetics"));
 REG("Suction Cups", {
   order: 5,
   itemUI: (st, o, i) =>
-    (hasName(st, "Cybernetics") ? chk(`items.${i}.cyIn`, !!o.cyIn, "integrated into Cybernetics") + " " : "") +
+    (hasName(st, "Cybernetics") && !isInteg(o)
+      ? chk(`items.${i}.cyIn`, !!o.cyIn, "integrated into Cybernetics") + " "
+      : "") +
     `<span class="tiny muted">${cupsIn(st, o) ? "integrated (attached)" : o.attached ? "attached" : "detached"}</span>`,
   use: {
     cost: { AP: 2 },
@@ -1792,7 +1796,7 @@ REG("Suction Cups", {
     }
   },
   milkStore(st, o, n, src) {
-    if (!(o.attached || cupsIn(st, o)) || !(itemActive(o) || o.paIn)) return; // integrated into Power Armor: works unequipped
+    if (!(o.attached || cupsIn(st, o)) || !(itemActive(o) || isInteg(o))) return; // Integrated: works unequipped
     mjGain(st, n, src);
     return n + " MJ through the Suction Cups";
   },

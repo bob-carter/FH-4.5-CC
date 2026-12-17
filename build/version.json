@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.256.0",
+  "version": "0.7.257.0",
   "changelog": [
+    {
+      "v": "0.7.257.0",
+      "date": "2026-12-17",
+      "notes": [
+        "Cybernetics and Metallic Frame: Weapons, Shields, High Tech and Something Items can be Integrated into a Body Part, from the Characteristic's own panel. They are Toggled On and Off for 1 AP instead of Equipped (one On per Body Part), and can't be Dropped or Taken. Cybernetics houses as many as its Mods; Metallic Frame has no limit.",
+        "An Integrated Item can't be used while its Body Part has 0 HP or holds a Held Item, or while the Item itself has 0 OD. A damaging Roll in the top 20% damages the Toggled On Item along with the Body Part. Mana repair and Tinker restore it too.",
+        "Integrated Items: Enhanced and Malice Infused Traits work On or Off, and a Tsukumogami's Characteristics have their own 1 AP switch.",
+        "Quick Draw and Swift Withdraw now lower the Toggle cost of Integrated Items, Power Armor's included.",
+        "Cybernetics: True Shapeshifter, False Shapeshifter and Baleful Transformation can Temporarily Remove a Cybernetic part. Its Mods go with it, and it comes back with the HP it left with. They can no longer remove Cybernetics itself.",
+        "Cybernetics: no Vitakinesis Trait restores a Cybernetic part any more (Heal, Slow Heal, Soothing Aura, Revive, Auto-Revive, Aggressive Care), and the Mana repair waits for the end of Battle.",
+        "Fixed: a Characteristic added with True Shapeshifter was lost for good when Baleful Transformation or False Shapeshifter replaced it; it now comes back afterwards."
+      ]
+    },
     {
       "v": "0.7.256.0",
       "date": "2026-12-17",

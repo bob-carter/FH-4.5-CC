@@ -910,6 +910,37 @@ function cySever(st, o, part) {
 REG("Cybernetics", {
   order: 30,
   orders: { send: 5 },
+  partMods: 1, // the shapeshifting Spells only Remove its parts (more.js shapeOptions, cyKeep)
+  // Integrated Items (reg/integ.js): "The Number of Items that can be Integrated is Equivalent to the Number of Mods a Character has"
+  integrates: {
+    parts: (st, c) => c.parts.map(p => p.n).filter(n => c.cyber.parts.has(n)),
+    max: (st, c) => c.cyber.total
+  },
+  always: { sync: integSync },
+  actions: {
+    // a select: an Item to Integrate (data-new: into the first part it fits), or an Integrated Item's part
+    bpItem(el) {
+      const o = (ST.items || []).find(x => x.id === (el.dataset.new ? el.value : el.dataset.id));
+      if (!o) return;
+      const part = el.dataset.new ? integParts(ST).find(p => integFits(ST, o, p)) : el.value,
+        why = integBlock(ST, o, part);
+      if (why) return note(why + ".");
+      if (!o.bpIn) o.eq = false;
+      if (o.eq) integOn(ST, part).forEach(x => x !== o && (x.eq = false));
+      o.bpIn = part;
+      delete o.slot;
+      delete o.load;
+      log("Integration", itemName(o) + " Integrated into the " + part + (o.eq ? "" : " (Toggled Off)"));
+      commit();
+    },
+    bpItemX(el) {
+      const o = (ST.items || []).find(x => x.id === el.dataset.id);
+      if (!o || !o.bpIn) return;
+      integFree(o);
+      log("Integration", itemName(o) + " taken out");
+      commit();
+    }
+  },
   // Metal Aliment, Spell side: "Up Chance for Elemental Status Effects by 20%": a Spell made with that Tail lands its Elemental Status
   // Effects in the top 40% of the roll instead of the top 20% (p.esTop, read by elemStatus)
   send(st, o, P, t, info) {
@@ -955,7 +986,6 @@ REG("Cybernetics", {
       o.adv.cy = cy;
       o.adv.oc = "off";
       o.adv.lifter = "RES";
-      o.adv.integ = {};
     },
     contrib(o, e, X) {
       const A = advOf(o, e),
@@ -969,6 +999,12 @@ REG("Cybernetics", {
         const g = CY_BY[gid];
         const m = g && g.mods.find(x => x[0] === mn);
         if (!m) continue;
+        if (!cyThere(key, X.parts)) {
+          X.C.notes.push(
+            "Cybernetics: " + mn + " is on " + (part === "*" ? "parts" : part) + ", which this character doesn't have"
+          );
+          continue;
+        }
         total += n;
         if (m[4] && !hasName(X.st, m[4])) {
           X.C.notes.push("Cybernetics: " + mn + " requires " + m[4]);
@@ -976,10 +1012,6 @@ REG("Cybernetics", {
         }
         if (fxFlag(X.st, "techOff") || fxFlag(X.st, "pulse") || fxFlag(X.st, "empCyber")) continue; // Power Off / BSOD / Pulse Grenade / EMP Ray: Mod Effects disabled
         const related = X.parts.filter(p => g.host.test(p.n));
-        if (part !== "*" && !X.parts.some(p => p.n === part)) {
-          X.C.notes.push("Cybernetics: " + mn + " is on " + part + ", which this character doesn't have");
-          continue;
-        }
         const off = part === "*" ? related.length && related.every(p => X.hpOf(p.n) <= 0) : X.hpOf(part) <= 0;
         if (off) {
           X.C.notes.push(
@@ -1054,7 +1086,7 @@ REG("Cybernetics", {
       const A = advOf(o, e),
         cy = A.cy || (A.cy = {});
       const all = !!ST.ui.cyAll;
-      const total = Object.values(cy).reduce((a, b) => a + (b | 0), 0);
+      const total = Object.keys(cy).reduce((a, k) => a + (cyThere(k, C.parts) ? cy[k] | 0 : 0), 0);
       const cyb = cyParts(cy, C.parts);
       const has = nm => Object.keys(cy).some(k => k.split("|")[2] === nm && (cy[k] | 0) > 0);
       let h = beta
@@ -1160,32 +1192,12 @@ REG("Cybernetics", {
               )}</div>`
             : ""
         }</div>`;
-      // integration
-      const integ = A.integ || (A.integ = {});
-      const cand = ST.items.filter(it => {
-        const x = BYKEY[it.key];
-        return x && (x.s === "Weapons" || x.s === "Shields" || x.s === "High Tech" || x.s === "Something");
-      });
-      const used = cand.filter(it => integ[it.id] && integ[it.id].part).length;
-      const partOpts = [["", "— not integrated —"]].concat([...cyb].map(p => [p, p]));
-      h += `<details class="more" style="margin-top:10px" ${cand.length ? "open" : ""}><summary>Weapon, Shield, High Tech & Something Integration <span class="muted small">· ${used}/${total} slots</span></summary>
-      <div class="small muted" style="margin:4px 0">Integrated items can't be dropped or taken, keep their weight and toggle on or off for 1 AP (one per body part, and only while that part holds nothing). Usable while the part has at least 1 HP. Slots = number of Mods. Power Armor can't be integrated.</div>
-      ${
-        cand.length
-          ? `<div class="tw"><table><tr><th>Item</th><th>Integrated into</th><th>Toggled on</th></tr>${cand
-              .map(it => {
-                const x = BYKEY[it.key];
-                const g = integ[it.id] || {};
-                const dead = g.part && C.hpOf(g.part) <= 0;
-                return `<tr><td>${esc(it.label || x.n)} <span class="tiny muted">${esc(x.s)}</span></td><td>${sel(`chars.${i}.adv.integ.${it.id}.part`, partOpts, g.part || "")}${g.part && !cyb.has(g.part) ? '<div class="warnline tiny">⚠ that part is no longer cybernetic</div>' : ""}</td><td>${g.part ? chk(`chars.${i}.adv.integ.${it.id}.on`, g.on, dead ? "part at 0 HP" : "") : ""}</td></tr>`;
-              })
-              .join(
-                ""
-              )}</table></div>${used > total ? `<div class="warnline">⚠ ${used} items integrated but only ${total} slots</div>` : ""}`
-          : `<div class="muted small">No weapons, shields, High Tech or Something items in the inventory.</div>`
-      }</details>`;
-      const lost = [...cyb].reduce((a, p) => a + Math.max(0, C.maxOf(p) - C.hpOf(p)), 0);
-      h += `<div class="flex small" style="margin-top:10px"><button class="sm" data-a="cyRepair" ${lost ? "" : "disabled"}>Repair cybernetic parts (${lost} Mana)</button><span class="muted">Cybernetic parts are immune to Physical Status Effects and Mana Burn, Flushed, Brittle, Frigid, Chilled & Petrified. Damage to cybernetic Head, Arm, Leg, Main Body, Tail, Long Tongue, Snake Body & Tentacle is halved (not Sensitivity damage); the Combat Dashboard applies this. Rests and healing don't restore them: repair after Battle with Mana or Tinker. Mods can be added or removed during a Long Rest.</span></div>`;
+      h += integUI(ST);
+      const lost = [...cyb]
+        .map(p => Math.max(0, C.maxOf(p) - C.hpOf(p)))
+        .concat(integLost(ST).map(x => x[1]))
+        .reduce((a, b) => a + b, 0);
+      h += `<div class="flex small" style="margin-top:10px"><button class="sm" data-a="cyRepair" ${lost && !ST.cur.inBattle ? "" : "disabled"}>Repair cybernetic parts (${lost} Mana)</button><span class="muted">Cybernetic parts are immune to Physical Status Effects and Mana Burn, Flushed, Brittle, Frigid, Chilled & Petrified. Damage to cybernetic Head, Arm, Leg, Main Body, Tail, Long Tongue, Snake Body & Tentacle is halved (not Sensitivity damage); the Combat Dashboard applies this. Rests and healing don't restore them: repair after Battle with Mana or Tinker. Mods can be added or removed during a Long Rest.</span></div>`;
       return h;
     }
   }

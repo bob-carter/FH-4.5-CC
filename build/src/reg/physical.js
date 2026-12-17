@@ -1162,7 +1162,7 @@ const dtItems = st =>
       BYKEY[o.key] &&
       !o.dropped &&
       !o.stored &&
-      !o.paIn &&
+      !isInteg(o) &&
       (itemIs(o, "shield") || dtLauncher(o) || !!dtRoll(o)) &&
       !(dtId(o) <= 0 && itemProps(BYKEY[o.key], o).od)
   );
@@ -3091,17 +3091,8 @@ const rbayNow = st => {
   const r = st && st.cur && st.cur.rbay;
   return r && r.turn === st.cur.turn ? r : null;
 };
-// an Item integrated into a cybernetic part (Cybernetics: adv.integ by item id)
-const itemIntegrated = (st, o) =>
-  !!o &&
-  (st.chars || []).some(c => c.adv && c.adv.integ && !Array.isArray(c.adv.integ) && (c.adv.integ[o.id] || {}).part);
 // "Cannot be used Integrated Items"
-const rbayOn = st =>
-  hasName(st, "Right Back At Ya") &&
-  !itemIntegrated(
-    st,
-    st.items.find(o => o.id === st.roll.weapon)
-  );
+const rbayOn = st => hasName(st, "Right Back At Ya") && !isInteg(st.items.find(o => o.id === st.roll.weapon));
 // the Item comes back to the thrower: with Any Body Part Bound they must Intercept it with a Grapple Roll or avoid it with an
 // Evasion Roll (avoided: Dropped Near them; neither: it hits them). Its roll is the throw's total, its damage the Item's Extra Damage
 // (user ruling 2026-11-21)
@@ -4156,7 +4147,7 @@ REG("Think Fast", {
       }
       const w = egg || ST.items.find(o => o.id === ST.roll.weapon);
       // without Right Back At Ya the Item stays where it lands (an Integrated Item can't be dropped)
-      if (!hasName(ST, "Right Back At Ya") && !itemIntegrated(ST, w)) {
+      if (!hasName(ST, "Right Back At Ya") && !isInteg(w)) {
         if (w) {
           w.eq = false;
           w.dropped = true;

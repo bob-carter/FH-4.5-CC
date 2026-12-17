@@ -2268,8 +2268,11 @@ const ENC_ACT = {
       }
       if (AC) {
         const hl = d * AC;
-        ST.hp[part] = Math.min(C.maxOf(part), C.hpOf(part) + fl(hl * blessedF(ST, "Loved Existence")));
-        msg += part + " +" + hl + " HP (Aggressive Care: " + d + " × " + AC + ")";
+        if (cyPart(ST, part)) msg += part + " is cybernetic: Aggressive Care doesn't restore it";
+        else {
+          ST.hp[part] = Math.min(C.maxOf(part), C.hpOf(part) + fl(hl * blessedF(ST, "Loved Existence")));
+          msg += part + " +" + hl + " HP (Aggressive Care: " + d + " × " + AC + ")";
+        }
         d = 0;
       } else {
         ST.hp[part] = Math.max(0, C.hpOf(part) - d);
@@ -2278,7 +2281,7 @@ const ENC_ACT = {
         else if (shielded) msg = msg.replace(/ · $/, "");
       }
       p._dealt = d;
-      if (d > 0) msg += heldHitDrop(ST, part, p.blockItem, armored);
+      if (d > 0) msg += integHit(ST, part, p, d) + heldHitDrop(ST, part, p.blockItem, armored);
       if (shielded && d > 0 && ST.hp[part] <= 0) {
         const dr = shieldDropAt0(ST, bIt);
         if (dr) msg += " · " + dr;
@@ -2313,7 +2316,7 @@ const ENC_ACT = {
             }
           }
           ST.hp[x] = Math.max(0, C.hpOf(x) - dx);
-          msg += " · " + x + " −" + dx + " HP" + hpLeftTxt(ST, x);
+          msg += " · " + x + " −" + dx + " HP" + hpLeftTxt(ST, x) + integHit(ST, x, p, dx);
         });
       if (p.dense) msg += denseItems(p, d);
       if (p.trueDmg) {

@@ -193,6 +193,7 @@ blocks using an Active.
 | `core.js` | `REG`, the dispatcher, services (`immuneTo`, `elemDmgX`, `tierGate` …), `regOffTest` |
 | `shared.js` | helpers several records use (`metaBlock`) |
 | `tech.js` | Tech and Mana Batteries |
+| `integ.js` | Items Integrated into Body Parts (Cybernetics, Metallic Frame) |
 | `elevation.js` | Elevation Levels: `elevOf`, `elevSet`, `elevForce`, `elevWays` (the buttons), `elevMeans`, Subsurface, `elevTurnStart` |
 | `body-a-e.js`, `body-f-l.js`, `body-m-r.js`, `body-s-w.js` | Body Characteristics, alphabetical |
 | `soul-a-d.js`, `soul-e-h.js`, `soul-i-r.js`, `soul-s.js`, `soul-t-v.js` | Soul Characteristics |

@@ -738,7 +738,7 @@ function ownedEntries(st) {
   for (const o of st.items) {
     if (o.dropped || !BYKEY[o.key]) continue;
     // an unequipped item still lends a Gift Soul (Tsukumogami: anywhere in the inventory)
-    out.push(...modVirtuals(o, o.label || BYKEY[o.key].n, o.eq || o.paIn ? "" : "Gift", st)); // integrated into Power Armor: On or Off
+    out.push(...modVirtuals(o, o.label || BYKEY[o.key].n, o.eq || isInteg(o) ? "" : "Gift", st)); // an Integrated Item: On or Off
   }
   for (const c of st.simpleCloth ? [] : st.clothes) {
     if (c.eq === false || clothSpent(c)) continue;
@@ -767,7 +767,7 @@ function itemGrantedKeys(st) {
   let only = "";
   (st.items || []).forEach(o => {
     if (o.dropped) return;
-    only = o.eq || o.paIn ? "" : "Gift"; // unequipped: only a Gift Soul (integrated into Power Armor: everything, On or Off)
+    only = o.eq || isInteg(o) ? "" : "Gift"; // unequipped: only a Gift Soul (an Integrated Item: everything, On or Off)
     if (!only || (o.mods || []).length) scan(o);
   });
   only = "";

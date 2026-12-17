@@ -642,8 +642,10 @@ const ACT = {
   },
   cyRepair() {
     const lost = [...C.cyber.parts].map(p => [p, Math.max(0, C.maxOf(p) - C.hpOf(p))]).filter(x => x[1] > 0);
-    const need = lost.reduce((a, x) => a + x[1], 0);
+    const I = integLost(ST), // "HP / ID can be Restored using anything that Affects Items or Cybernetics"
+      need = lost.concat(I).reduce((a, x) => a + x[1], 0);
     if (!need) return;
+    if (ST.cur.inBattle) return note("Cybernetic Body Parts can only be repaired after Battle.");
     if (manaHave(ST) < need) {
       note(
         "Repairing every cybernetic part needs " +
@@ -656,7 +658,17 @@ const ACT = {
     }
     manaSpend(ST, need);
     lost.forEach(([p]) => (ST.hp[p] = C.maxOf(p)));
-    log("Cybernetics repaired", lost.map(x => x[0] + " +" + x[1]).join(", ") + " · −" + need + " Mana");
+    I.forEach(([o, n]) => integFix(o, n));
+    log(
+      "Cybernetics repaired",
+      lost
+        .map(x => x[0] + " +" + x[1])
+        .concat(I.map(([o, n]) => itemName(o) + " +" + n + " OD"))
+        .join(", ") +
+        " · −" +
+        need +
+        " Mana"
+    );
     commit();
   },
   castSpell(el) {
@@ -871,6 +883,7 @@ const ACT = {
   dropOwn(el) {
     const o = ST.items[+el.dataset.i];
     if (!o || o.dropped) return;
+    if (isInteg(o)) return note(itemName(o) + " is an Integrated Item: it can't be Dropped.");
     const e = BYKEY[o.key];
     if (o.eq && e && e.g === "Apparel") {
       note("Take it off first: worn Apparel can't be dropped.");

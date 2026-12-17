@@ -265,7 +265,7 @@ MOD("Tsukumogami", {
   // a Soul in the item (and a second one with Sanctified's Twin Soul): Bestow / Endow (or Gift while On) grant it
   grants(o, m, v, label, only, st) {
     const twin = blessedHas(o, "Twin Soul");
-    if (o.paIn && m.paSoulOff) return; // integrated into Power Armor: its Soul switched off (1 AP)
+    if (isInteg(o) && m.paSoulOff) return; // an Integrated Item: its Soul switched off (1 AP)
     [
       [m.soul, m.mode, m.soulTier],
       [twin ? m.soul2 : "", m.mode2, m.soul2Tier]
@@ -281,7 +281,7 @@ MOD("Tsukumogami", {
   soulKey(m, o, only, st) {
     if (
       (m.mode === "Bestow" && bestowBlocked(st, m.soul)) ||
-      (o && o.paIn && m.paSoulOff) ||
+      (isInteg(o) && m.paSoulOff) ||
       !m.soul ||
       (only && m.mode !== only) ||
       (o && BYKEY[m.soul] && !koinosGrantOK(o, BYKEY[m.soul].n, m.mode))
@@ -437,7 +437,7 @@ function paPanel(c, m) {
   const old = ["P", "M", "C"].filter(k => m["int" + k] | 0);
   // integrated items: each with its Toggle (and a Tsukumogami Soul's switch); the ones that fit this piece to add
   const its = paItems(ST, c),
-    iopt = (ST.items || []).filter(o => !o.paIn && !o.dropped && paItemOK(BYKEY[o.key]) && paFits(BYKEY[o.key], c));
+    iopt = (ST.items || []).filter(o => !isInteg(o) && !o.dropped && paItemOK(BYKEY[o.key]) && paFits(BYKEY[o.key], c));
   const irow = o =>
     `<span class="chip">${esc(itemName(o))}${o.paStop ? ' <span class="tiny warnline">unusable now</span>' : ""}<button class="sm ${o.eq ? "primary" : ""}" data-a="paItemTog" data-id="${o.id}" title="Toggle it On or Off (1 AP in battle; one On per piece)">${o.eq ? "On" : "Off"}</button>${modOn(o, "Tsukumogami") ? `<button class="sm" data-a="paSoul" data-id="${o.id}" title="Enable or Disable its Soul (1 AP in battle)">Soul ${modOn(o, "Tsukumogami").paSoulOff ? "off" : "on"}</button>` : ""}<button class="sm" data-a="paItemX" data-id="${o.id}" title="Take it out of the armor">✕</button></span>`;
   const items = `<div class="row" style="margin-top:6px"><div style="flex:2"><label>Integrated items (Weapons, Shields, High Tech, Something: never Dropped or Taken)</label><div class="flex">${its.map(irow).join("") || '<span class="tiny muted">none</span>'}${iopt.length ? `<select data-a="paItem" data-ev="change" data-id="${c.id}"><option value="">+ integrate an item</option>${iopt.map(o => `<option value="${o.id}">${esc(itemName(o))}</option>`).join("")}</select>` : ""}</div></div></div>`;

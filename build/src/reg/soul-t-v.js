@@ -977,7 +977,7 @@ REG("Transformative Mech Suit", {
     paItem(el) {
       const c = (ST.clothes || []).find(x => x.id === el.dataset.id),
         o = (ST.items || []).find(x => x.id === el.value);
-      if (!c || !paOf(c) || !o || o.paIn || !paItemOK(BYKEY[o.key]) || !paFits(BYKEY[o.key], c)) return;
+      if (!c || !paOf(c) || !o || isInteg(o) || !paItemOK(BYKEY[o.key]) || !paFits(BYKEY[o.key], c)) return;
       o.paIn = c.id;
       o.eq = false;
       delete o.slot;
@@ -996,7 +996,7 @@ REG("Transformative Mech Suit", {
       const o = (ST.items || []).find(x => x.id === el.dataset.id),
         c = o && paHost(ST, o);
       if (!c) return;
-      const pay = ST.cur.inBattle && auto("abilityCost");
+      const pay = auto("abilityCost") && integCost(ST, !o.eq) > 0; // Quick Draw (On) and Swift Withdraw (Off): One Less AP
       if (pay && (ST.cur.ap | 0) < 1) {
         note("Toggling an integrated item costs 1 AP.");
         return;
@@ -1010,7 +1010,7 @@ REG("Transformative Mech Suit", {
     },
     paSoul(el) {
       const o = (ST.items || []).find(x => x.id === el.dataset.id),
-        m = o && o.paIn && modOn(o, "Tsukumogami");
+        m = isInteg(o) && modOn(o, "Tsukumogami");
       if (!m) return;
       const pay = ST.cur.inBattle && auto("abilityCost");
       if (pay && (ST.cur.ap | 0) < 1) {
@@ -1020,7 +1020,10 @@ REG("Transformative Mech Suit", {
       if (pay) ST.cur.ap--;
       if (m.paSoulOff) delete m.paSoulOff;
       else m.paSoulOff = 1;
-      log("Power Armor", itemName(o) + ": Soul " + (m.paSoulOff ? "Disabled" : "Enabled") + (pay ? " · −1 AP" : ""));
+      log(
+        o.paIn ? "Power Armor" : "Integration",
+        itemName(o) + ": Soul " + (m.paSoulOff ? "Disabled" : "Enabled") + (pay ? " · −1 AP" : "")
+      );
       commit();
     },
     // Power Armor with Gemstone Host: its power from the batteries or the Special Gemstone, switched for 1 AP in battle

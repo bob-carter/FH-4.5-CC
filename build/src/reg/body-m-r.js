@@ -56,6 +56,9 @@ REG("Maternal Symbol", {
 });
 REG("Metallic Frame", {
   order: 20,
+  // Integrated Items (reg/integ.js): "can be made a part of them … There is no limit to the Number of Items that can be Integrated"
+  integrates: { parts: (st, c) => c.parts.map(p => p.n), max: () => Infinity },
+  entryUI: st => integUI(st),
   immune: [
     "Bleed",
     "Concussed",
@@ -121,9 +124,27 @@ REG("Metallic Frame", {
           spent += a;
         }
       });
+      // "HP / ID can be Restored using anything that Affects Items or Themselves"
+      let od = 0;
+      integLost(ST).forEach(([o, n]) => {
+        const a = Math.min(left, n);
+        if (a <= 0) return;
+        integFix(o, a);
+        left -= a;
+        spent += a;
+        od += a;
+      });
       if (!spent) return "Metallic Frame: nothing to repair";
       ST.cur.mm -= spent;
-      return "Metallic Frame repaired: +" + spent + " HP for " + spent + " Mana";
+      return (
+        "Metallic Frame repaired: +" +
+        (spent - od) +
+        " HP" +
+        (od ? ", +" + od + " OD to Integrated Items" : "") +
+        " for " +
+        spent +
+        " Mana"
+      );
     }
   },
   // viruses hit the Main Body

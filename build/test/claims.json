@@ -23867,20 +23867,20 @@
    "where": "entry Cybernetics (its data / registry record)"
   },
   "Body|Cybernetics|Cybernetic Body Parts, with the exception of the Main Body, can be Temporarily Removed by Removing t": {
-   "s": "gap",
-   "why": "Cybernetics: Removing a Cybernetic Body Part through True Shapeshifter, False Shapeshifter or Baleful Transformation isn't modelled (by hand); a Mod on a part the character doesn't have is ignored (claim check v30)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Cybernetics|- True Shapeshifter": {
-   "s": "gap",
-   "why": "Cybernetics: Removing a Cybernetic Body Part through True Shapeshifter, False Shapeshifter or Baleful Transformation isn't modelled (by hand); a Mod on a part the character doesn't have is ignored (claim check v30)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Cybernetics|- False Shapeshifter": {
-   "s": "gap",
-   "why": "Cybernetics: Removing a Cybernetic Body Part through True Shapeshifter, False Shapeshifter or Baleful Transformation isn't modelled (by hand); a Mod on a part the character doesn't have is ignored (claim check v30)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Cybernetics|- Baleful Transformation": {
-   "s": "gap",
-   "why": "Cybernetics: Removing a Cybernetic Body Part through True Shapeshifter, False Shapeshifter or Baleful Transformation isn't modelled (by hand); a Mod on a part the character doesn't have is ignored (claim check v30)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Cybernetics|Any Damage sustained to the following Cybernetic Body Parts is Halved (Rounded Down). This does not ": {
    "s": "built",
@@ -23931,12 +23931,12 @@
    "where": "entry Cybernetics (its data / registry record)"
   },
   "Body|Cybernetics|- True Shapeshifter #2": {
-   "s": "gap",
-   "why": "Cybernetics: True Shapeshifter and the Vitakinesis Traits still restore a Cybernetic Body Part's HP (Consumables, Concoctions, Regeneration, Life Drain and Life Devour don't) (claim check v30)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Cybernetics|- All Vitakinesis Traits": {
-   "s": "gap",
-   "why": "Cybernetics: True Shapeshifter and the Vitakinesis Traits still restore a Cybernetic Body Part's HP (Consumables, Concoctions, Regeneration, Life Drain and Life Devour don't) (claim check v30)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Cybernetics|- Regeneration": {
    "s": "built",
@@ -24243,24 +24243,24 @@
    "where": "entry Cybernetics (its data / registry record)"
   },
   "Body|Multi-Tentacled|Instead of Equipping, they can be Toggled On and Off. Toggling Cost 1 AP. The Item can only be Integ": {
-   "s": "gap",
-   "why": "Cybernetics integration: Toggling an Integrated Item is a free tick (no 1 AP), and One Item per Body Part / no Held Items on it aren't enforced (claim check v30)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Multi-Tentacled|While Toggled On, there is a chance it can be Damaged whenever the Body Part it is Integrated with i": {
-   "s": "gap",
-   "why": "claim sample 2026-11-24: an Item integrated with a Tentacle isn't damaged with it (top-20% damage rolls)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Multi-Tentacled|HP / ID can be Restored using anything that Affects Items or Cybernetics.": {
-   "s": "gap",
-   "why": "Cybernetics integration: restoring an Integrated Item's HP / ID with what Affects Items or Cybernetics is by hand (claim check v30)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Multi-Tentacled|Traits from Enhanced or Malice Infused Items can be used regardless if the Item itself is Toggled On": {
-   "s": "gap",
-   "why": "Cybernetics integration: Enhanced / Malice Infused Traits regardless of the toggle, and toggling a Tsukumogami's Characteristics for 1 AP, aren't built for Cybernetics (Power Armor has them) (claim check v30)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Multi-Tentacled|Characteristics from Tsukumogami Items can be Disabled or Enabled for 1 AP regardless if the Item it": {
-   "s": "gap",
-   "why": "Cybernetics integration: Enhanced / Malice Infused Traits regardless of the toggle, and toggling a Tsukumogami's Characteristics for 1 AP, aren't built for Cybernetics (Power Armor has them) (claim check v30)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Multi-Tentacled|Incompatible with Metallic Frame and Refined Automatonic Pacification Equipment (R.A.P.E). Cannot In": {
    "s": "built",
@@ -24435,40 +24435,40 @@
    "where": "entry Metallic Frame (its data / registry record)"
   },
   "Body|Metallic Frame|Any Damage sustained can be repaired by spending Mana Equivalent to the Amount of HP Lost or with Ti": {
-   "s": "gap",
-   "why": "Metallic Frame: repairing HP with Mana (Equivalent to the HP Lost) or Tinker after Battle isn't built (claim check v34)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Metallic Frame|Weapon, Shield, High Tech, & Something Integration": {
-   "s": "gap",
-   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Metallic Frame|Weapons, Shields, High Tech, and Something Items earned during Character Creation or during roleplay": {
-   "s": "gap",
-   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Metallic Frame|Instead of Equipping, they can be Toggled On and Off. Toggling Cost 1 AP. The Item can only be Integ": {
-   "s": "gap",
-   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Metallic Frame|While Toggled On, there is a chance it can be Damaged whenever the Body Part it is Integrated with i": {
-   "s": "gap",
-   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Metallic Frame|HP / ID can be Restored using anything that Affects Items or Themselves.": {
-   "s": "gap",
-   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Metallic Frame|Traits from Enhanced or Malice Infused Items can be used regardless if the Item itself is Toggled On": {
-   "s": "gap",
-   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Metallic Frame|Characteristics from Tsukumogami Items can be Disabled or Enabled for 1 AP regardless if the Item it": {
-   "s": "gap",
-   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Metallic Frame|Cannot Integrate Power Armor Pieces.": {
-   "s": "gap",
-   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
+   "s": "built",
+   "where": "reg/integ.js, more.js cyKeep, cyPart (v0.7.257.0)"
   },
   "Body|Metallic Frame|Refined Automatonic Pacification Equipment (R.A.P.E)": {
    "s": "built",

@@ -50,7 +50,7 @@ const pileSpots = () =>
 function pileDrop(st, o, why) {
   const g = TABS.includes(st) && groupOf(st),
     i = g ? st.items.indexOf(o) : -1;
-  if (i < 0 || o.paIn || (typeof itemIntegrated === "function" && itemIntegrated(st, o))) return null; // integrated into Power Armor or a Cybernetic part: never dropped
+  if (i < 0 || isInteg(o)) return null; // an Integrated Item (reg/integ.js, reg/tech.js): never dropped
   artifactLeaves(st, o);
   st.items.splice(i, 1);
   o.eq = false;

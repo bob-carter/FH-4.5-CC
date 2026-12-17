@@ -467,7 +467,7 @@ const slotParts = s =>
         : / \+ /.test(s)
           ? s.split(" + ")
           : [s];
-const heldNow = st => (st.items || []).filter(o => itemActive(o) && isHeldItem(o));
+const heldNow = st => (st.items || []).filter(o => itemActive(o) && isHeldItem(o) && !o.bpIn); // an Integrated Item is in the limb, not held by it
 function heldOn(st, part) {
   return heldNow(st).filter(o => slotParts(o.slot).includes(part) || o.slot === part);
 }
@@ -496,7 +496,7 @@ function heldChoices(st, o, c) {
 // give a held item a limb (keeps a valid one); "" or why it can't be held
 function heldAssign(st, o, c) {
   if (isAmmo(o)) return ammoLoad(st, o);
-  if (!isHeldItem(o)) return "";
+  if (!isHeldItem(o) || o.bpIn) return "";
   c = c || computeFor(st);
   if (twoHanded(o)) {
     const n = heldNow(st).filter(x => x !== o && twoHanded(x) && x.slot && !extraOf(st, x.slot)).length,
@@ -545,6 +545,7 @@ function heldSwap(st, o) {
 }
 // a dropped item lies on the ground at its holder's Position (pileDrop; a materialized one vanishes instead)
 function itemDrop(st, o, why) {
+  if (isInteg(o)) return " (Integrated: never Dropped)";
   o.eq = false;
   o.dropped = true;
   itemEvent(st, o, "dropped");
@@ -553,6 +554,7 @@ function itemDrop(st, o, why) {
 }
 function heldDropOne(st, o, why) {
   if (o.novHat) return itemName(o) + " stays on (it is the Hat's)";
+  if (isInteg(o)) return itemName(o) + " is Integrated: it can't be Dropped";
   if (st.id.type === "Enemy" && st.enemy && st.enemy.horde)
     return itemName(o) + " stays Equipped (an Enemy Horde only unequips its own items)";
   return itemName(o) + " dropped (" + why + ")" + itemDrop(st, o, why);
@@ -921,7 +923,11 @@ function shapeOptions(st, cat) {
   const C0 = SHAPE_CATS.find(c => c[0] === cat);
   // never the Characteristics nothing can change (fl.formFixed: Unstretched, Untouched Flower…, the same as transformations)
   const inCat = e =>
-    e && e.b === "Body" && !(e.fl && e.fl.formFixed) && (C0 ? C0[2](e) : SHAPE_CATS.some(c => c[2](e)));
+    e &&
+    e.b === "Body" &&
+    !(e.fl && e.fl.formFixed) &&
+    !(REGS[e.n] || {}).partMods &&
+    (C0 ? C0[2](e) : SHAPE_CATS.some(c => c[2](e)));
   const grp = e => (C0 && C0[0] !== "secondary" ? "" : " (" + e.g + (C0 ? "" : e.s ? " · " + e.s : "") + ")");
   const own = st.chars
     .filter(o => inCat(BYKEY[o.key]))
@@ -963,7 +969,8 @@ function shapeApply(st, v, mode) {
     [x, n] = (x0 || "").split("*"),
     m = mode === true ? 1 : mode | 0 || 2;
   const off = L => {
-    if (m !== 2) L.filter(o => !o.shaped).forEach(o => (st.cur.shapeOff = st.cur.shapeOff || []).push({ o, m }));
+    if (m !== 2)
+      L.filter(o => !o.shaped || o.shaped === 2).forEach(o => (st.cur.shapeOff = st.cur.shapeOff || []).push({ o, m }));
     st.chars = st.chars.filter(c => !L.includes(c));
   };
   if (k === "rm") {
@@ -997,6 +1004,29 @@ function shapeApply(st, v, mode) {
 // Parts is preserved and can be freely distributed" (cur.shapeHP, shared out with Move Max HP); "Any Items Equipped to a Body Part
 // that has been Removed will be Unequipped". change() alters st.chars. Max HP set another way (Duplicates, Enemies: hpCap) is left alone
 function shapeHP(st, m, change) {
+  return cyKeep(st, () => shapeHP0(st, m, change));
+}
+// Cybernetics: "Cybernetic Body Parts, with the exception of the Main Body, can be Temporarily Removed by Removing the corresponding Body
+// Part" with these Spells. A part that comes back has the HP it left with (cur.cyGone {part: HP}): none of them Restores a Cybernetic part
+function cyKeep(st, change) {
+  const a = compute(st),
+    had = Object.fromEntries(a.parts.filter(p => a.cyber.parts.has(p.n)).map(p => [p.n, a.hpOf(p.n)])),
+    was = new Set(a.parts.map(p => p.n)),
+    r = change(),
+    b = compute(st),
+    now = new Set(b.parts.map(p => p.n)),
+    G = Object.assign({}, st.cur.cyGone);
+  Object.keys(had).forEach(n => now.has(n) || (G[n] = had[n]));
+  Object.keys(G).forEach(n => {
+    if (!now.has(n) || was.has(n)) return;
+    if (b.cyber.parts.has(n)) st.hp[n] = Math.min(G[n], b.maxOf(n));
+    delete G[n];
+  });
+  if (Object.keys(G).length) st.cur.cyGone = G;
+  else delete st.cur.cyGone;
+  return r;
+}
+function shapeHP0(st, m, change) {
   const a = compute(st),
     was = Object.fromEntries(a.parts.map(p => [p.n, a.maxOf(p.n)]));
   if (m !== 2 && !st.cur.shapeSnap) st.cur.shapeSnap = { m, max: Object.assign({}, st.hpMax) };
@@ -1040,6 +1070,9 @@ function shapeHP(st, m, change) {
 }
 // undoes the alterations of one kind (mode 1 or 3); keep: they stay for good instead
 function shapeUndo(st, m, keep) {
+  return cyKeep(st, () => shapeUndo0(st, m, keep));
+}
+function shapeUndo0(st, m, keep) {
   dwDrop(st, m, keep ? 2 : null);
   const L = (st.cur.shapeOff || []).filter(x => x.m === m);
   if (keep) st.chars.forEach(o => o.shaped === m && (o.shaped = 2));

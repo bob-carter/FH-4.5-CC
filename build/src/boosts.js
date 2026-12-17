@@ -89,7 +89,7 @@ function itemTraitList(st) {
     });
   for (const o of st.items || []) {
     if (o.dropped || !BYKEY[o.key]) continue;
-    add(o, o.label || BYKEY[o.key].n, o.eq || o.paIn ? "" : "Gift");
+    add(o, o.label || BYKEY[o.key].n, o.eq || isInteg(o) ? "" : "Gift");
   }
   for (const c of st.simpleCloth ? [] : st.clothes || []) if (c.eq !== false) add(c, c.name, "");
   return out;

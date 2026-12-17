@@ -13,8 +13,7 @@ function takeBlock(st, o) {
   if (o.paIn) return itemName(o) + " is integrated into Power Armor: it can't be taken";
   if (typeof tapeGuards === "function" && tapeGuards(st, o))
     return itemName(o) + " is held by Adhesive Surgical Tape: it can't be Removed";
-  if (typeof itemIntegrated === "function" && itemIntegrated(st, o))
-    return itemName(o) + " is integrated into a Cybernetic Body Part: it can't be taken";
+  if (o.bpIn) return itemName(o) + " is Integrated into the " + o.bpIn + ": it can't be taken";
   if (o.eq && indelible(o) && !o.allowTake)
     return itemName(o) + " is Indelible: it can't be taken without " + tabName(st) + "'s permission";
   return "";
@@ -106,7 +105,7 @@ function takeCardHTML() {
   const L = takeFromDefeated(),
     P = placeTargets(),
     G = giveTargets();
-  const mine = (ST.items || []).filter(o => BYKEY[o.key] && !o.paIn);
+  const mine = (ST.items || []).filter(o => BYKEY[o.key] && !isInteg(o));
   const c = ST.cur.inBattle ? 1 : 0;
   let h = "";
   if (L.length)
@@ -140,7 +139,7 @@ function takeCardHTML() {
   h += row(P, "placeItem", "Place", "Evasion Disabled: an Item can be Placed on them (Equipped if it is Wearable)");
   h += row(G, "giveItem", "Give", "Allies here: Give an Item into their Inventory, or Equipped onto them", 1);
   {
-    const worn = t => (t.items || []).filter(o => o.eq && BYKEY[o.key] && !o.paIn),
+    const worn = t => (t.items || []).filter(o => o.eq && BYKEY[o.key] && !isInteg(o)),
       M = worn(ST),
       W = M.length ? G.filter(t => worn(t).length) : [];
     const pick = (L3, k) =>

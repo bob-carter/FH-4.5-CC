@@ -736,9 +736,10 @@ REG("Harm", {
     land: p => {
       if (!p.harmHeal) return "";
       const c = computeFor(ST);
-      c.parts.forEach(
-        x => (ST.hp[x.n] = Math.min(c.maxOf(x.n), c.hpOf(x.n) + fl(p.harmHeal * blessedF(ST, "Loved Existence"))))
-      );
+      c.parts.forEach(x => {
+        if (!cyPart(ST, x.n))
+          ST.hp[x.n] = Math.min(c.maxOf(x.n), c.hpOf(x.n) + fl(p.harmHeal * blessedF(ST, "Loved Existence")));
+      });
       return "Undead: healed " + p.harmHeal + " HP instead";
     }
   },

@@ -1571,6 +1571,13 @@
    "cleared": [
     "sync"
    ]
+  },
+  "cyGone": {
+   "lifetime": "saved",
+   "note": "The HP a Cybernetic Body Part had when shapeshifting Removed it, given back as it returns",
+   "cleared": [
+    "cyKeep"
+   ]
   }
  }
 }

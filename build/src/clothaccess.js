@@ -531,7 +531,7 @@ function itemAccept(p) {
     }
     t += " · Destroyed (unusable until repaired)" + (dx ? " · " + dx : "");
   }
-  if (d > 0 && o.eq && !o.dropped && !o.pod && isHeldItem(o) && !itemIs(o, "shield"))
+  if (d > 0 && o.eq && !o.dropped && !o.pod && !isInteg(o) && isHeldItem(o) && !itemIs(o, "shield"))
     t += " · " + heldDropOne(ST, o, "hit");
   return t + (own && own.txt ? " · " + own.txt : "");
 }
