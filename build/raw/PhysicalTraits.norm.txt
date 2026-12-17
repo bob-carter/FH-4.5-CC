@@ -466,7 +466,7 @@ Item
 
 What Item is used Determines what Effect the Trap will have and the Roll used to Determine its Strength. A Trap can be created with Multiple Rolls.
 
-All Traps have HP. Their HP is Equivalent to the Total HP of All Items used in its creation. Traps can be Destroyed, but cannot be Targeted until they have Activated at least Once. Destroying a Trap will Drop All the Items used to create it, leaving them at 1 HP.
+All Traps have OD. Their OD is Equivalent to the Total ID of All Items used in its creation. Traps can be Destroyed, but cannot be Targeted until they have Activated at least Once. Destroying a Trap will Drop All the Items used to create it, leaving them at 1 OD.
 
 Weapons
 
@@ -478,7 +478,7 @@ Shields
 
 Roll Used: None.
 
-Effect: Protects Trap from Damage. Adds the HP of the Shield used and allows it to Negate Damage to itself. Multiple Shields can be used, adding to the Total HP and Damage Negation Dice.
+Effect: Protects Trap from Damage. Adds the OD of the Shield used and allows it to Negate Damage to itself. Multiple Shields can be used, adding to the Total OD and Damage Negation Dice.
 
 Max Trap HP ÷ 5 = Damage Negation Dice Size (Rounded Down)
 
@@ -490,15 +490,15 @@ Effect: Activates the Effect of the Pacification Equipment used. Each Pacificati
 
 Launcher
 
-Roll Used: Grapple
+Roll Used: None
 
-Effect: Allows Trap to Trigger against Any Opponent who changes their Position and becomes Far from it. If Triggered in this way, it will Activate the Effect of the Launcher, sending Every Restraint Pacification Equipment it has that is compatible with the Launcher at the Opponent all at once. What Body Parts each Restraint Pacification Equipment Target must be determined during the creation of the Trap.
+Effect: Allows Trap to Trigger against Any Opponent who changes their Position and becomes Far from it. If Triggered in this way, it will Activate the Effect of the Launcher, sending Every Restraint Pacification Equipment it has that is compatible with the Launcher at the Opponent all at once. What Body Parts each Restraint Pacification Equipment Target must be Determined during the creation of the Trap.
 
-Trap will Deactivate and will not Trigger again unless given more Restraint Pacification Equipment. Can be used to Target Characters with Wondrous Wings or under the Effects of Levitation / Flight / Vacuum Jump.
+Trap will Deactivate and will not Trigger again unless given more Restraint Pacification Equipment. Can be used to Target Floating and Airborne Characters.
 
 Set Up Time
 
-This determines how many Actions it can perform against the Opponent who Triggered it. The Amount of Actions is Equivalent to the Number of AP spent creating the Trap. For every 1 AP Spent, they will choose what Item will Activate and make a Roll to Determine its Strength. Opponents can only make One Evasion Roll and it must be Successful against Every Roll made in the creation of the Trap. If they Fail against even a Single Roll from the Trap, it will Activate.
+This Determines how many Actions it can perform against the Opponent who Triggered it. The Amount of Actions is Equivalent to the Number of AP spent creating the Trap. For every 1 AP Spent, they will choose what Item will Activate and make a Roll to Determine its Strength. Opponents can only make One Evasion Roll and it must be Successful against Every Roll made in the creation of the Trap. If they Fail against even a Single Roll from the Trap, it will Activate.
 
 Once Triggered, the Trap will perform its Actions Once per Turn on the Opponent who Triggered it until they either move to a Different Position or the Trap is Destroyed. Only Actions tied to Attack, Lewd, and Violate Rolls can be done after the First Turn the Trap is Activated. If the Opponent chooses to move to a Different Position, the Trap will Deactivate until Triggered again.
 

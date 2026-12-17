@@ -1714,10 +1714,10 @@ function escNoFree(st, part) {
   if (part === "Hair") return "Bound Hair can't be freed with an Escape Roll";
   return "";
 }
-// the Limbs (Arms, Legs, Tails, Tentacles, Wings) Bound now
+// the Limbs Bound now
 function boundLimbs(st) {
   return Object.keys(st.bound || {}).filter(
-    p => st.bound[p] && /Arm|Leg|Tail|Tentacle|Wing|Hand|Foot/.test(p) && !boundFree(st, p)
+    p => st.bound[p] && (LIMB_RE.test(p) || /Hand|Foot/.test(p)) && !boundFree(st, p)
   );
 }
 function escBtnAttr(st, part) {

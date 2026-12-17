@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.255.0",
+  "version": "0.7.256.0",
   "changelog": [
+    {
+      "v": "0.7.256.0",
+      "date": "2026-12-17",
+      "notes": [
+        "Devious Trap: its Launcher is now the R.O.C.K.E.T, set in the Trap like any other Item (no Roll, no AP of its own). It fires Rope, Steel Chains, Titanium Carbon Fiber Net and Hardening Glue at an Opponent who becomes Far. They need 70 or Greater to avoid it; if they do, the Restraints are Dropped where they stand.",
+        "Devious Trap: Restraints can be set to Target Wings. Traps now show OD instead of HP, as the rulebook does.",
+        "Limbs are Arms, Legs, Tails, Wings and Tentacles, as the rulebook now defines them: Contortionist, Full Force, Gooey Bomb, Roper Tentacle, Squeezing Hug with a Snake Body, and Injectables follow it.",
+        "R.O.C.K.E.T: an Enemy avoids it with exactly 70 (Far) or 50 (Distant); before, they needed one more.",
+        "Rule text updated from the rulebook of 2026-12-17."
+      ]
+    },
     {
       "v": "0.7.255.0",
       "date": "2026-12-16",

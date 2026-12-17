@@ -2652,7 +2652,8 @@ const ENC_ACT = {
       return;
     }
     const t = evaHalfOf(p, k, R.lastC.total);
-    let win = p.under ? t < p.total : ST.id.type === "Enemy" ? t > p.total : t >= p.total;
+    // p.orGreater: a flat number ("70 or Greater"), not a contest, so an Enemy meets it with that number too
+    let win = p.under ? t < p.total : ST.id.type === "Enemy" && !p.orGreater ? t > p.total : t >= p.total;
     win = regReduce("defendResult", ST, win, p, k, R.lastC);
     if (k === "EVA" && !win) p.evaBot = !!R.lastC.bot; // a failed Evasion in the bottom 20% (Roller Skates)
     if (k === "BAR") {
@@ -2690,7 +2691,7 @@ const ENC_ACT = {
       const A = tabOf(p.fromId);
       if (A) {
         // a Snake Body (Serpentine Creature) binds All Limbs with one Grapple (Squeezing Hug)
-        const lim = regRule(ST, "hugAllLimbs") ? /Arm|Leg/ : /Arm/.test(p.part) ? /Arm/ : /Leg/;
+        const lim = regRule(ST, "hugAllLimbs") ? LIMB_RE : /Arm/.test(p.part) ? /Arm/ : /Leg/;
         computeFor(A)
           .parts.filter(x => lim.test(x.n))
           .forEach(x => {

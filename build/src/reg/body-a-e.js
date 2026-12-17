@@ -856,7 +856,7 @@ REG("Contortionist", {
   order: 30,
   // penalties for targeting their limbs are doubled
   targetPen(st, o, v) {
-    if (v && /Arm|Leg/.test(ST.roll.vsPart || "")) return v * 2;
+    if (v && LIMB_RE.test(ST.roll.vsPart || "")) return v * 2;
   },
   sync(st, o) {
     setCond(

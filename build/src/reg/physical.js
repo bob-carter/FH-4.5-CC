@@ -1153,6 +1153,8 @@ const DT_ROLLS = ["GRA", "LEW", "VIO", "ATT"];
 const dtPE = o => BYKEY[o.key].g === "Pacification Equipment";
 const dtRoll = o =>
   itemIs(o, "weapon") ? "ATT" : dtPE(o) ? DT_ROLLS.find(k => peRolls(BYKEY[o.key]).includes(k)) || "" : "";
+// "Launcher | Roll Used: None" (the Doc of 2026-12-17): the R.O.C.K.E.T
+const dtLauncher = o => BYKEY[o.key].n === ROCKET_N && !o.loaded;
 const dtId = o => o.od ?? (itemProps(BYKEY[o.key], o).od || 0);
 const dtItems = st =>
   st.items.filter(
@@ -1161,7 +1163,7 @@ const dtItems = st =>
       !o.dropped &&
       !o.stored &&
       !o.paIn &&
-      (itemIs(o, "shield") || !!dtRoll(o)) &&
+      (itemIs(o, "shield") || dtLauncher(o) || !!dtRoll(o)) &&
       !(dtId(o) <= 0 && itemProps(BYKEY[o.key], o).od)
   );
 const dtHere = st =>
@@ -1172,12 +1174,27 @@ const dtHere = st =>
       t.group === (groupOf(st) || {}).id &&
       ((!t.sprung && t.turn === st.cur.turn) || !!t.spent)
   );
-// a Launcher (tr.launch: its Grapple Roll) is part of the Trap, not an Item. Its Restraints are the Trap's own Grapple Actions; once
-// sent, the Trap is Deactivated (tr.spent) "and will not Trigger again unless given more Restraint Pacification Equipment"
+// a Launcher (tr.launch) sends the Trap's Restraints that are compatible with it (ROCKET_PE). It has no Roll of its own: what it sends
+// is avoided as any R.O.C.K.E.T launch at a Far Opponent, with 70 or Greater (Any Defensive Options usable against Attack Rolls), and
+// is Dropped where they were Targeted if they Succeed. Either way the Trap is Deactivated (tr.spent) "and will not Trigger again
+// unless given more Restraint Pacification Equipment"
 const dtRestraints = tr => {
   const O = tabOf(tr.owner);
-  return tr.acts.filter(a => a.type === "GRA" && O && O.items.some(x => x.id === a.item));
+  return tr.acts.filter(a => a.type === "GRA" && O && O.items.some(x => x.id === a.item && rocketPE(x)));
 };
+// every Restraint it sends leaves the Trap: f(the Item, its Action)
+function dtSend(tr, f) {
+  const O = tabOf(tr.owner),
+    L = dtRestraints(tr);
+  tr.acts = tr.acts.filter(a => !L.includes(a));
+  tr.spent = 1;
+  return L.map(a => {
+    const x = O.items.find(y => y.id === a.item);
+    O.items.splice(O.items.indexOf(x), 1);
+    delete x.stored;
+    return f(O, x, a);
+  });
+}
 function dtRoll1(st, tr, o) {
   pushIncoming(
     st,
@@ -1185,7 +1202,7 @@ function dtRoll1(st, tr, o) {
     Object.assign(
       {
         type: "ATT",
-        total: Math.max(tr.launch | 0, ...tr.acts.map(a => a.total)),
+        total: Math.max(...tr.acts.map(a => a.total)),
         dmg: 0,
         def: ["EVA"],
         landBy: "Devious Trap",
@@ -1199,15 +1216,17 @@ function dtLaunch(st, tr, fromG, toG) {
   if (tr.spent || toG === tr.group || !dtRestraints(tr).length) return "";
   if (relOf({ id: tr.group }, { id: toG }) !== "Far") return "";
   if (fromG === tr.group && elevOf(st) === "Grounded") return ""; // leaving its Position Triggers the Trap itself
-  dtRoll1(st, tr, { label: "Devious Trap (Launcher)", dtlaunch: 1 });
+  dtRoll1(st, tr, { label: "Devious Trap (Launcher)", dtlaunch: 1, total: 70, orGreater: 1, def: undefined });
   return "Devious Trap's Launcher triggered by " + tabName(st);
 }
+const DT_SPENT = "the Trap is Deactivated until given more Restraints";
 const DT_AT = [
   ["", "where it goes"],
   ["Left Arm", "Left Arm"],
   ["Right Arm", "Right Arm"],
   ["Left Leg", "Left Leg"],
   ["Right Leg", "Right Leg"],
+  ["Wings", "Wings"],
   ["Head", "Head"],
   ["z:O", "Oral"],
   ["z:N", "Nipples"],
@@ -1218,10 +1237,10 @@ const DT_AT = [
   ["z:A", "Ass"]
 ];
 // its Actions on t: every one when it Activates; "Only Actions tied to Attack, Lewd, and Violate Rolls can be done after the First Turn"
-function dtGo(t, tr, first, only) {
+function dtGo(t, tr, first) {
   const O = tabOf(tr.owner) || t,
     say = [],
-    atk = only ? [] : tr.acts.filter(a => a.type === "ATT" && a.dmg != null),
+    atk = tr.acts.filter(a => a.type === "ATT" && a.dmg != null),
     put = o => pushIncoming(t, O, Object.assign({ dmg: 0, def: [], bypass: ["Shield Bearer"] }, o));
   // "Multiple Weapons can be used, adding to the Total Damage"
   if (atk.length) {
@@ -1234,7 +1253,7 @@ function dtGo(t, tr, first, only) {
     say.push("Attack");
   }
   tr.acts.forEach(a => {
-    if (atk.includes(a) || (!first && a.type === "GRA") || (only && a.type !== only)) return;
+    if (atk.includes(a) || (!first && a.type === "GRA")) return;
     const o = O.items.find(x => x.id === a.item),
       r = !o && a.type === "VIO" && (t.peApplied || []).find(x => x.src && x.src.id === a.item);
     if (!o && !r) return; // already placed on them, or gone
@@ -1257,10 +1276,10 @@ function dtDmg(tr, d) {
     x = Math.max(0, d - n);
   tr.hp = Math.max(0, tr.hp - x);
   const s =
-    "Devious Trap −" + x + " HP (" + tr.hp + "/" + tr.max + ")" + (n ? ", its Shields negate " + Math.min(n, d) : "");
+    "Devious Trap −" + x + " OD (" + tr.hp + "/" + tr.max + ")" + (n ? ", its Shields negate " + Math.min(n, d) : "");
   return tr.hp > 0 ? s : s + " · " + dtBreak(tr);
 }
-// "Destroying a Trap will Drop All the Items used to create it, leaving them at 1 HP"
+// "Destroying a Trap will Drop All the Items used to create it, leaving them at 1 OD"
 function dtBreak(tr) {
   const O = tabOf(tr.owner),
     L = O ? O.items.filter(o => o.stored === "trap:" + tr.id) : [];
@@ -1271,7 +1290,7 @@ function dtBreak(tr) {
     o.od = 1;
   });
   ENC.traps = (ENC.traps || []).filter(x => x !== tr);
-  return "Destroyed" + (L.length ? ": " + L.map(itemName).join(", ") + " dropped at 1 HP" : "");
+  return "Destroyed" + (L.length ? ": " + L.map(itemName).join(", ") + " dropped at 1 OD" : "");
 }
 // trapCheck (trackers.js): st enters or leaves its Position
 function dtSpring(st, tr) {
@@ -1292,14 +1311,30 @@ REG("Devious Trap", {
     if (!tr) return "the Trap is gone";
     tr.sprung = 1;
     if (p.dtlaunch) {
-      const s = dtGo(ST, tr, true, "GRA");
-      tr.spent = 1;
-      return "the Launcher sends: " + (s || "nothing") + " · the Trap is Deactivated until given more Restraints";
+      const s = dtSend(tr, (O, x, a) => {
+        const at = a.part || "Left Arm";
+        return rocketBind(
+          O,
+          ST,
+          x,
+          at,
+          Object.keys(ROCKET_BIND).find(k => ROCKET_BIND[k].test(at))
+        );
+      });
+      return "the Launcher sends: " + (s.join(" · ") || "nothing") + " · " + DT_SPENT;
     }
     tr.victim = TAB_ID(ST);
     return "Devious Trap Activated: " + dtGo(ST, tr, true);
   },
   always: {
+    // "If the Opponent Succeeds, the Pacification Equipment is considered Dropped" at the Position where they were Targeted
+    defended(st, p) {
+      const tr = p && p.dtlaunch && (ENC.traps || []).find(x => x.id === p.dtrap);
+      if (!tr) return;
+      tr.sprung = 1;
+      const L = dtSend(tr, (O, x) => rocketMissDrop(O, st, x, "launched, avoided"));
+      return " · " + L.join(" · ") + " · " + DT_SPENT;
+    },
     turnStart(st, notes) {
       (ENC.traps || []).forEach(tr => {
         if (!tr.devious || tr.victim !== TAB_ID(st)) return;
@@ -1324,7 +1359,7 @@ REG("Devious Trap", {
       );
       return L.map(tr => ({
         id: "dtrap:" + tr.id,
-        label: "Devious Trap (" + tr.hp + "/" + tr.max + " HP)",
+        label: "Devious Trap (" + tr.hp + "/" + tr.max + " OD)",
         pen: 0,
         dropped: true
       }));
@@ -1348,14 +1383,14 @@ REG("Devious Trap", {
         sel(
           "",
           dtItems(ST)
+            .filter(o => !(tr && tr.launch && dtLauncher(o)))
             .map(o => [
               o.id,
               itemName(o) +
-                (itemIs(o, "shield") && !dtRoll(o)
-                  ? " (Shield, " + (tr ? 0 : 1) + " AP)"
+                (!dtRoll(o)
+                  ? " (" + (dtLauncher(o) ? "Launcher" : "Shield") + ", " + (tr ? 0 : 1) + " AP)"
                   : " (" + RNAME[dtRoll(o)] + ", " + (tr && tr.pre ? 0 : 1) + " AP)")
-            ])
-            .concat(tr && tr.launch ? [] : [["launcher", "Launcher (Grapple, " + (tr && tr.pre ? 0 : 1) + " AP)"]]),
+            ]),
           "",
           'class="abil-in" data-in="w" style="width:auto"'
         ) +
@@ -1366,22 +1401,22 @@ REG("Devious Trap", {
           'class="abil-in" data-in="at" style="width:auto" title="The Body Part its Pacification Equipment Targets"'
         ) +
         (tr
-          ? `<span class="tiny muted">${tr.spent ? "Deactivated: give it more Restraints" : "adds to the Trap here"}: ${tr.acts.length} Action${tr.acts.length === 1 ? "" : "s"}${tr.launch ? ", a Launcher (" + tr.launch + ")" : ""}, ${tr.hp} HP</span>`
+          ? `<span class="tiny muted">${tr.spent ? "Deactivated: give it more Restraints" : "adds to the Trap here"}: ${tr.acts.length} Action${tr.acts.length === 1 ? "" : "s"}${tr.launch ? ", a Launcher" : ""}, ${tr.hp} OD</span>`
           : "")
       );
     },
     use: i => {
-      const ln = i.w === "launcher";
-      let o = ln ? null : dtItems(ST).find(x => x.id === i.w);
-      if (!o && !ln) return false;
-      const k = ln ? "GRA" : dtRoll(o),
-        shield = !ln && itemIs(o, "shield") && !k,
+      let o = dtItems(ST).find(x => x.id === i.w);
+      if (!o) return false;
+      const k = dtRoll(o),
+        ln = !k && dtLauncher(o),
+        shield = !k, // Roll Used: None (a Shield, the Launcher): it takes no AP of its own
         // Dedicated Warrior (~Item Mastery~): Two Items can be used per AP
         half = !shield && regRule(ST, "dwUpgrades") && ST.cur.dtHalf === ST.cur.turn,
-        // a Trap costs at least 1 AP: a Shield that starts one pays it, and it covers the first Item that makes a Roll (tr.pre)
+        // a Trap costs at least 1 AP: a Shield or Launcher that starts one pays it, and it covers the first Item that makes a Roll (tr.pre)
         was = dtHere(ST);
       if (ln && was && was.launch) return false;
-      if (was && was.spent && (ln || k !== "GRA")) {
+      if (was && was.spent && k !== "GRA") {
         note("The Trap is Deactivated: it needs Restraint Pacification Equipment.");
         return false;
       }
@@ -1401,11 +1436,6 @@ REG("Devious Trap", {
         placeTrap("Devious Trap", { devious: 1, keep: 1, turn: ST.cur.turn, acts: [], hp: 0, max: 0 });
         tr = ENC.traps[ENC.traps.length - 1];
       }
-      if (ln) {
-        if (!half) delete tr.pre;
-        tr.launch = Math.max(1, rollTotal(ST, "GRA").total);
-        return "a Launcher set in the Trap at " + groupLabel(groupOf(ST) || { id: "?" }) + ": Grapple " + tr.launch;
-      }
       if ((o.qty || 1) > 1) {
         o.qty--;
         o = Object.assign(JSON.parse(JSON.stringify(o)), { id: uid(), qty: 1 });
@@ -1415,13 +1445,14 @@ REG("Devious Trap", {
       tr.hp += id;
       tr.max += id;
       if (shield) {
-        tr.dn = 1;
+        tr[ln ? "launch" : "dn"] = 1;
         if (!was) tr.pre = 1;
       } else if (!half) delete tr.pre;
       o.eq = false;
       o.stored = "trap:" + tr.id;
+      if (ln) return itemName(o) + " set as the Trap's Launcher: " + tr.hp + " OD";
       if (!k)
-        return itemName(o) + " protects the Trap: " + tr.hp + " HP, Damage Negation d" + Math.max(1, fl(tr.max / 5));
+        return itemName(o) + " protects the Trap: " + tr.hp + " OD, Damage Negation d" + Math.max(1, fl(tr.max / 5));
       delete tr.spent;
       const r = { total: Math.max(1, rollTotal(ST, k).total) },
         at = i.at || "",
@@ -1448,7 +1479,7 @@ REG("Devious Trap", {
         tr.acts.length +
         " Action(s), " +
         tr.hp +
-        " HP"
+        " OD"
       );
     }
   }

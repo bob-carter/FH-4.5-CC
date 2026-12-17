@@ -13089,7 +13089,7 @@
   },
   {
    "b": "Magic",
-   "q": "Grapple Rolls can be performed to encase Limbs inside Ice. Unlike regular Grapple Rolls, Characters can still make Evasion Rolls. To free a Bound Limb, the Opponent must either make a Successful Escape Roll against the Strength of the Ice or Destroy the Ice with an Attack."
+   "q": "Grapple Rolls can be performed to encase Body Parts inside Ice. Unlike regular Grapple Rolls, Characters can still make Evasion Rolls. To free a Bound Limb, the Opponent must either make a Successful Escape Roll against the Strength of the Ice or Destroy the Ice with an Attack."
   },
   {
    "b": "Magic",
@@ -44104,7 +44104,7 @@
  "v250.trapMake": [
   {
    "b": "Physical",
-   "q": "Their HP is Equivalent to the Total HP of All Items used in its creation."
+   "q": "Their OD is Equivalent to the Total ID of All Items used in its creation."
   },
   {
    "b": "Physical",
@@ -44117,12 +44117,36 @@
   {
    "b": "Physical",
    "q": "Opponents can only make One Evasion Roll and it must be Successful against Every Roll made in the creation of the Trap."
+  },
+  {
+   "b": "Physical",
+   "q": "What Item is used Determines what Effect the Trap will have and the Roll used to Determine its Strength. A Trap can be created with Multiple Rolls."
+  },
+  {
+   "b": "Physical",
+   "q": "Roll Used: None."
+  },
+  {
+   "b": "Physical",
+   "q": "Effect: Protects Trap from Damage. Adds the OD of the Shield used and allows it to Negate Damage to itself. Multiple Shields can be used, adding to the Total OD and Damage Negation Dice."
+  },
+  {
+   "b": "Physical",
+   "q": "When entering or leaving a Position with a Trap, the Opponent must make a Successful Evasion Roll against Every Roll used to create the Trap to avoid Triggering it."
   }
  ],
  "v250.trapAct": [
   {
    "b": "Physical",
    "q": "Inflict Physical Damage Equivalent to the Weapon used. Multiple Weapons can be used, adding to the Total Damage."
+  },
+  {
+   "b": "Physical",
+   "q": "Once Triggered, the Trap will perform its Actions Once per Turn on the Opponent who Triggered it until they either move to a Different Position or the Trap is Destroyed."
+  },
+  {
+   "b": "Physical",
+   "q": "Roll Used: Attack."
   },
   {
    "b": "Physical",
@@ -44137,12 +44161,20 @@
   {
    "b": "Physical",
    "q": "Only Actions tied to Attack, Lewd, and Violate Rolls can be done after the First Turn the Trap is Activated."
+  },
+  {
+   "b": "Physical",
+   "q": "Roll Used: Depends on Pacification Equipment."
+  },
+  {
+   "b": "Physical",
+   "q": "Escape and Struggle Rolls will be made against the Specific Item and its Roll."
   }
  ],
  "v250.trapBreak": [
   {
    "b": "Physical",
-   "q": "Traps can be Destroyed, but cannot be Targeted until they have Activated at least Once. Destroying a Trap will Drop All the Items used to create it, leaving them at 1 HP."
+   "q": "Traps can be Destroyed, but cannot be Targeted until they have Activated at least Once. Destroying a Trap will Drop All the Items used to create it, leaving them at 1 OD."
   },
   {
    "b": "Soul",
@@ -44354,7 +44386,7 @@
  "v254.launcherAir": [
   {
    "b": "Physical",
-   "q": "Can be used to Target Characters with Wondrous Wings or under the Effects of Levitation / Flight / Vacuum Jump."
+   "q": "Can be used to Target Floating and Airborne Characters."
   }
  ],
  "v254.entity": [
@@ -44549,6 +44581,66 @@
   {
    "b": "Items",
    "q": "Each Spiritual Object is attuned to One Elemental"
+  }
+ ],
+ "v256.launcherMiss": [
+  {
+   "b": "Physical",
+   "q": "If Triggered in this way, it will Activate the Effect of the Launcher, sending Every Restraint Pacification Equipment it has that is compatible with the Launcher at the Opponent all at once."
+  },
+  {
+   "b": "Items",
+   "q": "Far Opponents will need to make a Roll of 70 or Greater to Successfully avoid the projectiles being launched at them."
+  },
+  {
+   "b": "Items",
+   "q": "If the Opponent Succeeds, the Pacification Equipment is considered Dropped and will remain at the Position where the Opponent was Targeted."
+  }
+ ],
+ "v256.launcherCost": [
+  {
+   "b": "Physical",
+   "q": "Roll Used: None"
+  },
+  {
+   "b": "Physical",
+   "q": "Their OD is Equivalent to the Total ID of All Items used in its creation."
+  }
+ ],
+ "v256.limbGoo": [
+  {
+   "b": "Base",
+   "q": "Limbs | This refers to Arms, Legs, Tails, Wings, and Tentacles."
+  },
+  {
+   "b": "Soul",
+   "q": "covers those caught in it with a strange substance that Binds All Limbs."
+  }
+ ],
+ "v256.limbForce": [
+  {
+   "b": "Base",
+   "q": "Limbs | This refers to Arms, Legs, Tails, Wings, and Tentacles."
+  },
+  {
+   "b": "Physical",
+   "q": "If any Limbs are Bound or at 0 HP this Trait is Disabled."
+  }
+ ],
+ "v256.limbContort": [
+  {
+   "b": "Base",
+   "q": "Limbs | This refers to Arms, Legs, Tails, Wings, and Tentacles."
+  },
+  {
+   "b": "Body",
+   "q": "it notoriously difficult to Target any of their Limbs, Doubling All Body Part Roll Penalties when Targeting them."
+  }
+ ],
+ "v256.rocket70": [
+  {
+   "b": "Items",
+   "q": "Far Opponents will need to make a Roll of 70 or Greater to Successfully avoid the projectiles being launched at them. Distant Characters will have an easier time defending themselves, only requiring them to make a Roll of 50 or Greater."
   }
  ]
 }

@@ -399,7 +399,7 @@ REG("Shinobi No Jutsu", {
         return "Gooey Bomb: Glacialis breaks it at once";
       const L = computeFor(ST)
         .parts.map(x => x.n)
-        .filter(x => /Arm|Leg/.test(x));
+        .filter(x => LIMB_RE.test(x));
       ST.boundStr = ST.boundStr || {};
       ST.boundBy = ST.boundBy || {};
       L.forEach(l => {

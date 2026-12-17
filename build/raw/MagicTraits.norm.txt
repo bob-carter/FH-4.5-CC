@@ -108,7 +108,7 @@ The Effect differs depending on whether an Attack or Grapple Roll is used.
 
 Attack Rolls will give them the opportunity to apply a -5 Penalty to One Roll of Choice. Penalties are removed from the Modified Roll after 1 Turn. Can be Stacked.
 
-Grapple Rolls can be performed to encase Limbs inside Ice. Unlike regular Grapple Rolls, Characters can still make Evasion Rolls. To free a Bound Limb, the Opponent must either make a Successful Escape Roll against the Strength of the Ice or Destroy the Ice with an Attack.
+Grapple Rolls can be performed to encase Body Parts inside Ice. Unlike regular Grapple Rolls, Characters can still make Evasion Rolls. To free a Bound Limb, the Opponent must either make a Successful Escape Roll against the Strength of the Ice or Destroy the Ice with an Attack.
 
 Ice Bound Strength is Determined by the Original Grapple Roll. Ice OD is Determined by either their Spell or Physical Damage Potential.
 

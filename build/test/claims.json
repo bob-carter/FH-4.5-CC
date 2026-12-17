@@ -652,10 +652,6 @@
    "s": "built",
    "where": "engine.js ENEMY dice"
   },
-  "Base|Turns & Game Flow|Combat within the game is Turn Based. A Turn for Any Character starts after their Post and ends befo": {
-   "s": "text",
-   "why": "no mechanic to test (claim check v49)"
-  },
   "Base|Turns & Game Flow|Reactionary Rolls ➡ Post / Neutral Actions ➡ Offensive Rolls ➡ Reactionary Rolls": {
    "s": "text",
    "why": "no mechanic to test (claim check v49)"
@@ -33021,10 +33017,6 @@
    "s": "built",
    "where": "entry Glacialis: Pure (its data / registry record)"
   },
-  "Magic|Imbuement Effect|Grapple Rolls can be performed to encase Limbs inside Ice. Unlike regular Grapple Rolls, Characters ": {
-   "s": "built",
-   "where": "entry Glacialis: Pure (its data / registry record)"
-  },
   "Magic|Imbuement Effect|Can inflict Frigid on Opponents.": {
    "s": "built",
    "where": "entry Glacialis: Pure (its data / registry record)"
@@ -40103,68 +40095,48 @@
    "where": "entry Devious Trap (its data / registry record)"
   },
   "Physical|Active|When entering or leaving a Position with a Trap, the Opponent must make a Successful Evasion Roll ag": {
-   "s": "gap",
-   "why": "Devious Trap: Evasion against Every Roll used to create the Trap and the Trap's own Position aren't built (one roll of 50 on the setter's Position) (claim check v33)"
+   "s": "built",
+   "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
   },
   "Physical|Active|There are Two Main Components to the creation of a Devious Trap; Items and Set Up Time.": {
    "s": "flavour",
    "why": "Phase 1 sample 2026-11-15: introduction to Devious Trap"
   },
   "Physical|Item|What Item is used Determines what Effect the Trap will have and the Roll used to Determine its Stren": {
-   "s": "gap",
-   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
-  },
-  "Physical|Item|All Traps have HP. Their HP is Equivalent to the Total HP of All Items used in its creation. Traps c": {
-   "s": "gap",
-   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
+   "s": "built",
+   "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
   },
   "Physical|Weapons|Roll Used: Attack.": {
-   "s": "gap",
-   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
+   "s": "built",
+   "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
   },
   "Physical|Weapons|Effect: Inflict Physical Damage Equivalent to the Weapon used. Multiple Weapons can be used, adding ": {
-   "s": "gap",
-   "why": "Devious Trap: the landing effect (weapon damage, Pacification Equipment, Launcher) is rule text (the partial table)"
+   "s": "built",
+   "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
   },
   "Physical|Shields|Roll Used: None.": {
-   "s": "gap",
-   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
-  },
-  "Physical|Shields|Effect: Protects Trap from Damage. Adds the HP of the Shield used and allows it to Negate Damage to ": {
-   "s": "gap",
-   "why": "Devious Trap: its Shields (the Shield's HP added to the Trap, Damage Negation Dice of Max Trap HP ÷ 5) aren't built: the trap has no HP (claim check v31 sample)"
+   "s": "built",
+   "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
   },
   "Physical|Shields|Max Trap HP ÷ 5 = Damage Negation Dice Size (Rounded Down)": {
-   "s": "gap",
-   "why": "Devious Trap: its Shields' Damage Negation Dice (Max Trap HP ÷ 5) aren't built: the trap has no HP (claim check v32 sample)"
+   "s": "built",
+   "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
   },
   "Physical|Pacification Equipment|Roll Used: Depends on Pacification Equipment.": {
-   "s": "gap",
-   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
+   "s": "built",
+   "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
   },
   "Physical|Pacification Equipment|Effect: Activates the Effect of the Pacification Equipment used. Each Pacification Equipment used mu": {
-   "s": "gap",
-   "why": "Devious Trap: the landing effect (weapon damage, Pacification Equipment, Launcher) is rule text (the partial table)"
-  },
-  "Physical|Roll Used: Grapple|Effect: Allows Trap to Trigger against Any Opponent who changes their Position and becomes Far from ": {
-   "s": "gap",
-   "why": "Devious Trap: the landing effect (weapon damage, Pacification Equipment, Launcher) is rule text (the partial table)"
-  },
-  "Physical|Roll Used: Grapple|Trap will Deactivate and will not Trigger again unless given more Restraint Pacification Equipment. ": {
-   "s": "gap",
-   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
-  },
-  "Physical|Set Up Time|This determines how many Actions it can perform against the Opponent who Triggered it. The Amount of": {
-   "s": "gap",
-   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
+   "s": "built",
+   "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
   },
   "Physical|Set Up Time|Once Triggered, the Trap will perform its Actions Once per Turn on the Opponent who Triggered it unt": {
-   "s": "gap",
-   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
+   "s": "built",
+   "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
   },
   "Physical|Set Up Time|Escape and Struggle Rolls will be made against the Specific Item and its Roll.": {
-   "s": "gap",
-   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
+   "s": "built",
+   "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
   },
   "Physical|Active|The Character can hide themselves from Opponents at the beginning of Any Battle. While hidden, All O": {
    "s": "built",
@@ -46457,6 +46429,14 @@
   "Magic|Refine|Any Unrefined Gemstones in their Inventory can be used to create a Gemstone Accessory. The Weight of": {
    "s": "built",
    "where": "Gemstone Encrustment: Refine (gemRefineList / gemRefineWeight, reg/magic-f-i.js); check doc195.gemRefine"
+  },
+  "Base|Turns & Game Flow|Combat within the game is Turn Based. A Turn for Any Character starts on their Post and ends before ": {
+   "s": "text",
+   "why": "no mechanic to test (claim check v49)"
+  },
+  "Physical|Shields|Effect: Protects Trap from Damage. Adds the OD of the Shield used and allows it to Negate Damage to ": {
+   "s": "built",
+   "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
   }
  }
 }

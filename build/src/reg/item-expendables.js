@@ -66,7 +66,7 @@ function forceSend(st, t, f, label, liquid) {
 // Injectables: "As long as they have a Limb not Covered by an Armor Piece"
 const injLimb = t =>
   computeFor(t)
-    .parts.filter(p => /Arm|Leg/.test(p.n))
+    .parts.filter(p => LIMB_RE.test(p.n))
     .some(p => !armorCovers(t, p.n));
 // uses left on this copy; the copy is used up when they run out
 const usesOf = (o, n) => {
@@ -1255,7 +1255,7 @@ REG(ROCKET_N, {
         x = rocketLoad(ST),
         r = rocketOf(ST);
       return Object.assign(
-        { total: t && rangeBetween(ST, t) === "Distant" ? 50 : 70 },
+        { total: t && rangeBetween(ST, t) === "Distant" ? 50 : 70, orGreater: 1 },
         rocketPE(x) ? { rocketPE: JSON.parse(JSON.stringify(x)), rocketBind: (r && r.rbind) || "Legs" } : {}
       );
     },

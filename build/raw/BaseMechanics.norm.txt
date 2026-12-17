@@ -205,6 +205,8 @@ Inventory | Any Item in the Character’s possession.
 
 Equipped | Any Item being Held or Worn.
 
+Limbs | This refers to Arms, Legs, Tails, Wings, and Tentacles.
+
 Single-Target | One Character, Body Part, or Item can be affected.
 
 AOE | All Characters or Items in a Group can be affected.
@@ -447,7 +449,7 @@ Lord | 100
 
 Turns & Game Flow
 
-Combat within the game is Turn Based. A Turn for Any Character starts after their Post and ends before their Next Post.
+Combat within the game is Turn Based. A Turn for Any Character starts on their Post and ends before their Next Post.
 
 Reactionary Rolls ➡ Post / Neutral Actions ➡ Offensive Rolls ➡ Reactionary Rolls
 

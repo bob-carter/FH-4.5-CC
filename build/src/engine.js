@@ -2,6 +2,8 @@
 var REG_LIVE = false; // set once reg/core.js has loaded (regRule answers nothing before)
 
 ("use strict");
+// "Limbs | This refers to Arms, Legs, Tails, Wings, and Tentacles" (Base Mechanics)
+const LIMB_RE = /Arm|Leg|Tail|Wing|Tentacle/;
 // ======================= DATA INDEX =======================
 const DB = window.DB;
 const E = DB.entries;
@@ -1093,13 +1095,13 @@ function compute(st) {
     legs = parts.filter(p => /Leg/.test(p.n));
   const armsBound = arms.filter(p => st.bound[p.n]).length,
     legsBound = legs.filter(p => st.bound[p.n]).length;
-  const anyLimbBound = armsBound + legsBound > 0;
+  const anyLimbBound = parts.some(p => LIMB_RE.test(p.n) && st.bound[p.n]);
   const anyPen = Object.values(st.pen).some(v => v > 0);
   const totalHPmax = pool ? maxOf("Main Body") : parts.reduce((a, p) => a + maxOf(p.n), 0),
     totalHP = pool ? Math.max(0, hpOf("Main Body")) : parts.reduce((a, p) => a + Math.max(0, hpOf(p.n)), 0);
   const mainMax = maxOf("Main Body") || maxOf("Head") || 1;
   const legDown = legs.some(p => hpOf(p.n) <= 0),
-    limbDown = legDown || arms.some(p => hpOf(p.n) <= 0),
+    limbDown = parts.some(p => LIMB_RE.test(p.n) && hpOf(p.n) <= 0 && (/Arm|Leg/.test(p.n) || maxOf(p.n) > 0)),
     hold =
       typeof holdsOf === "function" && typeof TABS !== "undefined" && TABS.includes(st)
         ? holdsOf(st)

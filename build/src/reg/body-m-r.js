@@ -1047,7 +1047,7 @@ REG("Roper Tentacle", {
     bound(st, p) {
       const A = tabOf(p.fromId);
       if (!A || !tentWith(A, "Roper Tentacle", p.using)) return;
-      const L = C.parts.filter(x => /Arm|Leg/.test(x.n) && !st.bound[x.n] && x.n !== p.part);
+      const L = C.parts.filter(x => LIMB_RE.test(x.n) && !st.bound[x.n] && x.n !== p.part);
       const take = boosted(A, "Roper Tentacle") ? L : L.slice(0, 1);
       take.forEach(x => {
         st.bound[x.n] = true;
