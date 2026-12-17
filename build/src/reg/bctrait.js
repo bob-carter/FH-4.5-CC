@@ -211,7 +211,7 @@ REG("Autosuggestion", {
   },
   ability: {
     ok: () => {
-      const v = voiceBlock();
+      const v = voiceBlockNS();
       if (v) return v;
       const a = ST.cur.autoSug;
       const n = a && a.turn === ST.cur.turn ? a.k.length : 0;

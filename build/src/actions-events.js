@@ -1136,7 +1136,7 @@ const ACT = {
     commit();
   },
   delayEjac() {
-    const mx = regRule(ST, "longEjacDelay") ? 6 : 3;
+    const mx = ejacDelayMax(ST);
     if (regRule(ST, "noEjacDelay") || wornRule(ST, "noEjacDelay")) {
       note((wornRule(ST, "noEjacDelay") || "Firehose") + ": Ejaculation cannot be delayed.");
       return;

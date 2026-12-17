@@ -20,7 +20,7 @@ REG("Seductive Whisper", {
   order: 5,
   // voice actions make everyone in the target's group roll a Non-Erotic Sensitivity Roll
   voiced(st, o, targets) {
-    if (voiceBlock()) return;
+    if (voiceBlockNS()) return;
     const out = new Set();
     targets.forEach(t => {
       const g = groupOf(t);
@@ -139,6 +139,7 @@ REG("Serpentine Creature", {
     roll: "GRA",
     part: "Main Body",
     label: "Coil (Snake Body)",
+    info: () => ({ chain: cyMod(ST, "Snake", "Living Chain") ? 1 : 0 }),
     ok: () => (C.parts.some(p => p.n === "Snake Body") && !ST.bound["Snake Body"] ? "" : "The Snake Body must be free"),
     land: p => {
       const by = p.fromId,
@@ -154,7 +155,8 @@ REG("Serpentine Creature", {
               (ST.boundBy = ST.boundBy || {})[n] = { by, name: p.from };
               return n;
             });
-      if (c && c.by === by && c.turn !== ST.cur.turn) {
+      // Living Chain (Cybernetics): all Limbs within 1 Turn
+      if (p.chain || (c && c.by === by && c.turn !== ST.cur.turn)) {
         const L = bind(/Arm|Leg|Snake|Tail|Wing|Tentacle|Head/);
         ST.cur.simEsc = { by, need: 4, label: "Coil" };
         delete ST.cur.coil;
@@ -485,7 +487,7 @@ REG("Sticks & Stones", {
     rolls: ["ATT", "LEW", "CUR"],
     noAP: 1,
     once: "target",
-    ok: voiceBlock,
+    ok: voiceBlockNS,
     def: ["RES"],
     noDmg: 1,
     replace: 1,
@@ -1080,7 +1082,7 @@ REG("Ventriloquist", {
   },
   ability: {
     once: "turn",
-    ok: voiceBlock,
+    ok: voiceBlockNS,
     use: () => {
       const used = ST.cur.ventUsed || (ST.cur.ventUsed = []);
       // Projection: Far and Distant opponents too
@@ -1305,7 +1307,10 @@ REG("White Projectile", {
           ? "Not during Penetration"
           : "",
     ui: () => `<div><label>PP to spend</label>${num("roll.wpPP", ST.roll.wpPP || 100, "s")}</div>`,
-    info: () => ({ wpPP: Math.max(0, Math.min(+ST.roll.wpPP || 100, ST.cur.pp)) }),
+    info: () => ({
+      wpPP: Math.max(0, Math.min(+ST.roll.wpPP || 100, ST.cur.pp)),
+      wpCannon: cyMod(ST, "Balls", "Cannon Blast") ? 1 : 0
+    }),
     after: () => {
       const n = Math.max(0, Math.min(+ST.roll.wpPP || 100, ST.cur.pp));
       ST.cur.pp -= n;
@@ -1323,6 +1328,8 @@ REG("White Projectile", {
       if (c && n) {
         hitCloth(c, part, n * 2);
         out.push(ST.ui.lastHit || c.name + " −" + n * 2 + " CD");
+        // Cannon Blast (Cybernetics): Extra Physical Damage, Half (Rounded Down) its CD Damage
+        if (p.wpCannon) out.push("Cannon Blast: " + hitTab(ST, p.part || "Main Body", fl((n * 2) / 2)));
       } else if (n) {
         const b = ST.cur.mm;
         ST.cur.mm = Math.max(0, b - n);
@@ -1349,6 +1356,20 @@ REG("Wondrous Wings", {
   order: 30,
   damaged(st, o, r, p, part) {
     if (part !== "Wings" || !(r.d > 0)) return r;
+    // Steel Flight (Cybernetics): Extra Hits withstood Per Battle
+    const sf = cyMod(st, "Wings", "Steel Flight");
+    if (sf > (st.cur.wingHits | 0)) {
+      st.cur.wingHits = (st.cur.wingHits | 0) + 1;
+      r.d = 0;
+      r.txt =
+        (r.txt || "") +
+        "Steel Flight: the Wings withstand the Hit (" +
+        st.cur.wingHits +
+        " of " +
+        sf +
+        " this Battle) · ";
+      return r;
+    }
     (o.c = o.c || {})["Wings broken (−20 EVA)"] = true;
     r.txt = (r.txt || "") + "Wings broken (−20 Evasion for the battle) · ";
     if (!grounded(st)) {

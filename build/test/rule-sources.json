@@ -44546,7 +44546,7 @@
  "v255.dwStatic": [
   {
    "b": "Soul",
-   "q": "Their MM or MR will remain static regardless of the changes made by the following during the game:"
+   "q": "Their MM or MR will remain static regardless of the changes made by the following during the game:\n\n- Amorphous Blob\n- True Shapeshifter\n- Cybernetics\n- Henshin A Go Go Baby!\n- Magical Girl Transformation\n- False Shapeshifter\n- Vibrancy"
   }
  ],
  "v255.gags": [
@@ -44769,6 +44769,216 @@
   {
    "b": "Body",
    "q": "- True Shapeshifter\n- All Vitakinesis Traits"
+  }
+ ],
+ "v258.antivirus": [
+  {
+   "b": "Body",
+   "q": "Antivirus | Block One Instance of Glasya-Labolas: Mutiny, Enthrallment, or Virtual Illness for 0 AP. Number of Times it can be Used Per Turn is Equivalent to Number of Mods. | 5"
+  }
+ ],
+ "v258.firewall": [
+  {
+   "b": "Body",
+   "q": "Firewall | Block One Instance of Dantalion: Pathokinesis, Telepathy, or Gremlin for 0 AP. Number of Times it can be Used Per Turn is Equivalent to Number of Mods. | 5"
+  }
+ ],
+ "v258.encryption": [
+  {
+   "b": "Body",
+   "q": "Encryption | Block One Instance of Paimon: Subliminal Messaging, Gremory: Captivated, or Curse Activation for 0 AP. Number of Times it can be Used Per Turn is Equivalent to Number of Mods. | 5"
+  }
+ ],
+ "v258.curseBlock": [
+  {
+   "b": "Body",
+   "q": "Encryption | Block One Instance of Paimon: Subliminal Messaging, Gremory: Captivated, or Curse Activation for 0 AP. Number of Times it can be Used Per Turn is Equivalent to Number of Mods. | 5"
+  }
+ ],
+ "v258.immune": [
+  {
+   "b": "Body",
+   "q": "Light Filter | Immunity to Shinobi No Jutsu: Flashbang, Flasher, & Dazzled. | 1"
+  },
+  {
+   "b": "Body",
+   "q": "Heart | Immunity to Toxic Trip, Mana Madness, Anticoagulant Agent, Heartache, & Vulnerable. | 1"
+  },
+  {
+   "b": "Body",
+   "q": "Spine | Immunity to Numbed Nerves, Bone Brittle, Simulated Slumber, Weakness, & Stunted. | 1"
+  }
+ ],
+ "v258.eye": [
+  {
+   "b": "Body",
+   "q": "LCD Color Shift | Change Main Eye for 0 AP. Only affects the Head the Mod was applied to. | 1 Per Head"
+  }
+ ],
+ "v258.absorber": [
+  {
+   "b": "Body",
+   "q": "Absorber | All Spells Cast Near or at them lets them passively absorb 10% (Rounded Down) of Mana from Spell based on its Cost. +10% for each Additional Mod. Cannot Absorb Spells they Cast on themselves. | 10"
+  }
+ ],
+ "v258.absorbCast": [
+  {
+   "b": "Body",
+   "q": "Absorber | All Spells Cast Near or at them lets them passively absorb 10% (Rounded Down) of Mana from Spell based on its Cost. +10% for each Additional Mod. Cannot Absorb Spells they Cast on themselves. | 10"
+  }
+ ],
+ "v258.overclock": [
+  {
+   "b": "Body",
+   "q": "Overclock | Gain +10 MR Multiplied by Total Number of All Mods Once per Battle for 3 Turns. Cost 0 AP. MR drops to 0 for Reminder of Battle. | 1"
+  },
+  {
+   "b": "Body",
+   "q": "Soul Lifter | Transfer the RES Penalty from Cybernetic Mods to a Different Reactionary Roll for 1 AP. Can be transferred back for 1 AP. Cannot be transferred to Sensitivity. | 1"
+  }
+ ],
+ "v258.milk": [
+  {
+   "b": "Body",
+   "q": "Milk Tap | +10 MJ. Added before Multipliers. | 10 Per Pair of Breast"
+  },
+  {
+   "b": "Body",
+   "q": "Dispenser | Lactate. | 1"
+  },
+  {
+   "b": "Base",
+   "q": "- White Fountain\n- Cybernetics: Breast Mod\n- Dribble"
+  }
+ ],
+ "v258.barrel": [
+  {
+   "b": "Body",
+   "q": "Double Barrel | Make an Attack Roll to Shoot Opponents with their Nipples for 0 AP Once per Turn. Does Base Physical Damage and is Multiplied by Number of Nipple Mods. All Nipples must be Exposed to Use. | 1 Per Pair of Breasts"
+  }
+ ],
+ "v258.rod": [
+  {
+   "b": "Body",
+   "q": "Lightning Rod | All Fulgur Imbued Actions against Characters Near them will Target them instead. Pure will always Target their Main Body and Corrupted their Nipples. | 1"
+  }
+ ],
+ "v258.stim": [
+  {
+   "b": "Body",
+   "q": "Auto-Stimulate | Can make a Nipple Sensitivity Roll for 0 AP Once per Turn. | 1"
+  },
+  {
+   "b": "Body",
+   "q": "Auto-Stimulate | Can make a Clit Sensitivity Roll for 0 AP Once per Turn. | 1"
+  }
+ ],
+ "v258.clit": [
+  {
+   "b": "Body",
+   "q": "Mini Barrier (Requires Chastity Barrier) | Prevent Actions that use a Lewd Roll against their Clit with Chastity Barrier. | 1"
+  },
+  {
+   "b": "Body",
+   "q": "Magic Button | An Additional +1 AP for Spells is gained when Clit is Erect and Exposed. The Extra AP must be performed with their Clit. | 1"
+  }
+ ],
+ "v258.womb": [
+  {
+   "b": "Body",
+   "q": "Mana Circuit | MR Penalty from Unfruitful, Nearly Barren, or Desert is Removed. | 1"
+  }
+ ],
+ "v258.birth": [
+  {
+   "b": "Body",
+   "q": "Incubator | Character can choose to not give Birth during a Short Rest. | 1"
+  },
+  {
+   "b": "Body",
+   "q": "Item Factory | When giving Birth, they can instead give Birth to an Unmodified Item. Cannot Birth Unique Items. | 1"
+  }
+ ],
+ "v258.delay": [
+  {
+   "b": "Body",
+   "q": "Control | +1 Ejaculation Delay. | 5"
+  }
+ ],
+ "v258.cannon": [
+  {
+   "b": "Body",
+   "q": "Cannon Blast (Requires White Projectile) | White Projectile can inflict Extra Physical Damage Equivalent to Half (Rounded Down) its CD Damage. | 1"
+  }
+ ],
+ "v258.wings": [
+  {
+   "b": "Body",
+   "q": "Steel Flight | Can withstand Additional Extra Hits Equivalent to Number of Wing Mods Taken Per Battle. | 5"
+  }
+ ],
+ "v258.damper": [
+  {
+   "b": "Body",
+   "q": "Sound Damper | Penalty against loud sounds is lessened by Half. | 1"
+  }
+ ],
+ "v258.horns": [
+  {
+   "b": "Body",
+   "q": "Devil Horns | All Non-Spell Voice or Sound Based Characteristics and Traits can be performed with their Horns. | 1 Per Horn"
+  }
+ ],
+ "v258.dials": [
+  {
+   "b": "Body",
+   "q": "Frequency Dial | Can be Activated and Deactivated for 1 AP. | 1"
+  },
+  {
+   "b": "Body",
+   "q": "Scent Dial | Can be Activated and Deactivated for 1 AP. | 1"
+  }
+ ],
+ "v258.hydra": [
+  {
+   "b": "Body",
+   "q": "Hydra | Binding a Cybernetic Tail will only Disable that Specific Tail. | 1"
+  }
+ ],
+ "v258.step": [
+  {
+   "b": "Body",
+   "q": "Synthetic Step | Opponents with Blind Savant or Animal Ears will be unable to Target them with Offensive Rolls or dodge with Evasion Rolls when using Shinobi No Jutsu: Smoke Bomb, Stealth, Bael: True Invisibility, or Invisibility. | 1"
+  }
+ ],
+ "v258.chain": [
+  {
+   "b": "Body",
+   "q": "Living Chain | Can Bind all Limbs within 1 Turn. | 1"
+  }
+ ],
+ "v258.meat": [
+  {
+   "b": "Body",
+   "q": "Double Pounder | Can choose a Second Effect. | 1"
+  }
+ ],
+ "v258.support": [
+  {
+   "b": "Body",
+   "q": "Back Support | Evasion Penalty Halved. | 1"
+  }
+ ],
+ "v258.unnerved": [
+  {
+   "b": "Body",
+   "q": "Unnerved | Damage inflicted on their Tentacles will not inflict Damage on the Main Body. | 1"
+  }
+ ],
+ "v258.off": [
+  {
+   "b": "Body",
+   "q": "If a Cybernetic Body Part has its HP reduced to Zero, all Mod Bonuses for that Body Part will be Disabled. Mod Bonuses for Multi Mods are Disabled upon All Related Body Parts being reduced to Zero HP."
   }
  ]
 }

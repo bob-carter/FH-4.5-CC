@@ -286,7 +286,10 @@ function rollTypeOptions(kind) {
     );
   ownedSR().forEach(n => {
     const s = SR[n];
-    o.push(["SR:" + n, "★ " + n + " (" + (s.rolls ? s.rolls.map(r => RNAME[r]).join(" / ") : RNAME[s.roll]) + ")"]);
+    o.push([
+      "SR:" + n,
+      "★ " + (s.title || n) + " (" + (s.rolls ? s.rolls.map(r => RNAME[r]).join(" / ") : RNAME[s.roll]) + ")"
+    ]);
   });
   o.push(["CUSTOM", "Custom / other roll"]);
   return kind ? o.filter(([v]) => v === "CUSTOM" || rollKind(v) === kind) : o;

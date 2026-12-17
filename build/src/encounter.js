@@ -1536,7 +1536,9 @@ function sendIncoming(info) {
   const R = ST.roll;
   const type = info.spell ? "SPELL" : info.key;
   if (!(OFFR.includes(type) || type === "SPELL")) return "";
-  const T = rollTargets();
+  let T = rollTargets();
+  const rod = cyRods(ST, T, info.imb); // Lightning Rod (Cybernetics): the Fulgur Imbued Action goes to its owner
+  if (rod) T = rod.T;
   if (!T.length) {
     // no target: build the roll against a blank stand-in so the Roll Summary still carries a code
     try {
@@ -1592,7 +1594,7 @@ function sendIncoming(info) {
       return;
     }
     {
-      const zb = !multi && zoneBlock(t, type, R.vsZone || "P");
+      const zb = !multi && !(rod && rod.rods.includes(t)) && zoneBlock(t, type, R.vsZone || "P");
       if (zb) {
         immune.push(tabName(t) + " (" + zb + ")");
         return;
@@ -1606,6 +1608,13 @@ function sendIncoming(info) {
     if (t !== ST && info.sr && typeof smokeBlock === "function" && smokeBlock(t, info.sr.name)) {
       immune.push(tabName(t) + " (Smoke Bomb)");
       return;
+    }
+    {
+      const cg = t !== ST && cyGuardTrait(t, (sgTs && sgTs.name) || (info.sr && info.sr.name), ST, 1);
+      if (cg) {
+        immune.push(tabName(t) + " (" + cg + ")");
+        return;
+      }
     }
     if (
       (type === "SPELL" || info.magic) &&
@@ -1657,7 +1666,8 @@ function sendIncoming(info) {
       return;
     }
     const k = sentK++,
-      P = buildPayload(infoFor(k), type, t, multi, tC);
+      mk = () => buildPayload(infoFor(k), type, t, multi, tC),
+      P = rod && rod.rods.includes(t) ? cyRodAim(info.imb, mk) : mk();
     if (multi && rollMode() === "omni") P.omni = 1;
     if (k > 0 && k < nR) rollsTxt.push(tabName(t) + " " + P.total);
     if (grp) P.grp = grp;

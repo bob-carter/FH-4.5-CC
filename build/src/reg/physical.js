@@ -2107,8 +2107,22 @@ REG("Gremlin", {
       const slack = regRule(ST, "dwUpgrades") ? 10 : 0;
       if (r + slack < g[1])
         return "Attack " + r + (bonus ? " (+" + bonus + " Companion)" : "") + " vs " + g[1] + ": the hack fails";
-      L.forEach(x => gremHack(x, g));
-      return (sp ? sp + " Spell" + paid : "Attack " + r) + ": " + L.map(tabName).join(", ") + " hacked (" + g[0] + ")";
+      const out = [],
+        hit = L.filter(x => {
+          const b = cyGuard(x, "Firewall", "Gremlin", ST);
+          if (b) out.push(" · " + tabName(x) + ": " + b);
+          return !b;
+        });
+      hit.forEach(x => gremHack(x, g));
+      return (
+        (sp ? sp + " Spell" + paid : "Attack " + r) +
+        ": " +
+        (hit.map(tabName).join(", ") || "nobody") +
+        " hacked (" +
+        g[0] +
+        ")" +
+        out.join("")
+      );
     }
   }
 });
@@ -4378,6 +4392,8 @@ REG("Virtual Illness", {
 });
 // t is infected (One Virus at a Time)
 function virusOn(t, i, sp, ap) {
+  const cg = cyGuard(t, "Antivirus", "Virtual Illness", ST);
+  if (cg) return tabName(t) + ": " + cg;
   {
     {
       t.temps = t.temps.filter(e => !e.name.startsWith("Virus"));

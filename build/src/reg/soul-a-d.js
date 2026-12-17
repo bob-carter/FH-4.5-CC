@@ -712,7 +712,11 @@ REG("Chastity Barrier", {
   order: 20,
   rules: { chastityBarrier: 1 },
   reaction: {
-    when: p => ["VIO", "CUR"].includes(p.type) && chaDice() > 0,
+    // Mini Barrier (Cybernetics): also a Lewd Roll against their Clit
+    when: p =>
+      (["VIO", "CUR"].includes(p.type) ||
+        (p.type === "LEW" && p.zone === "CT" && cyMod(ST, "Clit", "Mini Barrier") > 0)) &&
+      chaDice() > 0,
     label: "Chastity Barrier",
     run: p => {
       const o = recOf(ST, "Chastity Barrier"),
@@ -1044,7 +1048,8 @@ const drakeTal = st => {
 const mouthShut = () =>
   hasName(ST, "Headless") ? "Headless: no Mouth" : (ST.pen.Oral | 0) > 0 ? "Mouth is penetrated" : "";
 // Debilitating Roar: an Item held in the Mouth (Mouthful) blocks it as well, and so does a Gag (Items, Gags)
-const roarShut = () => mouthShut() || (mouthItem(ST) ? "An item is held in their Mouth" : gagged(ST) ? "Gagged" : "");
+const roarShut = () =>
+  hornVoice(ST) ? "" : mouthShut() || (mouthItem(ST) ? "An item is held in their Mouth" : gagged(ST) ? "Gagged" : "");
 REG("Draconic Spirit", {
   order: 20,
   special: {

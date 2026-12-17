@@ -538,7 +538,7 @@ function ejacRefused(st, what) {
 const delaysLeft = st =>
   regRule(st, "noEjacDelay") || wornRule(st, "noEjacDelay")
     ? 0
-    : Math.max(0, (regRule(st, "longEjacDelay") ? 6 : 3) - ((st.ejac && st.ejac.delays) | 0));
+    : Math.max(0, ejacDelayMax(st) - ((st.ejac && st.ejac.delays) | 0));
 // "Once Delay is used, anything that can cause Ejaculation will Automatically Trigger it"
 const ejacHeld = st => ((st.ejac && st.ejac.delays) | 0) > 0;
 // anything that can Trigger Ejaculation happened this Turn (read by ejacCalm)
@@ -795,7 +795,7 @@ const PROMPT_FN = {
   },
   restRoll(n) {
     const r = rnd(n);
-    if (r <= 2 && birthDue(ST)) {
+    if (r <= 2 && birthDue(ST) && !cyHoldBirth(ST)) {
       // Hostile Surroundings & Enemy Territory: "Give Birth if a 1 or 2 is Rolled"
       log(
         (n === 4 ? "Hostile Surroundings" : "Enemy Territory") + " rest roll",
@@ -1176,6 +1176,11 @@ PROMPT_FN.birthDelay = () => {
 // a Rest with a Birth due: the Birth; on a Short Rest no Recovery (the caller skips it); returns the log text, or ""
 function restBirth(kind) {
   if (!birthDue(ST)) return "";
+  if (kind === "short" && cyHoldBirth(ST)) {
+    ST.preg.delay = 1;
+    log("Birthing", "Incubator: she doesn't give Birth during the Short Rest");
+    return "";
+  }
   PROMPT_FN.birth();
   return kind === "long"
     ? "She gives Birth during the Long Rest"
@@ -1203,6 +1208,8 @@ PROMPT_FN.birth = () => {
   delete ST.preg.glow;
   lactCause(ST, "Pregnancy");
   ST.preg.turn = 0;
+  const it = cyBirthItem(ST);
+  if (it) log("Birth", it);
   if (!ST.cur.inBattle) {
     ST.preg.wait = 1;
     log("Birth", "Outside Battle: the After-Birth effects begin at the start of her next Battle (5 turns)");

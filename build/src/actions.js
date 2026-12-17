@@ -535,8 +535,9 @@ function doCombatRoll() {
   // Twintail) are Disabled; with Multi-Tailed, Any Tail Bound Disables the Actions of All Tails
   const tailBound =
     /Tail/.test(R.part || "") &&
-    regRule(ST, "allTailsBound") &&
-    Object.entries(ST.bound || {}).some(([p, b]) => b && /Tail/.test(p) && !/Snake/.test(p) && !boundFree(ST, p));
+    Object.entries(ST.bound || {}).some(
+      ([p, b]) => b && tailsBindAll(ST, p) && /Tail/.test(p) && !/Snake/.test(p) && !boundFree(ST, p)
+    );
   if (
     OFFR.includes(key) &&
     R.part &&
@@ -819,6 +820,8 @@ function doCombatRoll() {
       : sgD
         ? " · Singularity: its effects are delayed " + sgD + " Turns (to Turn " + (ST.cur.turn + sgD) + ")"
         : spellFx(ts) + castFx(ts, c);
+    cyAbsorb(ST, c, fxTargets(ts));
+    CY_JUST = null;
     talismanUse(tsTier(ts));
     clearSpellFlags();
     ST.cur.actedTurn = ST.cur.turn;
@@ -1736,6 +1739,7 @@ function doCombatRoll() {
       dmgTxt += " · −1 Ammo (" + trkGet(ST, "ammo") + " left)";
     }
   }
+  if (spell || ts) cyAbsorb(ST, spCost, rollTargets());
   if (spell || ts) talismanUse(spell ? spell.tier : tsTier(ts));
   if (sr && sr.name === "Stalker Tentacle" && regBoost(ST, "stalkerUnavoid")) ST.cur.unavoidNext = 1;
   if (OFFR.includes(key)) {
@@ -1748,7 +1752,7 @@ function doCombatRoll() {
     }
     if (fxFlag(ST, "autoWin"))
       ST.cur.unavoidNext = 1; /* an effect (Empyreal Plane: Absolute): every roll while it lasts */
-    if (quietOn(ST) && (fxFlag(ST, "stealth") || fxFlag(ST, "invisible") || fxFlag(ST, "smoke"))) {
+    if (quietOn(ST) && (fxFlag(ST, "stealth") || fxFlag(ST, "invisible") || fxFlag(ST, "smoke") || cyBael(ST))) {
       ST.cur.unavoidNext = 1;
       dmgTxt += " · Extra Quiet: their Evasion is disabled";
     }

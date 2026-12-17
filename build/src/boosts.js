@@ -34,6 +34,7 @@ function boostsFor(st, e) {
 const secondOK = (st, e, o) =>
   boostsFor(st, e).some(([s, , b]) => b.second && boostOn(o, s)) ||
   (e.n === "Draconic Spirit" && resOn(st, "Draconic Spirit")) ||
+  cySecondOK(st, e) || // Double Pounder (Cybernetics)
   embSecondOK(st, e); // Virtue / Sin Embodiment improved by Refined Gold (reg/soul-t-v.js)
 function secondTier(st, e, o) {
   if (!e || !e.t || o.tierB === undefined || o.tierB === "" || o.tierB === null) return null;

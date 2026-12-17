@@ -127,6 +127,13 @@ function curseAct(st, n, ctx, mode) {
     }
   }
   if (mode === "on" && D.can && !D.can(st, o, ctx)) return "";
+  {
+    const en = cyGuard(st, "Encryption", "the Curse Activation");
+    if (en) {
+      bcLog(st, "Curse: " + n, n + ": " + en);
+      return n + ": " + en;
+    }
+  }
   const r =
     D.noRoll && mode === "on"
       ? { ok: false, txt: "cannot be resisted" }

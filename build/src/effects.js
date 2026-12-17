@@ -134,6 +134,7 @@ function castFx(ts, cost) {
       let mi = magicImmune(t, ts.name, false) || (t !== ST && immuneTo(t, ts.name));
       // an immunity this same Spell just gave them doesn't stop it (Magnificent Miniaturize gives Super Mini, immune to Miniaturize)
       if (mi && fxList(t).some(e => e.name === ts.name && (e.grant || []).includes(mi))) mi = "";
+      if (!mi && t !== ST) mi = cyGuardTrait(t, ts.name, ST); // Antivirus, Firewall
       if (mi) {
         out.push(tabName(t) + " (immune: " + mi + ")");
         return;

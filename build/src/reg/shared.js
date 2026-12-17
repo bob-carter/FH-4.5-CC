@@ -247,8 +247,9 @@ const tracksByEar = v => hasName(v, "Blind Savant") || hasName(v, "Animal Ears")
 function quietStops(t, v) {
   const hid = fxFlag(t, "stealth") || fxFlag(t, "invisible"),
     smoke = fxFlag(t, "smoke");
+  if (cyBael(t) && pawsQuiet(t) && tracksByEar(v)) return true; // Synthetic Step lists Bael: True Invisibility
   if (!quietOn(t) || !(hid || smoke) || (hid && !smoke && seesThrough(t, v))) return false;
-  if (pawsQuiet(t) && tracksByEar(v)) return rangeBetween(v, t) !== "Near";
+  if (pawsQuiet(t) && tracksByEar(v)) return cyStep(t) || rangeBetween(v, t) !== "Near";
   return !(hid && !smoke && hasName(v, "Blind Savant"));
 }
 // SP gains go through the spGain calls (Style Is Substance: Flavor of the Moment)
@@ -469,8 +470,10 @@ function metaBlock(st, e) {
   if (!k) return "";
   if (k === "Mind" && (st.cur.pp | 0) >= 600) return e.n + " (Metaphysical: Mind) can't be used at 600 PP or more";
   if (k === "Voice") {
-    if ((st.pen.Oral | 0) > 0) return e.n + " (Metaphysical: Voice) is disabled during Oral Penetration";
-    if (gagged(st)) return e.n + " (Metaphysical: Voice) is disabled while gagged";
+    // Devil Horns (Cybernetics): a Characteristic or Trait, not a Spell, is made with the Horns instead
+    const horn = !["Magic", "Item"].includes(e.b) && hornVoice(st);
+    if (!horn && (st.pen.Oral | 0) > 0) return e.n + " (Metaphysical: Voice) is disabled during Oral Penetration";
+    if (!horn && gagged(st)) return e.n + " (Metaphysical: Voice) is disabled while gagged";
     if (fxFlag(st, "silenced")) return e.n + " (Metaphysical: Voice) is disabled by Silence";
     const u = META_USED.get(TAB_ID(st));
     if (u && u.turn === st.cur.turn && u.n !== e.n) return "Only one Voice action a turn (" + u.n + " was used)";

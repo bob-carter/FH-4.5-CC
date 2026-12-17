@@ -493,6 +493,7 @@ REG("Multi-Tentacled", {
   },
   damaged(st, o, r, p, part) {
     if (!(r.d > 0) || !/^Tentacle/.test(part || "")) return r;
+    if (cyMod(st, "MTent", "Unnerved")) return r; // Unnerved (Cybernetics): the Main Body takes none of it
     const mb = computeFor(st).hpOf("Main Body");
     st.hp["Main Body"] = Math.max(0, mb - r.d);
     r.txt = (r.txt || "") + "Main Body −" + r.d + " as well (Multi-Tentacled) · ";
@@ -672,7 +673,7 @@ REG("High-Pitched Shriek", {
     roll: "ATT",
     noAP: 1,
     once: "turn",
-    ok: voiceBlock,
+    ok: voiceBlockNS,
     aoe: "near",
     part: "Head",
     noPartPen: 1,

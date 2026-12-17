@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.257.0",
+  "version": "0.7.258.0",
   "changelog": [
+    {
+      "v": "0.7.258.0",
+      "date": "2026-12-17",
+      "notes": [
+        "Cybernetics: the Mods with an effect of their own now work on the sheet, where they were rule text before. Mind Mods: Antivirus Blocks Enthrallment Traits and Virtual Illness, Firewall Blocks Telepathy Traits and Gremlin, Encryption Blocks a Curse Activation, for 0 AP and as many times a Turn as there are Mods (a switch on the Characteristic turns this off); the Authorities of Paimon, Gremory, Glasya-Labolas and Dantalion are Blocked from the Abilities row.",
+        "Cybernetics, Immunities: Light Filter, Heart and Spine.",
+        "Cybernetics, Magicktech: Absorber takes Mana from Spells Cast Near or at them; Overclock and Soul Lifter are moves under Abilities, with their cost and Turns.",
+        "Cybernetics, Chest and Genitals: Milk Tap, Dispenser, Double Barrel (a roll of its own), Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control and Cannon Blast.",
+        "Cybernetics, Non-Human: Steel Flight, Sound Damper, Devil Horns, Frequency Dial, Scent Dial, Hydra, Synthetic Step, Living Chain, Double Pounder, Back Support and Unnerved; LCD Color Shift changes the Main Eye."
+      ]
+    },
     {
       "v": "0.7.257.0",
       "date": "2026-12-17",

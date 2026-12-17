@@ -1578,6 +1578,41 @@
    "cleared": [
     "cyKeep"
    ]
+  },
+  "cyUse": {
+   "lifetime": "turn",
+   "note": "Cybernetic Mods used this Turn ({t: Turn, Antivirus, Firewall, Encryption, stimN, stimCT})",
+   "cleared": [
+    "cyUses"
+   ]
+  },
+  "encSeal": {
+   "lifetime": "turn",
+   "note": "An Authority a Cybernetic Mod Blocks until their next Turn ({turn, n})",
+   "cleared": [
+    "cySealBlock"
+   ]
+  },
+  "dialOff": {
+   "lifetime": "saved",
+   "note": "Characteristics set off by a Frequency / Scent Dial",
+   "cleared": [
+    "cySync"
+   ]
+  },
+  "ocEnd": {
+   "lifetime": "battle",
+   "note": "The Turn Overclock ends",
+   "cleared": [
+    "cyBattleReset"
+   ]
+  },
+  "wingHits": {
+   "lifetime": "battle",
+   "note": "Hits on the Wings Steel Flight withstood this Battle",
+   "cleared": [
+    "cyBattleReset"
+   ]
   }
  }
 }

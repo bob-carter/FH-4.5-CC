@@ -2349,10 +2349,6 @@
    "s": "built",
    "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
   },
-  "Base|Lactation|- Cybernetics: Breast Mod": {
-   "s": "gap",
-   "why": "Lactation: Cybernetics: Breast Mod (Dispenser) doesn't make them Lactate (and Milk Tap's +10 MJ isn't built) (claim check v45)"
-  },
   "Base|Lactation|- Dribble": {
    "s": "built",
    "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
@@ -23962,29 +23958,9 @@
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
   },
-  "Body|Mind Mods|Antivirus | Block One Instance of Glasya-Labolas: Mutiny, Enthrallment, or Virtual Illness for 0 AP.": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Mind Mods|Firewall | Block One Instance of Dantalion: Pathokinesis, Telepathy, or Gremlin for 0 AP. Number of ": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Mind Mods|Encryption | Block One Instance of Paimon: Subliminal Messaging, Gremory: Captivated, or Curse Activ": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Eye Mods|Calibration | +2 Attack. | 2 Per Head": {
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
-  },
-  "Body|Eye Mods|LCD Color Shift | Change Main Eye for 0 AP. Only affects the Head the Mod was applied to. | 1 Per He": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Eye Mods|Light Filter | Immunity to Shinobi No Jutsu: Flashbang, Flasher, & Dazzled. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
   },
   "Body|Lip Mods|Softness | +4 Oral Lewd. | 5 Per Head": {
    "s": "built",
@@ -24038,21 +24014,9 @@
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
   },
-  "Body|Internal Mods|Heart | Immunity to Toxic Trip, Mana Madness, Anticoagulant Agent, Heartache, & Vulnerable. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Internal Mods|Spine | Immunity to Numbed Nerves, Bone Brittle, Simulated Slumber, Weakness, & Stunted. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Magicktech Mods|Overclock | Gain +10 MR Multiplied by Total Number of All Mods Once per Battle for 3 Turns. Cost 0 A": {
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
-  },
-  "Body|Magicktech Mods|Absorber | All Spells Cast Near or at them lets them passively absorb 10% (Rounded Down) of Mana fro": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
   },
   "Body|Magicktech Mods|Soul Lifter | Transfer the RES Penalty from Cybernetic Mods to a Different Reactionary Roll for 1 AP": {
    "s": "built",
@@ -24074,26 +24038,6 @@
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
   },
-  "Body|Breast Mods|Milk Tap | +10 MJ. Added before Multipliers. | 10 Per Pair of Breast": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Breast Mods|Dispenser | Lactate. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Nipple Mods|Double Barrel | Make an Attack Roll to Shoot Opponents with their Nipples for 0 AP Once per Turn. Do": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Nipple Mods|Lightning Rod | All Fulgur Imbued Actions against Characters Near them will Target them instead. Pur": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Nipple Mods|Auto-Stimulate | Can make a Nipple Sensitivity Roll for 0 AP Once per Turn. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Pussy Mods|Slick | +4 Pussy Lewd. | 5": {
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
@@ -24106,34 +24050,6 @@
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
   },
-  "Body|Clit Mods|Mini Barrier (Requires Chastity Barrier) | Prevent Actions that use a Lewd Roll against their Clit w": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Clit Mods|Magic Button | An Additional +1 AP for Spells is gained when Clit is Erect and Exposed. The Extra AP": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Clit Mods|Auto-Stimulate | Can make a Clit Sensitivity Roll for 0 AP Once per Turn. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Womb Mods|Mana Circuit | MR Penalty from Unfruitful, Nearly Barren, or Desert is Removed. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Womb Mods|Incubator | Character can choose to not give Birth during a Short Rest. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Womb Mods|Item Factory | When giving Birth, they can instead give Birth to an Unmodified Item. Cannot Birth Un": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Cock Mods|Control | +1 Ejaculation Delay. | 5": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Cock Mods|Solid | +4 Cock Violate. | 5": {
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
@@ -24141,10 +24057,6 @@
   "Body|Cock Mods|Width | +4 Cock Struggle. | 5": {
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
-  },
-  "Body|Balls Mods|Cannon Blast (Requires White Projectile) | White Projectile can inflict Extra Physical Damage Equiva": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
   },
   "Body|Balls Mods|Semen Tank | +200 MM | 10": {
    "s": "built",
@@ -24158,33 +24070,9 @@
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
   },
-  "Body|Wondrous Wings|Steel Flight | Can withstand Additional Extra Hits Equivalent to Number of Wing Mods Taken Per Battl": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Animal Ears|Sound Damper | Penalty against loud sounds is lessened by Half. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Horny|Devil Horns | All Non-Spell Voice or Sound Based Characteristics and Traits can be performed with th": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Twitchy Antennae|Frequency Dial | Can be Activated and Deactivated for 1 AP. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Prehensile Tail|Metal Aliment | Physical | Can inflict Severed. Spell | Up Chance for Elemental Status Effects by 20": {
    "s": "built",
    "where": "Cybernetics: Metal Aliment: Physical Severed (cySever, physStatus) and the Spell side (send: p.esTop, the top 40% for Elemental Status Effects; elemStatus in encounter.js); checks v180.cySever, v189.metalSpell"
-  },
-  "Body|Multi-Tailed|Hydra | Binding a Cybernetic Tail will only Disable that Specific Tail. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Nosey Snout|Scent Dial | Can be Activated and Deactivated for 1 AP. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
   },
   "Body|Beast Tongue|Metal Twister | +1 Offensive Roll with Tongue. | 5 Per Tongue": {
    "s": "built",
@@ -24198,18 +24086,6 @@
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
   },
-  "Body|Padded Paws|Synthetic Step | Opponents with Blind Savant or Animal Ears will be unable to Target them with Offen": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Serpentine Creature|Living Chain | Can Bind all Limbs within 1 Turn. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Exotic Meat|Double Pounder | Can choose a Second Effect. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Multi-Armed|Coordination | Offensive Roll Penalty Reduced to -2 for Each Cybernetic Arm they have. | 1": {
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
@@ -24222,17 +24098,9 @@
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
   },
-  "Body|Multi-Breasted|Back Support | Evasion Penalty Halved. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Tentacle|Malleable | +1 Grapple / Lewd / Violate with Tentacle. | 10 Per Tentacle": {
    "s": "built",
    "where": "entry Cybernetics (its data / registry record)"
-  },
-  "Body|Multi-Tentacled|Unnerved | Damage inflicted on their Tentacles will not inflict Damage on the Main Body. | 1": {
-   "s": "gap",
-   "why": "Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29)"
   },
   "Body|Multi-Tentacled|Weapon, Shield, High Tech, & Something Integration": {
    "s": "built",
@@ -28140,38 +28008,6 @@
   "Soul|Dedicated Warrior|MR | 20 = +1 | 10 = +1 | 5 = +1 | 2 = +1 | 1 = +1": {
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
-  },
-  "Soul|Dedicated Warrior|Their MM or MR will remain static regardless of the changes made by the following during the game:": {
-   "s": "gap",
-   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
-  },
-  "Soul|Dedicated Warrior|- Amorphous Blob": {
-   "s": "gap",
-   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
-  },
-  "Soul|Dedicated Warrior|- True Shapeshifter": {
-   "s": "gap",
-   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
-  },
-  "Soul|Dedicated Warrior|- Cybernetics": {
-   "s": "gap",
-   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
-  },
-  "Soul|Dedicated Warrior|- Henshin A Go Go Baby!": {
-   "s": "gap",
-   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
-  },
-  "Soul|Dedicated Warrior|- Magical Girl Transformation": {
-   "s": "gap",
-   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
-  },
-  "Soul|Dedicated Warrior|- False Shapeshifter": {
-   "s": "gap",
-   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
-  },
-  "Soul|Dedicated Warrior|- Vibrancy": {
-   "s": "gap",
-   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
   },
   "Soul|Dedicated Warrior|Below lists the Additions made for Each Trait:": {
    "s": "built",

@@ -86,6 +86,8 @@ function toxApply(t, by, n, total) {
   if (masteryOn(t, "Toxicology") && TOX[toxOf(t)] === n)
     return tabName(t) + " is immune to " + n + " (Toxicology, Mastery)";
   {
+    const cy = cyImmune(t, n);
+    if (cy) return tabName(t) + " is immune to " + n + " (" + cy + ")";
     const im = immuneTo(t, "Toxicology");
     if (im) return tabName(t) + " is immune to Toxicology (" + im + ")";
     const it = fxList(t).find(e => (e.immune || []).includes("Toxin: " + n));

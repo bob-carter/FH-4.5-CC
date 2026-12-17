@@ -613,11 +613,16 @@ function useAbility(n, inputs) {
   }
   // Singularity: a Chronokinesis / Spatiokinesis Spell used as an Ability: paid now, its effects on the Turn it is delayed to
   const sgA = !ST.cur.singRun && typeof singDelay === "function" ? singDelay(ST, e.n) : 0;
-  const res = sgA
-    ? singHold(e.n, inputs, sgA)
-    : A && A.use
-      ? A.use(inputs || {})
-      : "used (apply the effect from its rule text)";
+  // an Enthrallment or Telepathy Trait on an Opponent with a Mod that Blocks it (reg/cymods.js)
+  const cgA = !sgA && inputs && inputs.t && cyGuardTrait(tabOf(inputs.t), e.n, ST);
+  CY_JUST = null;
+  const res = cgA
+    ? tabName(tabOf(inputs.t)) + ": " + cgA
+    : sgA
+      ? singHold(e.n, inputs, sgA)
+      : A && A.use
+        ? A.use(inputs || {})
+        : "used (apply the effect from its rule text)";
   if (res === false) return;
   metaUsed(ST, e);
   {

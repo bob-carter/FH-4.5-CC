@@ -42,7 +42,7 @@ const CHI = {
 // they own the entry or hold the item, or the roll's avail() says anyone may make it (ordering a Collared opponent)
 const srHas = n => hasName(ST, n) || hasItem(ST, n) || !!(SR[n] && SR[n].avail && SR[n].avail());
 function ownedSR() {
-  return Object.keys(SR).filter(n => !SR[n].spell && srHas(n));
+  return Object.keys(SR).filter(n => !SR[n].spell && srHas(n) && !(SR[n].hide && SR[n].hide()));
 }
 const curSR = () => {
   const t = ST.roll.type;

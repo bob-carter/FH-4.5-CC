@@ -8,7 +8,8 @@ const demonOf = st => {
   return (en && en.cur.entity.seal) || "";
 };
 const sealOn = (st, o) => demonOf(st) === BYKEY[o.key].n;
-const sealHits = (t, o) => !hasItem(t, BYKEY[o.key].n) && !immuneTo(t, BYKEY[o.key].n);
+const sealHits = (t, o) =>
+  !hasItem(t, BYKEY[o.key].n) && !immuneTo(t, BYKEY[o.key].n) && !cySealBlock(t, BYKEY[o.key].n);
 const anySeal = s => TABS.find(t => demonOf(t) === sealFull(s));
 const foeOf = (a, b) => a !== b && !isAlly(a, b);
 // the Demon's own events on summoning (Otherworldly Entity calls these): change the Entity, then act on the battle

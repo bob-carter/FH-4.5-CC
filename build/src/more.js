@@ -570,7 +570,7 @@ function heldHitDrop(st, part, keep, zeroOnly) {
 }
 function heldBoundDrop(st, part) {
   // Multi-Tailed: Binding Any Tail will Drop All Held Items from Every Tail
-  if (/Tail/.test(part || "") && !/Snake/.test(part) && regRule(st, "allTailsBound"))
+  if (/Tail/.test(part || "") && !/Snake/.test(part) && tailsBindAll(st, part))
     return computeFor(st)
       .parts.filter(p => /Tail/.test(p.n) && !/Snake/.test(p.n))
       .flatMap(p => heldOn(st, p.n).map(o => " · " + heldDropOne(st, o, part + " bound")))
@@ -1325,13 +1325,15 @@ function lactSpray(st, c) {
   if (!s) return "";
   const n = Math.max(1, (s.causes || []).length);
   const dry = (st.cur.mm | 0) <= 0;
+  // Milk Tap (Cybernetics): +10 MJ each, "Added before Multipliers"
+  const tap = 10 * cyMod(st, "Breast", "Milk Tap");
   let mj,
     mana = 0;
   if (!dry) {
     const b = fl(c.stats.MM / 25) * n;
-    mj = b * mx;
+    mj = (b + tap) * mx;
     if (!regFirst("lactManaFree", st)) mana = Math.min(st.cur.mm, fl(b * x));
-  } else mj = fl((c.stats.HP | 0) / 5) * n * mx; // Total Max HP = the HP stat (user ruling 2026-11-26)
+  } else mj = (fl((c.stats.HP | 0) / 5) * n + tap) * mx; // Total Max HP = the HP stat (user ruling 2026-11-26)
   if (auto("sensMana")) st.cur.mm -= mana;
   const kept = milkKeep(st, mj, TAB_ID(st));
   return (

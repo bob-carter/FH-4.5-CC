@@ -156,12 +156,19 @@ REG("Animal Ears", {
   ],
   // with Blind Savant a loud noise costs −100 instead of −10
   mods(st, o) {
-    const l = condLabel(o, "Loud noise");
+    const l = condLabel(o, "Loud noise"),
+      L = [];
     if (l && (o.c || {})[l] && hasName(st, "Blind Savant"))
-      return [
+      L.push(
         ["OFF", -90, "Animal Ears + Blind Savant (loud noise)"],
         ["REACT", -90, "Animal Ears + Blind Savant (loud noise)"]
-      ];
+      );
+    // Sound Damper (Cybernetics): the Penalty Halved
+    if (l && (o.c || {})[l] && cyMod(st, "Ears", "Sound Damper")) {
+      const v = L.length ? 50 : 5;
+      L.push(["OFF", v, "Sound Damper (Halved)"], ["REACT", v, "Sound Damper (Halved)"]);
+    }
+    return L.length ? L : undefined;
   },
   boostRules: { secondEvasion: 1 },
   trapImmune() {
@@ -181,7 +188,9 @@ REG("Animal Ears", {
     const mh = (st.chars || []).find(
         x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].n === "Multi-Headed" && x.mhBonus === "Animal Ears"
       ),
-      v = (hasName(st, "Blind Savant") ? -100 : -10) * (mh ? 1 + (mh.v | 0) : 1);
+      v =
+        ((hasName(st, "Blind Savant") ? -100 : -10) * (mh ? 1 + (mh.v | 0) : 1)) /
+        (cyMod(st, "Ears", "Sound Damper") ? 2 : 1); // Sound Damper (Cybernetics): Halved
     addEffect(st, {
       name: "Loud noise",
       src: "Animal Ears",
@@ -230,7 +239,7 @@ function attackOrderBonus(n, same, withAO, participate) {
 REG("Attack Order", {
   ability: {
     once: "turn",
-    ok: voiceBlock,
+    ok: voiceBlockNS,
     ui: () =>
       sel(
         "",
@@ -796,7 +805,7 @@ REG("Comakinetic Generation", {
 REG("Come Get Some", {
   ability: {
     once: "turn",
-    ok: voiceBlock,
+    ok: voiceBlockNS,
     ui: () => {
       const G = ENC.groups.filter(g => g !== groupOf(ST) || g.members.length > 1);
       return sel(
@@ -916,7 +925,12 @@ REG("Cybernetics", {
     parts: (st, c) => c.parts.map(p => p.n).filter(n => c.cyber.parts.has(n)),
     max: (st, c) => c.cyber.total
   },
-  always: { sync: integSync },
+  always: { sync: cySync, turnStart: cyTurnStart, battleStart: cyBattleReset, battleEnd: cyBattleReset },
+  // Mods with an effect of their own (reg/cymods.js)
+  ability: CY_ABILITY,
+  special: CY_BARREL,
+  apOnly: CY_AP,
+  immuneTest: (st, o, n) => !!cyImmune(st, n),
   actions: {
     // a select: an Item to Integrate (data-new: into the first part it fits), or an Integrated Item's part
     bpItem(el) {
@@ -1061,6 +1075,7 @@ REG("Cybernetics", {
           if (c) ["OFF", "EVA", "ESC", "STR", "RES"].forEach(r => X.add(r, 5 * c, e.n + " · Hard Headed"));
         }
       }
+      cyContrib(X);
       X.C.cyber = { parts: cyb, total };
     },
     chips(o, e) {
@@ -1192,6 +1207,7 @@ REG("Cybernetics", {
               )}</div>`
             : ""
         }</div>`;
+      h += cyModUI(o, i);
       h += integUI(ST);
       const lost = [...cyb]
         .map(p => Math.max(0, C.maxOf(p) - C.hpOf(p)))

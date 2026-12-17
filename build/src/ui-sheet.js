@@ -763,7 +763,7 @@ function s4CountersHTML() {
   let h = "";
   // ejaculation tracker
   if (ST.id.genitals === "Cock" || ST.id.genitals === "Both" || C.parts.some(p => /Tentacle/.test(p.n))) {
-    const maxDelay = regRule(ST, "noEjacDelay") ? 0 : regRule(ST, "longEjacDelay") ? 6 : 3;
+    const maxDelay = regRule(ST, "noEjacDelay") ? 0 : ejacDelayMax(ST);
     h += `<div class="card"><h4>Ejaculation Tracker</h4><div class="row"><div><label>Delays used (max ${maxDelay})</label>${num("ejac.delays", ST.ejac.delays, "s")}</div><div><label>Forced Direct chance bonus %</label>${num("ejac.bonus", ST.ejac.bonus, "s")}</div><div><label>Consecutive Willing rolls</label>${num("ejac.consec", ST.ejac.consec, "s")}</div><div><label>Refractory turns left</label>${num("ejac.refractory", ST.ejac.refractory, "s")}</div></div>
      <div class="flex" style="margin-top:8px"><button class="sm" data-a="ejaculate" data-k="Forced">Forced Ejaculation</button><button class="sm" data-a="ejaculate" data-k="Willing">Willing Ejaculation</button><button class="sm" data-a="delayEjac">Delay (0 AP)</button></div>
      <div class="small muted" style="margin-top:6px">Willing chance by consecutive rolls: 1–2 top 20% · 3–4 top 40% · 5–6 top 60% · 7–8 top 80% · 9 = 100%. Ejaculation: PP −800, Refractory 1 turn per Cock/Tentacle. Willing ejaculation Mana loss to opponent: Outside −25 · Oral −50 · Ass −100 · Pussy −200.</div></div>`;

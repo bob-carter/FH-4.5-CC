@@ -251,7 +251,7 @@ const bxTile = (k, inner, hint) =>
 function bxEjacBody() {
   const E2 = ST.ejac,
     noDelay = regRule(ST, "noEjacDelay") || !!wornRule(ST, "noEjacDelay"),
-    maxDelay = noDelay ? 0 : regRule(ST, "longEjacDelay") ? 6 : 3;
+    maxDelay = noDelay ? 0 : ejacDelayMax(ST);
   const c = E2.consec | 0,
     pct = c >= 9 ? 100 : c >= 7 ? 80 : c >= 5 ? 60 : c >= 3 ? 40 : c >= 1 ? 20 : 0;
   const steps = [20, 40, 60, 80, 100]

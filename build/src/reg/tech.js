@@ -240,6 +240,9 @@ const offKeys = st => {
     const n = x.flags && x.flags.offNames;
     if (n) E.filter(e => n.includes(e.n)).forEach(e => s.add(e.key));
   });
+  // a Frequency / Scent Dial set to off (reg/cymods.js)
+  const D = (st.cur || {}).dialOff;
+  if (D) E.filter(e => D.includes(e.n)).forEach(e => s.add(e.key));
   return s;
 };
 const paIntKeys = st => new Set(paLive(st).flatMap(paTraits));

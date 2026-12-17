@@ -548,7 +548,7 @@ function peLand(p) {
       ST.bound[r.part] = true;
       (ST.boundBy = ST.boundBy || {})[r.part] = { by: "", name: e.n + " (" + p.from + ")", pe: r.id };
       // Multi-Tailed: Restraint Pacification Equipment can be used to Bind Every Tail Together
-      if (/Tail/.test(r.part) && !/Snake/.test(r.part) && regRule(ST, "allTailsBound")) {
+      if (/Tail/.test(r.part) && !/Snake/.test(r.part) && tailsBindAll(ST, r.part)) {
         const T = C.parts.filter(x => /Tail/.test(x.n) && !/Snake/.test(x.n)).map(x => x.n);
         T.forEach(n => {
           ST.bound[n] = true;
