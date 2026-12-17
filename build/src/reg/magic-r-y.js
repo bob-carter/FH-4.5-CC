@@ -356,13 +356,12 @@ REG("Revive", {
       dh = regRule(ST, "divineHealer");
     let n = 0;
     tC.parts.forEach(p => {
-      if (tC.hpOf(p.n) <= 0 && !cyPart(t, p.n)) {
+      // Cybernetic parts too: Revive is the exception to "All Vitakinesis Traits" (user 2026-12-17)
+      if (tC.hpOf(p.n) <= 0) {
         t.hp[p.n] = dh ? Math.max(1, fl(tC.maxOf(p.n) / 2)) : 1;
         n++;
       }
     });
-    if (cyPart(t, "Main Body") && tC.hpOf("Main Body") <= 0)
-      return tabName(t) + ": Revive can't restore a Cybernetic Main Body";
     const pp = n && t.id.type === "Heroine" && (t.cur.pp | 0) > 500;
     if (pp) t.cur.pp = 500;
     const ps = t.status.filter(s => (STATUS[s.name] || {}).t === "Physical");

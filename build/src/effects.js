@@ -359,15 +359,11 @@ function fxTurnStart(st, notes) {
       st.cur.revived = 1; // Will Only Activate Once Per Battle (cleared at battle start / end: Auto-Revive's record)
       const full = regRule(tabOf(e.sus && e.sus.by) || st, "fullRevive");
       sC.parts.forEach(p => {
-        if (sC.hpOf(p.n) <= 0 && !cyPart(st, p.n)) st.hp[p.n] = full ? sC.maxOf(p.n) : 1;
+        if (sC.hpOf(p.n) <= 0) st.hp[p.n] = full ? sC.maxOf(p.n) : 1;
       });
       st.status = st.status.filter(s => !(STATUS[s.name] && STATUS[s.name].t === "Physical"));
       removeEffect(st, e.id);
-      notes.push(
-        cyPart(st, "Main Body")
-          ? "Auto-Revive: the Main Body is Cybernetic and isn't restored"
-          : "Auto-Revive: revived, Physical Status Effects removed"
-      );
+      notes.push("Auto-Revive: revived, Physical Status Effects removed"); // Cybernetic parts too, as Revive
     }
   }
 }

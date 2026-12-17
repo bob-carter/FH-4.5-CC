@@ -1,23 +1,7 @@
-Full check: current v0.7.258.0 against HEAD (5d5b7fd)
-Goldens: 2439 / 2441 match; 2 differ: Body:Cybernetics|H (entry action: log), Body:Cybernetics|E (entry action: log)
+Full check: current v0.7.259.0 against HEAD (2ab526c)
+Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 16 differences (487 entries)
-  ABIL : key order differs
-  ABIL Come Get Some: differs
-  ABIL Attack Order: differs
-  ABIL Ventriloquist: differs
-  ABIL Autosuggestion: differs
-  ABIL Cybernetics: added
-  SR : key order differs
-  SR Sticks & Stones: differs
-  SR High-Pitched Shriek: differs
-  SR White Projectile: differs
-  SR Serpentine Creature: differs
-  SR Cybernetics: added
-  RX Chastity Barrier: differs
-  AP_ONLY : key order differs
-  AP_ONLY Cybernetics: added
-  ADV Cybernetics: differs
-Rules: 2859 / 2859 pass
+Tables: identical (490 entries)
+Rules: 2860 / 2860 pass
 Files: 71 / 71 pass
-FAILED in 245 s
+PASSED in 244 s

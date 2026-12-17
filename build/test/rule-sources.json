@@ -44980,5 +44980,15 @@
    "b": "Body",
    "q": "If a Cybernetic Body Part has its HP reduced to Zero, all Mod Bonuses for that Body Part will be Disabled. Mod Bonuses for Multi Mods are Disabled upon All Related Body Parts being reduced to Zero HP."
   }
+ ],
+ "v259.revive": [
+  {
+   "b": "Magic",
+   "q": "Any Defeated Character brought back with Revive will be left with 1 HP for all Body Parts that had been reduced to Zero."
+  },
+  {
+   "b": "Magic",
+   "q": "A Miraculous Spell that can be placed on a Character and Triggered to Revive them on their Next Turn if they were to be Defeated."
+  }
  ]
 }

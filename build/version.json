@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.258.0",
+  "version": "0.7.259.0",
   "changelog": [
+    {
+      "v": "0.7.259.0",
+      "date": "2026-12-17",
+      "notes": [
+        "Revive and Auto-Revive now bring back a Character whose Main Body is Cybernetic, and give every Cybernetic Body Part at 0 HP its 1 HP back (ruling). Other Vitakinesis Traits still don't restore Cybernetic parts."
+      ]
+    },
     {
       "v": "0.7.258.0",
       "date": "2026-12-17",
