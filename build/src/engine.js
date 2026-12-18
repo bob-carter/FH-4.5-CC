@@ -698,6 +698,7 @@ function ownedEntries(st) {
     const e = BYKEY[o.key];
     if (wg && e && e.n === WEIGHT_OPP[wg.n]) continue; // set aside by the granted one
     if (secOff(st, e)) continue;
+    if (e && tcCharOff(st, e)) continue; // Tool Conversion's Forms (reg/toolconv.js)
     out.push([o, e, "char"]);
   }
   if (wg && !st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === wg.n)) {

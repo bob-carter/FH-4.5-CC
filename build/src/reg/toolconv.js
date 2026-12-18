@@ -42,6 +42,25 @@ function tcFx(c) {
       say.push("a Tool: All Offensive, Barrier and Escape Rolls Disabled");
     }
     if ((c.forms || []).length) say.push("Form: " + c.forms.join(" + "));
+    // Perverse Palladium: "Each one will Disable Any Height Characteristics they have" (tcCharOff)
+    if ((c.forms || []).includes("Perverse Palladium")) {
+      fx.flags.noHeight = 1;
+      say.push("Height Characteristics Disabled");
+    }
+    // a shrunk Sentient Sex Doll: Mini and Super Mini; Equipped as a Bad Dildo, a Behemoth Main Cock (forced: Pussy Disabled or Dual Set)
+    if ((c.forms || []).includes("Sentient Sex Doll") && c.ssd) {
+      fx.flags.ssdShrink = 1;
+      fx.grant = ["Mini", "Super Mini"];
+      say.push("a Sentient Sex Doll: Mini, Super Mini");
+      const d = c.ssd.dildo;
+      if (d) {
+        fx.flags.ssdCock = 1;
+        fx.grant.push("Behemoth");
+        if (d.forced && d.dual) fx.grant.push("Dual Set");
+        else if (d.forced) fx.flags.noPussy = 1;
+        say.push("a Bad Dildo: a Behemoth Cock" + (d.forced ? (d.dual ? " (Dual Set)" : " (Pussy Disabled)") : ""));
+      }
+    }
     return [fx, say];
   }
   if (c.m === "Parasitization") {
@@ -75,8 +94,10 @@ function tcSync(st) {
   const [fx, say] = tcFx(c),
     name = c.s >= 6 ? "Tool (" + c.m + ")" : c.m + ": Stage " + c.s,
     note = say.join(" · ") + (c.hold ? " · recovering: can't advance" : "");
-  if (old) Object.assign(old, fx, { name, note });
-  else addEffect(st, Object.assign({ name, src: "Tool Conversion", note }, fx));
+  if (old) {
+    Object.assign(old, fx, { name, note });
+    if (!fx.grant) delete old.grant; // the Characteristics a Form grants (Sentient Sex Doll)
+  } else addEffect(st, Object.assign({ name, src: "Tool Conversion", note }, fx));
 }
 // Robotification: "Characters with Dedicated Warrior or Mundane are Immune. Likewise, Characters with 0 or Negative MR are Immune."
 const tcImmune = (t, m) =>
@@ -391,11 +412,39 @@ function tcActs(st) {
     .forEach(o =>
       out.push([
         "ppOff:" + o.ppTab,
-        "Unequip " + tabName(tabOf(o.ppTab)) + " (" + PP_FORMS[o.ppForm] + ")",
+        "Unequip " + tabName(tabOf(o.ppTab)) + " (" + TC_ITEM_FORMS[o.ppForm] + ")",
         0,
         () => tcPPOff(st, tabOf(o.ppTab))
       ])
     );
+  // Sentient Sex Doll: a shrunk one Equipped as a Stretchable Onahole or a Bad Dildo (forced to have a Cock: Pussy Disabled or Dual Set)
+  TABS.filter(t => t !== st && tcSSDReady(t) && !tcPPWearer(t)).forEach(t => {
+    out.push([
+      "ppEq:onahole:" + TAB_ID(t),
+      "Equip " + tabName(t) + " as a Stretchable Onahole",
+      0,
+      () => tcPPEquip(st, t, "onahole")
+    ]);
+    if (tcHasCock(t))
+      out.push([
+        "ppEq:dildo:" + TAB_ID(t),
+        "Equip " + tabName(t) + " as a Bad Dildo",
+        0,
+        () => tcPPEquip(st, t, "dildo")
+      ]);
+    else
+      [
+        ["", "Pussy Characteristics Disabled"],
+        ["dual", "Dual Set"]
+      ].forEach(([k, l]) =>
+        out.push([
+          "ppEq:dildo" + k + ":" + TAB_ID(t),
+          "Equip " + tabName(t) + " as a Bad Dildo (a Behemoth Cock; " + l + ")",
+          0,
+          () => tcPPEquip(st, t, "dildo", !!k)
+        ])
+      );
+  });
   // a Willing Seedbed: "Can give Birth whenever they want when Impregnated"
   if (tcForm(st, "Seedbed") && tcForm(st, "Willing Tool") && st.preg && st.preg.stage && st.preg.stage !== "B")
     out.push(["seedBirth", "Give Birth (Willing Seedbed)", 0, () => tcSeedBorn(st)]);
@@ -823,6 +872,7 @@ const tcPPItem = (A, f) =>
   ((A && A.items) || []).find(
     o =>
       o.ppTab &&
+      PP_FORMS[o.ppForm] &&
       o.eq &&
       !o.dropped &&
       (!f || o.ppForm === f) &&
@@ -842,7 +892,21 @@ const tcPPWearer = t => TABS.find(A => A !== t && (A.items || []).some(o => o.pp
 const tcPPWeight = t =>
   hasName(t, "Feather Weight") ? "Feathery" : hasName(t, "Lead Weight") ? "Leaden" : "Cumbersome";
 const tcPPDie = t => (fxFlag(t, "ppNegOff") ? 0 : fl((computeFor(t).maxOf("Main Body") | 0) / 5));
-function tcPPEquip(A, t, f) {
+function tcPPEquip(A, t, f, dual) {
+  if (SSD_FORMS[f]) {
+    if (!tcSSDReady(t) || tcPPWearer(t)) return "";
+    giveItem(A, itemFor("other"), SSD_FORMS[f] + ": " + tabName(t), {
+      ppTab: TAB_ID(t),
+      ppForm: f,
+      mode: "Held",
+      wtype: "Sentient Sex Doll",
+      wSet: "Light"
+    });
+    if (f === "dildo") tcOf(t).ssd.dildo = { forced: !tcHasCock(t), dual: !!dual };
+    else delete tcOf(t).ssd.dildo;
+    tcSync(t);
+    return tabName(t) + " Equipped as a " + SSD_FORMS[f] + " (Weight 1)";
+  }
   if (!tcForm(t, "Perverse Palladium") || tcPPWearer(t)) return "";
   if (f === "armor" && tcPPItem(A, "armor"))
     return "Only One Living Armor can be Equipped to the Main Body at one time";
@@ -860,12 +924,21 @@ function tcPPOff(A, t) {
   const i = (A.items || []).findIndex(o => o.ppTab === TAB_ID(t));
   if (i < 0) return "";
   A.items.splice(i, 1);
+  if (tcOf(t) && tcOf(t).ssd && tcOf(t).ssd.dildo) {
+    delete tcOf(t).ssd.dildo;
+    tcSync(t);
+  }
   return tabName(t) + " Unequipped";
 }
 // an item whose Tool is gone or no longer a Perverse Palladium goes too
 function tcPPSync(st) {
   if (!(st.items || []).some(o => o.ppTab)) return;
-  st.items = st.items.filter(o => !o.ppTab || (tabOf(o.ppTab) && tcForm(tabOf(o.ppTab), "Perverse Palladium")));
+  st.items = st.items.filter(
+    o =>
+      !o.ppTab ||
+      (tabOf(o.ppTab) &&
+        (PP_FORMS[o.ppForm] ? tcForm(tabOf(o.ppTab), "Perverse Palladium") : tcSSDReady(tabOf(o.ppTab))))
+  );
 }
 // its Damage Negation (Fulgur bypasses it) and what reaches the Tool's Main Body
 function tcPPHit(t, p) {
@@ -1049,6 +1122,121 @@ RX["Victim Shield"] = {
   label: "Victim Shield (d100)",
   win: p => tcPPShield(ST, p)
 };
+// Sentient Sex Doll: "Initiated By Lewd or Violate Roll": the first Lewd or Violate Roll that lands on a Tool with the Form shrinks
+// it (cur.conv.ssd): "changing their Height to Mini and giving them the Super Mini Secondary. Any Height Secondary that Requires
+// Lanky, Statuesque, or Giant will be Disabled ... they will become an Unique Item" (an effect grant, tcFx / tcCharOff). Equipped
+// like a Perverse Palladium, as a Stretchable Onahole or a Bad Dildo (Weight: Light, Held)
+const SSD_FORMS = { onahole: "Stretchable Onahole", dildo: "Bad Dildo" };
+const TC_ITEM_FORMS = Object.assign({}, PP_FORMS, SSD_FORMS);
+const tcSSDReady = t => tcForm(t, "Sentient Sex Doll") && !!tcOf(t).ssd;
+const tcSSDItem = (A, f) =>
+  ((A && A.items) || []).find(
+    o =>
+      o.ppTab &&
+      SSD_FORMS[o.ppForm] &&
+      o.eq &&
+      !o.dropped &&
+      (!f || o.ppForm === f) &&
+      tabOf(o.ppTab) &&
+      tcSSDReady(tabOf(o.ppTab))
+  ) || null;
+// the doll as which item, on whoever has it Equipped
+const tcSSDAs = t => {
+  const A = tcPPWearer(t),
+    o = A && (A.items || []).find(x => x.ppTab === TAB_ID(t));
+  return o && SSD_FORMS[o.ppForm] ? o.ppForm : "";
+};
+const tcHasCock = t =>
+  (t.chars || []).some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === "Cock" && BYKEY[o.key].s === "Main");
+// the Characteristics the Forms Disable: Perverse Palladium "will Disable Any Height Characteristics they have"; a shrunk Sex Doll's
+// Main Height (Mini comes from the grant) and the Height Secondaries that Require Lanky, Statuesque or Giant; a Bad Dildo's Main Cock
+// ("its size changed to Behemoth") and, when it was forced to have one, its Pussy Characteristics (unless it took Dual Set)
+function tcCharOff(st, e) {
+  if (!st.temps || !st.temps.length) return false;
+  if (e.g === "Height") {
+    if (fxFlag(st, "noHeight")) return true;
+    if (fxFlag(st, "ssdShrink"))
+      return (e.s === "Main" && e.n !== "Mini") || /Lanky|Statuesque|Giant/.test(e.req || "");
+  }
+  if (e.g === "Cock" && e.s === "Main" && e.n !== "Behemoth" && fxFlag(st, "ssdCock")) return true;
+  if (e.g === "Pussy" && fxFlag(st, "noPussy")) return true;
+  return false;
+}
+function tcSSDShrink(t, A) {
+  const c = tcOf(t);
+  if (!c || c.s < 6 || !(c.forms || []).includes("Sentient Sex Doll") || c.ssd) return "";
+  c.ssd = {};
+  tcSync(t);
+  return tabName(t) + " shrinks into a Sentient Sex Doll (Mini, Super Mini): an Unique Item now";
+}
+// the doll used for this roll (roll.ssdUse: the item's id)
+const tcSSDUsed = st => {
+  const id = st.roll && st.roll.ssdUse,
+    o = id && (st.items || []).find(x => x.id === id && x.ppTab && SSD_FORMS[x.ppForm] && x.eq && !x.dropped);
+  return o && tabOf(o.ppTab) && tcSSDReady(tabOf(o.ppTab)) ? o : null;
+};
+// "A Bonus to Lewd is gained when using them ... PP ÷ 4 = Lewd Bonus (Rounded Down)"
+function tcSSDMods(st) {
+  const o = st.roll && st.roll.type === "LEW" && tcSSDUsed(st);
+  if (!o) return;
+  const b = fl((tabOf(o.ppTab).cur.pp | 0) / 4);
+  if (b) return [["LEW", b, "Sentient Sex Doll (" + tabName(tabOf(o.ppTab)) + "): PP ÷ 4"]];
+}
+const SSD_ZONES = [
+  ["O", "Mouth"],
+  ["P", "Pussy"],
+  ["A", "Ass"],
+  ["B", "Breasts"],
+  ["N", "Nipples"],
+  ["CK", "Cock"]
+];
+function tcSSDRollUI(st, rtype) {
+  if (rtype !== "LEW" && rtype !== "VIO") return "";
+  const L = (st.items || []).filter(o => o.ppTab && SSD_FORMS[o.ppForm] && o.eq && !o.dropped && tabOf(o.ppTab));
+  if (!L.length) return "";
+  const o = tcSSDUsed(st),
+    z =
+      o && !(rtype === "VIO" && o.ppForm === "dildo")
+        ? `<div><label>Its body part</label>${sel("roll.ssdZone", rtype === "VIO" ? SSD_ZONES.slice(0, 3) : SSD_ZONES, st.roll.ssdZone || "P")}</div>`
+        : "";
+  return (
+    `<div><label>Sex Doll</label>${sel(
+      "roll.ssdUse",
+      [["", "— not used —"]].concat(L.map(x => [x.id, SSD_FORMS[x.ppForm] + ": " + tabName(tabOf(x.ppTab))])),
+      st.roll.ssdUse || ""
+    )}</div>` + z
+  );
+}
+// used with a Lewd Roll, "the Sex Doll [makes] Sensitivity Rolls depending on what Body Part is being used to pleasure others with";
+// Violate with a Stretchable Onahole: the hole used; with a Bad Dildo: "Cock Sensitivity Rolls" (a prompt on the doll)
+function tcSSDSent(st, key) {
+  const o = (key === "LEW" || key === "VIO") && tcSSDUsed(st);
+  if (!o) return "";
+  const t = tabOf(o.ppTab),
+    z = key === "VIO" && o.ppForm === "dildo" ? "CK" : st.roll.ssdZone || "P",
+    zn = (/^[AEIOU]/.test(ZONENAME[z] || z) ? "an " : "a ") + (ZONENAME[z] || z);
+  (t.prompts = t.prompts || []).push({
+    id: uid(),
+    title: "Sentient Sex Doll",
+    text: tabName(st) + " used you for a " + RNAME[key] + " Roll: make " + zn + " Sensitivity Roll.",
+    btns: [
+      { label: (ZONENAME[z] || z) + " Sensitivity Roll", fn: "tcSSDSens", arg: z + "|" + TAB_ID(st), cls: "primary" }
+    ]
+  });
+  return tabName(t) + " (" + SSD_FORMS[o.ppForm] + ") makes " + zn + " Sensitivity Roll";
+}
+// "Struggle Rolls against Violate are Disabled" (a Willing Sex Doll: "no longer Disabled")
+const tcSSDChain = (st, L, p) =>
+  p && p.type === "VIO" && tcSSDReady(st) && !tcForm(st, "Willing Tool") ? noStrChain(L) : L;
+// a Stretchable Onahole: "Penetration of All Holes can reach Stage 6" (without the Top Twenty Percent)
+const tcSSDDeep = t => tcSSDReady(t) && tcSSDAs(t) === "onahole";
+// a Willing Sex Doll: "Sensitivity Damage inflicted on them during Penetration will also affect the Character who caused it"
+function tcSSDEcho(st, by, dmg) {
+  if (!(dmg > 0) || !tcSSDReady(st) || !tcForm(st, "Willing Tool")) return "";
+  const A = by && tabOf(by);
+  if (!A || A === st || !Object.values(st.pen || {}).some(v => (v | 0) > 0)) return "";
+  return "Sentient Sex Doll (Willing): " + hitTab(A, "Main Body", dmg);
+}
 // the AP the Stage Penalties add
 function tcAPCost(st, w, spell, ts) {
   if (fxFlag(st, "tcOffAP") && !spell && OFFR.includes(st.roll.type)) w *= 2;
@@ -1108,6 +1296,15 @@ REG("Tool Conversion", {
       }
       commit();
     },
+    tcSSDSens(a) {
+      const [z, by] = String(a).split("|");
+      const keep = ST.cur.sensFrom;
+      if (by) ST.cur.sensFrom = by;
+      const x = sensAs(ST, z || "P", 0, "Sentient Sex Doll");
+      ST.cur.sensFrom = keep;
+      log("Sentient Sex Doll", x);
+      commit();
+    },
     tcBBSens(d) {
       const R = ST.roll,
         keep = { sovr: R.sovr, sovrD: R.sovrD };
@@ -1124,7 +1321,11 @@ REG("Tool Conversion", {
       tcSync(st);
       tcPPSync(st);
     },
-    rollUI: tcPPRollUI,
+    rollUI: (st, rtype) => tcPPRollUI(st, rtype) + tcSSDRollUI(st, rtype),
+    mods: tcSSDMods,
+    chain: tcSSDChain,
+    offensiveRoll: (st, key) => tcSSDSent(st, key) || undefined,
+    struck: (st, A, p) => (p && (p.type === "LEW" || p.type === "VIO") ? tcSSDShrink(st, A) || undefined : undefined),
     block: tcPPBlock,
     turnStart: tcTurnStart,
     hurt: tcHurt,

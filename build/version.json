@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.263.0",
+  "version": "0.7.264.0",
   "changelog": [
+    {
+      "v": "0.7.264.0",
+      "date": "2026-12-18",
+      "notes": [
+        "Tool Conversion's Sentient Sex Doll now acts. The first Lewd or Violate Roll that lands on a Tool with that Form shrinks it: its Height becomes Mini with Super Mini, and Height Secondaries that need Lanky, Statuesque or Giant are Disabled.",
+        "Another Character can Equip the doll (a row under Abilities) as a Stretchable Onahole or a Bad Dildo (Weight 1, Held). On a Lewd or Violate Roll, a Sex Doll picker adds its PP ÷ 4 to Lewd Rolls and gives the doll a Sensitivity Roll for the Body Part used (a Bad Dildo's Violate: its Cock).",
+        "A Stretchable Onahole's holes reach Stage 6 without a Top 20% roll. As a Bad Dildo, its Main Cock is Behemoth; with no Cock it gets one, plus Pussy Characteristics Disabled or Dual Set. A Sex Doll can't Struggle against Violate.",
+        "A Willing Sex Doll can Struggle, and the Sensitivity Damage it takes while Penetrated also hits whoever forced the roll. A Perverse Palladium's Height Characteristics are now Disabled."
+      ]
+    },
     {
       "v": "0.7.263.0",
       "date": "2026-12-18",

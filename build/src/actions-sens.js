@@ -186,6 +186,8 @@ function sensRollRaw(extra, label) {
   {
     const wt = tcWarTrophy(ST, forcedBy, total); // War Trophy: a Spell up to the Tier this roll reached
     if (wt) applied.push(wt);
+    const ec = tcSSDEcho(ST, forcedBy, dmg); // a Willing Sentient Sex Doll
+    if (ec) applied.push(ec);
   }
   {
     const so = sensOrgasm(total);

@@ -2424,7 +2424,7 @@ const ENC_ACT = {
             /^Item:/.test(p.using || "") ? 5 : 9,
             /^(Left |Right )?Arm( \d+)?$/.test(p.using || "") && !regRule(tabOf(p.fromId) || ST, "fistDeep") ? 3 : 9 // Fist Deep: All Five
           ),
-          lim = lim0 > 5 && !p.top ? 5 : lim0,
+          lim = lim0 > 5 && !p.top && !tcSSDDeep(ST) ? 5 : lim0, // a Stretchable Onahole: Stage 6 for All Holes
           was = ST.pen[h] | 0,
           noStr = was > 0 && was < 5 && !p.oneStage && !(p.done || []).includes("STR");
         // Mouth Onahole, Lubricated (twoStage): a Successful Violate Roll advances Two Stages
