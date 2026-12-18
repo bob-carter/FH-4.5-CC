@@ -712,17 +712,17 @@ REG("Clit Play", {
   }
 });
 // Code Swap works on Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor (an item), Tool Conversion's
-// War Trophy, Perverse Palladium or Battery Bitch (the sheet has no Tool Forms yet: owning Tool Conversion stands for them), a
+// War Trophy, Perverse Palladium (Robotification) or Battery Bitch (tcTechForm, reg/toolconv.js), a
 // Cellphone, an Audio Recorder or a High Tech Item
 const CODE_SWAP_ON = [
   "Cybernetics",
   "Metallic Frame",
   "Refined Automatonic Pacification Equipment (R.A.P.E)",
-  "Transformative Mech Suit",
-  "Tool Conversion"
+  "Transformative Mech Suit"
 ];
 const codeSwapHas = st =>
   CODE_SWAP_ON.some(n => hasName(st, n)) ||
+  !!tcTechForm(st) ||
   (st.items || []).some(o => {
     const e = BYKEY[o.key];
     return e && (e.s === "High Tech" || ["Power Armor", "Cellphone", "Audio Recorder"].includes(e.n));
@@ -1983,7 +1983,8 @@ const gremTech = t => {
     char: !!techOf(t) || !!(c.cyber && c.cyber.parts.size),
     dev:
       hasName(t, "Refined Automatonic Pacification Equipment (R.A.P.E)") ||
-      paPieces(t).length > 0 || // (the Tool Forms, Perverse Palladium among them, aren't on the sheet: techOf)
+      paPieces(t).length > 0 ||
+      !!tcTechForm(t, "Perverse Palladium") ||
       (t.items || []).some(o => {
         const e = BYKEY[o.key];
         return !!e && (e.s === "High Tech" || e.n === "Cellphone" || e.n === "Audio Recorder");
@@ -4399,13 +4400,19 @@ function virusOn(t, i, sp, ap) {
       t.temps = t.temps.filter(e => !e.name.startsWith("Virus"));
       const tech = techOf(t);
       const vf =
-          tech === "Transformative Mech Suit"
-            ? { mechLock: 1 }
-            : tech === "Power Armor"
-              ? { batteryX: 4 }
-              : tech === "Metallic Frame"
-                ? { sensX2: 1 }
-                : {},
+          tech === "War Trophy"
+            ? { sensD10: 1 }
+            : tech === "Battery Bitch"
+              ? { mrDrain: 1 }
+              : tech === "Perverse Palladium"
+                ? { ppNegOff: 1 }
+                : tech === "Transformative Mech Suit"
+                  ? { mechLock: 1 }
+                  : tech === "Power Armor"
+                    ? { batteryX: 4 }
+                    : tech === "Metallic Frame"
+                      ? { sensX2: 1 }
+                      : {},
         vm = {};
       if (tech === "Cybernetics") {
         const n = mechCyb(t);

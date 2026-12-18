@@ -364,8 +364,8 @@ REG("Shinobi No Jutsu", {
       );
     }
     if (n === "Pulse Grenade") {
-      // Tool Conversion: Battery Bitch (the sheet has no Tool Forms: owning Tool Conversion stands for it) makes a Tool Character
-      const frame = SHIN_TECH.some(x => hasName(ST, x)) || hasName(ST, "Tool Conversion"),
+      // Tool Conversion: a War Trophy, Perverse Palladium (Robotification) or Battery Bitch is a Tech body too
+      const frame = SHIN_TECH.some(x => hasName(ST, x)) || !!tcTechForm(ST),
         pa = paPieces(ST).length > 0,
         cy = computeFor(ST).cyber && computeFor(ST).cyber.parts.size,
         its = (ST.items || []).filter(o => pulseTech(o) && !o.pulseOff);

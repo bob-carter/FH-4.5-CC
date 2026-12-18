@@ -282,7 +282,15 @@ function rollTypeOptions(kind) {
   ownedTraitSpells(ST)
     .filter(t => !spellForms(ST).includes(t.name))
     .forEach(t =>
-      o.push(["TSPELL:" + t.o.id, "Spell · " + t.name + " (" + (t.key ? RNAME[t.key] : "Neutral Action") + ")"])
+      o.push([
+        "TSPELL:" + t.o.id,
+        "Spell · " +
+          t.name +
+          " (" +
+          (t.key ? RNAME[t.key] : "Neutral Action") +
+          ")" +
+          (t.o.wtBy ? " · War Trophy: " + tabName(tabOf(t.o.wtBy)) : "")
+      ])
     );
   ownedSR().forEach(n => {
     const s = SR[n];

@@ -50,6 +50,7 @@ const mechCap = (o, st) => (MECH_BAT[o.batW | 0] || MECH_BAT[0])[2] + mechLvBat(
 // cost, Mana payment and shutdown reads and writes the one in use
 const mechGem = st => {
   const o = mechRec(st);
+  if (o && o.pwr === "bb") return tcBBGem(st); // a Battery Bitch's Mana (reg/toolconv.js)
   if (!o || o.pwr !== "gem" || typeof gemState !== "function") return null;
   const g = gemState(st);
   return g && g.o.on !== false && g.A.od > 0 ? g : null;
@@ -64,7 +65,12 @@ function mechBatSet(st, v) {
   if (g) g.A.mm = v;
   else mechRec(st).bat = v;
 }
-const mechPwrName = st => (mechGem(st) ? "the Special Gemstone" : "the Internal Battery");
+const mechPwrName = st =>
+  mechGem(st)
+    ? mechGem(st).bb
+      ? tabName(mechGem(st).bb) + "'s Mana (Battery Bitch)"
+      : "the Special Gemstone"
+    : "the Internal Battery";
 const mechCapNow = st => {
   const g = mechGem(st);
   return g ? g.S.mm | 0 : mechCap(mechRec(st), st);
@@ -87,6 +93,7 @@ const paMM = c => (paDead(c) ? 0 : c.gemMM == null ? paCap(c) : Math.max(0, c.ge
 // Gemstone Host as the power source (st.cur.paPwr "gem", switched for 1 AP): the armor's Mana is the Special Gemstone's. It is an
 // alternative to a Mana Battery: Power Armor with no battery piece runs on the Gemstone without picking it
 const paGem = st => {
+  if (st.cur && st.cur.paPwr === "bb") return tcBBGem(st); // a Battery Bitch's Mana (reg/toolconv.js)
   if (!st.cur || typeof gemState !== "function") return null;
   if (st.cur.paPwr !== "gem" && !(paPieces(st).length && !paBatAll(st).length)) return null;
   const g = gemState(st);
@@ -125,7 +132,8 @@ function paSet(st, v) {
 // Power keeps it running whatever its Mana, with or without a battery (user's ruling 2026-11-15), until the Artifact is lost. Deactivated, every benefit of the upgrade stops and each equipped piece gives −10 Attack / Evasion / Escape
 // something to run on: a battery piece equipped, or the Special Gemstone
 const paPowered = st => paBatAll(st).length > 0 || !!paGem(st);
-// Tech Savvy (the group rule): a Tech Savvy Trait is only properly used with one of these (Tool Conversion isn't on the sheet)
+// Tech Savvy (the group rule): a Tech Savvy Trait is only properly used with one of these (and Tool Conversion's War Trophy,
+// Perverse Palladium and Battery Bitch: tcTechForm)
 const TECH_SAVVY_TECH = [
   "Cybernetics",
   "Metallic Frame",
@@ -141,7 +149,9 @@ const TECH_SAVVY_TECH = [
 const TECH_SAVVY_MSG =
   "Needs a Tech to use: Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, Tool Conversion, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge";
 const techSavvyTech = st =>
-  TECH_SAVVY_TECH.filter(n => (n === "Power Armor" ? paPieces(st).length > 0 : hasName(st, n) || hasItem(st, n)));
+  TECH_SAVVY_TECH.filter(n =>
+    n === "Power Armor" ? paPieces(st).length > 0 : hasName(st, n) || hasItem(st, n)
+  ).concat(tcTechForm(st) ? ["Tool Conversion: " + tcTechForm(st)] : []);
 const paOn = st =>
   paPieces(st).length > 0 &&
   !fxFlag(st, "techOff") && // Power Off / BSOD
@@ -418,7 +428,7 @@ const mechNitroX = (st, p) =>
 const techBody = st =>
   ["Metallic Frame", "Refined Automatonic Pacification Equipment (R.A.P.E)", "Transformative Mech Suit"].some(n =>
     hasName(st, n)
-  ) || ownsAny(st, ["Tool Conversion: Robotification"]);
+  ) || tcRobot(st);
 // Transformative Mech Suit: Integrating an Armor Piece is the player's choice (the Integrated tick on its row, c.integ; user ruling
 // 2026-11-17). An Integrated piece belongs to Full Mech (mechOnly, c.integMo marks that the tick set it): its protection, Damage
 // Negation and Weight count only there; ticked in Compact Mode it goes straight to Full Mech's pieces. Armor that isn't Integrated
@@ -500,13 +510,14 @@ function bfMech() {
     cap = mechCap(o, ST),
     bat = o.bat | 0,
     g = typeof gemState === "function" && gemState(ST),
-    gem = mechGem(ST);
+    gem = mechGem(ST),
+    bb = tcBBFor(ST);
   const md = (m, lab) =>
     `<button class="${t === m ? "on" : ""}" data-a="mechGo" data-id="${m}" aria-pressed="${t === m}">${esc(lab)}</button>`;
   const pct = cap ? Math.max(0, Math.min(100, (bat / cap) * 100)) : 0;
   const lv = mechLvBat(ST);
   return `<div class="bfblk"><div class="bfh"><span class="bplbl">Mech Mode</span><span class="bptag ${t ? "on" : ""}">${t ? "Full Mech Mode" : "Compact Mode"}</span></div>
-   <div class="bfrow"><span class="bseg" role="group" aria-label="Mech Mode">${md(0, "Compact")}${md(1, "Full Mech")}</span>${g ? `<span class="bseg" role="group" aria-label="Power from"><button class="${gem ? "" : "on"}" data-a="mechPwr" data-id="">Battery</button><button class="${gem ? "on" : ""}" data-a="mechPwr" data-id="gem" ${g.A.od > 0 ? "" : "disabled"}>Gemstone (${Math.max(0, g.A.mm | 0)})</button></span>` : ""}</div>
+   <div class="bfrow"><span class="bseg" role="group" aria-label="Mech Mode">${md(0, "Compact")}${md(1, "Full Mech")}</span>${g || bb ? `<span class="bseg" role="group" aria-label="Power from"><button class="${gem ? "" : "on"}" data-a="mechPwr" data-id="">Battery</button>${g ? `<button class="${gem && !gem.bb ? "on" : ""}" data-a="mechPwr" data-id="gem" ${g.A.od > 0 ? "" : "disabled"}>Gemstone (${Math.max(0, g.A.mm | 0)})</button>` : ""}${bb ? `<button class="${gem && gem.bb ? "on" : ""}" data-a="mechPwr" data-id="bb">Battery Bitch (${bb.cur.mm | 0})</button>` : ""}</span>` : ""}</div>
    <div class="bfbat"><span class="bprtk">Internal Battery</span><span class="bxbar"><i style="width:${pct}%"></i></span><b class="num">${bat}</b><span class="muted small">/ ${cap}${lv ? ` <span class="tiny">(+${lv} Level Up)</span>` : ""}</span></div>
    <div class="bfsw"><label class="bbswl" title="Draw: all Mana use comes from the battery (Spells, and the Magical Girl State's upkeep in Full Mech). Off: Full Mech still pays Mana costs from the battery; the upkeep comes from her own Mana."><span class="bpsw"><input type="checkbox" data-a="gemDraw" data-ev="change" data-id="mech" ${ST.cur.draw === "mech" ? "checked" : ""} ${mechBat(ST) > 0 ? "" : "disabled"}><span></span></span>Draw from the battery</label></div>
    <div class="bxtiles"><label class="bxtile"><span class="bprtk">Power Source</span>${sel(`chars.${i}.src`, [["", "—"]].concat(Object.keys(TECH_SRC).map(k => [k, k + ": " + TECH_SRC[k].join(" & ") + " ½"])), o.src || "")}</label><label class="bxtile"><span class="bprtk">C.O.C.B.L.O.C</span><select data-a="cocSet" data-ev="change">${COC_MODES.map(([v, l]) => `<option value="${v}" ${(ST.coc || "") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label></div>
@@ -520,13 +531,14 @@ function renderMech() {
     cap = mechCap(o, ST),
     drawn = ST.cur.draw === "mech",
     g = typeof gemState === "function" && gemState(ST),
-    gem = mechGem(ST);
+    gem = mechGem(ST),
+    bb = tcBBFor(ST);
   const btn = (m, lab) =>
     `<button class="${t === m ? "primary" : ""}" data-a="mechGo" data-id="${m}">${esc(lab)}</button>`;
   return `<div class="card formbar"><h4>Mech Mode <span class="r small muted">Active: <b>${t ? "Full Mech Mode" : "Compact Mode"}</b></span></h4>
    <div class="flex">${btn(0, "Compact")}${btn(1, "Full Mech")}</div>
    <div class="row" style="margin-top:8px"><div class="shrink"><label>Internal Battery</label><div><b>${o.bat | 0}</b> / ${cap}${mechLvBat(ST) ? ` <span class="tiny muted">(+${mechLvBat(ST)} Level Up)</span>` : ""}</div></div>
-    ${g ? `<div class="shrink"><label>Power from</label><div class="flex"><button class="sm ${gem ? "" : "primary"}" data-a="mechPwr" data-id="">Battery</button><button class="sm ${gem ? "primary" : ""}" data-a="mechPwr" data-id="gem" ${g.A.od > 0 ? "" : "disabled"}>Special Gemstone (${Math.max(0, g.A.mm | 0)})</button></div></div>` : ""}
+    ${g || bb ? `<div class="shrink"><label>Power from</label><div class="flex"><button class="sm ${gem ? "" : "primary"}" data-a="mechPwr" data-id="">Battery</button>${g ? `<button class="sm ${gem && !gem.bb ? "primary" : ""}" data-a="mechPwr" data-id="gem" ${g.A.od > 0 ? "" : "disabled"}>Special Gemstone (${Math.max(0, g.A.mm | 0)})</button>` : ""}${bb ? `<button class="sm ${gem && gem.bb ? "primary" : ""}" data-a="mechPwr" data-id="bb">Battery Bitch (${bb.cur.mm | 0})</button>` : ""}</div></div>` : ""}
     <div class="shrink"><label>&nbsp;</label><label class="inline" title="Draw: all Mana use comes from the battery (Spells, and the Magical Girl State's upkeep in Full Mech). Off: Full Mech still pays Mana costs from the battery; the upkeep comes from her own Mana."><input type="checkbox" data-a="gemDraw" data-ev="change" data-id="mech" ${drawn ? "checked" : ""} ${mechBat(ST) > 0 ? "" : "disabled"}>Draw from the battery</label></div>
     <div><label>Power Source</label>${sel(`chars.${i}.src`, [["", "—"]].concat(Object.keys(TECH_SRC).map(k => [k, k + ": " + TECH_SRC[k].join(" & ") + " ½"])), o.src || "")}</div>
     <div><label>C.O.C.B.L.O.C</label><select data-a="cocSet" data-ev="change">${COC_MODES.map(([v, l]) => `<option value="${v}" ${(ST.coc || "") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div></div>

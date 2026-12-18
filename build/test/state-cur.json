@@ -1643,6 +1643,11 @@
    "lifetime": "saved",
    "note": "Degaussing: Turns in a row with a Charge",
    "cleared": []
+  },
+  "seedCopy": {
+   "lifetime": "saved",
+   "note": "Seedbed: this tab is the twisted Copy born of a Seedbed; the tab it copies (reg/toolconv.js)",
+   "cleared": []
   }
  }
 }

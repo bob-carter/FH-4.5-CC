@@ -914,6 +914,10 @@ REG("Transformative Mech Suit", {
       if (!o) return;
       const to = el.dataset.id || "";
       if ((o.pwr || "") === to) return;
+      if (to === "bb" && !tcBBFor(ST)) {
+        note("No Battery Bitch to power it (Stage 5 Penetration, or a Willing one's own Mana).");
+        return;
+      }
       if (to === "gem" && !(gemState(ST) && gemState(ST).A.od > 0)) {
         note("The Special Gemstone is destroyed.");
         return;
@@ -927,8 +931,11 @@ REG("Transformative Mech Suit", {
       o.pwr = to;
       log(
         "Mech power",
-        (to ? "the Special Gemstone (" + mechBat(ST) + " Mana)" : "the Internal Battery (" + mechBat(ST) + ")") +
-          (pay ? " · −1 AP" : "")
+        (to === "bb"
+          ? "the Battery Bitch (" + mechBat(ST) + " Mana)"
+          : to
+            ? "the Special Gemstone (" + mechBat(ST) + " Mana)"
+            : "the Internal Battery (" + mechBat(ST) + ")") + (pay ? " · −1 AP" : "")
       );
       commit();
     },
@@ -1033,6 +1040,10 @@ REG("Transformative Mech Suit", {
       const to = el.dataset.id || "";
       if ((ST.cur.paPwr || "") === to) return;
       const g = gemState(ST);
+      if (to === "bb" && !tcBBFor(ST)) {
+        note("No Battery Bitch to power it (Stage 5 Penetration, or a Willing one's own Mana).");
+        return;
+      }
       if (to === "gem" && !(g && g.A.od > 0)) {
         note("The Special Gemstone is destroyed.");
         return;
@@ -1047,7 +1058,11 @@ REG("Transformative Mech Suit", {
       else delete ST.cur.paPwr;
       log(
         "Power Armor power",
-        (to ? "the Special Gemstone" : "the batteries") + " (" + paPowMM(ST) + " Mana)" + (pay ? " · −1 AP" : "")
+        (to === "bb" ? "the Battery Bitch" : to ? "the Special Gemstone" : "the batteries") +
+          " (" +
+          paPowMM(ST) +
+          " Mana)" +
+          (pay ? " · −1 AP" : "")
       );
       commit();
     }
@@ -1146,7 +1161,8 @@ REG("Transformative Mech Suit", {
         );
       } else if (st.cur.paOff) delete st.cur.paOff;
       if (paItems(st).length) paItemSync(st);
-      if (st.cur.paPwr && !(typeof gemState === "function" && gemState(st))) delete st.cur.paPwr;
+      if (st.cur.paPwr && (st.cur.paPwr === "bb" ? !tcBBFor(st) : !(typeof gemState === "function" && gemState(st))))
+        delete st.cur.paPwr;
       const on = cocMode(st) === "auto",
         e = fxNamed(st, "C.O.C.B.L.O.C (Automatic)");
       if (on && !e)

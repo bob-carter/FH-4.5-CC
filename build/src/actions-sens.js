@@ -148,16 +148,19 @@ function sensRollRaw(extra, label) {
   delete ST.cur.ppX;
   manaLoss *= ST.cur.manaX ?? 1;
   delete ST.cur.manaX;
+  const hsDmg = dmg,
+    hsMana = manaLoss; // a Healslut's reward (before Lewd Healing turns them into healing)
   const lewdHeal = !!ST.cur.lewdHeal;
   let healTxt = "";
   if (ST.cur.lewdHeal) {
     delete ST.cur.lewdHeal;
     const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head",
-      hx = fl(10 * dmg * blessedF(ST, "Loved Existence")),
-      mx = fl(10 * manaLoss * blessedF(ST, "Overflowing Fountain"));
+      lx = tcForm(ST, "Healslut") ? 20 : 10, // "x 10 (Increased To 20 With Healslut)"
+      hx = fl(lx * dmg * blessedF(ST, "Loved Existence")),
+      mx = fl(lx * manaLoss * blessedF(ST, "Overflowing Fountain"));
     ST.hp[mp] = Math.min(C.maxOf(mp), C.hpOf(mp) + hx);
     ST.cur.mm = Math.min(C.stats.MM, ST.cur.mm + mx);
-    healTxt = "Lewd Healing: +" + hx + " HP, +" + mx + " Mana instead of damage (×10)";
+    healTxt = "Lewd Healing: +" + hx + " HP, +" + mx + " Mana instead of damage (×" + lx + ")";
     {
       const i = ST.status.findIndex(x => (STATUS[x.name] || {}).t === "Physical");
       if (i >= 0) healTxt += ", " + ST.status.splice(i, 1)[0].name + " removed";
@@ -176,6 +179,14 @@ function sensRollRaw(extra, label) {
   const applied = [];
   if (numbTxt) applied.push(numbTxt);
   if (healTxt) applied.push(healTxt);
+  if (!ignore) {
+    const hs = tcHealslut(ST, forcedBy, hsDmg, hsMana); // Healslut (reg/toolconv.js)
+    if (hs) applied.push(hs);
+  }
+  {
+    const wt = tcWarTrophy(ST, forcedBy, total); // War Trophy: a Spell up to the Tier this roll reached
+    if (wt) applied.push(wt);
+  }
   {
     const so = sensOrgasm(total);
     if (so) applied.push(so);
@@ -982,7 +993,12 @@ function endTurn() {
     burn = ST.status.some(x => x.name === "Mana Burn");
   if (!auto("turnMR")) {
   } else if (fxFlag(ST, "noMR")) notes.push("No Mana Recovery (" + fxFlag(ST, "noMR").name + ")");
-  else if (!stunted) {
+  else if (fxFlag(ST, "mrDrain") && s.MR > 0) {
+    // Virtual Illness on a Battery Bitch: "Their Positive MR is reversed, causing them to instead take a Mana Loss Once per Turn"
+    const b = ST.cur.mm;
+    ST.cur.mm = Math.max(0, b - s.MR);
+    notes.push("Virus (Battery Bitch): Mana −" + (b - ST.cur.mm) + " instead of its Recovery");
+  } else if (!stunted) {
     const before = ST.cur.mm;
     // Profane: Cracked Basin doubles Mana Burn's loss; Sanctified: Overflowing Fountain doubles the Mana recovered
     if (burn) ST.cur.mm = Math.max(0, ST.cur.mm - fl(Math.max(0, s.MR) * blessedF(ST, "Cracked Basin")));
@@ -1107,6 +1123,12 @@ const impregBarOK = t => (computeFor(t).dice.BAR | 0) > 0 && (t.pen.Pussy | 0) <
 // Semen inside her Pussy from A (cumHook): count the creampie, then the roll (her prompt) or the reason there is none
 function impregCheck(t, A) {
   t.cur.creampies = (t.cur.creampies | 0) + 1;
+  // Seedbed: "Any Character who Ejaculates inside her Pussy will immediately Impregnate her, placing her at Impregnation Stage 5"
+  if (tcForm(t, "Seedbed")) {
+    const w = impregWhy(t, A);
+    if (w && !(w === "already Pregnant" && t.preg.stage !== "B")) return tabName(t) + ": no Impregnation (" + w + ")";
+    return tcSeedbed(t, A);
+  }
   const why = impregWhy(t, A);
   if (why) return tabName(t) + ": no Impregnation (" + why + ")";
   const need = impregNeed(t, A);

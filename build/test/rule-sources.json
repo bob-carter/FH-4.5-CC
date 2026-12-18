@@ -45146,5 +45146,171 @@
    "b": "Curses",
    "q": "Tool Conversion | Can choose Any Tool Form regardless of the Method."
   }
+ ],
+ "v262.healslut": [
+  {
+   "b": "Soul",
+   "q": "Anybody who forces them to make a Sensitivity Roll will be rewarded with HP and Mana. The Amount depends on the Sexual Damage and Mana Loss from their Sensitivity Roll.\n\nSexual Damage & Mana Loss x 10 = HP & Mana Restored"
+  }
+ ],
+ "v262.healslutLewd": [
+  {
+   "b": "Soul",
+   "q": "HP and Mana Gained is Doubled if the Healslut has Lewd Healing."
+  },
+  {
+   "b": "Magic",
+   "q": "Sexual Damage & Mana Loss x 10 (Increased To 20 With Healslut) = HP & Mana Restored"
+  }
+ ],
+ "v262.healslutWilling": [
+  {
+   "b": "Soul",
+   "q": "Healslut | All Near Allies receive Healing regardless if they have touched them."
+  }
+ ],
+ "v262.warTrophy": [
+  {
+   "b": "Soul",
+   "q": "By touching them in the right places, Characters can force a War Trophy to Cast Spells against their will. The Spell Tier for what can be Cast is Determined by their Sensitivity Roll Result.\n\n| Spell Tier\n\nSEN Result | 1~20 | Minor\n\nSEN Result | 21~40 | Moderate\n\nSEN Result | 41~60 | Major\n\nSEN Result | 61~80 | Monumental\n\nSEN Result | 81~100 | Magnificent"
+  },
+  {
+   "b": "Soul",
+   "q": "Obtainable with Objectification / Robotification"
+  }
+ ],
+ "v262.warTrophyRoll": [
+  {
+   "b": "Soul",
+   "q": "By touching them in the right places, Characters can force a War Trophy to Cast Spells against their will."
+  },
+  {
+   "b": "Soul",
+   "q": "War Trophy | Spells triggered by Sensitivity Rolls can be chosen and Rolled by them."
+  }
+ ],
+ "v262.seedbed": [
+  {
+   "b": "Soul",
+   "q": "Her Womb has been remodeled, making it easy to Impregnate her. Any Character who Ejaculates inside her Pussy will immediately Impregnate her, placing her at Impregnation Stage 5 and forcing her to give Birth.\n\nOn her Next Turn, she will attempt to give Birth. The Opponent, if she chooses, can make a Struggle Roll to delay the Birth. Challenging Rolls require a Roll Strength of 50 or Greater. This can be done Once per Turn."
+  }
+ ],
+ "v262.seedHold": [
+  {
+   "b": "Soul",
+   "q": "On her Next Turn, she will attempt to give Birth. The Opponent, if she chooses, can make a Struggle Roll to delay the Birth. Challenging Rolls require a Roll Strength of 50 or Greater. This can be done Once per Turn.\n\nAfter succeeding the initial Struggle Roll, all following Rolls on each Turn will add a - 10 Modifier until the Opponent can no longer hold back. This Penalty is Cumulative. All Penalties will be removed upon giving birth, but they will suffer both Birthing Effects and Ahegao. The baby will be a twisted abomination of either the Opponent or the Character that implanted her."
+  }
+ ],
+ "v262.seedBirth": [
+  {
+   "b": "Soul",
+   "q": "All Penalties will be removed upon giving birth, but they will suffer both Birthing Effects and Ahegao. The baby will be a twisted abomination of either the Opponent or the Character that implanted her."
+  },
+  {
+   "b": "Soul",
+   "q": "This Copy can be played by either the Players or the GM. Its stats will be nearly identical to a Lowly Enemy with a few differences:"
+  },
+  {
+   "b": "Soul",
+   "q": "- 1 HP for All Body Parts."
+  },
+  {
+   "b": "Soul",
+   "q": "- No Traits."
+  }
+ ],
+ "v262.seedWilling": [
+  {
+   "b": "Soul",
+   "q": "Seedbed | Can give Birth whenever they want when Impregnated and will not suffer Any Birthing Effects or Ahegao."
+  }
+ ],
+ "v262.bb": [
+  {
+   "b": "Soul",
+   "q": "This Form transforms them into an amazing Power Source for Any Character with the following:\n\n- Metallic Frame\n- Cybernetics\n- Power Armor\n- Transformative Mech Suit\n- Refined Automatonic Pacification Equipment (R.A.P.E)\n\nCharacters can feed off their Mana to power their tech instead of using their Mana or Limited Mana Battery by reaching Stage 5 Penetration. Additionally, every Offensive Roll or Spell that requires the spending of Mana will force the Battery Bitch to make a Non-Erotic Sensitivity Roll. The Size is Determined by the Spell Tier."
+  }
+ ],
+ "v262.bbSens": [
+  {
+   "b": "Soul",
+   "q": "Additionally, every Offensive Roll or Spell that requires the spending of Mana will force the Battery Bitch to make a Non-Erotic Sensitivity Roll. The Size is Determined by the Spell Tier."
+  },
+  {
+   "b": "Soul",
+   "q": "| Sensitivity Roll Dice Size\n\nNon-Spell Mana Cost | 10\n\nMinor | 25\n\nModerate | 50\n\nMajor | 75\n\nMonumental | 100"
+  }
+ ],
+ "v262.bbHold": [
+  {
+   "b": "Soul",
+   "q": "Reaching Stage 5 Penetration will allow the Character to freely Change Positions with the Opponent attached to their body and will not release them from Penetration until Defeated."
+  }
+ ],
+ "v262.bbMech": [
+  {
+   "b": "Soul",
+   "q": "A Character with Gemstone Host or Battery Bitch can be used to power Full Mech Mode. If the Character has access to either and has chosen a Mana Battery, they can switch between the two power sources at any time for 1 AP. The Mana from a Gemstone Host will be drawn from the Special Gemstone itself."
+  },
+  {
+   "b": "Items",
+   "q": "A Character with Gemstone Host or Battery Bitch can be used as an alternative to a Mana Battery."
+  }
+ ],
+ "v262.bbWilling": [
+  {
+   "b": "Soul",
+   "q": "Battery Bitch | They can use their own Mana as a Power Source if they have Power Armor or Transformative Mech Suit."
+  }
+ ],
+ "v262.willing": [
+  {
+   "b": "Soul",
+   "q": "A Special Form only obtainable by Heroines who have been converted by Heroine Fallen, turned into a Tool by a Character with Possessive, or Any Character with Support Slut. They retain their autonomy, allowing them to make Rolls while also being capable of having fellow Allies use them as a Tool."
+  },
+  {
+   "b": "Soul",
+   "q": "Obtainable with Parasitization / Objectification / Robotification"
+  },
+  {
+   "b": "Soul",
+   "q": "Because of their autonomy, there are differences in how Certain Forms behave."
+  }
+ ],
+ "v262.virus": [
+  {
+   "b": "Physical",
+   "q": "War Trophy Makes their body feel really numb. Sensitivity Rolls are locked to a 10 Sided Dice regardless of their PP."
+  },
+  {
+   "b": "Physical",
+   "q": "Battery Bitch Battery drain. Their Positive MR is reversed, causing them to instead take a Mana Loss Once per Turn."
+  },
+  {
+   "b": "Physical",
+   "q": "War Trophy | Main Body."
+  },
+  {
+   "b": "Physical",
+   "q": "Perverse Palladium | All Body Parts."
+  },
+  {
+   "b": "Physical",
+   "q": "Battery Bitch | Main Body."
+  }
+ ],
+ "v262.tech": [
+  {
+   "b": "Physical",
+   "q": "All Traits within this Category Require Studious, Intellectualist, or Belletristic. Must have at least one of the following to properly use Any Tech Savvy Trait.\n\n- Cybernetics\n- Metallic Frame\n- R.A.P.E\n- Transformative Mech Suit\n- Power Armor\n- Tool Conversion: War Trophy (Robotification Only)\n- Tool Conversion: Perverse Palladium (Robotification Only)\n- Tool Conversion: Battery Bitch"
+  },
+  {
+   "b": "Physical",
+   "q": "Devices\n\nCan Target the Following:\n\n- R.A.P.E\n- Tool Conversion: Perverse Palladium (Robotification Only)"
+  },
+  {
+   "b": "Items",
+   "q": "Tool Conversion: (Robotification Only) | Inflict 5 True Damage to All Body Parts."
+  }
  ]
 }

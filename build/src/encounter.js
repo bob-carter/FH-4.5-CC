@@ -1766,7 +1766,7 @@ function sensLand(p) {
       msg += "Milker Tentacle: Lactating, d25 = " + r + " Mana lost · ";
     } else if (lac) msg += "Milker Tentacle: Lactation Mana loss ×3 · ";
   }
-  if (auto("corrTrack")) ST.cur.sensFrom = p.fromId;
+  ST.cur.sensFrom = p.fromId; // who forced it (Corruption tracking, Healslut, War Trophy)
   if (p.anima) ST.cur.sensAnima = 1;
   doSensRoll(ex, "from " + p.from);
   const s1 = R.lastS ? R.lastS.total : "";

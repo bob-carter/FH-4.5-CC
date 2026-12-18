@@ -837,7 +837,7 @@ const VIRUS = {
 // a Mech or a Metallic Frame needs Cybernetics, so Cybernetics is the Tech only when nothing more specific is there
 const techOf = t =>
   Object.keys(VIRUS)
-    .filter(n => hasName(t, n))
+    .filter(n => hasName(t, n) || !!tcTechForm(t, n))
     .sort((a, b) => (a === "Cybernetics") - (b === "Cybernetics"))[0] ||
   (t.items.some(o => /Power Armor/.test(itemName(o))) || paPieces(t).length ? "Power Armor" : "");
 // where Multipartite's 5 True Damage lands, by the Tech it infected
@@ -846,13 +846,15 @@ function virusParts(st, c) {
     has = n => c.parts.some(p => p.n === n),
     cy = c.parts.filter(p => c.cyber.parts.has(p.n)).map(p => p.n);
   const L =
-    t === "Metallic Frame"
-      ? ["Main Body", "Head"]
-      : t === "Transformative Mech Suit"
-        ? ["Head"]
-        : t === "Cybernetics" && cy.length
-          ? cy
-          : ["Main Body"];
+    t === "Perverse Palladium"
+      ? c.parts.map(p => p.n)
+      : t === "Metallic Frame"
+        ? ["Main Body", "Head"]
+        : t === "Transformative Mech Suit"
+          ? ["Head"]
+          : t === "Cybernetics" && cy.length
+            ? cy
+            : ["Main Body"];
   return L.filter(has);
 }
 
@@ -1626,6 +1628,11 @@ const hairStore = st => !!regRule(st, "hairStore") && (computeFor(st).stats.HAIR
 function drawSrc(st) {
   const d = st.cur && st.cur.draw;
   if (!d) return null;
+  if (d === "bb") {
+    // Battery Bitch: the one they Penetrate at Stage 5 (reg/toolconv.js)
+    const b = tcBBOf(st);
+    return b ? { kind: "bb", st, b } : null;
+  }
   if (d === "hair") return hairStore(st) ? { kind: "hair", st } : null;
   if (d === "host") {
     const g = gemState(st);
@@ -1641,59 +1648,66 @@ function drawSrc(st) {
   return o && itemActive(o) && gemCap(st, o) > 0 ? { kind: "item", o, st } : null;
 }
 const srcMM = s =>
-  s.kind === "hair"
-    ? Math.max(0, s.st.cur.hair | 0)
-    : s.kind === "bond"
-      ? tpProvMM(s.st)
-      : s.kind === "mech"
-        ? mechBat(s.st)
-        : s.kind === "pa"
-          ? paPowMM(s.st)
-          : Math.max(0, (s.kind === "host" ? s.g.A.mm : s.o.gemMM) | 0);
+  s.kind === "bb"
+    ? Math.max(0, s.b.cur.mm | 0)
+    : s.kind === "hair"
+      ? Math.max(0, s.st.cur.hair | 0)
+      : s.kind === "bond"
+        ? tpProvMM(s.st)
+        : s.kind === "mech"
+          ? mechBat(s.st)
+          : s.kind === "pa"
+            ? paPowMM(s.st)
+            : Math.max(0, (s.kind === "host" ? s.g.A.mm : s.o.gemMM) | 0);
 // a Draw source's limit, and setting its Mana
 const srcCap = s =>
-  s.kind === "hair"
-    ? computeFor(s.st).stats.HAIRMM | 0
-    : s.kind === "mech"
-      ? mechCapNow(s.st)
-      : s.kind === "pa"
-        ? paPowCap(s.st)
-        : s.kind === "host"
-          ? s.g.S.mm | 0
-          : gemCap(s.st, s.o);
+  s.kind === "bb"
+    ? computeFor(s.b).stats.MM | 0
+    : s.kind === "hair"
+      ? computeFor(s.st).stats.HAIRMM | 0
+      : s.kind === "mech"
+        ? mechCapNow(s.st)
+        : s.kind === "pa"
+          ? paPowCap(s.st)
+          : s.kind === "host"
+            ? s.g.S.mm | 0
+            : gemCap(s.st, s.o);
 function srcSet(s, v) {
   v = Math.max(0, v | 0);
-  if (s.kind === "hair") s.st.cur.hair = v;
+  if (s.kind === "bb") s.b.cur.mm = v;
+  else if (s.kind === "hair") s.st.cur.hair = v;
   else if (s.kind === "mech") mechBatSet(s.st, v);
   else if (s.kind === "pa") paSet(s.st, v);
   else if (s.kind === "host") s.g.A.mm = v;
   else s.o.gemMM = v;
 }
 const srcLabel = s =>
-  s.kind === "hair"
-    ? "their Hair"
-    : s.kind === "mech"
-      ? mechPwrName(s.st)
-      : s.kind === "pa"
-        ? paGem(s.st)
-          ? "the Special Gemstone (Power Armor)"
-          : "the Power Armor batteries"
-        : s.kind === "host"
-          ? "the Special Gemstone"
-          : itemName(s.o);
+  s.kind === "bb"
+    ? tabName(s.b) + "'s Mana (Battery Bitch)"
+    : s.kind === "hair"
+      ? "their Hair"
+      : s.kind === "mech"
+        ? mechPwrName(s.st)
+        : s.kind === "pa"
+          ? paGem(s.st)
+            ? "the Special Gemstone (Power Armor)"
+            : "the Power Armor batteries"
+          : s.kind === "host"
+            ? "the Special Gemstone"
+            : itemName(s.o);
 // Mana restored to st (Elemental Absorption, Incendium: Pure, Mana Drip, Magic Devour, Life Devour): into the active Mana source,
 // up to its limit (Full Mech's power, else the Draw source), else the Mana Meter (up to cap; no limit when cap is left out).
 // from: the Trait restoring it; Power Armor takes it instead when that Trait is integrated (or is Elemental Absorption).
 // manaRoom: how much fits; manaGain → {n: Mana restored, to: " (into …)" when it went to a source}
 function manaRoom(st, cap, from) {
-  const s = paFeeds(st, from) ? { kind: "pa", st } : drawSrc(st);
+  const s = paFeeds(st, from) ? { kind: "pa", st } : drawSrc(st) && drawSrc(st).kind !== "bb" ? drawSrc(st) : null; // Mana restored isn't a Battery Bitch's
   return s ? Math.max(0, srcCap(s) - srcMM(s)) : cap == null ? Infinity : Math.max(0, cap - (st.cur.mm | 0));
 }
 function manaGain(st, n, cap, from) {
   if (typeof fxFlag === "function" && fxFlag(st, "noManaGain")) return { n: 0, to: "" }; // Task (Spiral Pupils): no Mana Recovered
   n = Math.max(0, n | 0);
   n = fl(n * blessedF(st, "Overflowing Fountain")); // Sanctified: All Mana gained is Doubled
-  const s = paFeeds(st, from) ? { kind: "pa", st } : drawSrc(st);
+  const s = paFeeds(st, from) ? { kind: "pa", st } : drawSrc(st) && drawSrc(st).kind !== "bb" ? drawSrc(st) : null; // Mana restored isn't a Battery Bitch's
   if (s) {
     const t = Math.min(n, Math.max(0, srcCap(s) - srcMM(s)));
     srcSet(s, srcMM(s) + t);
@@ -1710,6 +1724,8 @@ const infTierOver = (st, tier) =>
   infMana(st) && TIERS5.indexOf(tier) > TIERS5.indexOf((ENEMY[st.enemy.cat] || {}).tier); // above its Category's Spell Tier
 // cur.manaFrom: another character pays this one's Mana (Twilight: the Shadow casts with its Caster's)
 const manaPayer = st => {
+  const w = typeof tcWTPayer === "function" ? tcWTPayer(st) : null; // a War Trophy's Spell: the War Trophy's Mana
+  if (w && w !== st) return w;
   const p = st && st.cur && st.cur.manaFrom && tabOf(st.cur.manaFrom);
   return p && p !== st ? p : null;
 };
@@ -1733,7 +1749,10 @@ function manaSpend(st, n) {
     if (s.kind === "host") s.g.A.mm = srcMM(s) - t;
     else if (s.kind === "mech") mechBatSet(s.st, srcMM(s) - t);
     else if (s.kind === "pa") paSet(s.st, srcMM(s) - t);
-    else s.o.gemMM = srcMM(s) - t;
+    else if (s.kind === "bb") {
+      s.b.cur.mm = srcMM(s) - t;
+      tcBBDrain(s.b, st);
+    } else s.o.gemMM = srcMM(s) - t;
     left -= t;
   }
   st.cur.mm = Math.max(0, st.cur.mm - left);

@@ -1,9 +1,7 @@
-Full check: current v0.7.261.0 against HEAD (b500b8f)
-Goldens: 2435 / 2441 match; 6 differ: Soul:Tool Conversion|H (forced orgasm & ejaculation: state), Soul:Tool Conversion|E (forced orgasm & ejaculation: state), Item:Consumable Connoisseur|H (use it: state), Item:Consumable Connoisseur|E (use it: state), Item:Pills & Injectables|H (use it: state), Item:Pills & Injectables|E (use it: state)
+Full check: current v0.7.262.0 against HEAD (37e4971)
+Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 2 differences (490 entries)
-  ABIL : key order differs
-  ABIL Tool Conversion: added
-Rules: 2882 / 2882 pass
+Tables: identical (491 entries)
+Rules: 2899 / 2899 pass
 Files: 71 / 71 pass
-FAILED in 249 s
+PASSED in 250 s

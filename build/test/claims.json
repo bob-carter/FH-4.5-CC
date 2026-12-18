@@ -16301,10 +16301,6 @@
    "s": "gap",
    "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
   },
-  "Items|Mana Usage|A Character with Gemstone Host or Battery Bitch can be used as an alternative to a Mana Battery. If ": {
-   "s": "gap",
-   "why": "Power Armor: Battery Bitch as a power source isn't built (Gemstone Host is, v0.6.4.5)"
-  },
   "Items|Mana Usage|The Mana Battery can be Recharged by Integrating Magic Traits and with a Successful Short Rest or Lo": {
    "s": "gap",
    "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
@@ -30217,10 +30213,6 @@
    "s": "gap",
    "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
-  "Soul|Mana Battery Limit|A Character with Gemstone Host or Battery Bitch can be used to power Full Mech Mode. If the Characte": {
-   "s": "gap",
-   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
-  },
   "Soul|Mana Battery Limit|MM Bonuses from Level Up can be used to increase their Mana Battery Limit.": {
    "s": "gap",
    "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
@@ -30397,309 +30389,157 @@
    "s": "built",
    "where": "entry Tainted (its data / registry record)"
   },
-  "Soul|Tool Forms|There are Seven Different Tool Forms an Opponent can be converted into; Healslut, War Trophy, Perver": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Healslut|Obtainable with Parasitization / Objectification": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Healslut|Anybody who forces them to make a Sensitivity Roll will be rewarded with HP and Mana. The Amount dep": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Healslut|Sexual Damage & Mana Loss x 10 = HP & Mana Restored": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Healslut|HP and Mana Gained is Doubled if the Healslut has Lewd Healing.": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|War Trophy|Obtainable with Objectification / Robotification": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|War Trophy|By touching them in the right places, Characters can force a War Trophy to Cast Spells against their": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|War Trophy|SEN Result | 1~20 | Minor": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|War Trophy|SEN Result | 21~40 | Moderate": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|War Trophy|SEN Result | 41~60 | Major": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|War Trophy|SEN Result | 61~80 | Monumental": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|War Trophy|SEN Result | 81~100 | Magnificent": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
   "Soul|War Trophy|The Character molesting them can freely choose what Spell is used as long as it matches or is lower ": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: a War Trophy's Magic Trait Spells are offered up to the Tier; its Combat Spells (Polemokinesis) aren't (the partial table)"
   },
   "Soul|Perverse Palladium|Obtainable with Robotification / Parasitization": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Perverse Palladium|Characters can shamelessly use the Body of a Perverse Palladium as a means of protecting themselves.": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Perverse Palladium|There are Two Different Perverse Palladium Forms they can become. Each one will Disable Any Height C": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Perverse Palladium|Feather | 0": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Perverse Palladium|Lead | 16": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Perverse Palladium|Neither | 8": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Perverse Palladium|As its purpose is to sacrifice its own wellbeing to protect its Owner, a Perverse Palladium has a du": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Perverse Palladium|Max HP ÷ 5 = Damage Negation Dice Size (Rounded Down)": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Perverse Palladium|While Equipped, Evasion is Disabled.": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Victim Shield|Weight: Varies | HP: Varies | Held": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Victim Shield|Against Any Offensive Roll, the Character will be capable of making An Additional Roll for their Shi": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Victim Shield|The Limb the Shield is Equipped to will receive a Quarter (Rounded Down) of the Damage that had been": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Victim Shield|Any Limb Equipped with a Shield cannot be used to perform Offensive Rolls.": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Victim Shield|Rune Trap, and Devious Trap can Bypass Shields. Fulgur can Bypass its Damage Negation, doing Full Da": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Victim Shield|Because of the unorthodox shape of a Victim Shield, there are a few noticeable differences between i": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Victim Shield|- The Victim Shield cannot be used once it is Defeated.": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Victim Shield|- All Physical and Spell Damage blocked or directed at the Victim Shield will always Target its Main": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Victim Shield|- The Character Equipped with the Victim Shield can dictate what Body Parts are Targeted when blocki": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Victim Shield|- It cannot be Integrated.": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Living Armor|Weight: Varies | HP: Varies | Wearable": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Living Armor|Living Armor can be worn while Nude, over Clothing, or even over more traditional Armor to act as an": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Living Armor|The protection provided by Living Armor is not perfect. Opponents can circumnavigate this protection": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Side|Requires less maneuvering then aiming for their Back, but has a good chance of accidentally hitting ": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Back|Requires more effort to execute than aiming for their Side, but has a much greater chance to Succeed": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Parasitization|Her Womb has been remodeled, making it easy to Impregnate her. Any Character who Ejaculates inside h": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Parasitization|On her Next Turn, she will attempt to give Birth. The Opponent, if she chooses, can make a Struggle ": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Parasitization|After succeeding the initial Struggle Roll, all following Rolls on each Turn will add a - 10 Modifie": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Parasitization|This Copy can be played by either the Players or the GM. Its stats will be nearly identical to a Low": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Parasitization|- 1 HP for All Body Parts.": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Obtainable with Parasitization|- Only Bestial, Fantastical, Tentacle, and Idios Kosmos Characteristics possessed by their parents c": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Parasitization|- No Traits.": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: the Seedbed's Copy is a Lowly Enemy tab; this Characteristic limit is said at the birth, the picker doesn't enforce it (the partial table)"
   },
   "Soul|Initiated By Lewd or Violate Roll|The Opponent will have their body shrunk, changing their Height to Mini and giving them the Super Mi": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Initiated By Lewd or Violate Roll|There are Two Different Sentient Sex Doll Forms they can become. Regardless of which form they take,": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Initiated By Lewd or Violate Roll|A Bonus to Lewd is gained when using them. This Bonus is Determined by their PP.": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Stretchable Onahole|Weight: Light | HP: Varies | Held": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Stretchable Onahole|A Former Person designed to pleasure Cocks and Tentacles. Their Form is quite elastic and can take A": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Stretchable Onahole|Their Body, despite their miniature stature, is very accommodating to guests who enter them. Struggl": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Bad Dildo|Weight: Light | HP: Varies | Held | Requires Character To Have A Cock": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Bad Dildo|A Former Person designed to pleasure Holes. Their Cock compared to their Body is dispositionally lar": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Bad Dildo|If the Character does not have a Cock, they will be forced to have one, giving them a Main Cock Char": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Bad Dildo|Their Cock, despite its massive presence, can be easily engulfed. Struggle Rolls against Violate are": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Robotification|This Form transforms them into an amazing Power Source for Any Character with the following:": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Robotification|- Metallic Frame": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Robotification|- Cybernetics": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Robotification|- Power Armor": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Robotification|- Transformative Mech Suit": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Robotification|- Refined Automatonic Pacification Equipment (R.A.P.E)": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Robotification|Characters can feed off their Mana to power their tech instead of using their Mana or Limited Mana B": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Robotification|Non-Spell Mana Cost | 10": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Robotification|Minor | 25": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Robotification|Moderate | 50": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Robotification|Major | 75": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Robotification|Monumental | 100": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Obtainable with Robotification|Reaching Stage 5 Penetration will allow the Character to freely Change Positions with the Opponent a": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Willing Tool|Obtainable with Parasitization / Objectification / Robotification": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Willing Tool|A Special Form only obtainable by Heroines who have been converted by Heroine Fallen, turned into a ": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Willing Tool|Because of their autonomy, there are differences in how Certain Forms behave.": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Willing Tool|Healslut | All Near Allies receive Healing regardless if they have touched them.": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Willing Tool|War Trophy | Spells triggered by Sensitivity Rolls can be chosen and Rolled by them.": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Willing Tool|Perverse Palladium | Evasion Rolls are Enabled while Equipped. This will allow both themselves and t": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Willing Tool|Seedbed | Can give Birth whenever they want when Impregnated and will not suffer Any Birthing Effect": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Willing Tool|Sentient Sex Doll | Struggle Rolls against Violate are no longer Disabled. Additionally, Sensitivity": {
    "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
-  },
-  "Soul|Willing Tool|Battery Bitch | They can use their own Mana as a Power Source if they have Power Armor or Transforma": {
-   "s": "gap",
-   "why": "Tool Conversion: the Tool Forms (Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll, Battery Bitch, Willing Tool) are picked but don't act yet (the partial table)"
+   "why": "Tool Conversion: Perverse Palladium and Sentient Sex Doll are picked but don't act yet (the partial table)"
   },
   "Soul|Minion Recruitment|Having numbers on your side can make a world of difference. A Character can Create or Remove Minions": {
    "s": "gap",
@@ -36394,10 +36234,6 @@
    "s": "built",
    "where": "entry Lewd Healing (its data / registry record)"
   },
-  "Magic|Corruption Stage: Blemished Or Higher|Sexual Damage & Mana Loss x 10 (Increased To 20 With Healslut) = HP & Mana Restored": {
-   "s": "gap",
-   "why": "Lewd Healing: Healslut raising the ×10 to ×20 isn't built (claim check v37)"
-  },
   "Magic|Corruption Stage: Blemished Or Higher|This can be done a Number of Ways:": {
    "s": "text",
    "why": "no mechanic to test (claim check v50)"
@@ -41824,7 +41660,7 @@
   },
   "Physical|Virus Effects|R.A.P.E Their ability to administer Pleasure has been made clumsy and uncoordinated. All Sensitivity": {
    "s": "gap",
-   "why": "Virtual Illness: built for Cybernetics, Metallic Frame, the Mech and Power Armor. Not yet: R.A.P.E's halved Sensitivity, the Tool Forms (War Trophy, Perverse Palladium, Battery Bitch) and the Anti-Virus attacks (Tech system, v0.5.10.0)"
+   "why": "Virtual Illness: built for Cybernetics, Metallic Frame, the Mech, Power Armor and the Tool Forms. Not yet: R.A.P.E's halved Sensitivity and the Anti-Virus attacks (Tech system, v0.5.10.0)"
   },
   "Physical|Virus Effects|Transformative Mech Suit They are locked into Compact Mode, preventing them from switching into Full": {
    "s": "gap",
@@ -41834,21 +41670,13 @@
    "s": "gap",
    "why": "Virtual Illness: the virus is tracked with its HP, but each Tech's effect (doubled Mod penalties, doubled or halved Sensitivity, Compact Mode lock, quadrupled battery cost, d10 Sensitivity, no Tool Damage Negation, reversed MR) and the Anti-Virus attacks are notes only (Magic, Physical and Curses read claim by claim, 2026-10-29)"
   },
-  "Physical|Virus Effects|War Trophy Makes their body feel really numb. Sensitivity Rolls are locked to a 10 Sided Dice regard": {
-   "s": "gap",
-   "why": "Virtual Illness: built for Cybernetics, Metallic Frame, the Mech and Power Armor. Not yet: R.A.P.E's halved Sensitivity, the Tool Forms (War Trophy, Perverse Palladium, Battery Bitch) and the Anti-Virus attacks (Tech system, v0.5.10.0)"
-  },
   "Physical|Virus Effects|Perverse Palladium The Nanomachines within them are failing to harden, reducing their defenses. The ": {
    "s": "gap",
-   "why": "Virtual Illness: built for Cybernetics, Metallic Frame, the Mech and Power Armor. Not yet: R.A.P.E's halved Sensitivity, the Tool Forms (War Trophy, Perverse Palladium, Battery Bitch) and the Anti-Virus attacks (Tech system, v0.5.10.0)"
-  },
-  "Physical|Virus Effects|Battery Bitch Battery drain. Their Positive MR is reversed, causing them to instead take a Mana Loss": {
-   "s": "gap",
-   "why": "Virtual Illness: built for Cybernetics, Metallic Frame, the Mech and Power Armor. Not yet: R.A.P.E's halved Sensitivity, the Tool Forms (War Trophy, Perverse Palladium, Battery Bitch) and the Anti-Virus attacks (Tech system, v0.5.10.0)"
+   "why": "Virtual Illness: Perverse Palladium's row (its Tool Damage Negation) waits for Perverse Palladium itself (Tool Conversion, the partial table)"
   },
   "Physical|Virus Effects|Of course, those inflicted with your cleverly designed Virus all have a robust Anti-Virus Software t": {
    "s": "gap",
-   "why": "Virtual Illness: built for Cybernetics, Metallic Frame, the Mech and Power Armor. Not yet: R.A.P.E's halved Sensitivity, the Tool Forms (War Trophy, Perverse Palladium, Battery Bitch) and the Anti-Virus attacks (Tech system, v0.5.10.0)"
+   "why": "Virtual Illness: built for Cybernetics, Metallic Frame, the Mech, Power Armor and the Tool Forms. Not yet: R.A.P.E's halved Sensitivity and the Anti-Virus attacks (Tech system, v0.5.10.0)"
   },
   "Physical|Virus Effects|Due to these factors, All Viruses need HP in order to survive. How much HP they have is Determined b": {
    "s": "built",
@@ -41888,23 +41716,11 @@
   },
   "Physical|Multipartite|R.A.P.E | Body Parts with Integrated Items.": {
    "s": "gap",
-   "why": "Multipartite: built for Cybernetics, Metallic Frame and the Mech. Not yet: R.A.P.E's Integrated-Item parts and Perverse Palladium (a Tool Form) (Tech system, v0.5.10.0)"
+   "why": "Multipartite: R.A.P.E's Body Parts with Integrated Items aren't built (the partial table)"
   },
   "Physical|Multipartite|Transformative Mech Suit | Head.": {
    "s": "gap",
    "why": "Multipartite: the 5 True Damage goes to one part (Cybernetic part or Main Body): Main Body and Head, the Integrated-Item parts, the Head and all parts aren't used (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Physical|Multipartite|War Trophy | Main Body.": {
-   "s": "gap",
-   "why": "Multipartite: War Trophy | Main Body: the sheet has no Tool Forms, so a War Trophy can't be infected"
-  },
-  "Physical|Multipartite|Perverse Palladium | All Body Parts.": {
-   "s": "gap",
-   "why": "Multipartite: built for Cybernetics, Metallic Frame and the Mech. Not yet: R.A.P.E's Integrated-Item parts and Perverse Palladium (a Tool Form) (Tech system, v0.5.10.0)"
-  },
-  "Physical|Multipartite|Battery Bitch | Main Body.": {
-   "s": "gap",
-   "why": "Multipartite: Battery Bitch isn't a Tech the sheet can recognise (no Tool Forms), so its Virus row isn't reached (claim check v49 sample)"
   },
   "Physical|Multipartite|Cannot be used simultaneously with Polymorphic or Companion.": {
    "s": "built",

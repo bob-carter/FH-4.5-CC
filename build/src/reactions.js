@@ -61,17 +61,21 @@ function ownedTraitSpells(st) {
     .filter(o => o.on !== false)
     .concat(itemTraitRecs(st)) // an equipped Enhanced Armory item's Traits (reg/mods-tsuku.js)
     .concat(grantedTraitRecs(st)) // Traits a characteristic gives (Maternal Symbol: Dribble; boosts.js)
-    .map(traitSpell)
+    .concat(tcWTRecs(st)) // a War Trophy's Spells it was made to cast, up to the Tier reached (reg/toolconv.js)
+    .map(o => tcWTLimit(traitSpell(o)))
     .filter(Boolean);
 }
 const curTraitSpell = () => {
   const t = ST.roll.type;
   if (!t.startsWith("TSPELL:")) return null;
   const id = t.slice(7);
-  return traitSpell(
-    ST.traits.find(o => o.id === id) ||
-      itemTraitRecs(ST).find(o => o.id === id) ||
-      grantedTraitRecs(ST).find(o => o.id === id)
+  return tcWTLimit(
+    traitSpell(
+      ST.traits.find(o => o.id === id) ||
+        itemTraitRecs(ST).find(o => o.id === id) ||
+        grantedTraitRecs(ST).find(o => o.id === id) ||
+        tcWTRecs(ST).find(o => o.id === id) // a War Trophy's Spell (reg/toolconv.js)
+    )
   );
 };
 function tsTier(ts) {

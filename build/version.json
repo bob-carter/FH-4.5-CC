@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.261.0",
+  "version": "0.7.262.0",
   "changelog": [
+    {
+      "v": "0.7.262.0",
+      "date": "2026-12-18",
+      "notes": [
+        "Tool Conversion's Tool Forms now act. Healslut: whoever forces it to roll Sensitivity regains its Sexual Damage and Mana Loss ×10 as HP and Mana (×20 if it has Lewd Healing, which also heals it ×20). War Trophy: whoever forces its Sensitivity Roll can cast one of its Spells up to the Tier the roll reached, with its Mana.",
+        "Seedbed: an Ejaculation in her Pussy puts her at Pregnancy Stage 5; on her next Turn she gives Birth unless a Struggle Roll of 50+ delays it (−10 more for each delay), then Birthing Effects, Ahegao and a twisted Copy as a Lowly Enemy tab.",
+        "Battery Bitch: a Character with Tech who Penetrates her at Stage 5 can feed off her Mana (a row under Abilities, or the Mech's / Power Armor's power source); each Mana cost makes her roll Non-Erotic Sensitivity (d10 to d100 by Spell Tier). They can move with her attached and she isn't released until Defeated.",
+        "Willing Tool (Heroine Fallen, a converter with Possessive, or Support Slut): keeps its own Rolls; a Willing Healslut heals all Near Allies, a Willing War Trophy casts its own triggered Spell, a Willing Seedbed gives Birth whenever with no Birthing Effects, a Willing Battery Bitch can power its own Power Armor or Mech Suit.",
+        "EMP Ray, Pulse Grenade, Hacking, Code Swap, Gremlin, Tech Savvy and Virtual Illness now recognise the Tool Forms (War Trophy's virus locks Sensitivity to d10, Battery Bitch's turns Mana Recovery into a loss)."
+      ]
+    },
     {
       "v": "0.7.261.0",
       "date": "2026-12-18",

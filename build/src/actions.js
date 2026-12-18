@@ -1498,7 +1498,8 @@ function doCombatRoll() {
     dmgTxt =
       ` · ${ts.name} (${tsTier(ts)} ${tsType(ts)} Spell) · ` +
       (ST.cur.freeCast ? "cast from " + ST.cur.freeCast.from + " (no Mana)" : "−" + spCost + " Mana") +
-      (sr ? "" : " · effect from the rule text");
+      (sr ? "" : " · effect from the rule text") +
+      tcWTUsed(ST, ts);
   }
   if (sr && sr.dmg) {
     const sdF = (C.g("SD").mul || 1) / (C.g("SD").div || 1);

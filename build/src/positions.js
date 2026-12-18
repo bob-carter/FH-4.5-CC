@@ -323,7 +323,7 @@ function moveHeld(st) {
   if (Object.values(st.pen || {}).some(v => v > 0)) why.push("it is being Penetrated");
   if ((st.peApplied || []).some(r => r.env && !r.dis)) why.push("it is shackled to the Environment");
   if (typeof succHolds === "function" && succHolds(st)) why.push("the S.U.C.C holds it in place");
-  if (holdsAny(st) && !isHordeT(st)) why.push("it is Binding or Penetrating someone"); // an Enemy Horde continues unhindered
+  if (holdsAny(st) && !isHordeT(st) && !tcBBCarry(st)) why.push("it is Binding or Penetrating someone"); // an Enemy Horde continues unhindered
   return why;
 }
 // a costed move by st relative to target group tg
@@ -449,7 +449,7 @@ async function moveTo(st, tg, to) {
     return;
   }
   moveApply(st, g, tg, to);
-  const mt = movedTogether(st, g, tg, to);
+  const mt = movedTogether(st, g, tg, to) + tcBBMoved(st); // a Battery Bitch at Stage 5 comes along
   st.log.unshift({
     title: "Moved " + to,
     body:
