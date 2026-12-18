@@ -1068,6 +1068,14 @@ function dnPlan(p) {
     !((p.dmg | 0) > 0)
   )
     return L;
+  // Living Armor (reg/toolconv.js): its own die is all that meets the hit
+  {
+    const la = tcPPArmorOf(ST, p);
+    if (la) {
+      if (tcPPDie(la)) L.push({ k: "shield", n: tcPPDie(la), label: "Living Armor: " + tabName(la) });
+      return L;
+    }
+  }
   // Block to a Shield: its die, the die of any Lower Arm Armor taking the quarter, then the limb's other dice
   const it = p.blockItem && ST.items.find(o => o.id === p.blockItem),
     bd = it && itemRec(BYKEY[it.key]).blockDie;
@@ -1391,6 +1399,7 @@ function buildPayload(info, type, t, multi, tC) {
     }
   }
   if (R.vsArmor && !multi) P.armorPart = R.vsArmor;
+  if (R.laAim && tcPPUse(t, "armor")) P.laAim = R.laAim; // aimed at a Living Armor wearer's Side or Back (reg/toolconv.js)
   if ((type === "LEW" || type === "VIO") && /Cock|Tentacle/.test(R.part || "") && info.rawRoll) {
     P.rawRoll = info.rawRoll;
     P.rawDice = info.rawDice;
@@ -2018,6 +2027,16 @@ const ENC_ACT = {
   incAccept(el) {
     const p = takeIncoming(el.dataset.id);
     if (!p) return;
+    // Living Armor: a roll at the Main Body hits it instead (reg/toolconv.js)
+    {
+      const la = tcPPArmor(ST, p);
+      if (la) {
+        log("Living Armor", la);
+        tellAttacker(p, la);
+        commit();
+        return;
+      }
+    }
     let msg = "";
     const wasDef = defeatedNow(ST);
     // Block to a Shield: Elemental effects meet only what gets past the Shield, below (the user's ruling, 2026-11-05)

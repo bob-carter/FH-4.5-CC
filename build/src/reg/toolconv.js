@@ -375,6 +375,27 @@ function tcActs(st) {
         }
       ]);
   }
+  // Perverse Palladium: Equipping one (its Form picked then) and Unequipping it
+  TABS.filter(t => t !== st && tcForm(t, "Perverse Palladium") && !tcPPWearer(t)).forEach(t =>
+    ["shield", "armor"].forEach(f =>
+      out.push([
+        "ppEq:" + f + ":" + TAB_ID(t),
+        "Equip " + tabName(t) + " as a " + PP_FORMS[f],
+        0,
+        () => tcPPEquip(st, t, f)
+      ])
+    )
+  );
+  (st.items || [])
+    .filter(o => o.ppTab && tabOf(o.ppTab))
+    .forEach(o =>
+      out.push([
+        "ppOff:" + o.ppTab,
+        "Unequip " + tabName(tabOf(o.ppTab)) + " (" + PP_FORMS[o.ppForm] + ")",
+        0,
+        () => tcPPOff(st, tabOf(o.ppTab))
+      ])
+    );
   // a Willing Seedbed: "Can give Birth whenever they want when Impregnated"
   if (tcForm(st, "Seedbed") && tcForm(st, "Willing Tool") && st.preg && st.preg.stage && st.preg.stage !== "B")
     out.push(["seedBirth", "Give Birth (Willing Seedbed)", 0, () => tcSeedBorn(st)]);
@@ -792,10 +813,248 @@ function tcBBMoved(st) {
   L.forEach(t => moveApply(t, groupOf(t), groupOf(st), "Near"));
   return L.length ? " · " + L.map(tabName).join(", ") + " carried along (Battery Bitch)" : "";
 }
+// Perverse Palladium: "There are Two Different Perverse Palladium Forms they can become ... transform them into an Unique Item. Their
+// Weight is Determined by whether the Perverse Palladium has Feather or Lead Weight" (Feather 0, Lead 16, Neither 8). Whoever Equips
+// one carries a Something of Note item {ppTab: the Tool's tab, ppForm: "shield" | "armor"} (Held / Wearable, no clothing layer);
+// the Form is picked when it is Equipped. "Both forms can Negate Damage ... Max HP ÷ 5 = Damage Negation Dice Size" (the Main
+// Body's Max HP; the Virus's ppNegOff Disables it). "While Equipped, Evasion is Disabled" (the wearer's; a Willing one Enables it)
+const PP_FORMS = { shield: "Victim Shield", armor: "Living Armor" };
+const tcPPItem = (A, f) =>
+  ((A && A.items) || []).find(
+    o =>
+      o.ppTab &&
+      o.eq &&
+      !o.dropped &&
+      (!f || o.ppForm === f) &&
+      tabOf(o.ppTab) &&
+      tcForm(tabOf(o.ppTab), "Perverse Palladium")
+  ) || null;
+// "The Victim Shield cannot be used once it is Defeated" (the Living Armor as well)
+const tcPPUse = (A, f) => {
+  const o = tcPPItem(A, f);
+  return o && !defeatedNow(tabOf(o.ppTab)) ? o : null;
+};
+const tcPPWilling = A => {
+  const o = tcPPItem(A);
+  return !!o && tcForm(tabOf(o.ppTab), "Willing Tool");
+};
+const tcPPWearer = t => TABS.find(A => A !== t && (A.items || []).some(o => o.ppTab === TAB_ID(t))) || null;
+const tcPPWeight = t =>
+  hasName(t, "Feather Weight") ? "Feathery" : hasName(t, "Lead Weight") ? "Leaden" : "Cumbersome";
+const tcPPDie = t => (fxFlag(t, "ppNegOff") ? 0 : fl((computeFor(t).maxOf("Main Body") | 0) / 5));
+function tcPPEquip(A, t, f) {
+  if (!tcForm(t, "Perverse Palladium") || tcPPWearer(t)) return "";
+  if (f === "armor" && tcPPItem(A, "armor"))
+    return "Only One Living Armor can be Equipped to the Main Body at one time";
+  const n = itemFor("other");
+  giveItem(A, n, PP_FORMS[f] + ": " + tabName(t), {
+    ppTab: TAB_ID(t),
+    ppForm: f,
+    mode: f === "shield" ? "Held" : "Wearable",
+    wtype: "Perverse Palladium",
+    wSet: tcPPWeight(t)
+  });
+  return tabName(t) + " Equipped as a " + PP_FORMS[f] + " (Weight " + WEIGHTS[tcPPWeight(t)] + ")";
+}
+function tcPPOff(A, t) {
+  const i = (A.items || []).findIndex(o => o.ppTab === TAB_ID(t));
+  if (i < 0) return "";
+  A.items.splice(i, 1);
+  return tabName(t) + " Unequipped";
+}
+// an item whose Tool is gone or no longer a Perverse Palladium goes too
+function tcPPSync(st) {
+  if (!(st.items || []).some(o => o.ppTab)) return;
+  st.items = st.items.filter(o => !o.ppTab || (tabOf(o.ppTab) && tcForm(tabOf(o.ppTab), "Perverse Palladium")));
+}
+// its Damage Negation (Fulgur bypasses it) and what reaches the Tool's Main Body
+function tcPPHit(t, p) {
+  const fulg = (p.imbue || []).some(n => /^Fulgur/.test(n)),
+    die = fulg ? 0 : tcPPDie(t),
+    dn = die && dnOn() ? dnRoll("shield", die) : 0,
+    d = Math.max(0, (p.dmg | 0) - dn),
+    out = [];
+  if (dn) out.push("Damage Negation d" + die + " = " + dn);
+  if (fulg && tcPPDie(t)) out.push("Fulgur bypasses its Damage Negation");
+  if (d > 0) out.push(hitTab(t, "Main Body", d));
+  return { d, fulg, txt: out.join(", ") };
+}
+// Victim Shield: a Shield Roll (d100) against Any Offensive Roll (not a Curse, Rune Trap or Devious Trap, as the Shield). "All Physical
+// and Spell Damage blocked or directed at the Victim Shield will always Target its Main Body"; the Limb takes a Quarter (Rounded Down) of
+// what it took (Lower Arm Armor first; Fulgur: the full damage), dropped only at 0 HP on that Limb. "The Character Equipped with the
+// Victim Shield can dictate what Body Parts are Targeted when blocking Lewd or Violate Rolls": the roll goes on to the Tool, and a
+// prompt picks the part (Lewd) or the hole (Violate)
+function tcPPShield(A, p) {
+  const o = tcPPUse(A, "shield"),
+    t = o && tabOf(o.ppTab);
+  if (!t) return "";
+  const nm = tabName(t) + " (Victim Shield)";
+  if (p.type === "ATT" || p.type === "SPELL") {
+    const h = tcPPHit(t, p),
+      out = h.txt ? [h.txt] : [],
+      q = h.fulg ? h.d : fl(h.d / 4);
+    if (q > 0) {
+      const { limb, lap } = shieldLimb(o);
+      if (lap && armorAt(A, lap)) {
+        HIT_FROM = p;
+        let r;
+        try {
+          r = armorHit(p, lap, q);
+        } finally {
+          HIT_FROM = null;
+        }
+        out.push(q + " to " + lap + ": " + r.txt);
+        if (r.body > 0 && limb) out.push(hitTab(A, limb, r.body));
+      } else if (limb) out.push((h.fulg ? q : "¼ = " + q) + " to the " + limb + ": " + hitTab(A, limb, q));
+      if (limb && (A.hp[limb] | 0) <= 0 && A.items.includes(o)) {
+        o.eq = false;
+        o.dropped = true;
+        out.push("the Victim Shield is dropped");
+      }
+    }
+    return "blocked with " + nm + (out.length ? ": " + out.join(", ") : "");
+  }
+  if (p.type === "LEW" || p.type === "VIO") {
+    const tC = computeFor(t),
+      q = Object.assign({}, p, {
+        id: uid(),
+        tried: [],
+        done: [],
+        cloth: null,
+        item: null,
+        label: p.label + " (blocked with " + tabName(A) + "'s Victim Shield)"
+      });
+    q.part = tC.parts.some(x => x.n === p.part) ? p.part : "Main Body";
+    (t.incoming = t.incoming || []).push(q);
+    const opts =
+      p.type === "VIO"
+        ? [
+            ["O", "Oral"],
+            ["P", "Pussy"],
+            ["A", "Ass"]
+          ]
+        : tC.parts.map(x => [x.n, x.n]);
+    (A.prompts = A.prompts || []).push({
+      id: uid(),
+      title: "Victim Shield",
+      text:
+        "Which of " +
+        tabName(t) +
+        "'s " +
+        (p.type === "VIO" ? "holes" : "Body Parts") +
+        " does " +
+        p.from +
+        "'s " +
+        RNAME[p.type] +
+        " Roll Target?",
+      btns: opts.map(([v, l]) => ({ label: l, fn: "tcPPPart", arg: TAB_ID(t) + "|" + q.id + "|" + v }))
+    });
+    return "blocked with " + nm + ": the roll goes on to " + tabName(t);
+  }
+  return "blocked with " + nm;
+}
+// Living Armor: "It can only prevent Offensive Rolls from Targeting the Main Body of the Character who has it Equipped, but unlike
+// traditional Armor, the Main Body will not receive Any Damage whatsoever whenever Living Armor itself is Damaged". Aimed at the Side,
+// a roll in the Top Forty Percent avoids it; at the Back (Double AP), one not in the Bottom Twenty Percent. Any other roll that hits it
+// goes on to the Tool's Main Body
+// the Tool whose Living Armor this roll hits (null: it goes past)
+function tcPPArmorOf(A, p) {
+  if (!p || !(OFFR.includes(p.type) || p.type === "SPELL") || (p.part && p.part !== "Main Body") || p.multiParts)
+    return null;
+  const o = tcPPUse(A, "armor"),
+    t = o && tabOf(o.ppTab);
+  if (!t) return null;
+  const pc = pctOf(p);
+  if (p.laAim === "side" && pc > 0.6) return null;
+  if (p.laAim === "back" && !(p.bot || pc <= 0.2)) return null;
+  return t;
+}
+function tcPPArmor(A, p) {
+  const t = tcPPArmorOf(A, p);
+  if (!t) return "";
+  const nm = tabName(t) + " (Living Armor)",
+    aim = p.laAim ? " (aimed at the " + (p.laAim === "side" ? "Side" : "Back") + ")" : "";
+  if (p.type === "ATT" || p.type === "SPELL") {
+    const h = tcPPHit(t, p);
+    return (
+      p.from + "'s " + p.label + aim + " hits " + nm + (h.txt ? ": " + h.txt : "") + "; the Main Body takes no Damage"
+    );
+  }
+  const q = Object.assign({}, p, {
+    id: uid(),
+    tried: [],
+    done: [],
+    cloth: null,
+    item: null,
+    part: "Main Body",
+    label: p.label + " (hit " + tabName(A) + "'s Living Armor)"
+  });
+  (t.incoming = t.incoming || []).push(q);
+  return p.from + "'s " + p.label + aim + " hits " + nm + ": the roll goes on to " + tabName(t);
+}
+// the attacker: where they aim at a Living Armor's wearer (roll.laAim)
+const tcPPAimable = st => st === ST && rollTargets().some(t => t && t !== st && tcPPUse(t, "armor"));
+function tcPPRollUI(st, rtype) {
+  if (!(OFFR.includes(rtype) || /^SPELL/.test(rtype || "")) || !tcPPAimable(st)) return "";
+  return `<div><label>Living Armor</label>${sel(
+    "roll.laAim",
+    [
+      ["", "Front (hits the Living Armor)"],
+      ["side", "Side (Top 40% avoids it)"],
+      ["back", "Back (Double AP; not the Bottom 20%)"]
+    ],
+    st.roll.laAim || ""
+  )}</div>`;
+}
+// "Any Limb Equipped with a Shield cannot be used to perform Offensive Rolls"
+function tcPPBlock(st) {
+  if (!OFFR.includes(st.roll.type)) return;
+  const o = tcPPItem(st, "shield"),
+    p = st.roll.part || "";
+  if (o && p && o.slot && slotParts(o.slot).includes(p))
+    return ["Victim Shield", "the " + p + " holds a Victim Shield: no Offensive Rolls with it"];
+}
+// a Willing Perverse Palladium: "Evasion Rolls are Enabled while Equipped. This will allow both themselves and the one who they are
+// Equipped to to Evade if either Roll is successful": its own Evasion Roll, from its sheet
+RX["Perverse Palladium: Evasion"] = {
+  dodge: 1,
+  has: () => {
+    const o = tcPPUse(ST);
+    return !!o && tcForm(tabOf(o.ppTab), "Willing Tool");
+  },
+  when: p =>
+    (OFFR.includes(p.type) || p.type === "SPELL") &&
+    !p.undodge &&
+    !(p.tried || []).some(x => /^Perverse Palladium/.test(x)),
+  label: "Perverse Palladium: Evasion",
+  run: p => {
+    const t = tabOf(tcPPUse(ST).ppTab),
+      r = rollTotal(t, "EVA");
+    if (r.total >= p.total)
+      return { negate: 1, txt: tabName(t) + " Evades: d" + r.dice + " → " + r.total + " vs " + p.total };
+    (p.tried = p.tried || []).push("Perverse Palladium " + r.total);
+    return { txt: tabName(t) + "'s Evasion " + r.total + " vs " + p.total + ": failed" };
+  }
+};
+RX["Victim Shield"] = {
+  has: () => !!tcPPUse(ST, "shield"),
+  when: p =>
+    (OFFR.includes(p.type) || p.type === "SPELL") &&
+    p.type !== "CUR" &&
+    !["Rune Trap", "Devious Trap"].includes(p.sr) &&
+    !(p.pierce && p.pierce.length) &&
+    !p.noShield &&
+    !(p.tried || []).some(x => /^Victim Shield/.test(x)),
+  roll: "SHD",
+  label: "Victim Shield (d100)",
+  win: p => tcPPShield(ST, p)
+};
 // the AP the Stage Penalties add
 function tcAPCost(st, w, spell, ts) {
   if (fxFlag(st, "tcOffAP") && !spell && OFFR.includes(st.roll.type)) w *= 2;
   if (fxFlag(st, "tcTraitAP") && ts && ts.e && ["Physical", "Magic", "BCTrait"].includes(ts.e.b)) w = Math.max(w, 1);
+  // Living Armor: "Offensive Rolls will Cost Double AP" aimed at the Back
+  if (st.roll.laAim === "back" && (OFFR.includes(st.roll.type) || spell || ts) && tcPPAimable(st)) w *= 2;
   return w;
 }
 REG("Tool Conversion", {
@@ -829,6 +1088,26 @@ REG("Tool Conversion", {
       tcSeedCopy(a);
       commit();
     },
+    tcPPPart(a) {
+      const [tid, qid, v] = String(a).split("|"),
+        t = tabOf(tid),
+        q = t && (t.incoming || []).find(x => x.id === qid);
+      if (q) {
+        if (q.type === "VIO") q.zone = v;
+        else q.part = v;
+        log(
+          "Victim Shield",
+          q.from +
+            "'s " +
+            RNAME[q.type] +
+            " Roll Targets " +
+            tabName(t) +
+            "'s " +
+            (q.type === "VIO" ? { O: "Mouth", P: "Pussy", A: "Ass" }[v] : v)
+        );
+      }
+      commit();
+    },
     tcBBSens(d) {
       const R = ST.roll,
         keep = { sovr: R.sovr, sovrD: R.sovrD };
@@ -841,7 +1120,12 @@ REG("Tool Conversion", {
     }
   },
   always: {
-    sync: tcSync,
+    sync: st => {
+      tcSync(st);
+      tcPPSync(st);
+    },
+    rollUI: tcPPRollUI,
+    block: tcPPBlock,
     turnStart: tcTurnStart,
     hurt: tcHurt,
     rest: (st, kind) => {
@@ -865,6 +1149,11 @@ REG("Tool Conversion", {
         D.why.tcTool = "a Tool: Barrier Rolls Disabled";
       }
       // Virtual Illness on a War Trophy: "Sensitivity Rolls are locked to a 10 Sided Dice regardless of their PP"
+      // Perverse Palladium: "While Equipped, Evasion is Disabled" (a Willing one: Enabled)
+      if (D.EVA && tcPPItem(st) && !tcPPWilling(st)) {
+        D.disabled.add("EVA");
+        D.why.ppEva = "Perverse Palladium Equipped: Evasion Disabled";
+      }
       if (fxFlag(st, "sensD10") && D.SEN) {
         D.SEN = 10;
         D.why.sensD10 = "Virus (War Trophy): Sensitivity on d10";

@@ -45312,5 +45312,87 @@
    "b": "Items",
    "q": "Tool Conversion: (Robotification Only) | Inflict 5 True Damage to All Body Parts."
   }
+ ],
+ "v263.equip": [
+  {
+   "b": "Soul",
+   "q": "There are Two Different Perverse Palladium Forms they can become. Each one will Disable Any Height Characteristics they have and transform them into an Unique Item. Their Weight is Determined by whether the Perverse Palladium has Feather or Lead Weight.\n\n| Weight\n\nFeather | 0\n\nLead | 16\n\nNeither | 8"
+  },
+  {
+   "b": "Soul",
+   "q": "While Equipped, Evasion is Disabled."
+  },
+  {
+   "b": "Soul",
+   "q": "Characters can shamelessly use the Body of a Perverse Palladium as a means of protecting themselves. The Body of a Perverse Palladium is surprisingly versatile, changing its size to best serve whoever has Equipped them."
+  },
+  {
+   "b": "Soul",
+   "q": "- It cannot be Integrated."
+  },
+  {
+   "b": "Soul",
+   "q": "Only One Living Armor can be Equipped to the Main Body at one time."
+  }
+ ],
+ "v263.dn": [
+  {
+   "b": "Soul",
+   "q": "As its purpose is to sacrifice its own wellbeing to protect its Owner, a Perverse Palladium has a durable Body. Both forms can Negate Damage. The Amount Negated is Determined by a Dice. Below is the Formula:\n\nMax HP ÷ 5 = Damage Negation Dice Size (Rounded Down)"
+  },
+  {
+   "b": "Physical",
+   "q": "Perverse Palladium The Nanomachines within them are failing to harden, reducing their defenses. The Damage Negation gained from their Tool Form is Disabled."
+  }
+ ],
+ "v263.shield": [
+  {
+   "b": "Soul",
+   "q": "Weight: Varies | HP: Varies | Held\n\nAgainst Any Offensive Roll, the Character will be capable of making An Additional Roll for their Shield. This Shield Roll will always be done with a 100 Sided Dice and is classified as a Reactionary Roll. Succeeding this Roll will allow them to use their Shield to block the incoming Offensive Roll.\n\nThe Limb the Shield is Equipped to will receive a Quarter (Rounded Down) of the Damage that had been inflicted on the Shield. For Arms, If they have Any Lower Arm Armor Pieces Equipped, the Damage will be absorbed by them. This Damage will not force the Character to Drop their Shield. They will only Drop their Shield if the HP of their Limb is Reduced to Zero."
+  },
+  {
+   "b": "Soul",
+   "q": "- All Physical and Spell Damage blocked or directed at the Victim Shield will always Target its Main Body."
+  }
+ ],
+ "v263.shieldRules": [
+  {
+   "b": "Soul",
+   "q": "Because of the unorthodox shape of a Victim Shield, there are a few noticeable differences between it and a more traditional Shield.\n\n- The Victim Shield cannot be used once it is Defeated."
+  },
+  {
+   "b": "Soul",
+   "q": "Weight: Varies | HP: Varies | Held\n\nAgainst Any Offensive Roll, the Character will be capable of making An Additional Roll for their Shield. This Shield Roll will always be done with a 100 Sided Dice and is classified as a Reactionary Roll. Succeeding this Roll will allow them to use their Shield to block the incoming Offensive Roll.\n\nThe Limb the Shield is Equipped to will receive a Quarter (Rounded Down) of the Damage that had been inflicted on the Shield. For Arms, If they have Any Lower Arm Armor Pieces Equipped, the Damage will be absorbed by them. This Damage will not force the Character to Drop their Shield. They will only Drop their Shield if the HP of their Limb is Reduced to Zero.\n\nAny Limb Equipped with a Shield cannot be used to perform Offensive Rolls.\n\nRune Trap, and Devious Trap can Bypass Shields. Fulgur can Bypass its Damage Negation, doing Full Damage to both the Shield and Limb its Equipped to."
+  }
+ ],
+ "v263.shieldLewd": [
+  {
+   "b": "Soul",
+   "q": "- The Character Equipped with the Victim Shield can dictate what Body Parts are Targeted when blocking Lewd or Violate Rolls."
+  }
+ ],
+ "v263.armor": [
+  {
+   "b": "Soul",
+   "q": "Weight: Varies | HP: Varies | Wearable\n\nLiving Armor can be worn while Nude, over Clothing, or even over more traditional Armor to act as an extra layer of protection. It can only prevent Offensive Rolls from Targeting the Main Body of the Character who has it Equipped, but unlike traditional Armor, the Main Body will not receive Any Damage whatsoever whenever Living Armor itself is Damaged. Only One Living Armor can be Equipped to the Main Body at one time."
+  }
+ ],
+ "v263.aim": [
+  {
+   "b": "Soul",
+   "q": "The protection provided by Living Armor is not perfect. Opponents can circumnavigate this protection by either Targeting the Side or Back of their Main Body.\n\nSide\n\nRequires less maneuvering then aiming for their Back, but has a good chance of accidentally hitting the Living Armour instead. Offensive Rolls must be within the Top Forty Percent of their Dice Size to avoid Targeting the Living Armour.\n\nBack\n\nRequires more effort to execute than aiming for their Side, but has a much greater chance to Succeed. Offensive Rolls will Cost Double AP and will avoid Targeting the Living Armour as long as they don’t Roll within the Bottom Twenty Percent of their Dice Size."
+  }
+ ],
+ "v263.willing": [
+  {
+   "b": "Soul",
+   "q": "Perverse Palladium | Evasion Rolls are Enabled while Equipped. This will allow both themselves and the one who they are Equipped to to Evade if either Roll is successful."
+  }
+ ],
+ "v263.sync": [
+  {
+   "b": "Soul",
+   "q": "Each one will Disable Any Height Characteristics they have and transform them into an Unique Item."
+  }
  ]
 }

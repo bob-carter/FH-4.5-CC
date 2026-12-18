@@ -37,6 +37,7 @@ function integFits(st, o, part) {
 }
 // why o can't be Integrated into part ("" = it can)
 function integBlock(st, o, part) {
+  if (o.ppTab) return "A Perverse Palladium cannot be Integrated";
   if (!paItemOK(BYKEY[o.key])) return "Only Weapons, Shields, High Tech and Something Items can be Integrated";
   if (o.paIn) return itemName(o) + " is integrated into Power Armor";
   if (!integParts(st).includes(part)) return part + " can't house an Integrated Item";

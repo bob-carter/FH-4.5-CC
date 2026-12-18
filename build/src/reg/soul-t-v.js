@@ -986,7 +986,7 @@ REG("Transformative Mech Suit", {
     paItem(el) {
       const c = (ST.clothes || []).find(x => x.id === el.dataset.id),
         o = (ST.items || []).find(x => x.id === el.value);
-      if (!c || !paOf(c) || !o || isInteg(o) || !paItemOK(BYKEY[o.key]) || !paFits(BYKEY[o.key], c)) return;
+      if (!c || !paOf(c) || !o || o.ppTab || isInteg(o) || !paItemOK(BYKEY[o.key]) || !paFits(BYKEY[o.key], c)) return;
       o.paIn = c.id;
       o.eq = false;
       delete o.slot;

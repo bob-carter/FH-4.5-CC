@@ -5705,6 +5705,48 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     rule("v262.tech","Tool Conversion: War Trophy (Robotification Only), Perverse Palladium (Robotification Only), Battery Bitch as Tech (EMP Ray, Pulse Grenade, Code Swap, Gremlin, Tech Savvy); EMP Ray: Tool Conversion: (Robotification Only) | Inflict 5 True Damage to All Body Parts",()=>{ const [A,X]=pair(); tool(X,"Robotification",["Perverse Palladium"],A); const g=gremTech(X); const ts=techSavvyTech(X); const tb=techBody(X); tool(X,"Parasitization",["Perverse Palladium"],A);
       return [[true,true,["Tool Conversion: Perverse Palladium"],true,false,false,""],[g.dev,g.char,ts,tb,techBody(X),gremTech(X).dev,tcTechForm(X)]]; });
   }
+  // ---- Tool Conversion: Perverse Palladium, the Victim Shield and Living Armor (v0.7.263.0)
+  {
+    const tool=(X,m,forms,A)=>{ X.cur.conv={m,s:6,by:A?TAB_ID(A):"",forms}; tcSync(X); h.go(X); commit(); };
+    const ppSet=(f,forms)=>{ const [A,X]=pair(); if((forms||[]).includes("Willing Tool")) h.give(X,h.entry("Support Slut","Body")); tool(X,"Robotification",["Perverse Palladium"].concat(forms||[]),A); h.go(A); const r=tcPPEquip(A,X,f); h.go(A); commit(); return [A,X,r,A.items.find(o=>o.ppTab)]; };
+    const atk=(o)=>Object.assign({id:uid(),type:"ATT",dmg:40,part:"Main Body",pct:0.5,label:"Attack",from:"Foe",fromId:"",imbue:[],tried:[],done:[]},o||{});
+    const fix=(f)=>{ const T0=window.__testRand; window.__testRand=()=>0; try { return f(); } finally { window.__testRand=T0; } };
+    rule("v263.equip","Perverse Palladium: Two Different Forms; each transforms them into an Unique Item; Their Weight is Determined by whether the Perverse Palladium has Feather or Lead Weight (Feather 0, Lead 16, Neither 8); While Equipped, Evasion is Disabled; Victim Shield: It cannot be Integrated; Living Armor: Only One Living Armor can be Equipped to the Main Body at one time",()=>{
+      const [A,X,r,o]=ppSet("shield"); const w=itemProps(BYKEY[o.key],o).w, held=itemProps(BYKEY[o.key],o).held, dis=computeFor(A).dice.disabled.has("EVA"), ib=integBlock(A,o,"Left Arm");
+      const ws=["Feather Weight","Lead Weight"].map(n=>{ const c=h.give(X,h.entry(n,"Body")); const v=WEIGHTS[tcPPWeight(X)]; X.chars=X.chars.filter(x=>x!==c); return v; });
+      const r1=[w,held,dis,/cannot be Integrated/.test(ib),ws];
+      const [B,Y,r2]=ppSet("armor"); const Z=h.mk("Z","Enemy","Both"); h.near(Z,B); tool(Z,"Robotification",["Perverse Palladium"],B); h.go(B); const r3=tcPPEquip(B,Z,"armor"); const L=tcActs(B).map(x=>x[0]);
+      return [[8,true,true,true,[0,16],true,true,true,true],r1.concat([/Living Armor/.test(r2),/Only One Living Armor/.test(r3),L.includes("ppEq:shield:"+TAB_ID(Z)),L.includes("ppOff:"+TAB_ID(Y))])]; });
+    rule("v263.dn","Perverse Palladium: Both forms can Negate Damage. Max HP ÷ 5 = Damage Negation Dice Size (Rounded Down); Virus: Perverse Palladium: The Damage Negation gained from their Tool Form is Disabled",()=>{ const [A,X]=ppSet("shield"); const mx=computeFor(X).maxOf("Main Body"); const d0=tcPPDie(X); h.go(A); virusOn(X,{k:""},null,1); h.go(X); const d1=tcPPDie(X);
+      return [[Math.floor(mx/5),0],[d0,d1]]; });
+    rule("v263.shield","Victim Shield: Against Any Offensive Roll, An Additional Roll for their Shield (100 Sided Dice, a Reactionary Roll); All Physical and Spell Damage blocked or directed at the Victim Shield will always Target its Main Body; The Limb the Shield is Equipped to will receive a Quarter (Rounded Down) of the Damage that had been inflicted on the Shield",()=>{
+      const [A,X,,o]=ppSet("shield"); const p=atk(); const btn=/Victim Shield \(d100\)/.test(rxButtons(p)); const rx=RX["Victim Shield"].roll;
+      const xb=computeFor(X).hpOf("Main Body"); const {limb}=shieldLimb(o); const ab=computeFor(A).hpOf(limb); const t=fix(()=>tcPPShield(A,p)); const lost=xb-computeFor(X).hpOf("Main Body"), al=ab-computeFor(A).hpOf(limb);
+      const dn=dnOn()?1:0;
+      return [[true,"SHD",40-dn,Math.floor((40-dn)/4),true],[btn,rx,lost,al,/Victim Shield/.test(t)]]; });
+    rule("v263.shieldRules","Victim Shield: The Victim Shield cannot be used once it is Defeated; Any Limb Equipped with a Shield cannot be used to perform Offensive Rolls; Rune Trap, and Devious Trap can Bypass Shields; Fulgur can Bypass its Damage Negation, doing Full Damage to both the Shield and Limb its Equipped to",()=>{
+      const [A,X,,o]=ppSet("shield"); const w=RX["Victim Shield"].when; const trap=w(atk({sr:"Rune Trap"})), cur=w(atk({type:"CUR"}));
+      A.roll.type="ATT"; A.roll.part=slotParts(o.slot)[0]; const bl=tcPPBlock(A); A.roll.part="";
+      const {limb}=shieldLimb(o); const ab=computeFor(A).hpOf(limb), xb=computeFor(X).hpOf("Main Body"); tcPPShield(A,atk({dmg:20,imbue:["Fulgur: Pure"]})); const fl2=[xb-computeFor(X).hpOf("Main Body"),ab-computeFor(A).hpOf(limb)];
+      X.hp["Main Body"]=0; const def=!!tcPPUse(A,"shield");
+      return [[false,false,true,[20,20],false],[trap,cur,!!bl,fl2,def]]; });
+    rule("v263.shieldLewd","Victim Shield: The Character Equipped with the Victim Shield can dictate what Body Parts are Targeted when blocking Lewd or Violate Rolls",()=>{ const [A,X]=ppSet("shield"); const n0=(X.incoming||[]).length; tcPPShield(A,atk({type:"LEW",dmg:0,part:"Chest"})); const q=X.incoming[X.incoming.length-1]; const pr=A.prompts[A.prompts.length-1]; const b=pr.btns.find(x=>/Head/.test(x.label)); EXTRA_PROMPT.tcPPPart(b.arg);
+      tcPPShield(A,atk({type:"VIO",dmg:0,zone:"P"})); const v=X.incoming[X.incoming.length-1]; const pv=A.prompts[A.prompts.length-1]; EXTRA_PROMPT.tcPPPart(pv.btns.find(x=>x.label==="Ass").arg);
+      return [[2,"Head","A",["Oral","Pussy","Ass"]],[X.incoming.length-n0,q.part,v.zone,pv.btns.map(x=>x.label)]]; });
+    rule("v263.armor","Living Armor: It can only prevent Offensive Rolls from Targeting the Main Body of the Character who has it Equipped, but unlike traditional Armor, the Main Body will not receive Any Damage whatsoever whenever Living Armor itself is Damaged",()=>{
+      const [A,X]=ppSet("armor"); const ab=computeFor(A).hpOf("Main Body"), xb=computeFor(X).hpOf("Main Body"); const p=atk(); (A.incoming=A.incoming||[]).push(p); h.go(A); fix(()=>ENC_ACT.incAccept({dataset:{id:p.id}}));
+      const dn=dnOn()?1:0; const head=tcPPArmor(A,atk({part:"Head"})); h.go(A); const pl=dnPlan(atk()).map(x=>[x.k,x.n]);
+      return [[0,40-dn,"",[["shield",tcPPDie(X)]]],[ab-computeFor(A).hpOf("Main Body"),xb-computeFor(X).hpOf("Main Body"),head,pl]]; });
+    rule("v263.aim","Living Armor: Side: Offensive Rolls must be within the Top Forty Percent of their Dice Size to avoid Targeting the Living Armour; Back: Offensive Rolls will Cost Double AP and will avoid Targeting the Living Armour as long as they don't Roll within the Bottom Twenty Percent of their Dice Size",()=>{
+      const [A,X]=ppSet("armor"); const hit=o=>!!tcPPArmor(A,atk(Object.assign({dmg:0},o)));
+      const r=[hit({laAim:"side",pct:0.7}),hit({laAim:"side",pct:0.5}),hit({laAim:"back",pct:0.3}),hit({laAim:"back",pct:0.1}),hit({pct:0.95})];
+      const B=h.mk("Foe","Enemy","Both"); h.near(B,A); h.go(B); ACT.startBattle(); B.cur.ap=9; B.roll.type="ATT"; B.roll.vs=TAB_ID(A); B.roll.laAim="back"; const ap2=tcAPCost(B,1,null,null); const ui=/Living Armor/.test(tcPPRollUI(B,"ATT")); B.roll.laAim="side"; const ap1=tcAPCost(B,1,null,null);
+      return [[false,true,false,true,true,2,1,true],r.concat([ap2,ap1,ui])]; });
+    rule("v263.willing","Willing Tool Perverse Palladium: Evasion Rolls are Enabled while Equipped. This will allow both themselves and the one who they are Equipped to to Evade if either Roll is successful",()=>{ const [A,X]=ppSet("shield",["Willing Tool"]); const dis=computeFor(A).dice.disabled.has("EVA"); const R=RX["Perverse Palladium: Evasion"]; const has=R.has();
+      const a=R.run(atk({total:0})), b=R.run(atk({total:1e9}));
+      return [[false,true,1,undefined],[dis,has,a.negate,b.negate]]; });
+    rule("v263.sync","Perverse Palladium: an Unique Item while they are one (a Tool no longer a Perverse Palladium is no longer Equipped)",()=>{ const [A,X]=ppSet("armor"); tool(X,"Robotification",["War Trophy"],A); h.go(A); commit(); return [[0],[A.items.filter(o=>o.ppTab).length]]; });
+  }
   // ---- partial build-out 73: Musical Instrument's Pitch (v0.7.224.0)
   {
     rule("v224.pitch","Musical Instrument: Certain Characteristics and Traits gain Improved Versions depending on the Pitch of the Music being played. This is Determined by the Combined Weight of All Equipped Instruments. Incantation | 4 ~ 8 | 0 Mana Cost for Spells. Sonic Boom | 16 Or Higher | Double Damage.",()=>{ const [A]=pair(); const MI=E.find(e=>e.n==="Musical Instrument"&&e.b==="Item"); const a=h.give(A,MI,{eq:true,wt:4}); const b=h.give(A,MI,{eq:true,wt:2}); h.go(A); const p0=musicPitch(A); a.playing=A.cur.turn; const p1=musicPitch(A); A.cur.incant=1; const m1=manaAdj(40,true); b.wt=16; const m2=manaAdj(40,true); A.cur.incant=0; A.roll.spForm="Sonic Boom"; const P={type:"SPELL",dmg:30,label:"Boom"}; REGS["Musical Instrument"].always.send(A,P); A.roll.spForm=""; return [[null,6,0,20,60],[p0,p1,m1,m2,P.dmg]]; });

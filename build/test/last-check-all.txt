@@ -1,7 +1,10 @@
-Full check: current v0.7.262.0 against HEAD (37e4971)
+Full check: current v0.7.263.0 against HEAD (aab8748)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: identical (491 entries)
-Rules: 2899 / 2899 pass
+Tables: 3 differences (491 entries)
+  RX : key order differs
+  RX Perverse Palladium: Evasion: added
+  RX Victim Shield: added
+Rules: 2908 / 2908 pass
 Files: 71 / 71 pass
-PASSED in 250 s
+FAILED in 250 s

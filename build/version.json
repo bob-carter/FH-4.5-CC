@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.262.0",
+  "version": "0.7.263.0",
   "changelog": [
+    {
+      "v": "0.7.263.0",
+      "date": "2026-12-18",
+      "notes": [
+        "Tool Conversion's Perverse Palladium now acts. Another Character can Equip one (a row under Abilities) as a Victim Shield or as Living Armor; it becomes a Unique Item weighing 0 with Feather Weight, 16 with Lead Weight, 8 otherwise. While it is Equipped, the wearer's Evasion is Disabled.",
+        "Victim Shield: a d100 Shield Roll against Offensive Rolls. Damage it blocks goes to its own Main Body, less its Damage Negation dice (its Max HP ÷ 5); the wearer's Limb takes a Quarter (Fulgur: the full Damage). A blocked Lewd or Violate Roll goes on to it, at the part or hole the wearer picks. It can't be used once Defeated and can't be Integrated.",
+        "Living Armor: rolls at the wearer's Main Body hit it instead, and the Main Body takes no Damage. Attackers can aim at the Side (a Top 40% roll avoids it) or the Back (Double AP; avoids it unless the roll is in the Bottom 20%).",
+        "A Willing Perverse Palladium leaves Evasion Enabled and adds its own Evasion Roll as a Reaction. The Virtual Illness Virus Disables its Damage Negation."
+      ]
+    },
     {
       "v": "0.7.262.0",
       "date": "2026-12-18",
