@@ -45000,5 +45000,151 @@
    "b": "Body",
    "q": "PP = Mana Loss Against Exposed"
   }
+ ],
+ "v261.robo": [
+  {
+   "b": "Soul",
+   "q": "Using the power of Nanomachines, a Character can wrest control of their body away from their Opponent. These Nanomachines can be injected with Any Physical Attack, Lewd, or Violate Roll. Once inside, they will begin devouring their Mana to power themselves and modify them into a Tool.\n\nStage | Stage Penalty\n\n1 ~ 5 | +20% Decrease (Rounded Down) in Max Total of MM and MR per Stage.\n\n6 | Converted into Tool.\n\nCharacters with Dedicated Warrior or Mundane are Immune. Likewise, Characters with 0 or Negative MR are Immune."
+  },
+  {
+   "b": "Soul",
+   "q": "By altering the body of the Opponent, Characters can transform captured Opponents into powerful living Tools to strengthen themselves with. Opponents who have been converted into a Tool will have All Offensive Rolls, Barrier Rolls, and Escape Rolls Disabled and be given a different set of abilities depending on what Form they are given."
+  }
+ ],
+ "v261.roboImmune": [
+  {
+   "b": "Soul",
+   "q": "Characters with Dedicated Warrior or Mundane are Immune. Likewise, Characters with 0 or Negative MR are Immune."
+  }
+ ],
+ "v261.obj": [
+  {
+   "b": "Soul",
+   "q": "With clever manipulation of Miasma, the Character can slowly reduce the Opponent into a puppet incapable of any agency with each Successful Curse Roll.\n\nStage | Stage Penalty\n\n1 | AP Cost for Movement is Doubled.\n\n2 | AP Cost for Offensive Rolls is Doubled.\n\n3 | Must Spend 1 AP to use a Trait.\n\n4 | Cost 1 AP to make Evasion and Escape Rolls.\n\n5 | Cost 1 AP to make Struggle and Resistance Rolls.\n\n6 | Converted into Tool."
+  }
+ ],
+ "v261.para": [
+  {
+   "b": "Soul",
+   "q": "By altering the body of the Opponent, Characters can transform captured Opponents into powerful living Tools to strengthen themselves with. Opponents who have been converted into a Tool will have All Offensive Rolls, Barrier Rolls, and Escape Rolls Disabled and be given a different set of abilities depending on what Form they are given.\n\nThere are Three Conversion Methods that can be used to transform an Opponent into a Tool; Parasitization, Objectification, and Robotification. Only One Method can be Chosen. Each Method has Six Stages. With each Stage, the Opponent will be subjected to a Penalty. The Penalties from Lower Stages will persist as the Opponent advances. These Penalties are Removed once they either become Successfully Converted into a Tool or the Opponent moves to a Lower Stage. Opponents cannot be afflicted with multiple different Methods. Once Conversation has been started by one, the Opponent becomes Immune to the remaining two.\n\nCharacters with Incomplete Conversions can Remove the Effects by Resting. A Successful Short Rest will Lower them by One Stage. If done on Stage 1, this will Cancel the Conversion. A Long Rest will Completely Remove the Conversion.\n\nThose who have undergone a Successful Conversion and became a Tool are not as lucky. All changes to their Body due to Conversion into a Tool cannot be reversed or removed unless they regain their Original Form. What they need to accomplish in order to regain their Original Form will depend on which Method was used to Convert them. These cures can be used during an Incomplete Conversion as well.\n\nParasitization\n\nMethodology\n\nThrough the exchange of Sexual Fluids, the Character can implant Opponents with a tiny swarm of Parasites that can weaken and transform them into a Tool. There a Multiple Ways this can be accomplished:\n\n- Ejaculation within Any Orifice.\n- Having their Pussy Juices swallowed when making a Lewd Roll against Oral during an Orgasm.\n- Orgasming while having a Cock or Tentacle inside their Pussy.\n- Consumption of their Milk.\n\nEach time the Opponent exchanges sexual fluids with them they will advance by One Stage.\n\nStage | Stage Penalty\n\n1 | Damage and Mana Loss from Sensitivity Rolls are Doubled.\n\n2 | All Physical and Spell Damage is reduced by Halve (Rounded Down).\n\n3 | Evasion, Escape, and Struggle Rolls must be done with a 10 Sided Dice.\n\n4 | All Offensive Rolls must be done with a 10 Sided Dice.\n\n5 | AP is reduced to 1.\n\n6 | Converted into Tool."
+  }
+ ],
+ "v261.paraHow": [
+  {
+   "b": "Soul",
+   "q": "- Ejaculation within Any Orifice.\n- Having their Pussy Juices swallowed when making a Lewd Roll against Oral during an Orgasm.\n- Orgasming while having a Cock or Tentacle inside their Pussy.\n- Consumption of their Milk."
+  },
+  {
+   "b": "Soul",
+   "q": "Each time the Opponent exchanges sexual fluids with them they will advance by One Stage."
+  }
+ ],
+ "v261.oneMethod": [
+  {
+   "b": "Soul",
+   "q": "There are Three Conversion Methods that can be used to transform an Opponent into a Tool; Parasitization, Objectification, and Robotification. Only One Method can be Chosen. Each Method has Six Stages. With each Stage, the Opponent will be subjected to a Penalty. The Penalties from Lower Stages will persist as the Opponent advances. These Penalties are Removed once they either become Successfully Converted into a Tool or the Opponent moves to a Lower Stage. Opponents cannot be afflicted with multiple different Methods. Once Conversation has been started by one, the Opponent becomes Immune to the remaining two."
+  }
+ ],
+ "v261.rest": [
+  {
+   "b": "Soul",
+   "q": "Characters with Incomplete Conversions can Remove the Effects by Resting. A Successful Short Rest will Lower them by One Stage. If done on Stage 1, this will Cancel the Conversion. A Long Rest will Completely Remove the Conversion."
+  },
+  {
+   "b": "Soul",
+   "q": "Those who have undergone a Successful Conversion and became a Tool are not as lucky. All changes to their Body due to Conversion into a Tool cannot be reversed or removed unless they regain their Original Form. What they need to accomplish in order to regain their Original Form will depend on which Method was used to Convert them. These cures can be used during an Incomplete Conversion as well."
+  }
+ ],
+ "v261.forms": [
+  {
+   "b": "Soul",
+   "q": "There are Seven Different Tool Forms an Opponent can be converted into; Healslut, War Trophy, Perverse Palladium, Seedbed, Sentient Sex Doll , Battery Bitch, and Willing Tool. What Form they can be Converted to depends on what Method was used. Up to Two Forms can be used at Once as long as Both Forms can be achieved with the Same Method."
+  },
+  {
+   "b": "Soul",
+   "q": "Obtainable with Parasitization / Objectification"
+  },
+  {
+   "b": "Soul",
+   "q": "Obtainable with Robotification / Parasitization"
+  }
+ ],
+ "v261.toolBar": [
+  {
+   "b": "Soul",
+   "q": "By altering the body of the Opponent, Characters can transform captured Opponents into powerful living Tools to strengthen themselves with. Opponents who have been converted into a Tool will have All Offensive Rolls, Barrier Rolls, and Escape Rolls Disabled and be given a different set of abilities depending on what Form they are given."
+  }
+ ],
+ "v261.heat": [
+  {
+   "b": "Soul",
+   "q": "Cost: 2 AP | Requires Incendium to Perform.\n\nBy increasing the temperature within the Body, it is possible to create an environment hostile enough to kill the Parasites hosted inside. Careful manipulation of Incendium is required to purge the Parasites without harming the Host. This can be done Once per Turn with a Special 100 Sided Dice.\n\nRoll too low and the Parasites will survive. Rolling too high will kill the Parasites but will inflict Damage to their Main Body Equivalent to Halve (Rounded Down) their Max Main Body HP. The Host will not take Damage if they have either Immunity or Absorption against Incendium.\n\n| Effect\n\n1 ~ 40 | Parasites Survive.\n\n41 ~ 60 | Parasites Purged.\n\n61 ~ 100 | Parasites Purged. Damage Inflicted on Main Body."
+  }
+ ],
+ "v261.ivermectin": [
+  {
+   "b": "Soul",
+   "q": "Requires Apothecary to Create.\n\nA dose of Ivermectin can be used to help rid themselves of Parasites.\n\nAlternatively, those skilled in the art of Concoctions can formulate a potent solution to purge the Host of any Parasites. Unlike a normal Concoction, this one is specialized in only one thing; ridding Parasites. As such, it cannot be given any other Effect.\n\nCreating the Anti-Parasite Concoction requires collecting the Sexual Fluids of the Host by having the Host Orgasm. Both Semen and Pussy Juices can be used as material. The Anti-Parasite Concoction can only be made with fresh Sexual Fluids. As such, the Anti-Parasite Concoction must be crafted immediately after the Host has Orgasmed.\n\nRegardless of which is used, neither will completely cure them. They will instead be reverted back to Stage 4 Parasitization. During this recovery period, Parasitization cannot advance up Stages until they are back to normal.\n\nTaking a dose of Ivermectin or Anti-Parasite Concoction during an Incomplete Conversion will drop them by Two Stages."
+  }
+ ],
+ "v261.conc": [
+  {
+   "b": "Soul",
+   "q": "Creating the Anti-Parasite Concoction requires collecting the Sexual Fluids of the Host by having the Host Orgasm. Both Semen and Pussy Juices can be used as material. The Anti-Parasite Concoction can only be made with fresh Sexual Fluids. As such, the Anti-Parasite Concoction must be crafted immediately after the Host has Orgasmed."
+  }
+ ],
+ "v261.sanitize": [
+  {
+   "b": "Soul",
+   "q": "Cost: 1 AP | Requires Any Sanitization Trait to Perform.\n\nUse Blessed Magic to properly flush out all Parasites from the Host. It’s best to apply this treatment when the Host has an empty stomach. If the Host has eaten any Consumables or Concoctions and has not taken a Rest, they will experience extreme nausea and dizziness. This will last for 5 Turns, Halving (Rounded Down) All Rolls.\n\nCharacters vulnerable to Damage from Sanitization Traits will always be hit with a wave of dizziness, regardless of when they ate."
+  }
+ ],
+ "v261.light": [
+  {
+   "b": "Soul",
+   "q": "Cost: 2 AP | Requires Sacratus to Perform.\n\nBy bathing themselves in purifying light, it is possible to wash away the Miasma that has transformed them. Those with Positive Corruption will experience an unpleasant burning sensation and take Damage to All Body Parts. The Amount of Damage is Directly Equivalent to the Amount of Positive Corruption they have."
+  }
+ ],
+ "v261.exonerate": [
+  {
+   "b": "Soul",
+   "q": "Requires Exonerate to Perform.\n\nJust simply Cast Exonerate to remove the Miasma clinging onto their Body and Soul."
+  }
+ ],
+ "v261.xfer": [
+  {
+   "b": "Soul",
+   "q": "Cost: 1 AP | Requires Malignus to Perform.\n\nMake it someone else’s problem. Pick a Target and begin the transfer process, Removing their status as a Tool from them and inflicting it on the Target. This process takes a bit of concentration and time to complete. The Character initiating the transfer must last 1 Turn without taking Damage."
+  }
+ ],
+ "v261.zap": [
+  {
+   "b": "Soul",
+   "q": "Cost: 2 AP | Requires Fulgur to Perform.\n\nZap! Overload the Nanomachines with electrons. There is a chance the Tool cannot withstand the shocks running through their insides, inflicting Paralyzed on them and dropping their Head HP to Zero. The one administering the shocks will Roll a Special 100 Sided Dice while the Tool on the receiving end makes a Struggle Roll. As long as the Struggle Roll is Equal or Greater than the Special Roll they will suffer no negative consequences. Even if they Fail the Roll, their Tool Form will still be Removed.\n\nNo Rolls are needed if they have either Immunity or Absorption against Fulgur."
+  }
+ ],
+ "v261.hack": [
+  {
+   "b": "Soul",
+   "q": "Cost: 1 AP | Requires Any Tech Savvy Trait to Perform\n\nPermanently shut down the Nanomachines. This will cause the Tool to Temporarily Shut Down as well, preventing them from making Any Actions for 1 Turn."
+  }
+ ],
+ "v261.degauss": [
+  {
+   "b": "Soul",
+   "q": "Requires Polarity Charge to Perform.\n\nDisrupt the systems upkeeping the functions of the Nanomachines. A Charge must be placed onto the Tool and allowed to Remain for 3 Consecutive Turns without being Removed."
+  }
+ ],
+ "v261.ivPrevent": [
+  {
+   "b": "Items",
+   "q": "Ivermectin | Prevents and Removes Parasitization. | Inflicted with Weakness. Cannot be Removed until Side Effect wears off."
+  }
+ ],
+ "v261.anyForm": [
+  {
+   "b": "Curses",
+   "q": "Tool Conversion | Can choose Any Tool Form regardless of the Method."
+  }
  ]
 }

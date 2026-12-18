@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.260.0",
+  "version": "0.7.261.0",
   "changelog": [
+    {
+      "v": "0.7.261.0",
+      "date": "2026-12-18",
+      "notes": [
+        "Tool Conversion: the Conversion of an Opponent now works. Parasitization advances a Stage with each exchange of Sexual Fluids (Ejaculation in any orifice, Pussy Juices swallowed, an Orgasm with their Cock or Tentacle inside, Milk), Objectification with each Successful Curse Roll, Robotification with each Physical Attack, Lewd or Violate Roll (Dedicated Warrior, Mundane and 0 MR are immune). Each Stage's Penalty shows as one effect on them; at Stage 6 they become a Tool (Offensive, Barrier and Escape Rolls Disabled) and the converter picks the Tool Form.",
+        "Tool Conversion: Short Rests lower an Incomplete Conversion one Stage, Long Rests remove it. The cures are a row under Abilities for whoever can perform them: Heat, the Anti-Parasite Concoction, Sanitize, Light, Form Transfer, Electricity and Hacking; Ivermectin, Exonerate and Degaussing work on their own.",
+        "The Tool Forms' own effects come in the next versions."
+      ]
+    },
     {
       "v": "0.7.260.0",
       "date": "2026-12-17",

@@ -195,6 +195,7 @@ blocks using an Active.
 | `tech.js` | Tech and Mana Batteries |
 | `integ.js` | Items Integrated into Body Parts (Cybernetics, Metallic Frame) |
 | `cymods.js` | Cybernetics Mods with an effect of their own: `cyMod` (how many work now), the Mind Mods' Blocks, `cyActs` (the moves) |
+| `toolconv.js` | Tool Conversion (Soul): an Opponent's Conversion (`cur.conv`: Method, Stage, Tool Forms), the Stage Penalties as one effect (`tcSync`), the cures under Abilities (`tcActs`), Rests |
 | `elevation.js` | Elevation Levels: `elevOf`, `elevSet`, `elevForce`, `elevWays` (the buttons), `elevMeans`, Subsurface, `elevTurnStart` |
 | `body-a-e.js`, `body-f-l.js`, `body-m-r.js`, `body-s-w.js` | Body Characteristics, alphabetical |
 | `soul-a-d.js`, `soul-e-h.js`, `soul-i-r.js`, `soul-s.js`, `soul-t-v.js` | Soul Characteristics |

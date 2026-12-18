@@ -1613,6 +1613,36 @@
    "cleared": [
     "cyBattleReset"
    ]
+  },
+  "conv": {
+   "lifetime": "saved",
+   "note": "Tool Conversion: this character's Conversion {m, s, by, forms, hold} (reg/toolconv.js)",
+   "cleared": []
+  },
+  "ate": {
+   "lifetime": "saved",
+   "note": "a Consumable or Concoction taken since the last Rest (Tool Conversion's Sanitize)",
+   "cleared": []
+  },
+  "orgFresh": {
+   "lifetime": "saved",
+   "note": "they just Orgasmed, until their Turn ends (the Anti-Parasite Concoction needs fresh Sexual Fluids)",
+   "cleared": []
+  },
+  "tcHeat": {
+   "lifetime": "saved",
+   "note": "the Turn Heat (Tool Conversion) was last used",
+   "cleared": []
+  },
+  "tcXfer": {
+   "lifetime": "saved",
+   "note": "a Form Transfer begun {from, to, turn}",
+   "cleared": []
+  },
+  "tcDeg": {
+   "lifetime": "saved",
+   "note": "Degaussing: Turns in a row with a Charge",
+   "cleared": []
   }
  }
 }

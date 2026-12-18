@@ -373,7 +373,10 @@ const PILLS = {
     { immuneG: "Hallucikinesis", note: "Immune to Hallucikinesis" },
     { flags: { elemX2: 1 }, note: "Double damage from Elemental-imbued actions" }
   ],
-  "Ivermectin": [{ note: "Parasitization prevented and removed (apply by hand)" }, { status: "Weakness" }],
+  "Ivermectin": [
+    { note: "Parasitization: a Tool back to Stage 4, an Incomplete one down Two Stages" },
+    { status: "Weakness" }
+  ],
   "Medroxyprogesterone": [{ note: "Can't be impregnated" }, { status: "Stunted" }],
   "Morphine": [
     {
@@ -560,6 +563,8 @@ function pillDose(st, o, t, inj) {
       t.status.push({ name: "Overdosed", turns: null });
       x += " · Overdosed";
     }
+    if (name === "Ivermectin") x += tcMedicate(t, "Ivermectin"); // Tool Conversion: Medication (reg/toolconv.js)
+    t.cur.ate = 1; // a Consumable taken (Sanitize's nausea)
     return x;
   }
 }

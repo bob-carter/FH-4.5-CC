@@ -135,14 +135,6 @@
    "p": "Open the Symbiont as its own tab with its own HP and AP (spawnTab), kept separate from the host's modifiers.",
    "missed": 1
   },
-  "Tool Conversion": {
-   "x": "By altering the body of the Opponent, Characters can transform captured Opponents into powerful living Tools to strengthen themselves with. Opponents who have been converted into a Tool will have All Offensive Rolls, Barrier Rolls, and Escape Rolls Disabled and be given a different set of abilities depending on what Form they are given. There are Three Conversion Methods that can be used to transform an Opponent into",
-   "blk": "ONE",
-   "kind": "main effect missing",
-   "now": "Corruption +60; the method can be picked.",
-   "p": "The six-stage conversion of captured opponents into Tools for each method (Parasitization, Objectification, Robotification), with the disabled rolls and Tool abilities.",
-   "missed": 1
-  },
   "Adhesive Bandages": {
    "x": "Perfect for types of small boo-boos. Temporarily Negates Bleed on a\nBody Part as long as the Damage from Bleed is Equal or Less than 10.\nCannot prevent future afflictions of Bleed.",
    "blk": "IEXP",
@@ -1431,11 +1423,6 @@
    "Lasting: choosing what a Secondary replaces past the Max, prerequisites, Subcategory replacements (Bestial, Multi, Missing Limb), a removed Tentacle Main taking its Secondaries; the Single-Turn Toxin effect; Item Proficiency's AP change."
   ],
   [
-   "Pills & Injectables",
-   "Pill (from next turn, 5 turns, then side effects 5 turns) or Injectable (both now, 3 turns); the chart’s Benefits and Side Effects (modifiers, flags, Status Effects, immunity to a Magic group, doubled PP / HP gain, the True Damage side effects, Zero HP penalties negated, no PP gain); Overdosed after Max Total HP ÷ 40 doses and the defeat on another dose; rests reset the count; force-feeding an Opponent a Pill (Violate) or injecting one (Attack); Injectables need a Limb not Covered by an Armor Piece; Caffeine's +1 AP for All Actions and Gabapentin's Cannot Roll against Ahegao.",
-   "Ivermectin's Parasitization (no Parasitization in the sheet)."
-  ],
-  [
    "Earwear",
    "Earplugs negate voice effects and come out on a Grapple; Earmuffs prevent Frigid / Chilled; Headphones keep Sensational Dancer's rhythm.",
    "Headphones' The Art of War boost (Custom Traits aren't built); Earplugs don't negate Custom Acoustikinesis Audible Spells."
@@ -1579,6 +1566,11 @@
    "Disenchant",
    "Disabling Enchanted Items' effects; undoing Fashionista and Item Shift; Enhanced Armory removed at a Rest.",
    "Undoing Berith: All That Glitters (Seal: Berith isn't built)."
+  ],
+  [
+   "Tool Conversion",
+   "The Conversion of an Opponent by each Method: Parasitization (Ejaculation, Pussy Juices, Orgasm with them inside, Milk), Objectification (each Successful Curse Roll), Robotification (Physical Attack, Lewd or Violate; Dedicated Warrior, Mundane and 0 MR immune); the six Stages and their Penalties; one Method per Opponent; Short and Long Rests; a Tool's Offensive, Barrier and Escape Rolls Disabled; the Tool Form picked (up to Two of the Method, Any with Refined Gold); every cure (Heat, Ivermectin and the Anti-Parasite Concoction, Sanitize, Light, Exonerate, Form Transfer, Electricity, Degaussing, Hacking).",
+   "The Tool Forms' own effects: Healslut, War Trophy, Perverse Palladium (Victim Shield, Living Armor), Seedbed, Sentient Sex Doll (Stretchable Onahole, Bad Dildo), Battery Bitch, Willing Tool."
   ]
  ],
  "boosts": [

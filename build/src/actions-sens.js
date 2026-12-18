@@ -134,6 +134,10 @@ function sensRollRaw(extra, label) {
   if (C.flags.sensDmgHalf) dmg = fl(dmg / 2);
   if (C.flags.dmgTakenHalf) dmg = fl(dmg / 2);
   if (C.flags.dmgTakenX) dmg *= 2;
+  if (fxFlag(ST, "tcSens")) {
+    dmg *= 2; // Parasitization Stage 1: Damage and Mana Loss from Sensitivity Rolls are Doubled
+    manaLoss *= 2;
+  }
   dmg *= zoneX;
   dmg *= (ST.cur.sensMul ?? 1) * (ST.cur.sexDmgX ?? 1);
   // Profane: Pained Existence (HP damage ×2) and Cracked Basin (Mana lost ×2), each pick
@@ -314,6 +318,7 @@ function sensRollRaw(extra, label) {
     applied.push(numbEnd(ST, hold, "20 Sensitivity Rolls"));
   if (total >= 56 && chart !== "Cock") {
     ST.orgasms++;
+    if (REG_N) applied.push(...regFire("orgasmed", ST).filter(x => typeof x === "string"));
     if (ct) ST.cur.orgBattle = 1;
     {
       const sb = sustainBreak(ST, "Orgasm");
@@ -489,7 +494,8 @@ function climax() {
   ST.cur.pp = Math.max(0, ST.cur.pp - 800);
   ST.orgasms++;
   if (auto("corrTrack")) ST.cur.orgBattle = 1;
-  orgasmNotice(ST, "Climax: PP " + before + " → " + ST.cur.pp);
+  const og = REG_N ? regFire("orgasmed", ST).filter(x => typeof x === "string") : [];
+  orgasmNotice(ST, "Climax: PP " + before + " → " + ST.cur.pp + (og.length ? " · " + og.join(" · ") : ""));
   log(
     "Climax",
     "PP " + before + " → " + ST.cur.pp + " · Orgasm logged (#" + ST.orgasms + " this battle)",

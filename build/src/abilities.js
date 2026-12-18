@@ -510,6 +510,8 @@ function abilCost(e, A) {
     const ap = m.match(/(?:Cost: |AP Cost: )(\d+) AP/i);
     if (ap) c.AP = +ap[1];
   }
+  // Objectification Stage 3 (effect flag tcTraitAP): "Must Spend 1 AP to use a Trait"
+  if (e && fxFlag(ST, "tcTraitAP") && ["Physical", "Magic", "BCTrait"].includes(e.b)) c.AP = Math.max(c.AP | 0, 1);
   return c;
 }
 const abilOnce = (e, A) =>

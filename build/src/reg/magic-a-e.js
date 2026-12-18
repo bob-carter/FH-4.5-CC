@@ -1767,7 +1767,10 @@ function exgItem(t, v) {
 }
 // Exonerate: the target chooses a Curse to remove (it must be willing)
 REG("Exonerate", {
-  spellLand: p => sanitizeLand(p, "exonerate"),
+  // and "Just simply Cast Exonerate to remove the Miasma clinging onto their Body and Soul" (Objectification: reg/toolconv.js)
+  spellLand: p =>
+    sanitizeLand(p, "exonerate") +
+    (tcOf(ST) && tcOf(ST).m === "Objectification" ? " · " + tcClear(ST, "Exonerate") : ""),
   // boosted: its Mana cost uses this Spell tier
   boostTier: "Major",
   prompts: {

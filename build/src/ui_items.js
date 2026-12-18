@@ -566,6 +566,7 @@ function useItem(i) {
   }
   if (o.combo) res = (res || "used") + comboSpend(ST, o);
   if (e.s === "Something") o.usedTurn = ST.cur.turn;
+  if (e.s === "Consumable") ST.cur.ate = 1; // eaten since the last Rest (Tool Conversion's Sanitize)
   let ipx = "";
   if (qd) {
     o.qdN = (o.qdN | 0) + 1;

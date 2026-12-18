@@ -2599,6 +2599,18 @@ const ENC_ACT = {
       ST.cur.ap--;
       log("Broken Leg", "Evading costs 1 AP");
     }
+    // a Reactionary Roll that costs 1 AP (Objectification Stages 4 and 5: effect flag rxAP)
+    {
+      const rx = fxList(ST).find(e => e.flags && (e.flags.rxAP || []).includes(k));
+      if (rx && auto("abilityCost")) {
+        if ((ST.cur.ap | 0) < 1) {
+          note(rx.name + ": " + RNAME[k] + " costs 1 AP.");
+          return;
+        }
+        ST.cur.ap--;
+        log(rx.name, RNAME[k] + " costs 1 AP");
+      }
+    }
     const dd = k === "EVA" && hdbOn(ST) && ST.cur.inBattle ? null : p.defDice; // Higher Dimensional Body: no Dice Size Reduction
     if (dd && dd[k] === 0) {
       log("✕ " + RNAME[k] + " disabled", "its dice size went below d10 against " + p.from);

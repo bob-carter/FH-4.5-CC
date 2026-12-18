@@ -362,6 +362,7 @@ function vialMake(st, f) {
 }
 // a Concoction (f: its effects L, Lingering turns lt, Lasting rests lr, ×x with Milk) drunk by t, made by by
 function apoDrink(by, f, t) {
+  if (t && t.cur) t.cur.ate = 1; // a Concoction taken since the last Rest (Tool Conversion's Sanitize)
   return (
     f.L.filter(c => c.fx !== "milk")
       .map(c => apoApply(by, Object.assign({ x: f.x }, c), t, f.lt, f.lr))

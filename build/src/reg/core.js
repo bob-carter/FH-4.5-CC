@@ -320,6 +320,7 @@ const REG_HOOKS = [
   "trueDealt",
   "sensSkipPost",
   "orgasm",
+  "orgasmed", // a real Orgasm (a Sensitivity Roll of 56+ outside the Cock chart, a Climax): not every Sensitivity Roll as orgasm
   "ejacRow",
   "ejacGift",
   "cumInto",
