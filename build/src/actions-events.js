@@ -2185,7 +2185,17 @@ function clothEnforce(i, why) {
   }
   const k = clothConflict(c, ST.clothes);
   if (!k) {
-    const u = why === "wear" ? clothUnder(c, ST.clothes) : null;
+    const u = why === "wear" ? clothUnder(c, ST.clothes) : null,
+      it =
+        why === "wear" && !u
+          ? Object.keys(c.parts || {})
+              .map(p => wearItemOver(ST, p, WEAR_CLOTH[c.layer] ?? 9))
+              .find(Boolean)
+          : null;
+    if (it) {
+      c.eq = false;
+      note("Can't wear " + c.name + " under " + itemName(it) + ": take it off first.");
+    }
     if (u) {
       c.eq = false;
       note("Can't wear " + c.name + " under " + u.other.name + " (" + u.parts.join(", ") + "): take it off first.");

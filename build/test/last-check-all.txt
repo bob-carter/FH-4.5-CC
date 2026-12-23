@@ -1,17 +1,8 @@
-Full check: current v0.7.279.0 against HEAD (5789c20)
-Goldens: 2443 / 2444 match; 1 differ: Mod:Tsukumogami (setup: state)
-Interactions: 25 / 26 match
-  casting: rows log
-Tables: 9 differences (503 entries)
-  ABIL : key order differs
-  ABIL Minion Recruitment: differs
-  ABIL Apothecary: differs
-  ABIL Otherworldly Entity: differs
-  ABIL Talisman User: differs
-  ABIL Inked: added
-  ABIL Tainted: added
-  RX Talisman User: differs
-  ADV Item Proficiency: differs
-Rules: 3171 / 3171 pass
+Full check: current v0.7.280.0 against HEAD (02339cb)
+Goldens: 2444 / 2444 match
+Interactions: 26 / 26 match
+Tables: 1 differences (505 entries)
+  SR Draconic Spirit: differs
+Rules: 3181 / 3181 pass
 Files: 71 / 71 pass
-FAILED in 115 s
+FAILED in 113 s

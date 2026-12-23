@@ -47476,5 +47476,85 @@
    "b": "Items",
    "q": "Habitual Defense | Double Damage Penalty from Destroyed Armor Pieces does not apply, but Armor Weight is not lowered."
   }
+ ],
+ "v280.five": [
+  {
+   "b": "Base",
+   "q": "There are Five Types of Wearable Items; Body Adornments, Underclothes, Outerwear, Overwear, and Over Adornments."
+  },
+  {
+   "b": "Items",
+   "q": "There are Five Types of Wearable Items; Body Adornments, Underclothes, Outerwear, Overwear, and Over Adornments."
+  }
+ ],
+ "v280.order": [
+  {
+   "b": "Base",
+   "q": "The Same Body Part can be Equipped by All Five Wearable Types. Actions can only Target Wearable Items Equipped to or Covering the Same Body Parts in a Specific Order. This includes Actions made by the Wearer themselves, such as Equipping, Unequipping, and Restoring ID."
+  },
+  {
+   "b": "Items",
+   "q": "The Same Body Part can be Equipped by All Five Wearable Types. Actions can only Target Wearable Items Equipped to or Covering the Same Body Parts in a Specific Order. This includes Actions made by the Wearer themselves, such as Equipping, Unequipping, and Restoring ID."
+  },
+  {
+   "b": "Base",
+   "q": "| Over Adornments Overwear Outerwear Underclothes Body Adornments"
+  }
+ ],
+ "v280.zero": [
+  {
+   "b": "Base",
+   "q": "As long as the CD of the Wearable Item that is Equipped to or Covering the Targeted Body Part has been Reduced to Zero, the Action can Target the Next Wearable Type in the succession."
+  },
+  {
+   "b": "Items",
+   "q": "As long as the CD of the Wearable Item that is Equipped to or Covering the Targeted Body Part has been Reduced to Zero, the Action can Target the Next Wearable Type in the succession."
+  }
+ ],
+ "v280.self": [
+  {
+   "b": "Base",
+   "q": "The Same Body Part can be Equipped by All Five Wearable Types. Actions can only Target Wearable Items Equipped to or Covering the Same Body Parts in a Specific Order. This includes Actions made by the Wearer themselves, such as Equipping, Unequipping, and Restoring ID."
+  },
+  {
+   "b": "Items",
+   "q": "The Same Body Part can be Equipped by All Five Wearable Types. Actions can only Target Wearable Items Equipped to or Covering the Same Body Parts in a Specific Order. This includes Actions made by the Wearer themselves, such as Equipping, Unequipping, and Restoring ID."
+  }
+ ],
+ "v280.pasty": [
+  {
+   "b": "Base",
+   "q": "The Same Body Part can be Equipped by All Five Wearable Types. Actions can only Target Wearable Items Equipped to or Covering the Same Body Parts in a Specific Order. This includes Actions made by the Wearer themselves, such as Equipping, Unequipping, and Restoring ID."
+  }
+ ],
+ "v280.simple": [
+  {
+   "b": "Base",
+   "q": "The Same Body Part can be Equipped by All Five Wearable Types. Actions can only Target Wearable Items Equipped to or Covering the Same Body Parts in a Specific Order. This includes Actions made by the Wearer themselves, such as Equipping, Unequipping, and Restoring ID."
+  }
+ ],
+ "v280.partRolls": [
+  {
+   "b": "Base",
+   "q": "Actions that Target Multiple Body Parts or Characters which Require a Roll can be either done with a Single Roll or up to a Max of Six Rolls."
+  }
+ ],
+ "v280.partHit": [
+  {
+   "b": "Base",
+   "q": "Actions that Target Multiple Body Parts or Characters which Require a Roll can be either done with a Single Roll or up to a Max of Six Rolls."
+  }
+ ],
+ "v280.react": [
+  {
+   "b": "Base",
+   "q": "Likewise, Reactionary Rolls against Actions that Target Multiple Body Parts at Once can be done as either a Single Roll or for Each Body Part that is Targeted."
+  }
+ ],
+ "v280.whirl": [
+  {
+   "b": "Base",
+   "q": "Actions that Target Multiple Body Parts or Characters which Require a Roll can be either done with a Single Roll or up to a Max of Six Rolls."
+  }
  ]
 }

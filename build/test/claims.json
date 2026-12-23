@@ -696,10 +696,6 @@
    "s": "flavour",
    "why": "Neutral Actions are written in the Post"
   },
-  "Base|Action Order|Likewise, Reactionary Rolls against Actions that Target Multiple Body Parts at Once can be done as e": {
-   "s": "gap",
-   "why": "Action Order: main effect missing: a Reaction to an Action that Targets several Body Parts at once is always one Roll; reacting once per Body Part is left to the player (claim check v4 sample, 2026-11-24)"
-  },
   "Base|Roll Modifiers|All Roll Multipliers or Dividers (Double / Triple / Quadruple) are applied to the Roll itself. Addit": {
    "s": "built",
    "where": "engine.js rollTotal: multipliers on the roll, additive modifiers after, multipliers and dividers combined, clamped to 1–100"
@@ -1451,14 +1447,6 @@
   "Base|Wearable|All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable.": {
    "s": "built",
    "where": "Held Wearables: o.holdWear makes a Wearable a Held Item in any limb that holds items (Legs with Right To Bear Legs, the Mouth with Mouthful); its effects are off while Held (itemProps, compute, registry; more.js, engine.js, reg/core.js; Holding picker in beta-play.js); check v188.holdWear"
-  },
-  "Base|Wearable Types|There are Five Types of Wearable Items; Body Adornments, Underclothes, Outerwear, Overwear, and Over": {
-   "s": "gap",
-   "why": "Body Adornments and Over Adornments aren't Wearable Types on the sheet (clothing layers are Underwear, Outerwear, Overwear and Armor) (claim check v49)"
-  },
-  "Base|Wearable Types|The Same Body Part can be Equipped by All Five Wearable Types. Actions can only Target Wearable Item": {
-   "s": "gap",
-   "why": "The targeting order over all Five Wearable Types (Body Adornments and Over Adornments have no layer) (claim check v49)"
   },
   "Base|Body Adornments|Ex:": {
    "s": "flavour",
@@ -16316,14 +16304,6 @@
   "Items|Wearable|All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable.": {
    "s": "built",
    "where": "Held Wearables: o.holdWear makes a Wearable a Held Item in any limb that holds items (Legs with Right To Bear Legs, the Mouth with Mouthful); its effects are off while Held (itemProps, compute, registry; more.js, engine.js, reg/core.js; Holding picker in beta-play.js); check v188.holdWear"
-  },
-  "Items|Wearable Types|There are Five Types of Wearable Items; Body Adornments, Underclothes, Outerwear, Overwear, and Over": {
-   "s": "gap",
-   "why": "Body Adornments and Over Adornments aren't Wearable Types on the sheet (claim check v49)"
-  },
-  "Items|Wearable Types|The Same Body Part can be Equipped by All Five Wearable Types. Actions can only Target Wearable Item": {
-   "s": "gap",
-   "why": "The targeting order over all Five Wearable Types (no Body / Over Adornment layers) (claim check v49)"
   },
   "Items|Body Adornments|Ex:": {
    "s": "flavour",

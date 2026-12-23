@@ -184,8 +184,13 @@ function bpWhere(p) {
         ? holeFor(p.zone) || ZONENAME[p.zone] || p.zone
         : p.type === "LEW"
           ? (p.part || "—") + " (" + (ZONENAME[p.zone] || p.zone) + ")"
-          : p.part || "—";
+          : (p.part || "—") + partsMore(p);
 }
+// the other Body Parts one roll reaches (Dense, Breath, Whirlwind Dance with Music)
+const partsMore = p => {
+  const L = (p.multiParts || []).filter(x => x !== p.part);
+  return L.length ? ", and also " + L.join(", ") : "";
+};
 // a Sensitivity Roll waiting as a reaction (encounter.js sensQueue), and the steps a Sensitivity Roll brings (Orgasm, follow-up
 // rolls, ejaculation: prompts tagged rx "sens"): React cards like the ones for incoming rolls
 function bpSensCard(s, q, n, many) {
@@ -255,7 +260,7 @@ function bpReact(s, T) {
       (dnNow
         ? `<button class="bpbig primary" data-a="bpDN" data-id="${p.id}" title="Roll Damage Negation and take what is left of the hit">Damage Negation <span class="num">${esc(dnTxt)}</span></button>`
         : "");
-    const others = reactButtons(p, first) + rxButtons(p) + (p.dnRolled ? dnButton(p) : ""),
+    const others = splitBtn(p) + reactButtons(p, first) + rxButtons(p) + (p.dnRolled ? dnButton(p) : ""),
       holds = holdOptions(p) ? holdOptions(p) + boundOptions(p) : "";
     return `<div class="bpcard prompt" style="--rkc:${bpRkVar(p.type)}">${L.length > 1 ? `<span class="bpn rxnum">${n + 1}</span>` : ""}<div class="bplbl warn">${esc(p.from)} → ${esc(tabName(s))}</div>
      <div class="bptot"><span class="num">${p.total}</span><span><b>${esc(p.label)}</b>${p.top ? " · top 20%" : ""}<br><span class="muted small">at ${esc(bpWhere(p))}</span></span></div>
@@ -687,7 +692,7 @@ function bpTargets(s) {
   // Whirlwind Dance: an Attack into a whole group (2 AP)
   if ((R.type === "ATT" || srWhirl()) && regRule(ST, "whirlwind"))
     h += tg("roll.whirl", R.whirl, "Whirlwind Dance (AOE, 2 AP)");
-  if (mode !== "single" && rollTargets().length > 1) h += bpRow("Rolls", nRollsSel(R));
+  if ((mode !== "single" && rollTargets().length > 1) || partsRoll()) h += bpRow("Rolls", nRollsSel(R));
   if (mode === "omni")
     return (
       h +
@@ -877,6 +882,7 @@ function bpTargets(s) {
       });
     lab = `The ${esc(bpName(t, n))} is fully armored: tap the Armor section the Attack lands on <button class="sm" data-a="bpCovClose">Back</button>`;
   }
+  if (R.vsAim === "cloth") h += wornOverTxt(t, clothTargetParts(t));
   h +=
     `<div class="bplbl">${lab}</div>` +
     bpFigure(t, tC, P, {

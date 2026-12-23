@@ -224,7 +224,7 @@ function renderIncoming() {
       const next = contestKeys(p, first).length ? first : chain[1] || first;
       const contests = contestKeys(p, next);
       const noStep = !contests.length;
-      const others = reactButtons(p, first) + rxButtons(p) + dnButton(p);
+      const others = splitBtn(p) + reactButtons(p, first) + rxButtons(p) + dnButton(p);
       return `<div class="prompt">${L.length > 1 ? `<b class="rxnum">${cardI + 1}</b> ` : ""}<b>${esc(p.from)}</b> rolled <b>${esc(p.label)}</b> = <b>${p.total}</b>${p.top ? " (top 20%)" : ""} at your <b>${p.cloth ? esc(p.cloth.part + " clothing (" + p.cloth.name + (p.cloth.whole ? ", whole piece" : "") + ")") : esc(p.type === "VIO" ? holeFor(p.zone) || ZONENAME[p.zone] || p.zone : p.type === "LEW" ? (p.part || "—") + " (" + (ZONENAME[p.zone] || p.zone) + ")" : p.part || "—")}</b>.<div class="small">If it lands: ${esc(p.cloth ? clothOutText(p) : p.textSpell && p.type === "ATT" ? p.textSpell + " takes effect (see its rule text)" : OUT_TEXT[p.type] ? OUT_TEXT[p.type](p) : p.label)}.${p.tried && p.tried.length ? ` <span class="muted">Already failed: ${p.tried.map(t => esc(t)).join(", ")}.</span>` : ""}${p.sent ? ` <span class="muted">Sent in state ${p.sent | 0}.</span>` : ""}</div>${rxOrderHTML(p)}
       <div class="flex" style="margin-top:6px">${contests
         .map(
@@ -343,12 +343,46 @@ function rollTargetsRaw() {
 const isSpellRoll = () => ST.roll.type.startsWith("SPELL:") || ST.roll.type.startsWith("TSPELL:");
 const multiTarget = () => rollMode() !== "single";
 // Action Order: a Single Roll for every target, or up to Six Rolls (roll.nRolls)
+// Actions that Target several Body Parts of one Character: Dense, Breath, Whirlwind Dance with Music
+const partsRoll = () => {
+  const t = ST.roll.type || "";
+  return (
+    denseAim() ||
+    (/^SR:/.test(t) && !!(curSR() || {}).allParts) ||
+    (rollMode() === "whirl" && typeof musicOn === "function" && musicOn(ST) && rollTargets().length === 1)
+  );
+};
+// "Likewise, Reactionary Rolls against Actions that Target Multiple Body Parts at Once can be done as either a Single Roll or for Each
+// Body Part that is Targeted": the incoming roll becomes one for each Body Part, each with its own reaction and outcome
+const canSplit = p => !!p && !p.item && !p.cloth && !(p.tried || []).length && (p.multiParts || []).length > 1;
+function splitParts(st, p) {
+  const L = st.incoming || [],
+    i = L.indexOf(p),
+    has = computeFor(st).parts.map(x => x.n);
+  if (i < 0 || !canSplit(p)) return;
+  const P = [p.part].concat(p.multiParts.filter(x => x !== p.part)).filter(x => has.includes(x)),
+    base = JSON.stringify(p),
+    lab = p.label;
+  L.splice(i, 1, ...P.map((x, j) => partCopy(j ? JSON.parse(base) : p, x, j, lab + " (" + x + ")")));
+}
+// one Body Part's share; Equipped Items (Dense) are hit once, with the first
+function partCopy(p, x, j, label) {
+  if (j) {
+    p.id = uid();
+    delete p.dense;
+  }
+  return Object.assign(p, { part: x, multiParts: [x], label });
+}
+const splitBtn = p =>
+  canSplit(p)
+    ? `<button class="sm" data-a="incParts" data-id="${p.id}" title="Action Order: a Reactionary Roll for Each Body Part that is Targeted, instead of a Single Roll">React for each Body Part (${p.multiParts.length})</button>`
+    : "";
 const nRollsSel = R =>
   sel(
     "roll.nRolls",
     [1, 2, 3, 4, 5, 6].map(n => [n, n === 1 ? "Single Roll" : n + " Rolls"]),
     +R.nRolls || 1,
-    'title="Action Order: a Single Roll for every target, or up to Six Rolls (the targets after the first get their own)"'
+    'title="Action Order: a Single Roll for every target (or Body Part), or up to Six Rolls (the ones after the first get their own)"'
   );
 // Physical attacks need the target Near (Sharpshooter / Vacuum Blast reach further); Spells take −10 against Distant
 // rule spellsNear (Sharpshooter): their Spells only reach Near
@@ -587,7 +621,8 @@ function vsControls() {
   if (aoeItemsCan())
     h += `<div class="shrink"><label>&nbsp;</label>${chk("roll.aoeItems", R.aoeItems, "Target Items (on the Main Body)")}</div>`;
   const T = rollTargets();
-  if (mode !== "single" && T.length > 1) h += `<div class="shrink"><label>Rolls</label>${nRollsSel(R)}</div>`;
+  if ((mode !== "single" && T.length > 1) || partsRoll())
+    h += `<div class="shrink"><label>Rolls</label>${nRollsSel(R)}</div>`;
   const t = mode === "single" ? T[0] : null;
   if (t) {
     const tC = computeFor(t);
@@ -1683,21 +1718,22 @@ function sendIncoming(info) {
   const nR = multi && info.sep ? Math.min(6, Math.max(1, +R.nRolls || 1)) : 1,
     rolls = [info],
     rollsTxt = [];
+  const again = () => {
+    const dice = info.rawDice,
+      raw = rnd(dice),
+      s = info.sep;
+    return Object.assign({}, info, {
+      total: clamp(info.total + fl(raw * s.factor) - fl(info.rawRoll * s.factor), 1, s.cap),
+      rawRoll: raw,
+      pct: raw / dice,
+      top: raw >= dice - fl(dice * 0.2) + 1,
+      bot: raw <= fl(dice * 0.2),
+      disoHi: null
+    });
+  };
   const infoFor = k => {
     if (nR < 2 || k >= nR) return info;
-    if (!rolls[k]) {
-      const dice = info.rawDice,
-        raw = rnd(dice),
-        s = info.sep;
-      rolls[k] = Object.assign({}, info, {
-        total: clamp(info.total + fl(raw * s.factor) - fl(info.rawRoll * s.factor), 1, s.cap),
-        rawRoll: raw,
-        pct: raw / dice,
-        top: raw >= dice - fl(dice * 0.2) + 1,
-        bot: raw <= fl(dice * 0.2),
-        disoHi: null
-      });
-    }
+    if (!rolls[k]) rolls[k] = again();
     return Object.assign({}, rolls[k], { label: info.label + " (roll " + (k + 1) + " of " + nR + ")" });
   };
   T.forEach(t => {
@@ -1821,10 +1857,39 @@ function sendIncoming(info) {
       );
       return;
     }
+    // … and up to Six Rolls for the Body Parts of one Character: the ones after the first each get their own roll, any past the last
+    // share the first
+    const own = [];
+    if (T.length === 1 && info.sep && +R.nRolls > 1 && canSplit(P)) {
+      const rest = P.multiParts.filter(x => x !== P.part),
+        n = Math.min(6, +R.nRolls, rest.length + 1),
+        base = JSON.stringify(P),
+        lab = P.label;
+      for (let j = 1; j < n; j++) {
+        const r = again(),
+          p = partCopy(JSON.parse(base), rest[j - 1], 1, lab + " (roll " + (j + 1) + " of " + n + ")");
+        own.push(
+          Object.assign(p, {
+            total: P.total + r.total - info.total,
+            rawRoll: r.rawRoll,
+            pct: r.pct,
+            top: r.top,
+            bot: r.bot
+          })
+        );
+        rollsTxt.push(p.part + " " + p.total);
+      }
+      P.multiParts = [P.part].concat(rest.slice(n - 1));
+      P.label = lab + " (roll 1 of " + n + ")";
+    }
     (t.incoming = t.incoming || []).push(P);
     hordeExtras(P, t).forEach(x => t.incoming.push(x));
     if (info.counter && P.undodge && autoHit(t, P)) autoN++;
     else autoReact(t, P);
+    own.forEach(p => {
+      t.incoming.push(p);
+      autoReact(t, p);
+    });
   });
   const trapHit = multi && typeof shinTrapsHit === "function" ? shinTrapsHit(T, info.dmg | 0) : ""; // AOE / Omni at sprung Traps (Shinobi No Jutsu)
   if (R.trick) R.trick = false;
@@ -2732,6 +2797,12 @@ const ENC_ACT = {
     commit();
   },
   // no roll at the current reaction step: it counts as done, and the next one is on offer
+  incParts(el) {
+    const p = (ST.incoming || []).find(x => x.id === el.dataset.id);
+    if (!canSplit(p)) return;
+    splitParts(ST, p);
+    commit();
+  },
   incSkip(el) {
     const p = (ST.incoming || []).find(x => x.id === el.dataset.id);
     if (!p) return;

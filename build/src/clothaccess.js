@@ -88,15 +88,19 @@ function clothBlocks(c, p) {
     c.eq !== false && !!c.parts[p] && !clothDisp(c, p) && (effCd(c, p) > 0 || !!(STYLES[styleOf(c)] || {}).covered)
   );
 }
-function coveredBy(st, c, p) {
+// what is over a piece on part p: a higher layer, or a worn Item of a higher Wearable Type (all: clothing only, for what hits everything)
+function coveredBy(st, c, p, all) {
   const r = LAYER_RANK[c.layer] | 0;
-  return (st.clothes || []).find(o => o !== c && (LAYER_RANK[o.layer] | 0) > r && clothBlocks(o, p)) || null;
+  const o = (st.clothes || []).find(o => o !== c && (LAYER_RANK[o.layer] | 0) > r && clothBlocks(o, p));
+  if (o || all) return o || null;
+  const it = wearItemOver(st, p, WEAR_CLOTH[c.layer] ?? 9);
+  return it ? { name: itemName(it), item: it } : null;
 }
-function clothAccessible(st, c, p) {
-  return c.eq !== false && !!c.parts[p] && !coveredBy(st, c, p);
+function clothAccessible(st, c, p, all) {
+  return c.eq !== false && !!c.parts[p] && !coveredBy(st, c, p, all);
 }
-function accessibleParts(st, c) {
-  return Object.keys(c.parts).filter(p => clothAccessible(st, c, p) && effCd(c, p) > 0);
+function accessibleParts(st, c, all) {
+  return Object.keys(c.parts).filter(p => clothAccessible(st, c, p, all) && effCd(c, p) > 0);
 }
 function partStatus(st, c, p) {
   if (c.eq === false) return "not worn";
@@ -118,15 +122,17 @@ function hitClothParts(c, parts, amt) {
 
 // The clothing an attack on body part p actually hits: the outermost reachable piece with CD left there.
 // A displaced piece is pulled aside, so whatever is under it takes the hit if there is something.
-function outerPieceAt(st, p) {
+function outerPieceAt(st, p, all) {
   const L = (st.clothes || []).filter(
-    c => c.eq !== false && c.parts[p] && effCd(c, p) > 0 && clothAccessible(st, c, p) && !(c.phantom && NULL_HIT)
+    c => c.eq !== false && c.parts[p] && effCd(c, p) > 0 && clothAccessible(st, c, p, all) && !(c.phantom && NULL_HIT)
   );
   L.sort((a, b) => clothDisp(a, p) - clothDisp(b, p) || (LAYER_RANK[b.layer] | 0) - (LAYER_RANK[a.layer] | 0));
   return L[0] || null;
 }
 function clothTargetParts(st) {
-  return clothKeys(st).filter(p => (st.simpleCloth ? !!simpleTop(st, p) : !!outerPieceAt(st, p)));
+  return clothKeys(st).filter(p =>
+    st.simpleCloth ? !!simpleTop(st, p) && !wearItemOver(st, p, WEAR_CLOTH[simpleTop(st, p)]) : !!outerPieceAt(st, p)
+  );
 }
 function clothPartLabel(st, p) {
   if (st.simpleCloth) return p + " · " + simpleTop(st, p) + " (" + (CLOTH_PEN[p] || 0) + ")";
@@ -180,9 +186,18 @@ function clothAimControls(t) {
         )
       : '<input disabled value="Nothing is covered">'
   }</div>`;
+  h += wornOverTxt(t, parts);
   if (parts.length && !t.simpleCloth && isDressRoll())
     h += `<div class="shrink"><label>&nbsp;</label>${chk("roll.vsWhole", R.vsWhole, "Whole piece")}</div>`;
   return h;
+}
+// the worn Items that hide clothing from being aimed at (Wearable Types)
+function wornOverTxt(t, parts) {
+  const K = clothKeys(t).filter(p => !parts.includes(p)),
+    W = (t.items || []).filter(o => wearWorn(o) && K.some(p => wearItemOver(t, p, 0) === o)).map(itemName);
+  return W.length
+    ? `<div class="tiny muted" style="flex-basis:100%">Worn over their clothing: ${esc(W.join(", "))}. Aim at an item to Target ${W.length > 1 ? "them" : "it"} first.</div>`
+    : "";
 }
 function clothAimNote(t) {
   const R = ST.roll;
@@ -380,7 +395,7 @@ function itemAimList(t) {
     seer = t !== ST && regRule(ST, "truthSeer"); // Truth Seeker: Hidden Compartment and the storages are ignored
   const L = (t.items || [])
     .concat(G)
-    .filter(o => BYKEY[o.key] && (seer || (!o.hidden && !o.stored)) && !itemNoAim(t, o))
+    .filter(o => BYKEY[o.key] && (seer || (!o.hidden && !o.stored)) && !itemNoAim(t, o) && !wearHidden(t, o))
     .map(o => {
       const ip = itemProps(BYKEY[o.key], o),
         od = o.od ?? ip.od,

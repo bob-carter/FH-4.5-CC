@@ -1,11 +1,11 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.279.0 (2026-12-23): 680 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.280.0 (2026-12-23): 675 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
-| Base | 1112 | 0 | 137 |
-| Items | 2586 | 0 | 81 |
+| Base | 1115 | 0 | 134 |
+| Items | 2588 | 0 | 79 |
 | Body | 1823 | 0 | 110 |
 | Soul | 1414 | 0 | 238 |
 | Magic | 1771 | 0 | 79 |
@@ -14,19 +14,16 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
 
-## Base (137 claims)
+## Base (134 claims)
 
 - 129 · Terrain (optional GM rules: water, land, vegetation, artificial flooring and their Elemental and Characteristic interactions) isn't in the sheet (lines 3168, 3170, 3171, 3172 …)
-- 1 · Action Order: main effect missing (lines 494)
 - 1 · Swap (two Allies switching an Equipped Item) isn't built (claim check v49) (lines 980)
 - 1 · Give puts the Item into the Ally's Inventory only; it can't be given Equipped (claim check v49) (lines 984)
 - 1 · Swap: two Allies switching an Equipped Item, both spending AP, isn't built (the partial table: General Item Mechanics) (lines 988)
-- 1 · Body Adornments and Over Adornments aren't Wearable Types on the sheet (clothing layers are Underwear, Outerwear, Overwear and Armor) (claim check v49) (lines 1016)
-- 1 · The targeting order over all Five Wearable Types (Body Adornments and Over Adornments have no layer) (claim check v49) (lines 1018)
 - 1 · Lactation: the Thermos has no record: it doesn't gather Milk (claim check v45) (lines 1625)
 - 1 · Harm (Holy Version) inflicting Physical Status Effects (claim check v49) (lines 2261)
 
-## Items (81 claims)
+## Items (79 claims)
 
 - 28 · Seal Shan: no behaviour (lines 5754, 5758, 5762, 5764 …)
 - 8 · Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table) (lines 649, 655, 657, 658 …)
@@ -37,8 +34,6 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 3 · Voodoo Onahole: no behaviour (lines 7322, 7324, 7326)
 - 2 · Earwear: Headphones keep Sensational Dancer's rhythm; Battle Dancer's +3 Leg AP, The Art of War's Dance Traits and Whirlwind Dance's all body parts aren't applied (voice system, v0.5.9.0) (lines 3878, 3890)
 - 2 · Musical Instrument: the Pitch improvements aren't built (lines 4460, 4466)
-- 1 · Body Adornments and Over Adornments aren't Wearable Types on the sheet (claim check v49) (lines 70)
-- 1 · The targeting order over all Five Wearable Types (no Body / Over Adornment layers) (claim check v49) (lines 72)
 - 1 · Explosive Crash set off early by damage to its carrier: the carrier takes it; the blast on the other characters in its radius is by hand (a thrown one reaches them all) (lines 439)
 - 1 · Rolled Gauze: HP recovered doubled on its body part (the partial table) (lines 554)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): A Ranged Weapon To Use (lines 613)

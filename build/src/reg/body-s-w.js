@@ -1886,7 +1886,7 @@ REG("White Projectile", {
         ? p.cloth.part
         : { "Main Body": "Chest", Head: "Head" }[p.part] ||
           (/Arm/.test(p.part) ? "Lower Arm" : /Leg/.test(p.part) ? "Upper Leg" : "Chest");
-      const c = outerPieceAt(ST, part);
+      const c = outerPieceAt(ST, part, 1);
       if (c && n) {
         hitCloth(c, part, n * 2);
         out.push(ST.ui.lastHit || c.name + " −" + n * 2 + " CD");

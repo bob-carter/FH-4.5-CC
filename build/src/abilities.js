@@ -394,6 +394,12 @@ const ABIL = {
         }
         const x = repairMore(ST).find(y => y[0] === i.w);
         if (!x) return false;
+        const pc = i.w[0] === "c" && ST.clothes.find(c => "c:" + c.id === i.w),
+          over = pc && pc.eq !== false && wearFirst(ST, pc);
+        if (over) {
+          note(pc.name + " is worn under " + over + ": take that off first (Wearable Types).");
+          return false;
+        }
         const all = regRule(ST, "properCleaning") && !!rep._long && x[0] !== "b:" + TAB_ID(ST),
           two = !all && x[0][0] === "c" && regRule(ST, "blacksmithX") && regRule(ST, "dwUpgrades"), // Double HP / CD earned for Roll. Can exceed Max
           n = all ? x[2] : rnd(x[3]) * (two ? 2 : 1);
@@ -405,6 +411,10 @@ const ABIL = {
       }
       const o = ST.items.find(x => x.id === i.w);
       if (!o) return false;
+      if (wearWorn(o) && wearFirst(ST, o)) {
+        note(itemName(o) + " is worn under " + wearFirst(ST, o) + ": take that off first (Wearable Types).");
+        return false;
+      }
       const mx = itemProps(BYKEY[o.key], o).od,
         cur = o.od ?? mx;
       if (rep[o.id]) {

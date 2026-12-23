@@ -965,7 +965,7 @@ function denseItems(p, d) {
 // wears: each exposed part of each piece takes the damage, an Armor section after its Damage Negation die (user ruling 2026-11-17;
 // the body under it takes nothing). With Defense Shatter the Armor Pieces go to 0 CD
 function denseCloth(p) {
-  const tops = [...new Set(CLOTH_PARTS.map(pp => outerPieceAt(ST, pp)).filter(Boolean))];
+  const tops = [...new Set(CLOTH_PARTS.map(pp => outerPieceAt(ST, pp, 1)).filter(Boolean))];
   if (!tops.length) return "No clothing left to hit";
   HIT_FROM = p;
   try {
@@ -974,16 +974,16 @@ function denseCloth(p) {
       tops
         .map(c =>
           p.shatter && c.layer === "Armor"
-            ? shatterArmor(c, accessibleParts(ST, c))
+            ? shatterArmor(c, accessibleParts(ST, c, 1))
             : c.layer === "Armor"
-              ? accessibleParts(ST, c)
+              ? accessibleParts(ST, c, 1)
                   .map(cp => {
                     const h = armorHit(p, cp, p.dmg | 0);
                     return h ? h.txt : "";
                   })
                   .filter(Boolean)
                   .join(" · ")
-              : hitClothParts(c, accessibleParts(ST, c), p.dmg | 0).join(" · ")
+              : hitClothParts(c, accessibleParts(ST, c, 1), p.dmg | 0).join(" · ")
         )
         .join(" · ")
     );

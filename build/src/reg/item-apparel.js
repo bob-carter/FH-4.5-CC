@@ -662,7 +662,8 @@ REG("Pasties", {
   },
   itemTargets(st, o) {
     const lost = o.lost || [];
-    return PASTY.filter(([n]) => !lost.includes(n)).map(([n]) => ({
+    // under whatever covers that spot (a Body Adornment is the innermost Wearable Type)
+    return PASTY.filter(([n, z]) => !lost.includes(n) && !wearOverAt(st, o, z)).map(([n]) => ({
       id: "pasty:" + o.id + ":" + n,
       label: n + " Pasty",
       pen: -20
@@ -705,3 +706,88 @@ REG("Pasties", {
     return REGS.Pasties.unequip(st, o);
   }
 });
+// ---- Wearable Types (Base Mechanics, Wearable): "There are Five Types of Wearable Items; Body Adornments, Underclothes, Outerwear, Overwear,
+// and Over Adornments … Actions can only Target Wearable Items Equipped to or Covering the Same Body Parts in a Specific Order. This
+// includes Actions made by the Wearer themselves, such as Equipping, Unequipping, and Restoring ID". Clothing pieces are the middle three
+// (Armor counts with the Overwear); worn Items take part by the Type in their own header line
+const WEAR_TYPES = ["Body Adornment", "Underclothes", "Outerwear", "Overwear", "Over Adornment"];
+const WEAR_CLOTH = { Underwear: 1, Outerwear: 2, Overwear: 3, Armor: 3 };
+// where an Item is worn when its category doesn't say it: clothing parts ("" = its Equipped slot)
+const WEAR_ON = {
+  Pasties: ["Chest", "Genitalia"],
+  Belt: ["Hips"],
+  "Roller Skates": ["L Lower Leg", "R Lower Leg"],
+  "Jet Boots": ["L Lower Leg", "R Lower Leg"],
+  Jetpack: ["Chest", "Stomach"],
+  "Gravity Drive": ["Chest", "Stomach"],
+  "Magnetic Rise": ["Chest", "Stomach"],
+  "Pressure Tank": ["Chest", "Stomach"],
+  "Suction Cups": ["Chest"],
+  "Augmented Reality Visor": ["Head"]
+};
+const WEAR_CAT = {
+  Head: ["Head"],
+  "Main Body": ["Chest", "Stomach"],
+  Arms: ["L Lower Arm", "R Lower Arm"],
+  Legs: ["L Lower Leg", "R Lower Leg"]
+};
+// an Item's rank among the Five Types (0 = Body Adornment … 4 = Over Adornment), or −1
+function wearRank(o) {
+  const e = BYKEY[o.key];
+  if (!e) return -1;
+  if (itemRec(e).mode) return o.mode === "Wearable" ? WEAR_TYPES.indexOf(o.wtype || "Underclothes") : -1;
+  if (e.g === "Pacification Equipment" || e.g === "Expendable") return -1; // applied to a Character, not worn from the inventory
+  const m = /Body Adornment|Underclothes|Outerwear|Overwear|Over Adornment/.exec(e.meta || "");
+  return m ? WEAR_TYPES.indexOf(m[0]) : -1;
+}
+function wearParts(o) {
+  const e = BYKEY[o.key],
+    side = /^(Left|Right) (Arm|Leg)$/.exec(o.slot || "");
+  if (itemRec(e).mode) return [o.wpart || "Chest"];
+  if (side && /: (Arms|Legs)$/.test(e.s || "")) return [side[1][0] + " Lower " + side[2]];
+  return WEAR_ON[e.n] || WEAR_CAT[(e.s || "").replace("Accessories: ", "")] || [];
+}
+const wearWorn = o => !!o.eq && !o.dropped && !o.stored && !o.holdWear && !isInteg(o) && !!BYKEY[o.key];
+// a worn Item over a part, of a higher Type than r, that still has OD and can itself be Targeted
+function wearItemOver(st, p, r, not) {
+  return (
+    (st.items || []).find(o => {
+      if (o === not || !wearWorn(o) || wearRank(o) <= r || !wearParts(o).includes(p)) return false;
+      if ((st.clothes || []).some(c => c.link === o.id)) return false; // Something of Note worn as clothing: its linked piece counts
+      return ((o.od ?? itemProps(BYKEY[o.key], o).od) | 0) > 0 && !itemNoAim(st, o);
+    }) || null
+  );
+}
+// what is over a worn Item on one part: another Item or a piece of clothing, by name
+function wearOverAt(st, o, p) {
+  const r = wearRank(o),
+    it = wearItemOver(st, p, r, o);
+  if (it) return itemName(it);
+  if (st.simpleCloth) {
+    const L = simpleTop(st, p);
+    return L && WEAR_CLOTH[L] > r ? L : "";
+  }
+  const c = (st.clothes || []).find(x => x.link !== o.id && WEAR_CLOTH[x.layer] > r && clothBlocks(x, p));
+  return c ? c.name : "";
+}
+// an Action can Target a worn Item on any of its parts that nothing covers
+const wearHidden = (st, o) => {
+  if (!wearWorn(o) || wearRank(o) < 0) return "";
+  const P = wearParts(o).map(p => wearOverAt(st, o, p));
+  return P.length && P.every(Boolean) ? P[0] : "";
+};
+// the wearer: anything over it has to come off first (x: an Item, or a piece of clothing)
+function wearFirst(st, x) {
+  if (x.key)
+    return wearRank(x) < 0
+      ? ""
+      : wearParts(x)
+          .map(p => wearOverAt(st, x, p))
+          .find(Boolean) || "";
+  if (st.simpleCloth || !(x.layer in WEAR_CLOTH)) return "";
+  for (const p in x.parts || {}) {
+    const c = coveredBy(st, x, p);
+    if (c) return c.name;
+  }
+  return "";
+}

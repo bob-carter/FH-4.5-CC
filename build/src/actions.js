@@ -184,6 +184,17 @@ function afterBind(path, val) {
       note((m[1] === "items" ? itemName(o) : o.name) + " is Stuck (Profane): the wearer can't unequip it.");
       return;
     }
+    // the Wearable Types' order: what is over it comes off first (Equipping always; taking it off, in Battle)
+    if (m && o && (val ? m[1] === "items" : ST.cur.inBattle)) {
+      const w = wearFirst(ST, o);
+      if (w) {
+        o.eq = !val;
+        note(
+          (m[1] === "items" ? itemName(o) : o.name) + " is worn under " + w + ": take that off first (Wearable Types)."
+        );
+        return;
+      }
+    }
     // Action Negation: no Equipping or Unequipping while Neutral Actions are Disabled
     if (m && o && ST.cur.inBattle && neutralOff(ST)) {
       o.eq = !val;
