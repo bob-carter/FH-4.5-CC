@@ -3,13 +3,23 @@ REG("Rapid Fire", {
   rules: { rapidFire: 1 }
 });
 const RED_DIS = ["EVA"].concat(ROLLSETS.PHYS);
+// "Requires Opponent to Have Bleed Inflicted On All Their Limbs"
+const redWhy = t => {
+  const L = computeFor(t)
+    .parts.map(p => p.n)
+    .filter(n => LIMB_RE.test(n) && !t.status.some(s => s.name === "Bleed" && s.part === n));
+  if (!computeFor(t).parts.some(p => LIMB_RE.test(p.n))) return "has no Limbs to Bleed from";
+  return L.length ? "needs Bleed on all their Limbs (not on: " + L.join(", ") + ")" : "";
+};
 REG("Red Strings", {
   order: 5,
-  spellFx: () => ({
-    dis: RED_DIS.slice(),
-    flags: { puppet: 1, noMove: 1 },
-    note: "The caster decides their actions; no Physical Offensive Rolls, Evasion, limb Spells or moving. Struggle 50 at the start of each turn: in control for that turn"
-  }),
+  spellOk: () => needWhy(redWhy),
+  spellFx: (t, x) =>
+    (x && x.apply && x.target !== ST && redWhy(x.target) && { skip: redWhy(x.target) }) || {
+      dis: RED_DIS.slice(),
+      flags: { puppet: 1, noMove: 1 },
+      note: "The caster decides their actions; no Physical Offensive Rolls, Evasion, limb Spells or moving. Struggle 50 at the start of each turn: in control for that turn"
+    },
   // at the start of their turn: Struggle 50 to control their body this turn
   always: {
     turnStart(st, notes) {
@@ -874,16 +884,38 @@ REG("Skilled Support", {
   rules: { secondFxRoll: 1 }
 });
 REG("Slow Heal", {
-  // against an Undead opponent: an Attack Roll; landed, the healing becomes damage each turn, with that much PP gained
+  prompts: {
+    slowHealPart(a) {
+      const t = tabOf(a.t),
+        e = t && fxNamed(t, "Slow Heal (Undead)");
+      if (!e) return;
+      e.tick.part = a.p;
+      e.note = e.note.replace(/ to the [^(]+ and /, " to the " + a.p + " and ");
+      log("Slow Heal", tabName(t) + ": it damages the " + a.p);
+    }
+  },
+  // against an Undead opponent: an Attack Roll; landed, the healing becomes damage each turn to a chosen Body Part (the caster's
+  // prompt; the Main Body until then), with that much PP gained
   spellLand(p) {
-    const tier = p.healTier | 0;
+    const tier = p.healTier | 0,
+      A = tabOf(p.fromId);
+    if (A)
+      A.prompts.push({
+        id: uid(),
+        title: "Slow Heal: " + tabName(ST),
+        text: "Which of their Body Parts does it damage every turn?",
+        btns: computeFor(ST).parts.map(x => ({ label: x.n, fn: "slowHealPart", arg: { t: TAB_ID(ST), p: x.n } }))
+      });
     addEffect(ST, {
       name: "Slow Heal (Undead)",
       src: p.from,
       unique: 1,
       tick: { harm: HEALPCT[tier] },
       flags: { battleOnly: 1 },
-      note: "−" + HEALPCT[tier] + "% of Max Total HP and that much PP at the start of every turn until the battle ends"
+      note:
+        "−" +
+        HEALPCT[tier] +
+        "% of Max Total HP to the Main Body and that much PP at the start of every turn until the battle ends"
     });
     return "Slow Heal turned on the Undead: −" + HEALPCT[tier] + "% Max Total HP and PP every turn";
   },
@@ -1649,13 +1681,13 @@ REG("True Doll", {
   },
   always: {
     turnStart(st, notes) {
-      if (st.cur.doll == null) return;
+      if (st.cur.doll == null || st.cur.doll < 1) return;
       st.cur.ap = 1;
       st.cur.doll--;
       if (st.cur.doll <= 0) {
         const c = computeFor(st);
         c.parts.forEach(p => (st.hp[p.n] = 0));
-        delete st.cur.doll;
+        st.cur.doll = 0; // still a Doll: no EP for it (awardEP)
         notes.push("True Doll: it turns into goo (with its Items)");
       } else notes.push("True Doll: 1 AP, " + st.cur.doll + " turn(s) left");
     }

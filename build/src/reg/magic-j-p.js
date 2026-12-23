@@ -908,12 +908,34 @@ REG("Meld", {
 REG("Miniaturize", {
   spell: (t, tier) => sizeShift(t, tier, -1)
 });
+// Moovement "Requires Opponent to Consume 200 MJ" (Maternal Symbol: 100): cur.mjDrunk counts what a Nurse fed them since their last
+// Rest; what they drank otherwise is typed on the roll panel (roll.mjSay)
+const mooNeed = () => (boosted(ST, "Moovement") ? 100 : 200);
+const mooWhy = t => {
+  const n = (t.cur.mjDrunk | 0) + (ST.roll.mjSay | 0);
+  return n >= mooNeed() ? "" : "needs to have drunk " + mooNeed() + " MJ (" + n + " so far)";
+};
+// a Spell with a condition on each target (why(t)): refused when nobody it would reach meets it
+const needWhy = why => {
+  const T = rollTargets().filter(t => t !== ST);
+  return T.length && T.every(t => why(t)) ? tabName(T[0]) + " " + why(T[0]) : "";
+};
 REG("Moovement", {
-  spellFx: () => ({
-    dis: RED_DIS.slice(),
-    flags: { puppet: 1, noMove: 1 },
-    note: "Puppeted through the Milk they drank; no Physical Offensive Rolls, Evasion or moving. Struggle 50 at the start of each turn: in control for that turn"
-  })
+  order: 5,
+  spellOk: () => needWhy(mooWhy),
+  rollUI: () =>
+    `<label class="inline small">MJ they drank besides Nurse's ${num("roll.mjSay", ST.roll.mjSay || 0, "s")}</label>`,
+  always: {
+    rest(st) {
+      delete st.cur.mjDrunk;
+    }
+  },
+  spellFx: (t, x) =>
+    (x && x.apply && x.target !== ST && mooWhy(x.target) && { skip: mooWhy(x.target) }) || {
+      dis: RED_DIS.slice(),
+      flags: { puppet: 1, noMove: 1 },
+      note: "Puppeted through the Milk they drank; no Physical Offensive Rolls, Evasion or moving. Struggle 50 at the start of each turn: in control for that turn"
+    }
 });
 REG("Necromancy", {
   spell: t => {

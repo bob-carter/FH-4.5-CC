@@ -1836,7 +1836,7 @@ function doCombatRoll() {
     if (ENC.spellHist.length > 20) ENC.spellHist.shift();
   }
   {
-    const at = actionTriggers(sr ? sr.name : ts ? ts.name : null);
+    const at = actionTriggers(sr ? sr.name : ts ? ts.name : null, spell || ts ? [] : rollItems(ST));
     if (at) dmgTxt += " · " + at;
   }
   dmgTxt += implLog(sr ? sr.name : ts ? ts.name : null); // a marked entry: what is still by hand

@@ -4505,7 +4505,36 @@ REG("Vacuum Jump!", {
     }
   }
 });
+// Anti-Virus Software: "can Damage the Virus with either Physical or Combat Spells without the need to Roll. The AP, Mana Cost, and
+// Damage … is identical to the Infected Character": [key, label, Mana, Damage]
+function virusHits(st) {
+  const c = computeFor(st);
+  return [["P", "Physical", 0, fl(((c.stats.BPD | 0) + (c.stats.EPD | 0)) * c.pdFactor)]]
+    .concat(
+      (c.spell || []).map(s => ["S:" + s.tier, s.tier + " Spell", pkCost(s.tier, "Single", "Normal", 0), s.dmg | 0])
+    )
+    .map(([k, l, m, d]) => [k, l + " (1 AP" + (m ? ", " + m + " Mana" : "") + "): " + d, m, d]);
+}
 REG("Virtual Illness", {
+  actions: {
+    virusHit(el) {
+      const e = ST.temps[+el.dataset.i],
+        h = virusHits(ST).find(x => x[0] === el.value);
+      if (!e || !h || !(e.flags && e.flags.virus)) return;
+      if (ST.cur.inBattle && auto("abilityCost")) {
+        if (ST.cur.ap < 1) return note("Needs 1 AP.");
+        if (h[2] && manaHave(ST) < h[2]) return note("Needs " + h[2] + " Mana.");
+        ST.cur.ap--;
+      } else if (h[2] && manaHave(ST) < h[2]) return note("Needs " + h[2] + " Mana.");
+      if (h[2]) manaSpend(ST, h[2]);
+      const was = e.hp | 0;
+      e.hp = Math.max(0, was - h[3]);
+      e.note = String(e.note || "").replace(/Virus HP \d+/, "Virus HP " + e.hp);
+      if (!e.hp) removeEffect(ST, e.id);
+      log("Anti-Virus", h[1] + " · Virus HP " + was + " → " + e.hp + (e.hp ? "" : ": destroyed"));
+      commit();
+    }
+  },
   order: 0, // explicit since v0.7.41.0: the default it always ran at
   always: {
     turnStart(st, notes) {
@@ -4576,7 +4605,9 @@ function virusOn(t, i, sp, ap) {
                     ? { batteryX: 4 }
                     : tech === "Metallic Frame"
                       ? { sensX2: 1 }
-                      : {},
+                      : tech === "Refined Automatonic Pacification Equipment (R.A.P.E)"
+                        ? { sensDealtHalf: 1 }
+                        : {},
         vm = {};
       if (tech === "Cybernetics") {
         const n = mechCyb(t);

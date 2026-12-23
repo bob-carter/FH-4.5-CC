@@ -142,7 +142,7 @@ function bbLevel() {
      ],
      "",
      'id="epPick" style="width:auto"'
-   )}<label class="inline small" title="The defeated character had Special (or another Reward Double EP when Defeated)"><input type="checkbox" id="epX2"> ×2 EP (Special)</label><button class="sm" data-a="awardEP">Award</button></div>`;
+   )}${sel("", [["", "for Defeating…"]].concat(TABS.filter(t => t !== ST).map(t => [TAB_ID(t), tabName(t)])), "", 'id="epWho" style="width:auto" title="Who was Defeated: a Duplicate or a Doll gives no EP"')}<label class="inline small" title="The defeated character had Special (or another Reward Double EP when Defeated)"><input type="checkbox" id="epX2"> ×2 EP (Special)</label><button class="sm" data-a="awardEP">Award</button></div>`;
   // earlier levels: each level's upgrade and exchange, still editable
   const early = regRule(ST, "earlySacrifice");
   let rows = "";

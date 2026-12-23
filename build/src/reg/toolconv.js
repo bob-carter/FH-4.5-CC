@@ -128,7 +128,9 @@ function tcAdvance(A, t, m, how) {
 const tcFormsFor = (A, m) => (resOn(A, "Tool Conversion") ? TC_ALL : TC_FORMS[m] || []);
 function tcCombos(A, t) {
   const c = tcOf(t),
-    L = tcFormsFor(A, c.m).filter(f => f !== "Willing Tool" || tcWillingOK(A, t)),
+    L = tcFormsFor(A, c.m).filter(
+      f => (f !== "Willing Tool" || tcWillingOK(A, t)) && !(f === "Seedbed" && hasName(t, "Mother Of A Thousand Young")) // Incompatible
+    ),
     out = L.map(f => [f]);
   L.forEach((a, i) =>
     L.slice(i + 1).forEach(b => {
@@ -791,6 +793,7 @@ function entryDeny(st, e) {
     if ((e.b === "Body" || e.b === "Soul") && !st.cur.seedKeys.includes(e.key))
       return "a Seedbed's Copy can only have the Bestial, Fantastical, Tentacle and Idios Kosmos Characteristics its parents have";
   }
+  if (e.n === "Mother Of A Thousand Young" && tcForm(st, "Seedbed")) return "Incompatible with Seedbed";
   return e.g === "Height" ? ssdHeight(st) : "";
 }
 const ssdHeight = st => (fxFlag(st, "ssdShrink") ? tabName(st) + "'s Height can't change: a Sentient Sex Doll" : "");

@@ -282,7 +282,8 @@ const ACT = {
     ST.bc.forEach(o => {
       o.temp = o.str;
     });
-    ST.temps = [];
+    // Baleful Transformation persists until Resisted (a Long Rest only makes the Resistance Rolls possible again)
+    ST.temps = ST.temps.filter(e => e.name === "Baleful Transformation");
     ST.status = ST.status.filter(s => ["Broken", "Severed", "Pregnant", "Lactating"].includes(s.name));
     for (const k in ST.pen) ST.pen[k] = 0;
     ST.bound = {};
@@ -1027,6 +1028,13 @@ const ACT = {
     commit();
   },
   awardEP() {
+    // Divide & Conquer: "Defeating a Duplicate will not yield Any EP"; True Doll: "Dolls do not grant EP"
+    const w = $("#epWho") && tabOf($("#epWho").value),
+      no = w ? (w.cur.dupOf ? "a Duplicate" : w.cur.doll != null ? "a Doll" : "") : "";
+    if (no) {
+      log("EP", tabName(w) + " is " + no + ": no EP");
+      return commit();
+    }
     const n = (+$("#epPick").value || 0) * ($("#epX2") && $("#epX2").checked ? 2 : 1),
       g = n > 0 ? regReduce("epGain", ST, n) : n;
     ST.lvl.ep = (ST.lvl.ep | 0) + g;

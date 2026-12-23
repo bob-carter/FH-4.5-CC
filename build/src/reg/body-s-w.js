@@ -1253,6 +1253,11 @@ REG("Vore-ior", {
     land: p => devour(p, "Vore")
   }
 });
+// its Extra Damage by size (0 without it); Mindless Fulfillment: Hip Breaker and Piledrive add it in their formula (engine.js WAD)
+function wadDmg(st) {
+  const o = recOf(st, "Weapon Of Ass Destruction");
+  return o ? [10, 20, 30][o.tier | 0] | 0 : 0;
+}
 REG("Weapon Of Ass Destruction", {
   special: {
     roll: "ATT",
@@ -1260,9 +1265,7 @@ REG("Weapon Of Ass Destruction", {
     noPartPen: 1,
     ok: () => (C.dice.disabled.has("EVA") ? "Can't be used while Evasion is disabled" : ""),
     dmg: () => {
-      const o = recOf(ST, "Weapon Of Ass Destruction");
-      const x = [10, 20, 30][o ? o.tier | 0 : 0];
-      return fl(((C.stats.BPD | 0) + (C.stats.EPD | 0)) * C.pdFactor) + x;
+      return fl(((C.stats.BPD | 0) + (C.stats.EPD | 0)) * C.pdFactor) + (wadDmg(ST) || 10);
     },
     note: "Ass attack: BPD + EPD plus +10 / 20 / 30 by size",
     label: "Weapon Of Ass Destruction (Attack)"

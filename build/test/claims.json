@@ -38418,8 +38418,8 @@
    "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|The Caster must create the new set of Body Characteristics before Rolling for the Special Effects. I": {
-   "s": "gap",
-   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+   "s": "text",
+   "why": "an order of play: the caster agrees on the new set before the roll; the sheet opens the change (the ability's pickers) right after the roll, until the target's next Turn"
   },
   "Magic|Baleful Transformation|1 | Under the complete control of the one who Transformed them.": {
    "s": "built",

@@ -370,7 +370,8 @@ function rangePenalty(spell, off, key) {
   let v = spell && T.some(t => rangeBetween(ST, t) === "Distant" && !regRule(t, "seenFar")) ? -10 : 0;
   /* rule seenFar: no Distant penalty against them */ if (rm && T.length)
     v = at("Distant") ? rm.Distant | 0 : at("Near") ? rm.Near | 0 : v;
-  return off && !spell && T.length && REG_N ? regReduce("rangeMod", ST, v, key, T) : v;
+  if (off && !spell && T.length && REG_N) v = regReduce("rangeMod", ST, v, key, T);
+  return v < 0 && carnalRoll() ? 0 : v;
 }
 // a Grapple Roll aims at a limb: the Main Body needs a special that targets it (sr.part, Waist Grab)
 function graNoMain(type, sr, tC, part) {
@@ -810,7 +811,7 @@ function lewdZonesOf(t) {
     ["SNAKE", "Snake Body", /^Snake Body$/],
     ["TENT", "Tentacle", /Tentacle/]
   ]
-    .filter(([, , re]) => (re ? P.some(p => re.test(p.n)) : c.flags.earZone))
+    .filter(([k, , re]) => (re ? P.some(p => re.test(p.n)) || (k === "TAIL" && tailPlug(t)) : c.flags.earZone))
     .map(([k, l]) => [k, l]);
 }
 // Number of Cocks / Tentacles x 20 = Violate Roll Penalty (a Hole already Occupied by another Cock or Tentacle: two, −40).
@@ -831,7 +832,12 @@ const tgtLabel = () => {
     ? "Hole occupied (2 Cocks / Tentacles × 20)"
     : "Target body part";
 };
+// the target's penalty for the roll being set up (none for a Lewd or Violate in Carnal Mode)
 function vsPenalty() {
+  const v = vsPenalty0();
+  return v < 0 && carnalRoll() ? 0 : v;
+}
+function vsPenalty0() {
   const R = ST.roll;
   const T = rollTargets();
   if (!T.length) return null;
@@ -1405,6 +1411,7 @@ function buildPayload(info, type, t, multi, tC) {
   if (info.disoHi != null) P.disoHi = info.disoHi; // Disoriented attacker: the higher roll's total
   itemAimDef(P);
   if (!info.sr) pePayload(P, type);
+  if (type !== "SPELL" && t && fxFlag(t, "fetish")) P.withItems = rollItems(ST); // Fetish Fuel: an Item used on them
   if (type === "VIO" && R.vsPeIn && !P.pe) {
     const r = peInserted(t, R.vsZone).find(q => q.id === R.vsPeIn);
     if (r) {
@@ -2108,6 +2115,11 @@ const ENC_ACT = {
       log("Charge", "lost: " + p.from + "'s " + p.label + " landed");
     } // a landed Offensive Roll ends held Charges
     const S = p.sr && SR[p.sr];
+    {
+      const w =
+        tabOf(p.fromId) !== ST ? fetishOn(ST, [p.sr, p.textSpell, p.pe && p.pe.name].concat(p.withItems || [])) : "";
+      if (w) log("Triggered", w);
+    }
     if (S && S.replace) {
       msg = S.land(p) || "";
       log("Accepted " + p.from + "'s " + p.label + " (" + p.total + ")", msg);

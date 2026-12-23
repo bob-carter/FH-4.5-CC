@@ -1,7 +1,16 @@
-Full check: current v0.7.269.0 against HEAD (9acf060)
+Full check: current v0.7.270.0 against HEAD (7ec0c98)
 Goldens: 2444 / 2444 match
-Interactions: 26 / 26 match
-Tables: identical (494 entries)
-Rules: 2944 / 2944 pass
+Interactions: 25 / 26 match
+  cum and milk: milk state
+Tables: 8 differences (494 entries)
+  SR Weapon Of Ass Destruction: differs
+  SR Obedience Collar: differs
+  FX_DEFS Red Strings: differs
+  FX_DEFS Moovement: differs
+  FX_DEFS Fertilization Mark: differs
+  FX_DEFS Contraceptive Magic: differs
+  RX Gut Smasher: differs
+  TRAIT_BOOSTS Special Ammo: differs
+Rules: 2969 / 2969 pass
 Files: 71 / 71 pass
-PASSED in 85 s
+FAILED in 85 s

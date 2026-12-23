@@ -78,6 +78,8 @@ function moreTurnStart(st, notes) {
     st.temps
       .filter(e => e.name.startsWith(n) && e.flags && e.flags[k])
       .forEach(e => {
+        // Defeated while Transformed: "unable to make Resistance Rolls to Remove the Transformation until they have a Long Rest"
+        if (e.flags.balefulLock) return N(n + ": Defeated while Transformed, no Resistance Roll until a Long Rest");
         const bonus = e.bonus | 0;
         const rt = rollTotal(st, "RES"),
           r = rt.total + bonus;
@@ -87,7 +89,7 @@ function moreTurnStart(st, notes) {
             e.stage2 = 1;
             e.mods = {};
             e.dis = [];
-            e.flags = { resistStr: e.flags.resistStr };
+            e.flags = Object.assign({ resistStr: e.flags.resistStr }, e.flags.balefulLock ? { balefulLock: 1 } : {});
             const bc = computeFor(st);
             bc.parts.forEach(x => {
               if (st.hp[x.n] != null) st.hp[x.n] = Math.min(st.hp[x.n], bc.maxOf(x.n));
@@ -1366,7 +1368,8 @@ function lactSpray(st, c) {
   );
 }
 // actions that trigger a Non-Erotic Sensitivity Roll for the roller (Aphrodisiac Fluid, Fetish Fuel)
-function actionTriggers(name) {
+// more: the Items the action is made with (the Weapon, the piece used)
+function actionTriggers(name, more) {
   const out = [];
   // the Magic Traits each character has used this encounter (Copycat: "used at least Once")
   if (name && (E.find(e => e.n === name) || {}).b === "Magic") {
@@ -1376,9 +1379,22 @@ function actionTriggers(name) {
   }
   if (fxFlag(ST, "aphroFluid")) out.push("Aphrodisiac Fluid: " + sensAs(ST, "NE", -10, "Aphrodisiac Fluid"));
   const f = fxFlag(ST, "fetish");
-  if (f && name && f.flags.fetish === name) out.push("Fetish Fuel: " + sensAs(ST, "NE", 0, "Fetish Fuel"));
+  if (f && [name].concat(more || []).some(n => n && f.flags.fetish === n))
+    out.push("Fetish Fuel: " + sensAs(ST, "NE", 0, "Fetish Fuel"));
   return out.join(" · ");
 }
+// … and when the chosen Characteristic, Trait or Item is used on them (names: what was used on t)
+function fetishOn(t, names) {
+  const f = t && t !== undefined && fxFlag(t, "fetish");
+  if (!f || !names.some(n => n && f.flags.fetish === n)) return "";
+  return "Fetish Fuel: " + (sensAs(t, "NE", 0, "Fetish Fuel") || tabName(t) + " makes a Non-Erotic Sensitivity Roll");
+}
+// the Items the roll being made uses: [names]
+const rollItems = st =>
+  [st.roll.weapon, st.roll.peUse]
+    .map(id => id && (st.items || []).find(o => o.id === String(id).replace(/^tape:/, "")))
+    .filter(Boolean)
+    .map(o => (BYKEY[o.key] || {}).n);
 // target selection: the records' targets calls
 // the roller with this id is binding or penetrating them
 function heldBy(t, id) {

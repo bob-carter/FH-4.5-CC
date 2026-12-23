@@ -1130,12 +1130,24 @@ function impregCheck(t, A) {
   if (tcForm(t, "Seedbed")) {
     const w = impregWhy(t, A);
     if (w && !(w === "already Pregnant" && t.preg.stage !== "B")) return tabName(t) + ": no Impregnation (" + w + ")";
-    return tcSeedbed(t, A);
+    const c = contraStop(t, A);
+    return c ? tabName(t) + ": Impregnation " + c : tcSeedbed(t, A);
   }
   const why = impregWhy(t, A);
   if (why) return tabName(t) + ": no Impregnation (" + why + ")";
-  const need = impregNeed(t, A);
-  if (regRule(t, "pregNoRes")) return tabName(t) + ": " + impregnate(t, "no Resistance Roll against Impregnation");
+  const need = impregNeed(t, A),
+    mark = pregSpellOn(t, A, "fertMark");
+  // Fertilization Mark: "One Guaranteed Impregnation"
+  if (mark) {
+    removeEffect(mark[0], mark[1].id);
+    return (
+      tabName(t) +
+      ": " +
+      impregnate(t, tabName(mark[0]) + "'s Fertilization Mark: guaranteed", A) +
+      " · the Mark is used up"
+    );
+  }
+  if (regRule(t, "pregNoRes")) return tabName(t) + ": " + impregnate(t, "no Resistance Roll against Impregnation", A);
   (t.prompts = t.prompts || []).push({
     id: uid(),
     title: "Impregnation",
@@ -1153,9 +1165,40 @@ function impregCheck(t, A) {
   });
   return tabName(t) + ": Impregnation Resistance Roll needed (" + need + ")";
 }
-function impregnate(t, why) {
+// A: who fills her Womb. Contraceptive Magic on either of them prevents it (flag contra: how many it still prevents)
+function impregnate(t, why, A) {
+  const c = contraStop(t, A);
+  if (c) return c + " (" + why + ")";
   t.preg.due = 5;
   return "Impregnated (" + why + "): the pregnancy begins in 5 turns";
+}
+const pregSpellOn = (t, A, k) =>
+  [t, A]
+    .filter((x, i, L) => x && L.indexOf(x) === i)
+    .map(x => [x, fxFlag(x, k)])
+    .find(x => x[1]);
+function contraStop(t, A) {
+  const o = pregSpellOn(t, A, "contra");
+  if (!o) return "";
+  const [st, e] = o;
+  e.flags.contra--;
+  if (e.flags.contra > 0) {
+    e.note =
+      "Prevents the next Impregnation (given or received) after a Failed Resistance Roll; it is removed once used";
+    return "prevented by " + tabName(st) + "'s Contraceptive Magic (one more)";
+  }
+  removeEffect(st, e.id);
+  return "prevented by " + tabName(st) + "'s Contraceptive Magic, now used up";
+}
+// Fertilization Mark and Contraceptive Magic: cast on the other, "it will Remove" it "but must be Cast again to properly place its
+// effect"; Contraceptive Magic Cast by a Holy Character and a Mark Cast by a Demonic one (flag sealed) "cannot be Removed", nor can
+// the other be placed meanwhile. Returns why this cast isn't placed, or ""
+function pregSpellClash(t, n) {
+  const e = fxNamed(t, n);
+  if (!e) return "";
+  if (e.flags && e.flags.sealed) return n + " can't be removed: nothing placed";
+  removeEffect(t, e.id);
+  return n + " removed; cast again to place this one";
 }
 // her Resistance Roll against Impregnation: Resistance plus the Impregnation Resistance (RES@IMP)
 function impregRes(t, need) {
@@ -1171,7 +1214,8 @@ PROMPT_FN.impregRes = a => {
   if (r.ok) {
     const x = A && REG_N ? regJoin(" · ", regFire("pregResisted", ST, A)) : "";
     log("Impregnation", "Resistance " + r.tot + " vs " + a.need + ": avoided" + (x ? " · " + x : ""));
-  } else log("Impregnation", "Resistance " + r.tot + " vs " + a.need + ": " + impregnate(ST, "failed Resistance Roll"));
+  } else
+    log("Impregnation", "Resistance " + r.tot + " vs " + a.need + ": " + impregnate(ST, "failed Resistance Roll", A));
 };
 // a Mana Barrier over the Womb: a Barrier Roll against the same number, paying the Barrier's Mana (the dice rolled) as any Barrier
 PROMPT_FN.impregBar = a => {
@@ -1190,7 +1234,7 @@ PROMPT_FN.impregBar = a => {
       " (−" +
       m +
       " Mana): " +
-      (ok ? "the Womb is protected" : impregnate(ST, "the Barrier failed"))
+      (ok ? "the Womb is protected" : impregnate(ST, "the Barrier failed", tabOf(a.a)))
   );
 };
 // Birthing (Base Mechanics): "Once 100 (Slow) or 10 (Fast) Turns have passed, she will give Birth. If the Turn Limit has been

@@ -1553,6 +1553,8 @@ function compute(st) {
 
   // ======== stat totals (two passes for formulas) ========
   const env0 = () => ({});
+  // Carnal Mode: "All Roll Penalties for Lewd and Violate Rolls are Removed"
+  const carnal = carnalNow(st);
   function totals(list) {
     const T = {};
     const get = (k, z) => {
@@ -1562,6 +1564,7 @@ function compute(st) {
     for (const c of list) {
       const keys = ALIAS[c.k] ? ALIAS[c.k] : [c.k];
       for (const k of keys) {
+        if (carnal && (k === "LEW" || k === "VIO") && (c.op === "/" || (c.op === "+" ? c.v < 0 : c.v === 0))) continue;
         const tt = get(k, c.z);
         tt.list.push(c);
         if (c.mrPct) {
@@ -1687,6 +1690,7 @@ function compute(st) {
   const mkEnv = (SS, o) => ({
     V: vOf(o),
     BPD: SS.BPD,
+    WAD: wadDmg(st), // Weapon Of Ass Destruction's Extra Damage
     HPMAX: totalHPmax,
     HPMAIN: maxOf("Main Body"),
     MMMAX: SS.MM,

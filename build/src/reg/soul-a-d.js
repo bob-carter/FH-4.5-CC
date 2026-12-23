@@ -463,7 +463,9 @@ REG("Apparition", {
     block(st) {
       if (!physRoll(st)) return;
       const T = rollTargets().find(t => t !== st && appGhost(t));
-      if (T) return ["Apparition", tabName(T) + " is a ghost: purely Physical actions pass through them"];
+      // Through The Veil, while Active: "Allows them to Physically Interact with Apparition Characters"
+      if (T && !veilOn(st))
+        return ["Apparition", tabName(T) + " is a ghost: purely Physical actions pass through them"];
     }
   },
   orders: { imbueCost: 5.02, battleEnd: 20 },
@@ -514,6 +516,18 @@ REG("Battle Dancer", {
 // Penetration can't be interrupted, Lewd / Violate penalties removed
 const CARNAL = "Carnal Mode active (Lewd/Violate d100, no Lewd/Violate penalties)";
 const carnalOn = o => !!(o.c || {})[CARNAL];
+// st is in Carnal Mode; carnalRoll: the roll being set up is a Lewd or Violate made in it (no penalties)
+function carnalNow(st) {
+  const o = (st.chars || []).find(
+    x => BYKEY[x.key] && BYKEY[x.key].n === "Carnal Mode Transformation" && x.on !== false
+  );
+  return !!o && carnalOn(o);
+}
+function carnalRoll() {
+  const sr = curSR(),
+    k = sr && !sr.spell ? srKey(sr) : ST.roll.type;
+  return (k === "LEW" || k === "VIO") && carnalNow(ST);
+}
 function carnalOff(st, o, why) {
   (o.c = o.c || {})[CARNAL] = false;
   (st.log = st.log || []).unshift({ title: "Carnal Mode ended", body: why, turn: st.cur.turn, t: Date.now() });

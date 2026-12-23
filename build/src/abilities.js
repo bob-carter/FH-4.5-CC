@@ -628,7 +628,8 @@ function useAbility(n, inputs) {
   if (res === false) return;
   metaUsed(ST, e);
   {
-    const at = actionTriggers(e.n);
+    const o = inputs && inputs.t && tabOf(inputs.t),
+      at = [actionTriggers(e.n), o && o !== ST ? fetishOn(o, [e.n]) : ""].filter(Boolean).join(" · ");
     if (at) log("Triggered", at);
   }
   if (auto("abilityCost")) {

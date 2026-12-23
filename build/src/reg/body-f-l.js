@@ -332,7 +332,17 @@ REG("Gut Smasher", {
         u = p.using || "";
       return A ? hitTab(A, /Tail|Tentacle/.test(u) ? u : "Main Body", C.stats.BPD) : "";
     },
-    lose: "double PP"
+    lose: "the two Sensitivity Rolls from failing give double PP; they Ejaculate",
+    loseFx: p => {
+      p.doubleSens = 1;
+      p.ppX = (p.ppX || 1) * 2;
+      ST.prompts.push({
+        id: uid(),
+        title: "Gut Smasher",
+        text: "The failed challenge makes you Ejaculate against your will.",
+        btns: [{ label: "Forced Ejaculation", fn: "ejacForced", arg: -1, cls: "primary" }]
+      });
+    }
   }
 });
 // Handicapped (tiers: Missing Arm, Missing Arms, Missing Leg, Missing Legs): no arms → no Offensive Rolls or Spells; a

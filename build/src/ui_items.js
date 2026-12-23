@@ -567,6 +567,12 @@ function useItem(i) {
       : regSafe(R, "use", () => (U.run ? U.run(ST, o, i) : "used"));
   if (res === false) return;
   if (o.novHat) o.novTurn = ST.cur.turn;
+  {
+    // Fetish Fuel: an Item used by them, or on them
+    const t = o.to && tabOf(o.to),
+      f = [fetishOn(ST, [e.n]), t && t !== ST ? fetishOn(t, [e.n]) : ""].filter(Boolean).join(" · ");
+    if (f) log("Triggered", f);
+  }
   // Active / Active: the Base Item's AP and Rolls, "This will trigger Both Effects from the Base and Craft Item at Once"
   if (o.combo && !R._craft && craftRec(o)) {
     const t = craftRun(o);

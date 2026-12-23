@@ -119,6 +119,7 @@ REG("O.R.A.L. (Oxygen Recycler Artificial Lung)", {
     "Airhead",
     "On Your Knees For Your Queen",
     "On Your Knees For Your King",
+    "Focalor: Drowning Effect Only", // read by focalorDrown (reg/item-seals.js)
     "Aphrodisiac Breath",
     "Pheromone Attraction"
   ]
@@ -148,7 +149,8 @@ REG("Obedience Collar", {
       if (v) return v;
       if (hasName(ST, "Hypnotic Suggestion")) return "Use Hypnotic Suggestion: the Collar strengthens it";
       const t = tabOf(ST.roll.vs);
-      return t && collared(t) ? "" : "Order a Collared opponent";
+      if (!t || !collared(t)) return "Order a Collared opponent";
+      return rangeBetween(ST, t) === "Near" ? "" : "Opponent must be Near";
     },
     dice: () => {
       const t = tabOf(ST.roll.vs);
@@ -159,7 +161,18 @@ REG("Obedience Collar", {
     land: p => hypnoLand(p, "Obedience Collar")
   }
 });
-REG("Foam Finger", Object.assign({ order: 5 }, CHEER));
+// Foam Finger: "One Sustained Spell can be maintained for 0 AP. Does not Stack": the first one they sustain (they all cost the
+// same 1 AP with Cheer Gear); asked before the other Cheer Gear (order 4)
+REG(
+  "Foam Finger",
+  Object.assign({ order: 4 }, CHEER, {
+    upkeep(st, o, s) {
+      if (firstCopy(st, o) && (st.cur.sustain || []).find(x => x.paid == null) === s)
+        return s.name + " sustained by " + itemName(o) + " (0 AP)";
+      return cheerUpkeep(st, o, s);
+    }
+  })
+);
 REG("Banner", {
   order: 5,
   ...CHEER,

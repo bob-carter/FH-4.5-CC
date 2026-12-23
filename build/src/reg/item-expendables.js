@@ -573,6 +573,11 @@ function pillDose(st, o, t, inj) {
   }
 }
 
+// "used on the Turn before the Demon is Summoned": one Turn of its 10 has passed, or it was used just before the Battle
+const fragrantBefore = st => {
+  const e = fxNamed(st, "Fragrant Mixture");
+  return !!e && (e.turns === 9 || (e.turns === 10 && !!e.flags.fragPre && (st.cur.turn | 0) <= 1));
+};
 REG("Fragrant Mixture", {
   order: 5,
   itemUI: (st, o, i) => {
@@ -603,7 +608,7 @@ REG("Fragrant Mixture", {
         unique: 1,
         turns: 10,
         mods: { LEW: 5 },
-        flags: { fragrant: 1 },
+        flags: Object.assign({ fragrant: 1 }, st.cur.inBattle ? {} : { fragPre: 1 }), // fragPre: used outside Battle
         note: "+5 Lewd; −10 Evasion against those with Nosey Snout (10 Turns)"
       });
       return "+5 Lewd for 10 Turns; −10 Evasion against Nosey Snout";
@@ -1775,6 +1780,53 @@ const onaRec = n => ({
   }
 });
 Object.keys(ONA_MODELS).forEach(n => REG(n, onaRec(n)));
+// Mimic Onahole: "resemble the Pussy, Ass, or Mouth of the Character Equipping it. Allows them to use Pussy, Ass, or Mouth Violate
+// Roll Modifiers when using the Mimic Onahole" (o.mimic: the Zone; the Pussy first, the Ass without one)
+const MIMIC_Z = [
+  ["P", "Pussy"],
+  ["A", "Ass"],
+  ["O", "Mouth"]
+];
+const mimicZ = (st, o) =>
+  MIMIC_Z.filter(([z]) => z !== "P" || st.id.genitals !== "Cock").some(([z]) => z === o.mimic)
+    ? o.mimic
+    : st.id.genitals === "Cock"
+      ? "A"
+      : "P";
+REG("Mimic Onahole", {
+  order: 5,
+  itemUI: (st, o, i) =>
+    `<label class="inline">Resembles their ${sel(
+      `items.${i}.mimic`,
+      MIMIC_Z.filter(([z]) => z !== "P" || st.id.genitals !== "Cock"),
+      mimicZ(st, o),
+      'style="width:auto"'
+    )}</label>`,
+  preRoll(st, o) {
+    st.temps = st.temps.filter(t => t.name !== "Mimic Onahole");
+    if (st.roll.type !== "VIO" || st.roll.peUse !== o.id) return;
+    const z = mimicZ(st, o),
+      m = computeFor(st).g("VIO", z),
+      mods = {};
+    if (m.add) mods.VIO = m.add;
+    if (m.mul) mods["VIO*"] = m.mul;
+    if (m.div) mods["VIO/"] = m.div;
+    if (!Object.keys(mods).length) return;
+    st.temps.push({
+      id: uid(),
+      name: "Mimic Onahole",
+      src: "Mimic Onahole (" + MIMIC_Z.find(x => x[0] === z)[1] + ")",
+      mods,
+      next: true
+    });
+    C = compute(st);
+  }
+});
+// Tail Butt Plug: "Lewd Rolls on their Tail will force them to make a Tail Sensitivity Roll" while it is Equipped (Inserted): the Tail
+// becomes a Zone a Lewd Roll can aim at (lewdZonesOf)
+const tailPlug = t =>
+  (t.peApplied || []).some(r => (BYKEY[r.key] || {}).n === "Tail Butt Plug") &&
+  !computeFor(t).parts.some(p => /Tail/.test(p.n));
 // Integrated into Cybernetics (o.cyIn, ticked on the row) or Power Armor (o.paIn): always on, can't be Detached, and the Nipples
 // needn't be Exposed
 const cupsIn = (st, o) => isInteg(o) || (!!o.cyIn && hasName(st, "Cybernetics"));
@@ -2250,7 +2302,7 @@ const AMMO_TR = [
 function ammoTraits(st) {
   if (!st.roll || st.roll.type !== "ATT" || !st.roll.weapon) return [];
   const w = rangedWeapons(st).find(x => x.id === st.roll.weapon);
-  if (!w) return [];
+  if (!w || reloadHas(w, "No Traits")) return []; // Reload, No Traits: "Traits or Imbued Elementals on Ammo will not be taken account of"
   return (st.items || [])
     .filter(
       o =>
@@ -2324,7 +2376,8 @@ REG("Special Ammo", {
       !w ||
       !/^Ranged/.test((tierOf(BYKEY[w.key], w, 2) || [""])[0]) ||
       (o.load && o.load !== w.id) ||
-      !ammoFits(o, w)
+      !ammoFits(o, w) ||
+      reloadHas(w, "No Traits")
     )
       return;
     imbueCarry(P, o.ammoEl);

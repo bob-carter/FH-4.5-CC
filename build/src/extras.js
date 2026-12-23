@@ -96,6 +96,7 @@ function rollHistAdd(type, total) {
 
 // ---- Nurse: feeding Milk Jugs to a character (the feeder's feedMilk: Refresh, All-Mother)
 function mjFeed(by, t, n) {
+  t.cur.mjDrunk = (t.cur.mjDrunk | 0) + n; // Moovement
   const s = t === by ? "drank " + n + " MJ" : tabName(t) + " fed " + n + " MJ";
   return (
     s +

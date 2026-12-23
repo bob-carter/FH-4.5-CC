@@ -1,7 +1,23 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.269.0",
+  "version": "0.7.270.0",
   "changelog": [
+    {
+      "v": "0.7.270.0",
+      "date": "2026-12-23",
+      "notes": [
+        "Fertilization Mark and Contraceptive Magic now act by themselves: the Mark makes the next Impregnation certain, Contraceptive Magic prevents one (two from a Holy caster), and each removes the other when cast on it, except a Holy or Demonic one.",
+        "Fetish Fuel can pick a Characteristic or an Item too, and also triggers when the chosen thing is used on them.",
+        "An infected character has an Anti-Virus menu on the Virus: a Physical attack or a Combat Spell on it, no roll. An infected R.A.P.E causes halved Sensitivity Rolls.",
+        "Carnal Mode removes every penalty from Lewd and Violate Rolls, and Attacks no longer end the penetration.",
+        "Mimic Onahole uses your Pussy, Ass or Mouth Violate modifiers (choose on the item). A Tail Butt Plug gives its wearer a Tail that Lewd Rolls can target.",
+        "Moovement needs 200 MJ drunk (100 with Maternal Symbol); Red Strings needs Bleed on all their Limbs; Obedience Collar orders need a Near opponent.",
+        "Fragrant Mixture doubles the turns of a Demon summoned the turn after; Foam Finger keeps one Sustained Spell for 0 AP; O.R.A.L. stops Focalor from drowning you; Reload: No Traits is applied.",
+        "Through The Veil lets you touch Apparitions. Slow Heal on the Undead damages a body part you choose. Hip Breaker and Piledrive count Weapon Of Ass Destruction.",
+        "Gut Smasher: a failed challenge gives the double Pleasure and the Ejaculation. Baleful Transformation: no Resistance Rolls until a Long Rest once Defeated.",
+        "Awarding EP: choose who was Defeated; a Duplicate or a Doll gives none. Mother Of A Thousand Young and the Seedbed Form exclude each other."
+      ]
+    },
     {
       "v": "0.7.269.0",
       "date": "2026-12-23",

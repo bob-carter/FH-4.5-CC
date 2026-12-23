@@ -131,6 +131,7 @@ function penInterruptCheck(D, A, p, dmg) {
   const mine = holdsOf(D).pen.filter(x => x.t === A && !releaseBlocked(A, x.hole, TAB_ID(D)));
   if (!mine.length) return "";
   if (p.defended) return " · penetration kept (Defend)";
+  if (carnalNow(D)) return " · penetration kept (Carnal Mode: it can't be interrupted by Attacks)";
   const dC = computeFor(D);
   const half = fl((dC.stats.BPD | 0) / 2);
   const tier = p.type === "SPELL" ? TIER_RANK[(p.label.match(/Combat Spell (\w+)/) || [])[1]] || 0 : 0;

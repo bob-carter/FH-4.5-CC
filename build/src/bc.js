@@ -284,6 +284,11 @@ function bcSensMid(total, zone, chart, label) {
   if (zone === "NE" && fxFlag(ST, "neX")) ST.cur.sensMul = (ST.cur.sensMul ?? 1) * 2;
   if (fxFlag(ST, "sensX2"))
     ST.cur.sensMul = (ST.cur.sensMul ?? 1) * 2; /* every Sensitivity Roll doubled (a virus in a Metallic Frame) */
+  const by = fromLabel(label);
+  if (by && by !== ST && fxFlag(by, "sensDealtHalf")) {
+    ST.cur.sensMul = (ST.cur.sensMul ?? 1) * 0.5; // a virus in a R.A.P.E: every Sensitivity Roll they cause is Halved
+    out.push(tabName(by) + "'s Virus: halved");
+  }
   return out.join(" · ");
 }
 // temporary penalties from a Sensitivity Roll (none when this Orgasm is ignored or Lajja nullifies them)

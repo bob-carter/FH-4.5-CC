@@ -1657,6 +1657,13 @@
    "lifetime": "saved",
    "note": "Seedbed: the Characteristics the twisted Copy can choose from, its parents' (reg/toolconv.js)",
    "cleared": []
+  },
+  "mjDrunk": {
+   "lifetime": "saved",
+   "note": "Moovement: the MJ fed to them with Nurse since their last Rest",
+   "cleared": [
+    "rest"
+   ]
   }
  }
 }

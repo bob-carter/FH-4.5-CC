@@ -45686,5 +45686,187 @@
    "b": "Soul",
    "q": "Gourmet Chef | +1 Turn Duration to Effects for Consumables they cook."
   }
+ ],
+ "v270.collarNear": [
+  {
+   "b": "Items",
+   "q": "Only One Suggestion per Turn. Opponent must be Near."
+  }
+ ],
+ "v270.fetish": [
+  {
+   "b": "Magic",
+   "q": "Induce a Fetish onto a Character, forcing them to make a Non-Erotic Sensitivity Roll every time One Chosen Characteristic, Trait, or Item is used by them or on them. The Chosen Characteristic or Trait must be something that has to be actively used. It cannot be a passive ability that is always on."
+  }
+ ],
+ "v270.fragrant": [
+  {
+   "b": "Items",
+   "q": "Has the curious effect of lengthening the Turn Limit of Demons that are Summoned with a Seal of Ars Goetia by Double when used on the Turn before the Demon is Summoned."
+  }
+ ],
+ "v270.motySeed": [
+  {
+   "b": "Body",
+   "q": "Incompatible with Seedbed."
+  }
+ ],
+ "v270.reloadTraits": [
+  {
+   "b": "Items",
+   "q": "Traits or Imbued Elementals on Ammo will not be taken account of."
+  }
+ ],
+ "v270.balefulLock": [
+  {
+   "b": "Magic",
+   "q": "The Transformation itself can persist beyond the Initial Battle. Even worse, if they are Defeated while Transformed, they will be unable to make Resistance Rolls to Remove the Transformation until they have a Long Rest."
+  }
+ ],
+ "v270.mimic": [
+  {
+   "b": "Items",
+   "q": "An Onahole capable of shifting its internal structure to resemble the Pussy, Ass, or Mouth of the Character Equipping it. Allows them to use Pussy, Ass, or Mouth Violate Roll Modifiers when using the Mimic Onahole."
+  }
+ ],
+ "v270.tailPlug": [
+  {
+   "b": "Items",
+   "q": "A Butt Plug with a decorative animal tail on its end. Touching the fake tail will send pleasurable sensations to the Wearer. It must be Equipped for its effect to take place. Lewd Rolls on their Tail will force them to make a Tail Sensitivity Roll."
+  }
+ ],
+ "v270.fertMark": [
+  {
+   "b": "Magic",
+   "q": "A Perverse Spell that ensures the person under its influence will be unable to prevent Impregnation when having their Womb filled with Semen or Impregnating others. Allows for One Guaranteed Impregnation. Must be Cast again afterwards to regain its effect."
+  },
+  {
+   "b": "Magic",
+   "q": "Lasts Indefinitely until Used. Characters with Empty Cradle are Immune."
+  }
+ ],
+ "v270.contra": [
+  {
+   "b": "Magic",
+   "q": "A Blessed Spell that prevents Impregnation after a Failed Resistance Roll or Characters from Impregnating with a Successful Lewd / Violate Roll. Can only prevent One Impregnation. Must be Cast again afterwards to regain its protection."
+  },
+  {
+   "b": "Magic",
+   "q": "If Cast on a Character with Fertilization Mark, it will Remove the Perverse Spell, but must be Cast again to properly place its effect. Fertilization Mark Cast by a Demonic Character, however, cannot be Removed nor can Contraceptive Magic be placed on a Character while they are marked by the Perverse Spell. Lasts Indefinitely until Used."
+  },
+  {
+   "b": "Soul",
+   "q": "Contraceptive Magic | Protection against Two Impregnations."
+  }
+ ],
+ "v270.markClash": [
+  {
+   "b": "Magic",
+   "q": "If Cast on a Character with Contraceptive Magic, it will Remove the Blessed Spell, but must be Cast again to properly place its effect. Contraceptive Magic Cast by a Holy Character, however, cannot be Removed nor can Fertilization Mark be placed on a Character while they are marked by the Blessed Spell."
+  },
+  {
+   "b": "Magic",
+   "q": "If Cast on a Character with Fertilization Mark, it will Remove the Perverse Spell, but must be Cast again to properly place its effect. Fertilization Mark Cast by a Demonic Character, however, cannot be Removed nor can Contraceptive Magic be placed on a Character while they are marked by the Perverse Spell."
+  }
+ ],
+ "v270.carnal": [
+  {
+   "b": "Soul",
+   "q": "- Penetration cannot be interrupted by Attacks."
+  },
+  {
+   "b": "Soul",
+   "q": "- All Roll Penalties for Lewd and Violate Rolls are Removed."
+  }
+ ],
+ "v270.virusRape": [
+  {
+   "b": "Physical",
+   "q": "R.A.P.E Their ability to administer Pleasure has been made clumsy and uncoordinated. All Sensitivity Rolls caused by them are Halved (Rounded Down)."
+  }
+ ],
+ "v270.antiVirus": [
+  {
+   "b": "Physical",
+   "q": "Of course, those inflicted with your cleverly designed Virus all have a robust Anti-Virus Software to defend themselves with. Their Anti-Virus Software can Damage the Virus with either Physical or Combat Spells without the need to Roll. The AP, Mana Cost, and Damage for Attacks done by the Anti-Virus Software is identical to the Infected Character."
+  }
+ ],
+ "v270.foam": [
+  {
+   "b": "Items",
+   "q": "Whoooaaaaa! One Sustained Spell can be maintained for 0 AP. Does not Stack."
+  }
+ ],
+ "v270.oralFocalor": [
+  {
+   "b": "Items",
+   "q": "- Focalor: Drowning Effect Only"
+  }
+ ],
+ "v270.veilTouch": [
+  {
+   "b": "Body",
+   "q": "- Allows them to Physically Interact with Apparition Characters."
+  }
+ ],
+ "v270.vacuum": [
+  {
+   "b": "Body",
+   "q": "While their Lips are wrapped tightly around whatever has entered their Mouth, their own Oral Violate Rolls will no longer be able to advance Penetration and will remain at the Same Oral Stage of Penetration as long as Vacuum Sealed is Active."
+  }
+ ],
+ "v270.moovement": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental | Requires Opponent to Consume 200 MJ"
+  },
+  {
+   "b": "Body",
+   "q": "Moovement | Required MJ is reduced to 100."
+  }
+ ],
+ "v270.redStrings": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental | Requires Opponent to Have Bleed Inflicted On All Their Limbs"
+  }
+ ],
+ "v270.wadFormula": [
+  {
+   "b": "Body",
+   "q": "If the Character has Weapon of Ass Destruction, the Extra Damage can be added to the Base Physical Damage in the formula."
+  },
+  {
+   "b": "Body",
+   "q": "If the Character has Weapon of Ass Destruction, the Extra Damage can be added to the Base Physical Damage."
+  }
+ ],
+ "v270.gutSmasher": [
+  {
+   "b": "Body",
+   "q": "A Failed Roll will Double the Pleasure gained from the Two Sensitivity Roll earned by Failing the Challenge and cause them to Ejaculate against their will."
+  }
+ ],
+ "v270.noEP": [
+  {
+   "b": "Body",
+   "q": "Defeating a Duplicate will not yield Any EP."
+  },
+  {
+   "b": "Magic",
+   "q": "Dolls do not grant EP."
+  }
+ ],
+ "v270.slowHealPart": [
+  {
+   "b": "Body",
+   "q": "Slow Heal | Causes Damage to a chosen Body Part and Gains Pleasure equivalent to their Slow Heal Roll for the remainder of the Battle."
+  }
+ ],
+ "v270.balefulSet": [
+  {
+   "b": "Magic",
+   "q": "This will allow them to add, change, or remove the following Body Characteristics: - Humanoid - Bestial - Multi-Armed - Armless - Multi-Legged - Legless - Multi-Headed - Headless - Multi-Breasted - Extreme Stretchiness - Amorphous Blob - Detachable - Tentacle"
+  }
  ]
 }

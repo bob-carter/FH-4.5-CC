@@ -21,7 +21,15 @@ function sealSummon(st, e) {
   e.cur.entity.seal = BYKEY[o.key].n;
   if (R && typeof R.summon === "function") regSafe(R, "summon", () => R.summon(st, o, e));
   const t = R && typeof R.summoned === "function" ? regSafe(R, "summoned", () => R.summoned(st, o, e)) : "";
-  return " · " + BYKEY[o.key].n.replace("Seal: ", "") + " answers" + (t ? ": " + t : "");
+  const fm = fragrantBefore(st); // Fragrant Mixture used on the Turn before: the Turn Limit doubled
+  if (fm) e.cur.entity.turns *= 2;
+  return (
+    " · " +
+    BYKEY[o.key].n.replace("Seal: ", "") +
+    " answers" +
+    (t ? ": " + t : "") +
+    (fm ? " · Fragrant Mixture: Turn Limit doubled (" + e.cur.entity.turns + ")" : "")
+  );
 }
 
 REG("Seal: Bael (True Invisibility)", {
@@ -325,6 +333,7 @@ const focalorDice = (st, D) => {
 };
 const focalorDrown = (st, notes) => {
   if (ownsAny(st, FOCALOR_AIR) || focalorAqua(st) || focalorPA(st)) return;
+  if (immuneTo(st, "Focalor: Drowning Effect Only")) return; // O.R.A.L.
   const c = computeFor(st),
     d = fl((c.stats.HP || c.totalHPmax) * 0.2); // Twenty Percent of their Total Max HP: the HP stat
   st.hp["Main Body"] = Math.max(0, c.hpOf("Main Body") - d);

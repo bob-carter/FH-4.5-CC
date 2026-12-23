@@ -152,6 +152,10 @@ function castFx(ts, cost) {
       out.push(tabName(t) + " (" + f.skip + ")");
       return;
     } // the record sent it another way (a roll against Undead)
+    if (t !== ST) {
+      const w = fetishOn(t, [ts.name]);
+      if (w) out.push(w);
+    }
     const isSus = f.sustained !== false && sus;
     if (isSus) anySus = true;
     (f.cancels || []).forEach(n => {
@@ -311,12 +315,21 @@ function fxTurnStart(st, notes) {
           pp += d;
         });
       else {
-        st.hp["Main Body"] = Math.max(0, sC.hpOf("Main Body") - h);
+        // tick.part: the Body Part chosen (Slow Heal on the Undead)
+        const hp = sC.parts.some(p => p.n === e.tick.part) ? e.tick.part : "Main Body";
+        st.hp[hp] = Math.max(0, sC.hpOf(hp) - h);
         pp = h;
       }
       st.cur.pp = Math.min(sC.ppMax, (st.cur.pp | 0) + pp);
       notes.push(
-        e.name + ": −" + (e.tick.all ? e.tick.harm + "% HP to every body part" : h + " HP") + ", +" + pp + " PP"
+        e.name +
+          ": −" +
+          (e.tick.all
+            ? e.tick.harm + "% HP to every body part"
+            : h + " HP" + (e.tick.part ? " (" + e.tick.part + ")" : "")) +
+          ", +" +
+          pp +
+          " PP"
       );
     }
     if (e.tick && e.tick.heal && !fxFlag(st, "noHeal") && sC.hpOf("Main Body") > 0) {
@@ -710,6 +723,15 @@ function fxButtons(t, i) {
   // Restarting after a Pulse Grenade (reg/soul-s.js techRestart)
   if (t.flags && t.flags.restart)
     return `<button class="sm alt" data-a="fxRestart" data-i="${i}" title="Restart: 1 AP, then 1 Turn of Cooldown">Restart</button><button class="sm danger" data-a="rmTemp" data-i="${i}">✕</button>`;
+  if (t.flags && t.flags.virus && !t.flags.hidden)
+    return (
+      sel(
+        "",
+        [["", "Anti-Virus…"]].concat(virusHits(ST).map(([k, l]) => [k, l])),
+        "",
+        `data-a="virusHit" data-ev="change" data-i="${i}" title="Anti-Virus Software: an attack on the Virus, no roll" style="width:auto"`
+      ) + `<button class="sm danger" data-a="rmTemp" data-i="${i}">✕</button>`
+    );
   return t.sus
     ? `<button class="sm danger" data-a="fxCancel" data-by="${esc(t.sus.by)}" data-link="${esc(t.sus.link)}" title="Cancel the Spell for everyone it affects">Cancel</button>`
     : `<button class="sm danger" data-a="rmTemp" data-i="${i}">✕</button>`;

@@ -56,7 +56,7 @@ X("Untouched Flower",{},{cp:-10,inc:"Deflowered",fl:{formFixed:1}});
 X("Deflowered",{},{cp:10,inc:"Untouched Flower",fl:{formFixed:1}});
 X("Pussy Perfection",{},{fl:{anySec:"Pussy"}});
 X("Primal Desire: Wet",{},{fl:{startPP:1000}});
-X("Mindless Fulfillment: Hip Breaker",{},{f:{"VIO@P":"floor(BPD/4)"}});
+X("Mindless Fulfillment: Hip Breaker",{},{f:{"VIO@P":"floor((BPD+WAD)/4)"}});
 X("Lust Drunk: Bitch In Heat",{"PP_P*":2});
 X("Sensational Dancer",{},{c:[["Rhythm broken (2 turns): ATT/STR/ESC/LEW/VIO halved",{"ATT/":2,"STR/":2,"ESC/":2,"LEW/":2,"VIO/":2}]]});
 X("Reckless Desire",{},{req:"Slippery Entrance|Dripping Wet Pussy|Drooling Hole",fl:{pussyDmgX:2}});
@@ -98,7 +98,7 @@ X("Mana Stuffed",{},{t:[["I",{MM:125,SEN_A:2}],["II",{MM:250,SEN_A:4}],["III",{M
 X("Blank Slate: Ass",{},{fl:{blank:"Ass"}});
 X("Unstretched",{},{cp:-10,inc:"Forbidden Pleasure",fl:{formFixed:1}});
 X("Forbidden Pleasure",{},{cp:10,inc:"Unstretched",fl:{formFixed:1}});
-X("Mindless Fulfillment: Piledrive",{},{f:{"VIO@A":"floor(BPD/4)"}});
+X("Mindless Fulfillment: Piledrive",{},{f:{"VIO@A":"floor((BPD+WAD)/4)"}});
 X("Lust Drunk: Anal Addiction",{"PP_A*":2});
 X("Clench",{});
 X("Extra Quiet",{},{req:"Tiny Tushie|No Cake|Firm Glutes"});

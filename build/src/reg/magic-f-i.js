@@ -157,11 +157,23 @@ REG("Fatigue", {
   }
 });
 REG("Fertilization Mark", {
-  spellFx: () => ({
-    sustained: false,
-    note: "The next Impregnation (given or received) is guaranteed; remove the effect once used"
-  })
+  // read by impregCheck (actions-sens.js); cast on Contraceptive Magic it only removes it (pregSpellClash)
+  spellFx: (t, x) => {
+    if (x && x.apply) {
+      if (hasName(x.target, "Empty Cradle")) return { skip: "Immune: Empty Cradle" };
+      const c = pregSpellClash(x.target, "Contraceptive Magic");
+      if (c) return { skip: c };
+    }
+    return {
+      sustained: false,
+      unique: 1,
+      flags: { fertMark: 1, sealed: x && x.caster && hasName(x.caster, "Demonic") ? 1 : 0 },
+      note: "The next Impregnation (given or received) is guaranteed: no Resistance Roll; it is removed once used"
+    };
+  }
 });
+const fetishable = e =>
+  /\bActive\b|Cost:/.test(e.meta || "") || !!(REGS[e.n] && (REGS[e.n].ability || REGS[e.n].special || REGS[e.n].use));
 REG("Fetish Fuel", {
   prompts: {
     fetishSet(a) {
@@ -178,13 +190,18 @@ REG("Fetish Fuel", {
     }
   },
   spell: t => {
-    const L = t.traits.filter(o => o.on !== false && BYKEY[o.key] && /Active/.test(BYKEY[o.key].meta || ""));
-    if (!L.length) return tabName(t) + " has no active Traits to fixate on";
+    // "One Chosen Characteristic, Trait, or Item … used by them or on them", "something that has to be actively used": theirs, the
+    // caster's
+    const L = [t, ST]
+      .flatMap(x => x.traits.concat(x.chars, x.items))
+      .filter(o => o.on !== false && !o.stored && BYKEY[o.key] && fetishable(BYKEY[o.key]))
+      .filter((o, i, A) => A.findIndex(y => y.key === o.key) === i);
+    if (!L.length) return tabName(t) + " has nothing actively used to fixate on";
     ST.prompts.push({
       id: uid(),
       title: "Fetish Fuel",
       text: "Choose the Fetish for " + tabName(t) + ".",
-      btns: L.slice(0, 10).map(o => ({
+      btns: L.map(o => ({
         label: BYKEY[o.key].n,
         fn: "fetishSet",
         arg: { t: TAB_ID(t), n: BYKEY[o.key].n }

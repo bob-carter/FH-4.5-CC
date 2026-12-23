@@ -375,9 +375,17 @@ REG("Baleful Transformation", {
       const e = balefulOn(st);
       if (e) delete e.open;
     },
+    // a Long Rest: they can make Resistance Rolls against it again
+    rest(st, kind) {
+      const e = balefulOn(st);
+      if (kind !== "long" || !e || !e.flags.balefulLock) return;
+      delete e.flags.balefulLock;
+      return "Baleful Transformation: Resistance Rolls against it are possible again";
+    },
     sync(st) {
-      if (!balefulOn(st) && (st.chars.some(o => o.shaped === 3) || (st.cur.shapeOff || []).some(x => x.m === 3)))
-        shapeUndo(st, 3);
+      const e = balefulOn(st);
+      if (e && st.cur.inBattle && !e.flags.balefulLock && defeatedNow(st)) e.flags.balefulLock = 1;
+      if (!e && (st.chars.some(o => o.shaped === 3) || (st.cur.shapeOff || []).some(x => x.m === 3))) shapeUndo(st, 3);
     }
   },
   special: {
@@ -871,13 +879,21 @@ REG("Cold Storage", {
   }
 });
 REG("Contraceptive Magic", {
-  spellFx: () => ({
-    sustained: false,
-    note:
-      "Prevents the next " +
-      (boosted(ST, "Contraceptive Magic") ? "two Impregnations" : "Impregnation") +
-      " (given or received); remove the effect once used"
-  })
+  // read by impregnate (actions-sens.js); cast on a Fertilization Mark it only removes it (pregSpellClash)
+  spellFx: (t, x) => {
+    const c = x && x.apply ? pregSpellClash(x.target, "Fertilization Mark") : "";
+    if (c) return { skip: c };
+    const n = boosted((x && x.caster) || ST, "Contraceptive Magic") ? 2 : 1;
+    return {
+      sustained: false,
+      unique: 1,
+      flags: { contra: n, sealed: x && x.caster && hasName(x.caster, "Holy") ? 1 : 0 },
+      note:
+        "Prevents the next " +
+        (n > 1 ? "two Impregnations" : "Impregnation") +
+        " (given or received) after a Failed Resistance Roll; it is removed once used"
+    };
+  }
 });
 REG("Copycat", {
   order: 5,
