@@ -2975,10 +2975,11 @@ REG("Proper Cleaning", {
 // Proper Cleaning after a Long Rest: the Artificial Body (Metallic Frame: every body part; Cybernetics: the cybernetic parts) with HP lost
 function artBodyLost() {
   if (!regRule(ST, "properCleaning") || !(ST.cur.repaired || {})._long) return [];
-  const mf = hasName(ST, "Metallic Frame");
+  const mf = hasName(ST, "Metallic Frame"),
+    k = hasName(ST, "Tinker") && toolHeld(ST, SCREW_N) ? 2 : 1; // up to Double the Max with the Universal Screwdriver
   return C.parts
     .filter(p => mf || C.cyber.parts.has(p.n))
-    .map(p => [p.n, Math.max(0, C.maxOf(p.n) - C.hpOf(p.n))])
+    .map(p => [p.n, Math.max(0, C.maxOf(p.n) * k - C.hpOf(p.n))])
     .filter(x => x[1] > 0);
 }
 REG("Protector", {

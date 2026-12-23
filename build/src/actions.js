@@ -1183,7 +1183,9 @@ function doCombatRoll() {
     tgt = (() => {
       let v = vsPenalty();
       if (v === null) v = R.target === "" ? 0 : +R.target;
-      if (imb.some(n => IMBUE[n].flipPen) && v < 0) {
+      const cf = key === "ATT" && v < 0 && fxFlag(ST, "cocoonFlip"), // Mana Cocoon Imbued with Ventus
+        T1 = cf ? rollTargets() : [];
+      if ((imb.some(n => IMBUE[n].flipPen) || (T1.length === 1 && TAB_ID(T1[0]) === cf.flags.cocoonFlip)) && v < 0) {
         lines.push("Ventus: " + v + " → +" + -v);
         v = -v;
       }

@@ -467,11 +467,13 @@ REG("Beast Tongue", {
     lost: (st, P, h) =>
       maskOn(st)
         ? "Mask equipped"
-        : ((st.pen || {}).Oral | 0) > 0
-          ? "Oral Penetration"
-          : tongueBinding(st)
-            ? "the Tongue is Binding a Target"
-            : apPartLost(st, P, h)
+        : headEnclosed(st)
+          ? "Enclosed Helmet"
+          : ((st.pen || {}).Oral | 0) > 0
+            ? "Oral Penetration"
+            : tongueBinding(st)
+              ? "the Tongue is Binding a Target"
+              : apPartLost(st, P, h)
   }
 });
 // Extremely Long: "their Tongue cannot be used to Cast Spells while Binding a Target or being Bound" (a Grapple made with it holds)

@@ -387,18 +387,24 @@ REG("Living Item", {
     if (m === "merge") {
       ST.items.splice(ST.items.indexOf(fr), 1);
       const k = fr.soulChar && BYKEY[fr.soulChar] ? fr.soulChar : "";
-      addMod(o, { n: "Tsukumogami", mode: "", soul: k });
+      addMod(o, Object.assign({ n: "Tsukumogami", mode: "", soul: k }, k && fr.soulImp ? { soulImp: 1 } : {}));
       return itemName(o) + " becomes a Tsukumogami" + (k ? " with " + BYKEY[k].n : " (choose its Soul on the item)");
     }
     const ts = modOn(o, "Tsukumogami"),
       old = ts.soul;
     if (m === "extract") {
       o.mods = (o.mods || []).filter(x => x !== ts);
-      giveItem(ST, "Something of Note", "Soul Fragment (" + itemName(o) + ": " + BYKEY[old].n + ")", { soulChar: old });
+      giveItem(
+        ST,
+        "Something of Note",
+        "Soul Fragment (" + itemName(o) + ": " + BYKEY[old].n + ")",
+        Object.assign({ soulChar: old }, ts.soulImp ? { soulImp: 1 } : {})
+      );
       return BYKEY[old].n + " extracted from " + itemName(o) + " as a Soul Fragment (no longer a Tsukumogami)";
     }
     ts.soul = fr.soulChar;
     fr.soulChar = old;
+    [ts.soulImp, fr.soulImp] = [fr.soulImp ? 1 : 0, ts.soulImp ? 1 : 0]; // the Improved Version goes with its Soul
     delete fr.soulOf;
     fr.label = "Soul Fragment (" + itemName(o) + ": " + BYKEY[old].n + ")";
     return (
@@ -561,8 +567,40 @@ function devourBy(st, p) {
     return "Elemental Imbalance";
   return "";
 }
+// "The Total Amount Earned can be given freely split between MM and HP. Any HP Recovered can be split and shared between any of their Body
+// Parts": the Mana comes first; while a Body Part misses HP, a prompt turns any of it into HP (left: the Mana still to share)
+const devourMiss = st => {
+  const c = computeFor(st);
+  return c.parts.map(p => [p.n, c.maxOf(p.n) - c.hpOf(p.n)]).filter(x => x[1] > 0 && !isInf(st, x[0]));
+};
+function devourShare(st, left) {
+  const L = left > 0 ? devourMiss(st) : [];
+  if (!L.length) return "";
+  const B = [];
+  L.forEach(([n, m]) => {
+    const all = Math.min(left, m),
+      half = fl(left / 2);
+    B.push({ label: n + " +" + all + " HP", fn: "devourHP", arg: { n, v: all, left } });
+    if (half > 0 && half < all) B.push({ label: n + " +" + half, fn: "devourHP", arg: { n, v: half, left } });
+  });
+  (st.prompts = st.prompts || []).push({
+    id: uid(),
+    title: "Magic Devour: share",
+    text: "Take HP instead of Mana? " + left + " of what was recovered can still be shared between Body Parts.",
+    btns: B.concat([{ label: "Keep the Mana", fn: "none" }])
+  });
+  return " (or HP: see the prompt)";
+}
 REG("Magic Devour", {
   prompts: {
+    devourHP(a) {
+      const v = Math.min(a.v | 0, ST.cur.mm | 0);
+      ST.cur.mm -= v;
+      const h = Math.min(C.maxOf(a.n), C.hpOf(a.n) + fl(v * blessedF(ST, "Loved Existence")));
+      ST.hp[a.n] = h;
+      C = compute(ST);
+      log("Magic Devour", v + " as HP: " + a.n + " " + h + "/" + C.maxOf(a.n) + devourShare(ST, a.left - v));
+    },
     devourDrop(n) {
       const s = ST.status.find(z => z.name === n);
       if (!s) return;
@@ -598,12 +636,20 @@ REG("Magic Devour", {
         mm = Math.min(n, room),
         hp = n - mm,
         gm = manaGain(ST, mm, C.stats.MM, "Magic Devour");
-      if (hp > 0)
-        ST.hp["Main Body"] = Math.min(
-          C.maxOf("Main Body"),
-          C.hpOf("Main Body") + fl(hp * blessedF(ST, "Loved Existence"))
-        );
-      let x = hp > 0 ? " (+" + hp + " Main Body HP; split it by hand)" : "";
+      // past the Max Mana: HP, the Main Body first, then the other Body Parts
+      const shared = [];
+      let hl = fl(hp * blessedF(ST, "Loved Existence"));
+      devourMiss(ST)
+        .sort((a, b) => (b[0] === "Main Body") - (a[0] === "Main Body"))
+        .forEach(([n, m]) => {
+          const k = Math.min(hl, m);
+          if (k <= 0) return;
+          ST.hp[n] = C.hpOf(n) + k;
+          hl -= k;
+          shared.push(n + " +" + k);
+        });
+      let x = hp > 0 ? " (HP: " + (shared.join(", ") || "nothing to heal") + ")" : "";
+      if (!gm.to) x += devourShare(ST, gm.n);
       if (boosted(ST, "Magic Devour")) {
         const L = ST.status.filter(z => ["Physical", "Elemental"].includes((STATUS[z.name] || {}).t));
         if (L.length === 1) {
@@ -718,13 +764,173 @@ REG("Mana Aura", {
     }
   }
 });
+// Mana Cocoon Imbued with an Elemental (flags.cocoonEl). A: the Near Opponent whose Roll within the Top Twenty Percent met st's Cocoon
+const cocoonEls = st => Object.keys(IMBUE).filter(n => (hasName(st, n) || corrGiven(st, n)) && imbueStageOk(IMBUE[n]));
+const cocoonElOf = st => ((fxFlag(st, "cocoonEl") || {}).flags || {}).cocoonEl || "";
+const cocoonDmg = st => fl((computeFor(st).stats.MR | 0) / 4); // MR ÷ 4 = Magical Elemental Damage (Rounded Down)
+// Pure: the damage to the Body Part or Item making Physical Contact, then the Elemental's own Consequence
+function cocoonPure(st, A, p, el) {
+  if (!["ATT", "GRA", "LEW", "VIO"].includes(p.type)) return ""; // Spells and Curse Rolls make no Physical Contact
+  const pre = "Mana Cocoon (" + el + "): ";
+  return asTab(A, () => {
+    const q = { type: "ATT", imbue: [el], dmg: cocoonDmg(st), from: tabName(st), fromId: TAB_ID(st) },
+      base = q.dmg;
+    const it =
+      p.itemUsed || /^Item: /.test(p.using || "")
+        ? A.items.find(o => o.id === p.itemUsed || "Item: " + itemName(o) === p.using)
+        : null;
+    elemTakenApply(q);
+    if (!q.imbue.length) return pre + tabName(A) + " is immune";
+    let d = q.dmg | 0;
+    if (el === "Sacratus" && unholy(A)) d = base * 3; // "Damage is increased from Double to Triple"
+    const out = [];
+    if (it && it.eq) {
+      const mx = itemProps(BYKEY[it.key], it).od,
+        x = IMBUE[el].itemX || 1;
+      if (mx) it.od = Math.max(0, (it.od ?? mx) - d * x);
+      out.push(itemName(it) + " −" + d * x + " OD");
+    } else out.push(hitTab(A, penetrator(p), d));
+    const P0 = penetrator(p),
+      part = C.parts.some(x => x.n === P0) ? P0 : "Main Body";
+    if (el === "Incendium: Pure") {
+      const m = Math.min(d, A.cur.mm | 0); // "Automatically consume Mana based on Damage Inflicted without the need to Roll"
+      A.cur.mm -= m;
+      const g = manaGain(st, m, undefined, "Incendium: Pure");
+      out.push(m + " Mana consumed" + g.to);
+    } else if (el === "Fulgur: Pure") {
+      const was = A.status.length;
+      statusOn(A, "Paralyzed");
+      if (A.status.length > was) out.push("Paralyzed");
+    } else if (el === "Glacialis: Pure") {
+      if (p.type === "ATT") out.push(IMBUE[el].land({ type: "ATT", from: q.from, iceRoll: p.iceRoll }));
+      else if (p.type === "GRA" && !it) {
+        A.bound[part] = true;
+        (A.boundStr = A.boundStr || {})[part] = 50;
+        (A.boundBy = A.boundBy || {})[part] = { by: "", name: "Ice (Mana Cocoon)", ice: { hp: d } };
+        out.push(part + " encased in Ice (Ice OD " + d + ")");
+      }
+    } else if (el === "Terra: Pure") {
+      const w = fl(d / 5); // "Will Activate against Any Body Part and Item"
+      if (w) {
+        addEffect(A, {
+          name: "Terra weight",
+          src: q.from,
+          flags: { addWeight: w },
+          turns: 1,
+          note: "+" + w + " Weight for 1 turn"
+        });
+        out.push("+" + w + " Weight for 1 turn");
+      }
+    } else if (el === "Ventus: Pure") {
+      addEffect(st, {
+        name: "Mana Cocoon: Ventus",
+        src: "Mana Cocoon",
+        unique: 1,
+        turns: 1,
+        flags: { cocoonFlip: TAB_ID(A) },
+        note: "The Attack Penalty against All Body Parts of " + tabName(A) + " is a Bonus for 1 turn"
+      });
+      out.push("the Attack Penalties against " + tabName(A) + " are Bonuses for 1 turn");
+    } else if (el === "Nympha: Pure") out.push(IMBUE[el].land({}));
+    return pre + out.filter(Boolean).join(" · ");
+  });
+}
+// Corrupted: dmg is the Damage they inflicted (what the Cocoon turned into Mana)
+function cocoonCorrupt(st, A, p, el, dmg) {
+  const e = fxNamed(A, "Mana Cocoon: Corruption"),
+    n = (e ? e.mods.CORR | 0 : 0) + 5;
+  if (e) e.mods.CORR = n;
+  else
+    addEffect(A, {
+      name: "Mana Cocoon: Corruption",
+      src: tabName(st) + "'s Mana Cocoon",
+      mods: { CORR: 5 },
+      flags: { battleOnly: 1 },
+      note: "Corruption temporarily Increased for the Battle"
+    });
+  const out = ["Corruption +5 for the Battle (+" + n + ")"],
+    q = { type: "LEW", from: tabName(st), fromId: TAB_ID(st), dmgPot: dmg, zone: p.zone || "" };
+  asTab(A, () => {
+    if (el === "Incendium: Corrupted") {
+      A.cur.pp = Math.min(C.ppMax || 1000, (A.cur.pp | 0) + dmg);
+      out.push("+" + dmg + " PP");
+    } else if (el === "Fulgur: Corrupted") {
+      const c = C,
+        Z = [
+          ["B", "Breast: Milk Spray"],
+          ["N", "Nipples: Extra Tingly"],
+          ["A", "Ass: Twitching"],
+          ["P", "Pussy: Twitching"],
+          ["CT", "Clit: Forced To Cum"],
+          ["CK", "Cock: Forced To Cum"]
+        ].filter(([z]) =>
+          z === "P" || z === "CT"
+            ? A.id.genitals !== "Cock"
+            : z === "CK"
+              ? ["Cock", "Both"].includes(A.id.genitals)
+              : true
+        );
+      (st.prompts = st.prompts || []).push({
+        id: uid(),
+        title: "Mana Cocoon: Fulgur",
+        text: "Choose the Penalty " + tabName(A) + " receives (Damage " + dmg + ").",
+        btns: Z.map(([z, l]) => ({ label: l, fn: "cocoonFulg", arg: { a: TAB_ID(A), z, v: dmg } }))
+      });
+      out.push(tabName(st) + " chooses the Penalty");
+    } else if (el === "Glacialis: Corrupted" || el === "Terra: Corrupted")
+      out.push(IMBUE[el].land(Object.assign(q, { zone: q.zone || (el === "Terra: Corrupted" ? "NE" : "") })));
+    else if (el === "Ventus: Corrupted") {
+      const k = fl(dmg / 10);
+      out.push(k ? sensAs(A, "NE", 0, "Mana Cocoon: Ventus", k) : "no Non-Erotic Sensitivity Roll");
+    } else if (el === "Nympha: Corrupted") out.push(IMBUE["Nympha: Pure"].land({}));
+    else if (el === "Malignus") {
+      const L = A.bc.filter(o => BYKEY[o.key] && BYKEY[o.key].b === "Curse" && (o.str | 0) > 0);
+      out.push(
+        L.length
+          ? curseForced(A, BYKEY[L[rnd(L.length) - 1].key].n, { by: TAB_ID(st) })
+          : curseLanded({ total: p.total | 0, fromId: TAB_ID(st), part: "Main Body" })
+      );
+    }
+  });
+  return "Mana Cocoon (" + el + "): " + out.filter(Boolean).join(" · ");
+}
 REG("Mana Cocoon", {
   order: 20,
   orders: { "always.damaged": 20.06 },
+  prompts: {
+    cocoonFulg(a) {
+      const A = tabOf(a.a);
+      if (!A) return;
+      log(
+        "Mana Cocoon",
+        asTab(A, () => IMBUE["Fulgur: Corrupted"].land({ zone: a.z, dmgPot: a.v, from: "Mana Cocoon", fromId: "" }))
+      );
+    }
+  },
   // damage drains Mana instead (×10, Holy ×5) until it runs out
   always: {
-    damaged(st, r) {
+    // "Every Successful Roll within the Top Twenty Percent of Dice made by a Near Opponent" (Corrupted: one that inflicts Any Damage)
+    struck(st, A, p, dealt) {
+      const el = cocoonElOf(st);
+      if (!el || !A || A === st || !p.top || isAlly(A, st) || rangeBetween(A, st) !== "Near") return;
+      if (IMBUE[el] && !IMBUE[el].corrupt) return cocoonPure(st, A, p, el);
+      const d = p._cocoonD || dealt | 0;
+      if (d > 0) return cocoonCorrupt(st, A, p, el, d);
+    },
+    // "Unwanted Items that have been Placed on them will take Damage Once per Turn"
+    turnStart(st, notes) {
+      const el = cocoonElOf(st);
+      if (!el || !IMBUE[el] || IMBUE[el].corrupt) return;
+      const d = cocoonDmg(st);
+      (st.peApplied || [])
+        .filter(r => r.odMax && r.od > 0 && tabOf(r.by) && !isAlly(tabOf(r.by), st))
+        .forEach(r =>
+          notes.push("Mana Cocoon: " + tetherHit(st, { type: "ATT", dmg: d, imbue: [el], item: { id: "pe:" + r.id } }))
+        );
+    },
+    damaged(st, r, p) {
       if (fxFlag(st, "cocoon") && r.d > 0) {
+        if (p) p._cocoonD = r.d;
         const x = boosted(st, "Mana Cocoon") ? 5 : 10;
         const need = r.d * x;
         if (manaHave(st) >= need) {
@@ -744,20 +950,41 @@ REG("Mana Cocoon", {
   ability: {
     once: "turn",
     toggle: () => !!fxNamed(ST, "Mana Cocoon"),
-    use: () => {
+    ui: () => {
+      const L = fxNamed(ST, "Mana Cocoon") ? [] : cocoonEls(ST);
+      return L.length
+        ? sel(
+            "",
+            [["", "Not Imbued"]].concat(L.map(n => [n, n + (imbueCharged() ? " (" + imbueCostOf(n) + " AP)" : "")])),
+            "",
+            'class="abil-in" data-in="el" style="width:auto"'
+          )
+        : "";
+    },
+    use: i => {
       const o = fxNamed(ST, "Mana Cocoon");
       if (o) {
         removeEffect(ST, o.id);
         return "Mana Cocoon off";
       }
+      const el = i && cocoonEls(ST).includes(i.el) ? i.el : "",
+        ap = el && imbueCharged() ? imbueCostOf(el) : 0;
+      if (ap > (ST.cur.ap | 0)) {
+        note("Imbuing Mana Cocoon costs " + ap + " AP.");
+        return false;
+      }
+      ST.cur.ap -= ap;
       addEffect(ST, {
         name: "Mana Cocoon",
         src: "Mana Cocoon",
-        flags: { cocoon: 1, noPhysStatus: 1 },
+        flags: Object.assign({ cocoon: 1, noPhysStatus: 1 }, el ? { cocoonEl: el } : {}),
         note:
-          "Damage to them and their items drains Mana instead (Damage × " + (boosted(ST, "Mana Cocoon") ? 5 : 10) + ")"
+          (el ? "Imbued with " + el + ". " : "") +
+          "Damage to them and their items drains Mana instead (Damage × " +
+          (boosted(ST, "Mana Cocoon") ? 5 : 10) +
+          ")"
       });
-      return "Mana Cocoon on";
+      return "Mana Cocoon on" + (el ? ", Imbued with " + el + (ap ? " (−" + ap + " AP)" : "") : "");
     }
   }
 });
@@ -802,7 +1029,7 @@ REG("Mana Loan", {
     }
   },
   // unpaid debt (+5 turns each with Prodigious Spellslinger): MR to the debt after 10 / 20 turns, 5% Max HP True Damage
-  // to the Main Body each turn after 30, other HP / Mana gains to the debt after 40 (by hand), no Mana use after 50
+  // to the Main Body each turn after 30, every HP / Mana gain to the debt after 40 (loanHM: what they had at the last commit), no Mana use after 50
   always: {
     turnStart(st, notes) {
       if (trkGet(st, "loan") > 0) {
@@ -822,9 +1049,48 @@ REG("Mana Loan", {
           st.hp["Main Body"] = Math.max(0, sc.hpOf("Main Body") - d);
           notes.push("Mana Loan: " + d + " True Damage to the Main Body");
         }
-        if (n0 >= 40 + add) notes.push("Mana Loan: all HP and Mana gained goes to the debt (by hand)");
+        if (n0 >= 40 + add) notes.push("Mana Loan: all HP and Mana gained goes to the debt");
         if (n0 >= 50 + add) notes.push("Mana Loan: anything that requires Mana is disabled");
       } else st.cur.loanTurns = 0;
+    },
+    sync(st) {
+      const on = ((st.trk || {}).loan | 0) > 0 && (st.cur.loanTurns | 0) >= 40 + (boosted(st, "Mana Loan") ? 5 : 0);
+      if (!on) {
+        if (st.cur.loanHM) delete st.cur.loanHM;
+        return;
+      }
+      const was = st.cur.loanHM,
+        c = computeFor(st),
+        L = [];
+      const take = g => {
+        const n = Math.min(Math.max(0, g), trkGet(st, "loan"));
+        if (n) trkAdd(st, "loan", -n);
+        return n;
+      };
+      if (was) {
+        const m = take((st.cur.mm | 0) - was.mm);
+        if (m) {
+          st.cur.mm -= m;
+          L.push(m + " Mana");
+        }
+        c.parts.forEach(p => {
+          if (was.hp[p.n] == null || isInf(st, p.n)) return;
+          const h = take(c.hpOf(p.n) - was.hp[p.n]);
+          if (!h) return;
+          st.hp[p.n] = c.hpOf(p.n) - h;
+          L.push(h + " HP (" + p.n + ")");
+        });
+        if (L.length)
+          st.log.unshift({
+            title: "Mana Loan",
+            body: L.join(", ") + " gained goes to the debt (owed " + trkGet(st, "loan") + ")",
+            turn: st.cur.turn,
+            t: Date.now()
+          });
+      }
+      const hp = {};
+      c.parts.forEach(p => (hp[p.n] = st.hp[p.n] ?? c.hpOf(p.n)));
+      st.cur.loanHM = { mm: st.cur.mm | 0, hp };
     },
     actGate(st, key, spell) {
       if (spell && loanLocked(st)) return "Mana Loan: 50 turns in debt, anything that requires Mana is disabled";

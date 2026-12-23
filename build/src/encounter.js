@@ -660,6 +660,16 @@ function vsControls() {
     if (L.length)
       h += `<div style="flex:2;min-width:260px"><label>Penetrate with</label>${sel("roll.vsPeIn", [["", "Own body / own item"]].concat(L.map(r => [r.id, "Their " + BYKEY[r.key].n + " (Stage " + (r.stage | 0) + ", push deeper)"])), R.vsPeIn || "")}</div>`;
   }
+  // several Spellbound characters could take this Spell: the caster decides who
+  if (isSpellRoll()) {
+    const S = spellboundNear(rollTargetsRaw());
+    if (S.length > 1)
+      h += `<div><label>Spellbound: it goes to</label>${sel(
+        "roll.sbTo",
+        S.map(x => [TAB_ID(x), tabName(x)]),
+        R.sbTo || TAB_ID((T[0] && S.includes(T[0]) && T[0]) || S[0])
+      )}</div>`;
+  }
   h += `</div>`;
   if (t) h += clothAimNote(t);
   {
@@ -718,7 +728,8 @@ function elemTakenApply(p, base) {
     txt = [];
   let dx = 1,
     px = 1,
-    absorbed = 0;
+    absorbed = 0,
+    immune = 0; // Elementals stopped by an Immunity (not absorbed)
   for (const n of p.imbue) {
     const el = n.split(":")[0].trim();
     const L = regFire("elemTaken", ST, el, p).filter(v => v && (v.x != null || v.up));
@@ -738,6 +749,7 @@ function elemTakenApply(p, base) {
     if (d.f === 0 && !L.some(v => v.x === 0)) txt.push(el + " reduction upgraded to immunity");
     if (d.f === 0) {
       if (d.abs) absorbed += fl((base != null ? base : p.dmg | 0 || p.dmgPot | 0) / 2);
+      else immune++;
       continue;
     }
     keep.push(n);
@@ -746,6 +758,14 @@ function elemTakenApply(p, base) {
   }
   if (!txt.length) return;
   if (!keep.length) dx = 0;
+  // "Using a Combination Trait can bypass Immunity or Absorption if the Target does not possess Immunity or Absorption of All
+  // Elementals within the Combination" (nothing is absorbed then); "a mixture of Immunities and Absorptions to All … just being Immune"
+  if (absorbed && (keep.length || immune)) {
+    absorbed = 0;
+    txt.push(
+      keep.length ? "Combination: gets past the Absorption" : "Immune (a mixture of Immunities and Absorptions)"
+    );
+  }
   p.imbue = keep;
   if (p.dmg != null && (p.type === "ATT" || p.type === "SPELL")) p.dmg = fl((p.dmg | 0) * dx);
   if (p.dmgPot != null) p.dmgPot = fl((p.dmgPot | 0) * px);
@@ -1411,6 +1431,13 @@ function buildPayload(info, type, t, multi, tC) {
   if (info.disoHi != null) P.disoHi = info.disoHi; // Disoriented attacker: the higher roll's total
   itemAimDef(P);
   if (!info.sr) pePayload(P, type);
+  if (type === "GRA" && R.placeId) {
+    const o = ST.items.find(x => x.id === R.placeId); // Place an Item (take.js placeRoll)
+    if (o) {
+      P.place = { id: o.id, name: itemName(o) };
+      P.label += " (places " + itemName(o) + ")";
+    }
+  }
   if (type !== "SPELL" && t && fxFlag(t, "fetish")) P.withItems = rollItems(ST); // Fetish Fuel: an Item used on them
   if (type === "VIO" && R.vsPeIn && !P.pe) {
     const r = peInserted(t, R.vsZone).find(q => q.id === R.vsPeIn);
@@ -2409,6 +2436,8 @@ const ENC_ACT = {
         msg += " · Avatar: not Defeated, its Traits are disabled";
       else if (ST.id.type === "Enemy" && C.hpOf("Main Body") <= 0 && releaseAll(ST))
         msg += " · defeated: lets go of everyone";
+    } else if (p.type === "GRA" && p.place) {
+      msg = placeLand(p);
     } else if (p.type === "GRA" && REG_N && regFirst("bindBlock", ST, p)) {
       msg = regFirst("bindBlock", ST, p);
     } else if (p.type === "GRA" && p.pe) {

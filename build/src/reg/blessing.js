@@ -470,10 +470,17 @@ REG("Self-Sufficiency", {
     D.why.selfSuff = "Self-Sufficiency: +" + 5 * n + " dice";
   }
 });
+// Pacification Equipment used by them on a Demonic character or a summoned Demon: Hold Strength + Blessing Strength (peStr)
+function solomonStr(r) {
+  const A = r.by && tabOf(r.by),
+    o = A && bOn(A, "Solomon"),
+    t = o && TABS.find(x => (x.peApplied || []).includes(r));
+  return t && t !== A && (hasName(t, "Demonic") || entityOf(t)) ? bEff(A, o) : 0;
+}
 REG("Solomon", {
   order: 10,
   orders: { send: 10.01 },
-  // Grapples on a Demonic character or a summoned Demon (Pacification Equipment hold strength by hand)
+  // Grapples on a Demonic character or a summoned Demon
   send(st, o, P, t) {
     if (P.type === "GRA" && t && (hasName(t, "Demonic") || entityOf(t))) {
       P.bstr += bEff(st, o);

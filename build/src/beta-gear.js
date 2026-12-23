@@ -317,6 +317,14 @@ function bgClothDetail(c, i) {
       : "",
     regRule(ST, "mechSuit") && !c.integ ? bgSw(`clothes.${i}.mechOnly`, c.mechOnly, "Only in this Mech Mode") : "",
     bgSw(`clothes.${i}.noCost`, c.noCost, "No point cost"),
+    armor && c.parts.Head
+      ? bgSw(
+          `clothes.${i}.open`,
+          !!c.open,
+          "Open (Oral uncovered)",
+          "Open doesn't Cover Oral; Enclosed does, and stops Beast Tongue and Mouthful"
+        )
+      : "",
     armor
       ? ""
       : `<label class="bbswl" title="Dress Malfunction: pulled aside. Keeps its CD but stops covering, exposing what is under it."><span class="bpsw"><input type="checkbox" data-a="dispAll" data-ev="change" data-i="${i}" ${Object.values(c.parts).length && Object.values(c.parts).every(x => x.disp) ? "checked" : ""}><span></span></span>Displaced (whole piece)</label>`

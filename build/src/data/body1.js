@@ -133,7 +133,7 @@ X("Frizzled",{});
 X("Afro",{},{t:[["Small",{HAIRMM:100,"EVA@H":-1}],["Medium",{HAIRMM:200,"EVA@H":-2}],["Large",{HAIRMM:400,"EVA@H":-4}],["Massive",{HAIRMM:800,"EVA@H":-8}],["Humongous",{HAIRMM:1600,"EVA@H":-16}]],fl:{replacesMain:"Hair"},inc:"Prehensile Ponytail,Prehensile Twintail,Tangled"});
 X("Prehensile Ponytail",{AP:1},{req:"Hip Length|Whole Body Length",inc:"Afro,Prehensile Twintail,Tangled",note:"+1 AP usable only with Hair; lost while Hair is Bound."});
 X("Prehensile Twintail",{AP:2},{req:"Hip Length|Whole Body Length",inc:"Afro,Prehensile Ponytail,Tangled",note:"+2 AP usable only with Hair; Hair Evasion penalty doubled; lost while Hair is Bound."});
-X("Tangled",{},{req:"Rapunzel",f:{AP:"max(0,floor(HAIRCUR/250)-TENDB)"},inc:"Blank Slate: Hair,Afro,Prehensile Ponytail,Prehensile Twintail",parts:[["Hair Tendrils",0,0]]});
+X("Tangled",{},{req:"Rapunzel",f:{AP:"max(0,floor(HAIRCUR/250)-TENDB)*HEADFREE"},inc:"Blank Slate: Hair,Afro,Prehensile Ponytail,Prehensile Twintail",parts:[["Hair Tendrils",0,0]]});
 
 G("Eyes","Main",1);
 X("Brown",{LEW:2,SEN:2},{d:"Eye colour. Roll bonus & penalty: +2 Lewd / +2 Sensitivity."});

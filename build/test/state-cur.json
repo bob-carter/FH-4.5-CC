@@ -1664,6 +1664,16 @@
    "cleared": [
     "rest"
    ]
+  },
+  "loanHM": {
+   "lifetime": "saved",
+   "note": "Mana Loan past 40 turns: Mana and HP at the last commit, so a gain goes to the debt",
+   "cleared": []
+  },
+  "madeLove": {
+   "lifetime": "battle",
+   "note": "Beleth: Defeated by an Orgasm or Ejaculation",
+   "cleared": []
   }
  }
 }

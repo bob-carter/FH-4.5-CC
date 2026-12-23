@@ -45868,5 +45868,203 @@
    "b": "Magic",
    "q": "This will allow them to add, change, or remove the following Body Characteristics: - Humanoid - Bestial - Multi-Armed - Armless - Multi-Legged - Legless - Multi-Headed - Headless - Multi-Breasted - Extreme Stretchiness - Amorphous Blob - Detachable - Tentacle"
   }
+ ],
+ "v271.cocoonPure": [
+  {
+   "b": "Magic",
+   "q": "Mana Cocoon can be Imbued with Pure and Corrupted Elementals. Depending on whether a Pure or Corrupted Elemental has been Imbued, Certain Succussful Actions against them will trigger Consequences."
+  },
+  {
+   "b": "Magic",
+   "q": "Pure Elementals Magical Elemental Damage to whatever Body Part or Item is making Physical Contact with them. Damage and Imbued Effects are automatically inflicted with Every Successful Roll within the Top Twenty Percent of Dice made by a Near Opponent. Unwanted Items that have been Placed on them will take Damage Once per Turn. Below is the Formula for Damage: MR ÷ 4 = Magical Elemental Damage (Rounded Down) Imbuement Effects will behave slightly different when used with Mana Cocoon. Incendium Will Automatically consume Mana based on Damage Inflicted without the need to Roll. Fulgur If the Opponent makes a Successful Roll within the Top Twenty Percent of their Dice, they will be Paralyzed unless they have Immunity. Glacialis Which Imbuement Effect is Activated against the Opponent depends on if the Opponent Themselves made a Successful Attack or Grapple Roll. Imbuement Effect does not Activate against Other Rolls or Items, but will still Inflict Damage. Terra Will Activate against Any Body Part and Item. Ventus The Attack Penalty against All Body Parts are Flipped to Bonuses for 1 Turn. Nympha Will Remove All Temporary Bonuses and forcibly Cancel Any Sustained Spells being Cast on the Opponent. Sacratus Damage is increased from Double to Triple on Opponents with Certain Characteristics. Fallen Magical Girl Undead Demonic"
+  }
+ ],
+ "v271.cocoonPure2": [
+  {
+   "b": "Magic",
+   "q": "Pure Elementals Magical Elemental Damage to whatever Body Part or Item is making Physical Contact with them. Damage and Imbued Effects are automatically inflicted with Every Successful Roll within the Top Twenty Percent of Dice made by a Near Opponent. Unwanted Items that have been Placed on them will take Damage Once per Turn. Below is the Formula for Damage: MR ÷ 4 = Magical Elemental Damage (Rounded Down) Imbuement Effects will behave slightly different when used with Mana Cocoon. Incendium Will Automatically consume Mana based on Damage Inflicted without the need to Roll. Fulgur If the Opponent makes a Successful Roll within the Top Twenty Percent of their Dice, they will be Paralyzed unless they have Immunity. Glacialis Which Imbuement Effect is Activated against the Opponent depends on if the Opponent Themselves made a Successful Attack or Grapple Roll. Imbuement Effect does not Activate against Other Rolls or Items, but will still Inflict Damage. Terra Will Activate against Any Body Part and Item. Ventus The Attack Penalty against All Body Parts are Flipped to Bonuses for 1 Turn. Nympha Will Remove All Temporary Bonuses and forcibly Cancel Any Sustained Spells being Cast on the Opponent. Sacratus Damage is increased from Double to Triple on Opponents with Certain Characteristics. Fallen Magical Girl Undead Demonic"
+  }
+ ],
+ "v271.cocoonCorr": [
+  {
+   "b": "Magic",
+   "q": "Mana Cocoon can be Imbued with Pure and Corrupted Elementals. Depending on whether a Pure or Corrupted Elemental has been Imbued, Certain Succussful Actions against them will trigger Consequences."
+  },
+  {
+   "b": "Magic",
+   "q": "Corrupted Elementals Whenever a Near Opponent inflicts Any Damage on them with a Successful Roll within the Top Twenty Percent of their Dice, the Corruption of the Opponent is Temporarily Increased for the Duration of the Battle by +5 and Imbuement Effect will be Triggered. Imbuement Effects will behave slightly different when used with Mana Cocoon. Incendium Opponents will gain PP equivalent to the Amount of Damage Dealt to Character. Fulgur Character can freely choose what Penalty the Opponent receives as long as the Opponent has the Appropriate Body Part. Glacialis Formula has been changed. Opponent Damage ÷ 4 = Positive Sensitivity Modifier (Rounded Down) Terra Formula has been changed. Opponent Damage ÷ 2 = Number to Determine Sensitivity Penalty (Rounded Down) Ventus Formula has been changed. Opponent Damage ÷ 10 = Number to Determine Non-Erotic Sensitivity Rolls (Rounded Down) Nympha Will Remove All Temporary Bonuses and forcibly Cancel Any Sustained Spells being Cast on the Opponent. Malignus Either a Curse or a Forced Activation Effect for a Curse the Opponent already has is afflicted on them."
+  }
+ ],
+ "v271.forbearance": [
+  {
+   "b": "Soul",
+   "q": "Forbearance | Increased to 100 Blessing Strength."
+  }
+ ],
+ "v271.refinedFrag": [
+  {
+   "b": "Soul",
+   "q": "Refined Gold | Soul Fragments created from them will retain the Improved Version of their Soul Characteristics."
+  }
+ ],
+ "v271.chaBarrier": [
+  {
+   "b": "Soul",
+   "q": "If their Pussy or Cock Virginity is lost, the -10 Corruption gained will be Removed and the Corruption for Loss of Virginity is Doubled."
+  }
+ ],
+ "v271.spellbound": [
+  {
+   "b": "Soul",
+   "q": "If Multiple Characters within a Group has Spellbound, the Caster can decide who to Target. Spell Magnet and SUCC, however, will always take precedence."
+  }
+ ],
+ "v271.magnet": [
+  {
+   "b": "Magic",
+   "q": "SUCC can override Spell Magnet."
+  },
+  {
+   "b": "Magic",
+   "q": "Only Spells of the Same Tier of Spell Magnet will be Attracted to the Character or Item. Multiple Casting of Spell Magnet can be placed on the Same Character or Item, but Multiples of Spell Magnet with the Same Spell Tier cannot be Active at the Same Time regardless of who Casts the Spell. New incidences of the Same Spell Tier will Replace the previous one that had been Cast."
+  }
+ ],
+ "v271.magnetTwo": [
+  {
+   "b": "Soul",
+   "q": "Spell Magnet | Dispelled upon Two Spells."
+  }
+ ],
+ "v271.loan": [
+  {
+   "b": "Magic",
+   "q": "After 40 Turns | All HP and Mana Gained is redirected to pay off Mana Loan."
+  }
+ ],
+ "v271.clean": [
+  {
+   "b": "Physical",
+   "q": "ID can be raised above their Max and up to Double its Amount if they have the corresponding Handyman’s Friend Items."
+  }
+ ],
+ "v271.solomon": [
+  {
+   "b": "Curses",
+   "q": "Description The ancient wisdom and power of a long lost king. Activation Binding Any Character With Demonic or Demon Summoned with a Seal of Ars Goetia. Effects The Bound Roll Strength of Any Grapple and the Hold Strength of Any Pacification Equipment used by them will be Increased based on the Blessing Strength of Solomon. Blessing Strength + Bound Roll Strength Or Hold Strength Blessing Trait Lesser Key Curse Counterpart Slave"
+  }
+ ],
+ "v271.deepFocus": [
+  {
+   "b": "Curses",
+   "q": "Description In their most intimate and vulnerable moment, nothing else exists in their mind but that connection. Activation Right before being Impregnated or Ejaculating inside a Pussy. Effects Before Impregnation Make a Pussy Sensitivity Roll with a - 10 Modifier before making a Resistance Roll against Impregnation. If Impregnated, they are inflicted with Mindbreak. Creampie Make a Cock or Tentacle Sensitivity Roll with a - 10 Modifier after Ejaculation. If they Impregnate the person they Ejaculated inside, they are inflicted with Mindbreak. Forced Activation Effect Resistance Roll against Impregnation for both the Cursed Character and Any Character they Ejaculate into is Disabled for 1 Turn. Curse Trait Mating Bond Blessing Counterpart Deliberation"
+  }
+ ],
+ "v271.statistics": [
+  {
+   "b": "Curses",
+   "q": "Description Written on their Body are the details of their sex life. Activation Automatic. Effect cannot be Rolled against. Effects Their Main Body will have Several Lewd Stats written upon them. They can be seen if their Main Body is Exposed or Glow is Active. Oral Virginity Ass Virginity Pussy Virginity Cock Virginity Kisses Oral Sex Ass Sex Pussy Sex Number of Orgasms Creampies Pregnancies Forced Activation Effect Information about other aspects of their life will briefly appear on their Main Body. Curse Trait Info Seducer Blessing Counterpart Soteriology"
+  }
+ ],
+ "v271.bolt": [
+  {
+   "b": "Items",
+   "q": "All Far or Distant Characters will be buffered by powerful winds, reducing Evasion by Half (Rounded Down). While the storm is raging, the Summoner can call upon a Lightning Bolt to strike down Opponents for 1 AP. Each Lightning Bolt can inflict 200 Direct Damage onto the Main Body and has the same properties as Fulgur: Pure."
+  },
+  {
+   "b": "Items",
+   "q": "Lightning Bolt can be Evaded. Challenging Rolls require a Roll Strength of 80 or Greater."
+  },
+  {
+   "b": "Items",
+   "q": "Damage is considered neither Physical or Magical. As such, they do not benefit or suffer from Any Characteristics or Traits that affect either. Only One Opponent can be Targeted at a time and they must be Far or Distant."
+  }
+ ],
+ "v271.balam": [
+  {
+   "b": "Items",
+   "q": "The Summoner will not only be Immune to Authorities from Opponents, but the Effects will be Reflected back at both the Demon and their Summoner. Balam only ensures the protection of their Summoner. As such, it will not protect Allies from Authorities that Affect Multiple Characters."
+  }
+ ],
+ "v271.beleth": [
+  {
+   "b": "Items",
+   "q": "All Characters will be unable to use Any Offensive Roll except Lewd and Violate. Any Character who has an Orgasm (Any Roll 56 Or Higher) or Ejaculation will be Defeated."
+  }
+ ],
+ "v271.egg": [
+  {
+   "b": "Curses",
+   "q": "Description A crystallization of dominance over their Body. They will become ‘Pseudo-Pregnant’, giving Birth to a Curse Egg. Crushing the Curse Egg will turn them docile and compliant for a short period of time. Activation Impregnation or Ejaculation inside their Ass at Stage 5 Penetration. Effects Upon having their Womb or Ass filled with Semen, they will make a Resistance Roll against the Curse instead of Impregnation. A Successful Roll will avoid both the Effects of the Curse and Impregnation. A Failed Roll will result in the Character becoming ‘Pseudo-Pregnant’ with a Curse Egg. They cannot be Impregnated again until they have given Birth. Instead, it will grow over the period of 10 Turns. Each Turn will add a -2 to all Offensive, Evasion, Escape & Struggle Rolls. The effect is Cumulative. At the 10th Turn, they will attempt to give Birth. The Character, if they wish, can make a Struggle Roll against the Curse Strength of Breedgasm to delay the Birth. After Succeeding the Initial Struggle Roll, the Roll Penalties will Increase from -2 to a Cumulative - 5 Modifier until the Character can no longer hold back. All Penalties will be Removed upon giving Birth, but they will be inflicted with Ahegao. The act of Birthing a Curse Egg will take up their Entire Turn if done during Battle. Their Pussy or Ass must be Exposed for them to give Birth. Anything Covering their Pussy or Ass will be Unequipped and Dropped by them. If they are unable to Expose themselves to ensure the Birth of the Curse Egg, they will become obsessed with giving Birth and prioritize it above anything else. Curse Egg Unique | Active | Weight: Feathery | OD: 1/1 Upon giving Birth to this Curse Egg, it will be Dropped Near them. If their Curse Egg is crushed by anyone other than themselves, they will become docile and obedient to them for 5 Turns. Forced Activation Effect Pre-Impregnation They will be compelled to waste their Turn Unequipping anything Covering their Pussy or Ass and spreading themselves. Pussy or Ass Struggle Rolls and Resistance Rolls against Breedgasm are Disabled for 1 Turn. Post-Impregnation Will Immediately give Birth if their Pussy or Ass is Exposed. Curse Trait Egg Nuke Blessing Counterpart Bountiful"
+  }
+ ],
+ "v271.blueBalled": [
+  {
+   "b": "Curses",
+   "q": "The Character can use the Miasma of their Curse to prevent a Near Opponent from Ejaculating anywhere but inside their Pussy. This does have the unfortunate consequence of heightening their desire to breed, Doubling all their Violate Rolls until they are able to Ejaculate."
+  }
+ ],
+ "v271.flux": [
+  {
+   "b": "Magic",
+   "q": "Temporarily Increase or Decrease the Weight of Any One Item. The Amount of Weight Increased or Decreased is Determined by the Spell Tier. Can be Cast Multiple Times. The Caster must be able to Target the Item in question. Items may be reverted back to their Original Weight if the Item is Destroyed or the Caster is Defeated."
+  }
+ ],
+ "v271.devour": [
+  {
+   "b": "Magic",
+   "q": "How much Mana or HP they Recover is Determined by whether the Spell is a Combat Spell or Magic Trait Spell. The Total Amount Earned can be given freely split between MM and HP. Any HP Recovered can be split and shared between any of their Body Parts."
+  }
+ ],
+ "v271.amplify": [
+  {
+   "b": "Magic",
+   "q": "Crank up the volume! Damage is Doubled for the following: - Sticks & Stones - Incantation - Sonic Boom - Earthquake"
+  },
+  {
+   "b": "Magic",
+   "q": "- Incantation"
+  },
+  {
+   "b": "Magic",
+   "q": "- Earthquake"
+  }
+ ],
+ "v271.helmOpen": [
+  {
+   "b": "Items",
+   "q": "For Armor Pieces that are meant to be Equipped to the Head, There are Two Types that can be chosen; Open and Enclosed."
+  },
+  {
+   "b": "Items",
+   "q": "Doesn’t Cover Oral."
+  },
+  {
+   "b": "Items",
+   "q": "Obscures their Head completely. Oral is Covered, preventing their mouth from being Penetrated. Beast Tongue and Mouthful cannot be used while it is Equipped."
+  }
+ ],
+ "v271.helmHair": [
+  {
+   "b": "Items",
+   "q": "Regardless of which type is worn, AP Earned from Secondary Hair Characteristics cannot be used. If the Character has Whole Body Length or Rapunzel Hair, they will not be able to Equip either type."
+  }
+ ],
+ "v271.place": [
+  {
+   "b": "Base",
+   "q": "An Equipped Item can be either Equipped if the Item is Wearable or put into the Inventory of an Opponent with a Grapple Roll. The Opponent must have their Evasion Disabled before this can be done."
+  }
+ ],
+ "v271.combo": [
+  {
+   "b": "Magic",
+   "q": "Important Note: Using a Combination Trait can bypass Immunity or Absorption if the Target does not possess Immunity or Absorption of All Elementals within the Combination. Only the Imbuement Effect of the Elementals they have Immunity or Absorption against will be rendered null. If the Target has a mixture of Immunities and Absorptions to All Elementals within the Combination, they will default to just being Immune."
+  }
+ ],
+ "v271.corrGiven": [
+  {
+   "b": "Magic",
+   "q": "For Heroines / Villains / Distinguished, Corrupted Elementals will be Automatically given if they have the corresponding Pure Version and the appropriate Stage of Corruption. Enemies can freely choose Corrupted, Pure, or Both."
+  }
  ]
 }

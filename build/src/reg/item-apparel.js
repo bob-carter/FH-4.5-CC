@@ -21,8 +21,21 @@ function coverParts(C, parts, name) {
     } else C.cov.parts[p] = { covered: true, onlyBy: name, top: { layer: "Body Adornment", name, armor: false } };
   });
 } // onlyBy: nothing else covers it
+// Armor Pieces on the Head: "Open: Doesn't Cover Oral" (c.open) or "Enclosed: Obscures their Head completely. Oral is Covered … Beast
+// Tongue and Mouthful cannot be used"; "Regardless of which type is worn, AP Earned from Secondary Hair Characteristics cannot be used"
+const headArmors = st =>
+  st.simpleCloth
+    ? []
+    : (st.clothes || []).filter(c => c.eq !== false && c.layer === "Armor" && c.parts && c.parts.Head);
+const headArmorOn = st => headArmors(st).length > 0;
+const headEnclosed = st => headArmors(st).some(c => !c.open);
 REG("Mask", {
   order: 5,
+  always: {
+    caps(st, C) {
+      if (headEnclosed(st)) C.flags.mouthShut = 1;
+    }
+  },
   equipBlock(st, o) {
     return itemsNamed(st, "Mask").some(x => x !== o) ? "Only one Mask can be equipped to the Head at a time" : "";
   },
@@ -37,12 +50,9 @@ REG("Eyewear", {
   equipBlock(st, o) {
     return itemsNamed(st, "Eyewear").some(x => x !== o) ? "Only one Eyewear can be equipped to the Head at a time" : "";
   },
-  // under an Enclosed Helmet (read as an Armor piece covering the Head) it can't be aimed at
+  // under an Enclosed Helmet it can't be aimed at
   item: {
-    noAim: (st, o) =>
-      o.eq &&
-      !st.simpleCloth &&
-      (st.clothes || []).some(c => c.eq !== false && c.layer === "Armor" && c.parts && c.parts.Head)
+    noAim: (st, o) => o.eq && headEnclosed(st)
   },
   immuneTest: tierImmune({ Sunglasses: /Flashbang|Flasher|Dazzled/ }),
   // Prescription: −8 Evasion / Attack / Lewd for its owner while it isn't worn
@@ -64,15 +74,12 @@ REG("Eyewear", {
 REG("Earwear", {
   // Earplugs negate voice and sound effects (an opponent's Grapple on them pulls them out); Earmuffs prevent Frigid / Chilled;
   // Headphones boost Sensational Dancer, Battle Dancer and Whirlwind Dance (headphonesOn, read by those records)
-  // Only One Earwear on the Head at a time; under an Enclosed Helmet (an Armor piece covering the Head) it can't be targeted
+  // Only One Earwear on the Head at a time; under an Enclosed Helmet it can't be targeted
   equipBlock(st, o) {
     return itemsNamed(st, "Earwear").some(x => x !== o) ? "Only one Earwear can be equipped to the Head at a time" : "";
   },
   item: {
-    noAim: (st, o) =>
-      o.eq &&
-      !st.simpleCloth &&
-      (st.clothes || []).some(c => c.eq !== false && c.layer === "Armor" && c.parts && c.parts.Head)
+    noAim: (st, o) => o.eq && headEnclosed(st)
   },
   itemHit(st, o, A, p) {
     if (p.type === "GRA" && (o.tier | 0) === 0 && o.eq) {
@@ -184,6 +191,10 @@ const clothOwner = c => TABS.find(t => (t.clothes || []).includes(c)) || ST;
 // Serpentine Creature can't wear Pants or Shorts, nor Underwear on the Genitalia (but Strapless or Custom Panties): the reason, or ""
 const SERP_UNDER = [...CLOTH_R.values()].map(r => r.serpUnder).find(Boolean) || [];
 function clothDeny(st, c) {
+  if (c && !st.simpleCloth && c.layer === "Armor" && c.parts && c.parts.Head) {
+    const n = ["Whole Body Length", "Rapunzel"].find(x => hasName(st, x));
+    if (n) return n + " Hair: no Armor Piece can be Equipped to the Head";
+  }
   if (!c || st.simpleCloth || !hasName(st, "Serpentine Creature")) return "";
   const r = clothR(c) || {};
   if (r.serpNo) return "Serpentine Creature can't wear " + (c.name || "it");

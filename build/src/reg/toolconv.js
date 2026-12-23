@@ -692,6 +692,7 @@ function tcWTUsed(st, ts) {
 // forcing her to give Birth" (impregCheck calls this; preg.seed = {by, n: Struggle Rolls won}). "On her Next Turn, she will attempt
 // to give Birth" (tcTurnStart)
 function tcSeedbed(t, A) {
+  statPreg(t);
   t.preg.stage = 5;
   t.preg.turn = 0;
   t.preg.delay = 1; // her own Birth (the Seedbed prompt), not the Turn limit's

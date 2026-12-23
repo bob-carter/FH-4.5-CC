@@ -1,16 +1,16 @@
-Full check: current v0.7.270.0 against HEAD (7ec0c98)
+Full check: current v0.7.271.0 against HEAD (3cf9ac1)
 Goldens: 2444 / 2444 match
 Interactions: 25 / 26 match
-  cum and milk: milk state
+  blessing buttons: rows before log, rows after log
 Tables: 8 differences (494 entries)
-  SR Weapon Of Ass Destruction: differs
-  SR Obedience Collar: differs
-  FX_DEFS Red Strings: differs
-  FX_DEFS Moovement: differs
-  FX_DEFS Fertilization Mark: differs
-  FX_DEFS Contraceptive Magic: differs
-  RX Gut Smasher: differs
-  TRAIT_BOOSTS Special Ammo: differs
-Rules: 2969 / 2969 pass
+  ABIL Mana Cocoon: differs
+  FX_DEFS Spell Magnet: differs
+  RX Magic Devour: differs
+  CURSE Deep Focus: differs
+  AP_ONLY Prehensile Ponytail: differs
+  AP_ONLY Prehensile Twintail: differs
+  AP_ONLY Beast Tongue: differs
+  TRAIT_BOOSTS Prodigious Spellslinger: differs
+Rules: 2996 / 2996 pass
 Files: 71 / 71 pass
 FAILED in 85 s

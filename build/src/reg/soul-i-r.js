@@ -1208,6 +1208,7 @@ REG("Prodigious Spellslinger", {
     traits: {
       "Overcharged": "Extra Damage if the number rolled is within the top 40%.",
       "Lock On": "AOE Spells can be made guaranteed for double the Mana.",
+      "Spell Magnet": "Dispelled upon two Spells.",
       "Double Cast": "Two additional Combat Spells for zero action on their next turn.",
       "Boom Expert": "AOE Spell cost is halved (rounded down).",
       "Omni-Directional": "Omni AP cost is lowered to 2 AP.",

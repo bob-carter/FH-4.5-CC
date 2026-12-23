@@ -1707,12 +1707,6 @@
    "M"
   ],
   [
-   "Mana Cocoon",
-   "damage draining Mana instead, and no Physical Status Effects.",
-   "Imbuing it with a Pure or Corrupted Elemental: the damage or Corruption on a Top Twenty Percent roll.",
-   "S"
-  ],
-  [
    "Poppet",
    "the Bond and its material, damage, healing, Lewd and Violate on it reaching the Subject.",
    "Fluid Transfer; Spells, Blessings, Curses and Modifications passing to the Subject; the Rest with it in the Subject's inventory, and Nympha: Pure.",
@@ -1732,12 +1726,6 @@
    "Combo Spell"
   ],
   [
-   "Holy",
-   "",
-   "a Blessing granted with Forbearance at Strength 100 (it is given at 50); Refined Gold's Soul Fragments.",
-   "S"
-  ],
-  [
    "Elemental Absorption",
    "",
    "absorbing an Elemental that a Bestial coat (Eye of the Storm …) already negates; an Enhanced Armory item's own Absorption.",
@@ -1748,42 +1736,6 @@
    "the EP costs, the turns and the other effects.",
    "what Omniscience (every Trait) and Omnilock (immune to everything but damage) allow.",
    "L"
-  ],
-  [
-   "Chastity Barrier",
-   "",
-   "taking back its −10 Corruption and doubling the Corruption when the Pussy or Cock Virginity is lost.",
-   "S"
-  ],
-  [
-   "Spellbound",
-   "",
-   "choosing who is targeted when several in a Group have it.",
-   "S"
-  ],
-  [
-   "Spell Magnet",
-   "",
-   "SUCC overriding it.",
-   "S"
-  ],
-  [
-   "Mana Loan",
-   "",
-   "after 40 turns, putting all HP and Mana gained towards the debt.",
-   "S"
-  ],
-  [
-   "Proper Cleaning",
-   "the full repair on a Long Rest.",
-   "raising ID above its Max (up to double) with the matching Handyman's Friend Item.",
-   "S"
-  ],
-  [
-   "Solomon",
-   "the bonus to Grapples.",
-   "adding the Blessing Strength to Pacification Equipment on a Demonic Character or a summoned Demon.",
-   "S"
   ],
   [
    "Soteriology",
@@ -1798,70 +1750,10 @@
    "M"
   ],
   [
-   "Deep Focus",
-   "",
-   "no Resistance Roll against Impregnation after the Forced Activation.",
-   "S"
-  ],
-  [
-   "Statistics",
-   "kisses, Orgasms, creampies and sex by hole.",
-   "noting Virginities and Pregnancies.",
-   "S"
-  ],
-  [
    "Pitiable",
    "the d2 when they are alone.",
    "making no Attack or Evasion Rolls that turn, and Opponents ignoring them.",
    "M"
-  ],
-  [
-   "Seal: Furfur (Tempest)",
-   "halved Evasion for Far and Distant characters.",
-   "the Lightning Bolt (1 AP, 200 Direct Damage, Evasion 80, Far or Distant).",
-   "S"
-  ],
-  [
-   "Seal: Balam (Kingly Aura)",
-   "the immunity to Authorities.",
-   "reflecting the Authority back at the Demon and its Summoner.",
-   "S"
-  ],
-  [
-   "Seal: Beleth (Make Love Not War)",
-   "only Lewd and Violate Rolls while Beleth is summoned.",
-   "Defeating anyone who has an Orgasm (a Roll of 56 or higher) or Ejaculates.",
-   "S"
-  ],
-  [
-   "Breedgasm",
-   "the Pseudo-Pregnancy, the birth and delaying it, and the Curse Egg exploding.",
-   "Crushing the Curse Egg, which makes them docile and compliant for a short time.",
-   "S"
-  ],
-  [
-   "Blue Balled",
-   "their Violate Rolls doubled until they Ejaculate.",
-   "keeping them from Ejaculating anywhere but inside the Character's Pussy.",
-   "S"
-  ],
-  [
-   "Item Flux",
-   "the Weight change by Spell Tier, and its end when the Caster is Defeated.",
-   "the Weight going back when the Item is Destroyed.",
-   "S"
-  ],
-  [
-   "Magic Devour",
-   "the Mana and HP recovered (HP goes to the Main Body).",
-   "sharing the HP between Body Parts, or taking HP before the Mana is full.",
-   "S"
-  ],
-  [
-   "Amplify",
-   "Sticks & Stones and Sonic Boom doubled.",
-   "doubling Incantation and Earthquake.",
-   "S"
   ],
   [
    "Armor Pieces (general rule)",
@@ -1870,22 +1762,10 @@
    "M"
   ],
   [
-   "Head Armor: Open or Enclosed (general rule)",
-   "Head Armor counts as Enclosed for Eyewear, Earwear and Drowning.",
-   "Choosing Open or Enclosed; Enclosed covering Oral and stopping Beast Tongue and Mouthful; no AP from Secondary Hair Characteristics; not worn with Whole Body Length or Rapunzel Hair.",
-   "S"
-  ],
-  [
    "Clothing for extra limbs (general rule)",
    "Clothing CD for Two Arms and Two Legs.",
    "CD for extra limbs (Four Arms: twice the Upper Arm CD, the extra added to the Total Max).",
    "M"
-  ],
-  [
-   "Placing an Item (general rule)",
-   "Placing on an Opponent with Evasion Disabled, for 1 AP.",
-   "The Grapple Roll it takes.",
-   "S"
   ],
   [
    "Imbued Items (general rule)",
@@ -1894,22 +1774,10 @@
    "M"
   ],
   [
-   "Combination Traits against immunity (general rule)",
-   "Combining Elementals.",
-   "Getting past an Immunity or Absorption that doesn't cover every Elemental of the Combination.",
-   "S"
-  ],
-  [
    "Dense or Breath with a Corrupted Elemental (general rule)",
    "Corrupted Elementals on Lewd, Violate and Curse Rolls.",
    "Reaching All Exposed Body Parts at once.",
    "M"
-  ],
-  [
-   "Corrupted Elementals given by Corruption (general rule)",
-   "Taking them by hand; the Corruption Stage they need.",
-   "Giving them automatically with the Pure version at the right Corruption Stage.",
-   "S"
   ]
  ],
  "boosts": [

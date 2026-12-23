@@ -723,9 +723,21 @@ REG("Super Mode Transformation", {
 });
 // Chastity Barrier: rolled against a Violate or Curse Roll it always protects; equal or higher deals 5 True Damage to what made the
 // Violate (the using part), lower degrades it one step (d100 → d75 → … → destroyed after five); repaired outside battle for 100 Mana a step
+// Chastity Barrier: "If their Pussy or Cock Virginity is lost, the -10 Corruption gained will be Removed and the Corruption for Loss of
+// Virginity is Doubled": its own Corruption back (+10) and the lost Virginity's +10 again
 REG("Chastity Barrier", {
   order: 20,
   rules: { chastityBarrier: 1 },
+  mods(st) {
+    const n = ["Deflowered", "Stud"].filter(x =>
+      (st.chars || []).some(o => o.on !== false && (BYKEY[o.key] || {}).n === x)
+    );
+    if (n.length)
+      return [
+        ["CORR", 10, "Chastity Barrier: Virginity lost"],
+        ["CORR", 10 * n.length, "Loss of Virginity doubled (" + n.join(", ") + ")"]
+      ];
+  },
   reaction: {
     // Mini Barrier (Cybernetics): also a Lewd Roll against their Clit
     when: p =>

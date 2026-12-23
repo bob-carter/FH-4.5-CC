@@ -31,7 +31,7 @@ function babbleAP(st, n) {
 // One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
 // Strange Sensitivity (>= 0 PP, so always while the Curse is on): "The following Non-Erotic Body Parts gain Alternate Pleasure
 // Results if Successfully Targeted and forced to make a Sensitivity Roll": [label, PP by Result band, the clothing sections that
-// cover it]; Under The Chin only by an Enclosed Helmet (any Armor on the Head, as Eyewear reads it)
+// cover it]; Under The Chin only by an Enclosed Helmet (an Open one doesn't count in the coverage)
 const NE_PLACES = {
   Belly: ["Belly", [5, 10, 15, 20, 25], ["Stomach"]],
   Back: ["Along The Back", [10, 15, 20, 25, 30], ["Chest", "Stomach"]],
@@ -269,6 +269,28 @@ function eggBoom(egg, at) {
     (dk.length ? " · " + dk.join(" · ") : "")
   );
 }
+// "If their Curse Egg is crushed by anyone other than themselves, they will become docile and obedient to them for 5 Turns" (whoever
+// carries the Egg now)
+const eggOf = st => {
+  const id = TAB_ID(st),
+    h = TABS.find(t => (t.items || []).some(x => x.curseEgg === id));
+  return h ? [h, h.items.find(x => x.curseEgg === id)] : null;
+};
+function eggCrush(st, by) {
+  const w = eggOf(st);
+  if (!w) return "no Curse Egg";
+  w[0].items = w[0].items.filter(x => x !== w[1]);
+  if (by === st) return "crushed by " + tabName(st) + " themself: no Effect";
+  addEffect(st, {
+    name: "Docile",
+    src: "Curse Egg crushed",
+    unique: 1,
+    turns: 5,
+    flags: { docileTo: TAB_ID(by) },
+    note: "Docile and obedient to " + tabName(by) + ": no Offensive Rolls against them"
+  });
+  return "crushed by " + tabName(by) + ": " + tabName(st) + " is docile and obedient to them for 5 turns";
+}
 // Breedgasm: birth of the Curse Egg (Egg Nuke: it explodes; the Explosive Categorization)
 function breedBirth(st, o) {
   const S = bcS(o);
@@ -357,11 +379,34 @@ REG("Breedgasm", {
   rowUI(st) {
     if (st.items.some(x => x.curseEgg && x.nuke))
       return `<button class="sm danger" data-a="bcNuke" style="margin-top:4px">Curse Egg explodes</button>`;
+    if (eggOf(st))
+      return `<div class="flex small" style="margin-top:4px">${sel(
+        "",
+        TABS.map(t => [TAB_ID(t), tabName(t)]),
+        TAB_ID(TABS.find(t => t !== st) || st),
+        'data-in="crusher" aria-label="Who crushes it" style="width:auto"'
+      )}<button class="sm" data-a="bcCrush">Crushes the Curse Egg</button></div>`;
+  },
+  // Docile and obedient: no Offensive Rolls against the one who crushed the Curse Egg
+  always: {
+    block(st) {
+      const e = fxFlag(st, "docileTo"),
+        R = st.roll;
+      if (!e || !rollTargets().some(t => t !== st && TAB_ID(t) === e.flags.docileTo)) return;
+      const k = R.type.startsWith("SR:") ? R.srRoll || (SR[R.type.slice(3)] || {}).roll : R.type;
+      if (OFFR.includes(k) || /^SPELL/.test(k || ""))
+        return ["Curse Egg crushed", "docile and obedient to " + tabName(tabOf(e.flags.docileTo))];
+    }
   },
   rowStatus(st, o) {
     if ((o.s || {}).preg) return "Curse Egg: turn " + (o.v | 0) + "/10";
   },
   actions: {
+    bcCrush(el) {
+      const s = el.parentNode && el.parentNode.querySelector('[data-in="crusher"]');
+      log("Curse Egg", eggCrush(ST, tabOf(s && s.value) || ST));
+      commit();
+    },
     bcNuke() {
       const j = ST.items.findIndex(x => x.curseEgg && x.nuke);
       if (j < 0) return;
@@ -585,6 +630,7 @@ REG("Deep Focus", {
     forced: st => {
       bcFx(st, "Deep Focus (Forced)", {
         turns: 1,
+        flags: { impNoRes: 1 },
         note: "Resistance against Impregnation disabled for them and anyone they ejaculate into"
       });
       return "Impregnation Resistance disabled 1 turn";
@@ -1337,6 +1383,11 @@ REG("Slave", {
   },
   curse: { forced: st => sensAs(st, "NE", 0, "Slave") }
 });
+// Statistics: the number of Pregnancies written on her Main Body
+function statPreg(t) {
+  const o = bcRec(t, "Statistics");
+  if (o) bcS(o).pregnancies = (bcS(o).pregnancies | 0) + 1;
+}
 REG("Statistics", {
   order: 10,
   orders: { sensResult: 10.02, lewdHit: 10.01, semen: 10.02 },
@@ -1356,10 +1407,17 @@ REG("Statistics", {
     if (hole === "Pussy") bcS(o).creampies = (bcS(o).creampies | 0) + 1;
   },
   rowStatus(st, o) {
-    const S = o.s || {};
-    return ["kisses", "orgasms", "creampies", "Oral sex", "Ass sex", "Pussy sex"]
-      .map(k => k + " " + (S[k] | 0))
-      .join(" · ");
+    const S = o.s || {},
+      own = n => st.chars.some(x => x.on !== false && (BYKEY[x.key] || {}).n === n);
+    // the Virginities, from the Characteristics that keep or lose them
+    const V = ["Oral", "Ass", "Pussy", "Cock"]
+      .map((h, i) => (own(LOST[i]) ? h + " Virginity lost" : own(VIRGIN[i]) ? h + " Virginity intact" : ""))
+      .filter(Boolean);
+    return V.concat(
+      ["kisses", "orgasms", "creampies", "Oral sex", "Ass sex", "Pussy sex", "pregnancies"].map(
+        k => k + " " + (S[k] | 0)
+      )
+    ).join(" · ");
   },
   curse: {
     noRoll: 1,

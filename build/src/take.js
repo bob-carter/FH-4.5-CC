@@ -139,7 +139,12 @@ function takeCardHTML() {
             )}<button class="sm" data-a="${act}" data-t="${esc(TAB_ID(t))}" title="${lab} (${c} AP)">${lab}</button>${two ? `<button class="sm" data-a="${act}" data-eq="1" data-t="${esc(TAB_ID(t))}" title="${lab} it Equipped onto them (${c} AP)">${lab} Equipped</button>` : ""}</div>`
         ).join("")}`
       : "";
-  h += row(P, "placeItem", "Place", "Evasion Disabled: an Item can be Placed on them (Equipped if it is Wearable)");
+  h += row(
+    P,
+    "placeItem",
+    "Place",
+    "Evasion Disabled: an Item can be Placed on them with a Grapple Roll (Equipped if it is Wearable)"
+  );
   h += row(G, "giveItem", "Give", "Allies here: Give an Item into their Inventory, or Equipped onto them", 1);
   {
     const worn = t => (t.items || []).filter(o => o.eq && BYKEY[o.key] && !isInteg(o)),
@@ -245,23 +250,43 @@ function handAct(kind, tid, id, on) {
     o = (ST.items || []).find(x => x.id === id);
   if (!t || !o) return;
   if (kind === "place" ? isAlly(t, ST) || !evaOff(t) : !isAlly(t, ST)) return;
-  if (ST.cur.inBattle && neutralOff(ST)) return note(neutralOff(ST) + ".");
   const b = takeBlock(ST, o) || (on ? handEquipWhy(t, o) : "");
   if (b) return note(b);
+  if (kind === "place") return placeRoll(t, o);
+  if (ST.cur.inBattle && neutralOff(ST)) return note(neutralOff(ST) + ".");
   const c = ST.cur.inBattle ? 1 : 0;
-  if (c && ST.cur.ap < c) return note((kind === "place" ? "Placing" : "Giving") + " an item costs " + c + " AP.");
+  if (c && ST.cur.ap < c) return note("Giving an item costs " + c + " AP.");
   if (c) ST.cur.ap = Math.max(0, ST.cur.ap - neutralAP(ST, c)[0]);
-  takeItem(ST, t, o, kind === "place" ? "Placed" : "Given");
-  const ip = BYKEY[o.key] && itemProps(BYKEY[o.key], o);
+  takeItem(ST, t, o, "Given");
   const put = on ? handPutOn(t, o) : "";
-  if (kind === "place" && ip && ip.wear) {
-    o.eq = true;
-    itemEvent(t, o, "equip");
+  log("Gave " + itemName(o), tabName(t) + put + (c ? " · " + c + " AP" : ""));
+}
+// Place: "either Equipped if the Item is Wearable or put into the Inventory of an Opponent with a Grapple Roll. The Opponent must have
+// their Evasion Disabled before this can be done": a Grapple Roll at them carrying the Item (roll.placeId → p.place); landing places it
+function placeRoll(t, o) {
+  const R = ST.roll,
+    was = { type: R.type, vs: R.vs, vsPart: R.vsPart, part: R.part, peUse: R.peUse, vsMode: R.vsMode };
+  Object.assign(R, { type: "GRA", vs: TAB_ID(t), vsPart: "Main Body", part: "", peUse: "", vsMode: "", placeId: o.id });
+  C = compute(ST);
+  try {
+    doCombatRoll();
+  } finally {
+    delete R.placeId;
+    Object.assign(R, was);
   }
-  log(
-    (kind === "place" ? "Placed " : "Gave ") + itemName(o),
-    tabName(t) + (on ? put : kind === "place" && o.eq ? " (Equipped: Wearable)" : "") + (c ? " · " + c + " AP" : "")
-  );
+}
+// the Grapple landed (ST = who it is placed on)
+function placeLand(p) {
+  const A = tabOf(p.fromId),
+    o = A && (A.items || []).find(x => x.id === p.place.id);
+  if (!o) return p.place.name + " is no longer with " + p.from;
+  takeItem(A, ST, o, "Placed");
+  const ip = BYKEY[o.key] && itemProps(BYKEY[o.key], o);
+  if (ip && ip.wear) {
+    o.eq = true;
+    itemEvent(ST, o, "equip");
+  }
+  return itemName(o) + " placed on " + tabName(ST) + (o.eq ? " (Equipped: Wearable)" : " (into the Inventory)");
 }
 // a Grapple aimed at a 0 ID Wearable item takes it (clothaccess.js itemAccept; ST is the item's holder, A the Grappler)
 function takeByGrapple(st, A, o) {

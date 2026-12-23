@@ -549,6 +549,13 @@ const refractoryTurns = st =>
 // Base Mechanics, Refractory Period: "Characters cannot Ejaculate back to back … Ejaculation is Disabled for 1 Turn Every time
 // they Ejaculate" (Forced or Willing): refused while it lasts. Ejaculating also drops any Willing Ejaculation chance still pending
 function ejacRefused(st, what) {
+  // Blue Balled: "prevent a Near Opponent from Ejaculating anywhere but inside their Pussy"
+  const bb = fxFlag(st, "blueBy"),
+    B = bb && tabOf(bb.flags.blueBy);
+  if (B && !((B.pen.Pussy | 0) > 0 && ((B.penBy || {}).Pussy || {}).by === TAB_ID(st))) {
+    log("✕ " + what, "Blue Balled: they can only Ejaculate inside " + tabName(B) + "'s Pussy");
+    return true;
+  }
   if (!(st.ejac && st.ejac.refractory > 0)) return false;
   log("✕ " + what, "Refractory Period: Ejaculation is disabled for " + st.ejac.refractory + " more turn(s)");
   return true;
@@ -1147,6 +1154,9 @@ function impregCheck(t, A) {
       " · the Mark is used up"
     );
   }
+  // Deep Focus (Forced Activation): theirs and that of whoever they Ejaculate into is Disabled for 1 Turn
+  if (fxFlag(t, "impNoRes") || (A && fxFlag(A, "impNoRes")))
+    return tabName(t) + ": " + impregnate(t, "Deep Focus: Resistance against Impregnation disabled", A);
   if (regRule(t, "pregNoRes")) return tabName(t) + ": " + impregnate(t, "no Resistance Roll against Impregnation", A);
   (t.prompts = t.prompts || []).push({
     id: uid(),
@@ -1169,6 +1179,7 @@ function impregCheck(t, A) {
 function impregnate(t, why, A) {
   const c = contraStop(t, A);
   if (c) return c + " (" + why + ")";
+  statPreg(t);
   t.preg.due = 5;
   return "Impregnated (" + why + "): the pregnancy begins in 5 turns";
 }

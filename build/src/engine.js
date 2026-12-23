@@ -1701,6 +1701,7 @@ function compute(st) {
     PPT: pptier(PP),
     HAIRCUR: st.cur.hair | 0,
     TENDB: tendrilsBound(st),
+    HEADFREE: headArmorOn(st) ? 0 : 1, // Head Armor: no AP from Secondary Hair Characteristics
     CDLOST: Math.max(0, cdMaxTotal - cdCurTotal),
     EXPOSED: exposedInfo.idolExposed,
     COVERED: exposedInfo.idolCovered,
@@ -1939,6 +1940,7 @@ function coverage(st) {
         const lay = c.layer === "Armor" ? "Overwear" : c.layer;
         if (lay !== L || !c.parts[p]) continue;
         if (clothDisp(c, p)) continue;
+        if (p === "Head" && c.layer === "Armor" && c.open) continue; // an Open helmet doesn't Cover Oral
         const sty = STYLES[styleOf(c)] || {};
         const intact = effCd(c, p) > 0 || sty.covered;
         if (sty.exposed) {

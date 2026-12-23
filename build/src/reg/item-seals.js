@@ -12,6 +12,17 @@ const sealHits = (t, o) =>
   !hasItem(t, BYKEY[o.key].n) && !immuneTo(t, BYKEY[o.key].n) && !cySealBlock(t, BYKEY[o.key].n);
 const anySeal = s => TABS.find(t => demonOf(t) === sealFull(s));
 const foeOf = (a, b) => a !== b && !isAlly(a, b);
+// Balam: Authorities from Opponents are "Reflected back at both the Demon and their Summoner" (owner's Authority, while an Opponent of
+// theirs has Balam): sealBack: st is one of the two; sealTo: who a targeted Authority really strikes
+const sealBack = (owner, st) =>
+  (st === owner || st === entOf(owner)) && TABS.some(t => foeOf(t, owner) && demonOf(t) === sealFull("Balam"));
+const sealTo = (owner, t, o) =>
+  sealHits(t, o)
+    ? [t]
+    : foeOf(t, owner) && demonOf(t) === sealFull("Balam")
+      ? [owner, entOf(owner)].filter(Boolean)
+      : [];
+const sealToTxt = (T, t) => (T[0] !== t ? tabName(t) + "'s Balam reflects it: " : "");
 // the Demon's own events on summoning (Otherworldly Entity calls these): change the Entity, then act on the battle
 const sealHeld = st => (st.items || []).find(x => itemActive(x) && /^Seal: /.test(BYKEY[x.key].n));
 function sealSummon(st, e) {
@@ -144,9 +155,20 @@ REG("Seal: Barbatos (Beast Tamer)", {
 REG("Seal: Paimon (Subliminal Messaging)", {
   order: 5,
   // Subliminal Messaging: opponents roll Resistance on a d50 (Buer cancels it for its summoner)
+  dice(st, o, D) {
+    if (sealOn(st, o) && sealBack(st, st) && D.RES) {
+      D.RES = 50;
+      D.why.paimon = "Paimon reflected by Balam: Resistance on a d50";
+    }
+  },
   aura: {
     dice(owner, o, st, D) {
-      if (sealOn(owner, o) && foeOf(st, owner) && sealHits(st, o) && demonOf(st) !== sealFull("Buer") && D.RES) {
+      if (
+        sealOn(owner, o) &&
+        ((foeOf(st, owner) && sealHits(st, o)) || sealBack(owner, st)) &&
+        demonOf(st) !== sealFull("Buer") &&
+        D.RES
+      ) {
         D.RES = 50;
         D.why.paimon = "Paimon: Resistance on a d50";
       }
@@ -177,13 +199,38 @@ REG("Seal: Sitri (Naked Desire)", {
     return "everyone's clothing CD 0 and PP full";
   }
 });
+// who Beleth's Authority reaches: everyone but those immune to it (its own Summoner too)
+const belethOn = st => {
+  const B = anySeal("Beleth");
+  return !!B && (st === B || !(hasItem(st, sealFull("Beleth")) || immuneTo(st, sealFull("Beleth"))));
+};
+const belethEnd = (st, why) => {
+  if (!st.cur.inBattle || st.cur.madeLove || !belethOn(st)) return;
+  st.cur.madeLove = 1;
+  bcLog(st, "Make Love Not War", tabName(st) + " is Defeated by " + why);
+  return "Make Love Not War: Defeated by " + why;
+};
 REG("Seal: Beleth (Make Love Not War)", {
   order: 5,
-  // Make Love Not War: nobody can make Offensive Rolls other than Lewd and Violate (Orgasm defeating them is rule text)
+  orders: { "always.sensResult": 25 },
+  // Make Love Not War: nobody can make Offensive Rolls other than Lewd and Violate; "Any Character who has an Orgasm (Any Roll 56 Or
+  // Higher) or Ejaculation will be Defeated" (cur.madeLove, until the Battle ends or a Rest)
   always: {
+    sensResult(st, total) {
+      if (total >= 56) return belethEnd(st, "an Orgasm (" + total + ")");
+    },
+    ejac(st) {
+      return belethEnd(st, "an Ejaculation");
+    },
+    defeatAt: st => (st.cur.madeLove ? "yes" : undefined),
+    battleEnd(st) {
+      delete st.cur.madeLove;
+    },
+    rest(st) {
+      delete st.cur.madeLove;
+    },
     block(st) {
-      const B = TABS.find(t => demonOf(t) === sealFull("Beleth"));
-      if (!B || (st !== B && (hasItem(st, sealFull("Beleth")) || immuneTo(st, sealFull("Beleth"))))) return;
+      if (!belethOn(st)) return;
       const R = st.roll,
         k = R.type.startsWith("SR:")
           ? R.srRoll || (SR[R.type.slice(3)] || {}).roll
@@ -258,54 +305,113 @@ REG("Seal: Purson (Enochian)", {
         note("Enochian: not with the Mouth penetrated, an Item held in the Mouth, or Silenced.");
         return false;
       }
-      const t = tabOf(o.to) || TABS.find(x => foeOf(x, st) && rangeBetween(st, x) === "Near");
-      if (!t || !sealHits(t, o)) return false;
+      const t = tabOf(o.to) || TABS.find(x => foeOf(x, st) && rangeBetween(st, x) === "Near"),
+        T = t ? sealTo(st, t, o) : [];
+      if (!T.length) return false;
       st.cur.pursonTurn = st.cur.turn;
       const d = Math.min(200, 10 * (st.id.type === "Enemy" ? PURSON_CAT[st.enemy.cat] || 10 : st.lvl.level | 0 || 1));
-      trueAll(t, d);
-      t.items
-        .filter(x => x.eq)
-        .forEach(x => {
-          const mx = itemProps(BYKEY[x.key], x).od;
-          if (mx) x.od = Math.max(0, (x.od ?? mx) - d);
-        });
-      return "Enochian: " + d + " damage to every body part and equipped Item of " + tabName(t);
+      T.forEach(y => {
+        trueAll(y, d);
+        y.items
+          .filter(x => x.eq)
+          .forEach(x => {
+            const mx = itemProps(BYKEY[x.key], x).od;
+            if (mx) x.od = Math.max(0, (x.od ?? mx) - d);
+          });
+      });
+      return (
+        "Enochian: " +
+        sealToTxt(T, t) +
+        d +
+        " damage to every body part and equipped Item of " +
+        T.map(tabName).join(" and ")
+      );
     }
   }
 });
 REG("Seal: Astaroth (Lethargy)", {
   order: 5,
   // Lethargy: opponents' actions cost double AP (0 becomes 1)
+  apCost(st, o, w) {
+    if (sealOn(st, o) && sealBack(st, st)) return Math.max(1, (w | 0) * 2);
+  },
   aura: {
     apCost(owner, o, st, w) {
-      if (sealOn(owner, o) && foeOf(st, owner) && sealHits(st, o)) return Math.max(1, (w | 0) * 2);
+      if (sealOn(owner, o) && ((foeOf(st, owner) && sealHits(st, o)) || sealBack(owner, st)))
+        return Math.max(1, (w | 0) * 2);
     }
   }
 });
+const tempestFree = st =>
+  ["Lead Weight", "Apparition", "Ventus: Pure", "Ventus: Corrupted"].some(n => hasName(st, n)) ||
+  (st.items || []).some(x => x.charged === "Ventus");
+// "the same properties as Fulgur: Pure": an Immunity or resistance to Fulgur counts, no Damage Reduction does
+const boltHit = (st, y) =>
+  asTab(y, () => {
+    const q = { type: "ATT", imbue: ["Fulgur: Pure"], dmg: 200, label: "", from: tabName(st), fromId: TAB_ID(st) };
+    elemTakenApply(q);
+    return q.dmg > 0 ? hitTab(y, "Main Body", q.dmg) + q.label : tabName(y) + " takes nothing" + q.label;
+  });
+const boltFoes = st => TABS.filter(t => foeOf(t, st) && ["Far", "Distant"].includes(rangeBetween(st, t)));
 REG("Seal: Furfur (Tempest)", {
   order: 5,
-  // Tempest: Far or Distant characters have their Evasion halved (Lead Weight, Apparition, Ventus are immune); the Lightning Bolt is rule text
+  // Tempest: Far or Distant characters have their Evasion halved (Lead Weight, Apparition, Ventus are immune); the Lightning Bolt (1 AP):
+  // 200 Direct Damage to the Main Body of One Far or Distant Opponent, neither Physical nor Magical, Evaded on 80 or more
+  mods(st, o) {
+    if (sealOn(st, o) && sealBack(st, st) && !tempestFree(st)) return [["EVA/", 2, "Furfur: Tempest (Balam)"]];
+  },
   aura: {
     mods(owner, o, st) {
       if (
         sealOn(owner, o) &&
-        rangeBetween(owner, st) !== "Near" &&
-        sealHits(st, o) &&
-        !["Lead Weight", "Apparition", "Ventus: Pure", "Ventus: Corrupted"].some(n => hasName(st, n)) &&
-        !(st.items || []).some(x => x.charged === "Ventus")
+        ((rangeBetween(owner, st) !== "Near" && sealHits(st, o)) || sealBack(owner, st)) &&
+        !tempestFree(st)
       )
         return [["EVA/", 2, "Furfur: Tempest"]];
+    }
+  },
+  itemUI: (st, o, i) => {
+    const L = boltFoes(st);
+    return L.length
+      ? `<label class="inline">Lightning Bolt on ${sel(
+          `items.${i}.to`,
+          L.map(t => [TAB_ID(t), tabName(t)]),
+          o.to || TAB_ID(L[0]),
+          'style="width:auto"'
+        )}</label>`
+      : "";
+  },
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      if (!sealOn(st, o)) {
+        note("Furfur isn't summoned.");
+        return false;
+      }
+      const L = boltFoes(st),
+        t = L.find(x => TAB_ID(x) === o.to) || L[0],
+        T = t ? sealTo(st, t, o) : [];
+      if (!T.length) {
+        note("Lightning Bolt: one Far or Distant Opponent only.");
+        return false;
+      }
+      return (
+        "Lightning Bolt: " +
+        sealToTxt(T, t) +
+        T.map(y => {
+          const D = computeFor(y).dice;
+          if (D.EVA && !D.disabled.has("EVA") && rollCheck(y, "EVA", 80, "Lightning Bolt"))
+            return tabName(y) + " Evades it";
+          return boltHit(st, y);
+        }).join(" · ")
+      );
     }
   }
 });
 // Submerged's two immunity lists, as the rulebook gives them (an option of an entry counts only with that option); a Nympha-charged
-// item stands for a Charged Aquamarine. Power Armor (Requires Enclosed Helmet), drowning only: Power Armor running with an Armor
-// piece covering the Head (the sheet reads any Armor on the Head as an Enclosed Helmet, as Eyewear does)
-const focalorPA = st =>
-  typeof paOn === "function" &&
-  paOn(st) &&
-  !st.simpleCloth &&
-  (st.clothes || []).some(c => c.eq !== false && c.layer === "Armor" && c.parts && c.parts.Head);
+// item stands for a Charged Aquamarine. Power Armor (Requires Enclosed Helmet), drowning only: Power Armor running with an
+// Enclosed Armor piece on the Head (item-apparel.js headEnclosed)
+const focalorPA = st => typeof paOn === "function" && paOn(st) && headEnclosed(st);
 const FOCALOR_BASE = [
   "Fuzzy Fluff: Slick",
   "Shiny Scales: Aquatic",
@@ -386,9 +492,17 @@ REG("Seal: Vepar (Bell Toll)", {
         return false;
       }
       const t = tabOf(o.to) || TABS.find(x => foeOf(x, st));
-      if (!t || !sealHits(t, o)) return false;
-      t.cur.bellToll = { at: (t.cur.turn | 0) + 3, by: TAB_ID(st) };
-      return "Bell Toll: " + tabName(t) + " falls in 3 turns";
+      const T = t ? sealTo(st, t, o) : [];
+      if (!T.length) return false;
+      T.forEach(y => (y.cur.bellToll = { at: (y.cur.turn | 0) + 3, by: TAB_ID(st) }));
+      return (
+        "Bell Toll: " +
+        sealToTxt(T, t) +
+        T.map(tabName).join(" and ") +
+        " fall" +
+        (T.length > 1 ? "" : "s") +
+        " in 3 turns"
+      );
     }
   },
   // cancelled when the summoner is Defeated or no longer holds the Seal (destroyed or taken)
@@ -454,7 +568,8 @@ REG("Seal: Andras (Crippling Fear)", {
   // Crippling Fear: characters Near the summoner have Heartache, Stunted, Vulnerable and Weakness
   aura: {
     turnStart(owner, o, st, notes) {
-      if (!sealOn(owner, o) || rangeBetween(owner, st) !== "Near" || !sealHits(st, o)) return;
+      if (!sealOn(owner, o) || !((rangeBetween(owner, st) === "Near" && sealHits(st, o)) || sealBack(owner, st)))
+        return;
       const miss = VICTIM_FX.filter(n => !st.status.some(s => s.name === n));
       miss.forEach(n => st.status.push({ name: n, turns: 3, src: "Andras" }));
       if (miss.length) notes.push("Andras: " + miss.join(", "));
@@ -516,16 +631,21 @@ REG("Seal: Andromalius (Judgment)", {
         note("Andromalius isn't summoned.");
         return false;
       }
-      const t = tabOf(o.to) || st;
-      if (t !== st && !sealHits(t, o)) return false;
-      const c = computeFor(t),
-        v = (c.corr | 0) * 2;
-      if (!v) return tabName(t) + ": Corruption 0, nothing happens";
-      c.parts.forEach(p => {
-        t.hp[p.n] = Math.max(0, Math.min(c.maxOf(p.n), c.hpOf(p.n) - v));
-      });
+      const t = tabOf(o.to) || st,
+        T = t === st ? [t] : sealTo(st, t, o);
+      if (!T.length) return false;
       return (
-        "Judgment on " + tabName(t) + ": " + (v > 0 ? v + " True Damage" : -v + " HP healed") + " on every body part"
+        "Judgment: " +
+        sealToTxt(T, t) +
+        T.map(y => {
+          const c = computeFor(y),
+            v = (c.corr | 0) * 2;
+          if (!v) return tabName(y) + ": Corruption 0, nothing happens";
+          c.parts.forEach(p => {
+            y.hp[p.n] = Math.max(0, Math.min(c.maxOf(p.n), c.hpOf(p.n) - v));
+          });
+          return tabName(y) + ": " + (v > 0 ? v + " True Damage" : -v + " HP healed") + " on every body part";
+        }).join(" · ")
       );
     }
   }

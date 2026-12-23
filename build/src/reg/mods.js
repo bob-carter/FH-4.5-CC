@@ -687,6 +687,6 @@ MOD("Replica", {
 });
 MOD("Item Flux", {
   weight(o, m, w) {
-    return Math.max(0, w + (m.delta | 0));
+    return o.od === 0 ? w : Math.max(0, w + (m.delta | 0)); // Destroyed: its Original Weight
   }
 });

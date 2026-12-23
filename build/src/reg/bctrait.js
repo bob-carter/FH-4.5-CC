@@ -316,6 +316,7 @@ REG("Blue Balled", {
         name: "Blue Balled",
         src: tabName(ST),
         mods: { "VIO*": 2 },
+        flags: { blueBy: TAB_ID(ST) },
         note: "Can only Ejaculate inside " + tabName(ST) + "'s Pussy; Violate doubled until then"
       });
       return tabName(t) + " Blue Balled";
@@ -994,6 +995,7 @@ REG("Glutton", {
     }
   }
 });
+const forbStr = st => (boosted(st, "Forbearance") ? 100 : 50); // Holy: Increased to 100 Blessing Strength
 REG("Forbearance", {
   order: 40,
   // EP awarded: every 1000 earned adds a free grant (o.v)
@@ -1005,7 +1007,7 @@ REG("Forbearance", {
       o.v = (o.v | 0) + k;
       (st.log = st.log || []).unshift({
         title: "Forbearance",
-        body: k + " free Chaste Blessing(s) to grant (Strength 50, no EP increase)",
+        body: k + " free Chaste Blessing(s) to grant (Strength " + forbStr(st) + ", no EP increase)",
         turn: st.cur.turn,
         t: Date.now()
       });
@@ -1042,8 +1044,8 @@ REG("Forbearance", {
       t.bc.push({
         id: uid(),
         key: e.key,
-        str: 50,
-        temp: 50,
+        str: forbStr(ST),
+        temp: forbStr(ST),
         s: {},
         loc: "Stomach",
         tier: 0,
@@ -1053,7 +1055,7 @@ REG("Forbearance", {
         by: t === ST ? "self" : TAB_ID(ST),
         epFree: 1
       });
-      return e.n + " granted to " + tabName(t) + " (Strength 50, no EP increase)";
+      return e.n + " granted to " + tabName(t) + " (Strength " + forbStr(ST) + ", no EP increase)";
     }
   }
 });

@@ -12369,8 +12369,7 @@
   },
   "Items|Authority: Make Love Not War|All Characters will be unable to use Any Offensive Roll except Lewd and Violate. Any Character who h": {
    "s": "built",
-   "where": "Seal record: Seal: Beleth (Make Love Not War)",
-   "part": "an Orgasm (56 or higher) or Ejaculation doesn't Defeat anyone"
+   "where": "Seal record: Seal: Beleth (Make Love Not War)"
   },
   "Items|Most Common Appearance|An Archer dressed in the greenery of nature.": {
    "s": "flavour",
@@ -32921,8 +32920,7 @@
   },
   "Magic|Passive|How much Mana or HP they Recover is Determined by whether the Spell is a Combat Spell or Magic Trait": {
    "s": "built",
-   "where": "entry Magic Devour (its data / registry record)",
-   "part": "the split between MM and HP, and between Body Parts, can't be chosen (Mana first, the rest to the Main Body)"
+   "where": "entry Magic Devour (its data / registry record)"
   },
   "Magic|Passive|Can be used to Defend against Attacks during Penetration.": {
    "s": "built",
@@ -35018,8 +35016,7 @@
   },
   "Magic|Item Flux|Temporarily Increase or Decrease the Weight of Any One Item. The Amount of Weight Increased or Decre": {
    "s": "built",
-   "where": "entry Item Flux (its data / registry record)",
-   "part": "the Weight doesn't go back when the Item is Destroyed"
+   "where": "entry Item Flux (its data / registry record)"
   },
   "Magic|Item Flux|Weight cannot go below Zero.": {
    "s": "built",
@@ -43394,9 +43391,8 @@
    "where": "entry Attraction (its data / registry record)"
   },
   "Curses|Breedgasm|Description A crystallization of dominance over their Body. They will become 'Pseudo-Pregnant', givi": {
-   "s": "gap",
-   "why": "Partly built (the Breedgasm row): the birth exposing and unequipping what covers the Pussy or Ass and taking their whole turn, no Impregnation until the birth, and the Curse Egg crushed by someone else (docile and obedient for 5 turns) aren't",
-   "part": "crushing the Curse Egg doesn't make them docile and compliant"
+   "s": "built",
+   "where": "curse.js Breedgasm record"
   },
   "Curses|Chained|Description If anyone kisses them, regardless of consent, they will have intrusive sexual fantasies ": {
    "s": "built",
@@ -44380,8 +44376,7 @@
   },
   "Curses|Blue Balled|The Character can use the Miasma of their Curse to prevent a Near Opponent from Ejaculating anywhere": {
    "s": "built",
-   "where": "entry Blue Balled (its data / registry record)",
-   "part": "Ejaculating anywhere but inside the Pussy isn't prevented"
+   "where": "entry Blue Balled (its data / registry record)"
   },
   "Curses||- Blessing List": {
    "s": "skip",

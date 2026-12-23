@@ -383,7 +383,7 @@ const ABIL = {
           note(rep.body ? "Already repaired this rest." : "Nothing to repair.");
           return false;
         }
-        B.forEach(([p]) => (ST.hp[p] = C.maxOf(p)));
+        B.forEach(([p, n]) => (ST.hp[p] = C.hpOf(p) + n));
         rep.body = rep["b:" + TAB_ID(ST)] = 1;
         return "Artificial Body fully restored (Proper Cleaning): " + B.map(x => x[0] + " +" + x[1]).join(", ");
       }
@@ -411,11 +411,12 @@ const ABIL = {
         note("Already repaired this rest.");
         return false;
       }
-      const full = regRule(ST, "properCleaning") && !!rep._long; // Proper Cleaning: Fully Restore whenever they have a Long Rest
+      const full = regRule(ST, "properCleaning") && !!rep._long, // Proper Cleaning: Fully Restore whenever they have a Long Rest
+        top = full && cleanTool(ST, BYKEY[o.key]) ? mx * 2 : mx; // up to Double with the corresponding Handyman's Friend Item
       // Blacksmith with Dedicated Warrior (~Item Mastery~): Double HP / CD earned for Roll. Can exceed Max
       const bs = !full && regRule(ST, "blacksmithX") && regRule(ST, "dwUpgrades");
-      const r = full ? mx - cur : rnd(mx) * (bs ? 2 : 1);
-      o.od = bs ? cur + r : Math.min(mx, cur + r);
+      const r = full ? Math.max(0, top - cur) : rnd(mx) * (bs ? 2 : 1);
+      o.od = bs ? cur + r : Math.min(top, cur + r);
       rep[o.id] = 1;
       return (o.label || BYKEY[o.key].n) + (full ? " fully restored" : " d" + mx + " = " + r) + " → " + o.od + "/" + mx;
     }
@@ -432,8 +433,14 @@ function repairable() {
     .filter(o => BYKEY[o.key] && !(noTech && BYKEY[o.key].s === "High Tech"))
     .filter(o => typeof repairCatOk !== "function" || repairCatOk(ST, BYKEY[o.key])) // each Trait's own categories
     .map(o => [o, itemProps(BYKEY[o.key], o).od])
-    .filter(([o, mx]) => mx && (o.od ?? mx) < mx);
+    .filter(([o, mx]) => mx && (o.od ?? mx) < mx * (cleanDouble(ST) && cleanTool(ST, BYKEY[o.key]) ? 2 : 1));
 }
+// Proper Cleaning: "ID can be raised above their Max and up to Double its Amount if they have the corresponding Handyman's Friend Items"
+const cleanDouble = st => regRule(st, "properCleaning") && !!(st.cur.repaired || {})._long;
+const toolHeld = (st, n) =>
+  (st.items || []).some(x => !x.dropped && !x.broken && x.od !== 0 && (BYKEY[x.key] || {}).n === n);
+const cleanTool = (st, e) =>
+  Object.entries(REPAIR_TOOL).some(([n, T]) => T.item && hasName(st, T.trait) && T.item(e) && toolHeld(st, n));
 // entries listed in the panel: known abilities, plus Active entries that aren't rolls (special rolls are in the roll-type list), Spells or handled elsewhere
 const ABIL_SKIP = new Set([
   "Parry",

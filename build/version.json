@@ -1,7 +1,22 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.270.0",
+  "version": "0.7.271.0",
   "changelog": [
+    {
+      "v": "0.7.271.0",
+      "date": "2026-12-23",
+      "notes": [
+        "Mana Cocoon can be Imbued with an Elemental when it goes up: a Near Opponent's top-20% roll then burns them (Pure) or corrupts them and turns their own damage into the Elemental's penalty (Corrupted).",
+        "Corrupted Elementals come by themselves: a non-Enemy at Sinful or higher with the Pure one can Imbue the Corrupted one. A Combination gets past an immunity or absorption that doesn't cover all of it.",
+        "Mana Loan: past 40 turns, every HP and Mana gain really goes to the debt. Magic Devour: a prompt shares what was recovered between Mana and body parts. Amplify doubles Incantation damage and Earthquake on Subsurfaced characters.",
+        "Head Armor can be Open or Enclosed (its row in Clothing & Armor): Open leaves the mouth uncovered, Enclosed stops Beast Tongue and Mouthful, both stop the AP from Hair Characteristics. Whole Body Length and Rapunzel refuse it.",
+        "Placing an Item on an Opponent is now a Grapple Roll.",
+        "Seals: Furfur's Lightning Bolt has its button (1 AP); Balam reflects Authorities at the Demon and its Summoner; under Beleth an Orgasm or Ejaculation defeats.",
+        "Curses: Blue Balled blocks Ejaculation outside her Pussy; a Curse Egg can be crushed (docile for 5 turns); Deep Focus skips the Impregnation resistance; Statistics lists Virginities and pregnancies; Solomon strengthens Pacification Equipment on Demons.",
+        "Chastity Barrier: losing a Pussy or Cock Virginity removes its -10 Corruption and doubles the loss. Forbearance grants 100 Strength from a Holy character. A Holy Refined Gold character's Soul Fragments keep the Improved version.",
+        "Several Spellbound characters: the caster picks who gets the Spell; a S.U.C.C comes before Spell Magnet. Proper Cleaning repairs up to double with the right tool. Item Flux ends when the item is destroyed. One character can hold Spell Magnets of different Tiers, and a Prodigious Spellslinger's lasts two Spells."
+      ]
+    },
     {
       "v": "0.7.270.0",
       "date": "2026-12-23",

@@ -144,6 +144,10 @@ const imbueStageOk = I => {
     lo = I.minStage || (I.corrupt ? "Sinful" : "");
   return !(lo && i < STAGE_ORDER.indexOf(lo)) && !(I.maxStage && i > STAGE_ORDER.indexOf(I.maxStage));
 };
+// "For Heroines / Villains / Distinguished, Corrupted Elementals will be Automatically given if they have the corresponding Pure Version
+// and the appropriate Stage of Corruption" (the Stage: imbueStageOk). Enemies choose their own
+const corrGiven = (st, n) =>
+  st.id.type !== "Enemy" && /: Corrupted$/.test(n) && hasName(st, n.replace(/: Corrupted$/, ": Pure"));
 // spellOnly: an imbue whose Attack key means Combat Spells only (not Physical Attacks)
 const imbueSpellRoll = () => {
   const t = (ST.roll && ST.roll.type) || "";
@@ -156,7 +160,7 @@ function imbueOptions(key) {
   }
   return Object.keys(IMBUE).filter(
     n =>
-      hasName(ST, n) &&
+      (hasName(ST, n) || corrGiven(ST, n)) &&
       (imbueNative(n, key) || imbueExtra(n, key)) &&
       (imbueStageOk(IMBUE[n]) || (REG_N && regReduce("imbueAnyStage", ST, false, n))) &&
       (!REG_N || regReduce("imbueAllow", ST, true, n))

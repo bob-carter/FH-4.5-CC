@@ -979,7 +979,8 @@ function peBurstCost(r) {
 function peStr(r) {
   const e = BYKEY[r.key],
     R = e && REGS[e.n];
-  return (R && typeof R.peStr === "function" ? R.peStr(r) : r.str | 0) * (r.locked ? 2 : 1);
+  const v = (R && typeof R.peStr === "function" ? R.peStr(r) : r.str | 0) * (r.locked ? 2 : 1);
+  return v > 0 ? v + solomonStr(r) : v;
 }
 // Semen entering t (hole) from A (actions.js, trackers.js): semenGuard on t, then t's semen and A's cum calls, the Blessing & Curse
 // layer first; ejaculating (forced or willing): ejac

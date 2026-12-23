@@ -41,6 +41,10 @@ REG("Amplify", {
   orders: { send: 5.08 },
   send(st, o, P, t, info) {
     if (info && info.sr && info.sr.name === "Sticks & Stones") P.amp = 1;
+    if (incantDelay(st) && (P.type === "SPELL" || P.textSpell) && (P.dmg | 0) > 0) {
+      P.dmg *= 2;
+      P.label += " (Amplify: Incantation ×2)";
+    }
   }
 });
 // Anima paid with Max HP (an "Anima cost" effect, restored when the battle ends), or another way (animaPay: Blessing)
@@ -1270,7 +1274,9 @@ REG("Earthquake", {
     const s = { Minor: 20, Moderate: 40, Major: 60, Monumental: 80, Magnificent: 100 }[tier] || 20;
     const all = TABS.filter(x => x !== ST && !immuneTo(x, "Earthquake")),
       L = all.filter(x => elevOf(x) === "Grounded"),
-      sub = all.filter(x => elevOf(x) === "Subsurface").map(x => quakeSub(x, QUAKE_SUB[tier] || 40, ST));
+      sub = all
+        .filter(x => elevOf(x) === "Subsurface")
+        .map(x => quakeSub(x, (QUAKE_SUB[tier] || 40) * (hasName(ST, "Amplify") ? 2 : 1), ST));
     const down = L.filter(x => !rollCheck(x, "STR", s, "Earthquake"));
     down.forEach(x => {
       if (!x.status.some(q => q.name === "Knock Down"))

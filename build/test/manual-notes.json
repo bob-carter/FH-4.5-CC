@@ -77,25 +77,9 @@
   "w": "",
   "m": "all of it: Linking someone (1 AP), their Sensitivity Rolls, and Semen reaching them."
  },
- "Seal: Furfur (Tempest)": {
-  "s": "partial",
-  "w": "halved Evasion for Far and Distant characters.",
-  "m": "the Lightning Bolt (1 AP, 200 Direct Damage, Evasion 80, Far or Distant)."
- },
- "Seal: Balam (Kingly Aura)": {
-  "s": "partial",
-  "w": "the immunity to Authorities.",
-  "m": "reflecting the Authority back at the Demon and its Summoner."
- },
  "Furfur": null,
  "Balam": null,
  "Shan": null,
- "Seal: Beleth (Make Love Not War)": {
-  "s": "partial",
-  "w": "only Lewd and Violate Rolls while Beleth is summoned.",
-  "m": "Defeating anyone who has an Orgasm (a Roll of 56 or higher) or Ejaculates.",
-  "keep": 1
- },
  "Cryptoid Symbiont": {
   "s": "open",
   "w": "",

@@ -185,6 +185,7 @@ function regActs(R) {
 // an Item's own events and Use (only its own record; "by hand" skips them)
 // o.vanish (materialized: Armory Creation): dropped, unequipped or destroyed, it is gone for good
 function itemEvent(st, o, ev, ...a) {
+  if (o && ev === "destroyed" && o.mods) o.mods = o.mods.filter(m => !(m && m.n === "Item Flux")); // back to its Original Weight
   if (!o || o.manual) return;
   if (o.vanish && ["unequip", "dropped", "destroyed"].includes(ev)) {
     const i = st.items.indexOf(o);
@@ -217,6 +218,19 @@ const zoneCovered = (st, z) => {
   return !!(c && c.covered) && !(z === "CK" && c.onlyBy === "Pasties");
 }; // Pasties cover the Pussy / Clit, not the Cock
 const elemOf = n => String(n).split(":")[0].trim();
+// fn() with t as the active character
+function asTab(t, fn) {
+  const pS = ST,
+    pC = C;
+  ST = t;
+  C = compute(t);
+  try {
+    return fn();
+  } finally {
+    ST = pS;
+    C = pC;
+  }
+}
 const DICE_STEPS = [200, 100, 75, 50, 25, 10];
 const diceDown = (d, n) => {
   let i = DICE_STEPS.indexOf(d);

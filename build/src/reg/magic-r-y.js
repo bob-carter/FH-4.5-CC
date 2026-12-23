@@ -1091,11 +1091,14 @@ REG("Soul Rend", {
       o.on = false;
       o.rent = TAB_ID(ST);
       const n = BYKEY[o.key].n;
-      giveItem(ST, "Something of Note", "Soul Fragment (" + tabName(t) + ": " + n + ")", {
+      // Refined Gold with Holy: "Soul Fragments created from them will retain the Improved Version of their Soul Characteristics"
+      const imp = refinedOn(t) && boosted(t, "Refined Gold");
+      giveItem(ST, "Something of Note", "Soul Fragment (" + tabName(t) + ": " + n + (imp ? ", Improved" : "") + ")", {
         soulOf: a.t,
-        soulChar: o.key
+        soulChar: o.key,
+        ...(imp ? { soulImp: 1 } : {})
       });
-      log("Soul Rend", n + " torn from " + tabName(t) + " · Soul Fragment gained");
+      log("Soul Rend", n + " torn from " + tabName(t) + " · Soul Fragment gained" + (imp ? " (Improved Version)" : ""));
     }
   }
 });
@@ -1142,25 +1145,31 @@ function spellTierNow() {
 // who a Spell is pulled to: a Spell Magnet of the Spell's Tier, else a Spellbound character, either one Near the caster or Near one
 // of the targets ("Spells Cast Near Them or Targeting Near Characters"; even the caster's own). An AOE or Omni Spell then
 // "exclusively Targets" them: {L: [them], n: how many targets it stood in for} (SD, Stats and Roll Modifiers × n). Several
-// Spellbound characters: the one targeted if any (the caster decides), else the first. Spell Magnet comes before Spellbound.
+// Spellbound characters: the caster decides (roll.sbTo), else the one targeted, else the first. Spell Magnet comes before Spellbound,
+// and an active S.U.C.C Near a target (or Near who it would go to) before both: that Spell is drawn into the device (magicImmune)
+const spellboundNear = L =>
+  TABS.filter(
+    x =>
+      regRule(x, "spellbound") &&
+      (x === ST || rangeBetween(ST, x) === "Near" || L.some(y => y === x || rangeBetween(y, x) === "Near"))
+  );
+// a character's Spell Magnet of a Tier (they can hold one of each)
+const magnetOf = (t, tier) => fxList(t).find(e => e.name === "Spell Magnet" && (e.flags || {}).magnet === tier);
 function spellAttract(L, tier) {
-  if (!REG_N || !tier || !L.length) return { L, n: 1 };
+  if (!REG_N || !tier || !L.length || L.some(x => x !== ST && succNear(x))) return { L, n: 1 };
   const near = a => a === ST || rangeBetween(ST, a) === "Near" || L.some(x => x === a || rangeBetween(x, a) === "Near");
-  let a = TABS.find(x => {
-    const e = fxNamed(x, "Spell Magnet");
-    return e && e.flags && e.flags.magnet === tier && near(x);
-  });
+  let a = TABS.find(x => magnetOf(x, tier) && near(x));
   if (!a) {
-    const S = TABS.filter(x => regRule(x, "spellbound") && near(x));
-    a = S.find(x => L.includes(x)) || S[0];
+    const S = spellboundNear(L);
+    a = S.find(x => TAB_ID(x) === ST.roll.sbTo) || S.find(x => L.includes(x)) || S[0];
   }
   if (!a || (L.length === 1 && L[0] === a)) return { L, n: 1 };
   return { L: [a], n: L.length };
 }
 // a Spell of its Tier landing on a Spell Magnet's bearer dispels it (two Spells with Prodigious Spellslinger's upgrade)
 function spellMagnetHit(t, tier) {
-  const e = fxNamed(t, "Spell Magnet");
-  if (!e || !e.flags || e.flags.magnet !== tier) return;
+  const e = magnetOf(t, tier);
+  if (!e) return;
   e.flags.hits = (e.flags.hits | 0) + 1;
   if (e.flags.hits >= (e.flags.need || 1)) removeEffect(t, e.id);
 }
@@ -1170,8 +1179,8 @@ REG("Spell Magnet", {
   spellFx: (t, x) => {
     if (x.apply)
       TABS.forEach(s => {
-        const o = fxNamed(s, "Spell Magnet");
-        if (o && o.flags && o.flags.magnet === t) removeEffect(s, o.id);
+        const o = magnetOf(s, t);
+        if (o) removeEffect(s, o.id);
       });
     return {
       sustained: false,

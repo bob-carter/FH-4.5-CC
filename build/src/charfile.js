@@ -397,7 +397,15 @@ function tsClothLine(c) {
     : "";
   const nm = tsOptSafe(c.name) ? c.name : "Clothing";
   const lay = tsOptSafe(c.layer) ? c.layer : "Outerwear";
-  return "- " + nm + (c.layer === "Armor" ? "" : " | " + lay) + " | " + parts + (c.eq === false ? " {unequipped}" : "");
+  return (
+    "- " +
+    nm +
+    (c.layer === "Armor" ? "" : " | " + lay) +
+    " | " +
+    parts +
+    (c.eq === false ? " {unequipped}" : "") +
+    (c.open ? " {open}" : "")
+  );
 }
 function tsClothParse(line) {
   const { rest, opts, raw } = tsBlocks(line.replace(/^-\s*/, ""));
@@ -434,6 +442,7 @@ function tsClothParse(line) {
         mods: []
       };
   if (opts.some(t => /^unequipped$/i.test(t))) c.eq = false;
+  if (opts.some(t => /^open$/i.test(t))) c.open = true;
   if (raw && typeof raw === "object" && !Array.isArray(raw)) Object.assign(c, raw);
   return c;
 }

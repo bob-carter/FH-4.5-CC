@@ -42,7 +42,10 @@ function resItem(st, n) {
   const worn = (st.items || [])
     .filter(itemActive)
     .concat(st.simpleCloth ? [] : (st.clothes || []).filter(c => c.eq !== false));
-  return worn.find(o => tsukuHas(o, n, "Resonate")) || null;
+  // a Soul from a Refined Gold (Holy) character's Soul Fragment keeps its Improved Version, whatever the item's mode (m.soulImp)
+  return (
+    worn.find(o => tsukuHas(o, n, "Resonate") || tsukuSouls(o).some(s => s.n === n && !s.second && s.m.soulImp)) || null
+  );
 }
 // Refined Gold (the Blessing Trait of Deliberation): All Soul Characteristics they possess have been Improved; the Improved table is
 // the Resonate table, and they do not stack (resOn is a yes / no)
