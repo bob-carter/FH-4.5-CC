@@ -640,7 +640,8 @@ function regOffTest(st) {
       artLost;
     const weak = statusOn("Weakness") || !!F.weakness;
     const ungr = typeof elevOf === "function" && elevOf(st) !== "Grounded"; // "Must Be Grounded" entries (Jump!, Zoom!, Afterimage)
-    const fl = [allOff, weak, F.apparition, F.bodyOff, F.soulOff, m.mnull, artLost, ungr];
+    const know = (st.temps || []).some(t => t.flags && t.flags.noEvil === "Understanding"); // activated Traits only (shared.js knowOff)
+    const fl = [allOff, weak, F.apparition, F.bodyOff, F.soulOff, m.mnull, artLost, ungr, know];
     const why = (o, e, kind) => {
       if (!e) return "";
       const tr = kind === "trait",
@@ -648,6 +649,7 @@ function regOffTest(st) {
         tv = tr || kind === "virt";
       if (tv && allOff && (tr || e.b === "Physical" || e.b === "Magic" || e.b === "BCTrait"))
         return "all Traits Disabled";
+      if (tv && know && knowOff(st, e)) return "no Understanding (Shan: No Evil)";
       if (tv && e.b === "Physical" && (weak || F.apparition)) return weak ? "Weakness" : "Apparition";
       if (tr && e.b === "Magic" && m.mnull) return "Magic Null";
       if (tv && ungr && mustGroundOff(e)) return "Must Be Grounded (" + elevOf(st) + ")";

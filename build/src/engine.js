@@ -979,7 +979,7 @@ function compute(st) {
   for (const [o, e, kind] of owned) {
     if (o.on === false) continue;
     if (kind === "item" && (!o.eq || o.holdWear)) continue; // a Held Wearable: no Wearable effects
-    if (kind === "trait" && traitsOff) continue;
+    if (kind === "trait" && (traitsOff || knowOff(st, e))) continue;
     if (o.s && o.s.inert) continue; // a Curse resisted for this battle (Sensitivity at the Start of Battle) gives no flags
     let f = entryFlags(e, o);
     if ((hasDW || formUp.includes(e)) && e.dw && e.dw.fl) f = Object.assign({}, f, e.dw.fl);
@@ -1302,7 +1302,7 @@ function compute(st) {
     curTent = o._tent || (multiT && kind === "char" && e && e.g === "Tentacle" ? "Tentacle" : null);
     if (o.on === false) continue;
     if (kind === "item" && (!o.eq || o.holdWear)) continue; // a Held Wearable: no Wearable effects
-    if (kind === "trait" && traitsOff) continue;
+    if (kind === "trait" && (traitsOff || knowOff(st, e))) continue;
     if (kind === "trait" && (F.weakness || F.apparition) && e.b === "Physical") continue;
     if ((kind === "trait" || kind === "virt") && mustGroundOff(e) && elevOf(st) !== "Grounded") {
       C.notes.push(e.n + " disabled (Must Be Grounded)");
@@ -1313,6 +1313,7 @@ function compute(st) {
       C.notes.push(e.n + (F.apparition && e.b === "Body" ? " disabled (Apparition)" : " disabled (Profane)"));
       continue;
     }
+    if (kind === "virt" && knowOff(st, e)) continue;
     if (kind === "virt" && traitsOff && (e.b === "Physical" || e.b === "Magic" || e.b === "BCTrait")) continue;
     if ((kind === "char" || kind === "virt") && e.b === "Soul" && e.g === "Idios Kosmos" && artifactLost(st)) {
       C.notes.push(e.n + " disabled (Artifact of Power lost)");
@@ -1781,7 +1782,7 @@ function compute(st) {
   let tentMains = 0;
   for (const [o, e, kind] of owned) {
     const sp = e && AP_ONLY[e.n];
-    if (!sp || o.on === false || (kind === "trait" && traitsOff)) continue;
+    if (!sp || o.on === false || (kind === "trait" && (traitsOff || knowOff(st, e)))) continue;
     if (CHARBOOK(e.b) && (F.blank[e.g] || (F.replaced || {})[e.g]) && e.s === "Main") continue;
     const ap = ((e.m && e.m.AP) | 0) + (sp.extra ? sp.extra(o, st, hpOf) | 0 : 0); // extra: a tier's own AP on that part (Tail types)
     if (!ap) continue;

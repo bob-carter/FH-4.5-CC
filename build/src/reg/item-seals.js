@@ -679,7 +679,7 @@ REG("Seal: Marchosias (Loyalty of the Fallen)", {
 });
 // Shan, No Evil: "steal away the Sight, Hearing, or Understanding of One Character for 1 AP … Lasts until Shan is no longer present".
 // Each is an effect (flags.noEvil) on the one it is stolen from. Hearing: the listed abilities neither used nor heard (immune, and
-// reg/shared.js silenceBlock), Voice actions Disabled, Animal Ears off (offNames). Understanding: every Trait off (traitsOff), no Items
+// reg/shared.js silenceBlock), Voice actions Disabled, Animal Ears off (offNames). Understanding: activated Traits off (shared.js knowOff), no Items
 const NO_EVIL = {
   Sight: {
     note: "Offensive and Evasion Rolls on a d10"
@@ -689,7 +689,7 @@ const NO_EVIL = {
     immune: SHAN_HEAR.slice(),
     note: "Animal Ears Disabled; can't use, and isn't affected by, what must be heard; no Voice actions"
   },
-  Understanding: { flags: { traitsOff: 1 }, note: "Can't use Items or Traits" }
+  Understanding: { note: "Can't use Items or activated Traits; Passive Traits still work" }
 };
 const SHAN_SEES = ["Blind Savant", "Animal Ears", "Nosey Snout"];
 const shanTo = st => TABS.filter(t => t !== st);
@@ -745,6 +745,17 @@ REG("Seal: Shan (No Evil)", {
     }
   },
   always: {
+    // a Trait's own Spell (abilities and specials: metaBlock)
+    castBlock(st) {
+      const ts = curTraitSpell();
+      return ts ? knowOff(st, BYKEY[ts.o.key]) : "";
+    },
+    // nor a reaction made with an activated Trait or an Item
+    rxBlock(st, n) {
+      if (!noEvil(st, "Understanding")) return;
+      const L = E.filter(e => e.n === n);
+      return L.some(e => e.b === "Item") || L.some(activated) ? "no Understanding" : "";
+    },
     dice(st, D) {
       if (!noEvil(st, "Sight")) return;
       let n = 0;

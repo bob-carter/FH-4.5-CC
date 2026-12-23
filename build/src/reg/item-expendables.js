@@ -2483,7 +2483,7 @@ REG("Special Ammo", {
   }
 });
 // ---- Voodoo Onahole: linked to One Character's Pussy, Ass or Mouth (o.link: {t, z}) for 1 AP. Each Successful Use (a landed Violate
-// with it, or Masturbation with it held) makes them roll that Sensitivity at −10 per use so far (o.uses, kept for the battle), with
+// with it, or Masturbation with it held) makes them roll that Sensitivity at −10 (flat, user ruling 2026-12-23), with
 // the Penetration Stage of the Cock or Tentacle inside it. An Ejaculation inside it reaches the Linked Character (cumHook)
 const VOO = "Voodoo Onahole";
 const VOO_HOLE = { P: "Pussy", A: "Ass", O: "Oral" };
@@ -2497,7 +2497,6 @@ function vooRoll(o, by, stage, total) {
   const L = vooLink(o);
   if (!L) return "";
   const t = tabOf(L.t);
-  o.uses = (o.uses | 0) + 1;
   sensQueue(t, {
     type: "VIO",
     zone: L.z,
@@ -2505,21 +2504,12 @@ function vooRoll(o, by, stage, total) {
     from: tabName(by),
     fromId: TAB_ID(by),
     total: total | 0,
-    sensBonus: -10 * o.uses,
+    sensBonus: -10,
     penAt: Math.min(5, stage | 0),
     done: []
   });
   return (
-    VOO +
-    ": " +
-    tabName(t) +
-    " rolls " +
-    ZONENAME[L.z] +
-    " Sensitivity at −" +
-    10 * o.uses +
-    " (Stage " +
-    Math.min(5, stage | 0) +
-    ")"
+    VOO + ": " + tabName(t) + " rolls " + ZONENAME[L.z] + " Sensitivity at −10 (Stage " + Math.min(5, stage | 0) + ")"
   );
 }
 // the held one used to Masturbate a Cock or Tentacle: each time one Stage deeper, to Stage 5
@@ -2564,14 +2554,12 @@ REG("Voodoo Onahole", {
         Z = vooZones(t),
         z = Z.some(x => x[0] === o.lz) ? o.lz : Z[0][0];
       o.link = { t: TAB_ID(t), z };
-      o.uses = 0;
       delete o.mStage;
       return vooTxt(o);
     }
   },
   peUI: (st, r) => `<span class="muted">${esc(vooTxt(r.src))}</span>`,
   battleEnd(st, o) {
-    o.uses = 0;
     delete o.mStage;
   },
   applied: {

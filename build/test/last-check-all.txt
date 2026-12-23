@@ -1,47 +1,7 @@
-Full check: current v0.7.282.0 against HEAD (6ec187a)
-Goldens: 2444 / 2444 match
+Full check: current v0.7.283.0 against HEAD (ade312f)
+Goldens: 2442 / 2444 match; 2 differ: Item:Voodoo Onahole|E (use it: state), Item:Voodoo Onahole|H (use it: state)
 Interactions: 26 / 26 match
-Tables: 191 differences (505 entries)
-  ABIL : key order differs
-  ABIL Slow Breathing: differs
-  ABIL Work Up: differs
-  ABIL Sick Maneuvering: differs
-  ABIL Relaxing Massage: differs
-  ABIL Sharing Is Caring: differs
-  ABIL Mana Aura: differs
-  ABIL Focused Release: differs
-  ABIL Body Sacrifice: differs
-  ABIL Audacious: differs
-  ABIL Disposable Weapon: differs
-  ABIL Motionless Casting: differs
-  ABIL Incantation: differs
-  ABIL Cock Metamorphose: differs
-  ABIL Overflow: differs
-  ABIL Ambush: differs
-  ABIL Emergency Fix: differs
-  ABIL Soul Searching: differs
-  ABIL Shove!: differs
-  ABIL Jump!: differs
-  ABIL Alt-Ego: differs
-  ABIL Repair: differs
-  ABIL Blacksmith: differs
-  ABIL Handyman: differs
-  ABIL Tinker: differs
-  ABIL Stealth: differs
-  ABIL Pin Down: differs
-  ABIL Takedown Flip: differs
-  ABIL Vacuum Jump!: differs
-  ABIL Afterimage: differs
-  ABIL Adoptive Muscle Memory: differs
-  ABIL Copycat: differs
-  ABIL Devious Trap: differs
-  ABIL Sticky Goop: differs
-  ABIL White Armoury: differs
-  ABIL Brown Bagger: differs
-  ABIL Explosive Cook: differs
-  ABIL Prepared Aid: differs
-  ABIL Ammo Run: differs
-  ABIL Come Get Some: differs
-Rules: 3208 / 3208 pass
+Tables: identical (507 entries)
+Rules: 3209 / 3209 pass
 Files: 71 / 71 pass
-FAILED in 115 s
+FAILED in 116 s

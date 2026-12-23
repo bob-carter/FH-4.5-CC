@@ -532,7 +532,16 @@ function soulReqBlock(st, e) {
 }
 // "All Gags prevent the following": Voice actions, whichever Gag it is (worn: {gag: 1})
 const gagged = st => wornRule(st, "gag");
+// no Understanding (Shan): only activated Traits stop (user ruling 2026-12-23): those whose meta line says Active, or that are an Action
+const activated = e =>
+  !!e && ["Physical", "Magic", "BCTrait"].includes(e.b) && /\b(Active|Action)\b/.test(e.meta || "");
+const knowOff = (st, e) =>
+  activated(e) && (st.temps || []).some(t => t.flags && t.flags.noEvil === "Understanding")
+    ? e.n + " can't be used without Understanding (Shan: No Evil)"
+    : "";
 function metaBlock(st, e) {
+  const kn = knowOff(st, e);
+  if (kn) return kn;
   if (mustGround(e) && elevOf(st) !== "Grounded") return e.n + " Must Be Grounded (" + elevOf(st) + ")";
   const sb = (e && silenceBlock(st, e.n)) || soulReqBlock(st, e);
   if (sb) return sb;
