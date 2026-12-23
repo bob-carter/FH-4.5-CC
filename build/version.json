@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.275.0",
+  "version": "0.7.276.0",
   "changelog": [
+    {
+      "v": "0.7.276.0",
+      "date": "2026-12-23",
+      "notes": [
+        "Super Giant and Super Mini: only Enlarged / Shrunken Items; the opposite Spell at Moderate or higher disables them; who can Target only their Legs or Snake Body; Grapples that Bind every Body Part (four Escapes in one turn) and take the Bound along; Violate and Struggle Doubled or Halved; Stage 2 at most for a Super Giant's Orifices; Attacks on every Body Part, a Power Attack or a whole Group; Combat Spells on every Body Part and Equipped Item (Dense ×6).",
+        "Gremlin: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO and Toggle Trouble work; the Hacker picks which Tech is hacked; Restarting, the Resistance and Struggle Challenges and clearing all hacks for 2 AP are buttons on the hacked character's effect."
+      ]
+    },
     {
       "v": "0.7.275.0",
       "date": "2026-12-23",

@@ -1,15 +1,15 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.275.0 (2026-12-23): 900 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.276.0 (2026-12-23): 849 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 1112 | 0 | 137 |
 | Items | 2572 | 0 | 95 |
-| Body | 1719 | 0 | 213 |
+| Body | 1760 | 0 | 172 |
 | Soul | 1393 | 0 | 259 |
-| Magic | 1700 | 0 | 150 |
-| Physical | 793 | 0 | 26 |
+| Magic | 1701 | 0 | 149 |
+| Physical | 802 | 0 | 17 |
 | Curses | 664 | 0 | 20 |
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
@@ -60,12 +60,10 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · new in the Doc of 2026-11-21: this piece isn't built (rule text) (lines 8355)
 - 1 · Power Armor: an Integrated Magic Trait's Mana Recovery going to the Special Gemstone (Gemstone Host) isn't built (lines 8765)
 
-## Body (213 claims)
+## Body (172 claims)
 
 - 94 · Cryptoid Symbiont: main effect missing (lines 4889, 4891, 4893, 4900 …)
-- 23 · Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29) (lines 466, 470, 488, 490 …)
 - 22 · Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29) (lines 3726, 3728, 3730, 3746 …)
-- 18 · Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29) (lines 365, 369, 387, 389 …)
 - 13 · Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not (lines 2323, 2325, 2327, 2329 …)
 - 9 · Multi-Headed: only the +10 Attack against their Heads and the 0-HP Head penalty are applied: per-Head Main Characteristics, the per-Head bonuses (Motionless Casting, Incantation, Mana Porosity, Animal Ears, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit) and the Headwear rule aren't (Body read claim by claim, 2026-10-29) (lines 3484, 3492, 3494, 3496 …)
 - 9 · Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not (lines 4862, 4868, 4870, 4872 …)
@@ -102,7 +100,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Explosive Crash: Item Proficiency (unaffected by their own Explosives; a Skill Issue's Explosive goes off after 1 Turn) is only text (the partial table) (lines 2715)
 - 1 · Minion Recruitment: Items in a Minion's possession staying in its Inventory and inaccessible isn't built (claim check v34) (lines 3546)
 
-## Magic (150 claims)
+## Magic (149 claims)
 
 - 42 · Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table) (lines 3767, 3771, 3773, 3775 …)
 - 18 · Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 598, 600, 602, 604 …)
@@ -119,7 +117,6 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 3 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk (lines 4593, 4618, 4636)
 - 1 · Wordless Connection ignoring Shan: No Evil (Hearing) (claim check v50) (lines 967)
 - 1 · Unseen Hand: the Sinful Lewd & Violate use (Far / Distant, Evasion allowed, Penetration Stage kept) isn't built (claim check v33) (lines 1088)
-- 1 · Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32) (lines 1419)
 - 1 · Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32) (lines 1437)
 - 1 · Exchange: Unresolved Physical Actions that need the Target Near don't continue to a Near character after the swap; they stay with their original target (claim check v28 sample) (lines 1637)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Weightless / Target Must Have Feather Weight (lines 2203)
@@ -137,9 +134,8 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Animate Object: the Animated Object doesn't get its Enhanced Item's Traits, nor cast Spell Traits from a Gemstone Accessory's Mana (claim check v30 sample) (lines 3898)
 - 1 · Disenchant: undoing Berith: All That Glitters (Seal: Berith's gold transmutation isn't built) (claim check v52) (lines 4200)
 
-## Physical (26 claims)
+## Physical (17 claims)
 
-- 9 · Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0) (lines 1979, 1981, 1983, 2003 …)
 - 6 · Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31) (lines 377, 378, 379, 380 …)
 - 3 · Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30) (lines 1779, 1783, 1787)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Jump! & Legs (lines 323)

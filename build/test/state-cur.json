@@ -1706,6 +1706,16 @@
     "battleEnd",
     "battleStart"
    ]
+  },
+  "lastAct": {
+   "lifetime": "saved",
+   "note": "the last roll at someone else, for Gremlin's Loop (characters with Tech)",
+   "cleared": []
+  },
+  "hackTry": {
+   "lifetime": "turn",
+   "note": "the hack Challenges made this turn {turn, RES, STR}",
+   "cleared": []
   }
  }
 }

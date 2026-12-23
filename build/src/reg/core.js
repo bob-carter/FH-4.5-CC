@@ -546,6 +546,14 @@ const regSig = st =>
   (st.temps || [])
     .filter(t => t.grant && t.grant.length)
     .map(t => "|gr" + t.grant.join("+"))
+    .join("") +
+  (st.temps || [])
+    .filter(t => t.flags && Math.abs(t.flags.heightShift | 0) >= 2)
+    .map(t => "|hs" + t.flags.heightShift)
+    .join("") +
+  (st.temps || [])
+    .filter(t => t.flags && t.flags.trash)
+    .map(t => "|tb" + t.flags.tech)
     .join(""); // an effect's granted Characteristics (Magnificent Miniaturize / Embiggen)
 function regOwned(st) {
   if (!REG_N || !st || !st.chars) return [];
@@ -1104,6 +1112,7 @@ const IMMUNE_FX = [
 ];
 // Perverse Sacrifice: a roll sent with evaHalf has its Evasion contest halved (encounter.js incDefend)
 function evaHalfOf(p, k, t) {
+  if (k === "STR") return sizeStruggle(ST, p, t); // Super Giant / Super Mini (reg/body-s-w.js)
   return p && p.evaHalf && k === "EVA" ? fl(t / 2) : t;
 }
 

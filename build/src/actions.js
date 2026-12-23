@@ -1183,6 +1183,13 @@ function doCombatRoll() {
       factor = 1;
     }
   }
+  // a Super Giant's Power Attack: "Any Attack Bonuses they have will not be applied"
+  if (key === "ATT" && sizeAtk(ST) === "power") {
+    const b = flatL.filter(c => c.v > 0).reduce((a, c) => a + c.v, 0);
+    if (b || factor > 1) lines.push("Power Attack: Attack Bonuses ignored" + (b ? " (" + sgn(b) + ")" : ""));
+    add -= b;
+    if (factor > 1) factor = 1;
+  }
   const imbDue = key && !(sf && sf.noImbue) && !(sr && sr.noImbue) ? imbueDue(key) : { L: [], ap: 0 };
   if (imbDue.ap && ST.cur.ap < imbDue.ap) {
     log(
@@ -1301,6 +1308,11 @@ function doCombatRoll() {
     if (key) rollHistAdd(key, total);
   }
   {
+    const gg = gigoNow(ST, key, spell || ts);
+    if (gg) {
+      total = gg.flags.gigo;
+      staticNote = (staticNote ? staticNote + "; " : "") + "GIGO: " + total;
+    }
     const [ft, fn] = fxResult(raw, dice, total, cap);
     if (fn) {
       total = ft;

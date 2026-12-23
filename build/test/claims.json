@@ -18194,14 +18194,6 @@
    "s": "built",
    "where": "entry Super Mini (its data / registry record)"
   },
-  "Body|Items|Only Shrunken Items can be Equipped or Carried in their Inventory.": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Effects Of Miniaturize & Embiggen|Shrinking them further is impossible, making them Immune to Miniaturize. They can, however, be grown": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Distance Limit|Characters Targeting them will suffer a -10 Offensive Penalty when Far and -50 Offensive Penalty whe": {
    "s": "built",
    "where": "entry Super Mini (its data / registry record)"
@@ -18214,73 +18206,9 @@
    "s": "text",
    "why": "table heading (Super Mini: Position Changing) (claim check v52)"
   },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|They are only able to Target Legs or Snake Body unless either the Character they want to Target has ": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Wondrous Wings": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Sharpshooter": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Ranged Weapon": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Flight": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Teleportation": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Border Crossing": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Jump!": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Vacuum Jump!": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Think Fast": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Grapple|Disabled.": {
    "s": "built",
    "where": "entry Super Mini (its data / registry record)"
-  },
-  "Body|Orifice & Cock Violate Rolls|All Violate Rolls for Pussy, Ass, and Oral are Halved (Rounded Down). For Cock, they are Doubled.": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack|All Body Parts or Equipped Items can be Targeted for 1 AP.": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Grapple|They are Immune to All Non-Shrunken Restraint Pacification Equipment, but All Grapple Rolls against ": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Grapple|Requires Four Simultaneous Successful Escape Rolls for the Character to free themselves if caught. O": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Orifice & Cock Struggle Rolls|All Struggle Rolls for Pussy, Ass, and Oral are Doubled. For Cock, they are Halved (Rounded Down).": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Being Targeted|All Combat Spells and Energy Blasts, regardless of what Spell Mode is Cast, will Automatically Targe": {
-   "s": "gap",
-   "why": "Super Mini: the size interactions aren't applied: Shrunken Items only, a Moderate Embiggen disabling it, the targeting limit (Legs / Snake Body only), Violate / Struggle halved or doubled, every part for 1 AP, Restraint immunity and Grapples binding all parts with four Escape Rolls, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
   },
   "Body|Requires Lanky, Statuesque, or Giant|Dominate with presence alone. The Smaller the Opponent is relative to the Character, the Bigger the ": {
    "s": "built",
@@ -18318,14 +18246,6 @@
    "s": "built",
    "where": "entry Super Giant (its data / registry record)"
   },
-  "Body|Items|Only Enlarged Items can be Equipped. The Weight of All Non-Enlarged Items will not affect them.": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Effects Of Miniaturize & Embiggen|Growing them further is impossible, making them Immune to Embiggen. They can, however, be shrunk to ": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Distance Limit|Characters Targeting them when they are Distant will not suffer an Offensive Penalty.": {
    "s": "built",
    "where": "entry Super Giant (its data / registry record)"
@@ -18337,90 +18257,6 @@
   "Body|Position Changing|Interaction With Characters Or Items Smaller Than Them": {
    "s": "text",
    "why": "table heading (Super Giant: Position Changing) (claim check v52)"
-  },
-  "Body|Attack|Physical Attacks will be capable of either Targeting All Body Parts of a Single Opponent for 1 AP, b": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack|When using a Power Attack, Any Attack Bonuses they have will not be applied and the Physical Damage ": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack|Physical Damage x Number of Opponent Body Parts = Damage": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Grapple|They are unable to use Restraint Pacification Equipment, but their Grapple Rolls can Bind All Body P": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Grapple|Additionally, their massive size prevents them from using Full Nelson / Mating Press, Lift, or Squee": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Orifice & Cock Violate Rolls|All Violate Rolls for Pussy, Ass, and Oral are Doubled. However, because of the size difference, Pen": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Orifice & Cock Violate Rolls|For Cock, they are Halved (Rounded Down).": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|Characters can only Target their Legs or Snake Body unless either the Character they want to Target ": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Wondrous Wings #2": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Sharpshooter #2": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Ranged Weapon #2": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Flight #2": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Teleportation #2": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Border Crossing #2": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Jump! #2": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Vacuum Jump! #2": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack, Lewd, Violate, & Neutral Actions|- Think Fast #2": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Grapple|Immune.": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Orifice & Cock Struggle Rolls|All Struggle Rolls for Pussy, Ass, and Oral are Halved (Rounded Down). However, because of the size ": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Orifice & Cock Struggle Rolls|For Cock, they are Doubled.": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Targeting Characters|All Combat Spells, regardless of what Spell Mode is Cast, will Automatically Target All Body Parts a": {
-   "s": "gap",
-   "why": "Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29)"
   },
   "Body|(Choose No More than One)|Empath | Vulnerable. | -8 Resistance. -8 to All Sensitivity Rolls.": {
    "s": "built",
@@ -33470,34 +33306,6 @@
    "s": "built",
    "where": "entry Technokinesis (its data / registry record)"
   },
-  "Magic|Gremlin|Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any": {
-   "s": "gap",
-   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
-  },
-  "Magic|Gremlin|Rolling is no longer necessary. What Instructions are available is instead Determined by Spell Tier.": {
-   "s": "gap",
-   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
-  },
-  "Magic|Gremlin|Minor | 10": {
-   "s": "gap",
-   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
-  },
-  "Magic|Gremlin|Moderate | 30 Or Below": {
-   "s": "gap",
-   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
-  },
-  "Magic|Gremlin|Major | 50 Or Below": {
-   "s": "gap",
-   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
-  },
-  "Magic|Gremlin|Monumental | 70 Or Below": {
-   "s": "gap",
-   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
-  },
-  "Magic|Gremlin|Magnificent | 90 Or Below": {
-   "s": "gap",
-   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
-  },
   "Magic|Virtual Illness|Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any": {
    "s": "gap",
    "why": "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
@@ -40778,18 +40586,6 @@
    "s": "built",
    "where": "entry Gremlin (its data / registry record)"
   },
-  "Physical|Gremlin|All Instructions can be stopped by the always reliable technique of Restarting whatever had been hac": {
-   "s": "gap",
-   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
-  },
-  "Physical|Gremlin|Those with Cybernetics, Metallic Frame, or R.A.P.E who find themselves affected have a safer way to ": {
-   "s": "gap",
-   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
-  },
-  "Physical|Gremlin|If the Hacked Character has Any Tech Savvy Traits, they can Challenge the Instructions with a Strugg": {
-   "s": "gap",
-   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
-  },
   "Physical|Gremlin|Below is a set of Instructions mischievous Hackers can issue. They are categorized by what Tech they": {
    "s": "built",
    "where": "entry Gremlin (its data / registry record)"
@@ -40842,14 +40638,6 @@
    "s": "built",
    "where": "entry Gremlin (its data / registry record)"
   },
-  "Physical|General|Loop | Roll Threshold: 20 Tech repeats its Last Action. This Action must be something capable of Tar": {
-   "s": "gap",
-   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
-  },
-  "Physical|General|Crossed Wires | Roll Threshold: 40 The Hacker can choose to lock the Affected Tech into being only u": {
-   "s": "gap",
-   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
-  },
   "Physical|General|Resource Mismanagement | Roll Threshold: 60 Making Any Action with the Affected Tech will Cost Doubl": {
    "s": "gap",
    "why": "Gremlin: only Power Off, BSOD and Drained Batteries do anything: Loop, Crossed Wires, Resource Mismanagement, Trash Bin, Malfunction, Memory Leak, Hazard, GIGO and Toggle Trouble are notes, and Restart / the Resistance and Struggle challenges are removed by hand (one hack at a time replaces the last) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
@@ -40881,14 +40669,6 @@
   "Physical|Devices|- All High Tech Items": {
    "s": "built",
    "where": "entry Gremlin (its data / registry record)"
-  },
-  "Physical|Devices|Trash Bin | Roll Threshold: 10 Disables Any Traits the Affected Tech has. If the Affected Tech is a ": {
-   "s": "gap",
-   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
-  },
-  "Physical|Devices|Malfunction | Roll Threshold: 30 All Failed Actions with the Affected Tech will cause it to incur a ": {
-   "s": "gap",
-   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
   },
   "Physical|Devices|Memory Leak | Roll Threshold: 50 Every Action made with the Affected Tech will incur a Cumulative -5": {
    "s": "gap",
@@ -40933,14 +40713,6 @@
   "Physical|Character|- Tool Conversion: Battery Bitch": {
    "s": "built",
    "where": "entry Gremlin (its data / registry record)"
-  },
-  "Physical|Character|GIGO | Roll Threshold: 30 The Hacker can make a Special Roll with a 100 Sided Dice. Whatever Result ": {
-   "s": "gap",
-   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
-  },
-  "Physical|Character|Toggle Trouble | Roll Threshold: 50 Anything that can be Toggled On or Off can be done so by the Hac": {
-   "s": "gap",
-   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
   },
   "Physical|Character|Drained Batteries | Roll Threshold: 70 Their Mana Battery will lose 20 Percent of its Max Total Mana": {
    "s": "built",

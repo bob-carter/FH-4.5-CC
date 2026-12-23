@@ -693,6 +693,7 @@ function weightGrant(st) {
 // ======================= OWNERSHIP HELPERS =======================
 // an effect switching off a group's other Secondary Characteristics (flags.secOff: the group; the effect's source stays usable)
 const secOff = (st, e) => {
+  if (sizeOff(st, e)) return true; // Super Giant / Super Mini under the opposite Spell (reg/body-s-w.js)
   const f = e && e.s === "Secondary" && (st.temps || []).find(t => t.flags && t.flags.secOff === e.g);
   return !!f && e.n !== f.src;
 };
@@ -716,7 +717,7 @@ function ownedEntries(st) {
     for (const n of fx.grant || []) {
       if (st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n)) continue;
       const e = E.find(x => x.n === n && x.b === "Body");
-      if (e) out.push([{ key: e.key, on: true, _via: fx.name }, e, "virt"]);
+      if (e && !sizeOff(st, e)) out.push([{ key: e.key, on: true, _via: fx.name }, e, "virt"]);
     }
   for (const s of st.chars ? tentSlots(st).slice(1) : [])
     for (const k of [s.main].concat(s.secs))
@@ -759,6 +760,7 @@ function ownedEntries(st) {
 function itemGrantedKeys(st) {
   const out = [];
   const scan = o =>
+    !hackTrashed(st, o) && // Gremlin, Trash Bin (reg/physical.js)
     (o.mods || []).forEach(m => {
       if (!m || typeof m === "string") return;
       if (m.disabled || m.supp) return;
@@ -792,7 +794,7 @@ function hasName(st, n) {
   return (
     grantedTraits(st).some(([k]) => BYKEY[k].n === n && ok(k)) ||
     (typeof possessedTraits === "function" && possessedTraits(st).some(([o]) => BYKEY[o.key].n === n)) ||
-    (st.temps || []).some(fx => (fx.grant || []).includes(n)) ||
+    ((st.temps || []).some(fx => (fx.grant || []).includes(n)) && !sizeOff(st, { n })) ||
     st.chars.some(
       o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n && !secOff(st, BYKEY[o.key]) && ok(o.key)
     ) ||

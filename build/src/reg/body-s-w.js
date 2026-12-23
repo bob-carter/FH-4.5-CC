@@ -523,20 +523,254 @@ REG("Stubborn Teats", {
     return false;
   }
 });
-// Super Giant: can't grow further; moving costs 2 AP less (read like Jetpack's "+2 AP"); no Distant penalty against them
+// ---- Super Giant and Super Mini against Characters of another size ("Interaction With Characters Or Items Smaller / Bigger Than Them")
+const LEG_AIM = /Leg|Foot|Feet|Snake/;
+const isGiant = st => !!st && hasName(st, "Super Giant");
+const isMini = st => !!st && hasName(st, "Super Mini");
+const giantOver = (A, T) => A !== T && isGiant(A) && !isGiant(T); // T is smaller than the Super Giant A
+const miniUnder = (A, T) => A !== T && isMini(A) && !isMini(T); // T is bigger than the Super Mini A
+// "They can, however, be grown … with a Embiggen of at least Moderate Tier. This will Disable Super Mini" (and Miniaturize, Super Giant)
+function sizeOff(st, e) {
+  if (!e || (e.n !== "Super Giant" && e.n !== "Super Mini")) return false;
+  const s = e.n === "Super Giant" ? -1 : 1;
+  return (st.temps || []).some(t => t.flags && (t.flags.heightShift | 0) * s >= 2);
+}
+// who can Target more than the Legs / Snake Body of someone that much bigger: their Evasion Disabled, or one of these
+const LEG_FREE = [
+  "Wondrous Wings",
+  "Sharpshooter",
+  "Flight",
+  "Teleportation",
+  "Border Crossing",
+  "Jump!",
+  "Vacuum Jump!",
+  "Think Fast"
+];
+const legsOnly = (A, T) =>
+  (giantOver(T, A) || miniUnder(A, T)) &&
+  !computeFor(T).dice.disabled.has("EVA") &&
+  !LEG_FREE.some(n => hasName(A, n)) &&
+  !rangedWeapons(A).length;
+const sizeRestraint = o => !!o && !!BYKEY[o.key] && BYKEY[o.key].s === "Restraints";
+// the way an Attack is made (roll.szAtk): a Super Giant's on someone smaller (all / power / group), or on a Super Mini (all / items)
+function sizeAtk(st) {
+  const R = st.roll || {},
+    k = R.szAtk || "";
+  if (!k || R.type !== "ATT") return "";
+  if (k === "group") return isGiant(st) ? k : "";
+  if (R.whirl && regRule(st, "whirlwind")) return "";
+  const T = R.vs && tabOf(R.vs);
+  if (!T || T === st) return "";
+  return sizeAtkOpts(st, T).some(o => o[0] === k) ? k : "";
+}
+function sizeAtkOpts(st, T) {
+  const L = [];
+  if (giantOver(st, T) || miniUnder(T, st)) L.push(["all", "All Body Parts (1 AP)"]);
+  if (giantOver(st, T)) L.push(["power", "Power Attack on the Main Body (2 AP)"]);
+  if (miniUnder(T, st)) L.push(["items", "All Equipped Items (1 AP)"]);
+  if (isGiant(st)) L.push(["group", "The Main Body of a Group (1 AP)"]);
+  return L;
+}
+// why st can't make the roll being set up at T, or ""
+function sizeRollWhy(st, T, key) {
+  const R = st.roll,
+    sr = curSR();
+  if (key === "GRA") {
+    const o = R.peUse && (st.items || []).find(x => x.id === R.peUse);
+    if (R.placeId) return "";
+    if (giantOver(T, st) && !(o && sizeOf(o) === "Enlarged"))
+      return tabName(T) + " is a Super Giant: immune to Grapples";
+    return o ? sizePEBlock(st, T, o) : "";
+  }
+  if (!["ATT", "LEW", "VIO"].includes(key) || !legsOnly(st, T)) return "";
+  if (R.type.startsWith("TSPELL:") || R.type.startsWith("SPELL:")) return ""; // Combat Spells aren't limited
+  const it = R.vsAim === "item" && (T.items || []).find(x => x.id === R.vsItem);
+  const ok =
+    key === "ATT"
+      ? it
+        ? slotParts(it.slot).some(p => LEG_AIM.test(p))
+        : LEG_AIM.test((sr && sr.part) || (R.vsAim === "cloth" && R.vsClothPart) || R.vsPart || "Main Body")
+      : ["SNAKE", "NE"].includes((sr && sr.zone) || R.vsZone || "P"); // Non-Erotic: the Legs themselves
+  return ok
+    ? ""
+    : "Only the Legs or Snake Body of " +
+        tabName(T) +
+        " can be Targeted (too big): needs their Evasion Disabled, a Ranged Weapon, Flight, Jump! or the like";
+}
+// a Violate or Struggle Roll and the part it is made with or for: the Orifices one way, the Cock the other
+const SIZE_HOLE = /^(Pussy|Ass|Head|Mouth|Oral|Tongue)$/;
+function sizeStruggle(st, p, t) {
+  const A = p && p.type === "VIO" && tabOf(p.fromId);
+  if (!A || !["P", "A", "O", "CK"].includes(p.zone)) return t;
+  const ck = p.zone === "CK",
+    x = giantOver(st, A) ? (ck ? 2 : 0.5) : miniUnder(st, A) ? (ck ? 0.5 : 2) : 1;
+  if (x === 1) return t;
+  const v = fl(t * x);
+  log(isGiant(st) ? "Super Giant" : "Super Mini", "Struggle " + (x > 1 ? "Doubled" : "Halved") + ": " + t + " → " + v);
+  return v;
+}
+// "because of the size difference, Penetration of their Orifices is limited to Stage 2" (not by an Enlarged Item)
+function penSizeMax(st, by) {
+  const A = by && tabOf(by);
+  return A && giantOver(st, A) ? 2 : 9;
+}
+const sizeKeepItem = (st, o) =>
+  isInteg(o) || o.unique || o.rpOf || o.rpIn || o.rpTab || o.prosOf || /Enchanted/.test((BYKEY[o.key] || {}).n || "");
+// "Only Enlarged Items can be Equipped" / "Only Shrunken Items can be Equipped or Carried in their Inventory"
+function sizeItemDeny(st, o) {
+  if (!BYKEY[o.key] || sizeKeepItem(st, o)) return "";
+  if (isGiant(st) && sizeOf(o) !== "Enlarged") return "A Super Giant character can only Equip Enlarged Items";
+  if (isMini(st) && sizeOf(o) !== "Shrunken") return "A Super Mini character can only Equip or Carry Shrunken Items";
+  return "";
+}
+// Super Giant: can't grow further; moving costs 2 AP less (read like Jetpack's "+2 AP"); no Distant penalty against them. Its
+// always slots carry what holds for both sizes against anyone of another size
 REG("Super Giant", {
   order: 5,
   immune: ["Embiggen"],
   rules: { seenFar: 1 },
   moveCost(st, o, c) {
     return Math.max(0, c - 2);
+  },
+  apCost(st, o, w) {
+    return sizeAtk(st) === "power" ? w + 1 : w;
+  },
+  sync(st) {
+    (st.items || []).forEach(o => {
+      if (!o.eq || o.dropped || o.stored || !sizeItemDeny(st, o)) return;
+      o.eq = false;
+      itemEvent(st, o, "unequip");
+      sizeLog(st, itemName(o) + " is too small for a Super Giant: Unequipped");
+    });
+    for (const h in st.pen || {}) {
+      const b = (st.penBy || {})[h];
+      if (b && (st.pen[h] | 0) > 2 && penSizeMax(st, b.by) === 2) st.pen[h] = 2;
+    }
+  },
+  always: {
+    block(st) {
+      const R = st.roll,
+        sr = curSR(),
+        key = sr ? (sr.spell ? "" : srKey(sr)) : R.type,
+        T = rollTargets();
+      if (T.length !== 1 || T[0] === st || rollMode() !== "single") return;
+      const why = sizeRollWhy(st, T[0], key);
+      if (why) return [isGiant(T[0]) || isGiant(st) ? "Super Giant" : "Super Mini", why];
+    },
+    rollUI(st, rtype, ts, R) {
+      if (R.type !== "ATT") return;
+      const T = R.vs && tabOf(R.vs),
+        L = T && T !== st ? sizeAtkOpts(st, T) : isGiant(st) ? [["group", "The Main Body of a Group (1 AP)"]] : [];
+      if (!L.length) return;
+      return `<div><label>Size</label>${sel("roll.szAtk", [["", "One Body Part"]].concat(L), R.szAtk || "")}</div>`;
+    },
+    raw(st, r, dice, type) {
+      if (type !== "VIO") return;
+      const T = rollTargets().filter(t => t !== st);
+      if (T.length !== 1) return;
+      const part = st.roll.part || "Cock",
+        ck = /^Cock/.test(part);
+      if (!ck && !SIZE_HOLE.test(part)) return;
+      const x = giantOver(st, T[0]) ? (ck ? 0.5 : 2) : miniUnder(st, T[0]) ? (ck ? 2 : 0.5) : 1;
+      if (x !== 1)
+        return [fl(r * x), (isGiant(st) ? "Super Giant" : "Super Mini") + ": " + part + " " + (x > 1 ? "×2" : "÷2")];
+    },
+    send(st, P, t, info) {
+      if (!t || t === st || !P) return;
+      const big = giantOver(st, t),
+        tiny = miniUnder(t, st),
+        all = () => computeFor(t).parts.map(x => x.n);
+      if (P.multi && ["ATT", "LEW", "VIO"].includes(P.type) && !P.textSpell && legsOnly(st, t)) {
+        const L = all().filter(n => LEG_AIM.test(n));
+        if (P.type !== "ATT" || !L.length) P.blockedBy = "only their Legs or Snake Body can be Targeted";
+        else P.part = L[0];
+      }
+      if (P.type === "GRA" && giantOver(t, st) && !P.place && !P.pe && P.multi)
+        P.blockedBy = "Super Giant: immune to Grapples";
+      if (P.type === "ATT" && !P.sr && !P.textSpell) {
+        const k = sizeAtk(st);
+        if (k === "group" && !big) P.blockedBy = "not smaller than a Super Giant";
+        if (k === "all") {
+          P.item = P.cloth = null;
+          P.multiParts = all();
+          P.label += " (all Body Parts)";
+        }
+        if (k === "power") {
+          P.item = P.cloth = null;
+          P.part = "Main Body";
+          P.dmg = (P.dmg | 0) * all().length;
+          P.label += " (Power Attack ×" + all().length + ")";
+        }
+        if (k === "items") {
+          const L = (t.items || [])
+            .filter(o => itemActive(o) && itemProps(BYKEY[o.key], o).od != null)
+            .map(o => ({ id: o.id, name: itemName(o), dropped: false }));
+          if (!L.length) P.blockedBy = "no Equipped Items";
+          else {
+            P.cloth = null;
+            P.item = Object.assign({}, L[0], { name: L.map(x => x.name).join(", ") });
+            P.itemsMore = L.slice(1);
+          }
+        }
+      }
+      // "All Grapple Rolls … can Bind All Body Parts at Once" (the Main Body can't be Bound)
+      if (P.type === "GRA" && !P.pe && !P.place && (big || tiny)) {
+        P.bindMore = all().filter(n => n !== P.part && n !== "Main Body");
+        P.szGrip = 1;
+        P.label += " (Binds every Body Part)";
+      }
+      // Combat Spells (Energy Blasts too against a Super Mini): every Body Part and Equipped Item; Dense ×6
+      const eb = !!(info && info.sr && info.sr.name === "Energy Blast"),
+        cs = !!(info && info.spell) && P.type === "SPELL";
+      if ((cs && (big || tiny)) || (eb && tiny)) {
+        const dn = eb ? ebMode() === "Dense" : /Dense/.test(st.roll.spMode || "");
+        P.item = null;
+        P.multiParts = all();
+        P.dense = 1;
+        if (dn) P.dmg = (P.dmg | 0) * 6;
+        P.label += " (size: every Body Part and Equipped Item" + (dn ? ", Dense ×6" : "") + ")";
+      }
+    },
+    // "Requires Four Simultaneous Successful Escape Rolls"
+    landed(A, T, p) {
+      if (p && p.type === "GRA" && p.szGrip && T.bound && T.bound[p.part])
+        T.cur.simEsc = {
+          by: TAB_ID(A),
+          need: 4,
+          label: isGiant(A) ? "Super Giant's grasp" : "Held whole (Super Mini)"
+        };
+    },
+    // whoever they hold goes where they go
+    companions(st) {
+      const out = [];
+      new Set(holdsOf(st).bind.map(b => b.t)).forEach(t => {
+        if (!(giantOver(st, t) || miniUnder(t, st)) || isAlly(t, st) || groupOf(t) === groupOf(st)) return;
+        BC_VOLUNTARY++;
+        try {
+          placeInRaw(t, (groupOf(st) || {}).id);
+        } finally {
+          BC_VOLUNTARY--;
+        }
+        out.push(tabName(t) + " is taken along (Bound)");
+      });
+      return out;
+    }
   }
 });
+const sizeLog = (st, body) =>
+  (st.log = st.log || []).unshift({ title: "Size", body, turn: st.cur.turn, t: Date.now() });
 REG("Super Mini", {
   order: 5,
   immune: ["Miniaturize"],
   block(st) {
     if (st.roll.type === "GRA") return ["Super Mini", "Grapple Rolls are disabled"];
+  },
+  // whatever isn't Shrunken can't be Equipped or Carried: it is dropped
+  sync(st) {
+    (st.items || []).slice().forEach(o => {
+      if (o.dropped || o.stored || !sizeItemDeny(st, o)) return;
+      sizeLog(st, itemName(o) + " is too big for a Super Mini: dropped" + itemDrop(st, o, "too big to carry"));
+    });
   },
   moveCost(st, o, c) {
     return c * 2;

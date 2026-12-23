@@ -46570,5 +46570,231 @@
    "b": "Body",
    "q": "- They are classified as an Unique Item, allowing Characters to Equip and use any of the Pacification Equipment Integrated inside them. Their Weight is the Combined Weight of All Integrated Pacification Equipment."
   }
+ ],
+ "v276.giantItems": [
+  {
+   "b": "Body",
+   "q": "Only Enlarged Items can be Equipped. The Weight of All Non-Enlarged Items will not affect them."
+  }
+ ],
+ "v276.miniItems": [
+  {
+   "b": "Body",
+   "q": "Only Shrunken Items can be Equipped or Carried in their Inventory."
+  }
+ ],
+ "v276.sizeOff": [
+  {
+   "b": "Body",
+   "q": "Shrinking them further is impossible, making them Immune to Miniaturize. They can, however, be grown to a more manageable size with a Embiggen of at least Moderate Tier. This will Disable Super Mini."
+  },
+  {
+   "b": "Body",
+   "q": "Growing them further is impossible, making them Immune to Embiggen. They can, however, be shrunk to a more manageable size with a Miniaturize of at least Moderate Tier. This will Disable Super Giant."
+  }
+ ],
+ "v276.legs": [
+  {
+   "b": "Body",
+   "q": "They are only able to Target Legs or Snake Body unless either the Character they want to Target has their Evasion Disabled or they themselves have the following: - Wondrous Wings - Sharpshooter - Ranged Weapon - Flight - Teleportation - Border Crossing - Jump! - Vacuum Jump! - Think Fast"
+  },
+  {
+   "b": "Body",
+   "q": "Characters can only Target their Legs or Snake Body unless either the Character they want to Target has their Evasion Disabled or they themselves have the following: - Wondrous Wings - Sharpshooter - Ranged Weapon - Flight - Teleportation - Border Crossing - Jump! - Vacuum Jump! - Think Fast"
+  }
+ ],
+ "v276.legsSpell": [
+  {
+   "b": "Body",
+   "q": "Characters can only Target their Legs or Snake Body unless either the Character they want to Target has their Evasion Disabled or they themselves have the following:"
+  }
+ ],
+ "v276.violate": [
+  {
+   "b": "Body",
+   "q": "All Violate Rolls for Pussy, Ass, and Oral are Halved (Rounded Down). For Cock, they are Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "All Violate Rolls for Pussy, Ass, and Oral are Doubled. However, because of the size difference, Penetration of their Orifices is limited to Stage 2. For Cock, they are Halved (Rounded Down)."
+  }
+ ],
+ "v276.struggle": [
+  {
+   "b": "Body",
+   "q": "All Struggle Rolls for Pussy, Ass, and Oral are Doubled. For Cock, they are Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "All Struggle Rolls for Pussy, Ass, and Oral are Halved (Rounded Down). However, because of the size difference, Penetration of their Orifices is limited to Stage 2. For Cock, they are Doubled."
+  }
+ ],
+ "v276.stage2": [
+  {
+   "b": "Body",
+   "q": "All Violate Rolls for Pussy, Ass, and Oral are Doubled. However, because of the size difference, Penetration of their Orifices is limited to Stage 2."
+  },
+  {
+   "b": "Body",
+   "q": "All Struggle Rolls for Pussy, Ass, and Oral are Halved (Rounded Down). However, because of the size difference, Penetration of their Orifices is limited to Stage 2."
+  }
+ ],
+ "v276.atkAll": [
+  {
+   "b": "Body",
+   "q": "All Body Parts or Equipped Items can be Targeted for 1 AP."
+  },
+  {
+   "b": "Body",
+   "q": "Physical Attacks will be capable of either Targeting All Body Parts of a Single Opponent for 1 AP, be concentrated into a Power Attack on the Main Body of a Single Opponent for 2 AP, or Damage the Main Body of a Group of Characters for 1 AP."
+  }
+ ],
+ "v276.atkPower": [
+  {
+   "b": "Body",
+   "q": "Physical Attacks will be capable of either Targeting All Body Parts of a Single Opponent for 1 AP, be concentrated into a Power Attack on the Main Body of a Single Opponent for 2 AP, or Damage the Main Body of a Group of Characters for 1 AP."
+  },
+  {
+   "b": "Body",
+   "q": "When using a Power Attack, Any Attack Bonuses they have will not be applied and the Physical Damage inflicted will be Increased. This increase can be calculated with the following Formula:"
+  },
+  {
+   "b": "Body",
+   "q": "Physical Damage x Number of Opponent Body Parts = Damage"
+  }
+ ],
+ "v276.atkGroup": [
+  {
+   "b": "Body",
+   "q": "Physical Attacks will be capable of either Targeting All Body Parts of a Single Opponent for 1 AP, be concentrated into a Power Attack on the Main Body of a Single Opponent for 2 AP, or Damage the Main Body of a Group of Characters for 1 AP."
+  }
+ ],
+ "v276.grapple": [
+  {
+   "b": "Body",
+   "q": "They are Immune to All Non-Shrunken Restraint Pacification Equipment, but All Grapple Rolls against them can Bind All Body Parts at Once."
+  },
+  {
+   "b": "Body",
+   "q": "Requires Four Simultaneous Successful Escape Rolls for the Character to free themselves if caught. Once Bound, they can be forcibly moved alongside the Opponent who Bound them whenever they change Positions."
+  },
+  {
+   "b": "Body",
+   "q": "They are unable to use Restraint Pacification Equipment, but their Grapple Rolls can Bind All Body Parts of Any Character with Only One Limb. Requires Four Simultaneous Successful Escape Rolls for an Opponent to free themselves from their grasp. Any Opponent they Bind can be taken with them whenever they change Positions."
+  }
+ ],
+ "v276.taken": [
+  {
+   "b": "Body",
+   "q": "Requires Four Simultaneous Successful Escape Rolls for the Character to free themselves if caught. Once Bound, they can be forcibly moved alongside the Opponent who Bound them whenever they change Positions."
+  },
+  {
+   "b": "Body",
+   "q": "They are unable to use Restraint Pacification Equipment, but their Grapple Rolls can Bind All Body Parts of Any Character with Only One Limb. Requires Four Simultaneous Successful Escape Rolls for an Opponent to free themselves from their grasp. Any Opponent they Bind can be taken with them whenever they change Positions."
+  }
+ ],
+ "v276.graImmune": [
+  {
+   "b": "Body",
+   "q": "Immune."
+  }
+ ],
+ "v276.restraint": [
+  {
+   "b": "Body",
+   "q": "They are Immune to All Non-Shrunken Restraint Pacification Equipment, but All Grapple Rolls against them can Bind All Body Parts at Once."
+  },
+  {
+   "b": "Body",
+   "q": "They are unable to use Restraint Pacification Equipment, but their Grapple Rolls can Bind All Body Parts of Any Character with Only One Limb. Requires Four Simultaneous Successful Escape Rolls for an Opponent to free themselves from their grasp. Any Opponent they Bind can be taken with them whenever they change Positions."
+  }
+ ],
+ "v276.noHolds": [
+  {
+   "b": "Body",
+   "q": "Additionally, their massive size prevents them from using Full Nelson / Mating Press, Lift, or Squeezing Hug on Opponents."
+  }
+ ],
+ "v276.spells": [
+  {
+   "b": "Body",
+   "q": "All Combat Spells and Energy Blasts, regardless of what Spell Mode is Cast, will Automatically Target All Body Parts and Equipped Items. Casting as a Dense Spell will Sextuple the Damage on them."
+  },
+  {
+   "b": "Body",
+   "q": "All Combat Spells, regardless of what Spell Mode is Cast, will Automatically Target All Body Parts and Equipped Items. Casting as a Dense Spell will Sextuple the Damage on them."
+  }
+ ],
+ "v276.gremRestart": [
+  {
+   "b": "Physical",
+   "q": "All Instructions can be stopped by the always reliable technique of Restarting whatever had been hacked. This will Cost 1 AP and cause a 1 Turn Cooldown before the Affected Tech can be used again. Metallic Frame, R.A.P.E, and Transformative Mech Suit Characters should be wary of Resetting as a means to remove hacks as this will prevent them from making Any Actions for 1 Turn. It is less devastating for those who only use Cybernetics, only Disabling Mod Effects during the Cooldown."
+  }
+ ],
+ "v276.gremRes": [
+  {
+   "b": "Physical",
+   "q": "Those with Cybernetics, Metallic Frame, or R.A.P.E who find themselves affected have a safer way to combat hacks to their systems. They can Challenge the Instructions with a Resistance Roll. This can be done Once per Turn to Remove multiple unwanted Instructions. The Roll must be Equal or Higher then the Roll Threshold for the Instructions."
+  }
+ ],
+ "v276.gremStr": [
+  {
+   "b": "Physical",
+   "q": "If the Hacked Character has Any Tech Savvy Traits, they can Challenge the Instructions with a Struggle Roll. This can be done Once per Turn to Remove multiple unwanted Instructions. The Roll must be Equal or Higher then the Roll Threshold for the Instructions. Alternatively, they can spend 2 AP to Remove All Hacks without the need to Restart."
+  }
+ ],
+ "v276.gremLoop": [
+  {
+   "b": "Physical",
+   "q": "Loop | Roll Threshold: 20 Tech repeats its Last Action. This Action must be something capable of Targeting a Character. The Hacked Character will be forced to make a Struggle Roll to ensure they either don’t accidently Target Themselves or an Ally. Any Modifiers to Struggle are taken account of. Rolling within the Bottom Twenty Percent will have the Hacked Character Successfully Target Themselves. Rolling within the Bottom Forty Percent will have the Hacked Character Target an Ally. Which Ally is Targeted is decided by the Character who incited Loop. Targeted Allies are able to defend themselves. Rolling within the Top Twenty Percent will have the Hacked Character Target an Opponent. Targeted Opponents are able to defend themselves. All Alternative Results will have the Hacked Character Target nobody."
+  }
+ ],
+ "v276.gremCross": [
+  {
+   "b": "Physical",
+   "q": "Crossed Wires | Roll Threshold: 40 The Hacker can choose to lock the Affected Tech into being only usable with an Offensive Roll of their choice, forcing the Hacked Character to use that Roll if they want to use the Affected Tech."
+  }
+ ],
+ "v276.gremTrash": [
+  {
+   "b": "Physical",
+   "q": "Trash Bin | Roll Threshold: 10 Disables Any Traits the Affected Tech has. If the Affected Tech is a Cellphone or Audio Recorder, it will have their Recordings wiped as well."
+  }
+ ],
+ "v276.gremMalf": [
+  {
+   "b": "Physical",
+   "q": "Malfunction | Roll Threshold: 30 All Failed Actions with the Affected Tech will cause it to incur a Fixed 5 Damage on itself."
+  }
+ ],
+ "v276.gremGigo": [
+  {
+   "b": "Physical",
+   "q": "GIGO | Roll Threshold: 30 The Hacker can make a Special Roll with a 100 Sided Dice. Whatever Result they get will be Roll Strength of Every Action that requires a Roll for Affected Tech. This can be Rerolled Once per Turn while GIGO is Active."
+  }
+ ],
+ "v276.gremToggle": [
+  {
+   "b": "Physical",
+   "q": "Toggle Trouble | Roll Threshold: 50 Anything that can be Toggled On or Off can be done so by the Hacker."
+  }
+ ],
+ "v276.gremTech": [
+  {
+   "b": "Physical",
+   "q": "Wreak havoc and interfere with their Tech by giving them disruptive Instructions. To execute an Instruction, the Hacker will make an Attack Roll. Each Instruction has a Roll Threshold that must be satisfied to be able to execute that Instruction. Only One Instruction per Turn can be issued. Issuing a Second Instruction to Tech that is already hacked will replace the Previous Instruction with the new hack."
+  }
+ ],
+ "v276.gremRM": [
+  {
+   "b": "Physical",
+   "q": "Resource Mismanagement | Roll Threshold: 60 Making Any Action with the Affected Tech will Cost Double AP and Mana. Cost 1 AP to Reset Tech. This will cause a 1 Turn Cooldown before the Affected Tech can be used again."
+  }
+ ],
+ "v276.gremSpell": [
+  {
+   "b": "Magic",
+   "q": "Cast Certain Tech Savvy Traits as Spells to manipulate technology with the power of Magic! Due to code being primarily interacted with through supernatural forces that bend the laws of reality, there are minor changes to how these programming feats are achieved. Gremlin Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
+  }
  ]
 }

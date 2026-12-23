@@ -264,6 +264,7 @@ function rollMode() {
   if (spell && tp === "Omni") return "omni";
   if (spell && tp === "AOE") return "group";
   if (R.type === "ATT" && R.whirl && regRule(ST, "whirlwind")) return "whirl";
+  if (R.type === "ATT" && R.szAtk && sizeAtk(ST) === "group") return "group"; // a Super Giant's Attack on a Group
   return "single";
 }
 // a Spell pulled to a Spell Magnet or a Spellbound character (reg/magic-r-y.js spellAttract): how many targets it stood in for
@@ -2533,6 +2534,7 @@ const ENC_ACT = {
         // Arms are limited to Stage 3 Penetration (Base Mechanics, Stages of Penetration)
         const lim0 = Math.min(
             ST.penMax ?? 6,
+            penSizeMax(ST, p.fromId), // a Super Giant's Orifices: Stage 2
             /^Item:/.test(p.using || "") ? 5 : 9,
             /^(Left |Right )?Arm( \d+)?$/.test(p.using || "") && !regRule(tabOf(p.fromId) || ST, "fistDeep") ? 3 : 9 // Fist Deep: All Five
           ),
@@ -2859,7 +2861,7 @@ const ENC_ACT = {
       regRule(ST, "squeezingHug")
     ) {
       const A = tabOf(p.fromId);
-      if (A) {
+      if (A && !giantOver(ST, A)) {
         // a Snake Body (Serpentine Creature) binds All Limbs with one Grapple (Squeezing Hug)
         const lim = regRule(ST, "hugAllLimbs") ? LIMB_RE : /Arm/.test(p.part) ? /Arm/ : /Leg/;
         computeFor(A)

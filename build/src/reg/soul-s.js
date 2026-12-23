@@ -73,11 +73,21 @@ function techRestart(st, i) {
     }
     st.cur.ap -= 1;
   }
-  const frame = (e.dis || []).length > 0,
-    pa = !!e.flags.techOff;
+  const ht = e.flags.hackStr ? e.flags.tech || "body" : "", // a hack: only the Tech it is on (reg/physical.js, Gremlin)
+    hi = ht && (st.items || []).find(o => o.id === ht);
+  if (hi) {
+    st.temps.splice(i, 1);
+    delete hi.pulseOff;
+    delete hi.hackOff;
+    hi.empOff = st.cur.turn | 0;
+    log(e.name, itemName(hi) + " Restarted" + (st.cur.inBattle ? " (−1 AP)" : "") + ": 1 Turn of Cooldown");
+    return;
+  }
+  const frame = (e.dis || []).length > 0 || (ht === "body" && techBody(st)),
+    pa = !!e.flags.techOff || ht === "pa";
   st.temps.splice(i, 1);
   (st.items || []).forEach(o => {
-    if (!o.pulseOff) return;
+    if (!o.pulseOff || o.hackOff || ht) return;
     delete o.pulseOff;
     o.empOff = st.cur.turn | 0; // usable again once this Turn has passed (EMP Ray's turnStart clears it)
   });

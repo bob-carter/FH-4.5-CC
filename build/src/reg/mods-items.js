@@ -374,6 +374,7 @@ const sizeUnsuit = (st, o) => {
 };
 // the carried weight factor (engine.js, next to greedX)
 function sizeWeightX(st, o) {
+  if (hasName(st, "Super Giant") && sizeOf(o) !== "Enlarged") return 0; // "The Weight of All Non-Enlarged Items will not affect them"
   if (!sizeUnsuit(st, o)) return 1;
   return sizeOf(o) === "Shrunken" ? 0 : o.eq ? 5 : 1;
 }
@@ -385,6 +386,11 @@ function sizeUses(st, o, n) {
 const sizeUseCost = (st, o) => (st && sizeUnsuit(st, o) && sizeOf(o) === "Enlarged" ? 5 : 1);
 // Pacification Equipment from an unsuitable Size Matters item only works on a Super Giant / Super Mini target (advanced2.js pePlaceOn)
 function sizePEBlock(A, T, o) {
+  if (sizeRestraint(o)) {
+    if (giantOver(A, T)) return "A Super Giant can't use Restraint Pacification Equipment on " + tabName(T);
+    if (isMini(T) && !isMini(A) && sizeOf(o) !== "Shrunken")
+      return tabName(T) + " is a Super Mini: immune to Restraints that aren't Shrunken";
+  }
   if (!sizeUnsuit(A, o)) return "";
   const big = sizeOf(o) === "Enlarged";
   if (big ? sizeGiant(T) : sizeMini(T)) return "";
@@ -402,6 +408,8 @@ REG("Size Matters", {
       const s = sizeOf(o);
       if (s === "Enlarged" && hasName(st, "Super Mini")) return "A Super Mini character can't equip an Enlarged item";
       if (s === "Shrunken" && hasName(st, "Super Giant")) return "A Super Giant character can't equip a Shrunken item";
+      const sd = sizeItemDeny(st, o);
+      if (sd) return sd;
       // held Enlarged on an unsuitable character: every limb, so nothing else is held with it
       if (isHeldItem(o)) {
         const big = heldEnlarged(st);

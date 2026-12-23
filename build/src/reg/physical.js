@@ -2096,6 +2096,10 @@ REG("Full Nelson / Mating Press", {
     use: i => {
       const t = tabOf(i.t);
       if (!t) return false;
+      if (giantOver(ST, t)) {
+        note("A Super Giant is too big for Full Nelson / Mating Press on " + tabName(t) + ".");
+        return false;
+      }
       const mine = Object.entries(t.boundBy || {})
           .filter(([l, b]) => b && b.by === TAB_ID(ST) && t.bound[l])
           .map(([l]) => l),
@@ -2197,34 +2201,375 @@ function tkPay(tier, sc) {
   }
   return " (Technokinesis: " + tier + (sc && sc !== "Single" ? " " + sc : "") + " Spell, −1 AP, −" + m + " Mana)";
 }
-function gremBlock(t, j) {
-  const T = gremTech(t),
-    cat = j < 4 ? "General" : j < 8 ? "Devices" : "Character",
-    ok = cat === "General" ? T.char || T.dev : cat === "Devices" ? T.dev : T.char;
-  return ok ? "" : tabName(t) + " has no Tech that " + cat + " Instructions can Target";
+// ---- which Tech is hacked (the effect's flags.tech): "body" (a Metallic Frame, R.A.P.E, Mech Suit or Tool, the character itself), "cyber",
+// "pa" (Power Armor) or an Item's id. A Second Instruction to the same Tech replaces the first; another Tech keeps its own
+function hackTechs(t) {
+  const c = computeFor(t),
+    b = techOf(t),
+    L = [];
+  if (b && b !== "Cybernetics" && b !== "Power Armor")
+    L.push({
+      id: "body",
+      n: b.replace(/^Refined.*\(R\.A\.P\.E\)$/, "R.A.P.E"),
+      cat: ["General", "Character"].concat(/R\.A\.P\.E|Perverse Palladium/.test(b) ? ["Devices"] : [])
+    });
+  else if (c.cyber && c.cyber.parts.size) L.push({ id: "cyber", n: "Cybernetics", cat: ["General", "Character"] });
+  else if (b === "Cybernetics") L.push({ id: "cyber", n: "Cybernetics", cat: ["General", "Character"] });
+  if (paPieces(t).length || b === "Power Armor")
+    L.push({ id: "pa", n: "Power Armor", cat: ["General", "Devices", "Character"] });
+  (t.items || []).forEach(o => {
+    const e = BYKEY[o.key];
+    if (e && !o.dropped && (e.s === "High Tech" || e.n === "Cellphone" || e.n === "Audio Recorder"))
+      L.push({ id: o.id, n: itemName(o), cat: ["General", "Devices"] });
+  });
+  return L;
+}
+const gremCat = j => (j < 4 ? "General" : j < 8 ? "Devices" : "Character");
+const hackPick = (t, j, id) => hackTechs(t).find(x => x.cat.includes(gremCat(j)) && (!id || x.id === id));
+const hackFx = (st, f) => (st.temps || []).filter(e => e.flags && e.flags.hackStr && (!f || e.flags[f] != null));
+const hackName = (st, e) => (hackTechs(st).find(x => x.id === (e.flags || {}).tech) || { n: "hacked Tech" }).n;
+// the roll being set up is made with that Tech
+function hackUses(st, e) {
+  const id = (e.flags || {}).tech,
+    R = st.roll || {};
+  if (!id || id === "body" || id === "pa") return true;
+  if (id === "cyber") {
+    const cy = (computeFor(st).cyber || {}).parts;
+    return !!cy && (R.part ? cy.has(R.part) : cy.size > 0);
+  }
+  return [R.weapon, R.peUse].some(x => x && String(x).replace(/^tape:/, "") === id);
+}
+// Trash Bin: the Traits of a hacked Item or Power Armor piece give nothing
+const hackTrashed = (st, o) =>
+  (st.temps || []).some(
+    e => e.flags && e.flags.trash && (e.flags.tech === o.id || (e.flags.tech === "pa" && !!o.parts && !!paOf(o)))
+  );
+// GIGO: the Hacker's d100 is the Roll Strength of every Action with the Tech (Reactionary Rolls aren't Actions)
+function gigoNow(st, key, spell) {
+  if (!spell && !OFFR.includes(key)) return null;
+  return hackFx(st, "gigo").find(e => hackUses(st, e)) || null;
+}
+const hackWith = (t, f) => {
+  const s0 = ST;
+  ST = t;
+  C = compute(t);
+  try {
+    return f();
+  } finally {
+    ST = s0;
+    C = compute(s0);
+  }
+};
+// Loop: the last Action that Targeted someone (cur.lastAct, kept for characters with Tech), made again with a new roll
+function loopSend(t, v) {
+  const la = t.cur.lastAct;
+  if (!la || !v) return "";
+  const P = JSON.parse(JSON.stringify(la.P)),
+    vC = computeFor(v),
+    parts = vC.parts.map(p => p.n),
+    k = OFFR.includes(P.type) ? P.type : "ATT",
+    r = rollTotal(t, k);
+  Object.assign(P, {
+    id: uid(),
+    total: Math.max(1, r.total),
+    done: [],
+    tried: [],
+    t: Date.now(),
+    item: null,
+    cloth: null
+  });
+  ["itemsMore", "bindMore", "grp", "multi", "omni", "place", "pe", "peIn", "top"].forEach(x => delete P[x]);
+  P.top = r.raw >= r.dice - fl(r.dice * 0.2) + 1;
+  if (!parts.includes(P.part))
+    P.part = P.type === "GRA" ? parts.find(n => /Arm|Leg/.test(n)) || "Main Body" : "Main Body";
+  if (P.multiParts) P.multiParts = parts;
+  if (P.type === "VIO" && P.zone === "P" && v.id.genitals === "Cock") P.zone = "A";
+  P.bstr = 50 + ((computeFor(t).stats.BPD | 0) - (vC.stats.BPD | 0));
+  P.label += " (Loop)";
+  if (v === t) {
+    P.def = []; // "Successfully Target Themselves"
+    (t.incoming = t.incoming || []).push(P);
+    hackWith(t, () => ENC_ACT.incLand({ dataset: { id: P.id } }));
+    return tabName(t) + " hits themselves: " + P.label + " " + P.total;
+  }
+  (v.incoming = v.incoming || []).push(P);
+  return tabName(t) + " repeats it at " + tabName(v) + ": " + P.label + " " + P.total + " (they can defend)";
+}
+function loopRun(t, by) {
+  const la = t.cur.lastAct;
+  if (!la) return "no Action at a Character to repeat";
+  const r = rollTotal(t, "STR"),
+    x = r.total / r.dice,
+    say = "repeats " + la.P.label + ", Struggle " + r.total + " of d" + r.dice + ": ",
+    reach = v => v !== t && (rangeBetween(t, v) === "Near" || (la.far && rangeBetween(t, v) !== "")),
+    pick = (L, who) => {
+      if (!L.length) return say + "nobody in reach";
+      if (L.length === 1) return say + loopSend(t, L[0]);
+      (who.prompts = who.prompts || []).push({
+        id: uid(),
+        title: "Loop",
+        text: tabName(t) + "'s Tech repeats " + la.P.label + ": who is Targeted?",
+        btns: L.map(v => ({ label: tabName(v), fn: "loopAt", arg: TAB_ID(t) + "|" + TAB_ID(v) }))
+      });
+      return say + tabName(who) + " picks who is Targeted";
+    };
+  if (x <= 0.2) return say + loopSend(t, t);
+  if (x <= 0.4)
+    return pick(
+      TABS.filter(v => reach(v) && isAlly(v, t)),
+      by
+    );
+  if (x > 0.8)
+    return pick(
+      TABS.filter(v => reach(v) && !isAlly(v, t)),
+      t
+    );
+  return say + "nobody is Targeted";
+}
+// Toggle Trouble: what t can switch On or Off
+function hackToggles(t) {
+  const L = [],
+    seen = new Set();
+  hackWith(t, () => {
+    ownedEntries(t).forEach(([o, e]) => {
+      const A = e && o.on !== false && (REGS[e.n] || {}).ability;
+      if (!A || typeof A.toggle !== "function" || seen.has(e.n)) return;
+      seen.add(e.n);
+      L.push([e.n, !!A.toggle()]);
+    });
+  });
+  if (mechRec(t)) L.push(["Mech Mode", mechFull(t)]);
+  if (paPieces(t).length) L.push(["Power Armor", paOn(t)]);
+  return L;
+}
+function hackToggle(t, n) {
+  if (n === "Mech Mode") {
+    const o = mechRec(t);
+    if (!o) return "";
+    o.tier = mechFull(t) ? 0 : 1;
+    mechSync(t, o);
+    return mechFull(t) ? "On" : "Off";
+  }
+  if (n === "Power Armor") {
+    const e = fxNamed(t, "Power Armor switched Off");
+    if (e) removeEffect(t, e.id);
+    else
+      addEffect(t, {
+        name: "Power Armor switched Off",
+        src: "Toggle Trouble",
+        flags: { paOff: 1 },
+        note: "Deactivated"
+      });
+    return e ? "On" : "Off";
+  }
+  const A = (REGS[n] || {}).ability;
+  if (!A || typeof A.toggle !== "function") return "";
+  return hackWith(t, () => {
+    const ap = t.cur.ap; // the Hacker does it: it costs the hacked Character no AP
+    A.use({ n: 10 });
+    t.cur.ap = ap;
+    return A.toggle() ? "On" : "Off";
+  });
+}
+function toggleAsk(by, t) {
+  const L = hackToggles(t);
+  if (!L.length) return tabName(t) + " has nothing to switch On or Off";
+  (by.prompts = by.prompts || []).push({
+    id: uid(),
+    title: "Toggle Trouble",
+    text: "Switch something of " + tabName(t) + "'s On or Off:",
+    btns: L.map(([n, on]) => ({ label: n + (on ? " Off" : " On"), fn: "hackTog", arg: TAB_ID(t) + "|" + n })).concat([
+      { label: "Done", fn: "none" }
+    ])
+  });
+  return "pick what to switch";
+}
+// Malfunction: "All Failed Actions with the Affected Tech will cause it to incur a Fixed 5 Damage on itself"
+function malfunction(st, id) {
+  const o = (st.items || []).find(x => x.id === id);
+  if (o) {
+    const v = (o.od != null ? o.od : itemProps(BYKEY[o.key], o).od) | 0;
+    o.od = Math.max(0, v - 5);
+    if (!o.od) o.broken = 1;
+    return itemName(o) + " −5 OD" + (o.od ? "" : " (Destroyed)");
+  }
+  if (id === "pa") {
+    const c = paPieces(st)[0],
+      p = c && Object.keys(c.parts).find(x => (c.parts[x].cd | 0) > 0);
+    if (p) {
+      c.parts[p].cd = Math.max(0, c.parts[p].cd - 5);
+      return c.name + " −5 CD";
+    }
+  }
+  st.hp["Main Body"] = Math.max(0, computeFor(st).hpOf("Main Body") - 5);
+  return "Main Body −5 HP";
+}
+const isTechSavvy = st => ownedEntries(st).some(([o, e]) => e && o.on !== false && e.g === "Tech Savvy");
+// why st can't Challenge its hacks with that roll, or ""
+function hackTryWhy(st, k) {
+  const h = st.cur.hackTry;
+  if (h && h.turn === st.cur.turn && h[k]) return "Already tried this turn";
+  if (computeFor(st).dice.disabled.has(k)) return RNAME[k] + " is Disabled";
+  if (k === "STR") return isTechSavvy(st) ? "" : "Needs a Tech Savvy Trait";
+  return techOf(st) && techOf(st) !== "Power Armor" ? "" : "Needs Cybernetics, a Metallic Frame or R.A.P.E";
+}
+function hackButtons(st, e, i) {
+  const b = (k, l) => {
+    const w = hackTryWhy(st, k);
+    return `<button class="sm alt" data-a="hackTry" data-k="${k}" ${w ? "disabled" : ""} title="${esc(w || l + ": removes every hack whose Threshold it reaches (once per turn)")}">${l}</button>`;
+  };
+  return (
+    `<button class="sm alt" data-a="fxRestart" data-i="${i}" title="Restart: 1 AP, then 1 Turn of Cooldown">Restart</button>` +
+    b("RES", "Resist") +
+    (isTechSavvy(st)
+      ? b("STR", "Struggle") +
+        `<button class="sm alt" data-a="hackClear" title="Tech Savvy: removes all hacks, no Restart">Clear all (2 AP)</button>`
+      : "") +
+    `<button class="sm danger" data-a="rmTemp" data-i="${i}">✕</button>`
+  );
+}
+function gremBlock(t, j, id) {
+  return hackPick(t, j, id) ? "" : tabName(t) + " has no Tech that " + gremCat(j) + " Instructions can Target";
 }
 REG("Gremlin", {
   order: 0, // explicit since v0.7.41.0: the default it always ran at
   // every roll made with the hacked Tech: Memory Leak −5 more (cumulative), Hazard 10 Physical Damage to the Main Body
+  orders: { "always.missed": 25 },
   always: {
+    block(st) {
+      const R = st.roll,
+        sr = curSR(),
+        k = sr ? srKey(sr) : /^T?SPELL:/.test(R.type) ? "ATT" : R.type;
+      if (!OFFR.includes(k)) return;
+      const e = hackFx(st, "cross").find(x => x.flags.cross !== k && hackUses(st, x));
+      if (e) return ["Crossed Wires", hackName(st, e) + " can only be used with " + RNAME[e.flags.cross] + " Rolls"];
+    },
+    // Resource Mismanagement: "Making Any Action with the Affected Tech will Cost Double AP and Mana" (its battery: techX)
+    apCost(st, w) {
+      return hackFx(st, "rm").some(e => hackUses(st, e)) ? w * 2 : w;
+    },
+    manaCost(st, v, c, spell) {
+      return spell && hackFx(st, "rm").some(e => hackUses(st, e)) ? v * 2 : v;
+    },
+    // Memory Leak on an Item: only the rolls made with it
+    mods(st) {
+      const L = hackFx(st, "leak").filter(e => e.flags.leak && hackUses(st, e));
+      if (L.length) return L.map(e => ["OFF", -e.flags.leak, "Memory Leak (" + hackName(st, e) + ")"]);
+    },
+    send(st, P) {
+      const e = hackFx(st, "malf").find(x => hackUses(st, x));
+      if (e) P.malf = e.flags.tech || "body";
+    },
+    missed(A, p) {
+      if (p.malf && hackFx(A, "malf").length) return " · Malfunction: " + malfunction(A, p.malf);
+    },
+    // a powered-off Item works again once its hack is gone
+    sync(st) {
+      (st.items || []).forEach(o => {
+        if (!o.hackOff || hackFx(st).some(e => e.flags.tech === o.id && e.flags.itemOff)) return;
+        delete o.hackOff;
+        delete o.pulseOff;
+      });
+    },
+    turnStart(st) {
+      TABS.forEach(t => {
+        hackFx(t).forEach(e => {
+          if (e.flags.by !== TAB_ID(st)) return;
+          if (e.flags.gigo != null)
+            (st.prompts = st.prompts || []).push({
+              id: uid(),
+              title: "GIGO",
+              text: "GIGO on " + tabName(t) + " is " + e.flags.gigo + ". Reroll it (once per turn)?",
+              btns: [
+                { label: "Reroll", fn: "gigoRe", arg: TAB_ID(t) + "|" + e.id },
+                { label: "Keep " + e.flags.gigo, fn: "none" }
+              ]
+            });
+          if (e.flags.tog) toggleAsk(st, t);
+        });
+      });
+    },
+    // every roll made with the hacked Tech: Memory Leak −5 more (cumulative), Hazard 10 Physical Damage to the Body Part it is on
     afterRoll(st, res, sent) {
       if (!(sent && sent.length)) return;
-      const m = fxFlag(st, "memLeak");
-      if (m) {
+      if (sent[0][0] !== st && hackTechs(st).length) {
+        const P = JSON.parse(JSON.stringify(sent[0][1]));
+        st.cur.lastAct = { P, far: P.type === "SPELL" || !!P.textSpell || isRanged(P) ? 1 : 0 };
+      }
+      hackFx(st, "memLeak").forEach(m => {
+        if (!hackUses(st, m)) return;
+        if (m.flags.leak != null) {
+          m.flags.leak += 5;
+          return;
+        }
         m.mods = m.mods || {};
         m.mods.OFF = (m.mods.OFF | 0) - 5;
         m.mods.REACT = (m.mods.REACT | 0) - 5;
-      }
-      if (fxFlag(st, "hazard")) {
-        const c = computeFor(st);
-        st.hp["Main Body"] = Math.max(0, c.hpOf("Main Body") - 10);
+      });
+      hackFx(st, "hazard").forEach(e => {
+        if (!hackUses(st, e)) return;
+        const c = computeFor(st),
+          o = (st.items || []).find(x => x.id === e.flags.tech),
+          at = o ? slotParts(o.slot)[0] : e.flags.tech === "cyber" ? st.roll.part : "",
+          part = c.parts.some(p => p.n === at) ? at : "Main Body";
+        st.hp[part] = Math.max(0, c.hpOf(part) - 10);
         (st.log = st.log || []).unshift({
           title: "Hazard",
-          body: "10 Physical Damage to the Main Body (hacked Tech)",
+          body: "10 Physical Damage to the " + part + " (hacked Tech)",
           turn: st.cur.turn,
           t: Date.now()
         });
+      });
+    }
+  },
+  prompts: {
+    loopAt(a) {
+      const [t, v] = String(a).split("|").map(tabOf);
+      if (t && v) log("Loop", loopSend(t, v));
+    },
+    gigoRe(a) {
+      const [id, fx] = String(a).split("|"),
+        t = tabOf(id),
+        e = t && t.temps.find(x => x.id === fx);
+      if (!e) return;
+      e.flags.gigo = rnd(100);
+      e.note = e.note.replace(/\(d100: \d+\)/, "(d100: " + e.flags.gigo + ")");
+      log("GIGO", tabName(t) + ": every Action with the hacked Tech rolls " + e.flags.gigo);
+    },
+    hackTog(a) {
+      const i = String(a).indexOf("|"),
+        t = tabOf(String(a).slice(0, i)),
+        n = String(a).slice(i + 1);
+      if (!t || !hackFx(t, "tog").length) return;
+      log("Toggle Trouble", tabName(t) + "'s " + n + ": " + (hackToggle(t, n) || "nothing happened"));
+      toggleAsk(ST, t);
+    }
+  },
+  actions: {
+    // "This can be done Once per Turn to Remove multiple unwanted Instructions. The Roll must be Equal or Higher"
+    hackTry(el) {
+      const k = el.dataset.k,
+        w = hackTryWhy(ST, k);
+      if (w) return note(w + ".");
+      const h = ST.cur.hackTry;
+      ST.cur.hackTry = Object.assign({}, h && h.turn === ST.cur.turn ? h : { turn: ST.cur.turn }, { [k]: 1 });
+      const r = rollTotal(ST, k).total,
+        L = hackFx(ST).filter(e => e.flags.hackStr <= r);
+      L.forEach(e => removeEffect(ST, e.id));
+      log("Challenge the hack", RNAME[k] + " " + r + ": " + (L.map(e => e.name).join(", ") || "no hack") + " removed");
+      commit();
+    },
+    hackClear() {
+      if (!isTechSavvy(ST)) return;
+      if (hackFx(ST).some(e => (e.dis || []).length))
+        return note("No Actions but Resistance and Restarting while it is shut down.");
+      if (ST.cur.inBattle && auto("abilityCost")) {
+        if ((ST.cur.ap | 0) < 2) return note("Removing all hacks costs 2 AP.");
+        ST.cur.ap -= 2;
       }
+      hackFx(ST).forEach(e => removeEffect(ST, e.id));
+      log("Tech Savvy", "All hacks removed (2 AP)");
+      commit();
     }
   },
   ability: {
@@ -2240,6 +2585,22 @@ REG("Gremlin", {
         "",
         'class="abil-in" data-in="k" style="width:auto"'
       ) +
+      sel(
+        "",
+        [["", "their main Tech"]].concat(
+          TABS.filter(t => t !== ST && !isAlly(t, ST)).flatMap(t =>
+            hackTechs(t).map(x => [TAB_ID(t) + "|" + x.id, tabName(t) + ": " + x.n])
+          )
+        ),
+        "",
+        'class="abil-in" data-in="w" style="width:auto" title="Tech"'
+      ) +
+      sel(
+        "",
+        OFFR.map(k => [k, RNAME[k]]),
+        "ATT",
+        'class="abil-in" data-in="x" style="width:auto" title="Crossed Wires allows"'
+      ) +
       tkSel() +
       tkScopeSel(),
     use: i => {
@@ -2247,9 +2608,11 @@ REG("Gremlin", {
         g = GREMLIN[+i.k];
       if (!t || !g) return false;
       const sc = TK_GREM[i.sp] && hasName(ST, "Technokinesis") ? tkScope(i) : "Single";
-      const L = tkReach(t, sc).filter(x => !gremBlock(x, +i.k));
+      const wid = i.w && String(i.w).startsWith(TAB_ID(t) + "|") ? String(i.w).slice(TAB_ID(t).length + 1) : "",
+        want = x => (x === t ? wid : "");
+      const L = tkReach(t, sc).filter(x => !gremBlock(x, +i.k, want(x)));
       if (!L.length) {
-        note((gremBlock(t, +i.k) || "nobody there has Tech these Instructions can Target") + ".");
+        note((gremBlock(t, +i.k, wid) || "nobody there has Tech these Instructions can Target") + ".");
         return false;
       }
       const sp = TK_GREM[i.sp] && hasName(ST, "Technokinesis") ? i.sp : "";
@@ -2272,7 +2635,7 @@ REG("Gremlin", {
           if (b) out.push(" · " + tabName(x) + ": " + b);
           return !b;
         });
-      hit.forEach(x => gremHack(x, g));
+      const say = hit.map(x => gremHack(x, g, want(x), i.x)).filter(Boolean);
       return (
         (sp ? sp + " Spell" + paid : "Attack " + r) +
         ": " +
@@ -2280,27 +2643,51 @@ REG("Gremlin", {
         " hacked (" +
         g[0] +
         ")" +
+        say.map(x => " · " + x).join("") +
         out.join("")
       );
     }
   }
 });
 // t's Tech is hacked with the Instruction g (the latest replaces the one before)
-function gremHack(t, g) {
+function gremHack(t, g, id, cross) {
+  let say = "";
   {
     {
-      t.temps = t.temps.filter(e => !e.name.startsWith("Hacked:"));
-      const flags = { hackStr: g[1] };
+      const T = hackPick(t, GREMLIN.indexOf(g), id) || { id: "body", n: "Tech" },
+        it = (t.items || []).find(o => o.id === T.id);
+      t.temps = t.temps.filter(e => !(e.name.startsWith("Hacked:") && ((e.flags || {}).tech || T.id) === T.id));
+      const flags = { hackStr: g[1], restart: 1, tech: T.id, by: TAB_ID(ST) };
       const mods = {};
       // Power Off / BSOD: the Tech is disabled (techOff: Full Mech drops to Compact and can't be entered, Power Armor deactivates);
       // a Metallic Frame, R.A.P.E, Mech Suit or Tool (Robotification) character makes no rolls but Resistance until Restarted
       let dis = [];
       if (g[0] === "Power Off" || g[0] === "BSOD") {
-        flags.techOff = 1;
-        if (techBody(t)) dis = ALL_ROLLS.filter(k => k !== "RES");
+        if (it) {
+          flags.itemOff = 1;
+          it.pulseOff = it.hackOff = 1;
+        } else flags.techOff = 1;
+        if (T.id === "body" && techBody(t)) dis = ALL_ROLLS.filter(k => k !== "RES");
       }
-      if (g[0] === "Resource Mismanagement") flags.batteryX = 2;
-      if (g[0] === "Memory Leak") flags.memLeak = 1;
+      if (g[0] === "Resource Mismanagement") {
+        flags.batteryX = 2;
+        flags.rm = 1;
+      }
+      if (g[0] === "Memory Leak") {
+        flags.memLeak = 1;
+        if (it) flags.leak = 0;
+      }
+      if (g[0] === "Crossed Wires") flags.cross = OFFR.includes(cross) ? cross : "ATT";
+      if (g[0] === "Trash Bin") {
+        if (T.id === "body") flags.traitsOff = 1;
+        else flags.trash = 1;
+      }
+      if (g[0] === "Malfunction") flags.malf = 1;
+      if (g[0] === "Toggle Trouble") flags.tog = 1;
+      if (g[0] === "GIGO") {
+        flags.gigo = rnd(100);
+        say = "GIGO d100 = " + flags.gigo;
+      }
       if (g[0] === "Hazard") flags.hazard = 1;
       if (g[0] === "BSOD") {
         const c = computeFor(t);
@@ -2320,15 +2707,22 @@ function gremHack(t, g) {
         src: tabName(ST),
         flags,
         mods,
+        ...(g[0] === "Loop" ? { turns: 1 } : {}), // it repeats the Action once, when the Instruction is issued
         ...(dis.length ? { dis } : {}),
         note:
+          T.n +
+          ": " +
           g[2] +
+          (flags.cross ? " (" + RNAME[flags.cross] + ")" : flags.gigo ? " (d100: " + flags.gigo + ")" : "") +
           ". Remove: Restart (1 AP, 1-turn cooldown), Resistance / Struggle " +
           g[1] +
           "+, or 2 AP with Tech Savvy."
       });
+      if (g[0] === "Loop") say = loopRun(t, ST);
+      if (g[0] === "Toggle Trouble") say = toggleAsk(ST, t);
     }
   }
+  return say;
 }
 REG("Handyman", {
   ability: ABIL.Repair
@@ -2569,6 +2963,10 @@ REG("Lift", {
     use: i => {
       const t = tabOf(i.t);
       if (!t) return false;
+      if (giantOver(ST, t)) {
+        note("A Super Giant is too big to Lift " + tabName(t) + ".");
+        return false;
+      }
       const can =
         heightTier(ST) >= heightTier(t) ||
         hasName(ST, "Extreme Stretchiness") ||
