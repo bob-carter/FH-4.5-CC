@@ -158,12 +158,12 @@ REG("Serpentine Creature", {
       // Living Chain (Cybernetics): all Limbs within 1 Turn
       if (p.chain || (c && c.by === by && c.turn !== ST.cur.turn)) {
         const L = bind(/Arm|Leg|Snake|Tail|Wing|Tentacle|Head/);
-        ST.cur.simEsc = { by, need: 4, label: "Coil" };
+        ST.cur.simEsc = { by, need: 4, one: 1, label: "Coil" };
         delete ST.cur.coil;
         return (
           "Coiled completely: " +
           (L.join(", ") || "nothing more") +
-          " Bound (four Escapes in one turn against " +
+          " Bound (one Escape Action with four rolls, each against " +
           str +
           ")"
         );
@@ -737,6 +737,7 @@ REG("Super Giant", {
         T.cur.simEsc = {
           by: TAB_ID(A),
           need: 4,
+          one: 1,
           label: isGiant(A) ? "Super Giant's grasp" : "Held whole (Super Mini)"
         };
     },

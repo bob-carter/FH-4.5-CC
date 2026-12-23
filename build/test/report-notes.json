@@ -1432,18 +1432,6 @@
    "The Art of War and Custom Spells"
   ],
   [
-   "Soul Rend",
-   "A landed Soul Rend lets the caster pick one of the target's Soul Characteristics: it is Disabled and the caster gains its Soul Fragment.",
-   "What Koinos Kosmos Characteristics keep when Disabled (the table), Absorbing a Soul Fragment, and Recovering the Soul (destroying the Fragment, taking it back, Resting).",
-   "L"
-  ],
-  [
-   "Animate Object",
-   "One Tsukumogami Item comes to life with 1 AP and its own dice; it needs a Tsukumogami Item and Anima.",
-   "Several Tsukumogami Items at once with one Dense Single-Target cast; the Animated Object using its Enhanced Item's Traits (Spell Traits on a Gemstone Accessory's Mana); its immunity to Resistance / Struggle / Sensitivity effects; being Grappled and Equipped by an Opponent (Escape with EPD, jerking them around, removed by an Escape against its ID); its Rolls by Item Classification (it gets every roll).",
-   "L"
-  ],
-  [
    "Refined Gold",
    "Every Improved Soul Characteristic that matches a Tsukumogami Resonate (Idios Kosmos: Utility Mage, Mana Barrier, Chastity Barrier, Power Inverter, Miasma Immunity, Perfect Miasma Control, the three Transformations, Sexual Learning, Draconic Spirit, Holy, Demonic, Silver / Tarnished Heart, Inner Confidence, Idol Love, Reserved Spirit, Reckless Drive) or Mastery (the Koinos Kosmos table), while Deliberation is active; and Energy Blast, Magic Resistant, Master Of None, Extra Extraordinary, Prodigious Spellslinger, Special, Mana Powered, Apparition, Immortal, Mundane and Tool Conversion (Any Tool Form regardless of the Method).",
    "The Improved Faithful Companion, S.P.E.L.L Creation, The Art of War and Dramatic Call (those Characteristics aren't built themselves).",
@@ -1549,12 +1537,6 @@
    "Seal Shan"
   ],
   [
-   "False Doll",
-   "Decoys against Single-Target rolls (d(Dolls + 1)), moving freely while Threatened.",
-   "Dolls as separate Characters (Position, Group Dynamics, shared AP); the AOE roll; not usable while Hidden.",
-   "L"
-  ],
-  [
    "Disenchant",
    "Disabling Enchanted Items' effects; undoing Fashionista and Item Shift; Enhanced Armory removed at a Rest.",
    "Undoing Berith: All That Glitters (Seal: Berith isn't built).",
@@ -1574,23 +1556,11 @@
    "L"
   ],
   [
-   "Border Crossing",
-   "opening, stepping or forcing someone through, Offensive Rolls through them, and holding on through them.",
-   "pushing, pulling, throwing or Binding Characters through the Portals with the Traits and Items it lists.",
-   "L"
-  ],
-  [
    "Prodigious Spellslinger",
    "",
    "making a Combo Spell permanent for 1 TP.",
    "S",
    "Combo Spell"
-  ],
-  [
-   "Empyreal Plane",
-   "the EP costs, the turns and the other effects.",
-   "what Omniscience (every Trait) and Omnilock (immune to everything but damage) allow.",
-   "L"
   ]
  ],
  "boosts": [

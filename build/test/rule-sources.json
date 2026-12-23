@@ -46796,5 +46796,269 @@
    "b": "Magic",
    "q": "Cast Certain Tech Savvy Traits as Spells to manipulate technology with the power of Magic! Due to code being primarily interacted with through supernatural forces that bend the laws of reality, there are minor changes to how these programming feats are achieved. Gremlin Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
   }
+ ],
+ "v277.rendTable": [
+  {
+   "b": "Magic",
+   "q": "While Idios Kosmos Characteristics are Completely Disabled, Certain Koinos Kosmos when Disabled will still retain some aspect of it."
+  },
+  {
+   "b": "Magic",
+   "q": "Chosen Discipline | Completely Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Battle Dancer | Completely Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Apothecary | Previously created Concoctions remain, but cannot create more."
+  },
+  {
+   "b": "Magic",
+   "q": "Toxicology | Completely Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Shinobi No Jutsu | Specialized Equipment remains, but unable to use them. Penalties Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Talisman User | Talismans remain, but unable to use them. Can Cast Spells normally again."
+  },
+  {
+   "b": "Magic",
+   "q": "Item Proficiency | Completely Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Sharpshooter | Completely Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Style Is Substance | Completely Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Habitual Defense | Completely Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Inked | Completely Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Tool Conversion | Completely Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Minion Recruitment | Cannot create more Minions."
+  },
+  {
+   "b": "Magic",
+   "q": "Otherworldly Entity | Completely Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Master of One | Completely Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Early Sacrifice Exchange | Completely Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "S.P.E.L.L Creation | Custom Spells cannot be used or created."
+  },
+  {
+   "b": "Magic",
+   "q": "The Art of War | Custom Physical Traits cannot be used or created."
+  },
+  {
+   "b": "Magic",
+   "q": "Dramatic Call | Completely Disabled."
+  }
+ ],
+ "v277.rendPolemo": [
+  {
+   "b": "Magic",
+   "q": "Polemokinesis | Bonuses from taking Multiple Penalties are Disabled. Mana Cost for Combat Spells is Quadrupled."
+  }
+ ],
+ "v277.rendDW": [
+  {
+   "b": "Magic",
+   "q": "Dedicated Warrior | Bonuses from trading MM and MR remain. No upgraded Physical Traits."
+  }
+ ],
+ "v277.rendDice": [
+  {
+   "b": "Magic",
+   "q": "Vitality Powered | Dice Size Reduced to 10."
+  },
+  {
+   "b": "Magic",
+   "q": "Clothing Powered | Dice Size Reduced to 10."
+  }
+ ],
+ "v277.rendRest": [
+  {
+   "b": "Magic",
+   "q": "Popularity Contest | SP is dropped to 0 and Soul is Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Transformative Mech Suit | Full Mech Mode Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Hard Worker | Roll Bonus is Disabled."
+  }
+ ],
+ "v277.rendBrand": [
+  {
+   "b": "Magic",
+   "q": "Righteous | Branded Blessing Traits are Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Tainted | Branded Curse Traits are Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "Faithful Companion | All Rolls and Stats of Companion are Halved (Rounded Down)."
+  }
+ ],
+ "v277.fragment": [
+  {
+   "b": "Magic",
+   "q": "Unique | Active | Weight: Feathery | OD: 1/1 If Soul Rend is Successful, the Caster will gain a Soul Fragment. Soul Fragments can be created from Characters without needing to Remove a Soul Characteristic. Those formed from a Stolen Soul Characteristic can be Absorbed for 1 AP, granting the Character the Soul Characteristic."
+  }
+ ],
+ "v277.fragUse": [
+  {
+   "b": "Magic",
+   "q": "Alternatively, they can be used for the following Animakinesis Spells: - Intertwined Stars - Ego Swap - Locked Potential - Living Item - Ideal Self"
+  }
+ ],
+ "v277.recover": [
+  {
+   "b": "Magic",
+   "q": "Stolen Soul Characteristics can be Recovered with a Number of Methods: - Destroying the Soul Fragment. - Taking it back and Absorbing it. - Taking a Short Successful Rest or Long Rest."
+  }
+ ],
+ "v277.omni": [
+  {
+   "b": "Curses",
+   "q": "Omniscience | Access To All Traits | 80"
+  },
+  {
+   "b": "Curses",
+   "q": "Omnilock | Immunity to All Non-Damage Actions | 90"
+  }
+ ],
+ "v277.dollSelf": [
+  {
+   "b": "Magic",
+   "q": "All Dolls are created Near the Original. Although Dolls are incapable of interacting with anything or making Evasion Rolls, they can change their Position and affect Group Dynamics independent of the Original. Dolls are considered separate entities, but AP is shared between them and the Original."
+  }
+ ],
+ "v277.dollAoe": [
+  {
+   "b": "Magic",
+   "q": "Any Opponent Targeting them will have to Roll a Dice Size Equivalent to the Number of Dolls plus the Caster. If the Opponent is using a Single-Target Action and Rolls a 1, their Action will Succeed and All Dolls will disappear. Targeting multiple in a Group with an AOE Action will increase the probability of a Successful Roll. The Roll needed to Succeed will be 1 plus Any Additional Targets."
+  },
+  {
+   "b": "Magic",
+   "q": "Failing the Roll will cause a Doll or Group of Dolls to disappear. If All Doll and the Original are able to be Targeted at once, the Opponent does not need to Roll and All Dolls will disappear."
+  },
+  {
+   "b": "Magic",
+   "q": "- Character A creates 3 Dolls. Opponent A uses an AOE to Target 3. They Roll a 4 Sided Dice. A Roll of 3 or Lower is needed to Successfully Target the Original. They Roll a 4, missing the Original but manage to at least get rid of the Dolls."
+  }
+ ],
+ "v277.dollOne": [
+  {
+   "b": "Magic",
+   "q": "Any Opponent Targeting them will have to Roll a Dice Size Equivalent to the Number of Dolls plus the Caster. If the Opponent is using a Single-Target Action and Rolls a 1, their Action will Succeed and All Dolls will disappear. Targeting multiple in a Group with an AOE Action will increase the probability of a Successful Roll. The Roll needed to Succeed will be 1 plus Any Additional Targets."
+  }
+ ],
+ "v277.dollHid": [
+  {
+   "b": "Magic",
+   "q": "Can freely Change Position while Threatened or Surrounded. Cannot be used while Hidden nor can Dolls become Hidden."
+  }
+ ],
+ "v277.bcPush": [
+  {
+   "b": "Magic",
+   "q": "Characters can be forcibly pulled or pushed through Portals with the following: - Push & Pull - Fling - Shove! - Toss! - Slam! - Drag! - Lift - Sticky Goop: Sticky Rope - T.I.E.D.U.P - Rope - Leather Bullwhip"
+  }
+ ],
+ "v277.bcPull": [
+  {
+   "b": "Magic",
+   "q": "For Grapple Rolls involving Limbs, they will need to sustain the Portals if they wish to continue Binding their Opponent. This will require the Character to spend Mana Equivalent to the Original Two Portal Rolls Once per Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "Characters can be forcibly pulled or pushed through Portals with the following:"
+  }
+ ],
+ "v277.animRolls": [
+  {
+   "b": "Magic",
+   "q": "All Items are capable of making Evasion, Escape, and Struggle Rolls. They are Immune to anything that would require a Resistance, Struggle, or Sensitivity Roll. Items can, however, be Grappled by Opponents, allowing them to Equipped them."
+  },
+  {
+   "b": "Magic",
+   "q": "The Dice Size for Rolls is Determined by the Spell Tier and Type of Rolls is Determined by their Item Classification."
+  },
+  {
+   "b": "Magic",
+   "q": "Item Classification & Rolls | Rolls Available | Noted Effects Weapons | Attack | Damage Determined by Item EPD. Shields | Damage Negation | None. Apparel | Grapple | Can Bind a Body Part by Equipping themselves to an Opponent. Utility | Attack | Item Effects can be used. Pacification Equipment | Grapple, Lewd, or Violate | Which Roll is used depends on the individual Item. Something | Any | Caster can choose Any One Roll."
+  }
+ ],
+ "v277.animMany": [
+  {
+   "b": "Magic",
+   "q": "Bring Any Tsukumogami Item in your possession to life! Multiple Tsukumogami Items can be given life at once with a Dense Single-Target Spell. Items given sentience will follow the will of the one who gave them life, doing what they can to assist them. Although they can make Actions on their own, they are limited to 1 AP and what Rolls they can make."
+  },
+  {
+   "b": "Magic",
+   "q": "Enhanced Items can use their Traits. Spell Traits require Mana from a Gemstone Accessory in order to be Cast."
+  }
+ ],
+ "v277.animGem": [
+  {
+   "b": "Magic",
+   "q": "Enhanced Items can use their Traits. Spell Traits require Mana from a Gemstone Accessory in order to be Cast."
+  }
+ ],
+ "v277.animImm": [
+  {
+   "b": "Magic",
+   "q": "All Items are capable of making Evasion, Escape, and Struggle Rolls. They are Immune to anything that would require a Resistance, Struggle, or Sensitivity Roll. Items can, however, be Grappled by Opponents, allowing them to Equipped them."
+  },
+  {
+   "b": "Magic",
+   "q": "When Equipped by an Opponent, they can make One Escape Roll per Turn to free themselves. The Item will use its EPD for the Bound Strength Roll Formula in place of BPD. Likewise, an Item Binding an Opponent will follow the same principle."
+  }
+ ],
+ "v277.animJerk": [
+  {
+   "b": "Magic",
+   "q": "Alternatively, they can interfere with Any Opponent foolish enough to Equip them and waste their Actions by jerking them around. This is done with a Struggle Roll. As long as they can Roll higher than the BPD of the Opponent they are Equipped to, they can make Any One Action of theirs Automatically Fail."
+  },
+  {
+   "b": "Magic",
+   "q": "Opponents can Remove an unwanted Animated Object by either Destroying it or making an Escape Roll that is Equal or Greater than the Current Total ID of the Item."
+  }
+ ],
+ "v277.animEnd": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target | Tier: Any | Requires a Tsukumogami Item Can only be Cast with Anima."
+  }
  ]
 }

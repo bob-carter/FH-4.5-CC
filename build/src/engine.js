@@ -2085,6 +2085,13 @@ function computeDice(st, C, F, S) {
       v = inv(ppDice(pp));
       lab = "Inverted PP " + pp;
     }
+    if (
+      (mode === "HP" && rentKept(st, "Vitality Powered")) ||
+      (mode === "CD" && v !== null && rentKept(st, "Clothing Powered"))
+    ) {
+      v = 10;
+      lab = "Soul Rend";
+    }
     if (v !== null) {
       if (mode.startsWith("inv") && mode !== "invPP") v = inv(v);
       cd = v;

@@ -107,29 +107,234 @@ REG("Anima", {
     }
   }
 });
-REG("Animate Object", {
-  spellOk: () =>
-    ST.items.some(o => (o.mods || []).some(m => m && m.n === "Tsukumogami")) ? "" : "needs a Tsukumogami Item",
-  spell: (t, tier) => {
-    const L = ST.items.filter(o => (o.mods || []).some(m => m && m.n === "Tsukumogami"));
-    if (!L.length) return "needs a Tsukumogami item";
-    const o = L.find(x => x.id === ST.roll.srItem) || L[0];
-    const d = [10, 25, 50, 75, 100][tierN(tier)];
-    const m = newState();
-    m.id.name = "Animated " + itemName(o);
-    m.cur.ap = 1;
-    m.cur.animated = o.id;
-    m.hpMax = { "Main Body": Math.max(1, o.od | 0 || 10) };
-    m.hp = { "Main Body": Math.max(1, o.od | 0 || 10) };
-    spawnTab(m, ST, sideOf(ST));
-    addEffect(m, {
-      name: "Animated Object",
-      src: tabName(ST),
-      dice: { ATT: d, GRA: d, LEW: d, VIO: d, EVA: d, ESC: d, STR: d },
-      flags: { noRes: 1 },
-      note: "1 AP; immune to Resistance / Struggle / Sensitivity effects; d" + d
+// ---- Animated Objects: a sheet each (cur.animated: the Item's id, cur.animBy: whose it is). The Item itself stays in its owner's
+// inventory, unequipped (o.animOut), and keeps the OD the Animated Object has left; it comes back when the Spell or the Item ends
+const animOf = t =>
+  t && t.cur && t.cur.animated ? (tabOf(t.cur.animBy) || { items: [] }).items.find(o => o.id === t.cur.animated) : null;
+const animEPD = t => itemEPD((t.items || [])[0] || {}) | 0;
+const tsukuItems = st =>
+  (st.items || []).filter(o => !o.dropped && !o.animOut && (o.mods || []).some(m => m && m.n === "Tsukumogami"));
+// "Type of Rolls is Determined by their Item Classification"
+function animRolls(o, pick) {
+  const e = BYKEY[o.key];
+  if (e.s === "Weapons") return ["ATT"];
+  if (e.s === "Shields") return ["SHD"];
+  if (e.g === "Apparel") return ["GRA"];
+  if (e.g === "Pacification Equipment") {
+    const L = peRolls(e).filter(k => ["GRA", "LEW", "VIO"].includes(k));
+    return L.length ? L : ["LEW"];
+  }
+  if (e.g === "Utility") return ["ATT"];
+  return [OFFR.includes(pick) ? pick : "ATT"]; // Something: "Caster can choose Any One Roll"
+}
+// "Spell Traits require Mana from a Gemstone Accessory": the Item's own Gemstone, else the fullest one its owner has Equipped
+function animGem(t) {
+  const o = tabOf(t.cur.animBy),
+    it = animOf(t);
+  if (!o || !it) return null;
+  if (it.gemMM != null) return it;
+  return gemItems(o).sort((a, b) => (b.gemMM | 0) - (a.gemMM | 0))[0] || null;
+}
+function animEnd(t, why) {
+  const o = tabOf(t.cur.animBy),
+    it = animOf(t);
+  if (it) {
+    it.od = Math.max(0, computeFor(t).hpOf("Main Body"));
+    if (!it.od) it.broken = 1;
+    delete it.animOut;
+  }
+  TABS.forEach(x => {
+    if (x === t) return;
+    Object.keys(x.boundBy || {}).forEach(
+      p => x.boundBy[p] && x.boundBy[p].by === TAB_ID(t) && x.bound[p] && freeLimb(x, p)
+    );
+  });
+  if (o)
+    (o.log = o.log || []).unshift({
+      title: "Animate Object",
+      body: tabName(t) + " is an Item again (" + why + ")",
+      turn: o.cur.turn,
+      t: Date.now()
     });
-    return itemName(o) + " comes to life (d" + d + ")";
+  if (ST === t) {
+    ST = o || TABS.find(x => x !== t) || ST;
+    C = compute(ST);
+  }
+  removeTab(t);
+}
+function animMake(o, tier, pick) {
+  const d = [10, 25, 50, 75, 100][tierN(tier)],
+    m = newState(),
+    hp = Math.max(1, (o.od != null ? o.od : itemProps(BYKEY[o.key], o).od) | 0 || 10),
+    K = animRolls(o, pick),
+    c = JSON.parse(JSON.stringify(o));
+  m.id.name = "Animated " + itemName(o);
+  m.cur.ap = 1;
+  m.cur.animated = o.id;
+  m.cur.animBy = TAB_ID(ST);
+  m.cur.turn = ST.cur.turn;
+  m.cur.inBattle = ST.cur.inBattle;
+  m.cur.mm = 0;
+  m.hpMax = { "Main Body": hp };
+  m.hp = { "Main Body": hp };
+  // the Item's own Traits and EPD come from a copy of it
+  Object.assign(c, { id: uid(), eq: true, od: hp, slot: "" });
+  delete c.gemMM;
+  m.items = [c];
+  const t = spawnTab(m, ST, sideOf(ST)),
+    all = ["ATT", "GRA", "LEW", "VIO", "CUR"].filter(k => !K.includes(k)),
+    dice = { EVA: d, ESC: d, STR: d };
+  K.forEach(k => (dice[k] = d));
+  addEffect(t, {
+    name: "Animated Object",
+    src: tabName(ST),
+    dice,
+    dis: all.concat(["RES", "SEN", "BAR"]),
+    mods: { BPD: -(computeFor(t).stats.BPD | 0) }, // "Damage Determined by Item EPD"
+    flags: { noRes: 1 },
+    note:
+      "1 AP; " +
+      K.map(k => RNAME[k] || k).join(" / ") +
+      ", Evasion, Escape and Struggle; immune to anything needing a Resistance, Struggle or Sensitivity Roll; d" +
+      d
+  });
+  if (K[0] === "ATT") t.roll.weapon = c.id;
+  o.eq = false;
+  o.animOut = TAB_ID(t);
+  return itemName(o) + " comes to life (d" + d + ")";
+}
+// who has an Animated Object on them: whoever Grappled and Equipped it, and whoever it Binds
+const animOn = t => {
+  const L = TABS.filter(x => x !== t && Object.values(x.boundBy || {}).some(b => b && b.by === TAB_ID(t))),
+    h = t.cur.animHeld && tabOf(t.cur.animHeld);
+  return h && !L.includes(h) ? L.concat([h]) : L;
+};
+const animOpts = () =>
+  ST.cur.animated
+    ? animOn(ST).map(x => ["jerk|" + TAB_ID(x), "Jerk " + tabName(x) + " around (Struggle against their BPD)"])
+    : TABS.filter(t => t.cur.animated && animOn(t).includes(ST)).map(t => [
+        "off|" + TAB_ID(t),
+        "Remove " + tabName(t) + " (Escape against its OD)"
+      ]);
+REG("Animate Object", {
+  order: 30,
+  orders: { "always.send": 5 },
+  spellOk: () => (tsukuItems(ST).length ? "" : "needs a Tsukumogami Item"),
+  rollUI(st, o, rtype, ts, R) {
+    if (!ts || ts.name !== "Animate Object") return;
+    return (
+      `<div class="shrink"><label>&nbsp;</label>${chk("roll.animAll", R.animAll, "Dense: every Tsukumogami Item at once")}</div>` +
+      `<div><label>A Something rolls</label>${sel(
+        "roll.animK",
+        OFFR.map(k => [k, RNAME[k]]),
+        R.animK || "ATT"
+      )}</div>`
+    );
+  },
+  spell: (t, tier) => {
+    const L = tsukuItems(ST);
+    if (!L.length) return "needs a Tsukumogami item";
+    const A = ST.roll.animAll ? L : [L.find(x => x.id === ST.roll.srItem) || L[0]];
+    return A.map(o => animMake(o, tier, ST.roll.animK)).join(" · ");
+  },
+  always: {
+    equipDeny(st, o) {
+      if (o && o.animOut && tabOf(o.animOut)) return itemName(o) + " is Animated";
+    },
+    // "Immune to anything that would require a Resistance, Struggle, or Sensitivity Roll"; "The Item will use its EPD for the Bound Strength
+    // Roll Formula in place of BPD. Likewise, an Item Binding an Opponent"
+    send(st, P, t) {
+      if (t.cur.animated && ["LEW", "VIO", "CUR"].includes(P.type)) P.blockedBy = "an Animated Object: Immune";
+      if (P.type !== "GRA") return;
+      if (st.cur.animated) P.bstr = (P.bstr | 0) + animEPD(st) - (computeFor(st).stats.BPD | 0);
+      if (t.cur.animated) P.bstr = (P.bstr | 0) + (computeFor(t).stats.BPD | 0) - animEPD(t);
+    },
+    resPre(st) {
+      if (st.cur.animated) return "an Animated Object is Immune to anything needing a Resistance Roll";
+    },
+    sensSkip(st) {
+      if (st.cur.animated) return "an Animated Object is Immune to Sensitivity Rolls";
+    },
+    // "Items can, however, be Grappled by Opponents, allowing them to Equipped them"
+    landed(A, T, p) {
+      if (!T || !T.cur || !T.cur.animated || p.type !== "GRA" || !T.bound[p.part]) return;
+      T.cur.animHeld = TAB_ID(A);
+      return tabName(A) + " Equips " + tabName(T);
+    },
+    // "waste their Actions by jerking them around": Any One Action Automatically Fails; "One Escape Roll per Turn"
+    block(st) {
+      if (st.cur.animated && st.roll.type === "ESC" && st.cur.animEsc === st.cur.turn)
+        return ["Animate Object", "An Equipped Animated Object makes One Escape Roll per Turn"];
+      const k = st.roll.type || "";
+      if (!st.cur.jerked || (!OFFR.includes(k) && !/^(T?SPELL|SR):/.test(k))) return;
+      const by = st.cur.jerked;
+      delete st.cur.jerked;
+      if (auto("actAP") && st.cur.ap > 0) st.cur.ap--;
+      return ["Animate Object", "Jerked around by " + by + ": the Action Fails (−1 AP)"];
+    },
+    afterRoll(st) {
+      if (st.cur.animated && st.roll.type === "ESC") st.cur.animEsc = st.cur.turn;
+    },
+    sync(st) {
+      if (!st.cur) return;
+      (st.items || []).forEach(o => {
+        if (o.animOut && !tabOf(o.animOut)) delete o.animOut;
+      });
+      if (!st.cur.animated || !st.cur.animBy) return;
+      const o = tabOf(st.cur.animBy),
+        it = animOf(st),
+        hp = computeFor(st).hpOf("Main Body");
+      if (!o || !it) return void animEnd(st, "its Item is gone");
+      // the Sustained Spell: seen running once, then gone = over
+      const on = (o.cur.sustain || []).some(s => s.name === "Animate Object");
+      if (on) st.cur.animSus = 1;
+      else if (st.cur.animSus) return void animEnd(st, "the Spell ended");
+      it.od = hp;
+      if (hp <= 0) return void animEnd(st, "Destroyed");
+      const g = animGem(st),
+        used = (st.cur.animMm | 0) - (st.cur.mm | 0);
+      if (g && used > 0) g.gemMM = Math.max(0, (g.gemMM | 0) - used);
+      st.cur.mm = st.cur.animMm = g ? g.gemMM | 0 : 0;
+      if (st.cur.animHeld && !Object.keys(st.bound || {}).some(p => st.bound[p])) delete st.cur.animHeld; // it got free
+    }
+  },
+  ability: {
+    name: "Animated Object",
+    cost: {},
+    open: () => animOpts().length > 0,
+    shown: () => animOpts().length > 0,
+    ui: () => sel("", animOpts(), "", 'class="abil-in" data-in="k" style="width:auto"'),
+    use: i => {
+      const m = i.k || (animOpts()[0] || [""])[0],
+        t = tabOf(m.split("|")[1]);
+      if (!t) return false;
+      if (ST.cur.inBattle && auto("abilityCost")) {
+        if ((ST.cur.ap | 0) < 1) {
+          note("Needs 1 AP.");
+          return false;
+        }
+        ST.cur.ap--;
+      }
+      if (m.startsWith("jerk")) {
+        const r = rollTotal(ST, "STR").total,
+          b = computeFor(t).stats.BPD | 0;
+        if (r > b) t.cur.jerked = tabName(ST);
+        return (
+          "Struggle " + r + " against BPD " + b + (r > b ? ": " + tabName(t) + "'s next Action Fails" : ": nothing")
+        );
+      }
+      const od = computeFor(t).hpOf("Main Body"),
+        r = rollTotal(ST, "ESC").total;
+      if (r < od) return "Escape " + r + " against OD " + od + ": still on them";
+      Object.keys(t.bound || {}).forEach(
+        p => t.bound[p] && (t.boundBy || {})[p] && t.boundBy[p].by === TAB_ID(ST) && freeLimb(t, p)
+      );
+      Object.keys(ST.boundBy || {}).forEach(
+        p => ST.boundBy[p] && ST.boundBy[p].by === TAB_ID(t) && ST.bound[p] && freeLimb(ST, p)
+      );
+      delete t.cur.animHeld;
+      return "Escape " + r + " against OD " + od + ": " + tabName(t) + " Removed";
+    }
   }
 });
 REG("Anti-Magic", {
@@ -519,6 +724,22 @@ function bcStep(x, to, lv) {
   }
   return lv && lv !== elevOf(x) ? elevForce(x, lv, "Border Crossing") : "";
 }
+// whoever st pushes, throws or pulls this Turn with one of the listed Traits or Items goes out at the other Portal when they stand at one
+// (cur.bcThru: the Turn it was chosen for). Read by placeIn for a forced move (below)
+function bcRedirect(x, gid) {
+  if (BC_VOLUNTARY || !ST || x === ST || !ST.cur || ST.cur.bcThru !== ST.cur.turn || !bcPusher(ST)) return null;
+  const e = bcEnds(x)[0];
+  return e && ENC.groups.some(g => g.id === e[1]) ? e : null;
+}
+function bcThrown(x, e) {
+  if (e[2] && e[2] !== elevOf(x)) elevForce(x, e[2], "Border Crossing");
+  log("Border Crossing", tabName(x) + " is forced through the Portals to " + groupLabel(groupOf(x)));
+}
+// held by ST with something that moves who it holds: Drag!, Lift, a Rope, T.I.E.D.U.P or a Sticky Rope
+const bcPulls = (A, t) =>
+  holdsOf(A).bind.some(b => b.t === t) &&
+  (["Drag!", "Lift", "Sticky Goop"].some(n => hasName(A, n)) ||
+    A.items.some(o => o.eq && !o.dropped && BYKEY[o.key] && BC_PUSH_ITEM.test(BYKEY[o.key].n)));
 // "Characters can be forcibly pulled or pushed through Portals with the following"
 const BC_PUSH = ["Push & Pull", "Fling", "Shove!", "Toss!", "Slam!", "Drag!", "Lift", "Sticky Goop"];
 const BC_PUSH_ITEM = /T\.I\.E\.D\.U\.P|^Rope$|Leather Bullwhip/;
@@ -528,9 +749,10 @@ const bcPusher = st =>
 // Offensive Rolls through Portals: "Two Rolls with a 100 Sided Dice … The Strength of the Offensive Roll is Determined by the combined
 // Number of the Two Rolls", for as much Mana (with less Mana left, the Strength is what they can pay)
 const BC_KEYS = ["ATT", "GRA", "LEW", "VIO"];
+const bcSR = st => BC_PUSH.concat(["Leather Bullwhip"]).some(n => st.roll.type === "SR:" + n);
 const bcRolling = st =>
   !!st.roll.bcross &&
-  BC_KEYS.includes(st.roll.type) &&
+  (BC_KEYS.includes(st.roll.type) || bcSR(st)) &&
   hasName(st, "Border Crossing") &&
   hasName(st, "Portal Creation");
 function bcRoll(st) {
@@ -564,7 +786,7 @@ REG("Border Crossing", {
   order: 20,
   orders: { "always.turnStart": 20.31 },
   rollUI(st, o, rtype, ts, R) {
-    if (BC_KEYS.includes(rtype) && !ts && hasName(st, "Portal Creation"))
+    if ((BC_KEYS.includes(rtype) || bcSR(st)) && !ts && hasName(st, "Portal Creation"))
       return `<div class="shrink"><label>&nbsp;</label>${chk("roll.bcross", R.bcross, "Through Portals (two d100 as the Strength and the Mana)")}</div>`;
   },
   // Far and Distant Targets: with the Portals, or through ones they keep up on them
@@ -589,6 +811,17 @@ REG("Border Crossing", {
   },
   landed(A, o, T, p) {
     if (!T || !p.bcN || rangeBetween(A, T) === "Near") return;
+    // a Grapple, or one of the listed techniques, made through the Portals can pull them through to its user
+    if (T !== A && (bcPulls(A, T) || (p.sr && BC_PUSH.includes(p.sr)) || /Bullwhip/.test((p.using || "") + p.label)))
+      (A.prompts = A.prompts || []).push({
+        id: uid(),
+        title: "Border Crossing",
+        text: "Pull " + tabName(T) + " through the Portals to you?",
+        btns: [
+          { label: "Pull them through", fn: "bcPull", arg: TAB_ID(T) },
+          { label: "No", fn: "none" }
+        ]
+      });
     const h = p.type === "VIO" && holeFor(p.zone),
       x =
         h && (T.pen[h] | 0) > 0
@@ -621,9 +854,19 @@ REG("Border Crossing", {
       else delete st.cur.bcHold;
     }
   },
+  prompts: {
+    bcPull(id) {
+      const t = tabOf(id),
+        g = groupOf(ST);
+      if (!t || !g) return;
+      ST.cur.bcHold = (ST.cur.bcHold || []).filter(h => h.t !== id); // Near now: nothing to keep open
+      placeIn(t, g.id);
+      log("Border Crossing", tabName(t) + " pulled through the Portals to " + tabName(ST));
+    }
+  },
   ability: {
     // "can allow for Multiple Characters to step through them": whoever is at one of the Portals
-    open: () => bcEnds(ST).length > 0,
+    open: () => bcEnds(ST).length > 0 || (bcPusher(ST) && bcOpen().length > 0),
     ok: () =>
       bcOpts().length
         ? ""
@@ -664,6 +907,14 @@ REG("Border Crossing", {
       if (m === "close") {
         delete ST.cur.bcPortal;
         return "Portals closed (0 AP)";
+      }
+      if (m === "thru") {
+        const on = ST.cur.bcThru === ST.cur.turn;
+        if (on) delete ST.cur.bcThru;
+        else ST.cur.bcThru = ST.cur.turn;
+        return on
+          ? "Pushes and throws no longer aim at the Portals"
+          : "Whoever stands at a Portal and is pushed, thrown or pulled by you this Turn goes through it";
       }
       if (m === "step" || /^push\|/.test(m)) {
         const x = m === "step" ? ST : tabOf(m.slice(5)),
@@ -729,8 +980,13 @@ function bcOpts() {
   if (bcEnds(ST).length && !bcMoveWhy(ST)) L.push(["step", "Step through " + tabName(bcEnds(ST)[0][0]) + "'s Portals"]);
   if (bcPusher(ST))
     nearOf(ST)
-      .filter(t => !isAlly(t, ST) && bcEnds(t).length)
-      .forEach(t => L.push(["push|" + TAB_ID(t), "Force " + tabName(t) + " through (with their own Trait or Item)"]));
+      .filter(t => bcPulls(ST, t) && bcEnds(t).length)
+      .forEach(t => L.push(["push|" + TAB_ID(t), "Force " + tabName(t) + " through (Bound by you)"]));
+  if (bcPusher(ST) && bcOpen().length)
+    L.push([
+      "thru",
+      (ST.cur.bcThru === ST.cur.turn ? "Stop aiming" : "Aim") + " your pushes and throws at the Portals"
+    ]);
   if (ST.cur.bcPortal) L.push(["close", "Close the Portals"]);
   return L;
 }

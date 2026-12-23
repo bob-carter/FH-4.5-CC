@@ -739,7 +739,9 @@ const EMPYREAL = [
         src: "Empyreal Plane",
         unique: 1,
         turns: boosted(ST, "Empyreal Plane") ? 2 : 1,
-        note: "Access to all Traits this turn"
+        flags: { omni: 1 },
+        traits: [],
+        note: "Access to all Traits while the Plane lasts: pick the ones to use"
       })
   ],
   [
@@ -751,6 +753,7 @@ const EMPYREAL = [
         src: "Empyreal Plane",
         unique: 1,
         turns: boosted(ST, "Empyreal Plane") ? 2 : 1,
+        flags: { omnilock: 1 },
         note: "Immune to all non-damage actions"
       })
   ],
@@ -788,7 +791,38 @@ REG("Desperate Strength", {
     }
   }
 });
+// Omniscience: the Traits still to pick from (every Physical and Magic Trait, and Blessing / Curse Trait, they don't have)
+const omniTraits = st =>
+  E.filter(e => ["Physical", "Magic", "BCTrait"].includes(e.b) && !hasName(st, e.n)).sort((a, b) =>
+    a.n < b.n ? -1 : 1
+  );
+const omniUI = (st, i) =>
+  sel(
+    "",
+    [["", "Use a Trait…"]].concat(omniTraits(st).map(e => [e.key, e.n])),
+    "",
+    `data-a="omniTake" data-ev="change" data-i="${i}" title="Omniscience: Access To All Traits" style="width:auto"`
+  ) + `<button class="sm danger" data-a="rmTemp" data-i="${i}">✕</button>`;
 REG("Empyreal Plane", {
+  order: 30,
+  orders: { "always.send": 5 },
+  always: {
+    // Omnilock: "Immunity to All Non-Damage Actions": Grapples, Lewd, Violate and Curse Rolls, and any Spell or Trait that deals no Damage
+    send(st, P, t) {
+      if (t === st || !fxFlag(t, "omnilock")) return;
+      if (["GRA", "LEW", "VIO", "CUR"].includes(P.type) || !((P.dmg | 0) > 0)) P.blockedBy = "Omnilock";
+    }
+  },
+  actions: {
+    omniTake(el) {
+      const e = ST.temps[+el.dataset.i],
+        t = BYKEY[el.value];
+      if (!e || !t || !(e.flags || {}).omni) return;
+      e.traits = (e.traits || []).concat([t.key]);
+      log("Omniscience", t.n + " can be used while it lasts");
+      commit();
+    }
+  },
   ability: {
     ok: () => (bOn(ST, "Soteriology") ? "" : "Needs Soteriology"),
     ui: () =>

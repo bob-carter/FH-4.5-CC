@@ -821,6 +821,7 @@ REG("Transformative Mech Suit", {
   },
   rules: { mechSuit: 1 },
   sync(st, o) {
+    if (o.rentK) o.tier = 0; // Soul Rend: Full Mech Mode Disabled
     mechSync(st, o);
     // Power Off / BSOD: Full Mech Mode is disabled
     if ((o.tier | 0) === 1 && fxFlag(st, "techOff")) {

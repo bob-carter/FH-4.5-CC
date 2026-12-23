@@ -33686,74 +33686,6 @@
    "s": "built",
    "where": "entry Border Crossing (its data / registry record)"
   },
-  "Magic|Offensive Rolls|Instead of making an Offensive Roll, the Character can make Two Rolls with a 100 Sided Dice; one for": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|For Violate, once the Character has reached Stage 1 Penetration, they will need to sustain the Porta": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|Violate must be done with its own Roll after reaching Stage 1 Penetration. If they can no longer aff": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|For Grapple Rolls involving Limbs, they will need to sustain the Portals if they wish to continue Bi": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|Grapple must be done with its own Roll after Successfully Binding their Opponent. If they can no lon": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|Characters can be forcibly pulled or pushed through Portals with the following:": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|- Push & Pull": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|- Fling": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|- Shove!": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|- Toss!": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|- Slam!": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|- Drag!": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|- Lift": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|- Sticky Goop: Sticky Rope": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|- T.I.E.D.U.P": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|- Rope": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
-  "Magic|Offensive Rolls|- Leather Bullwhip": {
-   "s": "gap",
-   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
-  },
   "Magic|Reroute|Active | Barrier Roll | Cost: 0 AP | Requires Portal Creation": {
    "s": "built",
    "where": "row check (rows.js): fixed"
@@ -34810,10 +34742,6 @@
    "s": "built",
    "where": "entry False Doll (its data / registry record)"
   },
-  "Magic|False Doll|All Dolls are created Near the Original. Although Dolls are incapable of interacting with anything o": {
-   "s": "gap",
-   "why": "False Doll: Dolls aren't separate Characters (they can't change Position or affect Group Dynamics; AP shared) (claim check v50)"
-  },
   "Magic|False Doll|Any Opponent Targeting them will have to Roll a Dice Size Equivalent to the Number of Dolls plus the": {
    "s": "built",
    "where": "entry False Doll (its data / registry record)"
@@ -34822,17 +34750,9 @@
    "s": "built",
    "where": "entry False Doll (its data / registry record)"
   },
-  "Magic|Ex|- Character A creates 3 Dolls. Opponent A uses an AOE to Target 3. They Roll a 4 Sided Dice. A Roll ": {
-   "s": "gap",
-   "why": "False Doll against an AOE: the d(Dolls + 1) roll and the Dolls removed are by hand (claim check v50)"
-  },
   "Magic|Ex|Once the Original has been found, All False Doll created in their image will disappear. The Caster i": {
    "s": "built",
    "where": "entry False Doll (its data / registry record)"
-  },
-  "Magic|Ex|Can freely Change Position while Threatened or Surrounded. Cannot be used while Hidden nor can Dolls": {
-   "s": "gap",
-   "why": "False Doll: not usable while Hidden, Dolls not becoming Hidden (moving freely while Threatened: built) (claim check v50)"
   },
   "Magic|Fabricated Threat|Active | Attack Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Any": {
    "s": "built",
@@ -36630,174 +36550,6 @@
    "s": "built",
    "where": "entry Soul Rend (its data / registry record)"
   },
-  "Magic|Soul Rend|While Idios Kosmos Characteristics are Completely Disabled, Certain Koinos Kosmos when Disabled will": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Polemokinesis | Bonuses from taking Multiple Penalties are Disabled. Mana Cost for Combat Spells is ": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Dedicated Warrior | Bonuses from trading MM and MR remain. No upgraded Physical Traits.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Vitality Powered | Dice Size Reduced to 10.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Clothing Powered | Dice Size Reduced to 10.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Chosen Discipline | Completely Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Battle Dancer | Completely Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Apothecary | Previously created Concoctions remain, but cannot create more.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Toxicology | Completely Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Shinobi No Jutsu | Specialized Equipment remains, but unable to use them. Penalties Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Talisman User | Talismans remain, but unable to use them. Can Cast Spells normally again.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Item Proficiency | Completely Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Sharpshooter | Completely Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Popularity Contest | SP is dropped to 0 and Soul is Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Style Is Substance | Completely Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Habitual Defense | Completely Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Transformative Mech Suit | Full Mech Mode Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Inked | Completely Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Righteous | Branded Blessing Traits are Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Tainted | Branded Curse Traits are Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Tool Conversion | Completely Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Minion Recruitment | Cannot create more Minions.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Otherworldly Entity | Completely Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Faithful Companion | All Rolls and Stats of Companion are Halved (Rounded Down).": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Hard Worker | Roll Bonus is Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Master of One | Completely Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Early Sacrifice Exchange | Completely Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|S.P.E.L.L Creation | Custom Spells cannot be used or created.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|The Art of War | Custom Physical Traits cannot be used or created.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Rend|Dramatic Call | Completely Disabled.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Fragment|Unique | Active | Weight: Feathery | OD: 1/1": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Fragment|If Soul Rend is Successful, the Caster will gain a Soul Fragment. Soul Fragments can be created from": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Fragment|Alternatively, they can be used for the following Animakinesis Spells:": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Fragment|- Intertwined Stars": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Fragment|- Ego Swap": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Fragment|- Locked Potential": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Fragment|- Living Item": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Fragment|- Ideal Self": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Fragment|Stolen Soul Characteristics can be Recovered with a Number of Methods:": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Fragment|- Destroying the Soul Fragment.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Fragment|- Taking it back and Absorbing it.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
-  "Magic|Soul Fragment|- Taking a Short Successful Rest or Long Rest.": {
-   "s": "gap",
-   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
-  },
   "Magic|Intertwined Stars|Active | Neutral Action | Sustained Spell | Single- Target | Tier: Minor | Requires an Equipped Soul": {
    "s": "gap",
    "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): an Equipped Soul Fragment"
@@ -36822,38 +36574,6 @@
    "s": "built",
    "where": "entry Living Item (its data / registry record)"
   },
-  "Magic|Living Item|The Soul Characteristic within a Tsukumogami can be extracted as a Soul Fragment or swapped with a D": {
-   "s": "gap",
-   "why": "Living Item: extracting a Tsukumogami's Soul Characteristic as a Soul Fragment, or swapping it (claim check v52)"
-  },
-  "Magic|Animate Object|Bring Any Tsukumogami Item in your possession to life! Multiple Tsukumogami Items can be given life ": {
-   "s": "gap",
-   "why": "Animate Object: Multiple Tsukumogami Items at once with a Dense Single-Target Spell isn't built (one Item per cast) (the partial table)"
-  },
-  "Magic|General Actions|All Items are capable of making Evasion, Escape, and Struggle Rolls. They are Immune to anything tha": {
-   "s": "gap",
-   "why": "Animate Object: the Animated Item's immunity to anything needing a Resistance, Struggle or Sensitivity Roll (its noRes flag has no reader) and being Grappled and Equipped by an Opponent aren't built (claim check v32)"
-  },
-  "Magic|General Actions|When Equipped by an Opponent, they can make One Escape Roll per Turn to free themselves. The Item wi": {
-   "s": "gap",
-   "why": "Animate Object: an Animated Item Equipped by an Opponent (its Escape with EPD, jerking them around with Struggle, removing it with an Escape against its ID) isn't built (claim check v32)"
-  },
-  "Magic|General Actions|Alternatively, they can interfere with Any Opponent foolish enough to Equip them and waste their Act": {
-   "s": "gap",
-   "why": "Animate Object: an Animated Item Equipped by an Opponent (its Escape with EPD, jerking them around with Struggle, removing it with an Escape against its ID) isn't built (claim check v32)"
-  },
-  "Magic|General Actions|Opponents can Remove an unwanted Animated Object by either Destroying it or making an Escape Roll th": {
-   "s": "gap",
-   "why": "Animate Object: an Animated Item Equipped by an Opponent (its Escape with EPD, jerking them around with Struggle, removing it with an Escape against its ID) isn't built (claim check v32)"
-  },
-  "Magic|General Actions|Enhanced Items can use their Traits. Spell Traits require Mana from a Gemstone Accessory in order to": {
-   "s": "gap",
-   "why": "Animate Object: the Animated Object doesn't get its Enhanced Item's Traits, nor cast Spell Traits from a Gemstone Accessory's Mana (claim check v30 sample)"
-  },
-  "Magic|Item Dice Size|The Dice Size for Rolls is Determined by the Spell Tier and Type of Rolls is Determined by their Ite": {
-   "s": "gap",
-   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
-  },
   "Magic|Number of Actions|Minor | 10": {
    "s": "built",
    "where": "entry Animate Object (its data / registry record)"
@@ -36873,30 +36593,6 @@
   "Magic|Number of Actions|Magnificent | 100": {
    "s": "built",
    "where": "entry Animate Object (its data / registry record)"
-  },
-  "Magic|Item Classification & Rolls|Weapons | Attack | Damage Determined by Item EPD.": {
-   "s": "gap",
-   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
-  },
-  "Magic|Item Classification & Rolls|Shields | Damage Negation | None.": {
-   "s": "gap",
-   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
-  },
-  "Magic|Item Classification & Rolls|Apparel | Grapple | Can Bind a Body Part by Equipping themselves to an Opponent.": {
-   "s": "gap",
-   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
-  },
-  "Magic|Item Classification & Rolls|Utility | Attack | Item Effects can be used.": {
-   "s": "gap",
-   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
-  },
-  "Magic|Item Classification & Rolls|Pacification Equipment | Grapple, Lewd, or Violate | Which Roll is used depends on the individual It": {
-   "s": "gap",
-   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
-  },
-  "Magic|Item Classification & Rolls|Something | Any | Caster can choose Any One Roll.": {
-   "s": "gap",
-   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
   },
   "Magic|Ideal Self|Active | Neutral Action | Sustained Spell | Single-Target / AOE | Tier: Major | Can only be Cast wit": {
    "s": "built",
@@ -42185,14 +41881,6 @@
   "Curses|Empyreal Plane|Absolute | All Rolls Automatically Succeed | 70": {
    "s": "built",
    "where": "fixed 2026-10-29"
-  },
-  "Curses|Empyreal Plane|Omniscience | Access To All Traits | 80": {
-   "s": "gap",
-   "why": "Empyreal Plane: Omniscience (access to all Traits for the turn) is a note only, nothing is applied (note-only scan, 2026-10-29)"
-  },
-  "Curses|Empyreal Plane|Omnilock | Immunity to All Non-Damage Actions | 90": {
-   "s": "gap",
-   "why": "Empyreal Plane: Omnilock (immune to all non-damage actions) is a note only, nothing is applied (note-only scan, 2026-10-29)"
   },
   "Curses|Empyreal Plane|All-Mighty | Infinite Damage | 100": {
    "s": "built",

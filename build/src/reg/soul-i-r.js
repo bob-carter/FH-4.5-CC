@@ -1102,7 +1102,7 @@ REG("Polemokinesis", {
       const A = advOf(o, BYKEY[o.key]);
       const sdF = (g("SD").mul || 1) / (g("SD").div || 1);
       return PK_TIERS.filter(([n]) => pkPens(A, n)).map(([n, base]) => {
-        const p = pkPens(A, n);
+        const p = o.rentK ? 1 : pkPens(A, n); // Soul Rend: "Bonuses from taking Multiple Penalties are Disabled"
         return { tier: n, base, pens: p, dmg: fl((base * (p >= 2 ? 2 : 1) + SS.SD) * sdF), cheap: p >= 3 };
       });
     },

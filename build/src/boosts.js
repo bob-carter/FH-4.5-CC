@@ -15,7 +15,7 @@ function boostSources(st) {
   return Object.keys(TRAIT_BOOSTS).filter(n => (TRAIT_BOOSTS[n].on ? TRAIT_BOOSTS[n].on(st) : charOn(st, n)));
 }
 const bspec = v => (typeof v === "string" ? { t: v } : v);
-const boostLabel = s => TRAIT_BOOSTS[s].label || s;
+const boostLabel = s => (TRAIT_BOOSTS[s] || {}).label || s;
 const boostOn = (o, s) => (o.boost || {})[s] !== false;
 function boostsFor(st, e) {
   const out = [];
@@ -56,6 +56,9 @@ function grantedTraits(st) {
       const k = TB_KEY(n);
       if (k && !out.some(x => x[0] === k)) out.push([k, s]);
     }
+  // an effect's Traits (Omniscience: the ones picked; an absorbed Soul gives a Characteristic instead: fx.grant)
+  for (const fx of st.temps || [])
+    for (const k of fx.traits || []) if (BYKEY[k] && !out.some(x => x[0] === k)) out.push([k, fx.name]);
   return out;
 }
 // trait records for the Traits a characteristic gives and the character hasn't taken (Maternal Symbol: Dribble): cast like a

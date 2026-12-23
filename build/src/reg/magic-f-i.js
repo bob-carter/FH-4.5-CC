@@ -12,8 +12,65 @@ REG("Fabricated Threat", {
     land: () => "An illusion: no damage, but it looked real (they had to use every defence)"
   }
 });
+// ---- False Dolls: "considered separate entities, but AP is shared between them and the Original": a sheet each (cur.dollOf: the Original),
+// which can change Position and counts for Group Dynamics, and can't roll anything
+const dollsOf = st => TABS.filter(t => t.cur && t.cur.dollOf === TAB_ID(st));
+const dollFx = st => fxList(st).find(x => x.flags && x.flags.decoy === "lose" && (x.dolls | 0) > 0);
+function dollGone(d) {
+  const o = tabOf(d.cur.dollOf);
+  if (ST === d) {
+    ST = o || TABS.find(t => t !== d) || ST;
+    C = compute(ST);
+  }
+  removeTab(d);
+}
+function dollMake(st, n) {
+  dollsOf(st).forEach(dollGone);
+  for (let i = 1; i <= n; i++) {
+    const d = newState();
+    d.id = Object.assign({}, st.id, { name: tabName(st) + " (Doll " + i + ")" });
+    if (st.enemy) d.enemy = JSON.parse(JSON.stringify(st.enemy));
+    d.cur.dollOf = TAB_ID(st);
+    d.cur.turn = st.cur.turn;
+    d.cur.inBattle = st.cur.inBattle;
+    d.cur.ap = d.cur.dollAp = st.cur.ap;
+    const t = spawnTab(d, st, sideOf(st));
+    addEffect(t, {
+      name: "False Doll (a copy)",
+      src: tabName(st),
+      flags: { freeMove: 1 },
+      dis: OFFR.concat(["EVA", "ESC", "STR", "RES", "BAR", "SHD", "SEN"]),
+      note: "A false copy: it can only change Position (its AP is the Original's)"
+    });
+  }
+}
+// one roll at a caster with Dolls and / or at the Dolls: k of the (Dolls + 1) are Targeted. true = the Original is found
+function dollRoll(st, own, e, k, many) {
+  const n = e.dolls | 0,
+    all = many && k >= n + 1,
+    r = all ? 0 : rnd(n + 1);
+  if (r <= k) {
+    fxEnd(own, e, "the Original was found");
+    dollsOf(own).forEach(dollGone);
+    log(
+      e.name,
+      (all
+        ? "Every Doll and the Original Targeted at once, no roll"
+        : "d" + (n + 1) + " = " + r + (k > 1 ? " (" + k + " or lower)" : "")) +
+        ": " +
+        tabName(st) +
+        " found the Original (" +
+        tabName(own) +
+        "); every copy disappears"
+    );
+    return "";
+  }
+  return "d" + (n + 1) + " = " + r + (k > 1 ? " (needed " + k + " or lower)" : "");
+}
 REG("False Doll", {
   order: 0, // explicit since v0.7.41.0: the default it always ran at
+  // "Cannot be used while Hidden"
+  spellOk: () => (fxFlag(ST, "invisible") || fxFlag(ST, "stealth") ? "can't be used while Hidden" : ""),
   // 1 / 3 / 5 / 7 / 9 Dolls until the Original is found; moves freely while Threatened / Surrounded
   spell: (t, tier) => {
     const n = tierIx(tier) * 2 + 1;
@@ -25,36 +82,94 @@ REG("False Doll", {
       flags: { freeMove: 1, decoy: "lose" },
       note:
         n +
-        " decoy(s): a single-target roll at them rolls d(Dolls + 1) first and only hits on a 1 (an AOE: 1 + extra targets, by hand); a miss removes a Doll"
+        " decoy(s): a single-target roll at them rolls d(Dolls + 1) first and only hits on a 1 (an AOE: 1 + each more it Targets); a miss removes the Dolls it Targeted"
     });
+    dollMake(t, n);
     return n + " decoys";
   },
-  // single-target rolls at someone with decoys (flags.decoy: "lose" = a miss removes one, "keep" = it doesn't): the decoy roll
+  // rolls at someone with decoys (flags.decoy: "lose" = a miss removes the Dolls, "keep" = it doesn't): the decoy roll
   always: {
     block(st) {
+      delete st.roll._dollGo;
+      delete st.roll._dollMiss;
+      if (st.cur.dollOf) return ["False Doll", "A Doll can't interact with anything: it only changes Position"];
       const k = st.roll.type || "";
       if (!OFFR.includes(k) && !k.startsWith("SPELL") && !k.startsWith("SR:")) return;
-      const T = rollTargets();
-      if (T.length !== 1 || T[0] === st) return;
-      const t = T[0],
-        e = fxList(t).find(x => x.flags && x.flags.decoy && (x.dolls | 0) > 0);
-      if (!e || immuneTo(st, e.name) || cursedSeen(st, t)) return;
-      const n = e.dolls | 0,
-        r = rnd(n + 1);
-      if (r === 1) {
-        fxEnd(t, e, "the Original was found");
-        log(e.name, "d" + (n + 1) + " = 1: " + tabName(st) + " found the Original; every copy disappears");
+      const T = rollTargets(),
+        many = T.length > 1 || ["group", "omni", "near", "whirl"].includes(rollMode());
+      if (!T.length) return;
+      if (many) {
+        const fam = new Set(
+          T.map(t => (t.cur.dollOf ? tabOf(t.cur.dollOf) : t)).filter(o => o && dollFx(o) && !isAlly(o, st))
+        );
+        fam.forEach(own => {
+          const e = dollFx(own);
+          if (immuneTo(st, e.name) || cursedSeen(st, own)) return;
+          const D = T.filter(t => t.cur.dollOf === TAB_ID(own)),
+            tabs = dollsOf(own).length,
+            // Dolls without a sheet (made before they had one) stand Near the Original
+            w = dollRoll(st, own, e, tabs ? D.length + (T.includes(own) ? 1 : 0) : (e.dolls | 0) + 1, true);
+          if (!w) return;
+          e.dolls = Math.max(0, (e.dolls | 0) - D.length);
+          e.note = e.dolls + " decoy(s) left";
+          D.forEach(dollGone);
+          (st.roll._dollMiss = st.roll._dollMiss || []).push(TAB_ID(own));
+          log(e.name, w + ": the Original isn't found, " + D.length + " Doll(s) disappear (" + e.dolls + " left)");
+          if (e.dolls <= 0) fxEnd(own, e, "every Doll is gone");
+        });
+        st.roll._dollGo = 1;
+        return;
+      }
+      const t = T[0].cur.dollOf ? tabOf(T[0].cur.dollOf) : T[0];
+      if (!t || t === st) return;
+      const e = fxList(t).find(x => x.flags && x.flags.decoy && (x.dolls | 0) > 0);
+      if (!e) return;
+      if (immuneTo(st, e.name) || cursedSeen(st, t))
+        return t !== T[0] ? [e.name, tabName(st) + " sees that it is only a Doll"] : undefined;
+      const w = dollRoll(st, t, e, 1, false);
+      if (!w) {
+        st.roll.vs = TAB_ID(t);
         return;
       }
       if (auto("actAP") && st.cur.ap > 0) st.cur.ap--;
-      if (e.flags.decoy !== "lose") return [e.name, "d" + (n + 1) + " = " + r + ": a copy was targeted"];
-      e.dolls = n - 1;
+      if (e.flags.decoy !== "lose") return [e.name, w + ": a copy was targeted"];
+      const D = dollsOf(t),
+        d = D.includes(T[0]) ? T[0] : D[0];
+      e.dolls = (e.dolls | 0) - 1;
       e.note = e.dolls + " decoy(s) left";
+      if (d) dollGone(d);
+      if (st.roll.vs && !tabOf(st.roll.vs)) st.roll.vs = TAB_ID(t);
       if (e.dolls <= 0) fxEnd(t, e, "every Doll is gone");
-      return [
-        e.name,
-        "d" + (n + 1) + " = " + r + ": a decoy was hit and disappears (" + Math.max(0, e.dolls) + " left)"
-      ];
+      return [e.name, w + ": a decoy was hit and disappears (" + Math.max(0, e.dolls) + " left)"];
+    },
+    targets(st, L) {
+      if (!st.roll._dollGo) return L;
+      const M = st.roll._dollMiss || [];
+      return L.filter(t => !t.cur.dollOf && !M.includes(TAB_ID(t)));
+    },
+    afterRoll(st) {
+      delete st.roll._dollGo;
+      delete st.roll._dollMiss;
+    },
+    // "nor can Dolls become Hidden"
+    effectIn(st, d) {
+      return st.cur && st.cur.dollOf && d && d.flags && (d.flags.invisible || d.flags.stealth) ? null : d;
+    },
+    sync(st) {
+      if (!st.cur) return;
+      if (st.cur.dollOf) {
+        const o = tabOf(st.cur.dollOf);
+        if (!o || !dollFx(o)) dollGone(st);
+        return;
+      }
+      const e = dollFx(st),
+        D = e ? dollsOf(st) : [];
+      if (!D.length) return;
+      D.splice(e.dolls).forEach(dollGone);
+      // the AP shared between them: what any of them spent comes off everyone's
+      const used = D.reduce((a, d) => a + Math.max(0, (d.cur.dollAp | 0) - (d.cur.ap | 0)), 0);
+      if (used) st.cur.ap = Math.max(0, (st.cur.ap | 0) - used);
+      D.forEach(d => (d.cur.ap = d.cur.dollAp = st.cur.ap));
     }
   }
 });

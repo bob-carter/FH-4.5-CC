@@ -1,6 +1,6 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.276.0 (2026-12-23): 849 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.277.0 (2026-12-23): 777 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
@@ -8,9 +8,9 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 | Items | 2572 | 0 | 95 |
 | Body | 1760 | 0 | 172 |
 | Soul | 1393 | 0 | 259 |
-| Magic | 1701 | 0 | 149 |
+| Magic | 1771 | 0 | 79 |
 | Physical | 802 | 0 | 17 |
-| Curses | 664 | 0 | 20 |
+| Curses | 666 | 0 | 18 |
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
 
@@ -100,19 +100,15 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Explosive Crash: Item Proficiency (unaffected by their own Explosives; a Skill Issue's Explosive goes off after 1 Turn) is only text (the partial table) (lines 2715)
 - 1 · Minion Recruitment: Items in a Minion's possession staying in its Inventory and inaccessible isn't built (claim check v34) (lines 3546)
 
-## Magic (149 claims)
+## Magic (79 claims)
 
-- 42 · Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table) (lines 3767, 3771, 3773, 3775 …)
 - 18 · Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 598, 600, 602, 604 …)
 - 15 · Doppelganger: no behaviour (lines 2598, 2600, 2601, 2602 …)
-- 12 · Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31) (lines 1683, 1689, 1690, 1691 …)
 - 9 · Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30) (lines 1192, 1194, 1196, 1197 …)
-- 7 · Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32) (lines 3902, 3922, 3924, 3926 …)
 - 6 · Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33) (lines 1063, 1064, 1065, 1066 …)
 - 5 · Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34) (lines 1614, 1615, 1616, 1617 …)
 - 5 · Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33) (lines 4032, 4034, 4036, 4038 …)
 - 3 · Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35) (lines 3694, 3708, 3718)
-- 3 · Animate Object: an Animated Item Equipped by an Opponent (its Escape with EPD, jerking them around with Struggle, removing it with an Escape against its ID) isn't built (claim check v32) (lines 3892, 3894, 3896)
 - 3 · False Shapeshifter: the General, Upper and Lower Main Characteristics other than Form and Breast aren't offered (only their Secondaries) (claim check v33) (lines 4454, 4455, 4456)
 - 3 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk (lines 4593, 4618, 4636)
 - 1 · Wordless Connection ignoring Shan: No Evil (Hearing) (claim check v50) (lines 967)
@@ -122,16 +118,10 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Weightless / Target Must Have Feather Weight (lines 2203)
 - 1 · hand sample 2026-10-29: Ethereal on someone under Weightless adds to it instead of overriding it (Evasion +100 over Feather Weight, not +75) (lines 2213)
 - 1 · Reverse Shadow Puppetry: main effect missing (lines 2417)
-- 1 · False Doll: Dolls aren't separate Characters (they can't change Position or affect Group Dynamics; AP shared) (claim check v50) (lines 2492)
-- 1 · False Doll against an AOE: the d(Dolls + 1) roll and the Dolls removed are by hand (claim check v50) (lines 2500)
-- 1 · False Doll: not usable while Hidden, Dolls not becoming Hidden (moving freely while Threatened: built) (claim check v50) (lines 2504)
 - 1 · Projection: Ronove: Dictate reaching Far and Distant Characters isn't built (the Seal of Ars Goetia's Ronove isn't built) (v0.7.208.0) (lines 3157)
 - 1 · Stillness: preventing Sabnock: Strange Illness isn't built (claim check v35) (lines 3603)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Any Vitakinesis (lines 3690)
 - 1 · Anima Imbued into Shields and Mana Barriers (and their rolls replaced with Resistance Rolls) (claim check v49) (lines 3730)
-- 1 · Animate Object: Multiple Tsukumogami Items at once with a Dense Single-Target Spell isn't built (one Item per cast) (the partial table) (lines 3886)
-- 1 · Animate Object: the Animated Item's immunity to anything needing a Resistance, Struggle or Sensitivity Roll (its noRes flag has no reader) and being Grappled and Equipped by an Opponent aren't built (claim check v32) (lines 3890)
-- 1 · Animate Object: the Animated Object doesn't get its Enhanced Item's Traits, nor cast Spell Traits from a Gemstone Accessory's Mana (claim check v30 sample) (lines 3898)
 - 1 · Disenchant: undoing Berith: All That Glitters (Seal: Berith's gold transmutation isn't built) (claim check v52) (lines 4200)
 
 ## Physical (17 claims)
@@ -147,7 +137,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Mouthful: Ronove: Dictate has no record (the Seal isn't built) (claim check v32) (lines 1856)
 - 1 · Handyman: limited to Apparel, Ordinary, Pacification Equipment and Something (the Repair ability takes any damaged item) (claim check v52) (lines 1889)
 
-## Curses (20 claims)
+## Curses (18 claims)
 
 - 5 · Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29) (lines 1122, 1124, 1126, 1128 …)
 - 3 · Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29) (lines 1114, 1116, 1118)
@@ -156,8 +146,6 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · S.P.E.L.L Creation's created Spells aren't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0) (lines 655)
 - 1 · The Art of War's Custom Physical Traits aren't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0) (lines 657)
 - 1 · Dramatic Call's Call List isn't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0) (lines 659)
-- 1 · Empyreal Plane: Omniscience (access to all Traits for the turn) is a note only, nothing is applied (note-only scan, 2026-10-29) (lines 924)
-- 1 · Empyreal Plane: Omnilock (immune to all non-damage actions) is a note only, nothing is applied (note-only scan, 2026-10-29) (lines 926)
 - 1 · hand sample 2026-10-29: Animalistic Animal Babble at 300–599 PP: the +2 AP for voice actions isn't applied (lines 1142)
 - 1 · Animalistic: the +1 / +2 AP on voice actions at 100 / 300 PP isn't applied, and Triggered isn't affected at all (random sample of built claims, 2026-10-29) (lines 1167)
 - 1 · short-line sample 2026-10-29: Inferiority: the sheet lowers the dice one tier; the rulebook's table sets the die by PP (0–49 d75, 50–99 d50, 100–299 d25, 300–599 d10) (lines 1281)

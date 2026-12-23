@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.276.0",
+  "version": "0.7.277.0",
   "changelog": [
+    {
+      "v": "0.7.277.0",
+      "date": "2026-12-23",
+      "notes": [
+        "Four Simultaneous Escapes (a Super Giant's grasp, a held Super Mini, Coil): one Escape Action with four rolls.",
+        "Soul Rend: each Koinos Kosmos Characteristic keeps what the rule's table says; Soul Fragments can be Absorbed (1 AP) or destroyed, and the Soul is Recovered by destroying the Fragment, taking it back or Resting.",
+        "Animate Object: Rolls by Item Classification, several Items at once when Dense, the Item's own Traits, immunities, being Grappled and Equipped, jerking the Opponent around, and removing it with an Escape.",
+        "False Doll: each Doll has its own sheet and Position and shares the Original's AP; AOE Rolls at the Dolls; not usable while Hidden.",
+        "Border Crossing: pushes, pulls and throws through the Portals, and pulling someone through after a Roll made with them.",
+        "Empyreal Plane: Omniscience lets them use any Trait, Omnilock stops every Non-Damage Action."
+      ]
+    },
     {
       "v": "0.7.276.0",
       "date": "2026-12-23",

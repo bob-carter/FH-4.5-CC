@@ -554,7 +554,12 @@ const regSig = st =>
   (st.temps || [])
     .filter(t => t.flags && t.flags.trash)
     .map(t => "|tb" + t.flags.tech)
-    .join(""); // an effect's granted Characteristics (Magnificent Miniaturize / Embiggen)
+    .join("") +
+  (st.temps || [])
+    .filter(t => t.traits && t.traits.length)
+    .map(t => "|ft" + t.traits.join("+"))
+    .join("") +
+  (st.chars || []).map(o => (o.rentK ? "|rk" + o.key : "")).join(""); // an effect's granted Characteristics (Magnificent Miniaturize / Embiggen)
 function regOwned(st) {
   if (!REG_N || !st || !st.chars) return [];
   const inner = REG_OFF_IN, // while the Disabled test itself runs: unfiltered, not cached
@@ -818,6 +823,7 @@ const regJoin = (r, L) => {
 // character has (Characteristics and Traits, the same entries hasName sees), else undefined
 function regRule(st, k) {
   if (!REG_LIVE || !st || !st.chars) return undefined;
+  if (k === "dwUpgrades" && rentKept(st, "Dedicated Warrior")) return undefined; // Soul Rend: "No upgraded Physical Traits"
   const T = regOffTest(st);
   return regRuleRaw(st, k, T && T.on ? T.why : null);
 }
@@ -1018,6 +1024,7 @@ function magicImmune(st, spell, attack) {
   // Magic Null improved by Refined Gold: they can allow Spells to affect them (the Magic Null record's o.mnLet)
   const mnLet =
     typeof refinedHas === "function" && refinedHas(st, "Magic Null") && !!(recOf(st, "Magic Null") || {}).mnLet;
+  if (st !== ST && fxFlag(st, "omnilock") && !isAlly(st, ST)) return "Omnilock";
   const nm = regRule(st, "magicNull") && !mnLet,
     fx = fxFlag(st, "immuneMagic");
   if (!nm && !fx) return "";

@@ -1761,6 +1761,34 @@ function simEscHit(st, part) {
   st.cur._simTxt = s.label + ": " + need + " Escapes in one turn, " + held.join(", ") + " freed";
   return true;
 }
+// "Four Simultaneous Successful Escape Rolls" (simEsc.one): One Action with Four Rolls (user ruling 2026-12-23). The Escape just rolled is the
+// first; the others are rolled here, each against the Bound Roll Strength. Every limb held that way has then made its Escape this turn
+function simEscFour(st, part, total, bs) {
+  const s = st.cur.simEsc,
+    b = (st.boundBy || {})[part];
+  if (!s || !s.one || !b || b.by !== s.by) return "";
+  const held = Object.keys(st.bound).filter(p => st.bound[p] && (st.boundBy || {})[p] && st.boundBy[p].by === s.by),
+    L = [total];
+  while (L.length < s.need) L.push(rollTotal(st, "ESC").total);
+  const n = L.filter(v => v >= bs).length;
+  held.forEach(p => ((st.cur.escTry = st.cur.escTry || {})[p] = st.cur.turn));
+  const txt =
+    " · " +
+    s.label +
+    ": " +
+    L.join(", ") +
+    " vs Bound Roll Strength " +
+    bs +
+    ", " +
+    n +
+    " of " +
+    s.need +
+    " Successful";
+  if (n < s.need) return txt + ": still bound";
+  held.forEach(p => freeLimb(st, p));
+  delete st.cur.simEsc;
+  return txt + ": " + held.join(", ") + " freed";
+}
 // an Escape Roll can be made for each Bound limb once per turn (Base Mechanics; cur.escTry: part → the turn it was tried)
 function escLimbUsed(st, part) {
   return ((st.cur || {}).escTry || {})[part] === st.cur.turn;

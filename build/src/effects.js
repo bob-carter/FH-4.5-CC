@@ -723,6 +723,7 @@ function fxDuration(t, i) {
 }
 function fxButtons(t, i) {
   // Restarting after a Pulse Grenade (reg/soul-s.js techRestart)
+  if (t.flags && t.flags.omni) return omniUI(ST, i); // Omniscience (reg/bctrait.js)
   if (t.flags && t.flags.hackStr) return hackButtons(ST, t, i); // Gremlin (reg/physical.js)
   if (t.flags && t.flags.restart)
     return `<button class="sm alt" data-a="fxRestart" data-i="${i}" title="Restart: 1 AP, then 1 Turn of Cooldown">Restart</button><button class="sm danger" data-a="rmTemp" data-i="${i}">✕</button>`;

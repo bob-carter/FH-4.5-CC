@@ -476,6 +476,10 @@ REG("Habitual Defense", {
   }
 });
 REG("Hard Worker", {
+  // Soul Rend: "Roll Bonus is Disabled" (the TP it costs stays)
+  boostScale(st) {
+    if (rentKept(st, "Hard Worker")) return (k, v) => (/\*$/.test(k) ? 1 : v);
+  },
   rules: { halfTraits: 1, doubleEP: 1 }
 });
 // Refined Gold (Improved): "The limitations of their Unpowered State are Removed" (Spells, Traits Disabled, Full Mech Mode)

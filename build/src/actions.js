@@ -1683,8 +1683,10 @@ function doCombatRoll() {
     const tb = (ST.boundBy || {})[R.part],
       TH = tb && tabOf(tb.by);
     // Tight Hold: one more successful Escape (Dedicated Warrior ~Restrain~: Three in all)
-    const thN = TH && regRule(TH, "tightHold") ? (regRule(TH, "dwUpgrades") ? 2 : 1) : 0;
-    if (total >= bs && tb && tb.need > 1 && (tb.hits | 0) + 1 < tb.need) {
+    const thN = TH && regRule(TH, "tightHold") ? (regRule(TH, "dwUpgrades") ? 2 : 1) : 0,
+      four = simEscFour(ST, R.part, total, bs);
+    if (four) dmgTxt += four;
+    else if (total >= bs && tb && tb.need > 1 && (tb.hits | 0) + 1 < tb.need) {
       tb.hits = (tb.hits | 0) + 1;
       dmgTxt += " · " + tb.name + ": " + (tb.need - tb.hits) + " more Successful Escape Roll needed";
     } else if (total >= bs && thN && ((ST.cur.tight || {})[R.part] | 0) < thN) {

@@ -1716,6 +1716,51 @@
    "lifetime": "turn",
    "note": "the hack Challenges made this turn {turn, RES, STR}",
    "cleared": []
+  },
+  "dollOf": {
+   "lifetime": "saved",
+   "note": "a False Doll's sheet: the Original",
+   "cleared": []
+  },
+  "dollAp": {
+   "lifetime": "saved",
+   "note": "the AP a False Doll last shared with the Original",
+   "cleared": []
+  },
+  "animBy": {
+   "lifetime": "saved",
+   "note": "an Animated Object's sheet: whose Item it is",
+   "cleared": []
+  },
+  "animSus": {
+   "lifetime": "saved",
+   "note": "an Animated Object: its Sustained Spell was seen running",
+   "cleared": []
+  },
+  "animHeld": {
+   "lifetime": "saved",
+   "note": "an Animated Object: who Grappled and Equipped it",
+   "cleared": []
+  },
+  "animEsc": {
+   "lifetime": "turn",
+   "note": "the turn an Animated Object made its Escape Roll",
+   "cleared": []
+  },
+  "animMm": {
+   "lifetime": "saved",
+   "note": "an Animated Object: its Gemstone's Mana when last read",
+   "cleared": []
+  },
+  "jerked": {
+   "lifetime": "saved",
+   "note": "an Animated Object jerked them around: their next Action Fails",
+   "cleared": []
+  },
+  "bcThru": {
+   "lifetime": "turn",
+   "note": "Border Crossing: the turn pushes and throws are aimed at the Portals",
+   "cleared": []
   }
  }
 }

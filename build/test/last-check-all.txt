@@ -1,8 +1,12 @@
-Full check: current v0.7.276.0 against HEAD (a746c22)
+Full check: current v0.7.277.0 against HEAD (68cf2c2)
 Goldens: 2444 / 2444 match
 Interactions: 26 / 26 match
-Tables: 1 differences (499 entries)
-  ABIL Gremlin: differs
-Rules: 3101 / 3101 pass
+Tables: 5 differences (499 entries)
+  ABIL : key order differs
+  ABIL Border Crossing: differs
+  ABIL Animate Object: added
+  ABIL Soul Rend: added
+  ADV Polemokinesis: differs
+Rules: 3123 / 3123 pass
 Files: 71 / 71 pass
-FAILED in 104 s
+FAILED in 108 s

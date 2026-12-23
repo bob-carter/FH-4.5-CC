@@ -1063,7 +1063,155 @@ REG("Soul Absorption", {
     return "Soul Absorption: +" + dealt + " Max HP";
   }
 });
+// ---- a Soul Characteristic torn out (o.rent: by whom). Most are Completely Disabled (off). "Certain Koinos Kosmos when Disabled will still
+// retain some aspect of it" (the Soul Rend table): those stay on with o.rentK, and what they lose is switched off where it is read
+const REND_KEEP = {
+  "Polemokinesis": "Bonuses from Multiple Penalties Disabled, Combat Spells cost Quadruple Mana",
+  "Dedicated Warrior": "what was bought with MM and MR remains, no upgraded Physical Traits",
+  "Vitality Powered": "Dice Size Reduced to 10",
+  "Clothing Powered": "Dice Size Reduced to 10",
+  "Transformative Mech Suit": "Full Mech Mode Disabled",
+  "Hard Worker": "Roll Bonus Disabled"
+};
+const REND_OFF = {
+  "Apothecary": "Concoctions made before remain, no new ones",
+  "Shinobi No Jutsu": "the Specialized Equipment remains but can't be used, Penalties Disabled",
+  "Talisman User": "the Talismans remain but can't be used, Spells can be Cast normally again",
+  "Popularity Contest": "SP dropped to 0",
+  "Righteous": "Branded Blessing Traits Disabled",
+  "Tainted": "Branded Curse Traits Disabled",
+  "Minion Recruitment": "no more Minions can be created",
+  "Faithful Companion": "All Rolls and Stats of the Companion Halved",
+  "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation": "Custom Spells can't be used or created",
+  "The Art of War": "Custom Physical Traits can't be used or created"
+};
+const rentKept = (st, n) =>
+  (st.chars || []).some(o => o.rentK && o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n);
+const rentOf = (st, key) => (st.chars || []).find(o => o.rent && o.key === key);
+function rendTake(t, o, by) {
+  const n = BYKEY[o.key].n;
+  o.rent = by;
+  if (REND_KEEP[n]) o.rentK = 1;
+  else o.on = false;
+  if (n === "Popularity Contest") t.cur.sp = 0;
+  if (n === "Transformative Mech Suit") o.tier = 0;
+  if (n === "Righteous" || n === "Tainted")
+    (t.bc || []).forEach(x => {
+      if (!x.branded || x.dis || BYKEY[x.key].b !== (n === "Tainted" ? "Curse" : "Blessing")) return;
+      x.dis = true;
+      x.rentOff = o.id;
+    });
+  return REND_KEEP[n] || REND_OFF[n] || "Completely Disabled";
+}
+function rendBack(t, o) {
+  delete o.rent;
+  delete o.rentK;
+  o.on = true;
+  (t.bc || []).forEach(x => {
+    if (x.rentOff !== o.id) return;
+    x.dis = false;
+    delete x.rentOff;
+  });
+  TABS.forEach(x => (x.temps = (x.temps || []).filter(e => !(e.flags && e.flags.rentOf === TAB_ID(t) + "|" + o.key))));
+  return BYKEY[o.key].n + " Recovered";
+}
+// the original host of a Soul Fragment, with the Characteristic it was torn from
+const fragHost = f => {
+  const t = f && f.soulOf && f.soulChar && tabOf(f.soulOf),
+    o = t && rentOf(t, f.soulChar);
+  return o ? [t, o] : null;
+};
+const isFrag = o => !!o && !!o.soulOf && !o.dropped && /Soul Fragment/.test(itemName(o));
 REG("Soul Rend", {
+  order: 30,
+  always: {
+    // "Destroying the Soul Fragment" gives the Characteristic back
+    sync(st) {
+      (st.items || []).forEach(f => {
+        if (!f.soulOf || !f.soulChar || !/Soul Fragment/.test(itemName(f))) return;
+        if (f.od == null) f.od = f.odMax = 1; // OD: 1/1
+        if (f.od > 0 && !f.broken) return;
+        const h = fragHost(f);
+        if (!h) return;
+        const x = rendBack(h[0], h[1]);
+        (h[0].log = h[0].log || []).unshift({
+          title: "Soul Fragment destroyed",
+          body: x,
+          turn: h[0].cur.turn,
+          t: Date.now()
+        });
+      });
+    },
+    // "Taking a Short Successful Rest or Long Rest"
+    rest(st) {
+      const L = (st.chars || []).filter(o => o.rent);
+      if (L.length) return "Soul Rend: " + L.map(o => rendBack(st, o)).join(", ");
+    },
+    // Quadruple Mana for Polemokinesis's Combat Spells
+    manaCost(st, v, c, spell) {
+      return spell && /^SPELL:/.test(st.roll.type || "") && rentKept(st, "Polemokinesis") ? v * 4 : v;
+    }
+  },
+  // the Soul Fragments someone carries: Absorb (1 AP), or destroy
+  ability: {
+    name: "Soul Fragment",
+    cost: {},
+    open: () => (ST.items || []).some(isFrag),
+    shown: () => (ST.items || []).some(isFrag),
+    ui: () =>
+      sel(
+        "",
+        ST.items.filter(isFrag).map(f => [f.id, itemName(f)]),
+        "",
+        'class="abil-in" data-in="i" style="width:auto"'
+      ) +
+      sel(
+        "",
+        [
+          ["take", "Absorb (1 AP)"],
+          ["break", "Destroy"]
+        ],
+        "take",
+        'class="abil-in" data-in="k" style="width:auto" title="Do"'
+      ),
+    use: i => {
+      const L = ST.items.filter(isFrag),
+        f = L.find(x => x.id === i.i) || L[0];
+      if (!f) return false;
+      const h = fragHost(f),
+        n = f.soulChar && BYKEY[f.soulChar] ? BYKEY[f.soulChar].n : "";
+      if (i.k === "break") {
+        ST.items = ST.items.filter(x => x !== f);
+        return itemName(f) + " destroyed" + (h ? ": " + tabName(h[0]) + "'s " + rendBack(h[0], h[1]) : "");
+      }
+      if (!f.soulStolen && !h) {
+        note("Only a Soul Fragment formed from a Stolen Soul Characteristic can be Absorbed.");
+        return false;
+      }
+      if (!h && f.soulOf !== TAB_ID(ST)) {
+        note("Its Soul Characteristic was already Recovered.");
+        return false;
+      }
+      if (ST.cur.inBattle && auto("abilityCost")) {
+        if ((ST.cur.ap | 0) < 1) {
+          note("Absorbing a Soul Fragment costs 1 AP.");
+          return false;
+        }
+        ST.cur.ap--;
+      }
+      ST.items = ST.items.filter(x => x !== f);
+      if (h && h[0] === ST) return "Taken back and Absorbed: " + rendBack(ST, h[1]);
+      addEffect(ST, {
+        name: "Absorbed Soul: " + n,
+        src: tabName(h[0]),
+        unique: 1,
+        grant: [n],
+        flags: { rentOf: f.soulOf + "|" + f.soulChar },
+        note: n + ", until its original host Recovers it"
+      });
+      return n + " Absorbed from " + tabName(h[0]);
+    }
+  },
   special: {
     spell: 1,
     def: ["RES"],
@@ -1071,13 +1219,16 @@ REG("Soul Rend", {
     // landed (ST = the target): the caster picks one of their Soul Characteristics (a prompt on the caster's sheet)
     land: p => {
       const A = tabOf(p.fromId);
-      const L = ST.chars.filter(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].b === "Soul");
-      if (!A || !L.length) return "Soul Rend: no Soul Characteristic to take";
+      const L = ST.chars.filter(o => o.on !== false && !o.rent && BYKEY[o.key] && BYKEY[o.key].b === "Soul");
+      if (!A) return "Soul Rend: no Soul Characteristic to take";
       (A.prompts = A.prompts || []).push({
         id: uid(),
         title: "Soul Rend",
         text: "Your Soul Rend landed on " + tabName(ST) + ". Which Soul Characteristic do you take?",
-        btns: L.map(o => ({ label: BYKEY[o.key].n, fn: "soulRend", arg: { t: TAB_ID(ST), id: o.id } }))
+        // "Soul Fragments can be created from Characters without needing to Remove a Soul Characteristic"
+        btns: L.map(o => ({ label: BYKEY[o.key].n, fn: "soulRend", arg: { t: TAB_ID(ST), id: o.id } })).concat([
+          { label: "Only a Soul Fragment", fn: "soulRend", arg: { t: TAB_ID(ST), id: "" } }
+        ])
       });
       return "Soul Rend: " + tabName(A) + " chooses a Soul Characteristic to take";
     }
@@ -1086,19 +1237,53 @@ REG("Soul Rend", {
   prompts: {
     soulRend(a) {
       const t = tabOf(a.t),
-        o = t && t.chars.find(x => x.id === a.id);
-      if (!o) return;
-      o.on = false;
-      o.rent = TAB_ID(ST);
-      const n = BYKEY[o.key].n;
+        o = t && a.id && t.chars.find(x => x.id === a.id);
+      if (t && !a.id) {
+        giveItem(ST, "Something of Note", "Soul Fragment (" + tabName(t) + ")", { soulOf: a.t, od: 1, odMax: 1 });
+        log("Soul Rend", "Soul Fragment of " + tabName(t) + " gained (nothing Removed)");
+        return;
+      }
+      if (!o || o.rent) return;
+      const n = BYKEY[o.key].n,
+        left = rendTake(t, o, TAB_ID(ST));
+      // "All Rolls and Stats of Companion are Halved": the Companion has its own Character Sheet, so the caster says which one it is
+      if (n === "Faithful Companion")
+        (ST.prompts = ST.prompts || []).push({
+          id: uid(),
+          title: "Faithful Companion",
+          text: "Which sheet is " + tabName(t) + "'s Companion? All its Rolls and Stats are Halved.",
+          btns: TABS.filter(x => x !== t && x !== ST && isAlly(x, t))
+            .map(x => ({ label: tabName(x), fn: "rendComp", arg: TAB_ID(x) + "~" + TAB_ID(t) + "|" + o.key }))
+            .concat([{ label: "None here", fn: "none" }])
+        });
       // Refined Gold with Holy: "Soul Fragments created from them will retain the Improved Version of their Soul Characteristics"
       const imp = refinedOn(t) && boosted(t, "Refined Gold");
       giveItem(ST, "Something of Note", "Soul Fragment (" + tabName(t) + ": " + n + (imp ? ", Improved" : "") + ")", {
         soulOf: a.t,
         soulChar: o.key,
+        soulStolen: 1,
+        od: 1,
+        odMax: 1,
         ...(imp ? { soulImp: 1 } : {})
       });
-      log("Soul Rend", n + " torn from " + tabName(t) + " · Soul Fragment gained" + (imp ? " (Improved Version)" : ""));
+      log(
+        "Soul Rend",
+        n + " torn from " + tabName(t) + " (" + left + ") · Soul Fragment gained" + (imp ? " (Improved Version)" : "")
+      );
+    },
+    rendComp(a) {
+      const [id, of] = String(a).split("~"),
+        x = tabOf(id);
+      if (!x) return;
+      addEffect(x, {
+        name: "Companion's Soul torn",
+        src: "Soul Rend",
+        unique: 1,
+        flags: { rentOf: of },
+        mods: { "OFF/": 2, "REACT/": 2, "HP/": 2, "MM/": 2, "MR/": 2, "BPD/": 2, "SP/": 2, "AP/": 2 },
+        note: "All Rolls and Stats Halved until Faithful Companion is Recovered"
+      });
+      log("Faithful Companion", tabName(x) + ": All Rolls and Stats Halved");
     }
   }
 });

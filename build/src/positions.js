@@ -213,6 +213,12 @@ function splitOff(st) {
   return n;
 }
 function placeIn(st, gid) {
+  const bcx = REG_N ? bcRedirect(st, gid) : null; // forced through an open Portal (reg/magic-a-e.js)
+  if (bcx) {
+    placeIn0(st, bcx[1]);
+    encNormalize();
+    return bcThrown(st, bcx);
+  }
   const from = (groupOf(st) || {}).id;
   placeIn0(st, gid);
   const to = (groupOf(st) || {}).id;
