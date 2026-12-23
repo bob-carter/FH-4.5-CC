@@ -47556,5 +47556,23 @@
    "b": "Base",
    "q": "Actions that Target Multiple Body Parts or Characters which Require a Roll can be either done with a Single Roll or up to a Max of Six Rolls."
   }
+ ],
+ "v281.absorb": [
+  {
+   "b": "Magic",
+   "q": "If Soul Rend is Successful, the Caster will gain a Soul Fragment. Soul Fragments can be created from Characters without needing to Remove a Soul Characteristic. Those formed from a Stolen Soul Characteristic can be Absorbed for 1 AP, granting the Character the Soul Characteristic."
+  }
+ ],
+ "v281.back": [
+  {
+   "b": "Magic",
+   "q": "- Ideal Self Stolen Soul Characteristics can be Recovered with a Number of Methods: - Destroying the Soul Fragment. - Taking it back and Absorbing it. - Taking a Short Successful Rest or Long Rest.  ~~~~"
+  }
+ ],
+ "v281.twice": [
+  {
+   "b": "Magic",
+   "q": "If Soul Rend is Successful, the Caster will gain a Soul Fragment. Soul Fragments can be created from Characters without needing to Remove a Soul Characteristic. Those formed from a Stolen Soul Characteristic can be Absorbed for 1 AP, granting the Character the Soul Characteristic."
+  }
  ]
 }

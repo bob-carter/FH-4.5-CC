@@ -1,8 +1,9 @@
-Full check: current v0.7.280.0 against HEAD (02339cb)
+Full check: current v0.7.281.0 against HEAD (9686dfa)
 Goldens: 2444 / 2444 match
 Interactions: 26 / 26 match
-Tables: 1 differences (505 entries)
-  SR Draconic Spirit: differs
-Rules: 3181 / 3181 pass
+Tables: 2 differences (505 entries)
+  ABIL Apothecary: differs
+  ABIL Soul Rend: differs
+Rules: 3184 / 3184 pass
 Files: 71 / 71 pass
-FAILED in 113 s
+FAILED in 114 s

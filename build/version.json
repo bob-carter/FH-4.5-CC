@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.280.0",
+  "version": "0.7.281.0",
   "changelog": [
+    {
+      "v": "0.7.281.0",
+      "date": "2026-12-23",
+      "notes": [
+        "Endowed Apothecary: one of the Five Upgrades per Level, chosen by the wearer, instead of all five.",
+        "Soul Rend: whoever Absorbs a Stolen Soul Characteristic keeps it, even after its original host Recovers theirs."
+      ]
+    },
     {
       "v": "0.7.280.0",
       "date": "2026-12-23",

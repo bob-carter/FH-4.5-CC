@@ -1107,11 +1107,15 @@ function rendBack(t, o) {
   delete o.rent;
   delete o.rentK;
   o.on = true;
+  if (t.chars.some(x => x !== o && x.absorbed && x.key === o.key))
+    // one Absorbed meanwhile: their own takes its place
+    t.chars = t.chars.filter(x => x === o || !x.absorbed || x.key !== o.key);
   (t.bc || []).forEach(x => {
     if (x.rentOff !== o.id) return;
     x.dis = false;
     delete x.rentOff;
   });
+  // a Companion's halving ends (whoever Absorbed the Characteristic keeps it)
   TABS.forEach(x => (x.temps = (x.temps || []).filter(e => !(e.flags && e.flags.rentOf === TAB_ID(t) + "|" + o.key))));
   return BYKEY[o.key].n + " Recovered";
 }
@@ -1156,6 +1160,7 @@ REG("Soul Rend", {
   ability: {
     name: "Soul Fragment",
     cost: {},
+    noCast: 1, // Absorbing or destroying one casts nothing: no Anima needed ("Taking it back and Absorbing it")
     open: () => (ST.items || []).some(isFrag),
     shown: () => (ST.items || []).some(isFrag),
     ui: () =>
@@ -1192,6 +1197,10 @@ REG("Soul Rend", {
         note("Its Soul Characteristic was already Recovered.");
         return false;
       }
+      if (h && h[0] !== ST && ST.chars.some(o => o.key === f.soulChar && !o.rent)) {
+        note("They already have " + n + ".");
+        return false;
+      }
       if (ST.cur.inBattle && auto("abilityCost")) {
         if ((ST.cur.ap | 0) < 1) {
           note("Absorbing a Soul Fragment costs 1 AP.");
@@ -1201,14 +1210,12 @@ REG("Soul Rend", {
       }
       ST.items = ST.items.filter(x => x !== f);
       if (h && h[0] === ST) return "Taken back and Absorbed: " + rendBack(ST, h[1]);
-      addEffect(ST, {
-        name: "Absorbed Soul: " + n,
-        src: tabName(h[0]),
-        unique: 1,
-        grant: [n],
-        flags: { rentOf: f.soulOf + "|" + f.soulChar },
-        note: n + ", until its original host Recovers it"
-      });
+      // a Characteristic of their own from here on, with the picks it was torn out with: kept through battles and Rests, even once its
+      // original host Recovers theirs (user ruling 2026-12-23)
+      const own = Object.assign(JSON.parse(JSON.stringify(h[1])), { id: uid(), on: true, absorbed: tabName(h[0]) });
+      delete own.rent;
+      delete own.rentK;
+      ST.chars.push(own);
       return n + " Absorbed from " + tabName(h[0]);
     }
   },

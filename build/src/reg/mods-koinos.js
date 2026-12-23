@@ -193,11 +193,16 @@ REG("Koinos Kosmos", {
     },
     sync(st) {
       lockChoice(st);
-      // Apothecary, Endow: "Will scale with Level or Category" (every number +1 per Level above the first; Enemies by Category)
+      // Apothecary, Endow: "Will scale with Level or Category" (Enemies by Category; anyone else picks one of the
+      // Five Upgrades per Level above the first, as a trained Apothecary does: user ruling 2026-12-23)
       {
         const A = endowOn(st, "Apothecary") && soulRec(st, "Apothecary"),
-          n = Math.max(0, ((st.lvl || {}).level | 0) - 1);
-        if (A && st.id.type !== "Enemy") ["vialUp", "effUp", "mixUp", "turnUp", "restUp"].forEach(k => (A[k] = n));
+          K = APO_UPS.map(u => u[0]);
+        if (A) {
+          K.forEach(k => (A[k] = Math.max(0, A[k] | 0)));
+          for (let over = apoUpsUsed(A) - apoUpsMax(st); over > 0; over--)
+            A[K.reduce((a, k) => (A[k] >= A[a] ? k : a))]--;
+        }
         const M = lentOn(st, "Transformative Mech Suit");
         if (M && M.bat == null) M.bat = mechCap(M, st);
       }

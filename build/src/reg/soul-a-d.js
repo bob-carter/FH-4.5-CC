@@ -26,6 +26,16 @@ function apoArgList() {
   return `<datalist id="apoArgs">${[...new Set(L)].map(n => `<option value="${esc(n)}">`).join("")}</datalist>`;
 }
 const apoEntry = n => E.find(e => e.n === n && e.b !== "Item");
+// "Every Level will grant them the option to choose one of Five Permanent Upgrades"
+const APO_UPS = [
+  ["vialUp", "Vials"],
+  ["effUp", "Effects"],
+  ["mixUp", "Combined"],
+  ["turnUp", "Lingering"],
+  ["restUp", "Lasting"]
+];
+const apoUpsUsed = o => APO_UPS.reduce((a, [k]) => a + (o[k] | 0), 0);
+const apoUpsMax = st => (rankOf(st).id.type === "Enemy" ? 0 : Math.max(0, ((rankOf(st).lvl || {}).level | 0) - 1));
 const apoPickN = (st, o) => apoN(st, 2, st.id.type === "Enemy" ? 0 : o.effUp);
 const apoPicks = o =>
   Object.keys(o || {})
@@ -350,6 +360,23 @@ REG("Apothecary", {
       // the level-up upgrades (one per Level): Vials, Effects per Concoction, Lingering turns, Lasting Rests
       if (ix >= 0 && ST.id.type !== "Enemy")
         h += `<span class="tiny muted">Upgrades</span> Vials ${num(`chars.${ix}.vialUp`, o.vialUp | 0, "s", "min=0")} Effects ${num(`chars.${ix}.effUp`, o.effUp | 0, "s", "min=0")} Combined ${num(`chars.${ix}.mixUp`, o.mixUp | 0, "s", "min=0")} Lingering ${num(`chars.${ix}.turnUp`, o.turnUp | 0, "s", "min=0")} Lasting ${num(`chars.${ix}.restUp`, o.restUp | 0, "s", "min=0")}`;
+      // lent by an Item (Endow): the same choice, up to one per Level above the first
+      if (ix < 0 && at && apoUpsMax(ST)) {
+        const left = apoUpsMax(ST) - apoUpsUsed(o);
+        h +=
+          `<span class="tiny muted">Upgrades (one per Level, ${left} left)</span> ` +
+          APO_UPS.map(
+            ([k, l]) =>
+              l +
+              " " +
+              sel(
+                `${at}.${k}`,
+                Array.from({ length: (o[k] | 0) + left + 1 }, (_, i) => [String(i), "+" + i]),
+                String(o[k] | 0),
+                'style="width:auto"'
+              )
+          ).join(" ");
+      }
       return h;
     },
     use: i => {

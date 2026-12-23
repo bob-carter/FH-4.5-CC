@@ -619,7 +619,8 @@ function useAbilityNow(n, inputs) {
   if (!row) return;
   const [e, A] = row;
   if (abilUsed(e, A)) return;
-  const why = (A && A.ok ? A.ok() : "") || metaBlock(ST, e) || (ST.cur.inBattle ? neutralOff(ST) : "");
+  const why =
+    (A && A.ok ? A.ok() : "") || (A && A.noCast ? "" : metaBlock(ST, e)) || (ST.cur.inBattle ? neutralOff(ST) : "");
   if (why) {
     note(why);
     return;
