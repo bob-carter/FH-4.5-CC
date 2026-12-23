@@ -46,7 +46,9 @@ in a zip.
    `style.css`, the data and the version. The page is written, plus a copy in `old versions/`.
 6. **Report.** `test/report.js` writes `unimplemented-entries.html`. `test/impl-notes.js` makes the sheet's ⚠ notes from the open
    entries, the partial table (`test/report-notes.json`), the hand-worded `test/manual-notes.json` and the claims ledger's gaps;
-   the build lists hand-worded notes that have gone out of date. Then `test/gap-docs.js` writes the two gap documents from the
+   the build lists hand-worded notes that have gone out of date. The partial table lists every entry and general rule with a
+   piece missing (name, works, missing, effort S / M / L, what it waits on); `claims.js` stops the build when a gap claim belongs to
+   nothing on it (`gapSections`: which row a rule section belongs to; `leftover`: old gap lines of things built since). Then `test/gap-docs.js` writes the two gap documents from the
    ledger: `CLAIMS-GAPS.md` (by rulebook line) and `gap-priorities.html` (by shared system and effort, `test/tools/gap-priorities/`;
    its systems and efforts are hand-kept in `classify.js`). Don't edit them by hand.
 

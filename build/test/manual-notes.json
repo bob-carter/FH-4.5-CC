@@ -25,92 +25,16 @@
   "w": "",
   "m": "The disguise and the Oblivious / Suspicious / Certain awareness rules."
  },
- "Obedience Collar": {
-  "s": "partial",
-  "w": "placement, Roll Strength, Special Key pairing, and its orders (a d100 on the suggestion table, d200 with Spiral Pupils).",
-  "m": "the ordered Opponent being Near isn't checked."
- },
- "Leave Luck To The Heavens": {
-  "s": "partial",
-  "w": "who is affected (d8) and the other d100 results.",
-  "m": "results 55 and 56 (losing or gaining a Trait until the battle ends) and 95–99 (the GM's choice)."
- },
  "Power Armor Upgrade": null,
  "Vore-ior": null,
- "Unbirth Reincarnation": {
-  "s": "partial",
-  "w": "the stages with their Pleasure, Attack Disabled and the Defeat at Stage 6.",
-  "m": "the Child and Pregnancy after Stage 6, the Living Doll, and who it can't be used on (Super Giant, a Monumental or Magnificent Embiggen); its Super Giant requirement isn't checked."
- },
- "Minion Recruitment": {
-  "s": "partial",
-  "w": "Minions built from a category (AP, HP and MM), the boost, and what a Minion can't be given.",
-  "m": "buying their stats from the creator's SP, HP and Mana (TP, AP, BPD, dice size), the limit on how many, and their Items staying out of reach."
- },
  "Sanctified": {
   "s": "partial",
   "w": "Noble Sacrifice, Sealed Miasma, Truly Blessed, Divine Knowledge, Indelible (the Take action), Twin Soul, Shared Ego, the Main Stats (HP recovered, Mana gained, PP, Clothing damage, AP, Vigilant Defense reroll, Weight, Corruption), the Status Effects it prevents, the roll modifiers.",
   "m": "Image Preservation: refuse a change to the Body Part it is Equipped to yourself.",
   "keep": 1
  },
- "Gremlin": {
-  "s": "partial",
-  "w": "Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard.",
-  "m": "what Loop, Crossed Wires, Trash Bin, Malfunction, GIGO and Toggle Trouble do; Restarting (1 AP), and challenging the Instructions."
- },
- "Fetish Fuel": {
-  "s": "partial",
-  "w": "one Fetish at a time, until the battle ends.",
-  "m": "the Non-Erotic Sensitivity Roll when the chosen Trait is used on them (it fires by itself when they use it); a chosen Characteristic or Item."
- },
- "Fragrant Mixture": {
-  "s": "partial",
-  "w": "+5 Lewd and −10 Evasion against Nosey Snout for 10 turns, and Disabling Nosey Snout.",
-  "m": "doubling the turns of a Demon Summoned the turn after."
- },
- "Magic Null": {
-  "s": "partial",
-  "w": "Spells of every kind against them are stopped; their Combat Spells and Magic Traits are disabled; their rolls ignore Mana Barriers.",
-  "m": "Supernatural Items, Chastity Barriers, Items from Armory Creation or White Armoury, and Phantom Armor: they have no effect on them."
- },
- "Magical Girl Transformation": {
-  "s": "partial",
-  "w": "Pure / Fallen bonuses and Corruption, Civilian d10, no Level Up bonuses, −100 Mana per turn.",
-  "m": "the Relic; becoming Fallen at Damned (pick the tier); a Fallen one's rolls against Pure Magical Girls doubled, and the damage from them doubled."
- },
- "Handicapped": {
-  "s": "partial",
-  "w": "no Offensive Rolls or Spells without both Arms; a Missing Leg doubles moving AP while Grounded and halves Leg rolls, both Legs disable them; no Items with both Arms missing.",
-  "m": "the Prosthetic's damage (set its OD on the row) and its Modifications; don't take Battle Dancer, Right To Bear Legs or a Movement Trait with both Legs missing."
- },
- "Mother Of A Thousand Young": {
-  "s": "partial",
-  "w": "the flips during Pregnancy, the babies roll, after-birth Tiredness × babies.",
-  "m": "it is Incompatible with the Tool Form Seedbed (not blocked)."
- },
- "Multi-Tentacled": {
-  "s": "partial",
-  "w": "AP per tentacle, +4 Offensive per tentacle for whoever targets a Tentacle, −1 AP per Tentacle at 0 HP, Tentacle damage also hits the Main Body.",
-  "m": "HP Restored to a Tentacle also Restores the Main Body; no Early Sacrifice Exchange, Battle Dancer or Technique Traits with the Tentacles."
- },
- "Silver Heart": {
-  "s": "partial",
-  "w": "grants Sacratus, keeps Blessings; the True Damage and d6 penalty for Sacratus, Sanitization Spells and Blessing Traits.",
-  "m": "taking Yin Yang Mastery, which it gives for free (Sacratus is given by itself); spreading the True Damage over other Body Parts (it all goes to the Main Body)."
- },
  "Augmented Reality Visor": null,
  "Transformative Mech Suit": null,
- "Reload": {
-  "s": "partial",
-  "w": "each limitation doubles the Ammo Extra Damage; Slow Loader, Limited Ammo Capacity, Overheated, Limited Attacks, Restricted Range and One of a Kind apply.",
-  "m": "No Traits: the Ammo’s own Traits and imbued Elementals still count."
- },
- "Empathy Sponge": {
-  "s": "partial",
-  "w": "the Protectee's PP, Mana loss, Sexual Damage, Penalty Effects and Ahegao / Mindbreak / Surrender go to the Empath.",
-  "m": "An Orgasm's prompts (follow-up rolls, dropping items, PP −800) stay on the Protectee's sheet: apply them to the Empath yourself.",
-  "keep": 1
- },
  "Special Ammo": null,
  "Push & Pull": null,
  "Unseen Hand": null,
@@ -148,242 +72,12 @@
  "Vibrancy": null,
  "Prehensile Tail": null,
  "Animalistic": null,
- "Super Giant": {
-  "s": "partial",
-  "w": "Embiggen immunity, moving for 2 AP less, being seen from Far, and carrying.",
-  "m": "only Enlarged Items; Physical Attacks on several parts or a group; Grapples binding every part (four Escape Rolls), with no Full Nelson, Lift or Squeezing Hug; Violate and Struggle doubled or halved, the Stage 2 limit; Combat Spells hitting every part; a Moderate Miniaturize disabling it."
- },
- "Super Mini": {
-  "s": "partial",
-  "w": "Miniaturize immunity, no Grapples, moving for double AP, and the penalty to target them from Far or Distant.",
-  "m": "only Shrunken Items; only Legs or a Snake Body can be targeted; Violate and Struggle halved or doubled; every part for 1 AP; Restraint immunity, and Grapples binding every part (four Escape Rolls); Combat Spells hitting every part; a Moderate Embiggen disabling it."
- },
- "Harm": {
-  "s": "partial",
-  "w": "its damage, who it can't damage, and healing the Undead.",
-  "m": "Disabling Magic Devour, Regeneration, Slow Heal, Life Devour and Life Drain for 2 turns; ignoring the defences it lists (Mana Barrier, Block, Wall …)."
- },
- "Innocence": {
-  "s": "partial",
-  "w": "the −10 Corruption.",
-  "m": "the Attack Roll that Disables Demonic, Tainted, Fallen, Curses, Malignus and the Traits it lists until the battle ends."
- },
- "Baleful Transformation": {
-  "s": "partial",
-  "w": "the new set of Body Characteristics, the Resistance Rolls and the Special Effects.",
-  "m": "no Resistance Rolls against it until a Long Rest once they are Defeated while Transformed."
- },
- "Border Crossing": {
-  "s": "partial",
-  "w": "opening, stepping or forcing someone through, Offensive Rolls through them, and holding on through them.",
-  "m": "pushing, pulling, throwing or Binding Characters through the Portals with the Traits and Items it lists."
- },
- "Avatar": {
-  "s": "partial",
-  "w": "the immunities, and not being Defeated by Main Body HP.",
-  "m": "the Soul Item (where it is, a hit on it Defeating them, a Grapple taking it) and the Controller."
- },
- "Photoacoustic Microphone": {
-  "s": "partial",
-  "w": "Sticks & Stones and High-Pitched Shriek reaching Far and Distant.",
-  "m": "using Command, Task, Triggered or another ability that isn't a roll at Far or Distant."
- },
- "Megaphone": {
-  "s": "partial",
-  "w": "Sticks & Stones, High-Pitched Shriek and Debilitating Roar reaching everyone.",
-  "m": "Command, Task and Triggered reaching everyone."
- },
- "Yoni Worship": {
-  "s": "partial",
-  "w": "the Curse Rolls, the Strengths and Curse Removal.",
-  "m": "whether the targeted Body Part is Exposed; one Resistance Roll against several Curses at once; what Opponents know of the Curses; turning a corrupted Blessing back."
- },
  "Voodoo Onahole": {
   "s": "open",
   "w": "",
   "m": "all of it: Linking someone (1 AP), their Sensitivity Rolls, and Semen reaching them."
  },
- "Mimic Onahole": {
-  "s": "partial",
-  "w": "",
-  "m": "adding your Pussy, Ass or Mouth Violate modifiers."
- },
- "Tail Butt Plug": {
-  "s": "partial",
-  "w": "",
-  "m": "the Tail Sensitivity Roll when a Lewd Roll lands on its tail."
- },
- "Mana Cocoon": {
-  "s": "partial",
-  "w": "damage draining Mana instead, and no Physical Status Effects.",
-  "m": "Imbuing it with a Pure or Corrupted Elemental: the damage or Corruption on a Top Twenty Percent roll."
- },
- "Fertilization Mark": {
-  "s": "partial",
-  "w": "the effect as a reminder.",
-  "m": "the guaranteed Impregnation, then removing the effect; removing Contraceptive Magic; Empty Cradle being Immune."
- },
- "Contraceptive Magic": {
-  "s": "partial",
-  "w": "the effect as a reminder.",
-  "m": "stopping the Impregnation, then removing the effect; removing Fertilization Mark."
- },
- "Poppet": {
-  "s": "partial",
-  "w": "the Bond and its material, damage, healing, Lewd and Violate on it reaching the Subject.",
-  "m": "Fluid Transfer; Spells, Blessings, Curses and Modifications passing to the Subject; the Rest with it in the Subject's inventory, and Nympha: Pure."
- },
- "N.U.L.L (Non-Euclidean Universal Limb Link)": {
-  "s": "partial",
-  "w": "",
-  "m": "a part coming out of a NULL that someone else wears; a Paired NULL not being worn, or switched on while both are."
- },
- "Prodigious Spellslinger": {
-  "s": "partial",
-  "w": "",
-  "m": "making a Combo Spell permanent for 1 TP."
- },
- "Carnal Mode Transformation": {
-  "s": "partial",
-  "w": "d100 Lewd and Violate, damage taken as PP, −100 PP a turn.",
-  "m": "removing the penalties to Lewd and Violate Rolls; Penetration not interrupted by Attacks."
- },
- "Holy": {
-  "s": "partial",
-  "w": "",
-  "m": "a Blessing granted with Forbearance at Strength 100 (it is given at 50); Refined Gold's Soul Fragments."
- },
- "Elemental Absorption": {
-  "s": "partial",
-  "w": "",
-  "m": "absorbing an Elemental that a Bestial coat (Eye of the Storm …) already negates; an Enhanced Armory item's own Absorption."
- },
- "Virtual Illness": {
-  "s": "partial",
-  "w": "",
-  "m": "halving the Sensitivity Rolls an infected R.A.P.E causes; its Anti-Virus attacks on the Virus."
- },
- "Empyreal Plane": {
-  "s": "partial",
-  "w": "the EP costs, the turns and the other effects.",
-  "m": "what Omniscience (every Trait) and Omnilock (immune to everything but damage) allow."
- },
- "Foam Finger": {
-  "s": "partial",
-  "w": "",
-  "m": "1 AP back each turn: one Sustained Spell costs nothing (the sheet charges 1 AP)."
- },
- "O.R.A.L. (Oxygen Recycler Artificial Lung)": {
-  "s": "partial",
-  "w": "",
-  "m": "immunity to Focalor's Drowning Effect."
- },
- "Through The Veil": {
-  "s": "partial",
-  "w": "",
-  "m": "touching an Apparition while it is Active."
- },
- "Vacuum Sealed": {
-  "s": "partial",
-  "w": "halving what is in their Mouth.",
-  "m": "their own Oral Violate Rolls not advancing Penetration while it is Active."
- },
- "Moovement": {
-  "s": "partial",
-  "w": "",
-  "m": "the 200 MJ the Opponent must have consumed (100 with Maternal Symbol)."
- },
  "Maternal Symbol": null,
- "Mindless Fulfillment: Hip Breaker": {
-  "s": "partial",
-  "w": "",
-  "m": "adding Weapon Of Ass Destruction's extra damage to the formula."
- },
- "Mindless Fulfillment: Piledrive": {
-  "s": "partial",
-  "w": "",
-  "m": "adding Weapon Of Ass Destruction's extra damage to the formula."
- },
- "Gut Smasher": {
-  "s": "partial",
-  "w": "the doubled Pleasure.",
-  "m": "making them Ejaculate when they fail the challenge."
- },
- "Divide & Conquer": {
-  "s": "partial",
-  "w": "",
-  "m": "giving no EP for Defeating a Duplicate."
- },
- "True Doll": {
-  "s": "partial",
-  "w": "",
-  "m": "giving no EP for Defeating a Doll."
- },
- "Undead": {
-  "s": "partial",
-  "w": "",
-  "m": "Slow Heal on them should damage one chosen body part and give PP equal to the Slow Heal Roll (the sheet takes a share of Max Total HP and as much PP)."
- },
- "Chastity Barrier": {
-  "s": "partial",
-  "w": "",
-  "m": "taking back its −10 Corruption and doubling the Corruption when the Pussy or Cock Virginity is lost."
- },
- "Spellbound": {
-  "s": "partial",
-  "w": "",
-  "m": "choosing who is targeted when several in a Group have it."
- },
- "Spell Magnet": {
-  "s": "partial",
-  "w": "",
-  "m": "SUCC overriding it."
- },
- "Mana Loan": {
-  "s": "partial",
-  "w": "",
-  "m": "after 40 turns, putting all HP and Mana gained towards the debt."
- },
- "Red Strings": {
-  "s": "partial",
-  "w": "",
-  "m": "checking that all their Limbs have Bleed before the cast."
- },
- "Proper Cleaning": {
-  "s": "partial",
-  "w": "the full repair on a Long Rest.",
-  "m": "raising ID above its Max (up to double) with the matching Handyman's Friend Item."
- },
- "Solomon": {
-  "s": "partial",
-  "w": "the bonus to Grapples.",
-  "m": "adding the Blessing Strength to Pacification Equipment on a Demonic Character or a summoned Demon."
- },
- "Soteriology": {
-  "s": "partial",
-  "w": "+1 EP for helping Spells cast on an Ally.",
-  "m": "+1 EP for the other ways of saving an Ally: forcing an Opponent to let go, interrupting Penetration, restoring HP, Mana or SP, removing a Status Effect or a Defeat Condition."
- },
- "Handholding": {
-  "s": "partial",
-  "w": "",
-  "m": "not using the held hand, and adding the partner's Roll Modifiers."
- },
- "Deep Focus": {
-  "s": "partial",
-  "w": "",
-  "m": "no Resistance Roll against Impregnation after the Forced Activation."
- },
- "Statistics": {
-  "s": "partial",
-  "w": "kisses, Orgasms, creampies and sex by hole.",
-  "m": "noting Virginities and Pregnancies."
- },
- "Pitiable": {
-  "s": "partial",
-  "w": "the d2 when they are alone.",
-  "m": "making no Attack or Evasion Rolls that turn, and Opponents ignoring them."
- },
  "Seal: Furfur (Tempest)": {
   "s": "partial",
   "w": "halved Evasion for Far and Distant characters.",
@@ -403,36 +97,6 @@
   "m": "Defeating anyone who has an Orgasm (a Roll of 56 or higher) or Ejaculates.",
   "keep": 1
  },
- "Breedgasm": {
-  "s": "partial",
-  "w": "the Pseudo-Pregnancy, the birth and delaying it, and the Curse Egg exploding.",
-  "m": "Crushing the Curse Egg, which makes them docile and compliant for a short time.",
-  "keep": 1
- },
- "Blue Balled": {
-  "s": "partial",
-  "w": "their Violate Rolls doubled until they Ejaculate.",
-  "m": "keeping them from Ejaculating anywhere but inside the Character's Pussy.",
-  "keep": 1
- },
- "Item Flux": {
-  "s": "partial",
-  "w": "the Weight change by Spell Tier, and its end when the Caster is Defeated.",
-  "m": "the Weight going back when the Item is Destroyed.",
-  "keep": 1
- },
- "Magic Devour": {
-  "s": "partial",
-  "w": "the Mana and HP recovered (HP goes to the Main Body).",
-  "m": "sharing the HP between Body Parts, or taking HP before the Mana is full.",
-  "keep": 1
- },
- "Amplify": {
-  "s": "partial",
-  "w": "Sticks & Stones and Sonic Boom doubled.",
-  "m": "doubling Incantation and Earthquake.",
-  "keep": 1
- },
  "Cryptoid Symbiont": {
   "s": "open",
   "w": "",
@@ -447,5 +111,10 @@
   "s": "open",
   "w": "",
   "m": "It keeps a piece of Clothing from being Taken."
+ },
+ "Obedience Collar": {
+  "s": "partial",
+  "w": "placement, Roll Strength, Special Key pairing, and its orders (a d100 on the suggestion table, d200 with Spiral Pupils).",
+  "m": "the ordered Opponent being Near isn't checked."
  }
 }

@@ -12369,7 +12369,8 @@
   },
   "Items|Authority: Make Love Not War|All Characters will be unable to use Any Offensive Roll except Lewd and Violate. Any Character who h": {
    "s": "built",
-   "where": "Seal record: Seal: Beleth (Make Love Not War)"
+   "where": "Seal record: Seal: Beleth (Make Love Not War)",
+   "part": "an Orgasm (56 or higher) or Ejaculation doesn't Defeat anyone"
   },
   "Items|Most Common Appearance|An Archer dressed in the greenery of nature.": {
    "s": "flavour",
@@ -32920,7 +32921,8 @@
   },
   "Magic|Passive|How much Mana or HP they Recover is Determined by whether the Spell is a Combat Spell or Magic Trait": {
    "s": "built",
-   "where": "entry Magic Devour (its data / registry record)"
+   "where": "entry Magic Devour (its data / registry record)",
+   "part": "the split between MM and HP, and between Body Parts, can't be chosen (Mana first, the rest to the Main Body)"
   },
   "Magic|Passive|Can be used to Defend against Attacks during Penetration.": {
    "s": "built",
@@ -35016,7 +35018,8 @@
   },
   "Magic|Item Flux|Temporarily Increase or Decrease the Weight of Any One Item. The Amount of Weight Increased or Decre": {
    "s": "built",
-   "where": "entry Item Flux (its data / registry record)"
+   "where": "entry Item Flux (its data / registry record)",
+   "part": "the Weight doesn't go back when the Item is Destroyed"
   },
   "Magic|Item Flux|Weight cannot go below Zero.": {
    "s": "built",
@@ -36251,16 +36254,16 @@
    "where": "entry Amplify (its data / registry record)"
   },
   "Magic|Passive|- Incantation": {
-   "s": "text",
-   "why": "Amplify: Incantation and Earthquake deal no Damage, so there is nothing to Double"
+   "s": "gap",
+   "why": "Amplify: the Damage of a Spell cast with Incantation, and Earthquake's Damage to Subsurfaced Characters, aren't Doubled"
   },
   "Magic|Passive|- Sonic Boom": {
    "s": "built",
    "where": "entry Amplify (its data / registry record)"
   },
   "Magic|Passive|- Earthquake": {
-   "s": "text",
-   "why": "Amplify: Incantation and Earthquake deal no Damage, so there is nothing to Double"
+   "s": "gap",
+   "why": "Amplify: the Damage of a Spell cast with Incantation, and Earthquake's Damage to Subsurfaced Characters, aren't Doubled"
   },
   "Magic|Passive|Can you hear me now? Good. Characters can magically send their Voice across great distances with cry": {
    "s": "built",
@@ -43392,7 +43395,8 @@
   },
   "Curses|Breedgasm|Description A crystallization of dominance over their Body. They will become 'Pseudo-Pregnant', givi": {
    "s": "gap",
-   "why": "Partly built (the Breedgasm row): the birth exposing and unequipping what covers the Pussy or Ass and taking their whole turn, no Impregnation until the birth, and the Curse Egg crushed by someone else (docile and obedient for 5 turns) aren't"
+   "why": "Partly built (the Breedgasm row): the birth exposing and unequipping what covers the Pussy or Ass and taking their whole turn, no Impregnation until the birth, and the Curse Egg crushed by someone else (docile and obedient for 5 turns) aren't",
+   "part": "crushing the Curse Egg doesn't make them docile and compliant"
   },
   "Curses|Chained|Description If anyone kisses them, regardless of consent, they will have intrusive sexual fantasies ": {
    "s": "built",
@@ -44376,7 +44380,8 @@
   },
   "Curses|Blue Balled|The Character can use the Miasma of their Curse to prevent a Near Opponent from Ejaculating anywhere": {
    "s": "built",
-   "where": "entry Blue Balled (its data / registry record)"
+   "where": "entry Blue Balled (its data / registry record)",
+   "part": "Ejaculating anywhere but inside the Pussy isn't prevented"
   },
   "Curses||- Blessing List": {
    "s": "skip",
@@ -45441,6 +45446,11 @@
   "Physical|Shields|Effect: Protects Trap from Damage. Adds the OD of the Shield used and allows it to Negate Damage to ": {
    "s": "built",
    "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
+  },
+  "Magic|Empathy Sponge|All PP Earned, Sexual Damage, and Penalties from Sensitivity Rolls meant for the Protectee will inst": {
+   "part": "an Orgasm's prompts (follow-up rolls, dropped Items, PP -800) stay on the Protectee's sheet",
+   "s": "built",
+   "where": "entry Empathy Sponge (its registry record)"
   }
  }
 }

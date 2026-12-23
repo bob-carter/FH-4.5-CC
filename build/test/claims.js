@@ -8,6 +8,7 @@
 //   flavour  not a rule (setting, examples of play, art credits …)
 //   skip     out of scope (contents lists, change log, the manual sheet template, outdated guides)
 //   gap      not in the sheet (why)
+// part: "what is missing" on a status = the claim is built and maybe checked, but a piece of it isn't: it counts as a gap
 // review: "entry" marks a status set for a whole entry (its record or report status), not yet read claim by claim
 // A claim key is "<book>|<section>|<its first 100 characters>" (#2, #3 … for repeats in the same section).
 // build.js calls check(): it stops when claims with no status, or "built" claims with no check, rise above the baseline (claims-baseline.json),
@@ -45,7 +46,7 @@ function quoted(claims){ const S=JSON.parse(fs.readFileSync(path.join(T,"rule-so
 function statusOf(c,D){ const own=D.claims[c.key]; if(own) return own; return D.areas[c.book+"|"+c.sec]||D.areas[c.book+"|"+c.ch]||null; }
 function check(){ const D=load(); D.areas=D.areas||{}; D.claims=D.claims||{}; const all=BOOKS_IN.flatMap(extract), Q=quoted(all), keys=new Set(all.map(c=>c.key));
   const secs=new Set(all.flatMap(c=>[c.book+"|"+c.sec,c.book+"|"+c.ch])); const count={checked:0}, open=[], bad=[];
-  for(const c of all){ c.checks=Q[c.key]?[...Q[c.key]]:[]; const s=statusOf(c,D); c.s=c.checks.length&&(!s||!["skip","flavour"].includes(s.s))?"checked":s?s.s:null; c.st=s;
+  for(const c of all){ c.checks=Q[c.key]?[...Q[c.key]]:[]; const s=statusOf(c,D); c.s=s&&s.part?"gap":c.checks.length&&(!s||!["skip","flavour"].includes(s.s))?"checked":s?s.s:null; c.st=s&&s.part?Object.assign({},s,{why:c.sec+": "+s.part}):s;
     if(!c.s) open.push(c); else count[c.s]=(count[c.s]||0)+1; }
   for(const [k,v] of Object.entries(D.claims)){ if(k.startsWith("//")) continue; if(!keys.has(k)) bad.push("no longer in the rulebook: "+k); if(v.s==="checked") bad.push("\"checked\" is computed from rule-sources.json: "+k); else if(!STATUS.has(v.s)) bad.push("unknown status "+v.s+": "+k); }
   for(const k of Object.keys(D.areas)){ if(!k.startsWith("//")&&!secs.has(k)) bad.push("no such section or chapter: "+k); }
@@ -53,8 +54,11 @@ function check(){ const D=load(); D.areas=D.areas||{}; D.claims=D.claims||{}; co
   // one claim in the lines it owns (last-owners.json) must be a gap. "Sin Embodiment (Envy)" owns the lines of Sin Embodiment
   try{ const own=JSON.parse(fs.readFileSync(path.join(T,"last-owners.json"),"utf8")), part=JSON.parse(fs.readFileSync(path.join(T,"report-notes.json"),"utf8")).partial||[];
     const bookOf=Object.fromEntries(BOOKS_IN.map(b=>[RS.BOOKS[b],b]));
-    for(const [n] of part){ const names=n.replace(/ \([^)]*\)$/,"").split(" / "), O=own.filter(o=>names.includes(o.n)&&bookOf[o.f]);
+    for(const [n] of part){ const names=n.replace(/ \([^)]*\)$/,"").split(" / "), O=own.filter(o=>(names.includes(o.n)||o.n===n)&&bookOf[o.f]);
       if(O.length&&!all.some(c=>c.s==="gap"&&O.some(o=>bookOf[o.f]===c.book&&c.line>=o.a&&c.line<=o.b))) bad.push("partial entry with no gap claim (mark its missing piece, or take it off the partial table): "+n); } }catch(e){}
+  // and the other way round: whoever owns a gap claim must be on the partial table, an open or narrative entry of the report, or listed
+  // in report-notes.json "leftover" (built since; its old gap lines have no check of their own: [how many, the checks that cover the piece])
+  bad.push(...unlisted(all));
   // the baseline, per book: claims with no status, and "built" claims (implemented, no check): neither may go up. A book added
   // to BOOKS_IN starts its own baseline at its first check
   let B={}; try{ B=JSON.parse(fs.readFileSync(BASE,"utf8")); }catch(e){} if(B.open!=null&&!B.books) B={books:{Base:{open:B.open,built:B.built}}};   // the one-book format
@@ -65,6 +69,13 @@ function check(){ const D=load(); D.areas=D.areas||{}; D.claims=D.claims||{}; co
   if(changed){ B.updated=new Date().toISOString().slice(0,10); fs.writeFileSync(BASE,JSON.stringify(B,null,1)+"\n"); }
   const entryReviewed=all.filter(c=>c.st&&c.st.review==="entry"&&c.s!=="checked").length;   // statuses set by entry (review: "entry"), not read one by one yet
   return {all,count,open,bad,base,rose,built,builtBase:bbase,builtRose,books:BOOKS_IN,entryReviewed}; }
+function unlisted(all){ const N=JSON.parse(fs.readFileSync(path.join(T,"report-notes.json"),"utf8")), has=new Set([...N.partial.map(p=>p[0]),...require("./report.js").build().D.rows.map(x=>x.n),
+    ...Object.entries(JSON.parse(fs.readFileSync(path.join(T,"manual-notes.json"),"utf8"))).filter(([,v])=>v&&["open","narrative"].includes(v.s)).map(x=>x[0])]), S=N.gapSections||{}, L=N.leftover||{}, out=[];
+  for(const e of require("./tools/gap-priorities/gapdump.js")({all})){ const n=e.n.replace(/^\(section\) /,""), seal="Seal: "+n+" (";
+    if(has.has(n)||has.has(S[n])||[...has].some(h=>h.startsWith(seal))||Object.keys(e.why).every(w=>/^Terrain \(optional GM rules/.test(w))) continue;
+    if(L[n]&&e.gap<=L[n][0]) continue;
+    out.push("gap claims but no row on the partial table"+(L[n]?" (more than the "+L[n][0]+" leftover ones)":"")+": "+n+" ("+e.gap+")"); }
+  return out; }
 // how a status is printed: "built" is implemented with no rules check, so it reads as untested (refactor plan A4)
 const LABEL=s=>s==="built"?"built (untested)":s;
 // CLAIMS-GAPS.md: every gap, grouped by book and reason, the most claims first (written by every build: test/gap-docs.js)

@@ -1,16 +1,16 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.268.0 (2026-12-23): 1086 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.269.0 (2026-12-23): 1094 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 1111 | 0 | 138 |
-| Items | 2521 | 0 | 145 |
+| Items | 2520 | 0 | 146 |
 | Body | 1679 | 0 | 252 |
 | Soul | 1380 | 0 | 272 |
-| Magic | 1625 | 0 | 219 |
+| Magic | 1622 | 0 | 224 |
 | Physical | 789 | 0 | 30 |
-| Curses | 654 | 0 | 30 |
+| Curses | 652 | 0 | 32 |
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
 
@@ -27,7 +27,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Lactation: the Thermos has no record: it doesn't gather Milk (claim check v45) (lines 1625)
 - 1 · Harm (Holy Version) inflicting Physical Status Effects (claim check v49) (lines 2261)
 
-## Items (145 claims)
+## Items (146 claims)
 
 - 28 · Seal Shan: no behaviour (lines 5754, 5758, 5762, 5764 …)
 - 17 · Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied (lines 3740, 3742, 3743, 3744 …)
@@ -61,6 +61,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Fragrant Mixture: only the +5 Lewd toggle exists: the −10 Evasion against Nosey Snout, disabling Nosey Snout and doubling a Summoned Demon's turns aren't applied (Items read claim by claim, 2026-10-29) (lines 4313)
 - 1 · Foam Finger: one Sustained Spell maintained for 0 AP isn't applied (the Cheer Gear upkeep always takes 1 AP) (Items read claim by claim, 2026-10-29) (lines 4361)
 - 1 · Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; the Teleportation / Toss! / Jump! / Vacuum Jump! turn limits aren't built (lines 4543)
+- 1 · Authority: Make Love Not War: an Orgasm (56 or higher) or Ejaculation doesn't Defeat anyone (lines 5280)
 - 1 · Balam: only the immunity is applied: reflecting the Authority back at the Demon and its Summoner isn't (Items read claim by claim, 2026-10-29) (lines 5888)
 - 1 · Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0) (lines 6354)
 - 1 · O.R.A.L.: Focalor's Drowning Effect isn't a separate effect on the sheet, so its immunity can't apply (lines 6442)
@@ -146,7 +147,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Explosive Crash: Item Proficiency (unaffected by their own Explosives; a Skill Issue's Explosive goes off after 1 Turn) is only text (the partial table) (lines 2715)
 - 1 · Minion Recruitment: Items in a Minion's possession staying in its Inventory and inaccessible isn't built (claim check v34) (lines 3546)
 
-## Magic (219 claims)
+## Magic (224 claims)
 
 - 42 · Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table) (lines 3767, 3771, 3773, 3775 …)
 - 18 · Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 598, 600, 602, 604 …)
@@ -168,6 +169,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 3 · Animate Object: an Animated Item Equipped by an Opponent (its Escape with EPD, jerking them around with Struggle, removing it with an Escape against its ID) isn't built (claim check v32) (lines 3892, 3894, 3896)
 - 3 · False Shapeshifter: the General, Upper and Lower Main Characteristics other than Form and Breast aren't offered (only their Secondaries) (claim check v33) (lines 4454, 4455, 4456)
 - 3 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk (lines 4593, 4618, 4636)
+- 2 · Amplify: the Damage of a Spell cast with Incantation, and Earthquake's Damage to Subsurfaced Characters, aren't Doubled (lines 3143, 3145)
 - 1 · Dense or Breath with a Corrupted Elemental reaching every Exposed body part isn't applied (lines 48)
 - 1 · Corrupted Elementals given automatically with the Pure one and the right Corruption Stage aren't (taken by hand) (lines 50)
 - 1 · a Combination Trait getting past an immunity or absorption to only some of its Elementals isn't applied (lines 293)
@@ -175,7 +177,9 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Elemental Absorption: an Enhanced Armory item's Elemental Traits don't reach the passive hooks (claim check v44) (lines 392)
 - 1 · new in the Doc of 2026-11-21: this piece isn't built (rule text) (lines 490)
 - 1 · Mana Loan: after 40 turns, HP and Mana gained going to the debt is only noted (by hand) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 716)
+- 1 · Passive: the split between MM and HP, and between Body Parts, can't be chosen (Mana first, the rest to the Main Body) (lines 735)
 - 1 · Wordless Connection ignoring Shan: No Evil (Hearing) (claim check v50) (lines 967)
+- 1 · Empathy Sponge: an Orgasm's prompts (follow-up rolls, dropped Items, PP -800) stay on the Protectee's sheet (lines 977)
 - 1 · Unseen Hand: the Sinful Lewd & Violate use (Far / Distant, Evasion allowed, Penetration Stage kept) isn't built (claim check v33) (lines 1088)
 - 1 · Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32) (lines 1419)
 - 1 · Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32) (lines 1437)
@@ -184,6 +188,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Leave Luck To The Heavens result 56 isn't applied: the sheet only names it for the GM (extras.js luckApply, "apply by hand"). Found by the Luck row check (numbered 56 in the Google Doc of 2026-11-27; it was the second 54) (lines 1889)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Weightless / Target Must Have Feather Weight (lines 2203)
 - 1 · hand sample 2026-10-29: Ethereal on someone under Weightless adds to it instead of overriding it (Evasion +100 over Feather Weight, not +75) (lines 2213)
+- 1 · Item Flux: the Weight doesn't go back when the Item is Destroyed (lines 2275)
 - 1 · Reverse Shadow Puppetry: main effect missing (lines 2417)
 - 1 · False Doll: Dolls aren't separate Characters (they can't change Position or affect Group Dynamics; AP shared) (claim check v50) (lines 2492)
 - 1 · False Doll against an AOE: the d(Dolls + 1) roll and the Dolls removed are by hand (claim check v50) (lines 2500)
@@ -219,7 +224,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Multipartite: R.A.P.E's Body Parts with Integrated Items aren't built (the partial table) (lines 2105)
 - 1 · hand sample 2026-10-29: Proper Cleaning: repairs stop at Max ID; raising it up to double with Handyman's Friend items isn't built (lines 2247)
 
-## Curses (30 claims)
+## Curses (32 claims)
 
 - 5 · Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29) (lines 1122, 1124, 1126, 1128 …)
 - 3 · Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29) (lines 1114, 1116, 1118)
@@ -239,9 +244,11 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Curse Removal & Purification: reverting a corrupted Chaste Blessing (the Removal roll plus EP equal to the Curse Strength) isn't built (claim check v28) (lines 1069)
 - 1 · hand sample 2026-10-29: Animalistic Animal Babble at 300–599 PP: the +2 AP for voice actions isn't applied (lines 1142)
 - 1 · Animalistic: the +1 / +2 AP on voice actions at 100 / 300 PP isn't applied, and Triggered isn't affected at all (random sample of built claims, 2026-10-29) (lines 1167)
+- 1 · Breedgasm: crushing the Curse Egg doesn't make them docile and compliant (lines 1228)
 - 1 · Deep Focus: the Forced Activation's disabled Impregnation Resistance is a note (note-only scan, 2026-10-29) (lines 1248)
 - 1 · short-line sample 2026-10-29: Inferiority: the sheet lowers the dice one tier; the rulebook's table sets the die by PP (0–49 d75, 50–99 d50, 100–299 d25, 300–599 d10) (lines 1281)
 - 1 · Statistics: the row counts kisses, Orgasms, creampies and sex by hole: the Virginities and Pregnancies aren't shown (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 1404)
 - 1 · Vibrancy: Secondary Characteristics that need the changed Main Characteristic being Lost isn't applied (lines 1469)
 - 1 · Curse Sight: Doppelganger has no record, so there's nothing to see through (claim check v44) (lines 1666)
 - 1 · Pitiable: its cost (no Attack or Evasion Rolls that turn) isn't enforced; being ignored is the opponents' choice (note-only scan, 2026-10-29) (lines 1965)
+- 1 · Blue Balled: Ejaculating anywhere but inside the Pussy isn't prevented (lines 2182)

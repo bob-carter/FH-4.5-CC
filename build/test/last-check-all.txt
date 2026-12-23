@@ -1,10 +1,7 @@
-Full check: current v0.7.268.0 against HEAD (7e50ec9)
-Goldens: 2442 / 2444 match; 2 differ: Item:T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)|H (entry action: log), Item:T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)|E (entry action: log)
-Interactions: 23 / 26 match
-  turn start: setup log
-  misc hooks: voice log
-  boosts: abilities log
+Full check: current v0.7.269.0 against HEAD (9acf060)
+Goldens: 2444 / 2444 match
+Interactions: 26 / 26 match
 Tables: identical (494 entries)
 Rules: 2944 / 2944 pass
 Files: 71 / 71 pass
-FAILED in 85 s
+PASSED in 85 s
