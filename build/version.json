@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.266.0",
+  "version": "0.7.267.0",
   "changelog": [
+    {
+      "v": "0.7.267.0",
+      "date": "2026-12-23",
+      "notes": [
+        "War Trophy: its Combat Spells can be cast too, up to the Tier of its Sensitivity Roll, with its Mana and Damage and the caster's dice.",
+        "Seedbed: the twisted Copy can only be given the Bestial, Fantastical, Tentacle and Idios Kosmos Characteristics its parents have, and no Traits.",
+        "Sentient Sex Doll: nothing can change its Height while it is one.",
+        "Clawed Feet spend 1 AP to stay put against the listed Items, Spells and Movement Traits. A switch on the Dangerous Claws row turns this off.",
+        "Dressed For The Occasion and Code Swap do the swap themselves, once the Rest is taken. Dedicated Warrior's extra Modification and second Trait are included.",
+        "Gourmet Chef with Dedicated Warrior: Consumables they cook last 1 more Turn."
+      ]
+    },
     {
       "v": "0.7.266.0",
       "date": "2026-12-23",

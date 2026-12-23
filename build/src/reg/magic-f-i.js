@@ -700,7 +700,9 @@ REG("Gravity Well", {
     if (name !== "Gravity Well") return;
     const g = groupOf(st);
     if (!g) return;
-    const moved = TABS.filter(t => t !== st && groupOf(t) !== g && !magicImmune(t, name, false));
+    const moved = TABS.filter(
+      t => t !== st && groupOf(t) !== g && !magicImmune(t, name, false) && !clawAnchor(t, "Gravity Well", st)
+    );
     moved.forEach(t => placeIn(t, g.id));
     let n = 0;
     for (const id of Object.keys(ENC.piles || {}))

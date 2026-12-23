@@ -392,6 +392,16 @@ function bpCompose(s, open, spells, specials, reac) {
         .map(([v, l]) => opt("spType", v, l, (R.spType || "Single") === v))
         .join("")
     );
+  // Combat Spells of their own and a War Trophy's (reg/toolconv.js): whose are cast, where both can
+  if (R.type.startsWith("SPELL:")) {
+    const wt = tcWTPoles(s);
+    if (wt.length && (R.wtPole || C.spell.some(x => !x.wtBy)))
+      what += bpRow(
+        "Cast by",
+        opt("wtPole", "", esc(tabName(s)), !R.wtPole) +
+          opt("wtPole", "1", esc(tabName(tabOf(wt[0].wtBy))) + " (War Trophy: its Mana and Damage)", !!R.wtPole)
+      );
+  }
   if (what) h += step(++n, "What", what);
   // 2 · Who and where
   const offensive =
@@ -1622,7 +1632,7 @@ const BP_ACT = {
   bpSet(el) {
     const k = el.dataset.k,
       v = el.dataset.v;
-    if (!/^(type|spType|weapon|part|vs|vsGroup|vsPart|vsZone|vsAim|vsClothPart|zone|zone2|src)$/.test(k)) return;
+    if (!/^(type|spType|wtPole|weapon|part|vs|vsGroup|vsPart|vsZone|vsAim|vsClothPart|zone|zone2|src)$/.test(k)) return;
     ST.roll[k] = v;
     commit();
   },

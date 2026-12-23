@@ -21,9 +21,21 @@ const fallenMG = st => {
   return !!o && (o.tier | 0) === 1;
 };
 // Clawed Feet: Dangerous Claws of the Feet (or Both) type (there is no entry of that name)
-const clawedFeet = st => {
-  const o = recOf(st, "Dangerous Claws");
-  return !!o && /^(Feet|Both)/.test((tierOf(BYKEY[o.key], o, 1) || [""])[0]);
+// ("Claws for their Hands, Feet, or Both": Both is two of the entry)
+const clawFeetRec = st =>
+  st.chars
+    .concat(itemRecList(st, "Dangerous Claws"))
+    .find(
+      o =>
+        o.on !== false &&
+        BYKEY[o.key] &&
+        BYKEY[o.key].n === "Dangerous Claws" &&
+        /^(Feet|Both)/.test((tierOf(BYKEY[o.key], o, 1) || [""])[0])
+    );
+const clawedFeet = st => !!clawFeetRec(st);
+const clawFeetIn = st => {
+  const o = clawFeetRec(st);
+  return !!o && !!o.retr && /Retractable/.test((tierOf(BYKEY[o.key], o, 1) || [""])[0]);
 };
 // Retractable Claws Disabled for 0 AP (o.retr, a checkbox on the row): no claw effects, and Gloves / Footwear can be Equipped
 const clawsIn = st => {
@@ -32,7 +44,25 @@ const clawsIn = st => {
 };
 // Clawed Feet make Equipping Footwear, Socks, Roller Skates and Jet Boots impossible, "unless they are Disabled with Retractable"
 const clawFeetBlock = (st, what) =>
-  clawedFeet(st) && !clawsIn(st) ? what + " can't be Equipped with Clawed Feet (unless Disabled with Retractable)" : "";
+  clawedFeet(st) && !clawFeetIn(st)
+    ? what + " can't be Equipped with Clawed Feet (unless Disabled with Retractable)"
+    : "";
+// "allowing them to prevent the following from moving them by spending 1 AP per use": Extreme Stretchiness, T.I.E.D.U.P, Rope, Steel
+// Chain, Leather Bullwhip, Movement Traits, Push & Pull, Gravity Well, Polarity Charge. Asked right before each of those moves t; pays the
+// AP and answers what happened, or "" (they are moved). The switch on the row (o.noAnchor) turns it off; an ally isn't resisted; they need the
+// ground to dig into (Grounded). by: who moves them (default: the character acting)
+function clawAnchor(t, cause, by) {
+  by = by || ST;
+  if (!t || !clawedFeet(t) || clawFeetIn(t) || clawFeetRec(t).noAnchor) return "";
+  if ((by !== t && isAlly(by, t)) || elevOf(t) !== "Grounded" || regFirst("moveBlock", t, "")) return "";
+  if (auto("abilityCost")) {
+    if ((t.cur.ap | 0) < 1) return "";
+    t.cur.ap -= 1;
+  }
+  const x = tabName(t) + " isn't moved by " + cause + ": Clawed Feet dug into the ground (−1 AP)";
+  if (t !== ST) (t.log = t.log || []).unshift({ title: "Clawed Feet", body: x, turn: t.cur.turn, t: Date.now() });
+  return x;
+}
 // Clawed Hands make Equipping Gloves (except Fingerless) impossible "unless they are Disabled with Retractable"
 const clawHandsBlock = (st, what) => {
   const o = recOf(st, "Dangerous Claws");

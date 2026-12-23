@@ -167,7 +167,7 @@ REG("T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)", {
       );
       const t = L[0];
       if (!t) return "no one held by the beam at range";
-      return tabName(t) + " pulled to " + pullStep(st, t);
+      return clawAnchor(t, "T.I.E.D.U.P", st) || tabName(t) + " pulled to " + pullStep(st, t);
     }
   },
   raw(st, o, r, dice, type) {
@@ -575,6 +575,10 @@ function lassoUse(st, o) {
   }
   if (rg !== "Far") return tabName(t) + " is too far";
   if (hasName(t, "Lead Weight")) return tabName(t) + " (Lead Weight) can't be pulled";
+  {
+    const an = clawAnchor(t, itemName(o), st);
+    if (an) return an;
+  }
   const R = REGS[BYKEY[o.key].n];
   if (
     R &&
@@ -623,7 +627,7 @@ function pullChoice(st, back) {
   }
   delete st.pullBack;
   const pull = pb.from === "Distant" ? goopPullFar : lassoPull, // Sticky Rope from Distant: to Far
-    t = back ? pull(st, A) : pull(A, st);
+    t = back ? (pb.n !== "Sticky Rope" && clawAnchor(A, pb.n, st)) || pull(st, A) : pull(A, st);
   (st.log = st.log || []).unshift({
     title: pb.n + (back ? ": pulled back" : ": pulled"),
     body: t + (back ? " (instead, −1 AP)" : ""),

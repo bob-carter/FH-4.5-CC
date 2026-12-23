@@ -478,7 +478,7 @@ const carriedBy = t => {
 const carryRiders = st => TABS.filter(t => t !== st && carriedBy(t) === st);
 const carryForced = t => !!(fxNamed(t, "Carried") || { flags: {} }).flags.forced;
 // Dangerous Claws: Feet: "+1. Must be capable of becoming Airborne. Will Disable Battle Dancer"
-const carryClaws = st => clawedFeet(st) && !clawsIn(st) && (elevOf(st) === "Airborne" || !!elevWays(st).Airborne);
+const carryClaws = st => clawedFeet(st) && !clawFeetIn(st) && (elevOf(st) === "Airborne" || !!elevWays(st).Airborne);
 // how many st can Carry (t: who is next); a Super Mini doesn't count unless the Carrier is one
 function carryLimit(st, t, noClaws) {
   const sg = x => hasName(x, "Super Giant") || !!fxFlag(x, "bigMax");
@@ -630,6 +630,8 @@ REG("Carry!", {
           }
           manaSpend(ST, w[1]);
         }
+        const an = clawAnchor(t, "Carry!");
+        if (an) return an;
         carryPut(ST, t, true);
         return tabName(t) + " is forced to ride (" + how + (w[1] ? ", −" + w[1] + " Mana" : "") + "): Evasion Disabled";
       }
@@ -727,6 +729,104 @@ const codeSwapHas = st =>
     const e = BYKEY[o.key];
     return e && (e.s === "High Tech" || ["Power Armor", "Cellphone", "Audio Recorder"].includes(e.n));
   });
+// the Traits it can swap: [[slot, label, the kind of Trait]]. An Enhanced Armory or Infused High Tech Item, Cellphone, Audio Recorder or
+// Power Armor piece: the Trait it carries. Cybernetics, a Metallic Frame, R.A.P.E, a Mech Suit or a Tool Form: the character's own Traits
+const codeTechItem = o => {
+  const e = BYKEY[o.key];
+  return !!e && (e.s === "High Tech" || ["Power Armor", "Cellphone", "Audio Recorder"].includes(e.n));
+};
+const codeOwn = st => CODE_SWAP_ON.some(n => hasName(st, n)) || !!tcTechForm(st);
+function codeSlots(st) {
+  const out = [];
+  (st.items || [])
+    .filter(codeTechItem)
+    .concat((st.clothes || []).filter(c => paOf(c)))
+    .forEach(o =>
+      (o.mods || []).forEach(m => {
+        if (!m || !["Enhanced Armory", "Malice Infused", "Miracle Infused"].includes(m.n)) return;
+        ["trait", "trait2"].forEach(f => {
+          const e = BYKEY[m[f]];
+          if (e) out.push(["i|" + o.id + "|" + m.n + "|" + f, (o.parts ? o.name : itemName(o)) + ": " + e.n, e]);
+        });
+      })
+    );
+  const inPA = new Set((st.clothes || []).flatMap(c => (paOf(c) || {}).traits || []));
+  (st.traits || []).forEach(o => {
+    const e = BYKEY[o.key];
+    if (e && ["Physical", "Magic"].includes(e.b) && (codeOwn(st) || inPA.has(o.key)))
+      out.push(["t|" + o.id, "Trait: " + e.n, e]);
+  });
+  return out;
+}
+// what can take a Trait's place: a Physical or Magic Trait for one of those, a Curse or Blessing Trait of the same group for an Infused one
+const codeFits = (a, b) => (a.b === "BCTrait" ? b.b === "BCTrait" && b.g === a.g : ["Physical", "Magic"].includes(b.b));
+const codeN = st => (regRule(st, "dwUpgrades") ? 2 : 1); // Dedicated Warrior (~Tech Savvy~): "Can Swap out Two Traits"
+function codeSwapUI(st) {
+  const L = codeSlots(st),
+    u = st.ui.codeSwap || {};
+  if (!L.length) return '<span class="tiny muted">No Trait on your Tech to swap yet</span>';
+  return Array.from({ length: codeN(st) }, (_, i) => {
+    const s = L.find(x => x[0] === (u["a" + i] || "")),
+      f = s || L[0];
+    return (
+      sel(`ui.codeSwap.a${i}`, [["", "— swap out —"]].concat(L.map(x => [x[0], x[1]])), s ? s[0] : "") +
+      entryGroupSelect(
+        `ui.codeSwap.b${i}`,
+        e => codeFits(f[2], e) && e !== f[2],
+        u["b" + i] || "",
+        "— for which Trait —"
+      )
+    );
+  }).join("");
+}
+function codeSwapDo(st) {
+  const L = codeSlots(st),
+    u = st.ui.codeSwap || {},
+    P = [];
+  for (let i = 0; i < codeN(st); i++) {
+    const s = L.find(x => x[0] === u["a" + i]),
+      e = BYKEY[u["b" + i]];
+    if (!s || !e) continue;
+    if (P.some(x => x[0] === s || x[1] === e)) return (note("Pick two different Traits."), false);
+    if (!codeFits(s[2], e)) return (note(e.n + " can't take the place of " + s[2].n + "."), false);
+    if (s[0][0] === "t" && st.traits.some(o => o.key === e.key)) return (note("They have " + e.n + " already."), false);
+    P.push([s, e]);
+  }
+  // their own Traits: each new one's Requirements, once the old ones are gone
+  const own = P.filter(x => x[0][0][0] === "t"),
+    gone = own.map(x => x[0][0].split("|")[1]),
+    then = Object.assign({}, st, {
+      traits: st.traits
+        .filter(o => !gone.includes(o.id))
+        .concat(own.map(([, e]) => ({ id: uid(), key: e.key, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true })))
+    }),
+    bad = own.find(([, e]) => reqUnmet(then, e));
+  if (bad) return (note(bad[1].n + ": " + reqText(bad[1])), false);
+  if (!P.length) return (note("Pick the Trait to swap out and the one that takes its place."), false);
+  P.forEach(([s, e]) => {
+    const [k, id, mod, f] = s[0].split("|");
+    if (k === "i") {
+      const m = st.items
+        .concat(st.clothes || [])
+        .find(o => o.id === id)
+        .mods.find(x => x && x.n === mod);
+      m[f] = e.key;
+      m[f === "trait" ? "traitTier" : "trait2Tier"] = 0;
+    } else {
+      const o = st.traits.find(x => x.id === id),
+        was = o.key;
+      Object.assign(o, { key: e.key, tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {} });
+      delete o.adv;
+      // one Integrated into Power Armor stays Integrated
+      (st.clothes || []).forEach(c => {
+        const p = paOf(c);
+        if (p && p.traits) p.traits = p.traits.map(x => (x === was ? e.key : x));
+      });
+    }
+  });
+  delete st.ui.codeSwap;
+  return P.map(([s, e]) => s[1] + " swapped for " + e.n).join(" · ");
+}
 REG("Code Swap", {
   ability: {
     // during a Long Rest or a Successful Short Rest (Technokinesis: any time) and only with something to swap on
@@ -735,17 +835,21 @@ REG("Code Swap", {
         ? "Needs Tech to swap on (Cybernetics, Metallic Frame, a Mech, a High Tech Item …)"
         : !hasName(ST, "Technokinesis") && (inBattle() || !ST.cur.repaired)
           ? "Only during a Long Rest or a Successful Short Rest"
-          : "",
+          : !inBattle() && ST.cur.repaired && ST.cur.repaired._code && !hasName(ST, "Technokinesis")
+            ? "Already used this Rest"
+            : "",
+    ui: () => codeSwapUI(ST),
     // Technokinesis: the Spell Version (Monumental, Single-Target) can be Cast at Any Time
     cost: () =>
       inBattle() && hasName(ST, "Technokinesis")
         ? { MM: manaAdj(pkCost("Monumental", "Single", "Normal", 0), true) }
         : {},
     // Dedicated Warrior (~Tech Savvy~): Can Swap out Two Traits
-    use: () =>
-      "Swap " +
-      (regRule(ST, "dwUpgrades") ? "two Traits" : "one Trait") +
-      " on your Tech now (edit the Cybernetics / Frame / item)"
+    use: () => {
+      const r = codeSwapDo(ST);
+      if (r && ST.cur.repaired) ST.cur.repaired._code = 1;
+      return r;
+    }
   }
 });
 REG("Combat Pragmatist", {
@@ -1524,6 +1628,8 @@ REG("Drag!", {
     });
     L.forEach(t => {
       if (isAlly(t, st) || (computeFor(t).stats.BPD | 0) > (computeFor(st).stats.BPD | 0)) return;
+      const an = clawAnchor(t, "Drag!", st);
+      if (an) return void out.push(an);
       BC_VOLUNTARY++;
       try {
         placeInRaw(t, (groupOf(st) || {}).id);
@@ -1594,14 +1700,62 @@ REG("Dress Malfunction", {
   }
 });
 const dressHidden = t => (t.items || []).filter(o => o.hidden === "cleavage" && !o.dropped && BYKEY[o.key]);
+// Dressed For The Occasion: a piece of Clothing in the Inventory for a completely new one, with a Stunning Style if they want one;
+// Dedicated Warrior (~Style~): "New Clothing can be given One Additional Modification"
+const dressMods = c =>
+  ITEMMODS.filter(m => m.n !== "Stunning Style" && MODS[m.n] && modEligible(m.n, itemKind(c))).map(m => m.n);
+const dressNew = i => {
+  const p = CLOTHES[+i];
+  if (!p || i === "" || i == null) return null;
+  const parts = {};
+  for (const x in p.parts) parts[x] = { cd: p.parts[x], max: p.parts[x] };
+  return { id: uid(), name: p.n, layer: p.layer, w: WEIGHTS[p.w] || 0, parts, eq: false, desc: p.d, mods: [] };
+};
+function dressUI(st) {
+  const L = st.simpleCloth ? [] : (st.clothes || []).filter(c => c.layer !== "Armor"),
+    u = st.ui.dress || {},
+    c = dressNew(st.ui.clothPick);
+  if (!L.length) return '<span class="tiny muted">No Clothing in the Inventory to swap</span>';
+  return (
+    sel(
+      "ui.dress.old",
+      [["", "— swap out —"]].concat(L.map(x => [x.id, x.name + (x.eq ? " (worn)" : "")])),
+      u.old || ""
+    ) +
+    clothPresetSelect() +
+    sel("ui.dress.style", [["", "— no Stunning Style —"]].concat(Object.keys(STYLES).map(k => [k, k])), u.style || "") +
+    (regRule(st, "dwUpgrades") && c
+      ? sel("ui.dress.mod", [["", "— no other Modification —"]].concat(dressMods(c).map(n => [n, n])), u.mod || "")
+      : "")
+  );
+}
+function dressSwap(st) {
+  const u = st.ui.dress || {},
+    i = (st.clothes || []).findIndex(c => c.id === u.old),
+    c = dressNew(st.ui.clothPick);
+  if (i < 0 || !c) return (note("Pick the Clothing to swap out and the new piece."), false);
+  const was = st.clothes[i];
+  if (STYLES[u.style]) c.mods.push({ n: "Stunning Style", style: u.style });
+  if (u.mod && regRule(st, "dwUpgrades") && dressMods(c).includes(u.mod))
+    c.mods.push(Object.assign({ n: u.mod }, (MODS[u.mod] || {}).defaults || {}));
+  c.noCost = was.noCost || !!c.mods.length; // the Trait gives its Modifications: no Points
+  st.clothes[i] = c;
+  if (was.eq) {
+    c.eq = true;
+    clothEnforce(i, "add");
+  }
+  delete st.ui.dress;
+  st.ui.clothPick = "";
+  return (
+    was.name + " swapped for " + c.name + (c.mods.length ? " (" + c.mods.map(m => m.style || m.n).join(", ") + ")" : "")
+  );
+}
 REG("Dressed For The Occasion", {
   ability: {
-    ok: () => (inBattle() ? "Only during a Long Rest" : ""),
+    ok: () => (inBattle() || !(ST.cur.repaired || {})._long ? "Only during a Long Rest" : ""),
     // Dedicated Warrior (~Style~): New Clothing can be given One Additional Modification
-    use: () =>
-      "Swap clothing in your inventory for new pieces now (Stunning Style Modifications allowed" +
-      (regRule(ST, "dwUpgrades") ? ", one more Modification each" : "") +
-      ")"
+    ui: () => dressUI(ST),
+    use: () => dressSwap(ST)
   }
 });
 // the two Mana Battery modes, as the effect on t (the Trait's toggle, and their Technokinesis Spell version)
@@ -3298,6 +3452,8 @@ REG("Shove!", {
         note("Not while anyone involved is Bound or Penetrated.");
         return false;
       }
+      const an = clawAnchor(t, "Shove!");
+      if (an) return an;
       placeIn(t, "new");
       return tabName(t) + " shoved Far";
     }
@@ -3391,6 +3547,8 @@ REG("Slam!", {
     land: p => {
       if (Object.values(ST.bound || {}).some(Boolean) || Object.values(ST.pen || {}).some(v => v > 0) || holdsAny(ST))
         return "can't be Slammed while Bound / Penetrated or holding someone";
+      const an = clawAnchor(ST, "Slam!", tabOf(p.fromId));
+      if (an) return an;
       placeIn(ST, "new");
       const A = tabOf(p.fromId);
       if (A) A.cur.slam = { t: TAB_ID(ST), turn: A.cur.turn };
@@ -4222,6 +4380,8 @@ REG("Toss!", {
   // a failed toss still moves them, with 1 Physical Direct Damage to the Main Body (and Airborne for 1 Turn if that was the toss)
   missed(A, o, p, k, T) {
     if (p.sr !== "Toss!") return;
+    const an = clawAnchor(T, "Toss!", A);
+    if (an) return " · " + an;
     const tC = computeFor(T);
     T.hp["Main Body"] = Math.max(0, tC.hpOf("Main Body") - 1);
     placeIn(T, "new");
@@ -4244,6 +4404,8 @@ REG("Toss!", {
     // the Main Body. Opponents who had their Allies Tossed into them will receive Half (Rounded Down) Base Physical Damage"
     land: p => {
       const A = tabOf(p.fromId);
+      const an = clawAnchor(ST, "Toss!", A);
+      if (an) return an;
       const d = A ? computeFor(A).stats.BPD | 0 : 0;
       placeIn(ST, "new");
       const t2 = p.tossInto && tabOf(p.tossInto);

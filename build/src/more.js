@@ -190,6 +190,7 @@ function sizeSync(st) {
   });
 }
 function sizeShift(t, tier, dir) {
+  if (ssdHeight(t)) return ssdHeight(t); // reg/toolconv.js
   const i = tierN(tier),
     x = dir > 0 ? [2, 3, 4, 5, 5][i] : [2, 3, 4, 5, 6][i];
   const opp = dir > 0 ? "Miniaturize" : "Embiggen";

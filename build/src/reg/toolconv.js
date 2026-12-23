@@ -606,7 +606,7 @@ function tcWarTrophy(st, by, total) {
     name: "War Trophy: " + tabName(st) + " (up to " + tier + ")",
     src: "Tool Conversion",
     turns: 1,
-    flags: { wtFrom: TAB_ID(st), wtTier: tier },
+    flags: Object.assign({ wtFrom: TAB_ID(st), wtTier: tier }, willing ? {} : { wtSpell: tcWTPole(st, tier) }),
     note: willing
       ? "A Spell of theirs up to " + tier + " is triggered: chosen and rolled by them"
       : "Cast one of " + tabName(st) + "'s Spells up to " + tier + " (its Mana), rolled by " + tabName(A)
@@ -618,6 +618,33 @@ function tcWarTrophy(st, by, total) {
     tier
   );
 }
+// its Combat Spells (Polemokinesis) up to that Tier, as it would cast them: their Damage is the War Trophy's
+const tcWTPole = (st, tier) =>
+  regRule(st, "noCombatSpells")
+    ? []
+    : (computeFor(st).spell || []).filter(s => !s.wtBy && PK_NAMES.indexOf(s.tier) <= PK_NAMES.indexOf(tier));
+// a character's Combat Spells with a War Trophy's among them: the Tiers they lack, and the ones they have too while roll.wtPole is ticked
+const tcWTPoles = st =>
+  fxList(st)
+    .filter(e => e.flags && (e.flags.wtSpell || []).length && tabOf(e.flags.wtFrom))
+    .flatMap(e => e.flags.wtSpell.map(s => Object.assign({}, s, { wtBy: e.flags.wtFrom })));
+function tcWTSpells(st, own) {
+  if (!st.temps || !st.temps.some(e => e.flags && e.flags.wtSpell)) return own;
+  const L = tcWTPoles(st),
+    first = regRule(st, "noCombatSpells") || (st.roll && st.roll.wtPole);
+  return PK_NAMES.map(n => {
+    const a = own.find(s => s.tier === n),
+      b = L.find(s => s.tier === n);
+    return first ? b || a : a || b;
+  }).filter(Boolean);
+}
+// the tick beside the Spell type, when both can cast Combat Spells
+const tcWTPick = st => {
+  const L = tcWTPoles(st);
+  return L.length
+    ? `<div class="shrink"><label>&nbsp;</label>${chk("roll.wtPole", !!st.roll.wtPole, "Cast by " + tabName(tabOf(L[0].wtBy)) + " (War Trophy: its Mana and Damage) where both can")}</div>`
+    : "";
+};
 // the War Trophies' Spell records a character can cast now (copies of theirs, with wtBy and wtTop, the highest Tier index)
 function tcWTRecs(st) {
   const out = [];
@@ -643,6 +670,10 @@ const tcWTLimit = ts =>
 // the War Trophy whose Spell the roll in hand is (it pays the Mana)
 function tcWTPayer(st) {
   const t = (st && st.roll && st.roll.type) || "";
+  if (t.startsWith("SPELL:") && (st.temps || []).some(e => e.flags && e.flags.wtSpell)) {
+    const s = computeFor(st).spell.find(x => x.tier === t.slice(6));
+    return s && s.wtBy ? tabOf(s.wtBy) : null;
+  }
   if (!t.startsWith("TSPELL:")) return null;
   const o = tcWTRecs(st).find(x => x.id === t.slice(7));
   return o ? tabOf(o.wtBy) : null;
@@ -652,6 +683,7 @@ function tcWTUsed(st, ts) {
   if (!ts || !ts.o || !ts.o.wtBy) return "";
   const e = fxList(st).find(x => x.flags && x.flags.wtFrom === ts.o.wtBy);
   if (e) removeEffect(st, e.id);
+  if (st.roll) delete st.roll.wtPole;
   return " · War Trophy: cast by " + tabName(tabOf(ts.o.wtBy)) + " (its Mana)";
 }
 // Seedbed: "Any Character who Ejaculates inside her Pussy will immediately Impregnate her, placing her at Impregnation Stage 5 and
@@ -748,6 +780,20 @@ function tcSeedBorn(t) {
 // "Its stats will be nearly identical to a Lowly Enemy with a few differences: 1 HP for All Body Parts. Only Bestial, Fantastical,
 // Tentacle, and Idios Kosmos Characteristics possessed by their parents can be choosen. No Traits." A new Enemy tab Near her, on
 // the implanter's side
+const seedGroup = e =>
+  !!e && (e.s === "Bestial" || e.s === "Fantastical" || e.g === "Tentacle" || e.g === "Idios Kosmos");
+// why e can't be added to st by hand (the picker hides it, addEntry refuses it), or "": the twisted Copy's Characteristics and Traits,
+// and a Sentient Sex Doll's Height ("It will be impossible to change their Height as long as they are in this Form")
+function entryDeny(st, e) {
+  if (!e || !st || !st.cur) return "";
+  if (st.cur.seedKeys) {
+    if (["Physical", "Magic", "BCTrait"].includes(e.b)) return "a Seedbed's Copy has No Traits";
+    if ((e.b === "Body" || e.b === "Soul") && !st.cur.seedKeys.includes(e.key))
+      return "a Seedbed's Copy can only have the Bestial, Fantastical, Tentacle and Idios Kosmos Characteristics its parents have";
+  }
+  return e.g === "Height" ? ssdHeight(st) : "";
+}
+const ssdHeight = st => (fxFlag(st, "ssdShrink") ? tabName(st) + "'s Height can't change: a Sentient Sex Doll" : "");
 function tcSeedCopy(a) {
   const [mid, bid] = String(a).split("|"),
     M = tabOf(mid),
@@ -759,6 +805,10 @@ function tcSeedCopy(a) {
   m.enemy.cat = "Lowly";
   m.id.genitals = M.id.genitals;
   m.cur.seedCopy = TAB_ID(M);
+  const P = TAB_ID(ST) === mid ? B : ST; // the other parent
+  m.cur.seedKeys = [...new Set([M, P].filter(Boolean).flatMap(t => t.chars.map(o => o.key)))].filter(k =>
+    seedGroup(BYKEY[k])
+  );
   const s = spawnTab(m, ST, sideOf(B || ST));
   computeFor(s).parts.forEach(p => {
     s.hpMax[p.n] = 1;
@@ -1174,6 +1224,7 @@ function tcSSDShrink(t, A) {
   const c = tcOf(t);
   if (!c || c.s < 6 || !(c.forms || []).includes("Sentient Sex Doll") || c.ssd) return "";
   c.ssd = {};
+  ["Embiggen", "Miniaturize"].forEach(n => fxNamed(t, n) && removeEffect(t, fxNamed(t, n).id)); // their Height is Mini now
   tcSync(t);
   return tabName(t) + " shrinks into a Sentient Sex Doll (Mini, Super Mini): an Unique Item now";
 }

@@ -782,6 +782,7 @@ const ACT = {
     const P = ST.ui["pick_" + kind];
     const e = BYKEY[P && P.sel];
     if (!e) return;
+    if (entryDeny(ST, e)) return note("Can't add " + e.n + ": " + entryDeny(ST, e) + ".");
     const o = { id: uid(), key: e.key, tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {}, on: true };
     const w = reqCheck(e);
     if (kind === "chars" && e.max) {

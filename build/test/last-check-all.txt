@@ -1,7 +1,9 @@
-Full check: current v0.7.266.0 against HEAD (fd35b43)
+Full check: current v0.7.267.0 against HEAD (8ace3bb)
 Goldens: 2444 / 2444 match
 Interactions: 26 / 26 match
-Tables: identical (494 entries)
-Rules: 2933 / 2933 pass
+Tables: 2 differences (494 entries)
+  ABIL Code Swap: differs
+  ABIL Dressed For The Occasion: differs
+Rules: 2944 / 2944 pass
 Files: 71 / 71 pass
-PASSED in 85 s
+FAILED in 85 s

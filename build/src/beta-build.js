@@ -639,6 +639,7 @@ function bbPickerBody(kind, books) {
   const all = E.filter(
     e =>
       e.b === P.book &&
+      !entryDeny(ST, e) &&
       (q ? (e.n + " " + (e.x || "")).toLowerCase().includes(q) : e.g + (e.s ? " · " + e.s : "") === P.group)
   );
   const list = all.filter(e => !locked(e)).slice(0, 200),

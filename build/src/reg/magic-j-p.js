@@ -1464,6 +1464,8 @@ REG("Push & Pull", {
   spell: t => {
     if (holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0))
       return "can't move a Bound / Penetrated character or one holding someone";
+    const an = clawAnchor(t, "Push & Pull");
+    if (an) return an;
     const same = groupOf(t) === groupOf(ST),
       k = TAB_ID(ST) + ":" + ST.cur.turn + ":" + (ST.log || []).length;
     const B = same && ST.roll.ppNear && tabOf(ST.roll.ppNear),

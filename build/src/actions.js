@@ -1488,6 +1488,7 @@ function doCombatRoll() {
       ? ` · ${spell.tier} ${R.spType || "Single"} spell (${md}) ${dmg} dmg · −${spCost} Mana`
       : ` · ${dmg} dmg (BPD ${s.BPD} + EPD ${epd}${pe ? " incl. " + pe + " from " + R.part : ""}) ${factorTxt(C.pdFactor)}`;
     if (spell && auto("spellMana") && !ST.cur.freeCast) payMana(spCost);
+    if (spell && spell.wtBy) dmgTxt += tcWTUsed(ST, { o: spell });
     if (apb) dmgTxt += " · Armor Piercing Blow: ×2 (top 20%) included";
     if (extra.length) dmgTxt += " · " + extra.join(" · ");
     if (ST.dmgOnce && DMG_MAN.some(k => +(ST.manual || {})[k])) {

@@ -43869,6 +43869,10 @@
   {
    "b": "Soul",
    "q": "Item Gemstone Mana is Fully Recovered"
+  },
+  {
+   "b": "Soul",
+   "q": "Sticky Goop | Double HP."
   }
  ],
  "v246.shadow": [
@@ -45595,6 +45599,92 @@
   {
    "b": "Magic",
    "q": "Exotic\n\n- Halve Weight (Rounded Down)\n- Quarter OD (Rounded Down)\n- Doubled Extra Physical Damage\n\nItems revert back to their Original Form at the End of Battle, but can retain their Changed Form if the Owner desires it."
+  }
+ ],
+ "v267.wtCombat": [
+  {
+   "b": "Soul",
+   "q": "The Character molesting them can freely choose what Spell is used as long as it matches or is lower than the Spell Tier chosen and their War Trophy is capable of Casting. Rolls for Spells are done by the Character."
+  }
+ ],
+ "v267.wtBoth": [
+  {
+   "b": "Soul",
+   "q": "The Character molesting them can freely choose what Spell is used as long as it matches or is lower than the Spell Tier chosen and their War Trophy is capable of Casting."
+  }
+ ],
+ "v267.seedLimit": [
+  {
+   "b": "Soul",
+   "q": "- Only Bestial, Fantastical, Tentacle, and Idios Kosmos Characteristics possessed by their parents can be choosen."
+  },
+  {
+   "b": "Soul",
+   "q": "- No Traits."
+  }
+ ],
+ "v267.ssdHeight": [
+  {
+   "b": "Soul",
+   "q": "The Opponent will have their body shrunk, changing their Height to Mini and giving them the Super Mini Secondary. Any Height Secondary that Requires Lanky, Statuesque, or Giant will be Disabled. Once the transformation is complete, they will become an Unique Item. It will be impossible to change their Height as long as they are in this Form."
+  }
+ ],
+ "v267.clawAnchor": [
+  {
+   "b": "Body",
+   "q": "Having Clawed Feet has the advantage of allowing the Character to dig into the ground below and anchor themselves against being forcibly moved, allowing them to prevent the following from moving them by spending 1 AP per use.\n\n- Extreme Stretchiness\n- T.I.E.D.U.P\n- Rope\n- Steel Chain\n- Leather Bullwhip\n- Movement Traits\n- Push & Pull\n- Gravity Well\n- Polarity Charge"
+  }
+ ],
+ "v267.clawItems": [
+  {
+   "b": "Body",
+   "q": "Having Clawed Feet has the advantage of allowing the Character to dig into the ground below and anchor themselves against being forcibly moved, allowing them to prevent the following from moving them by spending 1 AP per use.\n\n- Extreme Stretchiness\n- T.I.E.D.U.P\n- Rope\n- Steel Chain\n- Leather Bullwhip\n- Movement Traits\n- Push & Pull\n- Gravity Well\n- Polarity Charge"
+  }
+ ],
+ "v267.clawOff": [
+  {
+   "b": "Body",
+   "q": "Having Clawed Feet has the advantage of allowing the Character to dig into the ground below and anchor themselves against being forcibly moved, allowing them to prevent the following from moving them by spending 1 AP per use.\n\n- Extreme Stretchiness\n- T.I.E.D.U.P\n- Rope\n- Steel Chain\n- Leather Bullwhip\n- Movement Traits\n- Push & Pull\n- Gravity Well\n- Polarity Charge"
+  },
+  {
+   "b": "Body",
+   "q": "Retractable | Can Disable and Enable Clawed Feet for 0 AP."
+  },
+  {
+   "b": "Body",
+   "q": "The Character can possess Claws for their Hands, Feet, or Both."
+  }
+ ],
+ "v267.codeSwap": [
+  {
+   "b": "Physical",
+   "q": "Swap out One Trait on Any of the following whenever they take a Long Rest or a Successful Short Rest."
+  },
+  {
+   "b": "Soul",
+   "q": "Code Swap | Can Swap out Two Traits."
+  }
+ ],
+ "v267.dressed": [
+  {
+   "b": "Physical",
+   "q": "They can swap out Clothing in their Inventory for completely new ones during a Long Rest. New Clothing can be given Stunning Style Modifications."
+  },
+  {
+   "b": "Soul",
+   "q": "Dressed For The Occasion | New Clothing can be given One Additional Modification."
+  }
+ ],
+ "v267.clawExtend": [
+  {
+   "b": "Body",
+   "q": "Keep in mind, if they extend their Claws while still having any of the above Equipped, Damage will be inflicted on them."
+  }
+ ],
+ "v267.gourmet": [
+  {
+   "b": "Soul",
+   "q": "Gourmet Chef | +1 Turn Duration to Effects for Consumables they cook."
   }
  ]
 }

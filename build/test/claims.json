@@ -21910,14 +21910,6 @@
    "s": "built",
    "where": "entry Dangerous Claws (its data / registry record)"
   },
-  "Body|Choose No More than One|Retractable | Can Disable and Enable Clawed Hands for 0 AP.": {
-   "s": "gap",
-   "why": "Dangerous Claws: Retractable's 0 AP Disable / Enable of the Clawed Hands isn't built (a manual condition) (claim check v32)"
-  },
-  "Body|Choose No More than One|Due to the existence of their natural weapons, they find it a hassle to properly hold and use Any He": {
-   "s": "gap",
-   "why": "Dangerous Claws: Clawed Hands making Gloves (but Fingerless) impossible to Equip unless Retracted isn't built (claim check v32)"
-  },
   "Body|Choose No More than One|All Rolls made with Held Items Equipped to their Arms will suffer a Penalty to All Offensive Rolls d": {
    "s": "built",
    "where": "entry Dangerous Claws (its data / registry record)"
@@ -21938,50 +21930,6 @@
    "s": "built",
    "where": "entry Dangerous Claws (its data / registry record)"
   },
-  "Body|Clawed Feet|Having Clawed Feet has the advantage of allowing the Character to dig into the ground below and anch": {
-   "s": "gap",
-   "why": "Dangerous Claws: Clawed Feet anchoring against forced movement (1 AP) and Jagged (no Battle Dancer bottom-roll penalty) aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Clawed Feet|- Extreme Stretchiness": {
-   "s": "gap",
-   "why": "Dangerous Claws: Clawed Feet anchoring against forced movement (1 AP) and Jagged (no Battle Dancer bottom-roll penalty) aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Clawed Feet|- T.I.E.D.U.P": {
-   "s": "gap",
-   "why": "Dangerous Claws: Clawed Feet anchoring against forced movement (1 AP) and Jagged (no Battle Dancer bottom-roll penalty) aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Clawed Feet|- Rope": {
-   "s": "gap",
-   "why": "Dangerous Claws: Clawed Feet anchoring against forced movement (1 AP) and Jagged (no Battle Dancer bottom-roll penalty) aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Clawed Feet|- Steel Chain": {
-   "s": "gap",
-   "why": "Dangerous Claws: Clawed Feet anchoring against forced movement (1 AP) and Jagged (no Battle Dancer bottom-roll penalty) aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Clawed Feet|- Leather Bullwhip": {
-   "s": "gap",
-   "why": "Dangerous Claws: Clawed Feet anchoring against forced movement (1 AP) and Jagged (no Battle Dancer bottom-roll penalty) aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Clawed Feet|- Movement Traits": {
-   "s": "gap",
-   "why": "Dangerous Claws: Clawed Feet anchoring against forced movement (1 AP) and Jagged (no Battle Dancer bottom-roll penalty) aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Clawed Feet|- Push & Pull": {
-   "s": "gap",
-   "why": "Dangerous Claws: Clawed Feet anchoring against forced movement (1 AP) and Jagged (no Battle Dancer bottom-roll penalty) aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Clawed Feet|- Gravity Well": {
-   "s": "gap",
-   "why": "Dangerous Claws: Clawed Feet anchoring against forced movement (1 AP) and Jagged (no Battle Dancer bottom-roll penalty) aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Clawed Feet|- Polarity Charge": {
-   "s": "gap",
-   "why": "Dangerous Claws: Clawed Feet anchoring against forced movement (1 AP) and Jagged (no Battle Dancer bottom-roll penalty) aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Clawed Feet|Additional Effects can be given if the Character has Battle Dancer.": {
-   "s": "gap",
-   "why": "Dangerous Claws: Clawed Feet's effects needing Battle Dancer aren't enforced (claim check v32)"
-  },
   "Body|Choose No More than One|Short | +10 Attack. Physical Only. #2": {
    "s": "built",
    "where": "entry Dangerous Claws (its data / registry record)"
@@ -21989,14 +21937,6 @@
   "Body|Choose No More than One|Long | +10 Extra Physical Damage. #2": {
    "s": "built",
    "where": "entry Dangerous Claws (its data / registry record)"
-  },
-  "Body|Choose No More than One|Jagged | Battle Dancer Penalty for Rolling within the Bottom Percent of Dice is Removed.": {
-   "s": "gap",
-   "why": "Dangerous Claws: Clawed Feet anchoring against forced movement (1 AP) and Jagged (no Battle Dancer bottom-roll penalty) aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Choose No More than One|Retractable | Can Disable and Enable Clawed Feet for 0 AP.": {
-   "s": "gap",
-   "why": "Dangerous Claws: Retractable Clawed Feet's 0 AP Disable / Enable isn't built (claim check v32)"
   },
   "Body|Choose No More than One|Due to their Clawed Feet, this makes Equipping the following impossible unless they are Disabled wit": {
    "s": "built",
@@ -22017,10 +21957,6 @@
   "Body|Choose No More than One|- Artificial Lift: Jet Boots": {
    "s": "built",
    "where": "entry Dangerous Claws (its data / registry record)"
-  },
-  "Body|Choose No More than One|Keep in mind, if they extend their Claws while still having any of the above Equipped, Damage will b": {
-   "s": "gap",
-   "why": "Dangerous Claws: Damage when extending the Claws with Gloves / Footwear Equipped isn't built (claim check v32)"
   },
   "Body|Padded Paws|Completely silent. While using Shinobi No Jutsu: Smoke Bomb, Stealth, Bael: True Invisibility, or In": {
    "s": "built",
@@ -28201,10 +28137,6 @@
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
-  "Soul|~Deception~|Devious Trap | Two Items can be used per AP.": {
-   "s": "gap",
-   "why": "Dedicated Warrior (~Deception~): Devious Trap's Items aren't modelled (the Trap is placed without them), so two Items per AP isn't built (claim check v28)"
-  },
   "Soul|~Deception~|Stealth | Can Reactivate Stealth for 1 AP as long as they are not Near any Opponents.": {
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
@@ -28349,10 +28281,6 @@
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
-  "Soul|~Style~|Dressed For The Occasion | New Clothing can be given One Additional Modification.": {
-   "s": "gap",
-   "why": "Dedicated Warrior (~Style~): Dressed For The Occasion is by hand (a note); the Additional Modification is only named in it (claim check v28)"
-  },
   "Soul|~Style~|Cast By Style | SP Cost is Halved (Rounded Downed).": {
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
@@ -28388,10 +28316,6 @@
   "Soul|~Restrain~|Squeezing Hug | Actives if Opponent gets a Number within the Bottom Forty Percent of their Evasion R": {
    "s": "built",
    "where": "fixed in v0.6.4.9 (Phase 1 sample failure); rules check p1.squeezingHug"
-  },
-  "Soul|~Restrain~|Sticky Goop | Double HP.": {
-   "s": "gap",
-   "why": "Dedicated Warrior (~Restrain~): Sticky Goop's HP isn't Doubled (claim check v28)"
   },
   "Soul|~Sensitivity~|Hold Back The Moan | Penalty lowered to -5.": {
    "s": "built",
@@ -28469,10 +28393,6 @@
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
-  "Soul|~Item Mastery~|Quick Draw | Newly Equipped Items can be used Twice immediately afterwards for 0 AP.": {
-   "s": "gap",
-   "why": "Dedicated Warrior (~Item Mastery~): Quick Draw: Newly Equipped Items used Twice immediately for 0 AP isn't built (only Blinding Draw has it) (claim check v28)"
-  },
   "Soul|~Item Mastery~|Quick Retrieval | Equipping a Dropped Item will grant One Extra AP to use on their Current Turn. Onl": {
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
@@ -28533,10 +28453,6 @@
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
-  "Soul|Tinker|Massage Therapist | All Pacification Equipment initiated by Lewd Rolls can be used Three Times in a ": {
-   "s": "gap",
-   "why": "Dedicated Warrior (~Item Mastery~): Massage Therapist's Three Times in a Row is only named in a log note (by hand) (claim check v28)"
-  },
   "Soul|Tinker|Professional Dom | All Pacification Equipment initiated by Violate Rolls will advance Three Stages w": {
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
@@ -28573,10 +28489,6 @@
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
-  "Soul|~Tech Savvy~|Code Swap | Can Swap out Two Traits.": {
-   "s": "gap",
-   "why": "Dedicated Warrior (~Tech Savvy~): Code Swap's Two Traits is only named in its message (the swap is by hand) (claim check v28)"
-  },
   "Soul|~Survival~|Power Rest | Resting will always Restore SP to Full.": {
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
@@ -28585,17 +28497,9 @@
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
-  "Soul|~Survival~|Gourmet Chef | +1 Turn Duration to Effects for Consumables they cook.": {
-   "s": "gap",
-   "why": "claim sample 2026-11-23: Consumables are a counter only (eating one applies no effects), so Dedicated Warrior's Gourmet Chef +1 Turn Duration has nothing to extend"
-  },
   "Soul|~Survival~|Explosive Cook | Can create Explosives during a Short Rest. For Hostile Surroundings or Enemy Territ": {
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
-  },
-  "Soul|~Survival~|Demolition Delight | Can Remotely Detonate Explosives they create for 1 AP.": {
-   "s": "gap",
-   "why": "Dedicated Warrior (~Survival~): remotely Detonating their Explosives for 1 AP isn't built (claim check v28)"
   },
   "Soul|~Survival~|Prepared Aid | Can create Medical Supplies during a Short Rest. For Hostile Surroundings or Enemy Te": {
    "s": "built",
@@ -28612,10 +28516,6 @@
   "Soul|~Survival~|Trick Shot | -10 Attack when using a Trick Shot.": {
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
-  },
-  "Soul|~Survival~|Proper Cleaning | Item Gemstone Mana is Fully Recovered.": {
-   "s": "gap",
-   "why": "Dedicated Warrior (~Survival~): Proper Cleaning fully recovering Item Gemstone Mana isn't built (claim check v28)"
   },
   "Soul|~Survival~|Alert | Ignore Consequences without the need to make a Struggle Roll.": {
    "s": "built",
@@ -30376,18 +30276,6 @@
   "Soul|Tainted|Incompatible with Miasma Immunity.": {
    "s": "built",
    "where": "entry Tainted (its data / registry record)"
-  },
-  "Soul|War Trophy|The Character molesting them can freely choose what Spell is used as long as it matches or is lower ": {
-   "s": "gap",
-   "why": "Tool Conversion: a War Trophy's Magic Trait Spells are offered up to the Tier; its Combat Spells (Polemokinesis) aren't (the partial table)"
-  },
-  "Soul|Obtainable with Parasitization|- Only Bestial, Fantastical, Tentacle, and Idios Kosmos Characteristics possessed by their parents c": {
-   "s": "gap",
-   "why": "Tool Conversion: the Seedbed's Copy is a Lowly Enemy tab; this Characteristic limit is said at the birth, the picker doesn't enforce it (the partial table)"
-  },
-  "Soul|Initiated By Lewd or Violate Roll|The Opponent will have their body shrunk, changing their Height to Mini and giving them the Super Mi": {
-   "s": "gap",
-   "why": "Tool Conversion: a Sentient Sex Doll is shrunk to Mini and Super Mini; nothing stops a Height change while it is one (the partial table)"
   },
   "Soul|Minion Recruitment|Having numbers on your side can make a world of difference. A Character can Create or Remove Minions": {
    "s": "gap",

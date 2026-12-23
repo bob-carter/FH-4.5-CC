@@ -1263,8 +1263,13 @@ REG("Dangerous Claws", {
   order: 30,
   // Retractable: "Can Disable and Enable Clawed Hands (Feet) for 0 AP"
   entryUI(st, o, list, i) {
-    if (!/Retractable/.test((tierOf(BYKEY[o.key], o, 1) || [""])[0])) return "";
-    return `<div class="small" style="margin-top:4px">${chk(`${list}.${i}.retr`, !!o.retr, "Claws Disabled (Retractable, 0 AP)")}</div>`;
+    const lab = (tierOf(BYKEY[o.key], o, 1) || [""])[0],
+      h =
+        (/Retractable/.test(lab) ? chk(`${list}.${i}.retr`, !!o.retr, "Claws Disabled (Retractable, 0 AP)") : "") +
+        (/^(Feet|Both)/.test(lab)
+          ? chk(`${list}.${i}.noAnchor`, !!o.noAnchor, "Don't spend 1 AP to resist being moved (Clawed Feet)")
+          : "");
+    return h ? `<div class="small" style="margin-top:4px">${h}</div>` : "";
   },
   // Clawed Feet: "Additional Effects can be given if the Character has Battle Dancer"
   ownWarn(st, o) {
@@ -2034,6 +2039,8 @@ REG("Extreme Stretchiness", {
         (computeFor(t).stats.BPD | 0) >= (C.stats.BPD | 0)
           ? " · " + tabName(t) + "'s BPD is at least theirs: they may pull them instead (1 AP)"
           : "";
+      const an = clawAnchor(t, "Extreme Stretchiness");
+      if (an) return an;
       pullStep(ST, t);
       return tabName(t) + " pulled Near" + bp;
     }

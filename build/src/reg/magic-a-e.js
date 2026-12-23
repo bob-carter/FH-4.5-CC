@@ -1578,7 +1578,7 @@ REG("Event Horizon", {
     turnStart(st, notes) {
       const H = TABS.find(t => t !== st && fxNamed(t, "Event Horizon") && rangeBetween(st, t) === "Near");
       if (!H || fxNamed(st, "Immoveable")) return;
-      const n = (hasName(st, "Lead Weight") ? 1 : 0) + (clawedFeet(st) ? 1 : 0);
+      const n = (hasName(st, "Lead Weight") ? 1 : 0) + (clawedFeet(st) && !clawFeetIn(st) ? 1 : 0);
       if (!n) return;
       if ((st.cur.ap | 0) >= n) {
         st.cur.ap -= n;

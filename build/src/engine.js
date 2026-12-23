@@ -1855,6 +1855,7 @@ function compute(st) {
   if (pole && !(st.cur && st.cur.entity)) C.spell = ADV.Polemokinesis.spells(pole, SS, g);
   else if ((st.cur && st.cur.entity) || endowOn(st, "Polemokinesis"))
     C.spell = ADV.Polemokinesis.spells(pkEndowRec(), SS, g); // Endow: every tier, no bonuses; an Entity: "Any Spell Tier can be Cast"
+  C.spell = tcWTSpells(st, C.spell); // a War Trophy's Combat Spells it was made to cast (reg/toolconv.js)
   // PP multipliers
   C.pp = {};
   const ppAll = g("PP");

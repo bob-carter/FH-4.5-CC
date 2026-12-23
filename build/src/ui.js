@@ -277,8 +277,14 @@ function rollTypeOptions(kind) {
   if (C.dice.BAR) o.push(["BAR", "Mana Barrier (d" + C.dice.BAR + ")"]);
   if (regRule(ST, "chastityBarrier")) o.push(["CHA", "Chastity Barrier"]);
   if (ST.items.some(i => i.eq && itemIs(i, "shield")) || morphOf(ST, "S").length) o.push(["SHD", "Shield (d100)"]);
-  if (!regRule(ST, "noCombatSpells"))
-    C.spell.forEach(s => o.push(["SPELL:" + s.tier, "Combat Spell · " + s.tier + " (" + s.dmg + " dmg)"]));
+  C.spell
+    .filter(s => s.wtBy || !regRule(ST, "noCombatSpells"))
+    .forEach(s =>
+      o.push([
+        "SPELL:" + s.tier,
+        "Combat Spell · " + s.tier + " (" + s.dmg + " dmg)" + (s.wtBy ? " · " + tabName(tabOf(s.wtBy)) + "'s" : "")
+      ])
+    );
   ownedTraitSpells(ST)
     .filter(t => !spellForms(ST).includes(t.name))
     .forEach(t =>
@@ -545,7 +551,7 @@ function renderS2() {
           ["Omni", "Omni"]
         ],
         R.spType || "Single"
-      )}</div>`
+      )}</div>${tcWTPick(ST)}`
     : "";
   // the roll's own extra controls (casting mode, Trait Spell and item controls, toggles, Pay Mana with…): the beta composer shows these
   const spellExtra = `${

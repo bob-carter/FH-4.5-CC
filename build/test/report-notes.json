@@ -1443,11 +1443,6 @@
    "Several Tsukumogami Items at once with one Dense Single-Target cast; the Animated Object using its Enhanced Item's Traits (Spell Traits on a Gemstone Accessory's Mana); its immunity to Resistance / Struggle / Sensitivity effects; being Grappled and Equipped by an Opponent (Escape with EPD, jerking them around, removed by an Escape against its ID); its Rolls by Item Classification (it gets every roll)."
   ],
   [
-   "Dedicated Warrior",
-   "The Mana exchange (MM / MR for Physical Traits, Roll Bonuses, BPD, SP, HP), the no-Mana rule and the Trait upgrades. MM and MR stay static through Amorphous Blob, the Shapeshifters, Cybernetics, Henshin, Magical Girl Transformation and Vibrancy.",
-   "Upgrades to Dressed For The Occasion and Code Swap (Two Traits): the swap itself is made by hand."
-  ],
-  [
    "Refined Gold",
    "Every Improved Soul Characteristic that matches a Tsukumogami Resonate (Idios Kosmos: Utility Mage, Mana Barrier, Chastity Barrier, Power Inverter, Miasma Immunity, Perfect Miasma Control, the three Transformations, Sexual Learning, Draconic Spirit, Holy, Demonic, Silver / Tarnished Heart, Inner Confidence, Idol Love, Reserved Spirit, Reckless Drive) or Mastery (the Koinos Kosmos table), while Deliberation is active; and Energy Blast, Magic Resistant, Master Of None, Extra Extraordinary, Prodigious Spellslinger, Special, Mana Powered, Apparition, Immortal, Mundane and Tool Conversion (Any Tool Form regardless of the Method).",
    "The Improved Faithful Companion, S.P.E.L.L Creation, The Art of War and Dramatic Call (those Characteristics aren't built themselves)."
@@ -1476,11 +1471,6 @@
    "Detachable",
    "Detaching / reattaching for 1 AP, Strong Impact (half the part's Max HP; not Ass or Genitalia), the Detached parts' Evasion / Offensive penalties (Lower Body: Evasion Disabled).",
    "A Detached part acting on its own (Actions, Reactionary Rolls), the Lower Body / Hips against the Main Body's HP, Pull Off, Binding a Detached part, Detached parts as separate characters."
-  ],
-  [
-   "Dangerous Claws",
-   "Clawed Hands and Feet tiers (Short, Long, Pincers, Jagged) and the Held Item penalties, as conditions; Clawed Feet's Additional Effects only with Battle Dancer; Bleed / Severed on claw attacks; Retractable's 0 AP Disable / Enable (a checkbox on the row: no claw effects while Disabled), with Damage when extended through Gloves or footwear; Gloves (except Fingerless) and Footwear, Socks, Roller Skates, Jet Boots impossible to Equip unless Disabled.",
-   "Clawed Feet spending 1 AP to prevent being moved by the listed Traits, Spells and Items."
   ],
   [
    "Projection",
@@ -1561,11 +1551,6 @@
    "Disenchant",
    "Disabling Enchanted Items' effects; undoing Fashionista and Item Shift; Enhanced Armory removed at a Rest.",
    "Undoing Berith: All That Glitters (Seal: Berith isn't built)."
-  ],
-  [
-   "Tool Conversion",
-   "The Conversion of an Opponent by each Method: Parasitization (Ejaculation, Pussy Juices, Orgasm with them inside, Milk), Objectification (each Successful Curse Roll), Robotification (Physical Attack, Lewd or Violate; Dedicated Warrior, Mundane and 0 MR immune); the six Stages and their Penalties; one Method per Opponent; Short and Long Rests; a Tool's Offensive, Barrier and Escape Rolls Disabled; the Tool Form picked (up to Two of the Method, Any with Refined Gold); every cure. The Forms Healslut (×10 / ×20 to whoever forces its Sensitivity Roll), War Trophy (its Magic Trait Spells up to the Tier, its Mana), Perverse Palladium (its Height Disabled; Equipped as a Victim Shield or Living Armor: its Weight, Damage Negation dice, the wearer's Evasion Disabled, the Shield Roll, the Main Body and Limb hits, the parts picked for Lewd and Violate, the Side and Back aims), Seedbed (Stage 5, the Struggle to delay, the Birth and its Copy as a Lowly Enemy tab), Sentient Sex Doll (shrunk to Mini and Super Mini by a Lewd or Violate Roll; Equipped as a Stretchable Onahole or Bad Dildo: the Lewd bonus, its Sensitivity Rolls, Stage 6, the Behemoth Cock, no Struggle against Violate), Battery Bitch (its Mana as a Draw source and the Mech's / Power Armor's power, its Sensitivity Rolls, carried along and held until Defeated) and Willing Tool (eligibility, its own Rolls, each Form's difference); the Tool Forms as Tech for EMP, Pulse Grenade, Hacking, Code Swap, Gremlin, Tech Savvy and Virtual Illness.",
-   "A War Trophy's Combat Spells (Polemokinesis); the Seedbed Copy's Characteristic limit (said at the birth, not enforced in the picker); nothing stops a Sentient Sex Doll's Height from changing."
   ]
  ],
  "boosts": [

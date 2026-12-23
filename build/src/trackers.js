@@ -484,6 +484,10 @@ function envReact(t) {
     c = charged(t),
     g = ev && ENC.groups.find(x => x.id === ev.group);
   if (!c || !g || chargeFixed(t)) return "";
+  if (c.sign === ev.sign ? groupOf(t) === g : groupOf(t) !== g) {
+    const an = clawAnchor(t, "Polarity Charge");
+    if (an) return an;
+  }
   if (c.sign === ev.sign) {
     if (groupOf(t) === g) {
       placeIn(t, "new");
@@ -510,7 +514,7 @@ function chargeApply(t, sign, group) {
     mem
       .filter(m => !chargeFixed(m))
       .forEach(m => {
-        if (groupOf(m) && groupOf(m).members.length > 1) placeIn(m, "new");
+        if (groupOf(m) && groupOf(m).members.length > 1 && !clawAnchor(m, "Polarity Charge")) placeIn(m, "new");
       });
     return ["Group charged " + sign + ": everyone repels and scatters Far (Charge dispelled)"]
       .concat(mem.some(chargeFixed) ? ["Lead Weight stays put"] : [], out)
@@ -532,12 +536,16 @@ function chargeApply(t, sign, group) {
       if (ENC.charges[0].sign === ENC.charges[1].sign) {
         // in the same group: both are placed Far from everyone and the Charges are dispelled; apart: they can't come together
         if (groupOf(a) && groupOf(a) === groupOf(b)) {
-          [a, b].filter(x => !chargeFixed(x)).forEach(x => placeIn(x, "new"));
+          const fix = [a, b].filter(x => chargeFixed(x)),
+            dug = [a, b].map(x => (fix.includes(x) ? "" : clawAnchor(x, "Polarity Charge")));
+          [a, b].forEach((x, i) => !fix.includes(x) && !dug[i] && placeIn(x, "new"));
+          out.push(...dug.filter(Boolean));
           out.push(
             "same Charges repel: " +
-              tabName(a) +
-              " and " +
-              tabName(b) +
+              ([a, b]
+                .filter((x, i) => fix.includes(x) || !dug[i])
+                .map(tabName)
+                .join(" and ") || "no one") +
               " placed Far from everyone" +
               ([a, b].some(chargeFixed) ? " (Lead Weight stays put)" : ""),
             chargeDrop(TAB_ID(a)),
@@ -547,7 +555,14 @@ function chargeApply(t, sign, group) {
       } else {
         const dist = rangeBetween(a, b);
         // the one Charged last is pulled to the other; Lead Weight isn't moved, but pulls the other one to them
-        const mover = !chargeFixed(b) ? b : !chargeFixed(a) ? a : null,
+        const dug = [],
+          held = x => {
+            if (chargeFixed(x)) return true;
+            const d = groupOf(a) !== groupOf(b) && clawAnchor(x, "Polarity Charge");
+            if (d) dug.push(d);
+            return !!d;
+          };
+        const mover = !held(b) ? b : !held(a) ? a : null,
           anchor = mover === b ? a : b;
         if (mover && groupOf(anchor) && groupOf(mover) !== groupOf(anchor)) placeIn(mover, groupOf(anchor).id);
         const stuck = [a, b].filter(x => !(isAlly(x, ST) && regFirst("chargeCushion", ST, x)));
@@ -573,7 +588,9 @@ function chargeApply(t, sign, group) {
         out.push(
           mover
             ? "opposite Charges attract: " + tabName(mover) + " pulled to " + tabName(anchor)
-            : "opposite Charges attract, but both are Lead Weight: neither moves"
+            : "opposite Charges attract, but " +
+                (dug.length ? "neither can be moved" : "both are Lead Weight: neither moves"),
+          ...dug
         );
         out.push(...regFire("chargeAttract", ST, a, b, dist).filter(x => typeof x === "string"));
       }

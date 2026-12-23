@@ -1652,6 +1652,11 @@
   "dnOffP": {
    "lifetime": "saved",
    "cleared": []
+  },
+  "seedKeys": {
+   "lifetime": "saved",
+   "note": "Seedbed: the Characteristics the twisted Copy can choose from, its parents' (reg/toolconv.js)",
+   "cleared": []
   }
  }
 }
