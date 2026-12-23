@@ -91,12 +91,9 @@ const lastSecs = (t, e) =>
     const y = x.on !== false && BYKEY[x.key];
     return y && y.b === "Body" && y.g === e.g && y.s === "Secondary" && !TENT_UNIQUE.includes(y.n);
   });
-// "Will Replace their Current Characteristic if it is the Same Characteristic but with a Different Subcategory": Lead / Feather Weight,
-// and the three Missing Limb ones, are each other's Subcategories
-const LAST_KIN = [
-  ["Lead Weight", "Feather Weight"],
-  ["Armless", "Legless", "Headless"]
-];
+// "Lead will Replace Feather and vice versa". Armless, Legless and Headless are three Characteristics: they stack (user ruling
+// 2026-12-23)
+const LAST_KIN = [["Lead Weight", "Feather Weight"]];
 // what a Lasting Characteristic e replaces on t (null: nothing)
 function lastRep(t, e, c) {
   const on = t.chars.filter(x => x.on !== false && BYKEY[x.key]),

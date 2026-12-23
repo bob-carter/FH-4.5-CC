@@ -46558,5 +46558,17 @@
    "b": "Body",
    "q": "Their Missing Leg has been replaced with a Prosthetic, allowing them to still move, but limiting their options. This Prosthetic is considered a Wearable Unique Item with 20 OD for their Main Body. The Destruction or Loss of their Prosthetic will result in their inability to Physically Changing Position while Grounded and use Any Actions associated with Legs."
   }
+ ],
+ "v275.consLimbs": [
+  {
+   "b": "Items",
+   "q": "Lasting Effects The Turn Duration of the last Consumable will only replace the previous one if they are part of the Same Characteristic Category. Humanoid Main Characteristic Gain or Replace 1 Main Characteristic. Replaces their Current Characteristic if it belongs in the Same Category. Humanoid Secondary Characteristic Gain or Replace 1 Secondary Characteristic. Will Replace their Current Characteristic if it exceeds the Max allowed in the Same Category. What is Replaced can be chosen. Can only be used if the prerequisite for the Characteristic is met. Bestial Characteristic Gives, Replaces, or Removes 1 Bestial Characteristic. Will Replace their Current Characteristic if it is the Same Characteristic but with a Different Subcategory. Multi Fantastical Characteristic Gives, Replaces, or Removes 1 Multi Fantastical Characteristic. Will Replace their Current Characteristic if it is the Same Characteristic but with a Different Subcategory. Missing Limb Fantastical Characteristic Gives, Replaces, or Removes Armless, Legless, or Headless. Will Replace their Current Characteristic if it is the Same Characteristic but with a Different Subcategory. Weight Fantastical Characteristic Gives, Replaces, or Removes either Lead or Feather Weight. Lead will Replace Feather and vice versa. Tentacle Main Characteristic Gain, Replace, or Remove 1 Main Characteristic. The Removal Effect does not need to specifically target a Main Characteristic to work. Removing will automatically Remove all Tentacle Secondary Characteristics. Tentacle Secondary Characteristic Gain or Replace 1 Secondary Characteristic. Will Replace their Current Characteristic if it exceeds the Max allowed in the Same Category. What is Replaced can be chosen. Can only be used if the prerequisite for the Characteristic is met."
+  }
+ ],
+ "v275.rapeGrab": [
+  {
+   "b": "Body",
+   "q": "- They are classified as an Unique Item, allowing Characters to Equip and use any of the Pacification Equipment Integrated inside them. Their Weight is the Combined Weight of All Integrated Pacification Equipment."
+  }
  ]
 }

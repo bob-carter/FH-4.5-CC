@@ -990,7 +990,9 @@ function rapeBack(r) {
       }
   return "";
 }
-// the Objects st can Equip: Near and free to be taken (an Ally, or one Defeated, shut down or with its Evasion Disabled)
+// the Objects st can Equip: Near, and an Ally or one held by a Grapple st landed (user ruling 2026-12-23)
+const grappledBy = (t, st) =>
+  Object.keys(t.boundBy || {}).some(p => t.bound[p] && (t.boundBy[p] || {}).by === TAB_ID(st));
 const rapeCan = st =>
   TABS.filter(
     t =>
@@ -999,7 +1001,7 @@ const rapeCan = st =>
       !rapeWearer(t) &&
       !rapeRec(st) &&
       rangeBetween(st, t) === "Near" &&
-      (isAlly(t, st) || defeatedNow(t) || (t.cur.mm | 0) <= 0 || computeFor(t).dice.disabled.has("EVA"))
+      (isAlly(t, st) || grappledBy(t, st))
   );
 // "Any Character Equipped with them can use their Traits … Once depleted to Zero, the Character … can no longer use their Traits"
 const rapeTraits = st =>

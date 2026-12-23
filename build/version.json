@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.274.0",
+  "version": "0.7.275.0",
   "changelog": [
+    {
+      "v": "0.7.275.0",
+      "date": "2026-12-23",
+      "notes": [
+        "Consumable Connoisseur: Armless, Legless and Headless stack instead of replacing each other.",
+        "R.A.P.E Object: an Opponent has to land a Grapple on it before they can Equip it, whatever its state. An Ally still just spends 1 AP."
+      ]
+    },
     {
       "v": "0.7.274.0",
       "date": "2026-12-23",
