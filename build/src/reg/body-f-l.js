@@ -354,19 +354,97 @@ function handicapGone(st, owned) {
   if (!h) return [];
   return [["Left Arm"], ["Left Arm", "Right Arm"], ["Left Leg"], ["Left Leg", "Right Leg"]][h[0].tier | 0] || [];
 }
-// "This Prosthetic is considered a Wearable Unique Item with 20 OD for their Main Body" (o.pros: its OD left, 20 when unset)
-const prosOD = o => ((o.tier | 0) >= 2 ? (o.pros == null || o.pros === "" ? 20 : Math.max(0, o.pros | 0)) : 0);
+// "This Prosthetic is considered a Wearable Unique Item with 20 OD for their Main Body": an Item on the sheet (its prosOf = this
+// record's id; o.prosGiven: it was made), one for both Legs. o.pros / o.prosLost: its OD and loss in saves from before v0.7.274.0
+const prosItem = (st, o) => (st.items || []).find(x => x.prosOf === o.id);
+const prosMax = x => itemProps(BYKEY[x.key], x).od || 20;
+const prosOD = (st, o) => {
+  if ((o.tier | 0) < 2) return 0;
+  const x = prosItem(st, o);
+  if (x) return Math.max(0, x.od ?? prosMax(x));
+  return o.prosGiven ? 0 : o.pros == null || o.pros === "" ? 20 : Math.max(0, o.pros | 0);
+};
+function prosGive(st, o) {
+  const od = prosOD(st, Object.assign({}, o, { prosGiven: 0 })),
+    lost = !!o.prosLost;
+  st.items = st.items.filter(x => x.prosOf !== o.id);
+  giveItem(st, "Something of Note", "Prosthetic Leg" + ((o.tier | 0) === 3 ? "s" : ""), {
+    prosOf: o.id,
+    mode: "Wearable",
+    wtype: "Body Adornment",
+    wSet: "Feathery",
+    odMax: 20,
+    noCost: 1
+  });
+  const x = prosItem(st, o);
+  if (x && od < 20) x.od = od;
+  if (x && od <= 0) x.broken = 1;
+  if (x && lost) x.eq = false;
+  o.prosGiven = 1;
+  delete o.pros;
+  delete o.prosLost;
+}
+// "Unlike other Unique Items, it is compatible with the following Modifications"
+const PROS_MODS = [
+  "Material Means",
+  "Gemstone Accessory",
+  "Enhanced Armory",
+  "Malice Infused",
+  "Profane",
+  "Sanctified",
+  "Tsukumogami"
+];
 // "The Destruction or Loss of their Prosthetic will result in their inability to Physically Changing Position while Grounded and use
 // Any Actions associated with Legs"
-const prosGone = o => (o.tier | 0) >= 2 && (prosOD(o) <= 0 || !!o.prosLost);
+const prosGone = (st, o) => {
+  if ((o.tier | 0) < 2) return false;
+  const x = prosItem(st, o);
+  return prosOD(st, o) <= 0 || (x ? !itemActive(x) : !!o.prosLost);
+};
 REG("Handicapped", {
   order: 30,
   entryUI(st, o, list, i) {
     if ((o.tier | 0) < 2) return "";
-    return `<div class="small" style="margin-top:4px"><label class="inline">Prosthetic OD ${num(`${list}.${i}.pros`, prosOD(o), "xs", 'min="0" max="20"')} / 20</label> ${chk(`${list}.${i}.prosLost`, !!o.prosLost, "Lost")}${prosGone(o) ? ' <span class="chip neg">can\'t move while Grounded or use Legs</span>' : ""}</div>`;
+    const x = prosItem(st, o);
+    return `<div class="small" style="margin-top:4px">Prosthetic: ${x ? prosOD(st, o) + " / " + prosMax(x) + " OD (in their Items)" : "none"}${prosGone(st, o) ? ' <span class="chip neg">can\'t move while Grounded or use Legs</span> <button class="sm" data-a="prosNew">New Prosthetic</button>' : ""}</div>`;
+  },
+  actions: {
+    prosNew() {
+      const o = recOf(ST, "Handicapped");
+      if (!o) return;
+      ST.items = ST.items.filter(x => x.prosOf !== o.id); // the broken one goes: the new one doesn't take its OD
+      delete o.prosGiven;
+      prosGive(ST, o);
+      log("Prosthetic", tabName(ST) + " has a new Prosthetic (20 OD)");
+      commit();
+    }
+  },
+  sync(st, o) {
+    if ((o.tier | 0) < 2) {
+      if (prosItem(st, o)) st.items = st.items.filter(x => x.prosOf !== o.id);
+      delete o.prosGiven;
+    } else if (!o.prosGiven) prosGive(st, o);
+  },
+  // both Legs: Incompatible with Battle Dancer, Right To Bear Legs and All Movement Traits
+  ownWarn(st, o) {
+    if ((o.tier | 0) !== 3) return [];
+    const L = ["Battle Dancer", "Right To Bear Legs"]
+      .filter(n => hasName(st, n))
+      .concat(
+        st.traits.filter(x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].g === "Movement").map(x => BYKEY[x.key].n)
+      );
+    return L.length ? ["Missing both Legs: Incompatible with " + [...new Set(L)].join(", ")] : [];
+  },
+  always: {
+    // the Characteristic removed: its Prosthetic goes with it
+    sync(st) {
+      if (!(st.items || []).some(x => x.prosOf)) return;
+      const ids = new Set(TABS.flatMap(t => (t.chars || []).map(c => c.id)));
+      st.items = st.items.filter(x => !x.prosOf || ids.has(x.prosOf));
+    }
   },
   moveStop(st, o) {
-    if (prosGone(o) && grounded(st))
+    if (prosGone(st, o) && grounded(st))
       return tabName(st) + "'s Prosthetic is Destroyed or Lost: can't Physically Change Position while Grounded.";
   },
   // missing both Arms: no holding or equipping Items
@@ -378,7 +456,7 @@ REG("Handicapped", {
       k = o.tier | 0;
     if (k === 1 && (OFFR.includes(t) || t.startsWith("SPELL:") || t.startsWith("TSPELL:")))
       return ["Missing both Arms", "No Offensive Rolls or Spells"];
-    if (prosGone(o) && /Leg/.test(st.roll.part || ""))
+    if (prosGone(st, o) && /Leg/.test(st.roll.part || ""))
       return ["Prosthetic", "Destroyed or Lost: no Actions associated with Legs"];
     if (k === 3 && /Leg/.test(st.roll.part || "")) return ["Missing both Legs", "Rolls with Legs are disabled"];
   },
@@ -494,8 +572,27 @@ REG("Legless", {
 const rootedIn = o => !!(o.c || {})["Entrenched (EVA dice d10)"];
 // Multi-Tentacled: +4 Offensive per Tentacle for whoever targets one; damage to a Tentacle also hits the Main Body
 // (its Tentacle AP, and the AP a Tentacle at 0 HP takes away: engine.js, Tentacle AP)
+const TENT_HP = new WeakMap(); // each character's Tentacle HP at the last commit, by their hp record (not saved state)
 REG("Multi-Tentacled", {
   order: 30,
+  // "all HP Restored to Tentacles will Restore HP to the Main Body": what the Tentacles gained since the last commit
+  sync(st) {
+    const c = computeFor(st),
+      now = {};
+    c.parts.filter(p => /^Tentacle/.test(p.n)).forEach(p => (now[p.n] = [c.hpOf(p.n), c.maxOf(p.n)]));
+    const was = TENT_HP.get(st.hp);
+    TENT_HP.set(st.hp, now);
+    if (!was) return;
+    const n = Object.keys(now).reduce(
+        (a, p) => a + (was[p] && was[p][1] === now[p][1] ? Math.max(0, now[p][0] - was[p][0]) : 0),
+        0
+      ),
+      mb = c.hpOf("Main Body"),
+      to = Math.min(c.maxOf("Main Body"), mb + n);
+    if (n <= 0 || to <= mb) return;
+    st.hp["Main Body"] = to;
+    bcLog(st, "Multi-Tentacled", "HP Restored to the Tentacles: Main Body +" + (to - mb) + " HP as well");
+  },
   targetPen(st, o, v, Rl) {
     const sr = curSR(),
       part = (sr && sr.part) || Rl.vsPart || "";

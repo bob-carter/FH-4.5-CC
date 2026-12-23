@@ -98,6 +98,7 @@ const CONS_FX = [
   ["MM", "Mana (20% of Max Mana)"],
   ["PP", "PP (50)"],
   ["status", "A Status Effect"],
+  ["tox", "A Toxin (Toxicology)"],
   ["WC", "Weight Capacity (6)"],
   ["CORR", "Corruption (5)"],
   ["BPD", "Base Physical Damage (4)"],
@@ -161,6 +162,9 @@ function apoStatus(t, n) {
   statusHook(t, n);
   return n + " on " + (P.length ? P.map(p => p.n).join(", ") : "no body part");
 }
+// "Toxicology is required to apply this Effect. Only Toxins possessed by the Character or their Allies can be used"
+const toxShared = (st, t, n) =>
+  [st, t].concat(TABS.filter(x => isAlly(x, t) || isAlly(x, st))).some(x => TOX[toxOf(x)] === n);
 function consApply(st, o, t, lt) {
   const fx = o.fx || "HP",
     up = (o.sign || "+") === "+",
@@ -193,6 +197,15 @@ function consApply(st, o, t, lt) {
     }
     return dropStatus(t, [n]).length ? n + " removed" : "no " + n + " to remove";
   }
+  if (fx === "tox") {
+    const n = o.fxArg || TOX[0];
+    if (!toxShared(st, t, n)) return "needs Toxicology with " + n + " (the Character or an Ally)";
+    if (up) return toxApply(t, st, n, 50); // no Roll inflicts it: the default Roll Strength
+    const e = fxNamed(t, "Toxin: " + n);
+    if (!e) return "no " + n + " to remove";
+    removeEffect(t, e.id);
+    return n + " removed";
+  }
   if (fx === "other") return "apply its effect from the rule text";
   const k = fx === "roll" ? o.fxArg || "ATT" : fx,
     turns = lt || consTier(o).turns * (o.chefHat ? 2 : 1) + consChefDW(st, o); // Chef Hat: made during a Rest with Brown Bagger, Turn Duration doubled
@@ -215,9 +228,7 @@ function consApply(st, o, t, lt) {
   }
   if (!o.apo && fx === "toxImm") {
     const n = o.fxArg || TOX[0];
-    // Toxicology is required: Only Toxins possessed by the Character or their Allies can be used
-    if (![st, t].concat(TABS.filter(x => isAlly(x, t))).some(x => hasName(x, "Toxicology")))
-      return "needs Toxicology (the Character or an Ally)";
+    if (!toxShared(st, t, n)) return "needs Toxicology with " + n + " (the Character or an Ally)";
     if ((o.sign || "+") === "-") {
       const had = fxList(t).filter(e => (e.immune || []).includes("Toxin: " + n));
       had.forEach(e => (e.immune = e.immune.filter(x => x !== "Toxin: " + n)));
@@ -251,7 +262,39 @@ const consTwo = (st, o) => !!o.chef || hasName(st, "Gourmet Chef");
 // Dedicated Warrior (~Survival~): "Gourmet Chef | +1 Turn Duration to Effects for Consumables they cook"
 const consChefDW = (st, o) =>
   !o.apo && ((o.chef && o.chefDW) || (hasName(st, "Gourmet Chef") && regRule(st, "dwUpgrades"))) ? 1 : 0;
-const consSecond = o => Object.assign({}, o, { fx: o.fx2 || "HP", sign: o.sign2 || "+", fxArg: o.fxArg2 });
+const consSecond = o =>
+  Object.assign({}, o, {
+    fx: o.fx2 || "HP",
+    sign: o.sign2 || "+",
+    fxArg: o.fxArg2,
+    fxTier: o.fxTier2,
+    fxRep: o.fxRep2
+  });
+// a Characteristic's Subcategory, and what it replaces past the Max of its Category
+function consCharUI(o, pre, k) {
+  const e = apoEntry(o["fxArg" + k] || "");
+  if (!e || e.b !== "Body" || (o["sign" + k] || "+") === "-") return "";
+  const L = lastSecs(useTarget(ST, o) || ST, e),
+    full = L.length >= (SEC_MAX[e.g] || 99) && e.s === "Secondary";
+  return (
+    (Array.isArray(e.t) && e.t.length
+      ? sel(
+          pre + "fxTier" + k,
+          e.t.map((t, j) => [j, t[0]]),
+          o["fxTier" + k] | 0,
+          'style="width:auto" title="Its Subcategory"'
+        )
+      : "") +
+    (full
+      ? `<label class="inline">replaces ${sel(
+          pre + "fxRep" + k,
+          L.map(x => [x.key, BYKEY[x.key].n]),
+          o["fxRep" + k] || L[L.length - 1].key,
+          'style="width:auto"'
+        )}</label>`
+      : "")
+  );
+}
 // one Effect's pickers (k "": the first; "2": the second)
 function consFxUI(o, i, k) {
   const fx = o["fx" + k] || "HP",
@@ -261,8 +304,8 @@ function consFxUI(o, i, k) {
       ? sel(
           pre + "sign" + k,
           [
-            ["+", fx === "status" ? "inflict" : "+"],
-            ["-", fx === "status" ? "remove" : "−"]
+            ["+", fx === "status" || fx === "tox" ? "inflict" : "+"],
+            ["-", fx === "status" || fx === "tox" ? "remove" : "−"]
           ],
           o["sign" + k] || "+",
           'style="width:auto"'
@@ -278,10 +321,10 @@ function consFxUI(o, i, k) {
         )
       : fx === "status" || fx === "immune"
         ? sel(pre + "fxArg" + k, Object.keys(STATUS), o["fxArg" + k] || "Bleed", 'style="width:auto"')
-        : fx === "toxImm"
+        : fx === "toxImm" || fx === "tox"
           ? sel(pre + "fxArg" + k, TOX, o["fxArg" + k] || TOX[0], 'style="width:auto"')
           : CONS_APO.includes(fx)
-            ? `<input class="s" data-bind="${pre}fxArg${k}" value="${esc(o["fxArg" + k] || "")}" list="apoArgs" placeholder="name" style="width:130px">${apoArgList()}`
+            ? `<input class="s" data-bind="${pre}fxArg${k}" value="${esc(o["fxArg" + k] || "")}" list="apoArgs" placeholder="name" style="width:130px">${apoArgList()}${fx === "char" ? consCharUI(o, pre, k) : ""}`
             : ""
   }`;
 }

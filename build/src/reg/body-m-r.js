@@ -898,17 +898,257 @@ const RAPE_IMM_L = [
     "Ointment"
   ],
   RAPE_IMM_G = ["Vitakinesis", "Animakinesis", "Hemokinesis", "Polymorphism", "Sanitization"];
+const RAPE_N = "Refined Automatonic Pacification Equipment (R.A.P.E)";
+const rapeRec = t =>
+  ((t && t.chars) || []).find(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === RAPE_N) || null;
+const rapeAdv = t => {
+  const o = rapeRec(t);
+  return o ? advOf(o, BYKEY[o.key]) : null;
+};
+const rapeIsObj = t => (rapeAdv(t) || {}).form === "Object";
+const rapePart = p => /Main Body|Arm|Tail|Tongue|Tentacle/.test(p);
+const rapeInteg = t => ((rapeAdv(t) || {}).integ || []).filter(r => BYKEY[r.key] && r.part);
+// "Their Weight is the Combined Weight of All Integrated Pacification Equipment"
+const rapeWeight = t => rapeInteg(t).reduce((a, r) => a + (itemProps(BYKEY[r.key], {}).w || 0), 0);
+// Integrated Pacification Equipment: each piece is an Item on the unit's sheet (rpIn = its row in adv.integ, bpIn = its Body Part: never
+// dropped or taken, no Weight of its own), used through the roll panel's Use with that Body Part. Placed on someone it is away (its
+// copy in peApplied) until it comes off (peOff brings it back). An Object is a Unique Item: whoever Equips it holds an Item {rpTab: the
+// unit} and copies of its pieces (rpOf), and can use its Traits with the unit's Mana
+const rapeAway = id => TABS.some(t => (t.peApplied || []).some(r => r.src && r.src.rpIn === id));
+const rapeHeld = st => {
+  const out = [];
+  for (const o of (st && st.items) || []) {
+    const t = o.rpTab && itemActive(o) && tabOf(o.rpTab);
+    if (t && t !== st && rapeIsObj(t)) out.push([t, o]);
+  }
+  return out;
+};
+const rapeWearer = t => TABS.find(A => A !== t && (A.items || []).some(o => o.rpTab === TAB_ID(t))) || null;
+function rapeSync(st) {
+  if (!rapeRec(st) && !(st.items || []).some(o => o.rpIn || o.rpTab)) return;
+  // an Object put down, or no longer one
+  st.items = st.items.filter(o => {
+    if (!o.rpTab) return true;
+    const t = tabOf(o.rpTab);
+    return !!t && rapeIsObj(t) && o.eq && !o.dropped;
+  });
+  rapeInteg(st).forEach(r => (r.id = r.id || uid()));
+  const want = rapeInteg(st)
+    .map(r => ({ r, of: "", part: r.part }))
+    .concat(rapeHeld(st).flatMap(([t, o]) => rapeInteg(t).map(r => ({ r, of: TAB_ID(t), slot: o.slot || "" }))))
+    .filter(w => w.r.id && !rapeAway(w.r.id));
+  const is = (o, w) => o.rpIn === w.r.id && o.key === w.r.key && (o.rpOf || "") === w.of;
+  st.items = st.items.filter(o => !o.rpIn || want.some(w => is(o, w)));
+  want.forEach(w => {
+    let o = st.items.find(x => is(x, w));
+    if (!o) {
+      o = {
+        id: uid(),
+        key: w.r.key,
+        tier: w.r.tier | 0,
+        tier2: 0,
+        v: 0,
+        k: {},
+        c: {},
+        on: true,
+        qty: 1,
+        mods: [],
+        noCost: 1,
+        rpIn: w.r.id
+      };
+      if (w.r.od != null) o.od = w.r.od;
+      if (w.of) o.rpOf = w.of;
+      st.items.push(o);
+    }
+    o.eq = true;
+    o.holdWear = 1; // used, never worn by the unit itself
+    delete o.dropped;
+    if (w.part) o.bpIn = w.part;
+    else o.slot = w.slot;
+  });
+  if (rapeRec(st)) integSync(st); // the slot of each piece, and whether its Body Part can use it now
+  rapePick(st);
+}
+// a roll with an Integrated piece is made with its Body Part; an Object's Grapple, Lewd and Violate always use one that allows the roll
+function rapePick(st) {
+  const R = st.roll;
+  if (!R || !["GRA", "LEW", "VIO"].includes(R.type)) return;
+  if (!R.peUse && rapeIsObj(st)) {
+    const o = peUsable(st, R.type).find(x => x.rpIn && (!R.part || x.bpIn === R.part)) || peUsable(st, R.type)[0];
+    if (o) R.peUse = o.id;
+  }
+  const o = R.peUse && (st.items || []).find(x => x.id === R.peUse);
+  if (o && o.rpIn && o.bpIn) R.part = o.bpIn;
+}
+// a piece that came off goes back to its Body Part with the OD it has left
+function rapeBack(r) {
+  for (const t of TABS)
+    for (const x of rapeInteg(t))
+      if (x.id === r.src.rpIn) {
+        if (r.odMax && r.od < r.odMax) x.od = Math.max(0, r.od | 0);
+        return " · back in " + tabName(t) + "'s " + x.part;
+      }
+  return "";
+}
+// the Objects st can Equip: Near and free to be taken (an Ally, or one Defeated, shut down or with its Evasion Disabled)
+const rapeCan = st =>
+  TABS.filter(
+    t =>
+      t !== st &&
+      rapeIsObj(t) &&
+      !rapeWearer(t) &&
+      !rapeRec(st) &&
+      rangeBetween(st, t) === "Near" &&
+      (isAlly(t, st) || defeatedNow(t) || (t.cur.mm | 0) <= 0 || computeFor(t).dice.disabled.has("EVA"))
+  );
+// "Any Character Equipped with them can use their Traits … Once depleted to Zero, the Character … can no longer use their Traits"
+const rapeTraits = st =>
+  rapeHeld(st)
+    .filter(([t]) => infMana(t) || (t.cur.mm | 0) > 0)
+    .flatMap(([t]) =>
+      (t.traits || [])
+        .filter(o => o.on !== false && BYKEY[o.key] && !(st.traits || []).some(x => x.key === o.key))
+        .map(o => [o, t])
+    );
+const rapeSpellRecs = st =>
+  rapeTraits(st).map(([o, t]) => Object.assign({}, o, { id: "rp." + TAB_ID(t) + "." + o.id, rapeBy: TAB_ID(t) }));
+// the unit whose Trait n is (none when they have it themselves): it pays the Mana
+const rapeOwnerOf = (st, n) => (rapeTraits(st).find(([o]) => BYKEY[o.key].n === n) || [])[1] || null;
+let RAPE_PAY = null; // {st, by}: while an ability of a unit's Trait is used
+function rapePays(st, n, f) {
+  const by = rapeOwnerOf(st, n);
+  if (!by) return f();
+  RAPE_PAY = { st, by };
+  try {
+    return f();
+  } finally {
+    RAPE_PAY = null;
+  }
+}
+function rapePayer(st) {
+  if (RAPE_PAY && RAPE_PAY.st === st) return RAPE_PAY.by;
+  const t = (st && st.roll && st.roll.type) || "";
+  if (t.startsWith("SR:")) return rapeOwnerOf(st, t.slice(3));
+  if (!t.startsWith("TSPELL:rp.")) return null;
+  const o = rapeSpellRecs(st).find(x => x.id === t.slice(7));
+  return o ? tabOf(o.rapeBy) : null;
+}
+// Propulsion: the Trait it gives, and what a Successful Attack Disables
+const RAPE_LIFT = { "Power Efficient Propulsion": ["Levitation", 1], "Powered Propulsion": ["Flight", 2] };
+const rapeLift = t => RAPE_LIFT[(rapeAdv(t) || {}).move] || null;
+function rapeDisrupt(st) {
+  const L = rapeLift(st);
+  if (!L) return "";
+  const [n, k] = L;
+  addEffect(st, {
+    name: n + " disrupted",
+    src: "R.A.P.E movement",
+    unique: 1,
+    dis: ["EVA"],
+    turns: k,
+    flags: { liftOff: n }
+  });
+  (st.cur.sustain || [])
+    .filter(s => s.name === n)
+    .slice()
+    .forEach(s => sustainCancel(st, s.link, "Propulsion disrupted"));
+  return n + " and Evasion Disabled for " + k + " turn" + (k > 1 ? "s" : "");
+}
 REG("Refined Automatonic Pacification Equipment (R.A.P.E)", {
   order: 20,
+  // Integrated Pacification Equipment sits in its Body Parts as an Integrated Item does (reg/integ.js)
+  integrates: { parts: (st, c) => c.parts.map(p => p.n).filter(rapePart), max: () => Infinity },
+  // Power Efficient Propulsion: Automatically Given Levitation; Powered Propulsion: the Flight Trait
+  boosts: {
+    label: "R.A.P.E Propulsion",
+    on: st => !!rapeLift(st),
+    grant: st => (rapeLift(st) ? [rapeLift(st)[0]] : []),
+    traits: {}
+  },
+  // "Successful Attacks Against Enemy Will Disable Levitation and Evasion For 1 Turn" (Flight: 2 Turns)
+  struck(st, o, A, p) {
+    if (p && (p.type === "ATT" || p.type === "SPELL")) return rapeDisrupt(st);
+  },
+  preRoll(st) {
+    rapePick(st);
+  },
+  ability: {
+    name: "Equip R.A.P.E",
+    cost: { AP: 1 },
+    open: () => rapeCan(ST).length > 0,
+    shown: () => rapeCan(ST).length > 0,
+    skipOnce: () => true,
+    ui: () =>
+      sel(
+        "",
+        rapeCan(ST).map(t => [TAB_ID(t), tabName(t) + " (Weight " + rapeWeight(t) + ")"]),
+        "",
+        'class="abil-in" data-in="t" style="width:auto"'
+      ),
+    use: i => {
+      const L = rapeCan(ST),
+        t = L.find(x => TAB_ID(x) === i.t) || L[0];
+      if (!t) return false;
+      giveItem(ST, itemFor("other"), "R.A.P.E: " + tabName(t), {
+        rpTab: TAB_ID(t),
+        mode: "Held",
+        wtype: "R.A.P.E",
+        wSet: "Feathery",
+        noCost: 1
+      });
+      const o = ST.items[ST.items.length - 1],
+        why = regFirst("equipDeny", ST, o) || heldAssign(ST, o);
+      if (why) {
+        ST.items.pop();
+        note(why + ".");
+        return false;
+      }
+      return (
+        tabName(t) + " Equipped (Weight " + rapeWeight(t) + "): its Integrated Equipment and its Traits can be used"
+      );
+    }
+  },
+  always: {
+    sync(st) {
+      rapeSync(st);
+      // a Spell of the unit's kept up: only while it is Equipped and has Mana
+      (st.cur.sustain || [])
+        .filter(
+          s => s.rapeBy && !rapeHeld(st).some(([t]) => TAB_ID(t) === s.rapeBy && (infMana(t) || (t.cur.mm | 0) > 0))
+        )
+        .slice()
+        .forEach(s => sustainCancel(st, s.link, "the R.A.P.E's Traits can't be used any more"));
+    },
+    extraWeight: (st, w) => rapeHeld(st).reduce((a, [t]) => a + rapeWeight(t), w),
+    upkeep(st, s) {
+      const t = s.rapeBy && tabOf(s.rapeBy);
+      if (!t || manaHave(t) < s.cost) return;
+      manaSpend(t, s.cost);
+      return s.name + " sustained (−" + s.cost + " Mana, " + tabName(t) + "'s)";
+    },
+    companions(st, g) {
+      const L = rapeHeld(st)
+        .map(([t]) => t)
+        .filter(t => groupOf(t) !== g);
+      L.forEach(t => placeIn0(t, g.id));
+      return L.length ? L.map(tabName).join(", ") + " carried along (Equipped)" : "";
+    }
+  },
   rules: { scentless: 1 }, // Nosey Snout can't smell them
   // Mana at Zero: shut down, no longer able to fight
   block(st) {
     if (inBattle() && (st.cur.mm | 0) <= 0) return ["R.A.P.E", "Mana is Zero: shut down"];
+    const ts = curTraitSpell(),
+      off = ts && fxFlag(st, "liftOff");
+    if (off && off.flags.liftOff === ts.name) return [ts.name, "Disabled by a Successful Attack"];
   },
   // the Power Source: Costs for its two Kinesis groups Halved (Rounded Down)
   manaCost(st, o, v) {
     const A = advOf(o, BYKEY[o.key]),
-      ts = curTraitSpell();
+      ts = curTraitSpell(),
+      L = rapeLift(st);
+    // Propulsion: Levitation doesn't Cost Mana; Flight's Cost is Halved (Rounded Down)
+    if (L && ts && ts.name === L[0]) return L[0] === "Levitation" ? 0 : fl(v / 2);
     if (A.power && ts && ts.e && (TECH_SRC[A.power] || []).includes(ts.e.g)) return fl(v / 2);
   },
   // Wheels / Tracks: changing Positions costs no AP
@@ -1016,7 +1256,7 @@ REG("Refined Automatonic Pacification Equipment (R.A.P.E)", {
         warns.push("Objects are incompatible with all Body Characteristics: " + bodyC.join(", "));
       if (ST.status.length)
         warns.push("Immune to all Status Effects, but " + ST.status.map(s => s.name).join(", ") + " is active");
-      if (ST.items.some(x => x.eq)) warns.push("R.A.P.E can't equip Items");
+      if (ST.items.some(x => x.eq && !x.rpIn)) warns.push("R.A.P.E can't equip Items");
       Object.keys(used).forEach(p => {
         if (used[p] > 1) warns.push(p + " has " + used[p] + " integrated items; the limit is one per body part");
       });
@@ -1028,7 +1268,7 @@ REG("Refined Automatonic Pacification Equipment (R.A.P.E)", {
       <div><label>Power Source</label>${sel(`chars.${i}.adv.power`, [["", "— choose Elemental —"]].concat(Object.keys(RAPE_PWR)), A.power || "")}<div class="tiny muted">${A.power ? "Costs for " + esc(RAPE_PWR[A.power]) + " are halved (rounded down)." : "Doesn't add Traits or let it use the Elemental in Battle."}</div></div>
       <div><label>Movement</label>${sel(`chars.${i}.adv.move`, Object.keys(RAPE_MOVE), A.move || "Legs")}<div class="tiny"><span class="pos">+</span> ${esc(mv[0])}<br><span class="neg">−</span> ${esc(mv[1])}</div></div>
       <div><label>Form</label>${sel(`chars.${i}.adv.form`, ["Creature", "Object"], A.form || "Creature")}<div class="tiny muted">${A.form === "Object" ? "Offensive Rolls only through integrated equipment; no ejaculation; a Unique Item others can equip (they use its Traits by draining its Mana)." : "All Offensive Rolls usable; can't be equipped by others."}</div></div></div>
-     ${/Propulsion/.test(A.move || "") ? `<div class="flex small" style="margin-top:6px"><button class="sm" data-a="rapeHit" data-n="${A.move === "Powered Propulsion" ? 2 : 1}">Successful attack landed: disable ${A.move === "Powered Propulsion" ? "Flight" : "Levitation"} & Evasion (${A.move === "Powered Propulsion" ? 2 : 1} turn${A.move === "Powered Propulsion" ? "s" : ""})</button></div>` : ""}
+     ${/Propulsion/.test(A.move || "") ? `<div class="flex small" style="margin-top:6px"><button class="sm" data-a="rapeHit">Successful attack landed (one the sheet didn't roll): disable ${A.move === "Powered Propulsion" ? "Flight" : "Levitation"} & Evasion (${A.move === "Powered Propulsion" ? 2 : 1} turn${A.move === "Powered Propulsion" ? "s" : ""})</button></div>` : ""}
      <div class="small" style="margin-top:10px"><b>Integrated Pacification Equipment</b> <span class="muted">· one per body part (Main Body / Arm / Tail / Tongue / Tentacle), used as a function of that part${A.form === "Object" ? ` · Object weight ${w}` : ""}</span></div>
      ${
        A.integ.length

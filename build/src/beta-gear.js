@@ -329,9 +329,10 @@ function bgClothDetail(c, i) {
       ? ""
       : `<label class="bbswl" title="Dress Malfunction: pulled aside. Keeps its CD but stops covering, exposing what is under it."><span class="bpsw"><input type="checkbox" data-a="dispAll" data-ev="change" data-i="${i}" ${Object.values(c.parts).length && Object.values(c.parts).every(x => x.disp) ? "checked" : ""}><span></span></span>Displaced (whole piece)</label>`
   ].join("");
+  const fitUI = clothFitUI(ST, c, i);
   return `<div class="bgd"><div class="bbfields bbf3"><label>Name ${txt(`clothes.${i}.name`, c.name)}</label><label>Layer ${sel(`clothes.${i}.layer`, ["Underwear", "Outerwear", "Overwear", "Armor"], c.layer)}</label><label>Weight ${clothWSel(c, i)}${w !== (c.w || 0) ? ` <span class="tiny muted">→ ${w} with modifications</span>` : ""}</label></div>
    <div class="bgflags">${flags}</div>
-   <div class="bblbl">CD by part</div><div class="bgcps">${rows}</div>
+   <div class="bblbl">CD by part</div>${fitUI}<div class="bgcps">${rows}</div>
    <div class="bgflags"><span class="small">A hit</span>${acc.length ? sel("", acc, acc[0], `id="cdPart-${i}" style="width:auto" aria-label="Part hit"`) : `<span class="muted small">nothing reachable</span>`}<input type="number" class="n s" id="cdAmt-${i}" placeholder="damage" aria-label="Damage"><button class="sm" data-a="clothDmg" data-i="${i}">Apply</button></div>
    ${clothStoreUI(ST, c, i)}${c.desc ? `<div class="tiny muted">${esc(c.desc)}</div>` : ""}
    ${modPanel("clothes", i, c, true)}</div>`;

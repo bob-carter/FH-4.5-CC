@@ -1756,6 +1756,7 @@ function possessedTraits(st) {
   for (const v of TABS)
     if (v !== st && (v.temps || []).some(e => e.flags && e.flags.possessed === id))
       for (const o of v.traits || []) if (o.on !== false && BYKEY[o.key]) out.push([o, "Possessed: " + tabName(v)]);
+  for (const [o, t] of rapeTraits(st)) out.push([o, "R.A.P.E: " + tabName(t)]); // an Equipped R.A.P.E's Traits (reg/body-m-r.js)
   return out;
 }
 REG("Possession", {

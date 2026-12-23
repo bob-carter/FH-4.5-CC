@@ -591,7 +591,8 @@ function abilitiesHTML() {
   return `<div class="card abilities abilwide" data-j="abil" style="margin-bottom:12px">${ab}${tg}</div>`;
 }
 function useAbility(n, inputs) {
-  return soterWatch(ST, () => useAbilityNow(n, inputs)); // Soteriology (reg/blessing.js)
+  // Soteriology (reg/blessing.js); an Equipped R.A.P.E pays for its own Trait (reg/body-m-r.js)
+  return rapePays(ST, n, () => soterWatch(ST, () => useAbilityNow(n, inputs)));
 }
 function useAbilityNow(n, inputs) {
   if (defeatGate(ST)) {

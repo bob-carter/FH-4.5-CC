@@ -1418,12 +1418,6 @@
  ],
  "partial": [
   [
-   "Consumable Connoisseur",
-   "Uses and AP by type and weight; HP / Mana / PP, a Status Effect, and the Lingering stat / roll effects, Elemental, Tainted Trait, Status Effect and Toxin immunity (the last one sets the duration of all); Lasting Characteristics (gain, a Main replacing the Same Category's, Lead / Feather Weight) removed on a Short Rest (Light), a Long Rest (Medium) or never (Heavy); gags block it; fed to a willing ally; force-fed to a Near Opponent with a Violate Roll (Oral Struggle can Challenge it); the Sustained Spell Lingering Effect Cast Immediately (no Mana or AP, for its Lingering Turns).",
-   "Lasting: choosing what a Secondary replaces past the Max, prerequisites, Subcategory replacements (Bestial, Multi, Missing Limb), a removed Tentacle Main taking its Secondaries; the Single-Turn Toxin effect; Item Proficiency's AP change.",
-   "M"
-  ],
-  [
    "Earwear",
    "Earplugs negate voice effects and come out on a Grapple; Earmuffs prevent Frigid / Chilled; Headphones keep Sensational Dancer's rhythm.",
    "Headphones' The Art of War boost (Custom Traits aren't built); Earplugs don't negate Custom Acoustikinesis Audible Spells.",
@@ -1468,18 +1462,6 @@
    "Ronove: Dictate (no Seal record).",
    "S",
    "Seal Ronove"
-  ],
-  [
-   "Refined Automatonic Pacification Equipment (R.A.P.E)",
-   "Mana Battery (MM, MR 0, shutdown at 0 Mana), the Power Source halving, Stationary / Legs / Wheels, Object form's allowed rolls (Traits still usable), one Equipment per part, immunities incl. Equipping Items.",
-   "Propulsion's automatic Levitation / Flight and its disabling on a hit (a button); an Integrated Equipment's function on a Creature's Body Part; an Object's no Ejaculation; others Equipping an Object and using its Traits.",
-   "M"
-  ],
-  [
-   "Tentacle Abomination",
-   "Three Types; Singular Type's Tentacle boosts and Defeat at 0 HP; Hydra Type's Actions = Tentacles above 0 HP; Internal Organ Type's Main Body Max HP ÷ 10 Actions; Singular and Hydra Types: Require Armless, Legless and Headless, Incompatible with Koinos Kosmos and Humanoid Body Characteristics.",
-   "Internal Organ Type: the Endless Tentacles (each 1 HP) and their targeting limits; pulling a Character with Evasion Disabled Inside its Main Body for 1 AP.",
-   "M"
   ],
   [
    "Detachable",
@@ -1554,23 +1536,10 @@
    "L"
   ],
   [
-   "Missing Parts",
-   "Armless, Legless, Headless, Off With Their Head and Handicapped (the Missing Arm(s) / Leg(s); the single one is the Left) remove those parts, with no Zero HP Consequences. The Missing Leg's Prosthetic: its 20 OD, and no movement while Grounded or Leg Actions once Destroyed or Lost.",
-   "The Prosthetic as a Wearable Item of its own (targeted by Attacks, repaired, its compatible Modifications): its OD is set by hand.",
-   "M"
-  ],
-  [
    "Multiple Rolls (Action Order)",
    "Actions on several Characters (AOE, Omni, a Group): a Single Roll or up to Six Rolls (the Rolls choice on the roll panel; the targets after the first get their own roll, any past the sixth share the first).",
    "Several Body Parts of one Character (Dense, Whirlwind Dance with a Musical item) are still one roll.",
    "L"
-  ],
-  [
-   "Multipartite",
-   "The Virus's True Damage on the infected Tech's parts (Cybernetics, Metallic Frame, the Mech; War Trophy and Battery Bitch on the Main Body, Perverse Palladium on All Body Parts); one Virus at a time.",
-   "R.A.P.E's Body Parts with Integrated Items.",
-   "S",
-   "R.A.P.E's Integrated Items"
   ],
   [
    "Wordless Connection",
@@ -1611,18 +1580,6 @@
    "L"
   ],
   [
-   "Handicapped",
-   "no Offensive Rolls or Spells without both Arms; a Missing Leg doubles moving AP while Grounded and halves Leg rolls, both Legs disable them; no Items with both Arms missing.",
-   "the Prosthetic's damage (set its OD on the row) and its Modifications; don't take Battle Dancer, Right To Bear Legs or a Movement Trait with both Legs missing.",
-   "M"
-  ],
-  [
-   "Multi-Tentacled",
-   "AP per tentacle, +4 Offensive per tentacle for whoever targets a Tentacle, −1 AP per Tentacle at 0 HP, Tentacle damage also hits the Main Body.",
-   "HP Restored to a Tentacle also Restores the Main Body; no Early Sacrifice Exchange, Battle Dancer or Technique Traits with the Tentacles.",
-   "M"
-  ],
-  [
    "Super Giant",
    "Embiggen immunity, moving for 2 AP less, being seen from Far, and carrying.",
    "only Enlarged Items; Physical Attacks on several parts or a group; Grapples binding every part (four Escape Rolls), with no Full Nelson, Lift or Squeezing Hug; Violate and Struggle doubled or halved, the Stage 2 limit; Combat Spells hitting every part; a Moderate Miniaturize disabling it.",
@@ -1641,12 +1598,6 @@
    "L"
   ],
   [
-   "N.U.L.L (Non-Euclidean Universal Limb Link)",
-   "",
-   "a part coming out of a NULL that someone else wears; a Paired NULL not being worn, or switched on while both are.",
-   "M"
-  ],
-  [
    "Prodigious Spellslinger",
    "",
    "making a Combo Spell permanent for 1 TP.",
@@ -1658,12 +1609,6 @@
    "the EP costs, the turns and the other effects.",
    "what Omniscience (every Trait) and Omnilock (immune to everything but damage) allow.",
    "L"
-  ],
-  [
-   "Clothing for extra limbs (general rule)",
-   "Clothing CD for Two Arms and Two Legs.",
-   "CD for extra limbs (Four Arms: twice the Upper Arm CD, the extra added to the Total Max).",
-   "M"
   ]
  ],
  "boosts": [

@@ -20,6 +20,66 @@ const CLOTH_PEN = {
   "L Upper Leg": -10,
   "L Lower Leg": -10
 };
+// ---- Clothing modified for the wearer's limbs (Items, Clothing: "Clothing modified to be worn by Characters with a Missing Limb or
+// Multiple Limbs must be added or subtracted to get the correct Total Max CD"): each Extra Arm and Extra Leg gets parts of its own
+// ("Extra Arm 1 Upper", "Extra Arm 1 Lower") with the CD of the matching part, a Missing Limb's parts come off. c.fit: the parts it had
+// for the Missing Limbs ({part: record}), put back when the piece is no longer modified
+const XLIMB = /^Extra (Arm|Leg) \d+ (Upper|Lower)$/;
+// the clothing parts a character has: the standard ones, and those their modified pieces add
+const clothKeys = st => {
+  const X = new Set();
+  for (const c of st.simpleCloth ? [] : st.clothes || []) for (const p in c.parts || {}) if (XLIMB.test(p)) X.add(p);
+  return X.size ? CLOTH_PARTS.concat([...X]) : CLOTH_PARTS;
+};
+const limbKeys = n => {
+  const m = /^(Left|Right) (Arm|Leg)$/.exec(n);
+  return m ? [m[1][0] + " Upper " + m[2], m[1][0] + " Lower " + m[2]] : [];
+};
+// what modifying c for st would change: {add: [[new part, the part it copies]], off: [parts of Missing Limbs]}
+function clothFitPlan(st, c) {
+  const P = computeFor(st).parts.map(p => p.n),
+    has = p => c.parts[p] || (c.fit && c.fit[p]),
+    add = [];
+  P.forEach(n => {
+    const m = /^Extra (Arm|Leg) \d+$/.exec(n);
+    if (!m) return;
+    ["Upper", "Lower"].forEach(s => {
+      const from = ["R ", "L "].map(x => x + s + " " + m[1]).find(has);
+      if (from && !c.parts[n + " " + s]) add.push([n + " " + s, from]);
+    });
+  });
+  const off = ["Left Arm", "Right Arm", "Left Leg", "Right Leg"]
+    .filter(n => !P.includes(n))
+    .flatMap(limbKeys)
+    .filter(p => c.parts[p]);
+  return { add, off };
+}
+function clothFit(st, c, on) {
+  if (!on) {
+    Object.keys(c.parts)
+      .filter(p => XLIMB.test(p))
+      .forEach(p => delete c.parts[p]);
+    Object.assign(c.parts, c.fit || {});
+    delete c.fit;
+    return;
+  }
+  const P = clothFitPlan(st, c);
+  c.fit = c.fit || {};
+  P.add.forEach(([p, from]) => {
+    const x = c.parts[from] || c.fit[from];
+    c.parts[p] = { max: x.max, cd: x.max };
+  });
+  P.off.forEach(p => {
+    c.fit[p] = c.parts[p];
+    delete c.parts[p];
+  });
+}
+// the switch on a piece's card: shown when their limbs differ from Two Arms and Two Legs, or it was modified
+function clothFitUI(st, c, i) {
+  const P = c.fit ? null : clothFitPlan(st, c);
+  if (P && !P.add.length && !P.off.length) return "";
+  return `<label class="inline small" title="Modified to be worn with their limbs: the parts of each Extra Arm or Leg are added to its Total Max CD, those of a Missing Limb subtracted"><input type="checkbox" data-a="clothFit" data-ev="change" data-i="${i}" ${c.fit ? "checked" : ""}>Modified for their limbs</label>`;
+}
 function clothDisp(c, p) {
   return c.layer !== "Armor" && !!(c.displaced || (c.parts[p] && c.parts[p].disp));
 }
@@ -66,7 +126,7 @@ function outerPieceAt(st, p) {
   return L[0] || null;
 }
 function clothTargetParts(st) {
-  return CLOTH_PARTS.filter(p => (st.simpleCloth ? !!simpleTop(st, p) : !!outerPieceAt(st, p)));
+  return clothKeys(st).filter(p => (st.simpleCloth ? !!simpleTop(st, p) : !!outerPieceAt(st, p)));
 }
 function clothPartLabel(st, p) {
   if (st.simpleCloth) return p + " · " + simpleTop(st, p) + " (" + (CLOTH_PEN[p] || 0) + ")";

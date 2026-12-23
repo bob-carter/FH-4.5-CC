@@ -470,7 +470,7 @@ const slotParts = s =>
         : / \+ /.test(s)
           ? s.split(" + ")
           : [s];
-const heldNow = st => (st.items || []).filter(o => itemActive(o) && isHeldItem(o) && !o.bpIn); // an Integrated Item is in the limb, not held by it
+const heldNow = st => (st.items || []).filter(o => itemActive(o) && isHeldItem(o) && !o.bpIn && !o.rpOf); // an Integrated Item is in the limb, not held by it
 function heldOn(st, part) {
   return heldNow(st).filter(o => slotParts(o.slot).includes(part) || o.slot === part);
 }
@@ -499,7 +499,7 @@ function heldChoices(st, o, c) {
 // give a held item a limb (keeps a valid one); "" or why it can't be held
 function heldAssign(st, o, c) {
   if (isAmmo(o)) return ammoLoad(st, o);
-  if (!isHeldItem(o) || o.bpIn) return "";
+  if (!isHeldItem(o) || o.bpIn || o.rpOf) return "";
   c = c || computeFor(st);
   if (twoHanded(o)) {
     const n = heldNow(st).filter(x => x !== o && twoHanded(x) && x.slot && !extraOf(st, x.slot)).length,
@@ -868,13 +868,15 @@ function virusParts(st, c) {
   const L =
     t === "Perverse Palladium"
       ? c.parts.map(p => p.n)
-      : t === "Metallic Frame"
-        ? ["Main Body", "Head"]
-        : t === "Transformative Mech Suit"
-          ? ["Head"]
-          : t === "Cybernetics" && cy.length
-            ? cy
-            : ["Main Body"];
+      : t === RAPE_N && rapeInteg(st).length
+        ? [...new Set(rapeInteg(st).map(r => r.part))].filter(has) // Multipartite: Body Parts with Integrated Items
+        : t === "Metallic Frame"
+          ? ["Main Body", "Head"]
+          : t === "Transformative Mech Suit"
+            ? ["Head"]
+            : t === "Cybernetics" && cy.length
+              ? cy
+              : ["Main Body"];
   return L.filter(has);
 }
 
@@ -1759,7 +1761,9 @@ const infTierOver = (st, tier) =>
   infMana(st) && TIERS5.indexOf(tier) > TIERS5.indexOf((ENEMY[st.enemy.cat] || {}).tier); // above its Category's Spell Tier
 // cur.manaFrom: another character pays this one's Mana (Twilight: the Shadow casts with its Caster's)
 const manaPayer = st => {
-  const w = typeof tcWTPayer === "function" ? tcWTPayer(st) : null; // a War Trophy's Spell: the War Trophy's Mana
+  const w =
+    (typeof tcWTPayer === "function" ? tcWTPayer(st) : null) ||
+    (typeof rapePayer === "function" ? rapePayer(st) : null); // a War Trophy's Spell: the War Trophy's Mana; an Equipped R.A.P.E's Trait: its own
   if (w && w !== st) return w;
   const p = st && st.cur && st.cur.manaFrom && tabOf(st.cur.manaFrom);
   return p && p !== st ? p : null;

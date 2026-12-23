@@ -65,6 +65,56 @@ function consSpellNow(t, n, lt) {
     C = prevC;
   }
 }
+// the most Secondary Characteristics of each Category ("Choose Up To Three", "Choose Only Four"; a Tentacle's Two, Unique ones apart)
+const SEC_MAX = {
+  Form: 3,
+  Height: 2,
+  Mind: 3,
+  Voice: 3,
+  Personality: 3,
+  Hair: 2,
+  Eyes: 3,
+  Lips: 3,
+  Breast: 2,
+  Nipples: 2,
+  Pussy: 4,
+  Clit: 2,
+  Ass: 3,
+  Womb: 2,
+  Cock: 4,
+  Balls: 4,
+  Tentacle: 2
+};
+// the Secondaries of e's Category t has now
+const lastSecs = (t, e) =>
+  (t.chars || []).filter(x => {
+    const y = x.on !== false && BYKEY[x.key];
+    return y && y.b === "Body" && y.g === e.g && y.s === "Secondary" && !TENT_UNIQUE.includes(y.n);
+  });
+// "Will Replace their Current Characteristic if it is the Same Characteristic but with a Different Subcategory": Lead / Feather Weight,
+// and the three Missing Limb ones, are each other's Subcategories
+const LAST_KIN = [
+  ["Lead Weight", "Feather Weight"],
+  ["Armless", "Legless", "Headless"]
+];
+// what a Lasting Characteristic e replaces on t (null: nothing)
+function lastRep(t, e, c) {
+  const on = t.chars.filter(x => x.on !== false && BYKEY[x.key]),
+    kin = LAST_KIN.find(L => L.includes(e.n));
+  if (e.s === "Main") return on.find(x => BYKEY[x.key].g === e.g && BYKEY[x.key].s === "Main") || null;
+  if (kin) return on.find(x => kin.includes(BYKEY[x.key].n)) || null;
+  const same = on.find(x => x.key === e.key);
+  if (same) return same;
+  if (e.s === "Secondary" && SEC_MAX[e.g] && !TENT_UNIQUE.includes(e.n)) {
+    const L = lastSecs(t, e);
+    if (L.length >= SEC_MAX[e.g]) return L.find(x => x.key === c.fxRep) || L[L.length - 1];
+  }
+  return null;
+}
+const lastTime = (o, c, lr) => {
+  if (c.rest) o.consRest = c.rest;
+  else o.apoRests = lr;
+};
 function apoApply(st, c, t, lt, lr) {
   const up = c.sign !== "-",
     n = c.fxArg || "",
@@ -124,15 +174,13 @@ function apoApply(st, c, t, lt, lr) {
     const e = apoEntry(n);
     if (!e || e.b !== "Body") return "choose a Body Characteristic";
     if (up) {
-      if (hasName(t, e.n)) return tabName(t) + " already has " + e.n;
-      // Lead and Feather Weight replace each other (Weight Fantastical Characteristic)
-      const WT = ["Lead Weight", "Feather Weight"];
-      const rep =
-        e.s === "Main"
-          ? t.chars.find(x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].g === e.g && BYKEY[x.key].s === "Main")
-          : WT.includes(e.n)
-            ? t.chars.find(x => x.on !== false && BYKEY[x.key] && WT.includes(BYKEY[x.key].n))
-            : null;
+      const have = t.chars.find(x => x.on !== false && x.key === e.key),
+        tier = Array.isArray(e.t) && e.t.length ? Math.min(e.t.length - 1, c.fxTier | 0) : 0;
+      if (have ? (have.tier | 0) === tier || !(e.t || []).length : hasName(t, e.n))
+        return tabName(t) + " already has " + e.n;
+      // a Secondary: "Can only be used if the prerequisite for the Characteristic is met"
+      if (e.s === "Secondary" && reqUnmet(t, e)) return e.n + ": " + reqText(e);
+      const rep = lastRep(t, e, c);
       const id = uid();
       if (rep) {
         rep.on = false;
@@ -142,24 +190,39 @@ function apoApply(st, c, t, lt, lr) {
       t.chars.push({
         id,
         key: e.key,
-        tier: 0,
+        tier,
         tier2: 0,
-        v: 0,
+        v: Array.isArray(e.v) ? e.v[1] : 0,
         k: {},
         c: {},
         on: true,
         copied: src,
         ...(c.rest ? { consRest: c.rest } : { apoRests: lr })
       });
-      return e.n + (rep ? " (replacing " + BYKEY[rep.key].n + ")" : "") + " " + lastTxt(c, lr);
+      return (
+        e.n +
+        (tier || have ? ": " + e.t[tier][0] : "") +
+        (rep ? " (replacing " + BYKEY[rep.key].n + ")" : "") +
+        " " +
+        lastTxt(c, lr)
+      );
     }
-    const o = t.chars.find(x => x.key === e.key && x.on !== false);
-    if (!o) return "no " + e.n + " to remove";
-    o.on = false;
-    o.apoOff = 1;
-    if (c.rest) o.consRest = c.rest;
-    else o.apoRests = lr;
-    return e.n + " removed " + lastTxt(c, lr);
+    // a Tentacle Main: whichever they have ("does not need to specifically target a Main Characteristic to work"), and "Removing will
+    // automatically Remove all Tentacle Secondary Characteristics"
+    const tent = e.g === "Tentacle" && e.s === "Main",
+      o = t.chars.find(
+        x =>
+          x.on !== false &&
+          (tent ? BYKEY[x.key] && BYKEY[x.key].g === "Tentacle" && BYKEY[x.key].s === "Main" : x.key === e.key)
+      );
+    if (!o) return "no " + (tent ? "Tentacle Main" : e.n) + " to remove";
+    const gone = [o].concat(tent ? lastSecs(t, e) : []);
+    gone.forEach(x => {
+      x.on = false;
+      x.apoOff = 1;
+      lastTime(x, c, lr);
+    });
+    return gone.map(x => BYKEY[x.key].n).join(", ") + " removed " + lastTxt(c, lr);
   }
   return consApply(st, Object.assign({ apo: 1 }, c), t, lt);
 }

@@ -2137,20 +2137,9 @@ Object.assign(ACT, {
     (A.integ || []).splice(+el.dataset.j, 1);
     commit();
   },
-  rapeHit(el) {
-    const n = +el.dataset.n;
-    ST.temps.push({
-      id: uid(),
-      name: n === 2 ? "Flight disrupted" : "Levitation disrupted",
-      src: "R.A.P.E movement",
-      mods: {},
-      dis: ["EVA"],
-      turns: n
-    });
-    log(
-      "Propulsion disrupted",
-      (n === 2 ? "Flight" : "Levitation") + " and Evasion disabled for " + n + " turn" + (n > 1 ? "s" : "")
-    );
+  rapeHit() {
+    const t = rapeDisrupt(ST);
+    if (t) log("Propulsion disrupted", t);
     commit();
   }
 });
@@ -2302,6 +2291,18 @@ Object.assign(ACT, POS_ACT, FORM_ACT, ELEV_ACT, DAZZ_ACT);
 Object.assign(ACT, LAYOUT_ACT);
 
 Object.assign(ACT, CLOTHAIM_ACT, {
+  clothFit(el) {
+    const c = ST.clothes[+el.dataset.i];
+    if (!c) return;
+    clothFit(ST, c, !!el.checked);
+    log(
+      c.name,
+      (el.checked ? "modified for their limbs" : "back to Two Arms and Two Legs") +
+        ": Total Max CD " +
+        Object.keys(c.parts).reduce((a, p) => a + effMax(c, p), 0)
+    );
+    commit();
+  },
   dispAll(el) {
     const c = ST.clothes[+el.dataset.i];
     if (!c) return;

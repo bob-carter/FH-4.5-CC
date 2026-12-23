@@ -555,6 +555,11 @@ const refractoryTurns = st =>
 // Base Mechanics, Refractory Period: "Characters cannot Ejaculate back to back … Ejaculation is Disabled for 1 Turn Every time
 // they Ejaculate" (Forced or Willing): refused while it lasts. Ejaculating also drops any Willing Ejaculation chance still pending
 function ejacRefused(st, what) {
+  // R.A.P.E, Object: "Objects are incapable of Ejaculation"
+  if (rapeIsObj(st)) {
+    log("✕ " + what, "R.A.P.E in the shape of an Object: incapable of Ejaculation");
+    return true;
+  }
   // Blue Balled: "prevent a Near Opponent from Ejaculating anywhere but inside their Pussy"
   const bb = fxFlag(st, "blueBy"),
     B = bb && tabOf(bb.flags.blueBy);

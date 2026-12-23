@@ -1698,6 +1698,14 @@
    "lifetime": "scratch",
    "note": "Empathy Sponge: the Orgasm the Empath takes",
    "cleared": []
+  },
+  "tentAct": {
+   "lifetime": "battle",
+   "note": "Internal Organ Type: {Tentacle: the turn it last made an Action} (only those can be Targeted)",
+   "cleared": [
+    "battleEnd",
+    "battleStart"
+   ]
   }
  }
 }

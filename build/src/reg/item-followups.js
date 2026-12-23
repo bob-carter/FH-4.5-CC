@@ -338,8 +338,8 @@ function peFreeParts(w, r) {
 }
 // N.U.L.L: placed on a body part (a Grapple), it sends the part to Interdimensional Space: it can't be used or aimed at. A Head sent
 // there can't change Position, Target anyone, or Evade. Paired (2 AP) with a NULL they hold and switched on (1 AP), the part comes out
-// of that NULL: its holder can reach it at any range, and the Mouth, Ass and Genitalia with Lewd and Violate. Left as rule text: a
-// part sent out of a NULL worn by someone else
+// of that NULL: its holder and whoever is Near them can reach it at any range. A NULL in the inventory is Held; one placed on someone is worn:
+// "A Paired NULL in use cannot be Equipped as a Wearable nor can it be Activated if Both Paired NULLs are currently being Worn"
 const nullFx = (st, part) => fxList(st).find(e => e.flags && e.flags.nullPart === part);
 // the transported part a Lewd / Violate Zone lands on (Oral: the Head or Mouth; Pussy / Clit / Cock: the Genitalia; …)
 const NULL_ZONE = {
@@ -353,16 +353,13 @@ const NULL_ZONE = {
 };
 const nullZone = (st, z) =>
   fxList(st).find(e => e.flags && e.flags.nullPart && NULL_ZONE[z] && NULL_ZONE[z].test(e.flags.nullPart));
+const isNull = o => !!BYKEY[o.key] && BYKEY[o.key].n === "N.U.L.L (Non-Euclidean Universal Limb Link)";
+const nullOut = H => (H.items || []).filter(o => isNull(o) && itemActive(o) && o.nullOn && o.nullPair);
 const nullHeld = (A, T, part) =>
-  A.items.some(
-    o =>
-      o.eq &&
-      !o.dropped &&
-      BYKEY[o.key] &&
-      BYKEY[o.key].n === "N.U.L.L (Non-Euclidean Universal Limb Link)" &&
-      o.nullOn &&
-      o.nullPair &&
-      (T.peApplied || []).some(r => r.id === o.nullPair && r.part === part)
+  TABS.some(
+    H =>
+      (H === A || rangeBetween(A, H) === "Near") &&
+      nullOut(H).some(o => (T.peApplied || []).some(r => r.id === o.nullPair && r.part === part))
   );
 REG("N.U.L.L (Non-Euclidean Universal Limb Link)", {
   order: 5,
@@ -387,9 +384,19 @@ REG("N.U.L.L (Non-Euclidean Universal Limb Link)", {
     }
   },
   always: {
+    // the part that comes out of a NULL Held by them or by someone Near them: at any range
+    rangeOK(st, key) {
+      const R = st.roll;
+      return rollTargets().some(t => {
+        const e = ["LEW", "VIO"].includes(key) ? nullZone(t, R.vsZone) : R.vsPart && nullFx(t, R.vsPart);
+        return !!e && nullHeld(st, t, e.flags.nullPart);
+      });
+    },
     // aiming at a part in Interdimensional Space (not through a paired NULL), or using one of their own
     block(st) {
       const R = st.roll;
+      if (R.peUse && nullOut(st).some(o => o.id === R.peUse))
+        return ["N.U.L.L", "This Paired NULL is in use: it can't be placed on anyone"];
       if (R.part && nullFx(st, R.part)) return ["N.U.L.L", R.part + " is in Interdimensional Space"];
       const T = rollTargets().filter(t => t !== st);
       const t = T.find(x => R.vsPart && nullFx(x, R.vsPart) && !nullHeld(st, x, R.vsPart));
@@ -406,11 +413,6 @@ REG("N.U.L.L (Non-Euclidean Universal Limb Link)", {
           ];
       }
     }
-  },
-  // the paired, switched-on NULL they hold: Lewd / Violate the part at any range
-  rangeOK(st, o, key) {
-    if (!["LEW", "VIO"].includes(key) || !o.nullOn || !o.nullPair) return;
-    return rollTargets().some(t => (t.peApplied || []).some(r => r.id === o.nullPair));
   },
   itemUI: (st, o, i) => {
     const L = [];

@@ -62,6 +62,7 @@ function ownedTraitSpells(st) {
     .concat(itemTraitRecs(st)) // an equipped Enhanced Armory item's Traits (reg/mods-tsuku.js)
     .concat(grantedTraitRecs(st)) // Traits a characteristic gives (Maternal Symbol: Dribble; boosts.js)
     .concat(tcWTRecs(st)) // a War Trophy's Spells it was made to cast, up to the Tier reached (reg/toolconv.js)
+    .concat(rapeSpellRecs(st)) // an Equipped R.A.P.E's Traits, with its Mana (reg/body-m-r.js)
     .map(o => tcWTLimit(traitSpell(o)))
     .filter(Boolean);
 }
@@ -74,7 +75,8 @@ const curTraitSpell = () => {
       ST.traits.find(o => o.id === id) ||
         itemTraitRecs(ST).find(o => o.id === id) ||
         grantedTraitRecs(ST).find(o => o.id === id) ||
-        tcWTRecs(ST).find(o => o.id === id) // a War Trophy's Spell (reg/toolconv.js)
+        tcWTRecs(ST).find(o => o.id === id) || // a War Trophy's Spell (reg/toolconv.js)
+        rapeSpellRecs(ST).find(o => o.id === id)
     )
   );
 };

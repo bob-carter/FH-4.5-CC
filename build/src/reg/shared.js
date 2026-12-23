@@ -26,6 +26,19 @@ const pureMG = st => {
   return !!o && (o.tier | 0) === 0;
 };
 const mgState = st => isTransformed(st) || !(st.forms && (st.forms.list || []).length);
+// a roll sent at t doubled, and a Reactionary Roll doubled against the roll p that came in (Fallen Magical Girl, Inside an Internal Organ)
+function sendX2(P, why) {
+  P.total = (P.total | 0) * 2;
+  if (P.type === "GRA") P.bstr = (P.bstr | 0) * 2;
+  P.label += " (×2 " + why + ")";
+}
+function defendX2(st, win, p, k, lc, title, why) {
+  if (win || !p || !lc || p.total == null) return win;
+  const t = evaHalfOf(p, k, (lc.total | 0) * 2);
+  win = p.under ? t < p.total : st.id.type === "Enemy" && !p.orGreater ? t > p.total : t >= p.total;
+  if (win) log(title, RNAME[k] + " doubled " + why + ": " + t);
+  return win;
+}
 const fallenVsPure = (a, b) => !!a && !!b && a !== b && fallenMG(a) && mgState(a) && pureMG(b);
 // Clawed Feet: Dangerous Claws of the Feet (or Both) type (there is no entry of that name)
 // ("Claws for their Hands, Feet, or Both": Both is two of the entry)

@@ -1058,6 +1058,8 @@ function compute(st) {
   const appHP = !st.cur.dupOf && F.apparition ? parts.reduce((a, p) => a + (st.hpMax[p.n] ?? p.def), 0) : 0;
   const pool = (!!st.cur.dupOf && st.hpMax["Main Body"] != null) || appHP > 0;
   C.hpPool = pool;
+  // Tentacle Abomination, Internal Organ Type: "each Tentacle it possesses has only 1 HP"
+  const ioTent = owned.some(([o, e]) => e && e.n === "Tentacle Abomination" && o.on !== false && (o.tier | 0) === 2);
   const rawMax = n => {
     const p = parts.find(x => x.n === n);
     if (!p) return 0;
@@ -1065,6 +1067,7 @@ function compute(st) {
     // Baleful Transformation: every part's Max HP set to 1 or doubled while its Special Effect lasts
     const bal = typeof fxFlag === "function" ? (fxFlag(st, "hpSet1") ? 1 : fxFlag(st, "hpX2") ? 2 : 0) : 0;
     if (bal === 1) return 1;
+    if (ioTent && /^Tentacle( \d+)?$/.test(n)) return 1;
     const v = (appHP || (st.hpMax[n] ?? p.def)) * hordeN * (mechFull(st) ? 2 : 1) * (bal || 1),
       cut = Math.min(100, (st.cur.ldHP || 0) | 0); // Level Drain on an Enemy: this percentage of it lost, Rounded Down
     return cut ? Math.max(0, v - fl((v * cut) / 100)) : v;
@@ -1095,6 +1098,7 @@ function compute(st) {
     if (!p) return 0;
     const mx = (appHP || (st.hpMax[pool ? "Main Body" : n] ?? p.def)) * hordeN;
     const v = st.hp[n] ?? (pool ? (st.cur._dupHp ?? st.hp["Main Body"]) : null) ?? mx;
+    if (ioTent && /^Tentacle( \d+)?$/.test(n)) return Math.min(v, 1);
     return capMax ? Math.min(v, capMax[n]) : v;
   };
   const arms = parts.filter(p => /Arm/.test(p.n)),
@@ -1655,7 +1659,7 @@ function compute(st) {
   let weight = 0,
     armorW = 0;
   for (const o of st.items) {
-    if (o.dropped || o.stored || o.hordeGained || (o.eq && noW.has(o.slot))) continue;
+    if (o.dropped || o.stored || o.hordeGained || o.rpIn || (o.eq && noW.has(o.slot))) continue;
     if (o.eq && o.uh && regRule(st, "unseenCarry")) continue; // carried with Unseen Hand: its Weight doesn't affect them
     const e = BYKEY[o.key];
     if (!e) continue;
@@ -1930,7 +1934,7 @@ function coverage(st) {
   const res = {};
   let idolExposed = 0,
     idolCovered = 0;
-  for (const p of CLOTH_PARTS) {
+  for (const p of clothKeys(st)) {
     let top = null,
       covered = false,
       forceExposed = false;

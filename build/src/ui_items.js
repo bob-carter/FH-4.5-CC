@@ -158,7 +158,11 @@ function modPanel(list, i, o, isCloth) {
   normMods(o);
   const it = itemKind(o, isCloth);
   const avail = ITEMMODS.filter(
-    m => modEligible(m.n, it) && !o.mods.some(x => x.n === m.n || modExcl(m.n, x.n)) && !modCreationBlock(ST, o, m.n)
+    m =>
+      modEligible(m.n, it) &&
+      (!o.prosOf || PROS_MODS.includes(m.n)) &&
+      !o.mods.some(x => x.n === m.n || modExcl(m.n, x.n)) &&
+      !modCreationBlock(ST, o, m.n)
   );
   return `<div class="card" style="margin-top:8px;background:var(--panel)"><h4>Modifications <span class="r small muted">${modCost(o)} pts</span></h4>
    ${
@@ -248,7 +252,7 @@ function clothCardHTML(c, i) {
   const w = modWeight(c, c.w || 0, true);
   return `<div class="card"><div class="row"><div style="flex:2"><label>Name</label>${txt(`clothes.${i}.name`, c.name)}</div><div><label>Layer</label>${sel(`clothes.${i}.layer`, ["Underwear", "Outerwear", "Overwear", "Armor"], c.layer)}</div><div class="shrink"><label>Worn</label>${chk(`clothes.${i}.eq`, c.eq !== false, "")}</div>${hasHenshin(ST) ? `<div class="shrink"><label>State</label>${chk(`clothes.${i}.formOnly`, c.formOnly, "only this one")}</div>` : ""}${regRule(ST, "mechSuit") ? (c.layer === "Armor" && !ST.simpleCloth ? `<div class="shrink"><label>Integrated</label>${chk(`clothes.${i}.integ`, !!c.integ, "Full Mech only")}</div>` : "") + (c.integ ? "" : `<div class="shrink"><label>Mech Mode</label>${chk(`clothes.${i}.mechOnly`, c.mechOnly, "only this one")}</div>`) : ""}</div>
      <div class="flex small" style="margin-top:6px"><span>CD <b>${cu}/${mx}</b></span><span>Base weight ${clothWSel(c, i)}${w !== (c.w || 0) ? " → <b>" + w + "</b> with mods" : ""}</span>${chk(`clothes.${i}.noCost`, c.noCost, "no point cost")}${c.layer !== "Armor" ? `<label class="inline" title="Dress Malfunction: pulled aside. Keeps its CD but stops covering, exposing what is under it."><input type="checkbox" data-a="dispAll" data-ev="change" data-i="${i}" ${Object.values(c.parts).length && Object.values(c.parts).every(x => x.disp) ? "checked" : ""}>Displaced</label>${Object.values(c.parts).some(x => x.disp) || c.displaced ? `<button class="sm" data-a="fixDisplaced" data-i="${i}">Fix (1 AP)</button>` : ""}` : ""}</div>${bar(cu, mx, "cd")}
-     <div class="tw" style="margin-top:6px"><table><tr><th>Part</th><th class="num">CD</th><th>Reach</th>${c.layer !== "Armor" ? "<th>Displaced</th>" : ""}</tr>${Object.keys(
+     ${clothFitUI(ST, c, i)}<div class="tw" style="margin-top:6px"><table><tr><th>Part</th><th class="num">CD</th><th>Reach</th>${c.layer !== "Armor" ? "<th>Displaced</th>" : ""}</tr>${Object.keys(
        c.parts
      )
        .map(p => {

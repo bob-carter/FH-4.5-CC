@@ -188,6 +188,7 @@ function castFx(ts, cost) {
       Object.assign(
         { link, name: ts.name, tier, cost, targets: T.map(TAB_ID) },
         ts.o && ts.o.item ? { item: ts.o.item.id } : {}, // cast from an Enhanced Armory item's Trait (itemModSync)
+        ts.o && ts.o.rapeBy ? { rapeBy: ts.o.rapeBy } : {}, // an Equipped R.A.P.E's Trait: its Mana keeps it up
         // cast from a Grimoire: it lasts the Turns bought when it was Stored (no upkeep), this one counted
         ST.cur.freeCast && ST.cur.freeCast.turns ? { paid: ST.cur.freeCast.turns - 1 } : {}
       )

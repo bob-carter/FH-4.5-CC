@@ -1,25 +1,13 @@
-Full check: current v0.7.273.0 against HEAD (8e76799)
+Full check: current v0.7.274.0 against HEAD (8fc168c)
 Goldens: 2444 / 2444 match
-Interactions: 14 / 26 match
-  defeat chain: heavy hits state, partner down state, turns state
-  rolls sent: turns state
-  semen: semen state, continence gone state, ejaculation state, forced ejaculation state
-  sensitivity: setup state, kiss state, rolls state, violated state, pp drop state, battle end state
-  turn start: turns state, all-mother state, radiance moved away state, battle end state
-  curse rolls: curses state
-  pp watch: pp up state, pp down state, turn state
-  blessing buttons: rows before log, curse rows state, pmc allow state, birth state, rows after state log, nuke state
-  cum and milk: setup state, ejaculate state, milk state
-  boosts: setup state, sheets state, abilities state, rolls state, chained and moved state, turns state, battle end state
-  incoming rules: setup state, tentacle rolls state, accept rules state, defences state, restraint state
-  misc rules: repair state, inferiority dice state, defend state
-Tables: 6 differences (494 entries)
+Interactions: 26 / 26 match
+Tables: 6 differences (496 entries)
   ABIL : key order differs
-  ABIL Avatar: added
-  ABIL Leave Luck To The Heavens: added
-  RX Block: differs
-  RX Chastity Barrier: differs
-  TRAIT_BOOSTS Silver Heart: differs
-Rules: 3042 / 3042 pass
+  ABIL Refined Automatonic Pacification Equipment (R.A.P.E): added
+  ABIL Tentacle Abomination: added
+  ADV Refined Automatonic Pacification Equipment (R.A.P.E): differs
+  TRAIT_BOOSTS : key order differs
+  TRAIT_BOOSTS Refined Automatonic Pacification Equipment (R.A.P.E): added
+Rules: 3070 / 3070 pass
 Files: 71 / 71 pass
-FAILED in 99 s
+FAILED in 103 s

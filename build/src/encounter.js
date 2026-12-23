@@ -990,6 +990,13 @@ const ARMOR_COVER = {
   "Left Leg": ["L Upper Leg", "L Lower Leg"],
   "Right Leg": ["R Upper Leg", "R Lower Leg"]
 };
+// clothing modified for Extra Arms and Legs covers them with parts of their own (clothaccess.js clothFit)
+for (let i = 1; i <= 12; i++)
+  ["Arm", "Leg"].forEach(k => {
+    const n = "Extra " + k + " " + i;
+    ARMOR_COVER[n] = [n + " Upper", n + " Lower"];
+    ARMOR_COVER[n].forEach(p => (CLOTH_PEN[p] = k === "Arm" ? -5 : -10));
+  });
 const armorPieces = st =>
   (st.simpleCloth ? [] : st.clothes || []).filter(
     c => c.eq !== false && c.layer === "Armor" && !(c.phantom && NULL_HIT)
@@ -1064,7 +1071,13 @@ function armorSpreadPick(st, part, p) {
 function clothBody(st, cp) {
   const c = computeFor(st),
     m = /^([LR]) (Upper|Lower) (Arm|Leg)$/.exec(cp),
-    b = m ? (m[1] === "L" ? "Left " : "Right ") + m[3] : cp === "Head" ? "Head" : "Main Body";
+    b = m
+      ? (m[1] === "L" ? "Left " : "Right ") + m[3]
+      : XLIMB.test(cp)
+        ? cp.replace(/ (Upper|Lower)$/, "")
+        : cp === "Head"
+          ? "Head"
+          : "Main Body";
   return c.parts.some(x => x.n === b) ? b : "Main Body";
 }
 // an Attack lands on the armor piece on cp (ST = wearer): {txt, body: the damage the body part under it takes} or null (no piece there)

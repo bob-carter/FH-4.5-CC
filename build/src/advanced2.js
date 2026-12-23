@@ -240,6 +240,7 @@ function peOffer(A, T, p) {
 // a.at: a set part (the Rope / Steel Chains lasso)
 // a piece that comes off (Remove, Escape, Barrier Burst) lies on the ground at the wearer's Position, its placer's (r.src: the item as placed)
 function peOff(st, r) {
+  if (r.src && r.src.rpIn) return rapeBack(r); // a R.A.P.E's Integrated piece goes back to its Body Part
   const e = BYKEY[r.key],
     g = e && TABS.includes(st) && groupOf(st);
   if (!g) return "";
@@ -263,7 +264,7 @@ function peOff(st, r) {
 // piece goes to the ground (peOff) and the wearer is asked: Keep / Equip take it back from the pile, Destroy removes it
 function peOffPick(st, r) {
   const t = peOff(st, r),
-    g = t && groupOf(st),
+    g = t && !(r.src && r.src.rpIn) && groupOf(st),
     x = g && pileOf(g.id)[pileOf(g.id).length - 1];
   if (!x) return t;
   const n = itemName(x.o),
@@ -348,6 +349,7 @@ function pePlaceOn(A, T, o, a) {
     if (bw) return "Brainwashing Headphones can't be placed: " + bw;
     // Headwear and Collars on the Head, One Collar, Chastity Device, a Special Key's lock (reg/item-pacification.js); an
     // Insertable's Orifice Exposed and free
+    if (o.nullOn && o.nullPair) return itemName(o) + " can't be placed: a Paired NULL in use can't be worn"; // N.U.L.L
     const pr = typeof pePlaceRule === "function" ? pePlaceRule(T, o, a) : "";
     if (pr) return itemName(o) + " can't be placed: " + pr;
     {

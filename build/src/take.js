@@ -14,6 +14,7 @@ function takeBlock(st, o) {
   if (o.paIn) return itemName(o) + " is integrated into Power Armor: it can't be taken";
   if (typeof tapeGuards === "function" && tapeGuards(st, o))
     return itemName(o) + " is held by Adhesive Surgical Tape: it can't be Removed";
+  if (o.rpOf) return itemName(o) + " is a part of the R.A.P.E they hold";
   if (o.bpIn) return itemName(o) + " is Integrated into the " + o.bpIn + ": it can't be taken";
   if (o.eq && indelible(o) && !o.allowTake)
     return itemName(o) + " is Indelible: it can't be taken without " + tabName(st) + "'s permission";

@@ -693,8 +693,128 @@ REG("Tangled", {
     return { d: 0, txt: r.txt + "Tangled Hair: Mana −" + (was - st.cur.hair) + " (Double the " + r.d + " Damage) · " };
   }
 });
+// Internal Organ Type: endless Tentacles of 1 HP each. st.cur.tentAct: {Tentacle: the turn it last made an Action}
+const organRec = st => {
+  const o = recOf(st, "Tentacle Abomination");
+  return o && (o.tier | 0) === 2 ? o : null;
+};
+const TENT_RE = /^Tentacle( \d+)?$/;
+// "Only the Tentacles making Actions or Equipped with a Held Item can be Targeted" (an Action: since their last turn began)
+const tentAimable = (t, part) =>
+  heldOn(t, part).length > 0 || (((t.cur.tentAct || {})[part] ?? -9) | 0) >= (t.cur.turn | 0) - 1;
+const inOrgan = (t, by) => {
+  const e = t && fxNamed(t, "Inside");
+  return !!e && e.by === TAB_ID(by);
+};
+const organPrey = st =>
+  TABS.filter(
+    t =>
+      t !== st &&
+      t.chars &&
+      rangeBetween(st, t) === "Near" &&
+      !fxNamed(t, "Inside") &&
+      computeFor(t).dice.disabled.has("EVA")
+  );
+const anyBound = t => Object.values(t.bound || {}).some(v => v);
+function organFree(t, why) {
+  const e = fxNamed(t, "Inside");
+  if (!e) return;
+  removeEffect(t, e.id);
+  bcLog(t, "Inside", tabName(t) + " is released from " + (e.src || "their prison") + ": " + why);
+}
 REG("Tentacle Abomination", {
   order: 0, // explicit since v0.7.41.0: the default it always ran at
+  // "because of their never ending numbers, this makes it impossible to destroy all of them": another takes a Destroyed one's place
+  sync(st, o) {
+    if ((o.tier | 0) !== 2) return;
+    computeFor(st)
+      .parts.filter(p => TENT_RE.test(p.n) && st.hp[p.n] != null && st.hp[p.n] <= 0)
+      .forEach(p => {
+        st.hp[p.n] = 1;
+        bcLog(st, "Endless Tentacles", p.n + " is Destroyed: another one takes its place");
+      });
+  },
+  afterRoll(st, o) {
+    const p = st.roll.part || "";
+    if ((o.tier | 0) === 2 && inBattle() && TENT_RE.test(p))
+      (st.cur.tentAct = st.cur.tentAct || {})[p] = st.cur.turn | 0;
+  },
+  // "Once Inside, All Rolls against them by the Enemy are Doubled"
+  send(st, o, P, t) {
+    if (inOrgan(t, st)) sendX2(P, "Inside");
+  },
+  defendResult(st, o, win, p, k, lc) {
+    return p && inOrgan(tabOf(p.fromId), st)
+      ? defendX2(st, win, p, k, lc, "Inside", "against " + p.from + ", Inside")
+      : win;
+  },
+  // "If a Character has their Evasion Disabled, it can pull them Inside its Main Body for 1 AP"
+  ability: {
+    name: "Pull Inside",
+    cost: { AP: 1 },
+    shown: () => !!organRec(ST),
+    ok: () =>
+      !organRec(ST)
+        ? "Internal Organ Type only"
+        : organPrey(ST).length
+          ? ""
+          : "Nobody Near with their Evasion Disabled",
+    skipOnce: () => true,
+    ui: () =>
+      sel(
+        "",
+        organPrey(ST).map(t => [TAB_ID(t), tabName(t)]),
+        "",
+        'class="abil-in" data-in="t" style="width:auto"'
+      ),
+    use: i => {
+      const L = organPrey(ST),
+        t = L.find(x => TAB_ID(x) === i.t) || L[0];
+      if (!t || !organRec(ST)) return false;
+      addEffect(t, {
+        name: "Inside",
+        src: tabName(ST),
+        by: TAB_ID(ST),
+        unique: 1,
+        flags: { insideFrom: t.cur.turn | 0, battleOnly: 1 },
+        note:
+          "Inside " +
+          tabName(ST) +
+          "'s Main Body: its Rolls against them are Doubled, until no Body Part of theirs is Bound"
+      });
+      return tabName(t) + " is pulled Inside its Main Body";
+    }
+  },
+  always: {
+    block(st) {
+      const t = rollTargets()[0],
+        p = st.roll.vsPart || "";
+      if (!t || t === st || !organRec(t) || !TENT_RE.test(p) || !OFFR.includes(st.roll.type)) return;
+      if (["LEW", "VIO"].includes(st.roll.type) || st.roll.vsAim === "cloth" || st.roll.vsAim === "item") return;
+      if (!tentAimable(t, p))
+        return ["Endless Tentacles", "Only a Tentacle making Actions or holding an Item can be Targeted"];
+    },
+    // "They must completely free All Bound Limbs … They will remain Inside as long as at least One Body Part is Bound"
+    sync(st) {
+      const e = fxNamed(st, "Inside");
+      if (!e) return;
+      const A = tabOf(e.by);
+      if (!A || !organRec(A)) return organFree(st, "it is gone");
+      if (anyBound(st)) e.flags.held = 1;
+      else if (e.flags.held) organFree(st, "all their Bound Limbs are free");
+    },
+    // never Bound at all: out at the start of their next turn
+    turnStart(st) {
+      const e = fxNamed(st, "Inside");
+      if (e && !anyBound(st) && (st.cur.turn | 0) > (e.flags.insideFrom | 0)) organFree(st, "no Body Part is Bound");
+    },
+    battleStart(st) {
+      delete st.cur.tentAct;
+    },
+    battleEnd(st) {
+      delete st.cur.tentAct;
+    }
+  },
   // Singular and Hydra Types: Require Armless, Legless and Headless; Incompatible with All Koinos Kosmos and Humanoid Body
   // Characteristics (the Humanoid Attributes groups, as R.A.P.E's list)
   ownWarn(st, o) {

@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.273.0",
+  "version": "0.7.274.0",
   "changelog": [
+    {
+      "v": "0.7.274.0",
+      "date": "2026-12-23",
+      "notes": [
+        "Multi-Tentacled: HP Restored to a Tentacle also Restores the Main Body; Incompatible with Early Sacrifice Exchange, Battle Dancer and Technique Traits.",
+        "Tentacle Abomination, Internal Organ Type: endless Tentacles of 1 HP each; only one making Actions or holding an Item can be Targeted; Pull Inside (1 AP) doubles its Rolls against whoever is Inside.",
+        "Handicapped: the Prosthetic is an Item on the sheet (20 OD) that can be hit, repaired, lost and given its seven Modifications.",
+        "R.A.P.E: Propulsion gives Levitation or Flight and a landed Attack Disables it; Integrated Equipment is used from the roll panel; an Object can't Ejaculate and can be Equipped by others, who use its Equipment and its Traits with its Mana.",
+        "N.U.L.L: a part that comes out of a Paired NULL can be reached by anyone Near its holder; one in use can't be placed on anyone.",
+        "Clothing can be modified for Extra Arms and Legs or a Missing Limb: its Total Max CD follows.",
+        "Consumable Connoisseur: what a Secondary replaces, prerequisites, Subcategories, a Tentacle Main's Removal, and the Toxin effect."
+      ]
+    },
     {
       "v": "0.7.273.0",
       "date": "2026-12-23",

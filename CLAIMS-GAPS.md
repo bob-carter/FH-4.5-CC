@@ -1,15 +1,15 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.273.0 (2026-12-23): 932 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.274.0 (2026-12-23): 900 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 1112 | 0 | 137 |
-| Items | 2565 | 0 | 102 |
-| Body | 1694 | 0 | 237 |
+| Items | 2572 | 0 | 95 |
+| Body | 1719 | 0 | 213 |
 | Soul | 1393 | 0 | 259 |
 | Magic | 1700 | 0 | 150 |
-| Physical | 792 | 0 | 27 |
+| Physical | 793 | 0 | 26 |
 | Curses | 664 | 0 | 20 |
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
@@ -26,7 +26,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Lactation: the Thermos has no record: it doesn't gather Milk (claim check v45) (lines 1625)
 - 1 · Harm (Holy Version) inflicting Physical Status Effects (claim check v49) (lines 2261)
 
-## Items (102 claims)
+## Items (95 claims)
 
 - 28 · Seal Shan: no behaviour (lines 5754, 5758, 5762, 5764 …)
 - 9 · Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0) (lines 8455, 8461, 8467, 8469 …)
@@ -34,8 +34,6 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 6 · Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47) (lines 1861, 2260, 2696, 3062 …)
 - 6 · Musical Instrument: the Pitch (combined Instrument weight) and its improved versions aren't built; playing it improves the four dancer entries (lines 4436, 4438, 4440, 4442 …)
 - 5 · Bridle: no behaviour (lines 7105, 7107, 7109, 7111 …)
-- 4 · Clothing CD scaled to extra limbs (Four Arms double the Upper Arm CD, the extra added to Total Max) isn't applied (lines 684, 686, 688, 690)
-- 3 · new in the Doc of 2026-11-21: this piece isn't built (rule text) (lines 6627, 6629, 8355)
 - 3 · Gags: Autosuggestion, Command and Task aren't stopped when the one using them is gagged (claim check v45) (lines 7053, 7054, 7055)
 - 3 · Voodoo Onahole: no behaviour (lines 7322, 7324, 7326)
 - 2 · Earwear: Headphones keep Sensational Dancer's rhythm; Battle Dancer's +3 Leg AP, The Art of War's Dance Traits and Whirlwind Dance's all body parts aren't applied (voice system, v0.5.9.0) (lines 3878, 3890)
@@ -44,7 +42,6 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 2 · Tsukumogami: the Gift specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0) (lines 8511, 8513)
 - 1 · Body Adornments and Over Adornments aren't Wearable Types on the sheet (claim check v49) (lines 70)
 - 1 · The targeting order over all Five Wearable Types (no Body / Over Adornment layers) (claim check v49) (lines 72)
-- 1 · Consumable Connoisseur: Lasting Characteristics: gaining, Main replacing the Same Category's, Lead / Feather Weight and the Rest durations are built (v0.7.153.0); choosing what a Secondary replaces past the Max, the prerequisites, the Subcategory replacements (Bestial, Multi, Missing Limb) and a removed Tentacle Main taking its Secondaries aren't (lines 406)
 - 1 · Explosive Crash set off early by damage to its carrier: the carrier takes it; the blast on the other characters in its radius is by hand (a thrown one reaches them all) (lines 439)
 - 1 · Rolled Gauze: HP recovered doubled on its body part (the partial table) (lines 554)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): A Ranged Weapon To Use (lines 613)
@@ -60,9 +57,10 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Strap-On Dildo: no behaviour (lines 7218)
 - 1 · Exotic Dildo: no behaviour (lines 7238)
 - 1 · Ass Onahole: no behaviour (lines 7311)
+- 1 · new in the Doc of 2026-11-21: this piece isn't built (rule text) (lines 8355)
 - 1 · Power Armor: an Integrated Magic Trait's Mana Recovery going to the Special Gemstone (Gemstone Host) isn't built (lines 8765)
 
-## Body (237 claims)
+## Body (213 claims)
 
 - 94 · Cryptoid Symbiont: main effect missing (lines 4889, 4891, 4893, 4900 …)
 - 23 · Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29) (lines 466, 470, 488, 490 …)
@@ -71,19 +69,11 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 13 · Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not (lines 2323, 2325, 2327, 2329 …)
 - 9 · Multi-Headed: only the +10 Attack against their Heads and the 0-HP Head penalty are applied: per-Head Main Characteristics, the per-Head bonuses (Motionless Casting, Incantation, Mana Porosity, Animal Ears, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit) and the Headwear rule aren't (Body read claim by claim, 2026-10-29) (lines 3484, 3492, 3494, 3496 …)
 - 9 · Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not (lines 4862, 4868, 4870, 4872 …)
-- 8 · Handicapped: the Prosthetic (a Wearable Unique Item with 20 OD; losing it stops Grounded movement and Leg actions) and its Modifications aren't on the sheet (Body read claim by claim, 2026-10-29) (lines 143, 145, 146, 147 …)
 - 7 · Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34) (lines 3475, 3477, 3478, 3479 …)
 - 4 · Detachable: others ripping a Bound part off (Grapple at double its HP; Lewd for Ass / Genitalia), Severed separating it, and Detached parts having their own Position aren't built (Body read claim by claim, 2026-10-29) (lines 3912, 3914, 3920, 3956)
-- 4 · Multi-Tentacled: healing a Tentacle healing the Main Body and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (per-Tentacle Characteristics and Tentacle AP are, v0.6.3.3 / v0.6.4.0) (lines 5210, 5214, 5219, 5220)
 - 3 · Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34) (lines 2941, 2953, 2955)
-- 3 · R.A.P.E: an Integrated Pacification Equipment's function (an Obedience Collar's Grapple from the Main Body, a Wand Vibrator's two Sensitivity Rolls from an Arm) isn't applied to that Body Part's rolls; only an Object's allowed rolls are (claim check v30) (lines 4758, 4762, 4764)
-- 2 · R.A.P.E Propulsion: Levitation / Flight isn't given automatically, and a successful attack disabling it (and Evasion) is a button, not automatic (claim check v30) (lines 4752, 4754)
-- 2 · Tentacle Abomination: Hydra actions by Tentacles above 0 HP, Internal Organ targeting limits, pulling a character in and Severed instantly Defeating a Singular aren't applied (the Singular / Hydra Defeat rules are built: defeatAt, 2026-10-29) (lines 5282, 5290)
 - 1 · Hyper Sensitive Body: the Upper Portion's places (claim check v50) (lines 97)
 - 1 · Hyper Sensitive Body: the Lower Portion's places (claim check v50) (lines 98)
-- 1 · list check (lists.js): Handicapped's incompatibility list for Missing Legs (both) only; the sheet has no per-option incompatibility, so Handicapped can still be taken with Battle Dancer (lines 174)
-- 1 · list check (lists.js): Handicapped's incompatibility list for Missing Legs (both) only; the sheet has no per-option incompatibility, so Handicapped can still be taken with Right To Bear Legs (lines 175)
-- 1 · list check (lists.js): Handicapped's incompatibility list for Missing Legs (both) only; the sheet has no per-option incompatibility, so Handicapped can still be taken with All Movement Traits (lines 176)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Super Giant (lines 2303)
 - 1 · White Projectile: on Wings, the extra Wing Evasion Roll and the Near limit aren't removed (note only) (note-only scan, 2026-10-29) (lines 2667)
 - 1 · Detachable: a Detached Body Part acting on its own (its own Actions at the Character's Dice Size) isn't modelled (claim check v31) (lines 3898)
@@ -92,8 +82,6 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Detachable: Pull Off (keeping or letting go of the Detached Body Part) isn't built (claim check v31) (lines 3916)
 - 1 · Detachable: Binding a Detached Body Part (carried around, not affecting the Character) isn't built (claim check v31) (lines 3924)
 - 1 · Detachable: Detached Body Parts as wholly separate characters isn't modelled (claim check v31) (lines 3952)
-- 1 · R.A.P.E Object: incapable of Ejaculation isn't enforced (the Body Characteristics clash is a warning) (claim check v30) (lines 4782)
-- 1 · R.A.P.E Object: another Character Equipping it and using its Traits from its Mana isn't built (claim check v30) (lines 4786)
 - 1 · Modification Tentacle: the tier drop every second change (and losing Secondaries that need the old Main) is only noted (Body read claim by claim, 2026-10-29) (lines 5324)
 
 ## Soul (259 claims)
@@ -149,7 +137,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Animate Object: the Animated Object doesn't get its Enhanced Item's Traits, nor cast Spell Traits from a Gemstone Accessory's Mana (claim check v30 sample) (lines 3898)
 - 1 · Disenchant: undoing Berith: All That Glitters (Seal: Berith's gold transmutation isn't built) (claim check v52) (lines 4200)
 
-## Physical (27 claims)
+## Physical (26 claims)
 
 - 9 · Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0) (lines 1979, 1981, 1983, 2003 …)
 - 6 · Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31) (lines 377, 378, 379, 380 …)
@@ -162,7 +150,6 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Combo Craft: the category chart isn't enforced; any two items can be combined (random sample of built claims, 2026-10-29) (lines 1821)
 - 1 · Mouthful: Ronove: Dictate has no record (the Seal isn't built) (claim check v32) (lines 1856)
 - 1 · Handyman: limited to Apparel, Ordinary, Pacification Equipment and Something (the Repair ability takes any damaged item) (claim check v52) (lines 1889)
-- 1 · Multipartite: R.A.P.E's Body Parts with Integrated Items aren't built (the partial table) (lines 2105)
 
 ## Curses (20 claims)
 

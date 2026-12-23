@@ -422,16 +422,11 @@ REG("Magical Girl Transformation", {
   // Fallen: "All Rolls against Pure Magical Girls are Doubled"
   send(st, o, P, t) {
     if (!fallenVsPure(st, t)) return;
-    P.total = (P.total | 0) * 2;
-    if (P.type === "GRA") P.bstr = (P.bstr | 0) * 2;
-    P.label += " (×2 against a Pure Magical Girl)";
+    sendX2(P, "against a Pure Magical Girl");
   },
   defendResult(st, o, win, p, k, lc) {
-    if (win || !p || !lc || p.total == null || !fallenVsPure(st, tabOf(p.fromId))) return win;
-    const t = evaHalfOf(p, k, (lc.total | 0) * 2);
-    win = p.under ? t < p.total : st.id.type === "Enemy" && !p.orGreater ? t > p.total : t >= p.total;
-    if (win) log("Fallen Magical Girl", RNAME[k] + " doubled against a Pure Magical Girl: " + t);
-    return win;
+    if (!p || !fallenVsPure(st, tabOf(p.fromId))) return win;
+    return defendX2(st, win, p, k, lc, "Fallen Magical Girl", "against a Pure Magical Girl");
   }
 });
 // the Elementals a character has access to (owned imbue entries)

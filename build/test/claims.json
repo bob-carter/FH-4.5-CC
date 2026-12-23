@@ -4503,10 +4503,6 @@
    "s": "built",
    "where": "entry Consumable Connoisseur (its data / registry record)"
   },
-  "Items|Only One Effect Per Consumable|Lasting Effects The Turn Duration of the last Consumable will only replace the previous one if they ": {
-   "s": "gap",
-   "why": "Consumable Connoisseur: Lasting Characteristics: gaining, Main replacing the Same Category's, Lead / Feather Weight and the Rest durations are built (v0.7.153.0); choosing what a Secondary replaces past the Max, the prerequisites, the Subcategory replacements (Bestial, Multi, Missing Limb) and a removed Tentacle Main taking its Secondaries aren't"
-  },
   "Items|Explosive Crash|Active | Weight: Varies | OD: 1/1 | Held": {
    "s": "built",
    "where": "Explosive Crash: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -16838,22 +16834,6 @@
    "s": "built",
    "where": "Total Max CD ÷ 30 = Lewd & Violate penalty (engine.js)"
   },
-  "Items|Clothing|All Clothing will list its Total Max CD along with the CD for Each Body Part they can Cover. This To": {
-   "s": "gap",
-   "why": "Clothing CD scaled to extra limbs (Four Arms double the Upper Arm CD, the extra added to Total Max) isn't applied"
-  },
-  "Items|Clothing|Ex:": {
-   "s": "gap",
-   "why": "Clothing CD scaled to extra limbs (Four Arms double the Upper Arm CD, the extra added to Total Max) isn't applied"
-  },
-  "Items|Clothing|1. Clothing states Upper Arm has 10/10 CD. Unmodified, this equates to a total of 20/20 CD.": {
-   "s": "gap",
-   "why": "Clothing CD scaled to extra limbs (Four Arms double the Upper Arm CD, the extra added to Total Max) isn't applied"
-  },
-  "Items|Clothing|2. Clothing states Upper Arm has 10/10 CD. It is modified for a Character with Four Arms. This equat": {
-   "s": "gap",
-   "why": "Clothing CD scaled to extra limbs (Four Arms double the Upper Arm CD, the extra added to Total Max) isn't applied"
-  },
   "Items|Clothing|For Custom Clothing, you can freely pick the Amount of Total CD it can have up to its stated Total M": {
    "s": "built",
    "where": "Custom Clothing up to its Total Max (ui_items.js customClothForm; cloth.custom)"
@@ -17994,42 +17974,6 @@
    "s": "built",
    "where": "entry Handicapped (its data / registry record)"
   },
-  "Body|Missing Leg|Their Missing Leg has been replaced with a Prosthetic, allowing them to still move, but limiting the": {
-   "s": "gap",
-   "why": "Handicapped: the Prosthetic (a Wearable Unique Item with 20 OD; losing it stops Grounded movement and Leg actions) and its Modifications aren't on the sheet (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Missing Leg|Unlike other Unique Items, it is compatible with the following Modifications:": {
-   "s": "gap",
-   "why": "Handicapped: the Prosthetic (a Wearable Unique Item with 20 OD; losing it stops Grounded movement and Leg actions) and its Modifications aren't on the sheet (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Missing Leg|- Material Means": {
-   "s": "gap",
-   "why": "Handicapped: the Prosthetic (a Wearable Unique Item with 20 OD; losing it stops Grounded movement and Leg actions) and its Modifications aren't on the sheet (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Missing Leg|- Gemstone Accessory": {
-   "s": "gap",
-   "why": "Handicapped: the Prosthetic (a Wearable Unique Item with 20 OD; losing it stops Grounded movement and Leg actions) and its Modifications aren't on the sheet (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Missing Leg|- Enhanced Armory": {
-   "s": "gap",
-   "why": "Handicapped: the Prosthetic (a Wearable Unique Item with 20 OD; losing it stops Grounded movement and Leg actions) and its Modifications aren't on the sheet (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Missing Leg|- Malice Infused": {
-   "s": "gap",
-   "why": "Handicapped: the Prosthetic (a Wearable Unique Item with 20 OD; losing it stops Grounded movement and Leg actions) and its Modifications aren't on the sheet (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Missing Leg|- Profane": {
-   "s": "gap",
-   "why": "Handicapped: the Prosthetic (a Wearable Unique Item with 20 OD; losing it stops Grounded movement and Leg actions) and its Modifications aren't on the sheet (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Missing Leg|- Sanctified": {
-   "s": "gap",
-   "why": "Handicapped: the Prosthetic (a Wearable Unique Item with 20 OD; losing it stops Grounded movement and Leg actions) and its Modifications aren't on the sheet (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Missing Leg|- Tsukumogami": {
-   "s": "gap",
-   "why": "Handicapped: the Prosthetic (a Wearable Unique Item with 20 OD; losing it stops Grounded movement and Leg actions) and its Modifications aren't on the sheet (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Single|AP Cost is Doubled for Physically Changing Position while Grounded. All Rolls made with Legs are als": {
    "s": "built",
    "where": "entry Handicapped (its data / registry record)"
@@ -18077,18 +18021,6 @@
   "Body|Both|- Cybernetics: Leg Mod": {
    "s": "built",
    "where": "ui.js reqCheck reads inc with incHas (reg/shared.js: entries, groups, modifications, Cybernetics Mods); rules names.inc (fixed 2026-10-29: name guard bugs)"
-  },
-  "Body|Both|- Battle Dancer": {
-   "s": "gap",
-   "why": "list check (lists.js): Handicapped's incompatibility list for Missing Legs (both) only; the sheet has no per-option incompatibility, so Handicapped can still be taken with Battle Dancer"
-  },
-  "Body|Both|- Right To Bear Legs": {
-   "s": "gap",
-   "why": "list check (lists.js): Handicapped's incompatibility list for Missing Legs (both) only; the sheet has no per-option incompatibility, so Handicapped can still be taken with Right To Bear Legs"
-  },
-  "Body|Both|- All Movement Traits": {
-   "s": "gap",
-   "why": "list check (lists.js): Handicapped's incompatibility list for Missing Legs (both) only; the sheet has no per-option incompatibility, so Handicapped can still be taken with All Movement Traits"
   },
   "Body|Beauty & Brawns|Their body is a stunning temple. They can freely choose Any Secondary Form regardless of what their ": {
    "s": "built",
@@ -24210,29 +24142,9 @@
    "s": "built",
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
   },
-  "Body|Movement|Power Efficient Propulsion | Automatically Given Levitation. Does not Cost Mana. | Successful Attack": {
-   "s": "gap",
-   "why": "R.A.P.E Propulsion: Levitation / Flight isn't given automatically, and a successful attack disabling it (and Evasion) is a button, not automatic (claim check v30)"
-  },
-  "Body|Movement|Powered Propulsion | Automatically Given The Flight Trait. Cost is Halved (Rounded Down). | Successf": {
-   "s": "gap",
-   "why": "R.A.P.E Propulsion: Levitation / Flight isn't given automatically, and a successful attack disabling it (and Evasion) is a button, not automatic (claim check v30)"
-  },
-  "Body|Integrated Pacification Equipment|Select any Pacification Equipment for your R.A.P.E to utilize in Battle. Instead of Equipping, the e": {
-   "s": "gap",
-   "why": "R.A.P.E: an Integrated Pacification Equipment's function (an Obedience Collar's Grapple from the Main Body, a Wand Vibrator's two Sensitivity Rolls from an Arm) isn't applied to that Body Part's rolls; only an Object's allowed rolls are (claim check v30)"
-  },
   "Body|Integrated Pacification Equipment|Ex:": {
    "s": "flavour",
    "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
-  },
-  "Body|Integrated Pacification Equipment|- Enemy A has an Obedience Collar Integrated into their Main Body. This allows them to make Grapple ": {
-   "s": "gap",
-   "why": "R.A.P.E: an Integrated Pacification Equipment's function (an Obedience Collar's Grapple from the Main Body, a Wand Vibrator's two Sensitivity Rolls from an Arm) isn't applied to that Body Part's rolls; only an Object's allowed rolls are (claim check v30)"
-  },
-  "Body|Integrated Pacification Equipment|- Enemy A has a Wand Vibrator Integrated into One of their Arms. This allows them to make Lewd and V": {
-   "s": "gap",
-   "why": "R.A.P.E: an Integrated Pacification Equipment's function (an Obedience Collar's Grapple from the Main Body, a Wand Vibrator's two Sensitivity Rolls from an Arm) isn't applied to that Body Part's rolls; only an Object's allowed rolls are (claim check v30)"
   },
   "Body|Integrated Pacification Equipment|The number of Pacification Equipment that can be Integrated into a Body Part (Main Body / Arm / Tail": {
    "s": "built",
@@ -24262,17 +24174,9 @@
    "s": "built",
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
   },
-  "Body|Form|- Objects are incapable of Ejaculation and incompatible with All Body Characteristics.": {
-   "s": "gap",
-   "why": "R.A.P.E Object: incapable of Ejaculation isn't enforced (the Body Characteristics clash is a warning) (claim check v30)"
-  },
   "Body|Form|- They are classified as an Unique Item, allowing Characters to Equip and use any of the Pacificatio": {
    "s": "built",
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
-  },
-  "Body|Form|- Any Character Equipped with them can use their Traits. This will, however, decrease their Mana. On": {
-   "s": "gap",
-   "why": "R.A.P.E Object: another Character Equipping it and using its Traits from its Mana isn't built (claim check v30)"
   },
   "Body|Form|Creature:": {
    "s": "built",
@@ -24942,17 +24846,9 @@
    "s": "built",
    "where": "Tentacle AP (engine.js, v0.6.3.3) (gap reason reconciled 2026-11-15)"
   },
-  "Body|Multi-Tentacled|All Damage inflicted on their Tentacles will also inflict Damage on the Main Body. Inversely, all HP": {
-   "s": "gap",
-   "why": "Multi-Tentacled: healing a Tentacle healing the Main Body and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (per-Tentacle Characteristics and Tentacle AP are, v0.6.3.3 / v0.6.4.0)"
-  },
   "Body|Multi-Tentacled|Inability to use the following:": {
    "s": "built",
    "where": "entry Multi-Tentacled (its data / registry record)"
-  },
-  "Body|Multi-Tentacled|- Early Sacrifice Exchange": {
-   "s": "gap",
-   "why": "Multi-Tentacled: healing a Tentacle healing the Main Body and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (per-Tentacle Characteristics and Tentacle AP are, v0.6.3.3 / v0.6.4.0)"
   },
   "Body|Multi-Tentacled|- Multi-Tailed": {
    "s": "built",
@@ -24970,14 +24866,6 @@
    "s": "built",
    "where": "entry Multi-Tentacled (its data / registry record)"
   },
-  "Body|Multi-Tentacled|- Battle Dancer": {
-   "s": "gap",
-   "why": "Multi-Tentacled: healing a Tentacle healing the Main Body and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (per-Tentacle Characteristics and Tentacle AP are, v0.6.3.3 / v0.6.4.0)"
-  },
-  "Body|Multi-Tentacled|- Technique Traits": {
-   "s": "gap",
-   "why": "Multi-Tentacled: healing a Tentacle healing the Main Body and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (per-Tentacle Characteristics and Tentacle AP are, v0.6.3.3 / v0.6.4.0)"
-  },
   "Body|Cost: 1 AP|Is capable of transforming their Tentacle into different forms. Whenever they make the transformatio": {
    "s": "built",
    "where": "entry Tentacle Polymorphism (its data / registry record)"
@@ -24985,10 +24873,6 @@
   "Body|Enemy Only|While some Enemies use Tentacles as additional Appendages, there are Enemies whose existence is noth": {
    "s": "built",
    "where": "entry Tentacle Abomination (its data / registry record)"
-  },
-  "Body|Singular Type|This Enemy is the Tentacle. They do not have a Main Body or any other Body Parts. Instead, their bod": {
-   "s": "gap",
-   "why": "Tentacle Abomination: Hydra actions by Tentacles above 0 HP, Internal Organ targeting limits, pulling a character in and Severed instantly Defeating a Singular aren't applied (the Singular / Hydra Defeat rules are built: defeatAt, 2026-10-29)"
   },
   "Body|Singular Type|Certain Tentacle Characteristics are given Additional Benefits when chosen together with Singular Ty": {
    "s": "built",
@@ -25038,17 +24922,9 @@
    "s": "built",
    "where": "entry Tentacle Abomination (its data / registry record)"
   },
-  "Body|Hydra Type|A strange Enemy whose being consists of multiple interconnected Tentacles. They do not have a Main B": {
-   "s": "gap",
-   "why": "Tentacle Abomination: Hydra actions by Tentacles above 0 HP, Internal Organ targeting limits, pulling a character in and Severed instantly Defeating a Singular aren't applied (the Singular / Hydra Defeat rules are built: defeatAt, 2026-10-29)"
-  },
   "Body|Hydra Type|The Number of Actions a Hydra Type is capable of is equivalent to the Number of Tentacles above Zero": {
    "s": "built",
    "where": "Tentacle AP: a Tentacle at 0 HP takes away its AP (engine.js, v0.6.3.3) (gap reason reconciled 2026-11-15)"
-  },
-  "Body|Internal Organ Type|Unlike the other Types, these have a Main Body and Any Number of Body Parts. The insides of this Ene": {
-   "s": "gap",
-   "why": "Tentacle Abomination: Hydra actions by Tentacles above 0 HP, Internal Organ targeting limits, pulling a character in and Severed instantly Defeating a Singular aren't applied (the Singular / Hydra Defeat rules are built: defeatAt, 2026-10-29)"
   },
   "Body|Internal Organ Type|Because of the sheer number of Tentacles they possess, they are able to perform Additional Extra Act": {
    "s": "built",
@@ -25061,10 +24937,6 @@
   "Body|Internal Organ Type|Although they possess an overwhelming amount of Tentacles, all of them share the Same Main and Secon": {
    "s": "text",
    "why": "Tentacle Abomination, Internal Organ: one shared Main and Secondary Tentacle pick (sheet layout, advanced.js)"
-  },
-  "Body|Internal Organ Type|If a Character has their Evasion Disabled, it can pull them Inside its Main Body for 1 AP. Once Insi": {
-   "s": "gap",
-   "why": "Tentacle Abomination: Hydra actions by Tentacles above 0 HP, Internal Organ targeting limits, pulling a character in and Severed instantly Defeating a Singular aren't applied (the Singular / Hydra Defeat rules are built: defeatAt, 2026-10-29)"
   },
   "Body|Lewd Focused|(Only One Can Be Chosen | Incompatible With Violate Focused)": {
    "s": "built",
@@ -41146,10 +41018,6 @@
    "s": "gap",
    "why": "Multipartite: the 5 True Damage goes to one part (Cybernetic part or Main Body): Main Body and Head, the Integrated-Item parts, the Head and all parts aren't used (Magic, Physical and Curses read claim by claim, 2026-10-29)"
   },
-  "Physical|Multipartite|R.A.P.E | Body Parts with Integrated Items.": {
-   "s": "gap",
-   "why": "Multipartite: R.A.P.E's Body Parts with Integrated Items aren't built (the partial table)"
-  },
   "Physical|Multipartite|Transformative Mech Suit | Head.": {
    "s": "gap",
    "why": "Multipartite: the 5 True Damage goes to one part (Cybernetic part or Main Body): Main Body and Head, the Integrated-Item parts, the Head and all parts aren't used (Magic, Physical and Curses read claim by claim, 2026-10-29)"
@@ -44633,14 +44501,6 @@
   "Items|Paired NULL|If properly Paired, a part of the Body Part will materialize out of a Different NULL. They can be in": {
    "s": "built",
    "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
-  },
-  "Items|Paired NULL|To Pair, the two NULL must be Equipped and have their sync buttons held down for a couple of seconds": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
-  },
-  "Items|Paired NULL|A Paired NULL in use cannot be Equipped as a Wearable nor can it be Activated if Both Paired NULLs a": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   },
   "Items|Ideal|Spellbound | Spells Cast Near it or Targeting Near Items will be Redirected to it instead.": {
    "s": "gap",
