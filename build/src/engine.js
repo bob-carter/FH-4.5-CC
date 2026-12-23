@@ -1633,7 +1633,7 @@ function compute(st) {
     if (armsBound > 0 && !regRule(st, "multiArmed")) ap = fl(ap / 2);
     if (regRule(st, "multiArmed")) ap -= armsBound;
     R.AP = Math.max(0, ap);
-    let bpdBase = st.base.BPD || 2;
+    let bpdBase = st.cur && st.cur.minionDice ? st.base.BPD | 0 : st.base.BPD || 2; // a Minion: only what its Creator spent
     // Professional Warrior: the Default of 2 becomes 10 (Dedicated Warrior: 20); with Stout Strength it is +10 (+20) instead
     if (F.bpdBase) bpdBase = regRule(st, "keepBaseBPD") ? bpdBase + F.bpdBase : F.bpdBase;
     if (F.bpdFromHP) bpdBase = fl(totalHPmax / 10) + (F.bpdBase ? F.bpdBase : 0);

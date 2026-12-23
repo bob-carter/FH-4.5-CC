@@ -356,7 +356,7 @@ REG("Consumable Connoisseur", {
   },
   use: {
     cost: o => {
-      const pf = ipState(ST);
+      const pf = ipState(ST, o);
       return {
         AP: Math.max(
           0,

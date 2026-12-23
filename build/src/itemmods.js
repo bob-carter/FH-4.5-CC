@@ -241,8 +241,11 @@ function pickOf(list, name) {
 function modVirtuals(o, label, only, st) {
   const out = [];
   let soulMod = false; // a Tsukumogami Soul (soulKey): its records apply Mastery / Endow / Gift themselves
-  const v = (key, tier, via, c) => {
-    if (key && BYKEY[key])
+  const v = (key, tier, via, c, rec) => {
+    if (rec && BYKEY[key]) {
+      rec._via = via;
+      out.push([rec, BYKEY[key], "virt"]);
+    } else if (key && BYKEY[key])
       out.push([
         {
           id: "v" + uid(),

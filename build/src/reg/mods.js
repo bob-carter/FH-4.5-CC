@@ -258,6 +258,29 @@ function bestowBlocked(st, k) {
     .map(o => BYKEY[o.key])
     .some(x => list(e).some(n => names(x).includes(n)) || list(x).some(n => names(e).includes(n)));
 }
+// the record of a Soul an item lends, kept with the item's Tsukumogami (m.own1; the Twin Soul: m.own2): what is chosen or counted on it
+// (tattoos, the Mech's Mode and battery, an Entity's Traits) stays with the item
+function lentRec(m, second, key, tier) {
+  const f = second ? "own2" : "own1";
+  let P = m[f];
+  if (!P || P.key !== key)
+    P = m[f] = {
+      id: "l" + uid(),
+      key,
+      tier: tier | 0,
+      tier2: 0,
+      v: BYKEY[key].v ? BYKEY[key].v[1] : 0,
+      k: {},
+      c: {},
+      on: true
+    };
+  // the picker on the item and the record follow each other (the Mech changes its own Mode when it shuts down)
+  const s = second ? "soul2Tier" : "soulTier";
+  if (P.was == null || P.was !== (tier | 0)) P.tier = tier | 0;
+  else if ((P.tier | 0) !== (tier | 0)) m[s] = P.tier | 0;
+  P.was = m[s] | 0;
+  return P;
+}
 MOD("Tsukumogami", {
   defaults: { mode: "" },
   // a Weapon, Shield, Accessory, Utility, Pacification Equipment or Something (not clothing)
@@ -273,14 +296,14 @@ MOD("Tsukumogami", {
       mode = mode || "";
       if (only && mode !== only) return;
       if (k && BYKEY[k] && !koinosGrantOK(o, BYKEY[k].n, mode)) return; // Endow Battle Dancer: on the Legs only
-      if (mode === "Bestow" && bestowBlocked(st, k)) return;
+      if ((mode === "Bestow" || mode === "Endow") && bestowBlocked(st, k)) return;
       if (k && (mode === "Bestow" || mode === "Endow" || (mode === "Gift" && (j ? m.giftOn2 : m.giftOn))))
-        v(k, t, label + " (Tsukumogami · " + mode + ")");
+        v(k, t, label + " (Tsukumogami · " + mode + ")", null, BYKEY[k] && lentRec(m, j, k, t));
     });
   },
   soulKey(m, o, only, st) {
     if (
-      (m.mode === "Bestow" && bestowBlocked(st, m.soul)) ||
+      ((m.mode === "Bestow" || m.mode === "Endow") && bestowBlocked(st, m.soul)) ||
       (isInteg(o) && m.paSoulOff) ||
       !m.soul ||
       (only && m.mode !== only) ||

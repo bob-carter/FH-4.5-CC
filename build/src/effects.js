@@ -83,6 +83,13 @@ function fxTargets(ts) {
   if (typeof spellAttract !== "function") return L;
   const a = spellAttract(L, tsTier(ts));
   FX_CONC = a.n;
+  if (a.L === L && L.length && REG_N) {
+    const b = idealBound();
+    if (b) {
+      note(ts.name + " is Redirected to " + tabName(b.t) + "'s " + itemName(b.o) + " (Spellbound).");
+      return []; // its effects reach the Item, not a Character
+    }
+  }
   return a.L;
 }
 function fxTargetsRaw(ts) {

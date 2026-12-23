@@ -1,20 +1,17 @@
-Full check: current v0.7.278.0 against HEAD (4339646)
-Goldens: 2442 / 2444 match; 2 differ: Body:Unbirth Reincarnation|H (entry action: log), Body:Unbirth Reincarnation|E (entry action: log)
+Full check: current v0.7.279.0 against HEAD (5789c20)
+Goldens: 2443 / 2444 match; 1 differ: Mod:Tsukumogami (setup: state)
 Interactions: 25 / 26 match
-  damage chain: hits state log, cocoon on state log, defended state log, turn state log
-Tables: 12 differences (501 entries)
+  casting: rows log
+Tables: 9 differences (503 entries)
   ABIL : key order differs
-  ABIL Motionless Casting: differs
-  ABIL Incantation: differs
-  ABIL Detachable: differs
-  ABIL Amorphous Blob: added
-  ABIL Unconditional Love: added
-  SR Unbirth Reincarnation: differs
-  SR Draconic Spirit: differs
-  RX Amorphous Blob: differs
-  AP_ONLY Sharp Fangs: differs
-  AP_ONLY Horny: differs
-  AP_ONLY Beast Tongue: differs
-Rules: 3146 / 3146 pass
+  ABIL Minion Recruitment: differs
+  ABIL Apothecary: differs
+  ABIL Otherworldly Entity: differs
+  ABIL Talisman User: differs
+  ABIL Inked: added
+  ABIL Tainted: added
+  RX Talisman User: differs
+  ADV Item Proficiency: differs
+Rules: 3171 / 3171 pass
 Files: 71 / 71 pass
-FAILED in 113 s
+FAILED in 115 s

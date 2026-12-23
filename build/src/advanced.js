@@ -740,10 +740,19 @@ const IP_CATS = {
     "Opponents aiming at their equipped Unique Item get +½ the opponent's Max SP."
   ]
 };
-function ipState(st) {
+// it: the Item in question (an Endowed Item Proficiency only helps the Item it inhabits: mods-koinos.js ipEndow)
+function ipState(st, it) {
   const o = advChar(st, "Item Proficiency");
   const r = { pro: new Set(), bad: new Set() };
-  if (!o) return r;
+  if (!o) {
+    const L = ipEndow(st),
+      c = it ? ipCatOf(it) : "";
+    if (L.length && it) {
+      if (L.includes(it)) r.pro.add(c);
+      else if (c && L.some(x => ipCatOf(x) === c)) r.bad.add(c);
+    } else if (L.some(x => ipCatOf(x) === "High Tech")) r.pro.add("High Tech"); // asked about the Character: Tech Savvy Traits
+    return r;
+  }
   const mast = masteryOn(st, "Item Proficiency"); // Mastery: no Skill Issue penalties
   (advOf(o, BYKEY[o.key]).pairs || []).forEach(p => {
     if (p.pro) r.pro.add(p.pro);

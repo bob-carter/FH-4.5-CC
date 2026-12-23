@@ -1,13 +1,13 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.278.0 (2026-12-23): 715 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.279.0 (2026-12-23): 680 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 1112 | 0 | 137 |
-| Items | 2572 | 0 | 95 |
+| Items | 2586 | 0 | 81 |
 | Body | 1823 | 0 | 110 |
-| Soul | 1393 | 0 | 259 |
+| Soul | 1414 | 0 | 238 |
 | Magic | 1771 | 0 | 79 |
 | Physical | 802 | 0 | 17 |
 | Curses | 666 | 0 | 18 |
@@ -26,10 +26,9 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Lactation: the Thermos has no record: it doesn't gather Milk (claim check v45) (lines 1625)
 - 1 · Harm (Holy Version) inflicting Physical Status Effects (claim check v49) (lines 2261)
 
-## Items (95 claims)
+## Items (81 claims)
 
 - 28 · Seal Shan: no behaviour (lines 5754, 5758, 5762, 5764 …)
-- 9 · Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0) (lines 8455, 8461, 8467, 8469 …)
 - 8 · Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table) (lines 649, 655, 657, 658 …)
 - 6 · Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47) (lines 1861, 2260, 2696, 3062 …)
 - 6 · Musical Instrument: the Pitch (combined Instrument weight) and its improved versions aren't built; playing it improves the four dancer entries (lines 4436, 4438, 4440, 4442 …)
@@ -38,8 +37,6 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 3 · Voodoo Onahole: no behaviour (lines 7322, 7324, 7326)
 - 2 · Earwear: Headphones keep Sensational Dancer's rhythm; Battle Dancer's +3 Leg AP, The Art of War's Dance Traits and Whirlwind Dance's all body parts aren't applied (voice system, v0.5.9.0) (lines 3878, 3890)
 - 2 · Musical Instrument: the Pitch improvements aren't built (lines 4460, 4466)
-- 2 · Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0) (lines 8393, 8435)
-- 2 · Tsukumogami: the Gift specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0) (lines 8511, 8513)
 - 1 · Body Adornments and Over Adornments aren't Wearable Types on the sheet (claim check v49) (lines 70)
 - 1 · The targeting order over all Five Wearable Types (no Body / Over Adornment layers) (claim check v49) (lines 72)
 - 1 · Explosive Crash set off early by damage to its carrier: the carrier takes it; the blast on the other characters in its radius is by hand (a thrown one reaches them all) (lines 439)
@@ -57,7 +54,6 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Strap-On Dildo: no behaviour (lines 7218)
 - 1 · Exotic Dildo: no behaviour (lines 7238)
 - 1 · Ass Onahole: no behaviour (lines 7311)
-- 1 · new in the Doc of 2026-11-21: this piece isn't built (rule text) (lines 8355)
 - 1 · Power Armor: an Integrated Magic Trait's Mana Recovery going to the Special Gemstone (Gemstone Host) isn't built (lines 8765)
 
 ## Body (110 claims)
@@ -70,23 +66,15 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · White Projectile: on Wings, the extra Wing Evasion Roll and the Near limit aren't removed (note only) (note-only scan, 2026-10-29) (lines 2667)
 - 1 · Modification Tentacle: the tier drop every second change (and losing Secondaries that need the old Main) is only noted (Body read claim by claim, 2026-10-29) (lines 5324)
 
-## Soul (259 claims)
+## Soul (238 claims)
 
 - 102 · Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29) (lines 3812, 3816, 3820, 3824 …)
 - 83 · The Art of War: there is no custom Physical Trait builder on the sheet (points, AP cost, Roll Types, Effects) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4099, 4103, 4107, 4111 …)
 - 41 · Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4354, 4358, 4396, 4398 …)
 - 9 · Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0) (lines 2956, 3025, 3029, 3030 …)
-- 8 · Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29) (lines 3472, 3474, 3478, 3484 …)
-- 7 · Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34) (lines 3535, 3537, 3538, 3539 …)
 - 1 · Prodigious Spellslinger: the Combo Spell boost isn't built (the report's boost list) (Soul read claim by claim, 2026-10-29) (lines 331)
 - 1 · hand sample 2026-10-29: Tsukumogami Ideal: Resilience (Physical: +1 Physical Damage Negation, −1 Max Total ID) isn't built (the ledger filed it under Fundamental Force Imbalance) (lines 532)
-- 1 · Talisman User: Talismans are a stock per Tier, not items Equipped to a Limb; combining them on one Limb to change the Spell Type for 1 AP isn't modelled (the Spell Type is picked on the roll) (claim check v27) (lines 2490)
-- 1 · Talisman User: casting up to Four different Spells at Once isn't built; each cast is its own roll (claim check v27) (lines 2510)
-- 1 · Talisman User: Heart Protection with a Barrier Talisman after a Failed Resistance Roll isn't built (Barrier Rolls are disabled for Talisman Users; the Mana Barrier version adds a Barrier Roll) (claim check v27) (lines 2590)
-- 1 · Talisman User: Heart Protection with a Barrier Talisman isn't built, so neither is its Impregnation exception (claim check v27) (lines 2592)
-- 1 · Talisman User: the Chastity Talisman's effects come from the Talisman User record, so a character without Talisman User can't wear one (claim check v27) (lines 2626)
 - 1 · Explosive Crash: Item Proficiency (unaffected by their own Explosives; a Skill Issue's Explosive goes off after 1 Turn) is only text (the partial table) (lines 2715)
-- 1 · Minion Recruitment: Items in a Minion's possession staying in its Inventory and inaccessible isn't built (claim check v34) (lines 3546)
 
 ## Magic (79 claims)
 

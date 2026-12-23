@@ -63,7 +63,7 @@ function shieldDropAt0(st, o) {
 // its Damage Negation die (Weight × 12; Item Proficiency doubles or halves it)
 function shieldDie(o) {
   const ip = itemProps(BYKEY[o.key], o),
-    pf = ipState(ST);
+    pf = ipState(ST, o);
   let dnD = o.dnOff ? 0 : ip.dn | 0; // dnOff: Disabled by a Pointed Weapon (Deadly Shape)
   if (pf.pro.has("Shield Bearer")) dnD *= 2;
   if (pf.bad.has("Shield Bearer")) dnD = fl(dnD / 2);
@@ -316,7 +316,7 @@ const junkOn = (st, j) => (st.items || []).filter(o => o.junk === j && !o.droppe
 function vialUse(st, o) {
   const f = o.vial,
     by = tabOf(f.by) || st,
-    rec = recOf(by, "Apothecary");
+    rec = soulRec(by, "Apothecary");
   const c = o.coatOn && st.items.find(x => x.id === o.coatOn);
   let out;
   if (c) {
@@ -573,7 +573,7 @@ REG("Weapon User", {
     `<label class="inline">Status Effect ${sel(`items.${i}.pstat`, [["", "— none —"]].concat(PHYS_ST.filter(n => n !== "Knock Down" || wpnTwoHanded(o)).map(n => [n, n])), o.pstat || "", 'style="width:auto"')}</label>`,
   physStatus(st, o, L, key) {
     if (!o.eq || !wpnOn(st, o, key) || (st.roll.weapon && st.roll.weapon !== o.id)) return;
-    const pf = ipState(st);
+    const pf = ipState(st, o);
     if (pf.bad.has("Weapon User")) return;
     if (o.armory && !pf.pro.has("Weapon User")) return;
     const ok = n => n !== "Knock Down" || wpnTwoHanded(o);

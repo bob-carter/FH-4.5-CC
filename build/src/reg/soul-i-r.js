@@ -203,7 +203,7 @@ REG("Inner Confidence", {
 // a roll that could place an equipped Pacification Equipment piece (its roll types)
 const ipPE = st => {
   const t = st.roll.type || "";
-  return (st.items || []).some(
+  return (st.items || []).find(
     o => itemActive(o) && BYKEY[o.key].g === "Pacification Equipment" && peRolls(BYKEY[o.key]).includes(t)
   );
 };
@@ -212,17 +212,17 @@ REG("Item Proficiency", {
   // Pacification Equipment: proficient, double AP for a roll at the dice's maximum (roll.peMax); skill issue, the AP cost doubled
   apCost(st, o, w) {
     if (!ipPE(st)) return w;
-    const s = ipState(st);
+    const s = ipState(st, ipPE(st));
     if (s.bad.has("Pacification Equipment")) w *= 2;
     if (s.pro.has("Pacification Equipment") && st.roll.peMax) w *= 2;
     return w;
   },
   raw(st, o, r, dice) {
-    if (st.roll.peMax && ipState(st).pro.has("Pacification Equipment") && ipPE(st) && r < dice)
+    if (st.roll.peMax && ipState(st, ipPE(st)).pro.has("Pacification Equipment") && ipPE(st) && r < dice)
       return [dice, "Pacification Equipment proficiency: maximum Strength (double AP)"];
   },
   rollUI(st) {
-    return ipState(st).pro.has("Pacification Equipment") && ipPE(st)
+    return ipPE(st) && ipState(st, ipPE(st)).pro.has("Pacification Equipment")
       ? `<div class="shrink"><label>&nbsp;</label>${chk("roll.peMax", st.roll.peMax, "Max Strength (double AP)")}</div>`
       : "";
   },
@@ -245,16 +245,20 @@ REG("Item Proficiency", {
       o.adv.pairs = [0, 1, 2].map(j => ({ pro: pro[j] || "", bad: bad[j] || "" }));
     },
     contrib(o, e, X) {
-      const s = ipState(X.st);
-      const eqItems = X.st.items.filter(it => it.eq && !it.dropped && BYKEY[it.key]);
-      const acc = eqItems.filter(it => /^Accessories/.test(BYKEY[it.key].s || "")).length;
-      if (acc && s.pro.has("Accessory")) X.add("SP", 2 * acc, e.n + " · Accessory (" + acc + " worn)");
-      if (acc && s.bad.has("Accessory")) X.add("SP", -2 * acc, e.n + " · Accessory skill issue (" + acc + " worn)");
-      const sup = eqItems.filter(it => BYKEY[it.key].s === "Supernatural").length;
-      for (let j = 0; j < sup; j++) {
-        if (s.pro.has("Supernatural")) X.add("MR*", 2, e.n + " · Supernatural item held");
-        if (s.bad.has("Supernatural")) X.add("MR/", 2, e.n + " · Supernatural item held (skill issue)");
-      }
+      ipState(X.st); // sets up their own picks
+      const S = it => ipState(X.st, it),
+        eqItems = X.st.items.filter(it => it.eq && !it.dropped && BYKEY[it.key]);
+      const acc = eqItems.filter(it => /^Accessories/.test(BYKEY[it.key].s || "")),
+        ap = acc.filter(it => S(it).pro.has("Accessory")).length,
+        ab = acc.filter(it => S(it).bad.has("Accessory")).length;
+      if (ap) X.add("SP", 2 * ap, e.n + " · Accessory (" + ap + " worn)");
+      if (ab) X.add("SP", -2 * ab, e.n + " · Accessory skill issue (" + ab + " worn)");
+      eqItems
+        .filter(it => BYKEY[it.key].s === "Supernatural")
+        .forEach(it => {
+          if (S(it).pro.has("Supernatural")) X.add("MR*", 2, e.n + " · Supernatural item held");
+          if (S(it).bad.has("Supernatural")) X.add("MR/", 2, e.n + " · Supernatural item held (skill issue)");
+        });
     },
     chips(o, e) {
       const P = advOf(o, e).pairs || [];
@@ -654,7 +658,103 @@ const MINION_TRAIT_NO = new Set([
   "Level Drain",
   "Idealized Form"
 ]);
+// what a Minion's Stats cost: [field, label, amount per step, cost per step, spent from]
+const MINION_BUY = [
+  ["tp", "+1 TP", 1, 4, "SP"],
+  ["hp", "Main Body HP", 1, 2, "HP"],
+  ["lh", "HP in each other Body Part", 1, 2, "HP"],
+  ["mm", "+1 MM", 1, 5, "Mana"],
+  ["ap", "+1 AP", 1, 8, "SP"],
+  ["bpd", "+2 BPD", 2, 10, "HP"],
+  ["dice", "+10 Dice Size", 10, 200, "Mana"]
+];
+// "The Stats of Any Minion is Determined by what the Creator is willing to Spend": from their Current SP, HP and Mana (a Rest restores
+// them); the number of Minions, Created and Stored: their Max Total TP
+function minionMake(i) {
+  const n = {},
+    c = { SP: 0, HP: 0, Mana: 0 };
+  MINION_BUY.forEach(([k, , , cost, src]) => {
+    n[k] = Math.max(0, Math.floor(+i[k] || 0));
+    if (k === "dice") n[k] = Math.min(20, n[k]); // Max: 200
+    if (k !== "lh") c[src] += n[k] * cost;
+  });
+  // "Minions possess the Same Number of Body Parts as a Regular Character. Any HP Spent on them can be freely distributed to Any Body Part"
+  // (their own sheet's Max HP column moves it further)
+  const m = newState(),
+    P = computeFor(m)
+      .parts.map(p => p.n)
+      .filter(p => p !== "Main Body");
+  c.HP += n.lh * 2 * P.length;
+  const out = TABS.filter(t => t.cur && t.cur.minionOf === TAB_ID(ST)).length + ST.cur.minionBox.length;
+  const no = t => (note(t), false);
+  if (out >= (C.stats.TP | 0))
+    return no("Only " + (C.stats.TP | 0) + " Minions can be Created and Stored (their Max Total TP).");
+  if (!n.hp || !n.dice) return no("A Minion needs HP and a Dice Size.");
+  const spare = C.parts.reduce((a, p) => a + Math.max(0, C.hpOf(p.n) - 1), 0);
+  if (c.SP > (ST.cur.sp | 0) || c.HP > spare || c.Mana > manaHave(ST))
+    return no("Needs " + c.SP + " SP, " + c.HP + " HP and " + c.Mana + " Mana.");
+  ST.cur.sp -= c.SP;
+  let h = c.HP;
+  ["Main Body"].concat(C.parts.map(p => p.n)).forEach(p => {
+    const k = Math.min(h, Math.max(0, C.hpOf(p) - 1));
+    if (k > 0) ST.hp[p] = C.hpOf(p) - k;
+    h -= k;
+  });
+  if (c.Mana) manaSpend(ST, c.Mana);
+  const x = masteryOn(ST, "Minion Recruitment") ? 2 : 1; // Mastery: "Main Stats are Doubled"
+  m.uid = uid();
+  m.id.name = "Minion " + (out + 1) + " of " + tabName(ST);
+  m.id.type = "Distinguished";
+  m.base = Object.assign(m.base, {
+    HP: n.hp * x,
+    MM: n.mm * x,
+    MR: 0,
+    SP: 0,
+    AP: n.ap * x,
+    TP: n.tp * x,
+    BPD: 2 * n.bpd * x
+  });
+  m.hpMax = { "Main Body": n.hp * x };
+  P.forEach(p => (m.hpMax[p] = n.lh * x));
+  m.cur.mm = n.mm * x;
+  m.cur.sp = 0;
+  m.cur.ap = n.ap * x;
+  m.cur.minionOf = TAB_ID(ST);
+  m.cur.minionDice = 10 * n.dice;
+  if (!recOf(ST, "Minion Recruitment")) m.cur.minionGift = 1; // lent by an item: gone with it
+  ST.cur.minionBox.push(m);
+  return (
+    m.id.name +
+    " Created and Stored: " +
+    m.base.TP +
+    " TP, " +
+    m.base.HP +
+    " HP, " +
+    m.base.MM +
+    " MM, " +
+    m.base.AP +
+    " AP, " +
+    m.base.BPD +
+    " BPD, d" +
+    m.cur.minionDice +
+    " · −" +
+    c.SP +
+    " SP, −" +
+    c.HP +
+    " HP, −" +
+    c.Mana +
+    " Mana"
+  );
+}
 REG("Minion Recruitment", {
+  order: 40,
+  always: {
+    // "Their Dice Size affects All Offensive and Reactionary Rolls with the exception of Sensitivity"
+    dice(st, D) {
+      const n = st.cur && st.cur.minionDice;
+      if (n) ["ATT", "GRA", "LEW", "VIO", "CUR", "EVA", "ESC", "STR", "RES"].forEach(k => (D[k] ? (D[k] = n) : 0));
+    }
+  },
   // the Traits a Minion cannot be given (shown as a ban on the Minion's sheet)
   boosts: {
     on: st => !!(st.cur && st.cur.minionOf),
@@ -668,75 +768,65 @@ REG("Minion Recruitment", {
       ["Vehement (Blessing and Curse) Traits as a Minion", e => e.b === "BCTrait"]
     ]
   },
-  // the boost: HP spent ÷ 20 or Mana spent ÷ 100 multiplies the Minion's Max HP or MM (one of them)
+  // "A Character can Create or Remove Minions during a Successful Short Rest or Long Rest. A Minion can be Summoned or Stored for 1 AP":
+  // the Stored ones, with the Items they carry, wait in cur.minionBox
   ability: {
-    ui: () =>
-      sel(
-        "",
-        MINION_CAT.map((c, j) => [j, c[0] + " (" + (j + 1) + " AP, " + c[1] + " HP, " + c[2] + " MM)"]),
-        "0",
-        'class="abil-in" data-in="k" style="width:auto"'
-      ) +
-      numIn("HP or Mana spent to boost (optional)", 0) +
-      sel(
-        "",
-        [
-          ["HP", "spend HP"],
-          ["MM", "spend Mana"]
-        ],
-        "HP",
-        'class="abil-in" data-in="s" style="width:auto"'
-      ) +
-      sel(
-        "",
-        [
-          ["HP", "boost HP"],
-          ["MM", "boost MM"]
-        ],
-        "HP",
-        'class="abil-in" data-in="t" style="width:auto"'
-      ),
+    ui: () => {
+      const B = ST.cur.minionBox || [],
+        out = TABS.filter(t => t.cur && t.cur.minionOf === TAB_ID(ST)),
+        rest = !ST.cur.inBattle;
+      return (
+        sel(
+          "",
+          (rest ? [["new", "Create a Minion"]] : [])
+            .concat(B.map((m, j) => ["s" + j, "Summon " + m.id.name + " (1 AP)"]))
+            .concat(out.map(t => ["p" + TAB_ID(t), "Store " + tabName(t) + " (1 AP)"]))
+            .concat(rest ? B.map((m, j) => ["x" + j, "Remove " + m.id.name]) : []),
+          "",
+          'class="abil-in" data-in="m" style="width:auto"'
+        ) +
+        `<span class="tiny muted">${B.length + out.length} of ${C.stats.TP | 0} Minions</span>` +
+        (rest
+          ? MINION_BUY.map(
+              ([k, lab, , cost, src]) =>
+                `<label class="inline tiny">${lab} (${cost} ${src}) <input type="number" class="n s abil-in" data-in="${k}" min="0" value="0"></label>`
+            ).join("")
+          : "")
+      );
+    },
+    ok: () =>
+      ST.cur.inBattle && !(ST.cur.minionBox || []).length && !TABS.some(t => t.cur && t.cur.minionOf === TAB_ID(ST))
+        ? "No Minions yet: they are Created during a Short or Long Rest"
+        : "",
     use: i => {
-      const c = MINION_CAT[+i.k || 0];
-      const ap = (+i.k || 0) + 1,
-        src = i.s === "MM" ? "MM" : "HP";
-      const spent = Math.max(0, +i.n || 0);
-      if (spent && (src === "HP" ? C.hpOf("Main Body") - spent < 1 : manaHave(ST) < spent)) {
-        note("Not enough " + (src === "HP" ? "HP" : "Mana") + ".");
-        return false;
-      }
-      if (auto("abilityCost")) {
-        if (ST.cur.ap < ap) {
-          note("Needs " + ap + " AP.");
-          return false;
+      const B = (ST.cur.minionBox = ST.cur.minionBox || []),
+        m = i.m || "new",
+        pay = ST.cur.inBattle && auto("abilityCost");
+      if (m !== "new" && m[0] !== "x") {
+        if (pay && ST.cur.ap < 1) return (note("Needs 1 AP."), false);
+        if (m[0] === "s") {
+          const s = B[+m.slice(1)];
+          if (!s) return false;
+          B.splice(+m.slice(1), 1);
+          s.cur.inBattle = ST.cur.inBattle;
+          const t = spawnTab(s, ST, sideOf(ST));
+          t.cur.minionOf = TAB_ID(ST);
+          if (pay) ST.cur.ap--;
+          return s.id.name + " Summoned Near them" + (pay ? " (1 AP)" : "");
         }
-        ST.cur.ap -= ap;
+        const t = tabOf(m.slice(1));
+        if (!t || t.cur.minionOf !== TAB_ID(ST)) return false;
+        if (pay) ST.cur.ap--;
+        B.push(JSON.parse(JSON.stringify(t)));
+        removeTab(t);
+        return tabName(t) + " Stored, with the Items in their Inventory" + (pay ? " (1 AP)" : "");
       }
-      let mult = 1;
-      if (spent > 0) {
-        if (src === "HP") ST.hp["Main Body"] = C.hpOf("Main Body") - spent;
-        else manaSpend(ST, spent);
-        mult = 1 + (src === "HP" ? fl(spent / 20) : fl(spent / 100));
+      if (ST.cur.inBattle) return (note("Minions are Created or Removed during a Short or Long Rest."), false);
+      if (m[0] === "x") {
+        const s = B.splice(+m.slice(1), 1)[0];
+        return s ? s.id.name + " Removed" : false;
       }
-      const m = newState();
-      m.id.name = c[0] + " Minion of " + tabName(ST);
-      m.id.type = "Enemy";
-      m.enemy.cat = c[0];
-      const mx = masteryOn(ST, "Minion Recruitment") ? 2 : 1; // Mastery: Main Stats doubled
-      const hp = c[1] * (i.t === "HP" ? mult : 1) * mx,
-        mm = c[2] * (i.t === "MM" ? mult : 1) * mx;
-      m.hpMax = { "Main Body": hp };
-      m.hp = { "Main Body": hp };
-      m.cur.mm = mm;
-      m.cur.minionOf = TAB_ID(ST);
-      if (!recOf(ST, "Minion Recruitment")) m.cur.minionGift = 1; // lent by an item: gone with it
-      if (mx > 1) {
-        // Mastery: its Category's SP and AP doubled too (HP and MM above)
-        const ec = ENEMY[c[0]] || {};
-        m.manual = Object.assign(m.manual || {}, { SP: ec.SP | 0, AP: ec.AP | 0 });
-      }
-      spawnTab(m, ST, sideOf(ST));
-      return c[0] + " Minion summoned (" + hp + " HP, " + mm + " MM, " + c[3] + " Traits to pick)";
+      return minionMake(i);
     }
   }
 });
@@ -847,6 +937,13 @@ REG("One Spell Pony", {
 });
 const entOf = st => TABS.find(t => entityOf(t) && t.cur.entity.by === TAB_ID(st) && !t.cur.entity.gone);
 const soulCount = st => st.chars.filter(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].b === "Soul").length;
+// Endow: "Number of Uses scale with Level or Category" (the Level, or Lowly 1 … Lord 5) in place of the number of Soul Characteristics
+const entMax = st =>
+  endowOn(st, "Otherworldly Entity")
+    ? st.id.type === "Enemy"
+      ? 1 + Math.max(0, ["Lowly", "Monstrous", "Devil", "Fiend", "Lord"].indexOf(st.enemy.cat))
+      : Math.max(1, (st.lvl || {}).level | 0)
+    : soulCount(st);
 REG("Otherworldly Entity", {
   order: 40,
   // an Entity can't take Sensitivity, Style or Vehement Traits (shown as a ban on the Entity's sheet)
@@ -883,7 +980,9 @@ REG("Otherworldly Entity", {
         if (x.roll.vs === TAB_ID(t)) x.roll.vs = "";
       });
       if (by) {
-        const o = recOf(by, "Otherworldly Entity");
+        const o = soulRec(by, "Otherworldly Entity"),
+          it = endowItem(by, "Otherworldly Entity");
+        if (it) it.od = 0; // Endow: "Item HP is Reduced to Zero once Entity has been dismissed"
         if (o) {
           setCond(o, "Entity summoned", false);
           o.entTraits = JSON.parse(JSON.stringify(t.traits || [])); // the next one starts with them ("can be freely changed")
@@ -953,7 +1052,7 @@ REG("Otherworldly Entity", {
     toggle: () => !!entOf(ST),
     ui: () => {
       const e = entOf(ST);
-      return `<span class="tiny muted">${e ? esc(e.cur.entity.turns + " turns left") : esc((ST.cur.entUses | 0) + " / " + soulCount(ST) + " summons used")}</span>${
+      return `<span class="tiny muted">${e ? esc(e.cur.entity.turns + " turns left") : esc((ST.cur.entUses | 0) + " / " + entMax(ST) + " summons used")}</span>${
         !e && sealHeld(ST)
           ? sel(
               "",
@@ -970,7 +1069,7 @@ REG("Otherworldly Entity", {
     ok: () =>
       entOf(ST)
         ? ""
-        : (ST.cur.entUses | 0) >= soulCount(ST)
+        : (ST.cur.entUses | 0) >= entMax(ST)
           ? "Summon limit reached (a Rest restores it)"
           : auto("abilityCost") && ST.cur.ap < 1
             ? "Summoning costs all AP"
@@ -1004,7 +1103,7 @@ REG("Otherworldly Entity", {
       e.base.TP = traits;
       e.cur.entity = { by: TAB_ID(ST), turns, phys, spell };
       if (partial) e.cur.entity.partial = 1;
-      e.traits = ((recOf(ST, "Otherworldly Entity") || {}).entTraits || [])
+      e.traits = ((soulRec(ST, "Otherworldly Entity") || {}).entTraits || [])
         .slice(0, traits)
         .map(o => Object.assign(JSON.parse(JSON.stringify(o)), { id: uid() }));
       e.cur.ap = ap;
@@ -1263,7 +1362,7 @@ function brandSync(st, o, b) {
     }
     if (!dead) k++;
   });
-  o.v = k;
+  o.v = o._via ? 0 : k; // lent by an item: Righteous' Doubled Penalty comes from mods-koinos.js, Tainted has "No Bonuses"
 }
 REG("Prodigious Spellslinger", {
   // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)

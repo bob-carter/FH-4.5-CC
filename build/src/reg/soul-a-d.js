@@ -304,9 +304,10 @@ REG("Apothecary", {
           ? ""
           : "No empty Vials left (refilled on a Rest)",
     ui: () => {
-      const o = recOf(ST, "Apothecary") || {},
+      const o = soulRec(ST, "Apothecary") || {},
         n = apoN(ST, 2, o.mixUp),
-        ix = ST.chars.indexOf(o);
+        ix = ST.chars.indexOf(o),
+        at = ix >= 0 ? `chars.${ix}` : lentPath(ST, o);
       let h = apoArgList();
       // the chosen Effects: fixed once chosen (a picked one shows as text)
       {
@@ -322,10 +323,10 @@ REG("Apothecary", {
         h += `<span class="tiny muted">Chosen Effects (${pn})</span> `;
         for (let j = 0; j < pn; j++)
           h +=
-            ix >= 0 && o["pick" + j]
+            at && o["pick" + j]
               ? `<span class="chip">${esc(apoKeyTxt(o["pick" + j]))}</span>`
-              : ix >= 0
-                ? sel(`chars.${ix}.pick${j}`, [["", "— choose —"]].concat(opts), "", 'style="width:auto"')
+              : at
+                ? sel(`${at}.pick${j}`, [["", "— choose —"]].concat(opts), "", 'style="width:auto"')
                 : "";
       }
       for (let j = 0; j < n; j++)
@@ -352,7 +353,7 @@ REG("Apothecary", {
       return h;
     },
     use: i => {
-      const o = recOf(ST, "Apothecary") || {};
+      const o = soulRec(ST, "Apothecary") || {};
       const L = [];
       for (let j = 0; j < apoN(ST, 2, o.mixUp); j++)
         if (i["f" + j]) {

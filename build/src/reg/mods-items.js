@@ -190,7 +190,7 @@ const DS_NEEDS = {
 // the Physical Status Effects a Weapon is capable of (Weapon User: its chosen one; Item Proficiency: any)
 function dsStats(st, o) {
   if ((BYKEY[o.key] || {}).n !== "Weapon User") return [];
-  const pf = ipState(st);
+  const pf = ipState(st, o);
   if (pf.bad.has("Weapon User")) return [];
   return (pf.pro.has("Weapon User") ? PHYS_ST : o.pstat ? [o.pstat] : []).filter(
     n => n !== "Knock Down" || wpnTwoHanded(o)

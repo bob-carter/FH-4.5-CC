@@ -11519,23 +11519,11 @@
  "koinos.minion": [
   {
    "b": "Items",
-   "q": "Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them."
-  },
-  {
-   "b": "Items",
    "q": "Minion Recruitment | Main Stats are Doubled."
   },
   {
    "b": "Items",
-   "q": "Gifts can Toggle On and Off the Effects of their Soul for 1 AP as long as they are within the Character’s Inventory"
-  },
-  {
-   "b": "Items",
    "q": "Minion Recruitment | Having the Item Toggled Off, Destroyed, or Removed from Inventory will cause Any Created Minions to Permanently Disappear."
-  },
-  {
-   "r": "Minion Recruitment Mastery: the Minion's HP, MM, SP, AP and BPD are doubled, not its dice size.",
-   "d": "2026-10-31"
   }
  ],
  "koinos.gift": [
@@ -47305,6 +47293,188 @@
   {
    "b": "Body",
    "q": "When Birthed, the Mother can give it Any Two of the following Item Modifications: - Material Means - Size Matters - Gemstone Accessory - Enhanced Armory - Malice Infused - Sentimental Memento - Magick Foci - Artifact of Power"
+  }
+ ],
+ "v279.talEquip": [
+  {
+   "b": "Soul",
+   "q": "Talismans are considered Unique Held Items and are Feathery in Weight. All Talismans have 5 OD and are incredibly hard to Target, giving a -50 Offensive Penalty to Any Opponent who tries to Target one. Only Equipped Talismans can be Targeted."
+  },
+  {
+   "b": "Soul",
+   "q": "Multiple Talismans can be Equipped to the Same Limb. This will allow them to be Combined to Cast Different Spell Types for 1 AP."
+  }
+ ],
+ "v279.talAp": [
+  {
+   "b": "Soul",
+   "q": "Multiple Talismans can be Equipped to the Same Limb. This will allow them to be Combined to Cast Different Spell Types for 1 AP."
+  }
+ ],
+ "v279.talFour": [
+  {
+   "b": "Soul",
+   "q": "A Max of Four Different Spells can be Cast at Once as long as they have enough Talismans Equipped. Remember, for AOE and Omni Spells, they require Multiple Pairs."
+  }
+ ],
+ "v279.talMax4": [
+  {
+   "b": "Soul",
+   "q": "A Max of Four Different Spells can be Cast at Once as long as they have enough Talismans Equipped. Remember, for AOE and Omni Spells, they require Multiple Pairs."
+  }
+ ],
+ "v279.talHeart": [
+  {
+   "b": "Soul",
+   "q": "A special intangible Barrier designed to repel foreign influence on their mind and soul. The Character can use a Barrier Talisman after a Failed Resistance Roll as a final defense against any malicious intangible forces. Cannot be used to protect against Impregnation."
+  }
+ ],
+ "v279.talChast": [
+  {
+   "b": "Soul",
+   "q": "Once created, a Chastity Talisman can be Equipped at any time and can be used by Any Character even if they do not possess Talisman User or Chastity Barrier."
+  },
+  {
+   "b": "Soul",
+   "q": "If the Chastity Talisman has been peeled Halfway off, this can be fixed by spending 2 AP to carefully reapply it."
+  }
+ ],
+ "v279.spellItem": [
+  {
+   "b": "Items",
+   "q": "Spellbound | Spells Cast Near it or Targeting Near Items will be Redirected to it instead."
+  }
+ ],
+ "v279.endInc": [
+  {
+   "b": "Items",
+   "q": "Endow grants knowledge to those who are ignorant when they have the Item Equipped, allowing them to use the properties of the Soul within the Item. Because this knowledge is not their own, they don't truly understand what they have been gifted. This leads to small differences in a Number of Souls compared to those who trained to receive their knowledge. A Character cannot receive the knowledge of an Endowed Soul if it is incompatible with any of their Characteristics. Characters with a Matching Soul will not be able to make use of the Soul within the Item."
+  }
+ ],
+ "v279.endDW": [
+  {
+   "b": "Items",
+   "q": "Dedicated Warrior | Cannot exchange MM and MR for Bonuses."
+  }
+ ],
+ "v279.endApo": [
+  {
+   "b": "Items",
+   "q": "Apothecary | Must Rest to create Concoctions. Will scale with Level or Category."
+  }
+ ],
+ "v279.endTal": [
+  {
+   "b": "Items",
+   "q": "Talisman User | Number of Talismans scale with Level or Category. Item must be Equipped to use Talismans."
+  }
+ ],
+ "v279.endIP": [
+  {
+   "b": "Items",
+   "q": "Item Proficiency | Proficiency Bonus matches the Item the Soul inhabits. Every other Item of the Same Category will be affected by its Skill Issue Penalty unless they also house Item Proficiency."
+  }
+ ],
+ "v279.endTaint": [
+  {
+   "b": "Items",
+   "q": "Tainted | Can Place and Remove Curse Traits for 1 AP in exchange for receiving No Bonuses for Branded Curses."
+  }
+ ],
+ "v279.endEnt": [
+  {
+   "b": "Items",
+   "q": "Otherworldly Entity | Item HP is Reduced to Zero once Entity has been dismissed. Number of Uses scale with Level or Category."
+  }
+ ],
+ "v279.endMaster": [
+  {
+   "b": "Items",
+   "q": "Master of One | Can choose a Different Roll each time the Item is Equipped."
+  }
+ ],
+ "v279.endSac": [
+  {
+   "b": "Items",
+   "q": "Early Sacrifice Exchange | Allows the use of One Additional Sacrifice Exchange. Effects are only applied while Item is Equipped."
+  }
+ ],
+ "v279.giftMech": [
+  {
+   "b": "Items",
+   "q": "Transformative Mech Suit | Can be Toggled On to either Compact or Full Mech Mode."
+  }
+ ],
+ "v279.giftInk": [
+  {
+   "b": "Items",
+   "q": "Inked | Can Add or Remove Tattoos for 1 AP."
+  }
+ ],
+ "v279.minCost": [
+  {
+   "b": "Soul",
+   "q": "The Stats of Any Minion is Determined by what the Creator is willing to Spend. The exception is PP."
+  },
+  {
+   "b": "Soul",
+   "q": "+1 TP | +1 HP | +1 MM 4 SP | 2 HP | 5 Mana"
+  },
+  {
+   "b": "Soul",
+   "q": "+1 AP | +2 BPD | +10 Dice Size (Max: 200) 8 SP | 10 HP | 200 Mana"
+  }
+ ],
+ "v279.minDice": [
+  {
+   "b": "Soul",
+   "q": "Their Dice Size affects All Offensive and Reactionary Rolls with the exception of Sensitivity."
+  },
+  {
+   "b": "Soul",
+   "q": "By Default, Minions possess the Same Number of Body Parts as a Regular Character. Any HP Spent on them can be freely distributed to Any Body Part. They can be given Most Bestial, Fantastical, or Tentacle Characterstic within the game to modify their Body Parts."
+  }
+ ],
+ "v279.minStore": [
+  {
+   "b": "Soul",
+   "q": "Having numbers on your side can make a world of difference. A Character can Create or Remove Minions during a Successful Short Rest or Long Rest. A Minion can be Summoned or Stored for 1 AP. All Summoned Minions Appear Near the Character who called for it. They are Defeated if their Main Body HP is Reduced to Zero."
+  },
+  {
+   "b": "Soul",
+   "q": "A Minion can be Equipped with Items. These Items will have to be sourced by the Creator themselves if they wish to Equip a Minion. Keep in mind that Any Items within the possession of a Minion will remain in their Inventory and become inaccessible while they’re Stored."
+  }
+ ],
+ "v279.minLimit": [
+  {
+   "b": "Soul",
+   "q": "Only a Limited Number of Minions can be Created and Stored. This is Determined by the Max Total TP of the Creator."
+  }
+ ],
+ "v279.minTraits": [
+  {
+   "b": "Soul",
+   "q": "Minions cannot be given the following: - Heroine Fallen"
+  },
+  {
+   "b": "Soul",
+   "q": "- Heroine Fallen - Heroic Brainwashing - Life Devour - Level Drain - Idealized Form - Vehement Traits"
+  }
+ ],
+ "v279.mastDice": [
+  {
+   "b": "Items",
+   "q": "Clothing Powered | Cannot go below a 25 Dice Size."
+  },
+  {
+   "b": "Items",
+   "q": "Master of One | Roll Penalties from Soul are Removed."
+  }
+ ],
+ "v279.endHabit": [
+  {
+   "b": "Items",
+   "q": "Habitual Defense | Double Damage Penalty from Destroyed Armor Pieces does not apply, but Armor Weight is not lowered."
   }
  ]
 }

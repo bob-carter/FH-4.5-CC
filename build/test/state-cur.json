@@ -1826,6 +1826,22 @@
    "lifetime": "saved",
    "note": "Unbirth Reincarnation with Item Factory: who made them a Living Doll",
    "cleared": []
+  },
+  "talEq": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "talAt": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "minionBox": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "minionDice": {
+   "lifetime": "saved",
+   "cleared": []
   }
  }
 }

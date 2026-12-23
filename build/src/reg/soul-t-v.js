@@ -186,14 +186,108 @@ function ctalTrue(A, part, d) {
   A.hp[p] = Math.max(0, c.hpOf(p) - d);
   return tabName(A) + "'s " + p + " −" + d + " True Damage";
 }
+// Talismans are Unique Held Items: cur.talEq {limb: {tier: number}} are the ones Equipped (part of the stock). "Multiple Talismans can be
+// Equipped to the Same Limb. This will allow them to be Combined", so a Spell takes its whole set from one Limb
+const talEq = st => st.cur.talEq || {};
+const talEqN = (st, t) => Object.values(talEq(st)).reduce((a, x) => a + (x[t] | 0), 0);
+const talSum = x => TAL_T.reduce((a, t) => a + (x[t] | 0), 0);
+const talLimb = (st, t, n) => Object.keys(talEq(st)).find(l => (talEq(st)[l][t] | 0) >= n) || "";
+// the Limbs that can take Talismans: any that holds Items, not Bound, with nothing else in it
+const talLimbs = st =>
+  heldLimbs(st, computeFor(st)).filter(
+    l => !(st.bound || {})[l] && !heldNow(st).some(x => x.slot === l || slotParts(x.slot || "").includes(l))
+  );
+function talEquip(st, l, t, n) {
+  const Q = (st.cur.talEq = st.cur.talEq || {}),
+    k = Math.min(n, trkGet(st, "tal_" + t) - talEqN(st, t));
+  if (k > 0) (Q[l] = Q[l] || {})[t] = (Q[l][t] | 0) + k;
+  return Math.max(0, k);
+}
+// n Talismans of a Tier used up or destroyed: the Equipped ones first (l: the Limb a Spell took them from)
+function talTake(st, t, n, l) {
+  trkAdd(st, "tal_" + t, -n);
+  const Q = talEq(st);
+  for (const x of (l ? [l] : []).concat(Object.keys(Q))) {
+    if (n <= 0 || !Q[x]) continue;
+    const k = Math.min(n, Q[x][t] | 0);
+    Q[x][t] = (Q[x][t] | 0) - k;
+    n -= k;
+    if (!talSum(Q[x])) delete Q[x];
+  }
+}
+// "A Max of Four Different Spells can be Cast at Once as long as they have enough Talismans Equipped" (Immediate Spells): after one is
+// Cast from Equipped Talismans, up to three other ones follow for 0 AP, until they do anything else (cur.talAt {turn, list})
+const talName = st => {
+  const ts = curTraitSpell();
+  return ts ? ts.name : (st.roll.type || "") + "|" + (st.roll.imbue || []).join("+");
+};
+const talNow = st => {
+  const ts = curTraitSpell();
+  return (st.roll.type || "").startsWith("SPELL:") || (!!ts && !isSustained(ts));
+};
+function talAtOnce(st) {
+  const Q = st.cur.talAt;
+  return !!(
+    Q &&
+    Q.turn === st.cur.turn &&
+    Q.list.length < 4 &&
+    talNow(st) &&
+    !Q.list.includes(talName(st)) &&
+    talLimb(st, talTier(st), talNeed(st) * (st.roll.talExtend ? 2 : 1))
+  );
+}
+const CTAL_NO = st => hasName(st, "Talisman User") || !(st.trk && st.trk.chast);
 REG("Talisman User", {
   order: 5,
+  // "Once created, a Chastity Talisman … can be used by Any Character even if they do not possess Talisman User or Chastity Barrier"
+  always: {
+    itemTargets: st => {
+      const c = CTAL_NO(st) ? null : ctalOf(st);
+      return c ? [{ id: "ctal", label: "Chastity Talisman (" + c.str + ")", pen: 0 }] : undefined;
+    },
+    itemTargetHit(st, p, A) {
+      if (!CTAL_NO(st) && (p.item || {}).id === "ctal") return REGS["Talisman User"].itemTargetHit(st, null, p, A);
+    },
+    mods: st => (CTAL_NO(st) ? undefined : REGS["Talisman User"].mods(st)),
+    autoReact: (st, p) => (CTAL_NO(st) ? undefined : REGS["Talisman User"].autoReact(st, null, p)),
+    trackerUI(st) {
+      const c = CTAL_NO(st) ? null : ctalOf(st);
+      return c
+        ? `<span class="chip">Chastity Talisman (${esc(c.loc)}): ${c.str}${c.half ? ", half off" : ""}</span>` +
+            (c.half ? '<button class="sm" data-a="ctalFix">Reapply it (2 AP)</button>' : "")
+        : "";
+    }
+  },
+  actions: {
+    ctalFix() {
+      const c = trk(ST).chast;
+      if (!c || !c.half) return;
+      if (inBattle() && auto("abilityCost")) {
+        if (ST.cur.ap < 2) return note("Reapplying needs 2 AP.");
+        ST.cur.ap -= 2;
+      }
+      c.half = 0;
+      log("Chastity Talisman", "carefully reapplied (2 AP)");
+      commit();
+    }
+  },
+  // a set not Equipped yet is Equipped with the Cast: 1 AP more, as any Item; the next of up to Four Spells at Once: 0 AP
+  apCost(st, o, w, spell, ts) {
+    if (!(spell || ts) || !w) return w;
+    if (talAtOnce(st)) return 0;
+    return talLimb(st, talTier(st), talNeed(st) * (st.roll.talExtend ? 2 : 1)) ? w : w + 1;
+  },
+  afterRoll(st) {
+    if (st.cur.talAt && !isSpellRoll()) delete st.cur.talAt;
+  },
   orders: { rest: 5 },
   // Spells and Barriers need Talismans of that tier (2 for AOE, 4 for Omni; doubled for a longer Sustained Spell); they don't cost Mana
   castBlock(st, o, tier) {
     const n = talNeed(st) * (st.roll.talExtend ? 2 : 1);
     return trkGet(st, "tal_" + tier) >= n
-      ? ""
+      ? talLimb(st, tier, n) || talLimbs(st).length
+        ? ""
+        : "No free Limb to Equip " + n + " " + tier + " Talisman" + (n > 1 ? "s" : "") + " together"
       : "Needs " +
           n +
           " " +
@@ -207,7 +301,14 @@ REG("Talisman User", {
   // paid: the Talismans go; a Sustained Spell just cast lasts 3 turns per Talisman set (6 when the Talismans or their Mana are doubled)
   castPaid(st, o, tier) {
     const n = talNeed(st) * (st.roll.talExtend ? 2 : 1);
-    trkAdd(st, "tal_" + tier, -n);
+    const l = talLimb(st, tier, n);
+    if (l) talTake(st, tier, n, l);
+    else trkAdd(st, "tal_" + tier, -n);
+    if (talNow(st)) {
+      const Q = st.cur.talAt;
+      if (Q && Q.turn === st.cur.turn && Q.list.length < 4 && !Q.list.includes(talName(st))) Q.list.push(talName(st));
+      else st.cur.talAt = { turn: st.cur.turn, list: [talName(st)] };
+    } else delete st.cur.talAt;
     const s = (st.cur.sustain || [])
       .slice()
       .reverse()
@@ -229,7 +330,16 @@ REG("Talisman User", {
   },
   rollUI(st, o, rtype, ts) {
     if (!(rtype.startsWith("SPELL:") || ts)) return "";
+    const n = talNeed(st) * (st.roll.talExtend ? 2 : 1),
+      l = talLimb(st, talTier(st), n);
     return (
+      `<div class="shrink"><label>&nbsp;</label><span class="chip">${
+        talAtOnce(st)
+          ? "Cast at Once with the last: " + (st.cur.talAt.list.length + 1) + " of 4, 0 AP"
+          : l
+            ? n + " Talisman" + (n > 1 ? "s" : "") + " from the " + esc(l)
+            : "Talismans not Equipped: +1 AP"
+      }</span></div>` +
       `<div class="shrink"><label>&nbsp;</label>${chk("roll.talMana", st.roll.talMana, "Pay the Talismans' Mana (damage / duration ×2)")}</div>` +
       (ts && isSustained(ts)
         ? `<div class="shrink"><label>&nbsp;</label>${chk("roll.talExtend", st.roll.talExtend, "Double the Talismans (+3 turns)")}</div>`
@@ -244,7 +354,7 @@ REG("Talisman User", {
       return s.name + " sustained by Talisman (" + s.talLeft + " turn" + (s.talLeft > 1 ? "s" : "") + " left)";
     const n = s.talN || 1;
     if (trkGet(st, "tal_" + s.tier) < n) return sustainCancel(st, s.link, "no " + s.tier + " Talisman left");
-    trkAdd(st, "tal_" + s.tier, -n);
+    talTake(st, s.tier, n);
     s.talLeft = s.talTurns || 3;
     return s.name + ": " + n + " more " + s.tier + " Talisman" + (n > 1 ? "s" : "") + " used (" + s.talLeft + " turns)";
   },
@@ -276,9 +386,10 @@ REG("Talisman User", {
   },
   // Talismans can be aimed at (−50, 5 OD: a hit of 5 or more destroys one); the Chastity Talisman can be Grappled off
   itemTargets(st) {
-    const L = TAL_T.filter(t => trkGet(st, "tal_" + t) > 0).map(t => ({
+    // "Only Equipped Talismans can be Targeted"
+    const L = TAL_T.filter(t => talEqN(st, t) > 0).map(t => ({
       id: "tal:" + t,
-      label: t + " Talisman (" + trkGet(st, "tal_" + t) + ")",
+      label: t + " Talisman (" + talEqN(st, t) + ")",
       pen: -50,
       unique: true
     }));
@@ -291,7 +402,7 @@ REG("Talisman User", {
       const t = id.slice(4);
       if (p.type === "GRA") return "Grapple on a Talisman: no effect";
       if ((p.dmg | 0) < 5) return t + " Talisman holds (" + (p.dmg | 0) + " < 5 OD)";
-      trkAdd(st, "tal_" + t, -1);
+      talTake(st, t, 1);
       return "a " + t + " Talisman is destroyed";
     }
     if (id !== "ctal") return;
@@ -340,9 +451,45 @@ REG("Talisman User", {
     name: "Talismans",
     ui: () => {
       const B = ST.cur.talBar || {},
-        c = trk(ST).chast;
+        c = trk(ST).chast,
+        Q = talEq(ST),
+        W = TABS.filter(t => t !== ST && isAlly(t, ST) && groupOf(t) === groupOf(ST));
       return (
-        `<span class="tiny muted">Barrier set</span>` +
+        sel(
+          "",
+          [
+            ["eq", "Equip to a Limb (1 AP)"],
+            ["un", "Put away"]
+          ].concat(hasName(ST, "Chastity Barrier") ? [["ch", "Chastity Talisman"]] : []),
+          "eq",
+          'class="abil-in" data-in="m" style="width:auto"'
+        ) +
+        sel(
+          "",
+          talLimbs(ST).map(l => [l, l]),
+          "",
+          'class="abil-in" data-in="l" style="width:auto"'
+        ) +
+        sel(
+          "",
+          TAL_T.map(t => [t, t]),
+          "Minor",
+          'class="abil-in" data-in="k" style="width:auto"'
+        ) +
+        numIn("n", 1) +
+        `<span class="tiny muted">Equipped: ${
+          Object.keys(Q)
+            .map(
+              l =>
+                esc(l) +
+                " " +
+                TAL_T.filter(t => Q[l][t])
+                  .map(t => Q[l][t] + " " + t)
+                  .join(", ")
+            )
+            .join(" · ") || "none"
+        }</span>` +
+        `<span class="tiny muted">· Barrier set</span>` +
         sel("cur.talBar.tier", TAL_T, B.tier || "Minor") +
         num("cur.talBar.n", B.n || 1, "s", 'min="1"') +
         chk("cur.talBar.dbl", !!B.dbl, "Pay Mana (×2)") +
@@ -354,9 +501,9 @@ REG("Talisman User", {
           ? `<span class="tiny muted">· Chastity Talisman${c ? " " + c.str + (c.half ? " (half off)" : "") : ""}</span>` +
             sel(
               "",
-              TAL_T.map(t => [t, t]),
-              "Minor",
-              'class="abil-in" data-in="k" style="width:auto"'
+              [["", "worn by " + tabName(ST)]].concat(W.map(t => [TAB_ID(t), "worn by " + tabName(t)])),
+              "",
+              'class="abil-in" data-in="w" style="width:auto"'
             ) +
             sel(
               "",
@@ -366,14 +513,28 @@ REG("Talisman User", {
               ],
               (c && c.loc) || "Genitalia",
               'class="abil-in" data-in="r" style="width:auto"'
-            ) +
-            numIn("n", 1)
+            )
           : "")
       );
     },
     ok: () => "",
     use: i => {
-      const c = trk(ST).chast;
+      if (i.m === "eq") {
+        const l = i.l || talLimbs(ST)[0],
+          k = i.k || "Minor",
+          pay = ST.cur.inBattle && auto("abilityCost");
+        if (!l || !talLimbs(ST).includes(l)) return (note("No free Limb to Equip Talismans to."), false);
+        if (trkGet(ST, "tal_" + k) - talEqN(ST, k) < 1) return (note("No " + k + " Talismans left to Equip."), false);
+        if (pay && ST.cur.ap < 1) return (note("Equipping needs 1 AP."), false);
+        if (pay) ST.cur.ap--;
+        return talEquip(ST, l, k, Math.max(1, +i.n || 1)) + " " + k + " Equipped to the " + l + (pay ? " (1 AP)" : "");
+      }
+      if (i.m === "un") {
+        delete ST.cur.talEq;
+        return "Talismans put away";
+      }
+      const W = (i.w && tabOf(i.w)) || ST,
+        c = trk(W).chast;
       if (c && c.half && ST.cur.inBattle) {
         if (auto("abilityCost")) {
           if (ST.cur.ap < 2) {
@@ -399,11 +560,22 @@ REG("Talisman User", {
         note("Not enough " + t + " Talismans.");
         return false;
       }
-      trkAdd(ST, "tal_" + t, -n);
+      talTake(ST, t, n);
       const per = [2, 4, 6, 8, 10][TAL_T.indexOf(t)];
-      const C2 = (trk(ST).chast = c || { str: 0, loc: i.r || "Genitalia", half: 0 });
+      const C2 = (trk(W).chast = c || { str: 0, loc: i.r || "Genitalia", half: 0 });
       C2.str = Math.min(200, C2.str + per * n);
-      return "Chastity Talisman (" + C2.loc + "): Strength " + C2.str + " (−" + n + " " + t + ")";
+      return (
+        "Chastity Talisman (" +
+        (W === ST ? "" : tabName(W) + ", ") +
+        C2.loc +
+        "): Strength " +
+        C2.str +
+        " (−" +
+        n +
+        " " +
+        t +
+        ")"
+      );
     }
   },
   // Barrier Burst through the Barrier Talisman set: their combined Strength must reach the cost, with a limb unbound
@@ -415,19 +587,24 @@ REG("Talisman User", {
       mm = B.dbl ? n * talMana(t) : 0;
     if (!computeFor(st).parts.some(p => /Arm|Leg|Tentacle|Tail|Wing/.test(p.n) && !st.bound[p.n]))
       return { err: "Barrier Burst needs a limb unbound" };
-    if (trkGet(st, "tal_" + t) < n) return { err: "needs " + n + " " + t + " Barrier Talisman" + (n > 1 ? "s" : "") };
+    if (talEqN(st, t) < n)
+      return { err: "needs " + n + " " + t + " Barrier Talisman" + (n > 1 ? "s" : "") + " Equipped" };
     if (str < cost)
       return { err: n + " " + t + " Barrier Talisman" + (n > 1 ? "s" : "") + ": Strength " + str + " < " + cost };
     if (mm && auto("spellMana") && manaHave(st) < mm) return { err: "needs " + mm + " Mana to double" };
     if (!dry) {
-      trkAdd(st, "tal_" + t, -n);
+      talTake(st, t, n);
       if (mm && auto("spellMana")) manaSpend(st, mm);
     }
     return { txt: n + " " + t + " Barrier Talisman" + (n > 1 ? "s" : "") + " (Strength " + str + " ≥ " + cost + ")" };
   },
   reaction: {
     has: () => !!talHolder(ST),
-    when: p => OFFR.includes(p.type) || p.type === "SPELL",
+    // Heart Protection: "The Character can use a Barrier Talisman after a Failed Resistance Roll as a final defense" (an Impregnation has
+    // its own Resistance Roll and is never offered here)
+    when: p =>
+      (OFFR.includes(p.type) || p.type === "SPELL") &&
+      (!(p.done || []).includes("RES") || (!!talHolder(ST) && talSpecOK(talHolder(ST), "Heart Protection"))),
     label: "Barrier Talismans",
     run: p => talAfter(talRun(p)),
     // the reaction proper (talRun below); kept here as its body
@@ -438,10 +615,12 @@ REG("Talisman User", {
         n = Math.max(1, B.n | 0 || 1);
       if (H !== ST && !talSpec(H, "Barrier Guardian"))
         return { txt: tabName(H) + ": no more Specializations this Turn" };
-      if (trkGet(H, "tal_" + t) < n) return { txt: "needs " + n + " " + t + " Talisman" + (n > 1 ? "s" : "") };
+      if (talEqN(H, t) < n) return { txt: "needs " + n + " " + t + " Talisman" + (n > 1 ? "s" : "") + " Equipped" };
+      if ((p.done || []).includes("RES") && !talSpec(H, "Heart Protection"))
+        return { txt: "a Barrier Talisman after a Failed Resistance Roll needs Heart Protection" };
       const mm = B.dbl ? n * talMana(t) : 0;
       if (mm && auto("spellMana") && manaHave(H) < mm) return { txt: "needs " + mm + " Mana to double" };
-      if (!(n === 1 && talEE(H, t))) trkAdd(H, "tal_" + t, -n);
+      if (!(n === 1 && talEE(H, t))) talTake(H, t, n);
       if (mm && auto("spellMana")) manaSpend(H, mm);
       TAL_USED = { h: H, t, n, str: n * TAL_STR[TAL_T.indexOf(t)] * (B.dbl ? 2 : 1) };
       // Elemental Absorption: a Single Minor Talisman Imbued with an Elemental blocks Any Attack or Roll using it, earning Mana
@@ -522,6 +701,10 @@ REG("Talisman User", {
 const TAL_CB = [20, 40, 60, 80, 100];
 // "Only Two Specializations can be chosen per Turn": a Specialization is usable if it's one of the (up to) two used this Turn
 // (cur.talSpecs {turn, list})
+function talSpecOK(st, n) {
+  const T = st.cur.talSpecs && st.cur.talSpecs.turn === st.cur.turn ? st.cur.talSpecs.list : [];
+  return wallSpec(st, n) && (T.includes(n) || T.length < 2);
+}
 function talSpec(st, n) {
   if (!wallSpec(st, n)) return false;
   const T = st.cur.talSpecs && st.cur.talSpecs.turn === st.cur.turn ? st.cur.talSpecs : { turn: st.cur.turn, list: [] };

@@ -29,7 +29,7 @@ const COC_MODES = [
   ["assist", "Assisted (+100 Mana: a failed Barrier Roll still protects)"],
   ["auto", "Automatic (Evasion disabled; blocks every Offensive Roll for its total + 25 Mana)"]
 ];
-const mechRec = st => st && recOf(st, "Transformative Mech Suit");
+const mechRec = st => st && soulRec(st, "Transformative Mech Suit"); // their own, or an Item's Gift ("Toggled On to either Compact or Full Mech Mode")
 const mechFull = st => {
   const o = mechRec(st);
   return !!o && (o.tier | 0) === 1;

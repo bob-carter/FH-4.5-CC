@@ -428,9 +428,9 @@ const boundByMe = () =>
 
 // a High Tech skill issue (Item Proficiency) can't repair Tech Items
 function repairable() {
-  const noTech = ipState(ST).bad.has("High Tech");
+  const noTech = o => ipState(ST, o).bad.has("High Tech");
   return ST.items
-    .filter(o => BYKEY[o.key] && !(noTech && BYKEY[o.key].s === "High Tech"))
+    .filter(o => BYKEY[o.key] && !(BYKEY[o.key].s === "High Tech" && noTech(o)))
     .filter(o => typeof repairCatOk !== "function" || repairCatOk(ST, BYKEY[o.key])) // each Trait's own categories
     .map(o => [o, itemProps(BYKEY[o.key], o).od])
     .filter(([o, mx]) => mx && (o.od ?? mx) < mx * (cleanDouble(ST) && cleanTool(ST, BYKEY[o.key]) ? 2 : 1));

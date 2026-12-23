@@ -1439,12 +1439,6 @@
    "S.P.E.L.L Creation, The Art of War, Dramatic Call"
   ],
   [
-   "Talisman User",
-   "Talisman stock per Tier (Enemy limits by Category, raised every Level); Single / AOE / Omni needs; doubling by Mana (damage, duration); Sustained upkeep; Barrier Talismans (Strength by Tier, combined, doubled; Shatter Resistant; Barrier Burst; Counter Barrier's Mana Blast at a Near Opponent by the Talismans' Tier, avoided against their Strength; Elemental Absorption with a Minor Talisman Imbued, earning the absorbed Spell’s Cost; Energy Efficient Barrier; Barrier Refund; Only Two Specializations per Turn; Barrier Guardian: a Near Ally’s Barrier Talismans protecting them; Bounce: a blocked Combat Spell reflected at the caster, Non-Damaging ones with Moderate or higher Talismans); the Chastity Talisman (made and strengthened at a Rest, −40 Sensitivity, Violate / Grapple / degradation and its True Damage, reapplied for 2 AP).",
-   "Talismans Equipped to a Limb and combined there; four Spells at once; Heart Protection with Barrier Talismans; a Chastity Talisman worn by a character without Talisman User.",
-   "L"
-  ],
-  [
    "Mouthful",
    "Held Items and Held Wearables Equipped to the Mouth (a held slot); Oral Penetration and the listed voice actions blocked while one is there; not with a Mask.",
    "Ronove: Dictate (no Seal record).",
@@ -1471,12 +1465,6 @@
    "Custom Spell Points from picking Vitakinesis being Zero (Custom Spells are by hand).",
    "S",
    "Custom Spells"
-  ],
-  [
-   "Tsukumogami",
-   "Bestow / Endow / Gift granting the Soul; a Bestowed Soul incompatible with the Character’s Characteristics refused.",
-   "Some Souls’ specifics: Ideal Spellbound; Mastery (Clothing Powered, Master of One); Endow (Dedicated Warrior, Apothecary, Talisman User, Item Proficiency, Habitual Defense, Tainted, Otherworldly Entity, Master of One, Early Sacrifice Exchange); Gift (Transformative Mech Suit, Inked).",
-   "L"
   ],
   [
    "Curse Sight",
@@ -1524,12 +1512,6 @@
    "Undoing Berith: All That Glitters (Seal: Berith isn't built).",
    "S",
    "Seal Berith"
-  ],
-  [
-   "Minion Recruitment",
-   "Minions built from a category (AP, HP and MM), the boost, and what a Minion can't be given.",
-   "buying their stats from the creator's SP, HP and Mana (TP, AP, BPD, dice size), the limit on how many, and their Items staying out of reach.",
-   "L"
   ],
   [
    "Prodigious Spellslinger",

@@ -32,10 +32,61 @@ function soulRec(st, n) {
     for (const s of tsukuSouls(it)) {
       if (s.n !== n || !["Bestow", "Endow", "Gift"].includes(s.mode)) continue;
       if (s.mode === "Gift" ? !(s.second ? s.m.giftOn2 : s.m.giftOn) : !worn) continue;
-      return { key: s.key, on: true, k: {}, c: {}, tier: s.m[s.second ? "soul2Tier" : "soulTier"] | 0 };
+      if (s.mode !== "Gift" && bestowBlocked(st, s.key)) continue;
+      return lentRec(s.m, s.second, s.key, s.m[s.second ? "soul2Tier" : "soulTier"]);
     }
   return null;
 }
+// the path of a lent Soul's record, for a bound field ("" when it isn't one)
+function lentPath(st, o) {
+  for (const f of ["items", "clothes"])
+    for (let i = 0; i < (st[f] || []).length; i++)
+      for (let j = 0; j < (st[f][i].mods || []).length; j++)
+        for (const w of ["own1", "own2"])
+          if (o && (st[f][i].mods[j] || {})[w] === o) return f + "." + i + ".mods." + j + "." + w;
+  return "";
+}
+// a Soul's record lent by an item (not one of their own)
+const lentOn = (st, n) => (recOf(st, n) ? null : soulRec(st, n));
+// Endow, Item Proficiency: "Proficiency Bonus matches the Item the Soul inhabits. Every other Item of the Same Category will be affected by
+// its Skill Issue Penalty unless they also house Item Proficiency". The category of an Item (advanced.js IP_CATS)
+function ipCatOf(it) {
+  const e = it && BYKEY[it.key];
+  if (!e) return "";
+  if (IP_CATS[e.n]) return e.n;
+  if (/^Accessories/.test(e.s || "")) return "Accessory";
+  if (e.g === "Pacification Equipment") return e.g;
+  return IP_CATS[e.s] ? e.s : "";
+}
+const ipEndow = st =>
+  !st || !st.chars || recOf(st, "Item Proficiency")
+    ? []
+    : koinosWorn(st).filter(o => tsukuHas(o, "Item Proficiency", "Endow"));
+// Endow, Master of One and Chosen Discipline: "each time the Item is Equipped": the choice holds while it stays Equipped in battle (m.lockT)
+function lockChoice(st) {
+  (st.items || []).forEach(o => {
+    const m = modOn(o, "Tsukumogami");
+    if (!m || m.mode !== "Endow" || !BYKEY[m.soul] || !["Master of One", "Chosen Discipline"].includes(BYKEY[m.soul].n))
+      return;
+    if (!itemActive(o)) return delete m.lockT;
+    if (!st.cur.inBattle || m.lockT == null) m.lockT = m.soulTier | 0;
+    else if ((m.soulTier | 0) !== m.lockT) {
+      m.soulTier = m.lockT;
+      note(itemName(o) + ": " + BYKEY[m.soul].n + " can be chosen again each time the Item is Equipped.");
+    }
+  });
+}
+// Spellbound, Ideal: "Spells Cast Near it or Targeting Near Items will be Redirected to it instead": the holder and the Item, or null
+function idealBound() {
+  const near = x => x === ST || rangeBetween(ST, x) === "Near",
+    v = ST.roll.vsAim === "item" && ST.roll.vs && tabOf(ST.roll.vs);
+  for (const x of TABS) {
+    const o = (x.items || []).find(i => !i.dropped && !i.stored && idealOn(i, "Spellbound"));
+    if (o && (near(x) || (v && (v === x || rangeBetween(v, x) === "Near")))) return { t: x, o };
+  }
+  return null;
+}
+let SPELL_ITEM = null; // the Item the Spell being rolled was Redirected to
 // Sharpshooter: Spells limited to Near (Mastery and Endow lift it); Physical reach (Endow on a weapon: that weapon only)
 const spellsNearOn = st =>
   !!regRule(st, "spellsNear") && !masteryOn(st, "Sharpshooter") && !endowOn(st, "Sharpshooter");
@@ -90,6 +141,7 @@ REG("Koinos Kosmos", {
       if (bl && masteryOn(st, "Righteous"))
         ["OFF", "REACT"].forEach(k => ap(k, bl, "Righteous (Mastery): −1 per Branded Blessing"));
       if (bl && endowOn(st, "Righteous"))
+        // (the lent Soul's record itself counts none: brandSync)
         ["OFF", "REACT"].forEach(k => ap(k, -4 * bl, "Righteous (Endow): −4 per Branded Blessing"));
       if (cu && masteryOn(st, "Tainted")) ap("CUR", 2 * cu, "Tainted (Mastery): +4 per Branded Curse");
       if (masteryOn(st, "Otherworldly Entity")) {
@@ -131,7 +183,24 @@ REG("Koinos Kosmos", {
     epGain(st, n) {
       return masteryOn(st, "Hard Worker") ? n * 2 : n;
     },
+    // a Spell Redirected to an Ideal Spellbound Item only reaches the Item
+    send(st, P) {
+      if (!SPELL_ITEM || !isSpellRoll()) return;
+      P.item = { id: SPELL_ITEM.o.id, name: itemName(SPELL_ITEM.o) };
+      P.cloth = null;
+      delete P.textSpell;
+      P.label += " (Redirected to " + P.item.name + ": Spellbound)";
+    },
     sync(st) {
+      lockChoice(st);
+      // Apothecary, Endow: "Will scale with Level or Category" (every number +1 per Level above the first; Enemies by Category)
+      {
+        const A = endowOn(st, "Apothecary") && soulRec(st, "Apothecary"),
+          n = Math.max(0, ((st.lvl || {}).level | 0) - 1);
+        if (A && st.id.type !== "Enemy") ["vialUp", "effUp", "mixUp", "turnUp", "restUp"].forEach(k => (A[k] = n));
+        const M = lentOn(st, "Transformative Mech Suit");
+        if (M && M.bat == null) M.bat = mechCap(M, st);
+      }
       // Early Sacrifice Exchange Mastery: the exchange can change in battle for 2 AP
       if (st.lvl && st.lvl.sac) {
         const s = JSON.stringify(st.lvl.sac[1] || {}),
@@ -148,7 +217,10 @@ REG("Koinos Kosmos", {
       }
       // Gift Minion Recruitment: its Minions disappear for good once the Soul is gone (toggled Off, destroyed, out of the inventory)
       const mine = TABS.filter(t => t.cur && t.cur.minionOf === TAB_ID(st) && t.cur.minionGift);
-      if (mine.length && !hasName(st, "Minion Recruitment")) mine.forEach(removeTab);
+      if (!hasName(st, "Minion Recruitment")) {
+        mine.forEach(removeTab);
+        if (st.cur.minionBox) st.cur.minionBox = st.cur.minionBox.filter(m => !m.cur.minionGift);
+      }
     },
     // Toxicology Endow: 3 uses, refilled after each battle
     battleEnd(st) {
@@ -177,7 +249,7 @@ REG("Koinos Kosmos", {
   },
   actions: {
     koVial() {
-      const o = recOf(ST, "Apothecary") || {};
+      const o = soulRec(ST, "Apothecary") || {};
       const n = apoN(ST, 3, o.vialUp);
       if (trkGet(ST, "vials") >= n) return note("The Vials are full (" + n + ").");
       if (auto("abilityCost")) {
@@ -263,3 +335,100 @@ REG("Koinos Kosmos", {
     return masteryOn(A, "Battle Dancer") ? undefined : ms.apply(this, arguments);
   };
 }
+// Endow, Tainted: "Can Place and Remove Curse Traits for 1 AP in exchange for receiving No Bonuses for Branded Curses"
+REGS.Tainted.ability = {
+  name: "Tainted (Endow)",
+  cost: { AP: 1 },
+  shown: () => endowOn(ST, "Tainted"),
+  ok: () => (endowOn(ST, "Tainted") ? "" : "only with an Item Endowed with Tainted"),
+  ui: () =>
+    sel(
+      "",
+      (ST.bc || [])
+        .filter(x => x.lentBrand && BYKEY[x.key])
+        .map(x => ["-" + x.id, "Remove " + BYKEY[x.key].n])
+        .concat(
+          E.filter(e => e.b === "Curse" && e.trait && !(ST.bc || []).some(x => x.key === e.key)).map(e => [
+            e.key,
+            "Place " + e.n
+          ])
+        ),
+      "",
+      'class="abil-in" data-in="k" style="width:auto"'
+    ) +
+    sel(
+      "",
+      C.parts.map(p => [p.n, p.n]),
+      "Main Body",
+      'class="abil-in" data-in="r" style="width:auto"'
+    ),
+  use: i => {
+    const k = i.k || "";
+    if (k[0] === "-") {
+      const x = ST.bc.find(y => "-" + y.id === k);
+      if (!x) return false;
+      ST.bc.splice(ST.bc.indexOf(x), 1);
+      return BYKEY[x.key].n + " Removed";
+    }
+    const e = BYKEY[k];
+    if (!e || e.b !== "Curse" || ST.bc.some(x => x.key === k)) return false;
+    ST.bc.push({
+      id: uid(),
+      key: k,
+      str: 50,
+      temp: 50,
+      loc: i.r || "Main Body",
+      tier: 0,
+      c: {},
+      k: {},
+      v: e.v ? e.v[1] : 0,
+      branded: true,
+      lentBrand: 1
+    });
+    return e.n + " Placed on the " + (i.r || "Main Body") + ": its Trait can be used";
+  }
+};
+REGS.Tainted.always = {
+  sync(st) {
+    if ((st.bc || []).some(x => x.lentBrand) && !endowOn(st, "Tainted")) st.bc = st.bc.filter(x => !x.lentBrand); // gone with the Item
+  }
+};
+(REG_ALWAYS.sync = REG_ALWAYS.sync || []).push(REGS.Tainted);
+// Gift, Inked: "Can Add or Remove Tattoos for 1 AP"
+REGS.Inked.ability = {
+  name: "Inked (Gift)",
+  cost: { AP: 1 },
+  shown: () => !!lentOn(ST, "Inked"),
+  ok: () => (lentOn(ST, "Inked") ? "" : "only with an Item that Gifts Inked"),
+  ui: () => {
+    const tat =
+      advOf(
+        lentOn(ST, "Inked"),
+        E.find(e => e.n === "Inked")
+      ).tat || {};
+    return (
+      sel(
+        "",
+        INK_LOCS.map(l => [l, l + (tat[l] ? " (+2 " + RNAME[tat[l]] + ")" : "")]),
+        "",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ) +
+      sel(
+        "",
+        [["", "Remove"]].concat(ADV_ROLLS.map(([r, l]) => [r, "+2 " + l])),
+        "ATT",
+        'class="abil-in" data-in="r" style="width:auto"'
+      )
+    );
+  },
+  use: i => {
+    const o = lentOn(ST, "Inked"),
+      l = i.k || INK_LOCS[0];
+    if (!o || !INK_LOCS.includes(l)) return false;
+    const A = advOf(o, BYKEY[o.key]);
+    A.tat = A.tat || {};
+    if (i.r) A.tat[l] = i.r;
+    else delete A.tat[l];
+    return "Tattoo on the " + l + (i.r ? ": +2 " + RNAME[i.r] : " Removed");
+  }
+};

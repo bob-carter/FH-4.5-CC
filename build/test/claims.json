@@ -15771,115 +15771,15 @@
    "s": "built",
    "where": "modification record (reg/mods.js): Tsukumogami"
   },
-  "Items|Mastery|Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them. Chara": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Polemokinesis | Penalties Disabled.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Dedicated Warrior | +2 Base Physical per Physical Trait possessed by the Character.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Vitality Powered | Cannot go below a 25 Dice Size.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Clothing Powered | Cannot go below a 25 Dice Size.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Chosen Discipline | Increased to +2 AP.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Battle Dancer | Rolling within the Bottom Twenty Percent will not endanger them to having their Leg ": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Apothecary | Can refill One Vial in Battle for 2 AP.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Toxicology | Immune to their chosen Toxin.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Shinobi No Jutsu | Roll Penalties from Soul are Removed.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Talisman User | Can refill Halve (Rounded up) of the Max of Any Tier of Talismans at the Cost of the": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Item Proficiency | All Penalties from Soul are Removed.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Sharpshooter | Magic is no longer limited to Near.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Popularity Contest | No Penalties for being at 0 SP.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Style Is Substance | Can make an Additional Reroll for Each Fashion Trend.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Habitual Defense | Damage Negated is Doubled.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Transformative Mech Suit | Every Roll and Change in Position will Cost 5 Mana in Full Mech Mode.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Inked | Bonuses are Doubled.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Righteous | Roll Penalties Reduced to -1.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Tainted | Curse Bonus Increased to +4.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
   "Items|Mastery|Tool Conversion | Can choose Any Tool Form regardless of the Method.": {
    "s": "text",
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
    "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
-  "Items|Mastery|Minion Recruitment | Main Stats are Doubled.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Otherworldly Entity | Roll Penalties from Soul are Removed.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
   "Items|Mastery|Faithful Companion | Main Stats are Doubled.": {
    "s": "text",
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
    "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
-  },
-  "Items|Mastery|Hard Worker | EP Gain is Doubled.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Master of One | Roll Penalties from Soul are Removed.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Mastery|Early Sacrifice Exchange | Allows the use of Sacrifice Exchange in Battle for 2 AP. Raising a Stat d": {
-   "s": "gap",
-   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|S.P.E.L.L Creation | The Tier of All Spells created are lowered by One Tier. Minor Spells can be Cas": {
    "s": "text",
@@ -15904,86 +15804,10 @@
    "s": "text",
    "why": "list heading (Tsukumogami: the Koinos Kosmos Characteristics capable of Endowing) (claim check v53 sample)"
   },
-  "Items|Endow|Polemokinesis | All Spell Tiers accessible without Any Penalties or Bonuses.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Dedicated Warrior | Cannot exchange MM and MR for Bonuses.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Chosen Discipline | Can choose Physical or Magic each time the Item is Equipped.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Battle Dancer | Must be Equipped to Legs to gain its properties.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Apothecary | Must Rest to create Concoctions. Will scale with Level or Category.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Toxicology | Always 3 Max Uses of One Specific Toxin. Replenished after each Battle.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Shinobi No Jutsu | Always 3 Max Uses of One Specific Specialized Equipment. Replenished after each B": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Talisman User | Number of Talismans scale with Level or Category. Item must be Equipped to use Talis": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Item Proficiency | Proficiency Bonus matches the Item the Soul inhabits. Every other Item of the Sam": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Sharpshooter | If Soul is attached to a Weapon, Sharpshooter will be limited to use of that Weapon a": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Popularity Contest | Penalties are given if their Current SP is at Half (Rounded Down) or Lower inst": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Style Is Substance | No Bonuses unless the Character follows All Three Fashion Trends.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Habitual Defense | Double Damage Penalty from Destroyed Armor Pieces does not apply, but Armor Weigh": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Righteous | Penalties for Branded Blessings are Doubled.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Tainted | Can Place and Remove Curse Traits for 1 AP in exchange for receiving No Bonuses for Brande": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
   "Items|Endow|Tool Conversion | Wearable Items will inflict One Tool Form of choice by the Character Equipping the": {
    "s": "text",
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
    "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
-  },
-  "Items|Endow|Otherworldly Entity | Item HP is Reduced to Zero once Entity has been dismissed. Number of Uses scal": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Hard Worker | Must Disable Halve (Rounded Down) their Traits.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Master of One | Can choose a Different Roll each time the Item is Equipped.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Endow|Early Sacrifice Exchange | Allows the use of One Additional Sacrifice Exchange. Effects are only app": {
-   "s": "gap",
-   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|S.P.E.L.L Creation | Spells created do not count towards their Trait Total, but can only be used whi": {
    "s": "text",
@@ -16007,26 +15831,6 @@
   "Items|Gift|Below is the list of Koinos Kosmos Characteristics capable of Gifting.": {
    "s": "text",
    "why": "A list heading (the Gift list follows)"
-  },
-  "Items|Gift|Vitality Powered | Can use HP to Determine Dice Size.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Gift specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Gift|Clothing Powered | Can use CD to Determine Dice Size.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Gift specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Gift|Transformative Mech Suit | Can be Toggled On to either Compact or Full Mech Mode.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Gift specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Gift|Inked | Can Add or Remove Tattoos for 1 AP.": {
-   "s": "gap",
-   "why": "Tsukumogami: the Gift specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
-  },
-  "Items|Gift|Minion Recruitment | Having the Item Toggled Off, Destroyed, or Removed from Inventory will cause An": {
-   "s": "gap",
-   "why": "Tsukumogami: the Gift specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Gift|Faithful Companion | Will start at Level 1. Having the Item Toggled Off, Destroyed, or Removed from ": {
    "s": "text",
@@ -28589,10 +28393,6 @@
    "s": "built",
    "where": "entry Talisman User (its data / registry record)"
   },
-  "Soul|Talisman Spell Type Rules|Multiple Talismans can be Equipped to the Same Limb. This will allow them to be Combined to Cast Dif": {
-   "s": "gap",
-   "why": "Talisman User: Talismans are a stock per Tier, not items Equipped to a Limb; combining them on one Limb to change the Spell Type for 1 AP isn't modelled (the Spell Type is picked on the roll) (claim check v27)"
-  },
   "Soul|Single|Requires only One Talisman.": {
    "s": "built",
    "where": "Talisman User: meta line (requirements and costs read from it)"
@@ -28604,10 +28404,6 @@
   "Soul|Omni|Require the use of Four Talismans of the Same Spell Tier.": {
    "s": "built",
    "where": "entry Talisman User (its data / registry record)"
-  },
-  "Soul|Immediate|A Max of Four Different Spells can be Cast at Once as long as they have enough Talismans Equipped. R": {
-   "s": "gap",
-   "why": "Talisman User: casting up to Four different Spells at Once isn't built; each cast is its own roll (claim check v27)"
   },
   "Soul|Immediate|Combat Spells can have their Damage Doubled by the Character spending the Mana Cost of Every Talisma": {
    "s": "built",
@@ -28649,10 +28445,6 @@
    "s": "built",
    "where": "entry Talisman User (its data / registry record)"
   },
-  "Soul|(Requires Mana Barrier)|Barrier Talismans are capable of using All Nine Mana Barrier Specializations. There are a few notice": {
-   "s": "gap",
-   "why": "Talisman User: the Barrier Talismans use only Shatter Resistant and Barrier Burst of Mana Barrier's Specializations; the limit of Two Specializations per Turn isn't kept (claim check v27)"
-  },
   "Soul|Shatter Resistant|A Single Minor Talisman can be used to defend against Any Offensive Roll.": {
    "s": "built",
    "where": "entry Talisman User (its data / registry record)"
@@ -28660,66 +28452,6 @@
   "Soul|Shatter Resistant|Can only be used Once per Turn. #2": {
    "s": "built",
    "where": "entry Talisman User (its data / registry record)"
-  },
-  "Soul|Elemental Absorption|A Single Minor Talisman can be Imbued with Any Elemental the Character has access to. This will allo": {
-   "s": "gap",
-   "why": "Talisman User: Elemental Absorption with a Minor Barrier Talisman (imbued, blocks that Elemental, Mana refund) isn't built; the Mana Barrier's own version doesn't fire for Barrier Talismans (claim check v27)"
-  },
-  "Soul|Counter Barrier|Successfully blocking Any Offensive Roll will send a Mana Blast at the Opponent who Targeted them if": {
-   "s": "gap",
-   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
-  },
-  "Soul|Counter Barrier|Minor | 20": {
-   "s": "gap",
-   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
-  },
-  "Soul|Counter Barrier|Moderate | 40": {
-   "s": "gap",
-   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
-  },
-  "Soul|Counter Barrier|Major | 60": {
-   "s": "gap",
-   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
-  },
-  "Soul|Counter Barrier|Monumental | 80": {
-   "s": "gap",
-   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
-  },
-  "Soul|Counter Barrier|Magnificent | 100": {
-   "s": "gap",
-   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
-  },
-  "Soul|Counter Barrier|The Mana Blast can be avoided with a Reactionary Roll against the Strength of the Barrier Talismans ": {
-   "s": "gap",
-   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
-  },
-  "Soul|Energy Efficient Barrier|A Single Barrier Talisman can be used Twice on the Same Turn.": {
-   "s": "gap",
-   "why": "Talisman User: Energy Efficient Barrier (a Barrier Talisman used twice in a turn) isn't built for Barrier Talismans (claim check v27)"
-  },
-  "Soul|Barrier Refund|Gain Mana Equivalent to the Barrier Strength of the Talisman used.": {
-   "s": "gap",
-   "why": "Talisman User: Barrier Refund (Mana equal to the Talisman's Barrier Strength) isn't built for Barrier Talismans (claim check v27)"
-  },
-  "Soul|Bounce|All Combat Spells can be Reflected back at an Opponent with. Non-Damaging Spells can be Reflected ba": {
-   "s": "gap",
-   "why": "Talisman User: Bounce with Barrier Talismans (Combat Spells reflected; Non-Damaging ones with a Moderate Talisman) isn't built (claim check v27)"
-  },
-  "Soul|Bounce|Reflected Combat Spells can be avoided with a Reactionary Roll against the Talisman Strength used to": {
-   "s": "gap",
-   "why": "Talisman User: a Bounced Combat Spell avoided with a Reactionary Roll against the Talisman Strength isn't built (claim check v27)"
-  },
-  "Soul|Barrier Guardian|Characters can use a Barrier Talisman to protect an Ally.": {
-   "s": "gap",
-   "why": "Talisman User: Barrier Guardian with a Barrier Talisman (protecting an Ally) isn't built; only the Mana Barrier version is (claim check v27)"
-  },
-  "Soul|Heart Protection|A special intangible Barrier designed to repel foreign influence on their mind and soul. The Charact #2": {
-   "s": "gap",
-   "why": "Talisman User: Heart Protection with a Barrier Talisman after a Failed Resistance Roll isn't built (Barrier Rolls are disabled for Talisman Users; the Mana Barrier version adds a Barrier Roll) (claim check v27)"
-  },
-  "Soul|Heart Protection|Cannot be used to protect against Impregnation. #2": {
-   "s": "gap",
-   "why": "Talisman User: Heart Protection with a Barrier Talisman isn't built, so neither is its Impregnation exception (claim check v27)"
   },
   "Soul|Barrier Burst|By focusing and concentrating power into their Barrier Talismans, they can repel and force off Every": {
    "s": "built",
@@ -28764,10 +28496,6 @@
   "Soul|Chastity Talisman Creation|Magnificent | +10": {
    "s": "built",
    "where": "entry Talisman User (its data / registry record)"
-  },
-  "Soul|Chastity Talisman Creation|Once created, a Chastity Talisman can be Equipped at any time and can be used by Any Character even ": {
-   "s": "gap",
-   "why": "Talisman User: the Chastity Talisman's effects come from the Talisman User record, so a character without Talisman User can't wear one (claim check v27)"
   },
   "Soul|Chastity Talisman Creation|Be aware that Removing an Equipped Chastity Talisman will Permanently Destroy it.": {
    "s": "built",
@@ -29565,18 +29293,6 @@
    "s": "built",
    "where": "entry Tainted (its data / registry record)"
   },
-  "Soul|Minion Recruitment|Having numbers on your side can make a world of difference. A Character can Create or Remove Minions": {
-   "s": "gap",
-   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Minion Recruitment|Only a Limited Number of Minions can be Created and Stored. This is Determined by the Max Total TP o": {
-   "s": "gap",
-   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Minion Stats & Rolls|The Stats of Any Minion is Determined by what the Creator is willing to Spend. The exception is PP.": {
-   "s": "gap",
-   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
-  },
   "Soul|Body Characteristics|By Default, Minions possess the Same Number of Body Parts as a Regular Character. Any HP Spent on th": {
    "s": "built",
    "where": "entry Minion Recruitment (its data / registry record)"
@@ -29584,10 +29300,6 @@
   "Soul|Body Characteristics|Minions cannot be given the following:": {
    "s": "built",
    "where": "entry Minion Recruitment (its data / registry record)"
-  },
-  "Soul|Body Characteristics|- Humanoid Characteristics (Exception: Super Giant Or Super Mini From Embiggen or Miniaturize)": {
-   "s": "gap",
-   "why": "Minion Recruitment: the Humanoid Characteristics exclusion isn't enforced (the other listed ones are; the partial table)"
   },
   "Soul|Body Characteristics|- Exotic Meat": {
    "s": "built",
@@ -29669,45 +29381,9 @@
    "s": "built",
    "where": "entry Minion Recruitment (its data / registry record)"
   },
-  "Soul|Soul Characteristics|Minions with Characteristics that base certain aspects of it on the Level or Enemy Category of the b": {
-   "s": "gap",
-   "why": "Minion Recruitment: Characteristics based on Level or Enemy Category deferring to the Creator's isn't built (claim check v34)"
-  },
   "Soul|Traits|A Minion can be given Most Traits. Magic and Physical Traits that require a Certain Stage of Corrupt": {
    "s": "built",
    "where": "entry Minion Recruitment (its data / registry record)"
-  },
-  "Soul|Traits|Minions cannot be given the following:": {
-   "s": "gap",
-   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
-  },
-  "Soul|Traits|- Heroine Fallen": {
-   "s": "gap",
-   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
-  },
-  "Soul|Traits|- Heroic Brainwashing": {
-   "s": "gap",
-   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
-  },
-  "Soul|Traits|- Life Devour": {
-   "s": "gap",
-   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
-  },
-  "Soul|Traits|- Level Drain": {
-   "s": "gap",
-   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
-  },
-  "Soul|Traits|- Idealized Form": {
-   "s": "gap",
-   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
-  },
-  "Soul|Traits|- Vehement Traits": {
-   "s": "gap",
-   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
-  },
-  "Soul|Items|A Minion can be Equipped with Items. These Items will have to be sourced by the Creator themselves i": {
-   "s": "gap",
-   "why": "Minion Recruitment: Items in a Minion's possession staying in its Inventory and inaccessible isn't built (claim check v34)"
   },
   "Soul|Otherworldly Entity|The Character can temporarily call forth a being from beyond their world to smite Opponents. When Su": {
    "s": "built",
@@ -43489,26 +43165,6 @@
   "Items|Paired NULL|Leaden | 16 | 640 | 25": {
    "s": "text",
    "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Soul|Stat Spent From Creator|+1 TP | +1 HP | +1 MM": {
-   "s": "gap",
-   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Stat Spent From Creator|4 SP | 2 HP | 5 Mana": {
-   "s": "gap",
-   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Stat Spent From Creator|+1 AP | +2 BPD | +10 Dice Size (Max: 200)": {
-   "s": "gap",
-   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Stat Spent From Creator|8 SP | 10 HP | 200 Mana": {
-   "s": "gap",
-   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Stat Spent From Creator|Their Dice Size affects All Offensive and Reactionary Rolls with the exception of Sensitivity.": {
-   "s": "gap",
-   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
   },
   "Base|Action Order|Lewd | Evasion → Barrier / Shield": {
    "s": "built",

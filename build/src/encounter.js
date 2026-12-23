@@ -272,9 +272,18 @@ let SPELL_CONC = 1;
 function rollTargets() {
   const L = rollTargetsRaw();
   SPELL_CONC = 1;
+  SPELL_ITEM = null;
   if (!isSpellRoll() || typeof spellAttract !== "function") return L;
   const a = spellAttract(L, spellTierNow());
   SPELL_CONC = a.n;
+  if (a.L === L && L.length && REG_N && !L.some(x => x !== ST && succNear(x))) {
+    const b = idealBound(); // an Ideal Spellbound Item, after a Spell Magnet and a Spellbound Character
+    if (b && !(ST.roll.vsAim === "item" && ST.roll.vsItem === b.o.id)) {
+      SPELL_ITEM = b;
+      SPELL_CONC = L.length;
+      return [b.t];
+    }
+  }
   return a.L;
 }
 function rollTargetsRaw() {

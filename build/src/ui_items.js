@@ -543,7 +543,7 @@ function useItemNow(i) {
   }
   const U = R.use,
     c = Object.assign({}, itemUseCost(U, R._craft ? o.combo.craft : o)),
-    ip = ipState(ST);
+    ip = ipState(ST, o);
   if (e.s === "Something" && c.AP) {
     if (ip.bad.has("Something")) c.AP *= 2;
     else if (ip.pro.has("Something") && o.usedTurn === ST.cur.turn && ST.cur.inBattle) c.AP = 0;

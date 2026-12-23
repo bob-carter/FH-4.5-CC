@@ -493,6 +493,7 @@ function heldChoices(st, o, c) {
       slotParts(x.slot).forEach(p => used.add(p));
       if (/Tongue/.test(x.slot || "")) used.add("Head (Mouthful)"); // Mouthful: "Items cannot be Held if they are already holding an Item with their Tongue"
     });
+  Object.keys(st.cur.talEq || {}).forEach(l => used.add(l)); // Talismans (Talisman User) are Held Items: their Limb is taken
   let L = bothArmsItem(o) ? armPairs(c).concat(X.map(x => x.slot)) : heldLimbs(st, c);
   if (o.holdWear) L = wearHoldSlots(st, c); // a Held Wearable: one limb
   // a record slot for some Items only (only: White Armoury's)
@@ -1162,14 +1163,6 @@ function shapeMove(st, f, t, a) {
 }
 
 // ======================= EXTRA SHEETS =======================
-const MINION_CAT = [
-  ["Lowly", 10, 50, 1],
-  ["Monstrous", 20, 100, 2],
-  ["Devil", 30, 150, 3],
-  ["Fiend", 40, 200, 4],
-  ["Lord", 50, 250, 5]
-];
-
 // ======================= ONE-OFFS =======================
 // Detachable: detach / reattach parts (penalties applied); strong blows knock a part off
 const DETACH = {

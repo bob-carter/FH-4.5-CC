@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.278.0",
+  "version": "0.7.279.0",
   "changelog": [
+    {
+      "v": "0.7.279.0",
+      "date": "2026-12-23",
+      "notes": [
+        "Talisman User: Talismans are Equipped to a Limb and Combined there; up to Four Different Immediate Spells Cast at Once; Heart Protection with a Barrier Talisman; a Chastity Talisman can be worn by Any Character.",
+        "Tsukumogami: every remaining Soul: Ideal Spellbound, Endow (Apothecary, Item Proficiency, Tainted, Otherworldly Entity, Master of One and the rest) and Gift (Transformative Mech Suit, Inked). A Soul an Item lends keeps its own choices on that Item.",
+        "Minion Recruitment: Minions are Created during a Rest with the Creator's SP, HP and Mana, up to their Max Total TP, then Summoned or Stored for 1 AP with their Items."
+      ]
+    },
     {
       "v": "0.7.278.0",
       "date": "2026-12-23",
