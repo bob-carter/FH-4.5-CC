@@ -54,10 +54,12 @@ REG("Seal: Vassago (Truth Seeker)", {
   order: 5,
   // the hidden and stored Items can be Targeted (clothaccess.js itemAimList, itemNoAim)
   rules: { truthSeer: st => demonOf(st) === sealFull("Vassago") },
+  // Rune Trap, Devious Trap, PRISON and Shinobi No Jutsu's Traps don't trigger on the Summoner
+  trapImmune: (st, o) => sealOn(st, o),
   immuneTest(st, o, n) {
     return (
       sealOn(st, o) &&
-      /^(Bael|Void|False Doll|Rune Trap|Invisib|Unseen Danger|Doppelganger|Stealth|Devious Trap|Stalker Tentacle|Ambush|Concealed Surprise|Afterimage)/.test(
+      /^(Bael|Void|False Doll|Rune Trap|Invisib|Unseen Danger|Doppelganger|Stealth|Devious Trap|Stalker Tentacle|Ambush|Concealed Surprise|Afterimage|P\.R\.I\.S\.O\.N|Shinobi No Jutsu: Traps)/.test(
         n
       )
     );

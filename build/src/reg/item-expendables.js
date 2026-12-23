@@ -1776,6 +1776,7 @@ Object.keys(ONA_MODELS).forEach(n => REG(n, onaRec(n)));
 const cupsIn = (st, o) => isInteg(o) || (!!o.cyIn && hasName(st, "Cybernetics"));
 REG("Suction Cups", {
   order: 5,
+  equipBlock: st => splDeny(st), // S.P.L.U.R.T (reg/item-combat.js)
   itemUI: (st, o, i) =>
     (hasName(st, "Cybernetics") && !isInteg(o)
       ? chk(`items.${i}.cyIn`, !!o.cyIn, "integrated into Cybernetics") + " "

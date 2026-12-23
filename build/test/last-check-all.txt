@@ -1,7 +1,9 @@
-Full check: current v0.7.264.0 against HEAD (4cc2181)
-Goldens: 2441 / 2441 match
+Full check: current v0.7.265.0 against HEAD (7a96c78)
+Goldens: 2442 / 2444 match; 2 differ: Item:S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)|H (use it: state), Item:S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)|E (use it: state)
 Interactions: 26 / 26 match
-Tables: identical (493 entries)
-Rules: 2915 / 2915 pass
+Tables: 2 differences (493 entries)
+  SPELL_FX : key order differs
+  SPELL_FX Weapon Alteration: added
+Rules: 2933 / 2933 pass
 Files: 71 / 71 pass
-PASSED in 251 s
+FAILED in 86 s

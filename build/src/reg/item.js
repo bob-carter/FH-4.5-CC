@@ -64,7 +64,7 @@ function shieldDropAt0(st, o) {
 function shieldDie(o) {
   const ip = itemProps(BYKEY[o.key], o),
     pf = ipState(ST);
-  let dnD = ip.dn | 0;
+  let dnD = o.dnOff ? 0 : ip.dn | 0; // dnOff: Disabled by a Pointed Weapon (Deadly Shape)
   if (pf.pro.has("Shield Bearer")) dnD *= 2;
   if (pf.bad.has("Shield Bearer")) dnD = fl(dnD / 2);
   return dnD;
@@ -77,7 +77,8 @@ const smBot = (st, p) =>
 function shieldTake(o, p, res, dub) {
   const ip = itemProps(BYKEY[o.key], o);
   if (p) p.shieldNeg = 1; // its Status Effects the Shield Negates (statusNeg, reg/shared.js)
-  const dnD = dub ? 0 : shieldDie(o);
+  const dnD0 = dub ? 0 : shieldDie(o),
+    dnD = dsNoDN(p) ? 0 : dnD0; // Deadly Shape (reg/mods-items.js)
   // Shield Mastery: an attacker's roll in the bottom 20% does no damage to the Shield
   if (!dub && smBot(ST, p)) return "blocked with " + itemName(o) + " (Shield Mastery: their low roll does no damage)";
   // Armory Creation: a Materialized Shield imbued with an Elemental Negates Any Damage from the Same Elemental
@@ -87,6 +88,8 @@ function shieldTake(o, p, res, dub) {
   const dn = dnD && !fulgur && dnOn() ? dnRoll("shield", dnD) : 0,
     d = Math.max(0, (p.dmg | 0) - dn),
     out = [];
+  if (dnD0 && !fulgur) dsMeet(p, { o });
+  dsClash(p, dn);
   dnNote(itemName(o), Math.min(dn, p.dmg | 0));
   if (dn) out.push("Damage Negation d" + dnD + " = " + dn + dnTag("shield"));
   if (fulgur && dnD) out.push("Fulgur bypasses its Damage Negation");

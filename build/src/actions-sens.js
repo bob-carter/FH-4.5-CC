@@ -652,6 +652,7 @@ const PROMPT_FN = {
   dropHeld() {
     const h = heldItems();
     h.forEach(o => {
+      if (splLinked(ST, o)) return void itemDrop(ST, o, "dropped"); // S.P.L.U.R.T: only Unequipped
       o.eq = false;
       o.dropped = true;
       itemEvent(ST, o, "dropped");

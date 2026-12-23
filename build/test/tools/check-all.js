@@ -1,6 +1,7 @@
 // node build/test/tools/check-all.js [commit]   → the full check in one command (headless Playwright)
 // Builds <commit> (default HEAD, the last committed version) in a temporary git worktree and uses it as build/test/baseline.html,
-// then runs goldens (runAll), interactions, tables and the rules check on the current build in one browser, prints one summary,
+// and runs goldens (runAll, split over GOLDEN_PARTS pages), interactions, tables, the rules check and the file checks side by side,
+// each on its own page in its own browser context (own storage). Prints one summary,
 // and puts baseline.html back. Results are saved by the runner as usual (last-run / last-interactions / last-tables / last-rules.json).
 // Exit code 0 only when every golden matches, every interaction script matches, the tables are identical and every rule passes.
 // env: KEEP_BASELINE=1 leaves the built baseline in place (for inspect: node pw.js runner inspect), PORT (default 8769)
@@ -10,6 +11,8 @@ const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "..", "..", ".."), TEST = path.join(ROOT, "build", "test"), BASE = path.join(TEST, "baseline.html");
 const PORT = +process.env.PORT || 8769, commit = process.argv[2] || "HEAD";
 const { runFiles } = require("./files-run.js");
+const GOLDEN_PARTS = 4;
+const run_ = require("util").promisify(require("child_process").execFile);
 const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).trim();
 
 (async () => {
@@ -23,7 +26,8 @@ const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).tr
   const srv = spawn("node", [path.join(TEST, "serve.js"), String(PORT)], { stdio: "ignore" });
   let browser;
   try {
-    execFileSync("node", [path.join(wt, "build", "build.js")], { cwd: wt, stdio: "ignore" });
+    const buildBaseline = async () => {
+    await run_("node", [path.join(wt, "build", "build.js")], { cwd: wt, maxBuffer: 1e8 });
     const name = JSON.parse(fs.readFileSync(path.join(wt, "build", "version.json"), "utf8")).name;
     // the baseline's code in the current Prettier layout, so the tables (which compare function source) see only real changes:
     // its own build runs on its code as committed (its build-time tools read that layout), then the formatted code replaces it
@@ -31,48 +35,63 @@ const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).tr
       return JSON.parse("[" + m[1] + "]").map(f => fs.readFileSync(path.join(wt, "build", "src", f), "utf8")).join("\n"); };
     let html = fs.readFileSync(path.join(wt, name + ".html"), "utf8"); const app0 = appOf();
     for (const f of [".prettierrc.json", ".prettierignore"]) if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(wt, f));
-    execFileSync(process.execPath, [path.join(ROOT, "node_modules", "prettier", "bin", "prettier.cjs"), "--write", "--log-level", "warn", "build/src/**/*.js"], { cwd: wt, stdio: "ignore" });
+    await run_(process.execPath, [path.join(ROOT, "node_modules", "prettier", "bin", "prettier.cjs"), "--write", "--log-level", "warn", "build/src/**/*.js"], { cwd: wt });
     const app1 = appOf();
     if (app1 !== app0) { if (!html.includes(app0)) throw new Error("the baseline's code wasn't found in its HTML"); html = html.replace(app0, () => app1); }
     fs.writeFileSync(BASE, html);
+    };
     await new Promise(r => setTimeout(r, 600));
     browser = await chromium.launch();
-    const page = await browser.newPage(), errs = [];
-    page.on("pageerror", e => errs.push(String(e)));
+    const errs = [];
     // the registry checks its records as it loads (reg/core.js REG): a warning there means a record needs fixing (the current build's
     // only: the baseline, an older build, is loaded in the same page)
     const regWarn = [];
-    page.on("console", m => { if (m.type() === "warning" && /^REG /.test(m.text()) && !/baseline.html/.test((m.location() || {}).url || "") && !regWarn.includes(m.text())) regWarn.push(m.text()); });
-    await page.goto(`http://localhost:${PORT}/`); await page.waitForTimeout(1500);
-    await page.evaluate(() => { document.querySelector("#inspectId").value = ""; });
-    const run = async (fn, key) => {
-      await page.evaluate(k => { delete window[k]; }, key);
-      await page.evaluate(f => { window[f](); }, fn);
-      await page.waitForFunction(k => window[k] !== undefined, key, { timeout: 3600000, polling: 2000 });
-      return page.evaluate(k => window[k], key);
+    const onWarn = m => { if (m.type() === "warning" && /^REG /.test(m.text()) && !/baseline.html/.test((m.location() || {}).url || "") && !regWarn.includes(m.text())) regWarn.push(m.text()); };
+    // one part on a page of its own; a part that stops with an error in the runner (it never sets its result) fails the check
+    const run = async (fn, key, filter) => {
+      const ctx = await browser.newContext(), page = await ctx.newPage();
+      page.on("pageerror", e => errs.push(String(e))); page.on("console", onWarn);
+      await page.goto(`http://localhost:${PORT}/`); await page.waitForTimeout(1500);
+      await page.evaluate(f => { document.querySelector("#inspectId").value = ""; document.querySelector("#filter").value = f; }, filter || "");
+      await page.evaluate(([f, k]) => { delete window[k]; window.__ended = 0; window[f]().then(() => { window.__ended = 1; }); }, [fn, key]);
+      await page.waitForFunction(() => window.__ended, null, { timeout: 3600000, polling: 250 });
+      const out = await page.evaluate(k => window[k], key);
+      if (out === undefined) throw new Error(fn + " stopped: " + await page.evaluate(() => (document.querySelector("#summary").innerText + " " + document.querySelector("#detail").innerText).slice(0, 2000)));
+      await ctx.close();
+      return out;
     };
-    const ver = await page.evaluate(() => fetch("/build/version.json", { cache: "no-store" }).then(r => r.json()).then(v => v.version));
+    const ver = JSON.parse(fs.readFileSync(path.join(ROOT, "build", "version.json"), "utf8")).version;
+    // the parts, started together; the interactions and the tables wait for the baseline's build
+    const base = buildBaseline();
+    const all = Promise.all([
+      Promise.all(Array.from({ length: GOLDEN_PARTS }, (_, k) => run("runAll", "__last", "part:" + k + "/" + GOLDEN_PARTS))),
+      base.then(() => run("interactions", "__inter")),
+      base.then(() => run("tables", "__tables")),
+      run("rulesCheck", "__rules"),
+      (async () => { const c = await browser.newContext(); const r = await runFiles(c, PORT); await c.close(); return r; })()
+    ]);
+    const [gParts, it, tb, rl, fl] = await all;
     say(`Full check: current v${ver} against ${commit} (${sha})`);
 
-    const g = await run("runAll", "__last");
+    const g = gParts.reduce((a, p) => ({ total: a.total + p.total, match: a.match + p.match, bad: a.bad.concat(p.bad), fresh: a.fresh.concat(p.fresh), gone: a.gone.concat(p.gone || []) }), { total: 0, match: 0, bad: [], fresh: [], gone: [] });
+    fs.writeFileSync(path.join(TEST, "last-run.json"), JSON.stringify(g));
     const gOk = !g.bad.length && !g.fresh.length && !(g.gone || []).length; if (!gOk) bad++;
     say(`Goldens: ${g.match} / ${g.total} match` + (g.bad.length ? `; ${g.bad.length} differ: ${g.bad.slice(0, 20).map(x => (x && x.id ? x.id + " (" + x.step + ": " + (x.what || []).join("/") + ")" : x)).join(", ")}${g.bad.length > 20 ? " …" : ""}` : "") +
       (g.fresh.length ? `; ${g.fresh.length} new` : "") + ((g.gone || []).length ? `; ${g.gone.length} gone` : ""));
 
-    const it = await run("interactions", "__inter");
     const iBad = Object.entries(it).filter(([, r]) => r.diff.length || r.errs.length); if (iBad.length) bad++;
     say(`Interactions: ${Object.keys(it).length - iBad.length} / ${Object.keys(it).length} match` +
       iBad.map(([id, r]) => `\n  ${id}: ${r.diff.join(", ")}${r.errs.length ? " errors: " + r.errs.join("; ") : ""}`).join(""));
 
-    const tb = await run("tables", "__tables"); if (tb.rows.length) bad++;
+    if (tb.rows.length) bad++;
     say(`Tables: ${tb.rows.length ? tb.rows.length + " differences" : "identical"} (${tb.n} entries)` +
       tb.rows.slice(0, 40).map(r => `\n  ${r[0]} ${r[1]}: ${r[2]}`).join(""));
 
-    const rl = await run("rulesCheck", "__rules"), rBad = rl.filter(x => !x.pass); if (rBad.length) bad++;
+    const rBad = rl.filter(x => !x.pass); if (rBad.length) bad++;
     say(`Rules: ${rl.length - rBad.length} / ${rl.length} pass` + rBad.map(x => `\n  ${x.id}: expected ${x.expect}, got ${x.got}`).join(""));
 
     // character-file checks (files.js) on the real sheet page, rendering on
-    const fl = await runFiles(browser, PORT); const fBad = fl.res.filter(x => !x.pass); if (fBad.length || fl.errs.length) bad++;
+    const fBad = fl.res.filter(x => !x.pass); if (fBad.length || fl.errs.length) bad++;
     say(`Files: ${fl.res.length - fBad.length} / ${fl.res.length} pass` + fBad.map(x => `\n  ${x.id}: expected ${x.expect}, got ${x.got}`).join("") + (fl.errs.length ? "\n  page errors: " + fl.errs.slice(0, 5).join("; ") : ""));
 
     if (errs.length) { bad++; say("Page errors:\n  " + errs.slice(0, 20).join("\n  ")); }

@@ -39,7 +39,7 @@ const ITEM_SPOT = [
       "Gravity Drive",
       "Magnetic Rise",
       "Pressure Tank",
-      "S.P.L.U.R",
+      "S.P.L.U.R.T",
       "C.O.N.D.O.M.S.",
       "Yoni Egg",
       "Challenge Badge"

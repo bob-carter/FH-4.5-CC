@@ -1214,16 +1214,61 @@ const wPick = (i, o, key, L, def) =>
   `<label class="inline">Weight ${sel(`items.${i}.${key}`, L, o[key] || def, 'style="width:auto"')}</label>`;
 // the Milk in a Pressure Tank (o.mj) is part of the owner's Milk Jugs; spending Milk empties tanks too (capped by the pool)
 const tankMj = (st, o) => Math.min(o.mj | 0, trkGet(st, "mj"));
+// S.P.L.U.R.T: Three Items (Suction Cups, Pressure Tank, Milk Rifle), the Cups and the Rifle Connected to the Tank: Dropping one of them
+// only Unequips it, and they can't be taken; the Tank Dropped or taken takes All Three along (itemDrop, takeItem, takeBlock). "Requires
+// Character to be Lactating": to Equip any of the Three
+const SPL_PARTS = ["Suction Cups", "Milk Rifle"];
+const splName = o => (o && (BYKEY[o.key] || {}).n) || "";
+const splTank = st => (st.items || []).find(o => splName(o) === "Pressure Tank" && !o.dropped);
+const splLinked = (st, o) => SPL_PARTS.includes(splName(o)) && !!splTank(st);
+// the Cups and the Rifle that go with a Tank which leaves (none while another Tank stays)
+const splWith = (st, o) =>
+  splName(o) === "Pressure Tank" && !(st.items || []).some(x => x !== o && splName(x) === "Pressure Tank" && !x.dropped)
+    ? (st.items || []).filter(x => SPL_PARTS.includes(splName(x)) && !x.dropped && !isInteg(x))
+    : [];
+const splCups = st =>
+  (st.items || []).filter(
+    o => splName(o) === "Suction Cups" && (itemActive(o) || isInteg(o)) && (o.attached || cupsIn(st, o))
+  );
+const splLactating = st =>
+  (st.status || []).some(s => s.name === "Lactating") || !!(st.preg && (st.preg.stage === "B" || st.preg.stage >= 4));
+const splDeny = st => (splLactating(st) ? "" : "S.P.L.U.R.T Requires the Character to be Lactating");
+REG("S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)", {
+  order: 5,
+  use: {
+    carried: true,
+    cost: {},
+    run(st, o) {
+      ["Suction Cups", "Pressure Tank", "Milk Rifle"].forEach(n => giveItem(st, n, "", { eq: false }));
+      const i = st.items.indexOf(o);
+      if (i >= 0) st.items.splice(i, 1);
+      return "its Three Items are in the Inventory: Suction Cups, Pressure Tank and Milk Rifle (pick the Tank's and the Rifle's Weight)";
+    }
+  }
+});
 REG("Pressure Tank", {
   order: 5,
+  equipBlock: st => splDeny(st),
+  // "Extraction can be Toggled On or Off for 1 AP"
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      if (!o.on2 && tankMj(st, o) >= TANK_MAX[o.tw || "Light"]) {
+        note("The Pressure Tank is full.");
+        return false;
+      }
+      o.on2 = !o.on2;
+      return "Extraction Toggled " + (o.on2 ? "On" : "Off");
+    }
+  },
   item: { byWeight: o => [o.tw || "Light", TANK_OD[o.tw || "Light"]] }, // its Size is its Weight; OD by Size
   itemUI: (st, o, i) =>
     wPick(i, o, "tw", Object.keys(TANK_MAX), "Light") +
-    chk(`items.${i}.on2`, !!o.on2, "extracting") +
-    `<span class="muted">${tankMj(st, o)} / ${TANK_MAX[o.tw || "Light"]} MJ</span>`,
+    `<span class="muted">Extraction ${o.on2 ? "On" : "Off"} · ${tankMj(st, o)} / ${TANK_MAX[o.tw || "Light"]} MJ</span>`,
   // extracting: the sprayed Milk goes into the tank, up to its size; full, extraction turns off
+  orders: { milkStore: 4 }, // before the Suction Cups: "MJ is then stored inside the Tank"
   milkStore(st, o, n, src) {
-    if (!o.on2) return;
+    if (!o.on2 || !splCups(st).length) return; // "Milk cannot be collected if the Suction Cups are Detached"
     const mx = TANK_MAX[o.tw || "Light"],
       have = tankMj(st, o),
       k = Math.min(n, mx - have);
@@ -1239,7 +1284,7 @@ REG("Pressure Tank", {
   turnStart(st, o, notes) {
     if (o.mj) o.mj = tankMj(st, o);
     if (!o.on2) return;
-    const cups = itemsNamed(st, "Suction Cups").length;
+    const cups = splCups(st).length; // "per Suction Cup attached to them"
     if (!cups) return;
     for (let k = 0; k < cups && o.on2; k++) notes.push("Pressure Tank: " + sensAs(st, "N", 0, "Pressure Tank"));
   },
@@ -1255,6 +1300,7 @@ REG("Pressure Tank", {
 });
 REG("Milk Rifle", {
   order: 5,
+  equipBlock: st => splDeny(st),
   // its Weight is picked on the row (rw); the OD goes with it
   item: { weapon: 1, byWeight: o => [o.rw || "Feathery", RIFLE_OD[o.rw || "Feathery"]] },
   itemUI: (st, o, i) =>

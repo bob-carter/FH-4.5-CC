@@ -56,8 +56,9 @@ const current=()=>"/"+encodeURIComponent(VER.name)+".html";
 async function runMany(T,ids,onEach){ const out={}; let i=0; const t0=performance.now();
   for(const id of ids){ out[id]=await T.run(id); i++; if(onEach) onEach(id,i); if(i%25===0){ $("#prog").value=i/ids.length; $("#status").textContent=i+" / "+ids.length+" scenarios · "+((performance.now()-t0)/1000).toFixed(1)+" s"; await new Promise(r=>setTimeout(r)); } }
   $("#prog").value=1; $("#status").textContent=ids.length+" scenarios in "+((performance.now()-t0)/1000).toFixed(1)+" s"; return out; }
+// "part:k/n" picks one of n equal shares of the scenarios (check-all.js runs the shares side by side);
 // "ids:a,,b,,c" picks exact scenario ids (a batch re-record); anything else is a substring filter
-const filt=ids=>{ const q=$("#filter").value.trim(); if(!q) return ids; if(q.startsWith("ids:")){ const want=new Set(q.slice(4).split(",,")); return ids.filter(id=>want.has(id)); } return ids.filter(id=>id.includes(q)); };
+const filt=ids=>{ const q=$("#filter").value.trim(); if(!q) return ids; if(q.startsWith("part:")){ const [k,n]=q.slice(5).split("/").map(Number); return ids.filter(id=>{ let h=0; for(const c of id) h=(h*31+c.charCodeAt(0))>>>0; return h%n===k; }); } if(q.startsWith("ids:")){ const want=new Set(q.slice(4).split(",,")); return ids.filter(id=>want.has(id)); } return ids.filter(id=>id.includes(q)); };
 const busy=on=>["#runAll","#record","#inspect","#tables"].forEach(s=>$(s).disabled=on);
 async function save(name,obj){ const r=await fetch("/__save?name="+name,{method:"POST",body:JSON.stringify(obj)}); if(!r.ok) throw new Error(await r.text()); }
 

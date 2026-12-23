@@ -531,28 +531,16 @@
   "s": "skip",
   "why": "a part of N.U.L.L's rule text (read with it): pairing two NULLs (2026-11-21 Doc)"
  },
- "MagicTraits|unread|Weapon Alteration": {
-  "s": "skip",
-  "why": "new in the 2026-12-07 Doc (a new Magic Trait): not read in yet; due with the non-Elevation edits version"
- },
- "Items|unread|S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)": {
-  "s": "skip",
-  "why": "new in the 2026-12-07 Doc (a new Item): not read in yet; due with the non-Elevation edits version"
- },
- "Items|heading|Deadly Shape": {
-  "s": "skip",
-  "why": "new in the 2026-12-07 Doc (a new Tsukumogami / item modification): not read in yet; due with the non-Elevation edits version"
- },
  "Items|heading|Flat": {
   "s": "skip",
-  "why": "new in the 2026-12-07 Doc (a Shape of Deadly Shape): not read in yet; due with the non-Elevation edits version"
+  "why": "a Shape of Deadly Shape's rule text (read with it)"
  },
  "Items|heading|Edged": {
   "s": "skip",
-  "why": "new in the 2026-12-07 Doc (a Shape of Deadly Shape): not read in yet; due with the non-Elevation edits version"
+  "why": "a Shape of Deadly Shape's rule text (read with it)"
  },
  "Items|heading|Pointed": {
   "s": "skip",
-  "why": "new in the 2026-12-07 Doc (a Shape of Deadly Shape): not read in yet; due with the non-Elevation edits version"
+  "why": "a Shape of Deadly Shape's rule text (read with it)"
  }
 }

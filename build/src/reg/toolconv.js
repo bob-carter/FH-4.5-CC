@@ -891,7 +891,8 @@ const tcPPWilling = A => {
 const tcPPWearer = t => TABS.find(A => A !== t && (A.items || []).some(o => o.ppTab === TAB_ID(t))) || null;
 const tcPPWeight = t =>
   hasName(t, "Feather Weight") ? "Feathery" : hasName(t, "Lead Weight") ? "Leaden" : "Cumbersome";
-const tcPPDie = t => (fxFlag(t, "ppNegOff") ? 0 : fl((computeFor(t).maxOf("Main Body") | 0) / 5));
+const tcPPDie = t =>
+  fxFlag(t, "ppNegOff") || dsPartOff(t, "Main Body") ? 0 : fl((computeFor(t).maxOf("Main Body") | 0) / 5);
 function tcPPEquip(A, t, f, dual) {
   if (SSD_FORMS[f]) {
     if (!tcSSDReady(t) || tcPPWearer(t)) return "";
@@ -943,10 +944,17 @@ function tcPPSync(st) {
 // its Damage Negation (Fulgur bypasses it) and what reaches the Tool's Main Body
 function tcPPHit(t, p) {
   const fulg = (p.imbue || []).some(n => /^Fulgur/.test(n)),
-    die = fulg ? 0 : tcPPDie(t),
+    die = fulg || dsNoDN(p) ? 0 : tcPPDie(t),
     dn = die && dnOn() ? dnRoll("shield", die) : 0,
     d = Math.max(0, (p.dmg | 0) - dn),
     out = [];
+  if (!fulg && tcPPDie(t)) {
+    const was = ST;
+    ST = t; // a Pointed Weapon Disables the Tool's own Main Body
+    dsMeet(p, { part: "Main Body" });
+    ST = was;
+  }
+  dsClash(p, dn);
   if (dn) out.push("Damage Negation d" + die + " = " + dn);
   if (fulg && tcPPDie(t)) out.push("Fulgur bypasses its Damage Negation");
   if (d > 0) out.push(hitTab(t, "Main Body", d));

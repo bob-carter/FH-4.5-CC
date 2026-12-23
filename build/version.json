@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.264.0",
+  "version": "0.7.265.0",
   "changelog": [
+    {
+      "v": "0.7.265.0",
+      "date": "2026-12-23",
+      "notes": [
+        "Deadly Shape is a new Item Modification (10 points) for Melee Weapons. Flat ignores Damage Negation and makes a Mana Barrier cost your PD more, but most Clothing takes no damage from it. Edged ignores SP and guarantees Bleed and Severed on a Target without Damage Negation, and Damage Negation results wear the Weapon down. Pointed sends damage past the SP on; a Top 20% roll Disables the Damage Negation of what it hits until it is fully Healed or Repaired, and a Bottom 20% roll against Damage Negation breaks the Weapon.",
+        "Weapon Alteration is a new Transmutation Spell: until the End of Battle it gives, changes or removes a Melee Weapon's Deadly Shape (and its Status Effect) or a Ranged Weapon's Reload Limitations.",
+        "S.P.L.U.R.T (the new name) can be split into its Suction Cups, Pressure Tank and Milk Rifle. All three need a Lactating Character to be Equipped. While the Tank is there, the Cups and the Rifle can't be taken and Dropping them only Unequips them; a Dropped or taken Tank takes all three. Toggling extraction now costs 1 AP.",
+        "Truth Seeker's Summoner no longer sets off Rune Traps, Devious Traps, PRISON or Shinobi No Jutsu's Traps, and Observant also ignores a Devious Trap's Launcher."
+      ]
+    },
     {
       "v": "0.7.264.0",
       "date": "2026-12-18",

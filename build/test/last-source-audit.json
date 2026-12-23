@@ -1324,19 +1324,6 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 4095,
-   "text": "Weapon Alteration",
-   "n": 5,
-   "next": [
-    "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major",
-    "Change the Shape of One Melee Weapon to adapt to the Defenses of your Opponents or the Limitations o",
-    "This can Grant, Alter, or Remove either Deadly Shape or Reload. Altering a Melee Weapon with Deadly "
-   ],
-   "key": "MagicTraits|unread|Weapon Alteration"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
    "line": 4277,
    "text": "Polymorphism",
    "n": 1,
@@ -1859,19 +1846,6 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6691,
-   "text": "S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)",
-   "n": 4,
-   "next": [
-    "Requires Character to be Lactating.",
-    "An unorthodox device that utilizes the excessive Milk produced by the User as a means of Attack. S.P",
-    "If a Tank is Dropped or Taken, however, All Three Items are Affected."
-   ],
-   "key": "Items|unread|S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
    "line": 6791,
    "text": "Pacification Equipment",
    "n": 24,
@@ -2111,24 +2085,10 @@
   {
    "file": "Items",
    "kind": "heading",
-   "line": 8520,
-   "text": "Deadly Shape",
-   "n": 1,
-   "in": "Tsukumogami",
-   "next": [
-    "Requires Melee Weapon.",
-    "Melee Weapons can be crafted to specialize in a Physical Force depending on its Shape. Each Shape ha",
-    "Flat"
-   ],
-   "key": "Items|heading|Deadly Shape"
-  },
-  {
-   "file": "Items",
-   "kind": "heading",
    "line": 8526,
    "text": "Flat",
    "n": 1,
-   "in": "Tsukumogami",
+   "in": "Deadly Shape",
    "next": [
     "Requires Weapon to be capable of Broken, Concussed, or Knock Down.",
     "Excels",
@@ -2142,7 +2102,7 @@
    "line": 8543,
    "text": "Edged",
    "n": 1,
-   "in": "Tsukumogami",
+   "in": "Deadly Shape",
    "next": [
     "Requires Weapon to be capable of Bleed or Sever.",
     "Excels",
@@ -2156,7 +2116,7 @@
    "line": 8555,
    "text": "Pointed",
    "n": 1,
-   "in": "Tsukumogami",
+   "in": "Deadly Shape",
    "next": [
     "Requires Weapon to be capable of Bleed.",
     "Excels",

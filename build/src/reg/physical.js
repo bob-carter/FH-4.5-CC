@@ -2646,7 +2646,9 @@ REG("Observant", {
     "Hidden Compartment",
     "Hidden Stash",
     "Concealed Surprise",
-    "Afterimage"
+    "Afterimage",
+    "P.R.I.S.O.N",
+    "Shinobi No Jutsu: Traps"
   ],
   trapImmune() {
     return true;

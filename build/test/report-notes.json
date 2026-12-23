@@ -531,7 +531,7 @@
    "p": "Plan phase 5.",
    "kind": "none"
   },
-  "S.P.L.U.R (Super Pressurized Lactation Udder Rifle)": {
+  "S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)": {
    "x": "An unorthodox device that utilizes the excessive Milk produced by the User as a means of\nAttack. S.P.L.U.R consists of Three Items; Suction Cups, Pressure Tank, and Milk Rifle. Both\nthe Suction Cups and Milk Rifle are Connected to the Tank. As such, Dropping them will only\nresult in them being Unequ",
    "blk": "IUTIL",
    "p": "Not automated after Item plan phase 5: The three parts acting as one (dropping, taking); the Tank and Rifle work on their own.",
@@ -1519,8 +1519,8 @@
   ],
   [
    "Lactation and Milk",
-   "Impregnation, the Lactation Curse, White Fountain, Dribble and D.R.A.I.N cause it; Milk Jugs and Mana lost; Dribble gathers Milk; Lactokinesis Spells spend it.",
-   "The Thermos and S.P.L.U.R (no records)."
+   "Impregnation, the Lactation Curse, White Fountain, Dribble and D.R.A.I.N cause it; Milk Jugs and Mana lost; Dribble and S.P.L.U.R.T gather Milk; Lactokinesis Spells and the Milk Rifle spend it.",
+   "The Thermos (no record)."
   ],
   [
    "Gags (Items)",

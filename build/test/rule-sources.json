@@ -45448,5 +45448,149 @@
    "b": "Soul",
    "q": "Sentient Sex Doll | Struggle Rolls against Violate are no longer Disabled. Additionally, Sensitivity Damage inflicted on them during Penetration will also affect the Character who caused it."
   }
+ ],
+ "v265.shapes": [
+  {
+   "b": "Items",
+   "q": "Requires Melee Weapon.\n\nMelee Weapons can be crafted to specialize in a Physical Force depending on its Shape. Each Shape has properties it Excels and Falters at.\n\nFlat\n\nRequires Weapon to be capable of Broken, Concussed, or Knock Down."
+  },
+  {
+   "b": "Items",
+   "q": "Requires Weapon to be capable of Bleed or Sever."
+  },
+  {
+   "b": "Items",
+   "q": "Requires Weapon to be capable of Bleed.\n"
+  },
+  {
+   "b": "Items",
+   "q": "Deadly Shape | 10"
+  },
+  {
+   "b": "Items",
+   "q": "- Deadly Shape"
+  }
+ ],
+ "v265.flatDN": [
+  {
+   "b": "Items",
+   "q": "Can Bludgeon those who rely on their High Defenses. DN is ignored."
+  }
+ ],
+ "v265.flatBarrier": [
+  {
+   "b": "Items",
+   "q": "Additionally, Any Attack against a Mana Barrier, regardless if it Successes or Fails, will add the PD of the Attacker to the Mana Cost."
+  }
+ ],
+ "v265.flatCloth": [
+  {
+   "b": "Items",
+   "q": "Most Clothing cannot be Damaged. Only the following Clothing can be Damaged:\n\n- All Protective Gear Helmets\n- Gas Mask\n- Atmospheric Diver Suit\n- Armor Pieces"
+  }
+ ],
+ "v265.edgedSP": [
+  {
+   "b": "Items",
+   "q": "Can easily Slice apart Clothing and Characters with Low Defenses. SP is ignored."
+  }
+ ],
+ "v265.edgedStatus": [
+  {
+   "b": "Items",
+   "q": "Additionally, Bleed and Sever are Guaranteed against Any Character without DN or Immunities thanks to its pristine sharpness."
+  }
+ ],
+ "v265.edgedWear": [
+  {
+   "b": "Items",
+   "q": "Clashing against anyone or anything with DN will Damage the Weapon. The Amount of Damage is Equivalent to the DN Result of the Target."
+  }
+ ],
+ "v265.pointedSP": [
+  {
+   "b": "Items",
+   "q": "Can Pierce through All Defenses. SP upon depletion will not prevent the Remaining Damage from being inflicted on the Target."
+  }
+ ],
+ "v265.pointedTop": [
+  {
+   "b": "Items",
+   "q": "Additionally, the DN of Any Body Part or Item will be Disabled if the Wielder Rolls within the Top Twenty Percent of their Dice. This Effect is Removed upon the Body Part or Item being Fully Healed or Repaired."
+  }
+ ],
+ "v265.pointedBot": [
+  {
+   "b": "Items",
+   "q": "Rolling within the Bottom Twenty Percent of their Dice and hitting Any Target with DN will instead Reduce the OD of the Weapon to Zero."
+  }
+ ],
+ "v265.alter": [
+  {
+   "b": "Magic",
+   "q": "Change the Shape of One Melee Weapon to adapt to the Defenses of your Opponents or the Limitations of One Ranged Weapon to shift its Damage.\n\nThis can Grant, Alter, or Remove either Deadly Shape or Reload. Altering a Melee Weapon with Deadly Shape will also allow the Caster to change what Status Effect the Weapon is capable of.\n\nWeapons will revert back to their Original Form at the End of Battle, but can retain their Changed Form if the Owner desires it."
+  },
+  {
+   "b": "Magic",
+   "q": "Weapon Alteration\n\nActive | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+  }
+ ],
+ "v265.splurt": [
+  {
+   "b": "Items",
+   "q": "S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)\n\nRequires Character to be Lactating."
+  },
+  {
+   "b": "Items",
+   "q": "An unorthodox device that utilizes the excessive Milk produced by the User as a means of Attack. S.P.L.U.R.T consists of Three Items; Suction Cups, Pressure Tank, and Milk Rifle."
+  }
+ ],
+ "v265.splurtLink": [
+  {
+   "b": "Items",
+   "q": "Both the Suction Cups and Milk Rifle are Connected to the Tank. As such, Dropping them will only result in them being Unequipped. They can still be easily Reequipped. Additionally, they cannot be taken."
+  },
+  {
+   "b": "Items",
+   "q": "If a Tank is Dropped or Taken, however, All Three Items are Affected."
+  }
+ ],
+ "v265.extract": [
+  {
+   "b": "Items",
+   "q": "Extraction can be Toggled On or Off for 1 AP."
+  }
+ ],
+ "v265.traps": [
+  {
+   "b": "Physical",
+   "q": "Their heightened senses allow them to notice the unnoticeable. They are unaffected by the following:\n\n- Shinobi No Jutsu: Traps\n- Baal: True Invisibility\n- PRISON"
+  },
+  {
+   "b": "Items",
+   "q": "All that is hidden will be revealed. The Summoner will be able to Ignore the Effects of the following:\n\n- Shinobi No Jutsu: Traps\n- Hidden Compartment\n- Extra Storage\n- Hyperspace Cube\n- PRISON"
+  }
+ ],
+ "v265.examples": [
+  {
+   "b": "Base",
+   "q": "The Max Number of Offensive Rolls that can be performed per Turn is Six. This is not a limit on AP Use. Characters that possess AP that exceeds the Max Offensive Roll Limit can Condense Multiple of the Same Actions into a Single Roll if they wish to maximise the use of all their AP.\n\nEx:\n\nCharacter A has 10 AP. They Condense 4 AP for Two AOE Attacks into One Attack Roll and the reminding 5 AP into One Grapple Roll.\n\nAny Characteristics or Traits that give Additional Offensive Rolls or allow them to be used in place of a Reactionary Roll will not count towards the Max.\n\nAP Condensing Effects\n\nCondensing has Different Effects depending on the Roll.\n\nAttack Damage from Each Action is Added Together. Grapple +4 to Grapple Roll per Additional Action. Lewd +10 PP to Opponent per Additional Action. Violate Increase Penetration Stage by 1 per Additional Action. If at Stage 5 or Higher, +4 to Opponent Sensitivity Roll per Additional Action instead. Curse +4 to Curse Roll per Additional Action.\n\nFragment Actions Through Multiple Offensive Rolls\n\nCharacters can, inversely, Fragment a Single Action across Multiple Offensive Rolls. Every Additional Roll made for a Fragmented Action will replace the Pervious Roll.\n\nEx:\n\nCharacter A has 2 AP. They Roll for an AOE Attack and get a 10. Wishing for a better Roll, they Fragment the Action and make an Additional Roll. This new Roll is 40 and replaces the previous 10. Still not satisfied, they Roll again, receiving a 5. This 5 replaces the previous 40.\n\nKeep in mind each Additional Roll will count towards the Offensive Roll Limit."
+  }
+ ],
+ "v265.gather": [
+  {
+   "b": "Base",
+   "q": "Milk has applications with the following: … - S.P.L.U.R.T"
+  },
+  {
+   "b": "Base",
+   "q": "This can be done with the following: … - S.P.L.U.R.T"
+  }
+ ],
+ "v265.exotic": [
+  {
+   "b": "Magic",
+   "q": "Exotic\n\n- Halve Weight (Rounded Down)\n- Quarter OD (Rounded Down)\n- Doubled Extra Physical Damage\n\nItems revert back to their Original Form at the End of Battle, but can retain their Changed Form if the Owner desires it."
+  }
  ]
 }

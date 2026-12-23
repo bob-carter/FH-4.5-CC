@@ -129,8 +129,11 @@ function idealItemHit(o, d, p) {
   if (idealOn(o, "Fundamental Force Imbalance")) {
     const f = ffiItem(o),
       phys = p.type === "ATT" && !spell;
-    const neg = phys ? f.PDN : spell ? f.SDN : 0,
+    const neg0 = o.dnOff ? 0 : phys ? f.PDN : spell ? f.SDN : 0,
+      neg = dsNoDN(p) ? 0 : neg0,
       more = phys ? f.PDR : spell ? f.SDR : 0;
+    if (neg0) dsMeet(p, { o }); // Deadly Shape (reg/mods-items.js)
+    dsClash(p, neg);
     if (neg || more) {
       const was = d;
       d = Math.max(0, d - neg + more);

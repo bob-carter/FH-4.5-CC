@@ -201,7 +201,8 @@ function clothAccept(p) {
       ST.simple[L][k.part] = "Removed";
       return L + " on " + k.part + " displaced (marked Removed)";
     }
-    if (ST.cur.sp > 0 && !ST.ui.hitDirect) {
+    if (p.ds === "Flat" && L !== "Armor") return L + " on " + k.part + ": a Flat Weapon can't Damage it";
+    if (ST.cur.sp > 0 && !ST.ui.hitDirect && p.ds !== "Edged") {
       const b = ST.cur.sp;
       ST.cur.sp = Math.max(0, b - (p.dmg | 0));
       let x = "";
@@ -212,7 +213,17 @@ function clothAccept(p) {
         A.cur.sp = Math.max(0, A.cur.sp - n2);
         x = " · Social Faux Pas: " + p.from + " −" + n2 + " SP";
       }
-      return "SP " + b + "→" + ST.cur.sp + " absorbed the hit" + x;
+      const over = p.ds === "Pointed" && (p.dmg | 0) > b; // Deadly Shape: the Damage past the SP goes on
+      if (over) ST.simple[L][k.part] = "Destroyed";
+      return (
+        "SP " +
+        b +
+        "→" +
+        ST.cur.sp +
+        " absorbed the hit" +
+        x +
+        (over ? " · " + L + " on " + k.part + " Destroyed (Pointed)" : "")
+      );
     }
     ST.simple[L][k.part] = "Destroyed";
     return L + " on " + k.part + " Destroyed";

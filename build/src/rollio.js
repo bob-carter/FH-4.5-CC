@@ -223,6 +223,8 @@ const TXT_DONE = new Set([
   "str50",
   "ignoreDN",
   "dnPierce",
+  "ds",
+  "dsPD",
   "bareSkin",
   "noNegSens",
   "apbCloth",
@@ -264,6 +266,7 @@ function rollText(r, d) {
   if (p.pe) L.push("Equipment: " + p.pe.name + (p.pe.tape ? " (taped)" : ""));
   if (p.ignoreDN) L.push("Ignores Damage Negation: yes");
   if (p.dnPierce) L.push("Damage Negation pierced: " + p.dnPierce);
+  if (p.ds) L.push("Deadly Shape: " + p.ds + (p.dsPD ? " (PD " + p.dsPD + ")" : ""));
   if (p.apbCloth) L.push("Clothing share: " + p.apbCloth + (p.apbPart ? " (" + p.apbPart + ")" : ""));
   if (p.bareSkin) L.push("Ignores clothing: yes");
   if (p.noNegSens) L.push("Ignores negative Sensitivity modifiers: yes");
@@ -498,6 +501,13 @@ function parseText(txt) {
     }
     if (yes(g("ignores damage negation"))) p.ignoreDN = 1;
     if (g("damage negation pierced")) p.dnPierce = parseInt(g("damage negation pierced"), 10) || 0;
+    {
+      const q = /^(Flat|Edged|Pointed)\b(?:\s*\(PD (\d+)\))?/i.exec(g("deadly shape") || "");
+      if (q) {
+        p.ds = q[1][0].toUpperCase() + q[1].slice(1).toLowerCase();
+        if (q[2]) p.dsPD = +q[2];
+      }
+    }
     if (g("clothing share")) {
       const q = /^(\d+)(?:\s*\(([^)]*)\))?/.exec(g("clothing share"));
       if (q) {

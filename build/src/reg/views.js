@@ -266,6 +266,7 @@ const REG_ORDER = {
     "Item Flux",
     "Material Alteration",
     "Perfect Fit",
+    "Weapon Alteration",
     "Item Shift",
     "Replicate",
     "Enhancement",

@@ -332,7 +332,7 @@ function trapCheck(st, fromG, toG) {
   (ENC.traps = ENC.traps || []).slice().forEach(tr => {
     const O = tabOf(tr.owner);
     if (!O || O === st || (isAlly(O, st) && !tr.allies)) return;
-    if (tr.devious && tr.launch) {
+    if (tr.devious && tr.launch && !regFirst("trapImmune", st, tr)) {
       const s = dtLaunch(st, tr, fromG, toG); // the Launcher: it reaches whoever becomes Far, whatever their Elevation
       if (s) return void out.push(s);
     }

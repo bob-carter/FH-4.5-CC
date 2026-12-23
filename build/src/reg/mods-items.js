@@ -176,6 +176,185 @@ const slowLoader = (st, o) =>
   (BYKEY[o.key] || {}).n === "Special Ammo" &&
   (st.items || []).some(w => itemActive(w) && w !== o && wpnEra(w) === "Antiquated" && reloadHas(w, "Slow Loader"));
 
+// ---- Deadly Shape (a Melee Weapon), the Doc of 2026-12-07: Flat, Edged or Pointed, each needing a Physical Status Effect the Weapon is
+// capable of. The Attack carries p.ds (the Shape), p.dsW (the Weapon) and p.dsPD (the Attacker's PD). On Accept:
+//   Flat     Damage Negation is ignored; a Mana Barrier Roll against it, won or lost, costs the PD more; most Clothing takes nothing
+//   Edged    SP is ignored; Bleed / Severed are guaranteed on a Target without Damage Negation; each DN result wears the Weapon's OD down
+//   Pointed  Damage past the SP goes on; Top 20%: the DN of what it hits is Disabled until fully Healed / Repaired; Bottom 20% against
+//            anything with DN: the Weapon's OD goes to Zero
+const DS_NEEDS = {
+  Flat: ["Broken", "Concussed", "Knock Down"],
+  Edged: ["Bleed", "Severed"],
+  Pointed: ["Bleed"]
+};
+// the Physical Status Effects a Weapon is capable of (Weapon User: its chosen one; Item Proficiency: any)
+function dsStats(st, o) {
+  if ((BYKEY[o.key] || {}).n !== "Weapon User") return [];
+  const pf = ipState(st);
+  if (pf.bad.has("Weapon User")) return [];
+  return (pf.pro.has("Weapon User") ? PHYS_ST : o.pstat ? [o.pstat] : []).filter(
+    n => n !== "Knock Down" || wpnTwoHanded(o)
+  );
+}
+const dsAble = (st, o, s) => (DS_NEEDS[s] || []).some(n => dsStats(st, o).includes(n));
+// the Shape at work: "" on a Ranged Weapon, or when the Weapon isn't capable of what the Shape needs
+function dsShape(st, o) {
+  const m = modOn(o, "Deadly Shape");
+  return m && !m.disabled && m.shape && !wpnRanged(o) && dsAble(st, o, m.shape) ? m.shape : "";
+}
+// this Attack meets no Damage Negation: Flat, or Pointed in the Top 20%
+const dsNoDN = p => !!p && (p.ds === "Flat" || (p.ds === "Pointed" && !!p.top));
+// the DN of a body part Disabled by a Pointed Weapon (cur.dnOffP); an Item's or Clothing piece's: dnOff on it
+const dsPartOff = (st, part) => !!(st.cur.dnOffP || {})[part];
+const dsPartOf = p => p._dsPart || (C.parts.some(x => x.n === p.part) ? p.part : "Main Body");
+// wear on the attacker's Weapon (d: null = its OD to Zero)
+function dsWear(p, d, why) {
+  const A = tabOf(p.fromId),
+    o = A && (A.items || []).find(x => x.id === p.dsW);
+  if (!o || idealOn(o, "Immortal")) return;
+  const mx = itemProps(BYKEY[o.key], o).od | 0,
+    was = o.od ?? mx;
+  if (was <= 0) return;
+  o.od = d == null ? 0 : Math.max(0, was - d);
+  let t = why + ": " + itemName(o) + " OD " + was + " → " + o.od;
+  if (o.od <= 0 && !o.broken) {
+    o.broken = 1;
+    itemEvent(A, o, "destroyed");
+    if (o.eq && !isInteg(o)) {
+      o.eq = false;
+      itemEvent(A, o, "unequip");
+    }
+    t += " · Destroyed (unusable until repaired)";
+  }
+  A.log.unshift({ title: "Deadly Shape: " + p.ds, body: t, turn: A.cur.turn, t: Date.now() });
+  p._dsTxt = (p._dsTxt ? p._dsTxt + " · " : "") + t;
+}
+// the Attack meets something with Damage Negation on ST ({o}: an Item or Clothing piece, {part}: a body part)
+function dsMeet(p, x) {
+  if (!p || !p.ds) return;
+  p._dsDN = 1;
+  if (p.ds !== "Pointed") return;
+  if (p.top) {
+    if (x.o) x.o.dnOff = 1;
+    else (ST.cur.dnOffP = ST.cur.dnOffP || {})[x.part] = 1;
+    const t = (x.o ? itemName(x.o) : x.part) + "'s Damage Negation is Disabled";
+    p._dsTxt = (p._dsTxt ? p._dsTxt + " · " : "") + t + (x.o ? " until fully Repaired" : " until fully Healed");
+  } else if (p.bot) dsWear(p, null, "Bottom 20% against Damage Negation");
+}
+// Edged: a Damage Negation result wears the Weapon down by as much
+const dsClash = (p, n) => {
+  if (p && p.ds === "Edged" && n > 0) dsWear(p, n, "Damage Negation " + n);
+};
+// what the Shape did, for the Accept message (read once)
+function dsText(p) {
+  const t = p._dsTxt ? " · Deadly Shape (" + p.ds + "): " + p._dsTxt : "";
+  delete p._dsTxt;
+  return t;
+}
+// Flat: "Only the following Clothing can be Damaged": Protective Gear Helmets, Gas Mask, Atmospheric Diver Suit, Armor Pieces
+const dsFlatHits = c =>
+  c.layer === "Armor" ||
+  /^(Gas Mask|Atmospheric Diver (Suit|Helmet)|Fire Proximity Helmet|Hazmat Helmet)/.test(c.name || "");
+const dsFull = (st, o) =>
+  o.parts
+    ? Object.keys(o.parts).every(p => effCd(o, p) >= effMax(o, p))
+    : (o.od ?? Infinity) >= (itemProps(BYKEY[o.key] || {}, o).od | 0);
+REG("Deadly Shape", {
+  order: 20,
+  always: {
+    send(st, P) {
+      if (P.type !== "ATT" || P.textSpell) return;
+      const w = (st.items || []).find(
+        o => itemActive(o) && modOn(o, "Deadly Shape") && wpnOn(st, o, "ATT") && dsShape(st, o)
+      );
+      if (!w) return;
+      P.ds = dsShape(st, w);
+      P.dsW = w.id;
+      if (P.ds === "Flat") P.dsPD = ATK_PD;
+    },
+    // Flat: "Any Attack against a Mana Barrier, regardless if it Successes or Fails, will add the PD of the Attacker to the Mana Cost"
+    barrierResult(st, br, p) {
+      if (!p || p.ds !== "Flat" || !(p.dsPD > 0) || !auto("barrierMana")) return;
+      manaSpend(st, p.dsPD);
+      LAST_BAR_COST += p.dsPD;
+      return { win: br.win, txt: (br.txt || "") + " · Deadly Shape (Flat): the Barrier costs " + p.dsPD + " more" };
+    },
+    // Pointed: "This Effect is Removed upon the Body Part or Item being Fully Healed or Repaired"
+    sync(st) {
+      const D = st.cur.dnOffP;
+      if (D) {
+        const c = computeFor(st);
+        Object.keys(D).forEach(p => {
+          if (!c.parts.some(x => x.n === p) || c.hpOf(p) >= c.maxOf(p)) delete D[p];
+        });
+        if (!Object.keys(D).length) delete st.cur.dnOffP;
+      }
+      (st.items || []).concat(st.clothes || []).forEach(o => {
+        if (o.dnOff && dsFull(st, o)) delete o.dnOff;
+      });
+    }
+  }
+});
+// Weapon Alteration: what the Weapon becomes. Melee: a Shape with a Status Effect it needs ("Shape|Status"), or none; Ranged: Reload with
+// the Limitations ticked (roll.waLim), or none
+const waWeapon = o => !!o && !o.parts && (BYKEY[o.key] || {}).n === "Weapon User";
+function waOpts(o) {
+  if (!waWeapon(o)) return [["", "— choose a Weapon first —"]];
+  if (wpnRanged(o))
+    return [["reload", "Reload (the Limitations ticked)"]].concat(modOn(o, "Reload") ? [["-", "Remove Reload"]] : []);
+  const L = [];
+  Object.entries(DS_NEEDS).forEach(([s, N]) =>
+    N.filter(n => n !== "Knock Down" || wpnTwoHanded(o)).forEach(n =>
+      L.push([s + "|" + n, "Deadly Shape: " + s + " (" + n + ")"])
+    )
+  );
+  return L.concat(modOn(o, "Deadly Shape") ? [["-", "Remove Deadly Shape"]] : []);
+}
+const waPick = o => {
+  const L = waOpts(o).map(x => x[0]);
+  return L.includes(ST.roll.itemOpt) ? ST.roll.itemOpt : L[0];
+};
+REG("Weapon Alteration", {
+  order: 20,
+  spellOk: () => {
+    const { o } = pickItem();
+    if (!waWeapon(o)) return "choose a Weapon";
+    if (waPick(o) === "reload" && !Object.values(ST.roll.waLim || {}).some(Boolean))
+      return "tick at least one Limitation";
+    return "";
+  },
+  rollUI(st, o, rtype, ts) {
+    if (!ts || ts.name !== "Weapon Alteration") return "";
+    const w = pickItem().o;
+    if (!waWeapon(w) || waPick(w) !== "reload") return "";
+    const L = st.roll.waLim || {};
+    return `<div style="flex-basis:100%"><label>Limitations</label><div class="flex small" style="flex-wrap:wrap;gap:4px 10px">${RELOAD_LIM.map((n, k) => chk("roll.waLim." + k, !!L[k], n)).join("")}</div></div>`;
+  },
+  spell: () => {
+    const { o } = pickItem();
+    if (!waWeapon(o)) return "choose a Weapon";
+    const v = waPick(o),
+      mod = wpnRanged(o) ? "Reload" : "Deadly Shape";
+    if (v === "-") {
+      formChange(o, mod, null);
+      return itemName(o) + ": " + mod + " removed until the End of Battle";
+    }
+    if (v === "reload") {
+      const lim = {};
+      RELOAD_LIM.forEach((n, k) => {
+        if ((ST.roll.waLim || {})[k]) lim[k] = 1;
+      });
+      formChange(o, "Reload", { lim });
+      return itemName(o) + ": Reload (" + RELOAD_LIM.filter((n, k) => lim[k]).join(", ") + ") until the End of Battle";
+    }
+    const [shape, stat] = v.split("|");
+    formChange(o, "Deadly Shape", { shape });
+    if (o.pstatWas == null) o.pstatWas = o.pstat || "";
+    o.pstat = stat;
+    return itemName(o) + ": " + shape + ", capable of " + stat + ", until the End of Battle";
+  }
+});
+
 // ---- Size Matters, on a character it doesn't suit (Enlarged: not Super Giant or under a Monumental Embiggen; Shrunken: not Super
 // Mini or under a Monumental Miniaturize). Enlarged: can't be carried unequipped (it is dropped), held only with every limb free,
 // Weight ×5 while equipped, each use of a Consumable takes 5 of its uses (user ruling 2026-10-30), Pacification Equipment only on Super Giant

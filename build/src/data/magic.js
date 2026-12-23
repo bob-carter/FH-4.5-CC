@@ -54,7 +54,7 @@ N("Cleanse","Purify","Stillness","Purge","Exonerate","Contraceptive Magic","Inno
 G("Animakinesis","",0);
 N("Anima","Soul Rend","Intertwined Stars","Ego Swap","Locked Potential","Living Item","Animate Object","Ideal Self","Astral Projection","Possession","Meditation","Inner Flow","Shining Spirit","Soul Absorption","Heavenly Depths","Level Drain");
 G("Transmutation","",0);
-N("Fashionista","Item Shift","Material Alteration","Perfect Fit","Forge","Replicate","Enhancement","Disenchant","Gemstone Encrustment","Item Reconstruction","Emergency Fix","Cast By Material","Resize Convenience");
+N("Fashionista","Item Shift","Material Alteration","Weapon Alteration","Perfect Fit","Forge","Replicate","Enhancement","Disenchant","Gemstone Encrustment","Item Reconstruction","Emergency Fix","Cast By Material","Resize Convenience");
 G("Polymorphism","",0);
 N("Embiggen","Miniaturize");
 X("Invigorate",{},{gate:1,t:[["Minor (BPD ×1.5)",{"BPD*":1.5}],["Moderate (×2)",{"BPD*":2}],["Major (×2.5)",{"BPD*":2.5}],["Monumental (×3)",{"BPD*":3}],["Magnificent (×3.5)",{"BPD*":3.5}]],c:[["Sustained on self",{},0]],note:"Spell; the tier multiplier only applies while the toggle is on."});

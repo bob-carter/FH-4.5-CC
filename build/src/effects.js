@@ -781,7 +781,9 @@ function physStatusLand(p) {
   // Dedicated Warrior (~Brutality~): the attacker's Blue Blood / Confused / Cracked / Cleave / Bulldozed lands its Status in the Top 40%
   const A0 = tabOf(p.fromId),
     top40 = !!A0 && regRule(A0, "dwUpgrades") && regRule(A0, "brutal40:" + n) && (p.pct != null ? p.pct : 0) > 0.6;
-  if (!n || (!bn && !p.pstatG && !p.top && !top40 && !p.str50 && !p.statusSure)) return "";
+  // Deadly Shape (Edged): Bleed and Severed are guaranteed against a Target without Damage Negation (p._dsDN: this Attack met some)
+  const edged = p.ds === "Edged" && !p._dsDN && (n === "Bleed" || n === "Severed");
+  if (!n || (!bn && !p.pstatG && !edged && !p.top && !top40 && !p.str50 && !p.statusSure)) return "";
   {
     const ng = statusNeg(ST, p, "phys", n);
     if (ng) return " · " + n + ": " + ng;

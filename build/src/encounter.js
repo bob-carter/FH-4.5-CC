@@ -982,7 +982,7 @@ const mechComb = (st, cp) =>
   mechFull(st) &&
   (cp === undefined ? armorPieces(st).some(c => c.integ) : !!(armorAt(st, cp) || {}).integ);
 function armorDie(st, cp, p) {
-  if (!armorAt(st, cp)) return 0;
+  if (!armorAt(st, cp) || armorAt(st, cp).dnOff) return 0; // dnOff: Disabled by a Pointed Weapon (Deadly Shape)
   let d = fl(armorTotal(st) / 4);
   if (mechComb(st, cp)) d += computeFor(st).stats.DNEG | 0;
   if (REG_N) d = regReduce("armorDN", st, d, cp, p);
@@ -1064,6 +1064,7 @@ function dnPlan(p) {
     p.textSpell ||
     (p.apb && !mechComb(ST)) ||
     p.ignoreDN ||
+    dsNoDN(p) || // Deadly Shape (reg/mods-items.js)
     (p.imbue || []).some(n => /^Fulgur/.test(n)) ||
     !((p.dmg | 0) > 0)
   )
@@ -1083,7 +1084,7 @@ function dnPlan(p) {
     const n = bd(it, p),
       lap = shieldLimb(it).lap,
       ad = lap ? armorDie(ST, lap, p) : 0,
-      sd = C.stats.DNEG | 0;
+      sd = dsPartOff(ST, shieldLimb(it).limb) ? 0 : C.stats.DNEG | 0;
     if (n) L.push({ k: "shield", n, label: itemName(it) });
     if (ad) L.push({ k: "armor", n: ad, label: "armor" });
     if (sd) L.push({ k: "nat", n: sd, label: "Damage Negation stat" });
@@ -1107,7 +1108,7 @@ function dnPlan(p) {
       L.push({ k: "armor", n, label: comb ? "Integrated Armor + Reactive Armor Plating" : "armor" });
     }
   }
-  const sd = (C.stats.DNEG | 0) * mechNitroX(ST, p);
+  const sd = dsPartOff(ST, part) ? 0 : (C.stats.DNEG | 0) * mechNitroX(ST, p);
   if (sd && !comb && !p.apb) L.push({ k: "nat", n: sd, label: "Damage Negation stat" });
   return L;
 }
@@ -1128,10 +1129,14 @@ function armorHit(p, cp, d) {
     txt = "",
     comb = false;
   if (!p.ignoreDN && !(p.imbue || []).some(x => /^Fulgur/.test(x)) && auto("recvMods") && d > 0) {
-    const ad = armorDie(ST, cp, p),
+    const ad0 = armorDie(ST, cp, p),
+      ad = dsNoDN(p) ? 0 : ad0,
       fx = DN_MODE === "rolled" && !(DN_VALS && DN_VALS.armor != null) ? 0 : paDN(ST, c); // Power Armor: the battery's flat bonus
+    if (ad0) dsMeet(p, { o: c });
     if (ad && dnOn()) {
-      n = Math.min(d, dnRoll("armor", ad) + fx);
+      const r = dnRoll("armor", ad) + fx;
+      n = Math.min(d, r);
+      dsClash(p, r);
       dnNote("armor", n);
       comb = mechComb(ST, cp);
       txt =
@@ -1147,6 +1152,7 @@ function armorHit(p, cp, d) {
   }
   const a = d - n,
     was = effCd(c, cp);
+  delete ST.ui.spill;
   hitCloth(c, cp, a * guardX(p)); // Horny · Spiral, the Visor's X-Ray: Double Damage against Armor
   txt +=
     ST.ui.lastHit +
@@ -1161,7 +1167,7 @@ function armorHit(p, cp, d) {
         o.od = Math.max(0, od - a);
         txt += " · " + itemName(o) + " (integrated) OD " + od + "→" + o.od;
       });
-  return { txt, body: absorbed ? 0 : fl(a / 4), comb };
+  return { txt, body: absorbed ? 0 : fl(Math.min(a, ST.ui.spill ?? a) / 4), comb }; // spill: past the SP (Deadly Shape: Pointed)
 }
 // the Damage Negation stat (Natural Armor …): Attacks and Combat Spells
 function natDN(p, d) {
@@ -1172,15 +1178,18 @@ function natDN(p, d) {
     p.ignoreDN ||
     (p.imbue || []).some(n => /^Fulgur/.test(n)) ||
     !auto("recvMods") ||
-    d <= 0 ||
-    !dnOn()
+    d <= 0
   )
     return { d, txt: "" };
-  const sd = (C.stats.DNEG | 0) * mechNitroX(ST, p);
+  const pt = dsPartOf(p),
+    sd = dsPartOff(ST, pt) ? 0 : (C.stats.DNEG | 0) * mechNitroX(ST, p);
   if (!sd) return { d, txt: "" };
+  dsMeet(p, { part: pt });
+  if (dsNoDN(p) || !dnOn()) return { d, txt: "" };
   const n = dnRoll("nat", sd),
     used = Math.min(n, d);
   dnNote("Damage Negation stat", used);
+  dsClash(p, n);
   return { d: Math.max(0, d - n), txt: "Damage Negation (d" + sd + dnTag("nat") + "): " + used + " negated · " };
 }
 const recvFor = (p, d) =>
@@ -1189,7 +1198,7 @@ const recvFor = (p, d) =>
     : recvAdj(p.magDmg ? "SPELL" : p.type, d, p);
 // a limb's share of a won Shield Roll: the other dice and reductions, as on Accept
 function limbShare(p, part, d0) {
-  const e = Object.assign({}, p, { imbue: (p.imbue || []).slice(), dmg: d0 });
+  const e = Object.assign({}, p, { imbue: (p.imbue || []).slice(), dmg: d0, _dsPart: part });
   elemTakenApply(e, d0);
   const d = e.dmg | 0,
     a = natDN(p, d),
@@ -1209,7 +1218,13 @@ function recvAdj(type, d, p) {
   const s = C.stats,
     sp = type === "SPELL",
     r = (sp ? s.SDR : s.PDR) | 0,
-    n = p && p.apb ? 0 : Math.max(0, ((sp ? s.SDN : s.PDN) | 0) - (!sp && p && p.dnPierce | 0));
+    n0 =
+      (p && p.apb) || (p && p.ds && dsPartOff(ST, dsPartOf(p)))
+        ? 0
+        : Math.max(0, ((sp ? s.SDN : s.PDN) | 0) - (!sp && p && p.dnPierce | 0));
+  if (n0 && d > 0) dsMeet(p, { part: p ? dsPartOf(p) : "" });
+  const n = dsNoDN(p) ? 0 : n0;
+  if (n && d > 0) dsClash(p, n);
   if (!r && !n) return { d, txt: "" }; // p.apb: Armor Piercing Blow ignores Damage Negation; p.dnPierce: a Modern weapon ignores 5
   const out = Math.max(0, d + r - n);
   return {
@@ -2101,7 +2116,7 @@ const ENC_ACT = {
       return;
     }
     if (p.item) {
-      msg = itemAccept(p);
+      msg = itemAccept(p) + dsText(p);
       log("Accepted " + p.from + "'s " + p.label + " (" + p.total + ")", msg);
       tellAttacker(p, "Accepted: " + msg);
       commit();
@@ -2127,7 +2142,7 @@ const ENC_ACT = {
       }
     }
     if (p.cloth) {
-      msg = clothAccept(p);
+      msg = clothAccept(p) + dsText(p);
       if (p.ignoreDN && !p.cloth.dress && (p.dmg | 0) > 0) {
         const bp = C.parts.some(x => x.n === p.cloth.part) ? p.cloth.part : "Main Body";
         ST.hp[bp] = Math.max(0, C.hpOf(bp) - (p.dmg | 0));
@@ -2201,7 +2216,7 @@ const ENC_ACT = {
       if (bt) {
         msg += "Block: " + bt(bIt, Object.assign({}, p, { dmg: d }), shielded) + " · ";
         d = shielded.q;
-        if (shielded.limb) part = shielded.limb;
+        if (shielded.limb) part = p._dsPart = shielded.limb;
         const full = p.dmg | 0;
         p.dmg = d;
         const dx = elemTakenApply(p, d);
@@ -2579,6 +2594,7 @@ const ENC_ACT = {
       if (nu.length && A4 && A4 !== ST && REG_N) msg += regText(regFire("inflicted", A4, ST, nu, p));
     }
     delete ST.cur._apb;
+    msg += dsText(p);
     log("Accepted " + p.from + "'s " + p.label + " (" + p.total + ")", msg);
     tellAttacker(p, "Accepted: " + msg);
     commit();

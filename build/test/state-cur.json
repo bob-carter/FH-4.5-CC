@@ -1648,6 +1648,10 @@
    "lifetime": "saved",
    "note": "Seedbed: this tab is the twisted Copy born of a Seedbed; the tab it copies (reg/toolconv.js)",
    "cleared": []
+  },
+  "dnOffP": {
+   "lifetime": "saved",
+   "cleared": []
   }
  }
 }

@@ -8,6 +8,7 @@ const indelible = o => blessedHas(o, "Indelible"); // a Sanctified pick (reg/mod
 // why o can't be taken from st now ("" = it can)
 function takeBlock(st, o) {
   if (itemIs(o, "fixed")) return itemName(o) + " can't be Dropped, Taken or Given"; // item.fixed: Fake Nails
+  if (splLinked(st, o)) return itemName(o) + " is Connected to the Pressure Tank: it can't be taken"; // S.P.L.U.R.T
   if (o.eq && isBadge(o)) return "A Challenge Badge can't be interacted with once Equipped";
   if (o.pod) return "Piece of Divine is Impossible to Take";
   if (o.paIn) return itemName(o) + " is integrated into Power Armor: it can't be taken";
@@ -21,6 +22,7 @@ function takeBlock(st, o) {
 function takeItem(from, to, o, why) {
   const i = (from.items || []).indexOf(o);
   if (i < 0) return "";
+  const along = splWith(from, o); // S.P.L.U.R.T: the Tank takes the Suction Cups and the Milk Rifle along
   if (o.eq) {
     o.eq = false;
     itemEvent(from, o, "unequip");
@@ -32,6 +34,7 @@ function takeItem(from, to, o, why) {
   from.items.splice(i, 1);
   if (!o.owner) o.owner = TAB_ID(from);
   to.items.push(o);
+  along.forEach(x => takeItem(from, to, x, why));
   const n = itemName(o);
   from.log.unshift({
     title: "Taken: " + n,

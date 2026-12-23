@@ -399,6 +399,7 @@ function rollBreakdown(list) {
 
 // Charge (Polemokinesis, Energy Blast): damage held for the holder's next Attack, up to 3, lost when an Offensive Roll lands on them
 let LAST_BAR_COST = 0; // the Mana the last Barrier Roll cost (Barrier Refund)
+let ATK_PD = 0; // the Physical Damage (BPD + EPD) of the Attack being rolled (Deadly Shape: Flat)
 function chargeAdd(t, v, src) {
   const L = (t.cur.charged = t.cur.charged || []);
   if (L.length >= 3) {
@@ -1348,6 +1349,7 @@ function doCombatRoll() {
     }
     const uhd = type === "ATT" && !spell ? uhWeaponDmg(ST, C) : null; // a Weapon wielded with Unseen Hand (reg/magic-r-y.js)
     let dmg = spell ? spell.dmg : uhd !== null ? uhd : fl((s.BPD + epd) * C.pdFactor);
+    ATK_PD = spell ? 0 : dmg;
     if (uhd !== null) lines.push("Unseen Hand: the Weapon's own damage (no BPD)");
     const md = R.spMode || "Normal";
     if (spell && /Rapid/.test(md)) dmg = fl(dmg / 4);

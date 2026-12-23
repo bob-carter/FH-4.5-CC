@@ -567,6 +567,11 @@ function persist() {
   saveAll(all);
 }
 function migrate(s) {
+  // an entry renamed in the Doc of 2026-12-07
+  (s.items || []).forEach(o => {
+    if (o.key === "Item|S.P.L.U.R (Super Pressurized Lactation Udder Rifle)")
+      o.key = "Item|S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)";
+  });
   (s.items || []).forEach(o => normMods(o));
   ["chars", "traits"].forEach(k =>
     (s[k] || []).forEach(o => {

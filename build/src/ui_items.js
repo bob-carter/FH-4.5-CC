@@ -455,7 +455,7 @@ function itemUseBtn(o, i) {
   const c = Object.entries(itemUseCost(R.use, o))
     .map(([k, v]) => v + " " + k)
     .join(" + ");
-  return `<button class="sm alt" data-a="useItem" data-i="${i}" ${o.eq && !o.stored ? "" : "disabled"} title="${esc(o.stored ? "Take it out first" : o.eq ? (c ? "Costs " + c : "") : "Equip it first")}">Use${c ? " (" + esc(c) + ")" : ""}</button>`;
+  return `<button class="sm alt" data-a="useItem" data-i="${i}" ${(o.eq || R.use.carried) && !o.stored ? "" : "disabled"} title="${esc(o.stored ? "Take it out first" : o.eq || R.use.carried ? (c ? "Costs " + c : "") : "Equip it first")}">Use${c ? " (" + esc(c) + ")" : ""}</button>`;
 }
 function itemUIHTML(o, i) {
   const R = REGS[(BYKEY[o.key] || {}).n];
@@ -506,7 +506,15 @@ function useItem(i) {
   const o = ST.items[i],
     e = o && BYKEY[o.key],
     R = e && itemUseRec(o);
-  if (!R || !R.use || (!R._craft && R.use.avail && !R.use.avail(o)) || !o.eq || o.dropped || o.stored) return;
+  if (
+    !R ||
+    !R.use ||
+    (!R._craft && R.use.avail && !R.use.avail(o)) ||
+    !(o.eq || R.use.carried) ||
+    o.dropped ||
+    o.stored
+  )
+    return; // use.carried: works from the Inventory (S.P.L.U.R.T)
   if (defeatGate(ST)) {
     note(defeatGate(ST) + ".");
     return;

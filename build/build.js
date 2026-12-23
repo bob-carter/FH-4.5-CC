@@ -239,7 +239,7 @@ function clothRulesPass(L,A,clothing,groupText){
   if(missed.length) warn.push("clothing presets not read: "+missed.join(", "));
 }
 // ---------- Item modifications (text only) ----------
-const MODCOST={"Material Means":10,"Stunning Style":2,"Size Matters":2,"Gemstone Accessory":20,"Enhanced Armory":40,"Malice Infused":2,"Profane":2,"Miracle Infused":40,"Sanctified":40,"Tsukumogami":10,"Reload":10,"Sentimental Memento":2,"Magick Foci":20,"Power Armor Upgrade":2,"Artifact of Power":20};
+const MODCOST={"Material Means":10,"Stunning Style":2,"Size Matters":2,"Gemstone Accessory":20,"Enhanced Armory":40,"Malice Infused":2,"Profane":2,"Miracle Infused":40,"Sanctified":40,"Tsukumogami":10,"Deadly Shape":10,"Reload":10,"Sentimental Memento":2,"Magick Foci":20,"Power Armor Upgrade":2,"Artifact of Power":20};
 const itemMods=[];
 {
   const L=raw("Items"); const names=Object.keys(MODCOST); const starts=[];

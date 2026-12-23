@@ -1182,7 +1182,7 @@ REG("Dribble", {
       if (s && (s.causes || []).length === 1 && s.causes[0] === "Dribble") st.status = st.status.filter(x => x !== s);
     }
   },
-  // gathers Milk (Base Mechanics: Thermos, S.P.L.U.R and Dribble gather it)
+  // gathers Milk (Base Mechanics: Thermos, S.P.L.U.R.T and Dribble gather it)
   rules: { milkGather: 1 },
   // taken again (a chosen Trait as well as the Maternal Symbol grant): self-cast for 0 AP
   apCost(st, o, w, spell, ts) {

@@ -214,7 +214,8 @@ Some records sit outside their letter range on purpose, because their order matt
 ## Checks (`build/test/`)
 
 **The full check.** `npm run check` (`test/tools/check-all.js`) builds the last commit in a temporary worktree as the
-baseline, then compares it with the current build in headless Playwright:
+baseline, then compares it with the current build in headless Playwright. The parts run side by side, each on its own page (the
+goldens split over four), in about 90 s:
 
 - **Goldens** (`golden.json`, `harness.js`): recorded scenarios replayed step by step. Any change in state is a difference.
 - **Interactions** (`interactions.js`): UI scripts.

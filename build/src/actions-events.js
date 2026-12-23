@@ -895,7 +895,9 @@ const ACT = {
     }
     const n = itemName(o),
       where = itemDrop(ST, o, "dropped by " + tabName(ST));
-    log("Dropped " + n, "0 AP" + (where ? " · on the ground" + where : " · marked dropped (no Position)"));
+    if (splLinked(ST, o))
+      log("Unequipped " + n, "Connected to the Pressure Tank: it can't be Dropped by itself"); // S.P.L.U.R.T
+    else log("Dropped " + n, "0 AP" + (where ? " · on the ground" + where : " · marked dropped (no Position)"));
     commit();
   },
   pickUp(el) {
@@ -1640,17 +1642,27 @@ ACT.endRound = () => endRound();
 
 // Base Mechanics: damage to worn clothing first depletes SP, and damage beyond SP is still fully blocked.
 // Styles with noSP ignore SP; spX multiplies damage to SP (reg/styles.js). "Bypass SP" (ST.ui.hitDirect) sends the hit straight to CD.
-function hitCloth(c, part, amt) {
+// more: what a Pointed Weapon has left past the SP (the multipliers are already in it)
+function hitCloth(c, part, amt, more) {
   const sty = styleOf(c);
   let msg;
   const ip = ipState(ST);
-  if (ip.pro.has("Clothing")) amt = fl(amt / 2);
-  if (ip.bad.has("Clothing")) amt *= 2;
-  amt = fl(amt * blessedF(ST, "To Shreds", "Protected Dignity")); // Profane ×2 / Sanctified ÷2 (rounded down)
+  if (!more) {
+    if (ip.pro.has("Clothing")) amt = fl(amt / 2);
+    if (ip.bad.has("Clothing")) amt *= 2;
+    amt = fl(amt * blessedF(ST, "To Shreds", "Protected Dignity")); // Profane ×2 / Sanctified ÷2 (rounded down)
+  }
+  const ds = (HIT_FROM && HIT_FROM.ds) || ""; // Deadly Shape (reg/mods-items.js)
+  if (ds === "Flat" && !dsFlatHits(c)) {
+    ST.ui.lastHit = c.name + " (" + part + "): a Flat Weapon can't Damage it";
+    log("Clothing hit", ST.ui.lastHit);
+    return;
+  }
   const SR_ = styleRec(sty);
-  if (ST.cur.sp > 0 && !SR_.noSP && !ST.ui.hitDirect) {
+  if (ST.cur.sp > 0 && !SR_.noSP && !ST.ui.hitDirect && ds !== "Edged") {
     const d = SR_.spX ? amt * SR_.spX : amt,
-      b = ST.cur.sp;
+      b = ST.cur.sp,
+      over = ds === "Pointed" ? fl(Math.max(0, d - b) / (SR_.spX || 1)) : 0; // Pointed: the Damage past the SP goes on
     ST.cur.sp = Math.max(0, ST.cur.sp - d);
     msg =
       c.name +
@@ -1662,9 +1674,15 @@ function hitCloth(c, part, amt) {
       ST.cur.sp +
       " absorbed the hit" +
       (SR_.spX ? " (" + sty + ": ×" + SR_.spX + ")" : "") +
-      ", CD unchanged" +
+      (over ? ", " + over + " goes through (Pointed)" : ", CD unchanged") +
       fauxPas(b - ST.cur.sp);
     log("Clothing hit", msg);
+    if (over) {
+      hitCloth(c, part, over, 1);
+      ST.ui.lastHit = msg + " · " + ST.ui.lastHit;
+      ST.ui.spill = over;
+      return;
+    }
   } else if (SR_.hit && amt > 0) {
     // a style that handles the hit at 0 SP itself (reg/styles.js: Cute)
     msg = SR_.hit(c, part, amt);

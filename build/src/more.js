@@ -546,9 +546,19 @@ function heldSwap(st, o) {
 // a dropped item lies on the ground at its holder's Position (pileDrop; a materialized one vanishes instead)
 function itemDrop(st, o, why) {
   if (isInteg(o)) return " (Integrated: never Dropped)";
+  // S.P.L.U.R.T: Connected to the Tank, only Unequipped; the Tank takes the other Two along
+  if (splLinked(st, o)) {
+    if (o.eq) {
+      o.eq = false;
+      itemEvent(st, o, "unequip");
+    }
+    return " (Connected to the Pressure Tank: only Unequipped)";
+  }
+  const along = splWith(st, o);
   o.eq = false;
   o.dropped = true;
   itemEvent(st, o, "dropped");
+  along.forEach(x => itemDrop(st, x, why));
   const g = st.items.includes(o) && pileDrop(st, o, why);
   return g ? " in " + groupLabel(g) : "";
 }
@@ -557,6 +567,7 @@ function heldDropOne(st, o, why) {
   if (isInteg(o)) return itemName(o) + " is Integrated: it can't be Dropped";
   if (st.id.type === "Enemy" && st.enemy && st.enemy.horde)
     return itemName(o) + " stays Equipped (an Enemy Horde only unequips its own items)";
+  if (splLinked(st, o)) return itemName(o) + " (" + why + ")" + itemDrop(st, o, why); // S.P.L.U.R.T: only Unequipped
   return itemName(o) + " dropped (" + why + ")" + itemDrop(st, o, why);
 }
 // the limb took damage: what it holds is dropped (a Shield, or any item when the hit came through armor, only at 0 HP; Block keeps its item)
@@ -653,6 +664,7 @@ const ITEM_SPELLS = [
   "Item Flux",
   "Material Alteration",
   "Perfect Fit",
+  "Weapon Alteration",
   "Item Shift",
   "Replicate",
   "Enhancement",
@@ -731,6 +743,11 @@ function formEnd(o) {
     });
   } else {
     o.mods = (o.mods || []).filter(m => !(m && m.form)).concat(o.formWas || []);
+  }
+  // Weapon Alteration: the Weapon's own Status Effect comes back with its shape
+  if (o.pstatWas != null) {
+    if (!o.keepForm) o.pstat = o.pstatWas;
+    delete o.pstatWas;
   }
   delete o.formWas;
   delete o.keepForm;
@@ -1471,6 +1488,7 @@ function moreRollUI(rtype, ts, R) {
           ["-", "Lighter"]
         ],
         "Material Alteration": Object.keys(MATERIALS).map(k => [k, k]),
+        "Weapon Alteration": waOpts(pickItem().o),
         "Perfect Fit": [
           ["Enlarged", "Enlarged"],
           ["Shrunken", "Shrunken"],

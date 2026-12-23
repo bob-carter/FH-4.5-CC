@@ -14143,18 +14143,6 @@
    "s": "text",
    "why": "S.U.C.C (Supernatural Unit Concavity Creator): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
-  "Items|Cybernetic & Power Armor Integration|Requires Character to be Lactating.": {
-   "s": "gap",
-   "why": "S.P.L.U.R (Super Pressurized Lactation Udder Rifle): no behaviour (Not automated after Item plan phase 5: The three parts acting as one (dropping, taking); the Tank and Rifle work on their own.)"
-  },
-  "Items|Cybernetic & Power Armor Integration|An unorthodox device that utilizes the excessive Milk produced by the User as a means of Attack. S.P": {
-   "s": "gap",
-   "why": "S.P.L.U.R (Super Pressurized Lactation Udder Rifle): no behaviour (Not automated after Item plan phase 5: The three parts acting as one (dropping, taking); the Tank and Rifle work on their own.)"
-  },
-  "Items|Cybernetic & Power Armor Integration|If a Tank is Dropped or Taken, however, All Three Items are Affected.": {
-   "s": "gap",
-   "why": "S.P.L.U.R (Super Pressurized Lactation Udder Rifle): no behaviour (Not automated after Item plan phase 5: The three parts acting as one (dropping, taking); the Tank and Rifle work on their own.)"
-  },
   "Items|Suction Cups|Passive | Weight: Feathery | Wearable: Body Adornment | OD: 1/1": {
    "s": "built",
    "where": "Suction Cups: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -45426,57 +45414,17 @@
    "s": "text",
    "why": "recording items on the sheet"
   },
-  "Base|Offensive Roll Limit|The Max Number of Offensive Rolls that can be performed per Turn is Six. This is not a limit on AP U": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
   "Base|Offensive Roll Limit|Ex:": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Base|Offensive Roll Limit|Character A has 10 AP. They Condense 4 AP for Two AOE Attacks into One Attack Roll and the reminding": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Base|Offensive Roll Limit|Any Characteristics or Traits that give Additional Offensive Rolls or allow them to be used in place": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Base|AP Condensing Effects|Condensing has Different Effects depending on the Roll.": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Base|AP Condensing Effects|Attack Damage from Each Action is Added Together. Grapple +4 to Grapple Roll per Additional Action. ": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+   "s": "text",
+   "why": "a heading line of the Offensive Roll Limit rules (their lines are built)"
   },
   "Base|AP Condensing Effects|Fragment Actions Through Multiple Offensive Rolls": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Base|AP Condensing Effects|Characters can, inversely, Fragment a Single Action across Multiple Offensive Rolls. Every Additiona": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+   "s": "text",
+   "why": "a heading line of the Offensive Roll Limit rules (their lines are built)"
   },
   "Base|AP Condensing Effects|Ex:": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Base|AP Condensing Effects|Character A has 2 AP. They Roll for an AOE Attack and get a 10. Wishing for a better Roll, they Frag": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Base|AP Condensing Effects|Keep in mind each Additional Roll will count towards the Offensive Roll Limit.": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Base|Lactation|- S.P.L.U.R.T": {
-   "s": "gap",
-   "why": "Lactation: S.P.L.U.R.T has no record: no Milk applications or gathering (claim check v45)"
-  },
-  "Base|Lactation|- S.P.L.U.R.T #2": {
-   "s": "gap",
-   "why": "Lactation: S.P.L.U.R.T has no record: no Milk applications or gathering (claim check v45)"
+   "s": "text",
+   "why": "a heading line of the Offensive Roll Limit rules (their lines are built)"
   },
   "Base|Environmental Circumstances|Below are Two Examples for each Elevation Level.": {
    "s": "flavour",
@@ -45522,113 +45470,13 @@
    "s": "gap",
    "why": "Universal Screwdriver: doubling / dismantling a Devious Trap's OD (traps have no OD on the sheet)"
   },
-  "Items|Authority: Truth Seeker|- Shinobi No Jutsu: Traps": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Authority: Truth Seeker|- PRISON": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
   "Items|High Tech|- S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)": {
    "s": "skip",
    "why": "contents list"
   },
-  "Items|Cybernetic & Power Armor Integration|S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)": {
-   "s": "gap",
-   "why": "Lactation: S.P.L.U.R.T has no record: no Milk applications or gathering (claim check v45)"
-  },
-  "Items|Deadly Shape|Requires Melee Weapon.": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
   "Items|Deadly Shape|Melee Weapons can be crafted to specialize in a Physical Force depending on its Shape. Each Shape ha": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Flat|Requires Weapon to be capable of Broken, Concussed, or Knock Down.": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Excels|Can Bludgeon those who rely on their High Defenses. DN is ignored. Additionally, Any Attack against ": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Falters|Most Clothing cannot be Damaged. Only the following Clothing can be Damaged:": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Falters|- All Protective Gear Helmets": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Falters|- Gas Mask": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Falters|- Atmospheric Diver Suit": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Falters|- Armor Pieces": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Edged|Requires Weapon to be capable of Bleed or Sever.": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Excels|Can easily Slice apart Clothing and Characters with Low Defenses. SP is ignored. Additionally, Bleed": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Falters|Clashing against anyone or anything with DN will Damage the Weapon. The Amount of Damage is Equivale": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Pointed|Requires Weapon to be capable of Bleed.": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Excels|Can Pierce through All Defenses. SP upon depletion will not prevent the Remaining Damage from being ": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Falters|Rolling within the Bottom Twenty Percent of their Dice and hitting Any Target with DN will instead R": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Magic|Exotic|Items revert back to their Original Form at the End of Battle, but can retain their Changed Form if ": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Magic|Weapon Alteration|Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Magic|Weapon Alteration|Change the Shape of One Melee Weapon to adapt to the Defenses of your Opponents or the Limitations o": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Magic|Weapon Alteration|This can Grant, Alter, or Remove either Deadly Shape or Reload. Altering a Melee Weapon with Deadly ": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Magic|Weapon Alteration|Weapons will revert back to their Original Form at the End of Battle, but can retain their Changed F": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Physical|Passive|- PRISON": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Item Modification|Deadly Shape | 10": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
-  },
-  "Items|Modification|- Deadly Shape": {
-   "s": "gap",
-   "why": "new in the Google Doc of 2026-12-07: not read in yet; due with the non-Elevation edits version (after v0.7.170.0)"
+   "s": "text",
+   "why": "what Deadly Shape is; each Shape's Excels and Falters are built (v0.7.265.0)"
   },
   "Magic|Vertical Distance|Items can also be Teleported into the sky. They will receive 20 Physical Direct Damage upon plummeti": {
    "s": "gap",

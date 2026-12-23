@@ -371,6 +371,27 @@ function tsukuIdealUI(x, n, b, I) {
   return "";
 }
 MODS.Sanctified.knowledge = 1; // its "Divine Knowledge" effect lets Resonate / Mastery work without the Soul
+MOD("Deadly Shape", {
+  eligible: it => it.weapon && !it.ranged,
+  ui: x =>
+    sel(
+      x.b + ".shape",
+      [["", "— shape —"]].concat(Object.keys(DS_NEEDS).map(s => [s, s + " (needs " + DS_NEEDS[s].join(", ") + ")"])),
+      x.m.shape || ""
+    ) +
+    (x.m.shape && !dsShape(ST, x.o)
+      ? `<div class="warnline small">⚠ ${x.m.shape} requires a Melee Weapon capable of ${DS_NEEDS[x.m.shape].join(", ").replace(/, ([^,]*)$/, " or $1")}: pick that Status Effect on the Weapon</div>`
+      : "") +
+    x.desc(
+      {
+        Flat: "Ignores Damage Negation; a Mana Barrier against it costs your PD more. Most Clothing can't be Damaged (only Protective Gear Helmets, the Gas Mask, the Atmospheric Diver Suit and Armor).",
+        Edged:
+          "Ignores SP; Bleed and Severed are guaranteed against a Target without Damage Negation. Damage Negation results wear the Weapon's OD down.",
+        Pointed:
+          "Damage past the SP goes on. Top 20%: the Damage Negation of what it hits is Disabled until fully Healed or Repaired. Bottom 20% against Damage Negation: the Weapon's OD goes to Zero."
+      }[x.m.shape] || "Pick what the Weapon specializes in."
+    )
+});
 MOD("Reload", {
   eligible: it => it.ranged,
   ui: x =>
