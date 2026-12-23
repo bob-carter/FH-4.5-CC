@@ -214,7 +214,12 @@ REG("Sharp Fangs", {
   },
   boostRules: { fangHold: 1 },
   rules: { fangs: 1 },
-  apOnly: { label: "Mouth", re: /^Head$/, lost: (st, P, h) => (P.length && h("Head") <= 0 ? "Head at 0 HP" : "") }
+  apOnly: {
+    label: "Mouth",
+    re: /^Head$/,
+    extra: (o, st, h) => mhMore(st, "Sharp Fangs", h),
+    lost: (st, P, h) => (P.length && h("Head") <= 0 ? "Head at 0 HP" : "")
+  }
 });
 REG("Slick Walls", {
   order: 30,
@@ -1357,21 +1362,212 @@ REG("Twitchy Antennae", {
     run: () => ({ negate: 1, txt: "sensed and evaded (" + spendDTF() + ")" })
   }
 });
+const DEVOUR_BY = { "Vore-ior": "Vore", "Unbirth Reincarnation": "Unbirth" };
+// ---- after Stage 6: "they are Defeated and are transformed into her 'Child'. She will behave as if Pregnant and go through the Stages as
+// normal. At the end of her Pregnancy, the Opponent will be reborn as her Child" (preg.child: who; actions-sens.js birth calls unbirthBorn)
+function unbirthFull(A, V) {
+  if (!A) return "";
+  statPreg(A);
+  delete A.preg.due;
+  Object.assign(A.preg, { stage: 1, turn: 0, child: TAB_ID(V) });
+  if (!A.status.some(s => s.name === "Pregnant")) A.status.push({ name: "Pregnant", turns: null });
+  return " · " + tabName(V) + " becomes " + tabName(A) + "'s Child: the pregnancy begins (stage 1)";
+}
+const unbirthMods = [
+  "Material Means",
+  "Size Matters",
+  "Gemstone Accessory",
+  "Enhanced Armory",
+  "Malice Infused",
+  "Sentimental Memento",
+  "Magick Foci",
+  "Artifact of Power"
+];
+// the Birth: they "retain All Stats, Traits, Body Characteristics, and Idios Kosmos Characteristics"; with Item Factory she can make them
+// a Living Doll instead. Returns the log text, or "" when the Child isn't one of these
+function unbirthBorn(A) {
+  const V = A.preg.child && tabOf(A.preg.child);
+  delete A.preg.child;
+  if (!V) return "";
+  const e = fxNamed(V, "Devoured (Unbirth)");
+  if (e) removeEffect(V, e.id);
+  const c = computeFor(V);
+  c.parts.forEach(p => (V.hp[p.n] = c.maxOf(p.n)));
+  V.cur.pp = 0;
+  V.side = sideOf(A);
+  V.cur.child = TAB_ID(A);
+  const g = groupOf(A);
+  if (g) placeIn(V, g.id);
+  addEffect(V, {
+    name: "Reborn Child",
+    src: tabName(A),
+    unique: 1,
+    note: hasName(A, "Unconditional Love")
+      ? "Recognizes " +
+        tabName(A) +
+        " as their Mother and follows her commands without question; played by the Player or the GM"
+      : "Reborn as the Child of " + tabName(A)
+  });
+  if (cyMod(A, "Womb", "Item Factory"))
+    (A.prompts = A.prompts || []).push({
+      id: uid(),
+      title: "Item Factory",
+      text: tabName(V) + " is born. Transform them into a Living Doll?",
+      btns: [
+        { label: "Living Doll", fn: "unbirthDoll", arg: TAB_ID(V), cls: "primary" },
+        { label: "No", fn: "none" }
+      ]
+    });
+  return tabName(V) + " is reborn as " + tabName(A) + "'s Child";
+}
+// General / Upper / Lower: every Body Characteristic but the Form, Non-Human and Tentacle ones
+const dollOff = e => !!e && e.b === "Body" && !["Form", "Non-Human", "Tentacle"].includes(e.g);
+const dollItem = V =>
+  TABS.reduce(
+    (r, t) =>
+      r ||
+      ((t.items || []).some(o => o.dollTab === TAB_ID(V)) ? [t, t.items.find(o => o.dollTab === TAB_ID(V))] : null),
+    null
+  );
+// the Living Doll each Item someone has Equipped is
+const dollsOn = st =>
+  (st.items || []).filter(o => o.dollTab && o.eq && !o.dropped && tabOf(o.dollTab)).map(o => tabOf(o.dollTab));
 REG("Unbirth Reincarnation", {
+  order: 30,
   special: {
     roll: "VIO",
     ok: () => {
       const t = ST.roll.vs && tabOf(ST.roll.vs);
+      if (!hasName(ST, "Super Giant")) return "Requires Super Giant";
+      if (ST.preg && (ST.preg.stage || ST.preg.due)) return "She is already Pregnant";
+      if (t && voreGiant(t)) return "Can't be used on a Super Giant or under a Monumental / Magnificent Embiggen";
       return t && !computeFor(t).dice.disabled.has("EVA") ? "Their Evasion must be Disabled" : "";
     },
     label: "Unbirth (Pussy)",
     replace: 1,
     land: p => devour(p, "Unbirth")
+  },
+  prompts: {
+    unbirthDoll(id) {
+      const V = tabOf(id);
+      if (!V) return;
+      V.chars.forEach(o => {
+        if (dollOff(BYKEY[o.key]) && o.on !== false) {
+          o.on = false;
+          o.dollOff = 1;
+        }
+      });
+      V.cur.livingDoll = TAB_ID(ST);
+      giveItem(ST, "Something of Note", "Living Doll (" + tabName(V) + ")", {
+        eq: false,
+        dollTab: id,
+        dollW: fl(computeFor(V).stats.WC / 2)
+      });
+      log(
+        "Living Doll",
+        tabName(V) +
+          " is a Unique Held Item now (Weight " +
+          fl(computeFor(V).stats.WC / 2) +
+          "); its General, Upper and Lower Characteristics are Disabled"
+      );
+      unbirthAsk(ST, id, 2);
+    },
+    unbirthMod(a) {
+      const o = ST.items.find(x => x.dollTab === a.id);
+      if (!o) return;
+      o.mods.push({ n: a.n });
+      log("Living Doll", a.n + " given (set it up on the Item's row)");
+      if (a.left > 1) unbirthAsk(ST, a.id, a.left - 1);
+    }
+  },
+  always: {
+    // Equipping one: 2 AP in Battle; "The Living Doll will have its Evasion Disabled While Equipped"
+    sync(st) {
+      (st.items || []).forEach(o => {
+        if (!o.dollTab) return;
+        const V = tabOf(o.dollTab);
+        if (!V) return;
+        const on = !!(o.eq && !o.dropped),
+          e = fxNamed(V, "Equipped (Living Doll)");
+        if (on && !e) {
+          addEffect(V, {
+            name: "Equipped (Living Doll)",
+            src: tabName(st),
+            unique: 1,
+            dis: ["EVA"],
+            note: "Evasion Disabled while Equipped"
+          });
+          const g = groupOf(st);
+          if (g && groupOf(V) !== g) placeIn(V, g.id);
+        }
+        if (!on && e) removeEffect(V, e.id);
+      });
+    },
+    equipDeny(st, o) {
+      if (o && o.dollTab && !o.eq && st.cur.inBattle && auto("equipAP") && (st.cur.ap | 0) < 2)
+        return "Equipping a Living Doll costs 2 AP";
+    }
   }
 });
 // Undead: immunities (Malignus only without Holy, which instead makes them immune to the healing Spells); the defeat rule
 // and the Trait interactions live in holds.js / more.js and those Traits' records
 const UNDEAD_HOLY = ["Heal", "Slow Heal", "Revive", "Harm", "Soothing Aura", "Cleanse", "Purify", "Exonerate"];
+function unbirthAsk(st, id, left) {
+  const o = st.items.find(x => x.dollTab === id);
+  (st.prompts = st.prompts || []).push({
+    id: uid(),
+    title: "Living Doll",
+    text: "Give it an Item Modification (" + left + " left of Any Two).",
+    btns: unbirthMods
+      .filter(n => o && !o.mods.some(m => m.n === n))
+      .map(n => ({ label: n, fn: "unbirthMod", arg: { id, n, left } }))
+      .concat([{ label: "No more", fn: "none" }])
+  });
+}
+// ---- Unconditional Love: "she can give them any Traits, Body Characteristics, and Idios Kosmos Characteristics that match hers"
+const loveKids = A => TABS.filter(t => t.cur && t.cur.child === TAB_ID(A));
+const loveOf = (A, V) =>
+  A.traits
+    .concat(A.chars)
+    .filter(o => o.on !== false && !o.head && BYKEY[o.key] && BYKEY[o.key].b !== "Item")
+    .filter(o => BYKEY[o.key].b !== "Soul" || !/Koinos/.test((BYKEY[o.key].g || "") + (BYKEY[o.key].s || "")))
+    .filter(o => !V.traits.concat(V.chars).some(x => x.key === o.key));
+REG("Unconditional Love", {
+  order: 30,
+  ability: {
+    name: "Unconditional Love",
+    cost: {},
+    ok: () => (loveKids(ST).length ? "" : "She has no Child"),
+    ui: () => {
+      const V = loveKids(ST)[0];
+      return V
+        ? sel(
+            "",
+            loveKids(ST).map(t => [TAB_ID(t), tabName(t)]),
+            "",
+            'class="abil-in" data-in="t" style="width:auto"'
+          ) +
+            sel(
+              "",
+              loveOf(ST, V).map(o => [o.key, BYKEY[o.key].b + ": " + BYKEY[o.key].n]),
+              "",
+              'class="abil-in" data-in="k" style="width:auto"'
+            )
+        : "";
+    },
+    use: i => {
+      const V = tabOf(i.t) || loveKids(ST)[0],
+        o = V && loveOf(ST, V).find(x => x.key === i.k);
+      if (!o) return false;
+      const e = BYKEY[o.key];
+      (["Body", "Soul"].includes(e.b) ? V.chars : V.traits).push(
+        Object.assign(JSON.parse(JSON.stringify(o)), { id: uid() })
+      );
+      return e.n + " given to " + tabName(V);
+    }
+  }
+});
+
 REG("Undead", {
   order: 30,
   // Defeated only when every body part but the Main Body is at 0 HP; the Main Body at 0 HP only disables their Traits
@@ -1541,13 +1737,15 @@ REG("Vore-ior", {
   always: {
     // "it is impossible for the Opponent to Challenge them with their own Violate Roll. Instead, they can Challenge with Escape Rolls"
     chain(st, L, p) {
-      if (p.sr !== "Vore-ior" || !((fxNamed(st, "Devoured (Vore)") || {}).by === p.fromId)) return;
+      const kind = DEVOUR_BY[p.sr];
+      if (!kind || !((fxNamed(st, "Devoured (" + kind + ")") || {}).by === p.fromId)) return;
       const d = computeFor(st).dice;
       return (p.done || []).includes("ESC") || d.disabled.has("ESC") || !((d.ESC | 0) > 0) ? [] : [["ESC"]];
     },
     // "A Successful Escape Roll will put them down One Stage"
     defended(st, p, k, A) {
-      const e = k === "ESC" && p.sr === "Vore-ior" && fxNamed(st, "Devoured (Vore)");
+      const kind = DEVOUR_BY[p.sr],
+        e = k === "ESC" && kind && fxNamed(st, "Devoured (" + kind + ")");
       if (!e) return;
       const s = (e.stage | 0) - 1;
       removeEffect(st, e.id);
@@ -1560,6 +1758,12 @@ REG("Vore-ior", {
             dis: s >= 3 ? ["ATT"] : [],
             note: "Stage " + s + ": " + DEVOUR[s]
           })
+        );
+      if (kind === "Unbirth")
+        return (
+          " · " +
+          (s > 0 ? "down to Unbirth Stage " + s : "out of her Pussy") +
+          (A ? " · " + sensAs(A, "P", 0, "Unbirth (Pussy)") : "")
         );
       return " · " + (s > 0 ? "down to Vore Stage " + s : "out of their mouth") + voreSens(A);
     },

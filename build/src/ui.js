@@ -807,7 +807,11 @@ function holeFor(z) {
           ? "Cock"
           : z === "N" && regRule(ST, "nipplePen")
             ? "Nipples"
-            : null;
+            : ST.pen && ST.pen.Body != null && z === "NE" // Amorphous Blob, Semi-Solid: Unusual Penetration
+              ? "Body"
+              : ST.pen && ST.pen.Breasts != null && (z === "B" || z === "N")
+                ? "Breasts"
+                : null;
 }
 function chaDice() {
   const o = ST.chars.find(o => BYKEY[o.key] && BYKEY[o.key].n === "Chastity Barrier");

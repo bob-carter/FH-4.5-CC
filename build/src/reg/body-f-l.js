@@ -799,11 +799,17 @@ REG("High-Pitched Shriek", {
 REG("Hold It In", {
   rules: { longEjacDelay: 1 }
 });
+// Multi-Headed: "Each Head can be given a Different Horn" (its row's horns {head: type})
+const hornTier = (st, o, part) => {
+  const m = /Extra Horns (\d+)/.exec(part || ""),
+    h = m && (recOf(st, "Multi-Headed") || {}).horns;
+  return h && h[m[1]] !== "" && h[m[1]] != null ? +h[m[1]] : o.tier | 0;
+};
 REG("Horny", {
   order: 30,
   physStatus(st, o, L, key) {
     if (key !== "ATT" || !/Horn/.test(usingPart(st))) return;
-    const t = o.tier | 0;
+    const t = hornTier(st, o, usingPart(st));
     if (t === 0) return L.concat([{ n: "Bleed", src: "Horny: Straight" }]);
     if (t === 1)
       return L.concat([
@@ -816,7 +822,7 @@ REG("Horny", {
   // Armor / Shield share: spiralX, read where they take the hit); Soft quarters it (Rounded Down)
   send(st, o, P, t) {
     if (P.type !== "ATT" || !/Horn/.test(P.using || "")) return;
-    const k = o.tier | 0;
+    const k = hornTier(st, o, P.using);
     if (k === 2) {
       P.spiralX = 2;
       if (t && (hasName(t, "Metallic Frame") || hasName(t, "Hardened Body") || cyPart(t, P.part || "Main Body"))) {
@@ -838,7 +844,13 @@ REG("Horny", {
       P.label += " (Horns Bound: Violate against Oral ×2)";
     }
   },
-  apOnly: { label: "Horns", re: /^Horns$/, lost: (st, P, h) => (headBound(st) ? "Head Bound" : apPartLost(st, P, h)) } // Bound table: Head Bound disables Horny
+  apOnly: {
+    label: "Horns",
+    re: /^Horns$/,
+    extra: (o, st, h) =>
+      mhBonusOn(st, "Horny") ? mhHeads(st, h).filter(n => h(n.replace("Head", "Horns")) > 0).length : 0,
+    lost: (st, P, h) => (headBound(st) ? "Head Bound" : apPartLost(st, P, h))
+  } // Bound table: Head Bound disables Horny
 });
 // Incantation: the Spell spoken this Turn (cur.incantCast) takes effect on their Next Turn (singQ / heldIn entries marked incant);
 // Taking Damage or a Successful Lewd Roll that Targets Oral interrupts it: the Spell is lost
@@ -869,7 +881,8 @@ REG("Incantation", {
   },
   ability: {
     once: "turn",
-    ok: () => ((ST.pen.Oral | 0) > 0 ? "Mouth is penetrated" : ""),
+    more: () => mhMore(ST, "Incantation"), // Multi-Headed: +1 Extra Spell Cast per Extra Head above 0 HP
+    ok: () => ((ST.pen.Oral | 0) > 0 && !mhMore(ST, "Incantation") ? "Mouth is penetrated" : ""),
     use: () => {
       ST.cur.incant = 1;
       ST.cur.incantTurn = ST.cur.turn;

@@ -798,6 +798,10 @@ function zoneBlock(t, type, z) {
     const sb = surfBlock(t, null, z); // Surfaced: only the top half
     if (sb) return sb;
   }
+  {
+    const db = detZone(t, z) || blobZone(t, type, z); // a Detached Body Part, or a Character without it; Unusual Penetration
+    if (db) return db === "ok" ? "" : db;
+  }
   const pp = t.cur.pp | 0,
     f = computeFor(t).flags,
     nm =
@@ -2823,7 +2827,7 @@ const ENC_ACT = {
       commit();
       return;
     }
-    const t = evaHalfOf(p, k, R.lastC.total);
+    const t = blobMagic(ST, p, k, evaHalfOf(p, k, R.lastC.total));
     // p.orGreater: a flat number ("70 or Greater"), not a contest, so an Enemy meets it with that number too
     let win = p.under ? t < p.total : ST.id.type === "Enemy" && !p.orGreater ? t > p.total : t >= p.total;
     win = regReduce("defendResult", ST, win, p, k, R.lastC);

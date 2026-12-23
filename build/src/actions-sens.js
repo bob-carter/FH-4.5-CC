@@ -1305,7 +1305,9 @@ PROMPT_FN.birth = () => {
   delete ST.preg.glow;
   lactCause(ST, "Pregnancy");
   ST.preg.turn = 0;
-  const it = cyBirthItem(ST);
+  const ch = unbirthBorn(ST); // Unbirth Reincarnation's Child
+  if (ch) log("Birth", ch);
+  const it = ch ? "" : cyBirthItem(ST);
   if (it) log("Birth", it);
   if (!ST.cur.inBattle) {
     ST.preg.wait = 1;

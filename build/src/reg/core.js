@@ -559,7 +559,8 @@ const regSig = st =>
     .filter(t => t.traits && t.traits.length)
     .map(t => "|ft" + t.traits.join("+"))
     .join("") +
-  (st.chars || []).map(o => (o.rentK ? "|rk" + o.key : "")).join(""); // an effect's granted Characteristics (Magnificent Miniaturize / Embiggen)
+  (st.chars || []).map(o => (o.rentK ? "|rk" + o.key : "")).join("") +
+  (st.items || []).map(o => (o.dollTab && o.eq && !o.dropped ? "|ld" + o.dollTab : "")).join(""); // an effect's granted Characteristics (Magnificent Miniaturize / Embiggen)
 function regOwned(st) {
   if (!REG_N || !st || !st.chars) return [];
   const inner = REG_OFF_IN, // while the Disabled test itself runs: unfiltered, not cached
@@ -993,8 +994,10 @@ function peBurstCost(r) {
 function peStr(r) {
   const e = BYKEY[r.key],
     R = e && REGS[e.n];
-  const v = (R && typeof R.peStr === "function" ? R.peStr(r) : r.str | 0) * (r.locked ? 2 : 1);
-  return v > 0 ? v + solomonStr(r) : v;
+  const v = (R && typeof R.peStr === "function" ? R.peStr(r) : r.str | 0) * (r.locked ? 2 : 1),
+    w = v > 0 ? v + solomonStr(r) : v,
+    t = w > 0 && TABS.find(x => (x.peApplied || []).includes(r));
+  return t && blobGel(t) ? fl(w / 2) : w; // Super Gelatinous: "The Roll Strength of Any Pacification Equipment is Halved"
 }
 // Semen entering t (hole) from A (actions.js, trackers.js): semenGuard on t, then t's semen and A's cum calls, the Blessing & Curse
 // layer first; ejaculating (forced or willing): ejac

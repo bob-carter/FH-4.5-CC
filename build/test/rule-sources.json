@@ -47060,5 +47060,251 @@
    "b": "Magic",
    "q": "Active | Neutral Action | Sustained Spell | Single-Target | Tier: Any | Requires a Tsukumogami Item Can only be Cast with Anima."
   }
+ ],
+ "v278.detOwn": [
+  {
+   "b": "Body",
+   "q": "The Detachable Body Part can be Removed or Reattached by the Character themselves for 1 AP. Even when separated, a Detachable Body Part can still perform Any Actions that are permissible with that Particular Body Part. Their Dice Size will be the same as the Character they Detached from."
+  },
+  {
+   "b": "Body",
+   "q": "All Reactionary Rolls are possible to perform for All Detached Body Parts. The exceptions are Ass and Genitalia. Their Evasion is Disabled."
+  },
+  {
+   "b": "Body",
+   "q": "The upside is that Any Body Parts currently Detached from them are considered wholly separate from them. Anything that affects the Detached Body Part will not affect them and visa versa."
+  }
+ ],
+ "v278.detBack": [
+  {
+   "b": "Body",
+   "q": "The Detachable Body Part can be Removed or Reattached by the Character themselves for 1 AP. Even when separated, a Detachable Body Part can still perform Any Actions that are permissible with that Particular Body Part. Their Dice Size will be the same as the Character they Detached from."
+  },
+  {
+   "b": "Body",
+   "q": "When Detached, they will have their own Position separate from the Main Body. Most are even capable of locomotion. The Cost to Physically Change Position is listed below:"
+  }
+ ],
+ "v278.detStrong": [
+  {
+   "b": "Body",
+   "q": "A powerful enough blow against a Detachable Body Part can Remove it from the Character. The Damage inflicted must be Equal or Greater than Half (Rounded Down) of the Max Total HP of said Body Part."
+  },
+  {
+   "b": "Body",
+   "q": "This method cannot be used to Remove their Ass or Genitalia. For the Lower Body or Hips, it would be Rolled against the Max Total HP of their Main Body."
+  }
+ ],
+ "v278.detPull": [
+  {
+   "b": "Body",
+   "q": "Any Detachable Body Part that has been Bound by the Opponent can be ripped right off. To accomplish this, the Opponent needs to make a Grapple Roll that is Double the Current HP of said Body Part."
+  },
+  {
+   "b": "Body",
+   "q": "A Lewd Roll would be used instead to Remove their Ass or Genitalia. For the Lower Body, Hips, Ass, or Genitalia, it would be Rolled against the Current HP of their Main Body."
+  },
+  {
+   "b": "Body",
+   "q": "Once Removed, the Opponent can either keep the now Detached Body Part or let it go. If let go, it will remain Near the Opponent."
+  },
+  {
+   "b": "Body",
+   "q": "Detached Body Parts can still be Bound. This will Disable its Evasion and allow it to be freely carried around. A Bound Detachable Body Part will not affect the Character themselves."
+  }
+ ],
+ "v278.detSliced": [
+  {
+   "b": "Body",
+   "q": "Successful affliction of Severed will cause the Detachable Body Part to be easily separated. This will not cause the Character any harm. Severed cannot reduce the HP of Any Detachable Body Part nor Defeat the Character with Cleave if their Head is Detachable."
+  }
+ ],
+ "v278.detMove": [
+  {
+   "b": "Body",
+   "q": "When Detached, they will have their own Position separate from the Main Body. Most are even capable of locomotion. The Cost to Physically Change Position is listed below:"
+  }
+ ],
+ "v278.headMains": [
+  {
+   "b": "Body",
+   "q": "Each Head they have can be given their own Individual Main Characteristic of the following: - Mind - Voice - Personality - Hair - Eyes - Lips"
+  },
+  {
+   "b": "Body",
+   "q": "Roll Bonuses and Penalties from Mind / Voice / Personality / Eyes for Each Head are calculated together. Hair Mana will be calculated together while the Evasion Penalty from Hair will be calculated separately for Each Head. Roll Bonuses and Penalties for Lips will be calculated separately for Each Head."
+  }
+ ],
+ "v278.headCast": [
+  {
+   "b": "Body",
+   "q": "Certain Characteristics will grant Extra Bonuses when chosen. If a Character qualifies for Multiple Bonuses, only One Extra Bonus can be chosen. All Heads are allowed to use the Characteristics below without having them to be selected to receive the Extra Bonus. For Characteristics that give the Character a Bestial Body Part, each Body Part must have at least 1 HP if they wish for that Head to use it. All Horns and Tougues must use the Same Effect unless they have been chosen to receive an Extra Bonus."
+  },
+  {
+   "b": "Body",
+   "q": "Motionless Casting | +1 Extra Spell Cast per Extra Head above 0 HP."
+  },
+  {
+   "b": "Body",
+   "q": "Incantation | +1 Extra Spell Cast per Extra Head above 0 HP."
+  }
+ ],
+ "v278.headBonus": [
+  {
+   "b": "Body",
+   "q": "Mana Porosity | Hair MR is multiplied by the Total Amount of Heads."
+  },
+  {
+   "b": "Body",
+   "q": "Animal Ears | +5 Evasion per Additional Head. Loud Noise Penalty is multiplied per Head."
+  },
+  {
+   "b": "Body",
+   "q": "Horny | +1 Extra Horn Attack per Extra Horn above 0 HP. Each Head can be given a Different Horn."
+  },
+  {
+   "b": "Body",
+   "q": "Beast Tongue | +1 AP for Tongue per Extra Head. Each Head can be given a Different Tongue."
+  },
+  {
+   "b": "Body",
+   "q": "Sharp Fangs | +1 Extra Bite Attack per Extra Head above 0 HP."
+  }
+ ],
+ "v278.headHorn": [
+  {
+   "b": "Body",
+   "q": "Horny | +1 Extra Horn Attack per Extra Horn above 0 HP. Each Head can be given a Different Horn."
+  },
+  {
+   "b": "Body",
+   "q": "Beast Tongue | +1 AP for Tongue per Extra Head. Each Head can be given a Different Tongue."
+  }
+ ],
+ "v278.headBreath": [
+  {
+   "b": "Body",
+   "q": "Draconic Spirit | +1 Extra AP for Breath Attack per Extra Head above 0 HP. Each Head can perform a Breath Attack and has its own individual cooldown."
+  }
+ ],
+ "v278.headWear": [
+  {
+   "b": "Body",
+   "q": "Headwear Pacification Equipment will only take Effect if All Heads are Wearing the Same Item."
+  }
+ ],
+ "v278.stuck": [
+  {
+   "b": "Body",
+   "q": "While they might be Solid, their Body is still gelatinous enough that anything striking them with enough force will become partially stuck inside. Any Physical Attack that inflicts 20 Direct Damage or More and requires the Opponent to engage them at Near Range has the potential to make the Opponent Stuck if they Roll within the Top Twenty Percent of their Dice."
+  },
+  {
+   "b": "Body",
+   "q": "Stuck will Disable Evasion for Both the Character Themselves and the Opponent. Additionally, this will prevent the Opponent from making Actions with the Stuck Limb. If they have Attacked with an Item, they can Drop it to immediately free themselves. Doing so will, however, automatically add that Item to the Inventory of the Character they Attacked."
+  },
+  {
+   "b": "Body",
+   "q": "Both the Character Themselves and the Opponent can become Unstuck if either makes an Escape Roll Equate to or Greater than 50. This can be Rolled only Once per Turn."
+  }
+ ],
+ "v278.stuckItem": [
+  {
+   "b": "Body",
+   "q": "Stuck will Disable Evasion for Both the Character Themselves and the Opponent. Additionally, this will prevent the Opponent from making Actions with the Stuck Limb. If they have Attacked with an Item, they can Drop it to immediately free themselves. Doing so will, however, automatically add that Item to the Inventory of the Character they Attacked."
+  }
+ ],
+ "v278.blobPE": [
+  {
+   "b": "Body",
+   "q": "Pacification Equipment can’t hold them down either. The Roll Strength of Any Pacification Equipment is Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "Even better is their ability to Grapple with their Gelatinous Body. They can initiate a Grapple Roll with their Main Body to pull the Opponent into themself. The Main Body is capable of Binding Multiple Body Parts."
+  }
+ ],
+ "v278.blobSwap": [
+  {
+   "b": "Body",
+   "q": "Their Body is loose enough to allow them to change it at will. One Main Body Characteristic (General / Upper / Lower) can be freely exchanged for 1 AP."
+  },
+  {
+   "b": "Body",
+   "q": "Secondary Body Characteristics cannot be used if their requirements are not meant. Mind and Personality cannot be altered. Any changes to HP and MM affect the Max of that Stat. Raising it does not Recover Any HP or Mana. Lowering it will force them to lose Any Excess HP or Mana"
+  }
+ ],
+ "v278.blobPen": [
+  {
+   "b": "Body",
+   "q": "Nothing can get Stuck inside them in this State, but in exchange they have become a little too easy to Penetrate through. Violate can be used on them to Penetrate Any Body Part of theirs."
+  },
+  {
+   "b": "Body",
+   "q": "Stage 1 | N/A | Huh?! Stage 2 | Double Pleasure, Mana Loss & Sensitivity Roll Damage | Hey, Stop That! Stage 3 | Double Pleasure, Mana Loss & Sensitivity Roll Damage | You’re Going Too Far! Stage 4 | Triple Pleasure, Mana Loss & Sensitivity Roll Damage | This Feels So Strange! Stage 5 | Triple Pleasure, Mana Loss & Sensitivity Roll Damage | Too Far! Stage 6: Special (Optional) | Quadruple Pleasure, Mana Loss & Sensitivity Roll Damage | Wow, That’s Deep."
+  }
+ ],
+ "v278.blobMagic": [
+  {
+   "b": "Body",
+   "q": "Magic can greatly disrupt and twist them in this State. All Energy Blasts and Combat Spells inflict Double Damage. Not only does Magic hurt their Body more, but Any Struggle or Resistance Rolls they make against Magic will be Halved (Rounded Down)."
+  }
+ ],
+ "v278.liquid": [
+  {
+   "b": "Body",
+   "q": "Their body loses all semblance of a solid appearance and they transform into a formless Puddle. They are Immune to All Offensive Rolls in this State and can Automatically Escape anything Binding or Penetrating them. This will however have the consequence of Unequipping all Items and prevent them making Any Actions."
+  },
+  {
+   "b": "Body",
+   "q": "Costs 0 AP. Lasts only 1 Turn per Use and can only be used a Limited Amount of Times in Battle."
+  },
+  {
+   "b": "Body",
+   "q": "Characters will begin with a Max of Three Uses per Battle. This Max will be raised by +1 Every Three Levels."
+  },
+  {
+   "b": "Body",
+   "q": "Lowly | 1 Monstrous | 2 Devil | 3 Fiend | 4 Lord | 5"
+  }
+ ],
+ "v278.ubReq": [
+  {
+   "b": "Body",
+   "q": "Requires Breedable, Nursery, or Baby Factory | Requires Super Giant."
+  },
+  {
+   "b": "Body",
+   "q": "Unbirth Reincarnation cannot be used if Opponent is under the influence of a Monumental / Magnificent Embiggen Spell, has Super Giant, or the Character is already Pregnant."
+  }
+ ],
+ "v278.ubEsc": [
+  {
+   "b": "Body",
+   "q": "Unlike a normal Stage of Penetration, it is impossible for the Opponent to Challenge them with their own Violate Roll. Instead, they can Challenge with Escape Rolls. A Successful Escape Roll will put them down One Stage. A Failed Roll, however, will advance them by Two Stages. Regardless of the Success or Failure of the Opponent, the Character will be forced to make a Sensitivity Roll."
+  }
+ ],
+ "v278.ubChild": [
+  {
+   "b": "Body",
+   "q": "Once the Opponent has reached Stage 6, they are Defeated and are transformed into her ‘Child’. She will behave as if Pregnant and go through the Stages as normal. At the end of her Pregnancy, the Opponent will be reborn as her Child."
+  },
+  {
+   "b": "Body",
+   "q": "Her Child will retain All Stats, Traits, Body Characteristics, and Idios Kosmos Characteristics upon Birth. Additionally, she can give them any Traits, Body Characteristics, and Idios Kosmos Characteristics that match hers."
+  }
+ ],
+ "v278.ubDoll": [
+  {
+   "b": "Body",
+   "q": "If combined with Item Factory, her newly born ‘Child’ can be transformed into a Living Doll. A Living Doll is an Unique Held Item that can still act independently despite their current condition. Those transformed will have all General, Upper, and Lower Characteristics Disabled. Like all Items, it will have a Weight. This Weight is Equivalent to Half (Rounded Down) of their WC."
+  },
+  {
+   "b": "Body",
+   "q": "They can be Equipped by spending 2 AP, allowing whoever Equipped them the ability to utilize their Traits. The Living Doll will have its Evasion Disabled While Equipped."
+  },
+  {
+   "b": "Body",
+   "q": "When Birthed, the Mother can give it Any Two of the following Item Modifications: - Material Means - Size Matters - Gemstone Accessory - Enhanced Armory - Malice Infused - Sentimental Memento - Magick Foci - Artifact of Power"
+  }
  ]
 }

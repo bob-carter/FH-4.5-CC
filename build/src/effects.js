@@ -851,6 +851,7 @@ function physStatusLand(p) {
     }
     return " · a Hair Tendril Severed: Hair Mana −" + (was - ST.cur.hair) + " (" + ST.cur.hair + ")";
   }
+  if (n === "Severed" && detCan(ST, part)) return " · Severed: " + detachTo(ST, part) + " (no harm)"; // Detachable: Sliced
   if (n === "Severed") {
     ST.hp[part] = 0;
     if (!ST.status.some(x => x.name === "Severed" && x.part === part)) {

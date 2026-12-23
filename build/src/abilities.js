@@ -532,8 +532,14 @@ function abilUsed(e, A) {
   // an ability Dedicated Warrior lets them use twice a turn (A.dwTwice): used up after the second
   if (A && A.dwTwice && o === "turn" && regRule(ST, "dwUpgrades"))
     return u === ST.cur.turn && ((ST.cur.abilTwice || {})[e.n] | 0) >= 2;
+  // A.more(): that many extra uses a Turn (Multi-Headed's Extra Spell Casts), counted in cur.abilN
+  if (A && A.more && o === "turn" && u === ST.cur.turn) return abilNow(e) >= 1 + (A.more() | 0);
   return !!u && (o === "battle" || (o === "turn" && u === ST.cur.turn));
 }
+const abilNow = e => {
+  const x = (ST.cur.abilN || {})[e.n];
+  return x && x[0] === ST.cur.turn ? x[1] : 0;
+};
 // hover tip (the sheet's data-tip; title tooltips aren't used): the rule text, then what Use does on the sheet.
 // An entry without its own ability whose effect is a situational toggle (Flex) points at that toggle.
 function abilToggle(e, o) {
@@ -651,6 +657,7 @@ function useAbilityNow(n, inputs) {
   }
   if (abilOnce(e, A)) {
     const U = (ST.cur.abilUsed = ST.cur.abilUsed || {});
+    if (A && A.more) (ST.cur.abilN = ST.cur.abilN || {})[e.n] = [ST.cur.turn, abilNow(e) + 1];
     if (A && A.dwTwice) {
       const N = (ST.cur.abilTwice = ST.cur.abilTwice || {});
       N[e.n] = U[e.n] === ST.cur.turn ? (N[e.n] | 0) + 1 : 1;

@@ -382,7 +382,7 @@ async function moveTo(st, tg, to) {
   const g = groupOf(st);
   const from = relOf(g, tg);
   if (from === to || (from === "Near" && to === "Near")) return;
-  const why = moveHeld(st);
+  const why = moveHeld(st).concat(detStuck(st) || []);
   const d = groupDyn(st);
   let fm = regRule(st, "freeMove");
   if (typeof fm === "function") fm = fm(st);

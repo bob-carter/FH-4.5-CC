@@ -345,8 +345,8 @@ function pePlaceOn(A, T, o, a) {
       return itemName(o) + " can't be placed: Stillness prevents Ointments";
     const ac = armorNoPE(T, BYKEY[o.key], a.at || a.part || "");
     if (ac) return itemName(o) + " can't be placed: " + ac;
-    const bw = bwHeadBlock(T, BYKEY[o.key]);
-    if (bw) return "Brainwashing Headphones can't be placed: " + bw;
+    const bw = bwHeadBlock(T, BYKEY[o.key], a.part);
+    if (bw) return itemName(o) + " can't be placed: " + bw;
     // Headwear and Collars on the Head, One Collar, Chastity Device, a Special Key's lock (reg/item-pacification.js); an
     // Insertable's Orifice Exposed and free
     if (o.nullOn && o.nullPair) return itemName(o) + " can't be placed: a Paired NULL in use can't be worn"; // N.U.L.L
@@ -377,13 +377,15 @@ function pePlaceOn(A, T, o, a) {
   const pp = REGS[e.n] && REGS[e.n].placePart; // a piece that always goes on one part (Chastity Device: the Main Body)
   const part = pp
     ? pp
-    : a.at
-      ? a.at
-      : a.type === "VIO" && M.hole
-        ? PE_HOLE_OF[a.zone] || peDefaultPart(e, M)
-        : a.type === "LEW" && !peWorn(e)
-          ? PE_HOLE_OF[a.zone] || a.part || peDefaultPart(e, M)
-          : peDefaultPart(e, M);
+    : e.s === "Headwear" && /^Extra Head/.test(a.part || "")
+      ? a.part // Multi-Headed: each Head wears its own
+      : a.at
+        ? a.at
+        : a.type === "VIO" && M.hole
+          ? PE_HOLE_OF[a.zone] || peDefaultPart(e, M)
+          : a.type === "LEW" && !peWorn(e)
+            ? PE_HOLE_OF[a.zone] || a.part || peDefaultPart(e, M)
+            : peDefaultPart(e, M);
   if ((o.qty || 1) > 1) o.qty--;
   else A.items.splice(A.items.indexOf(o), 1);
   T.peApplied = T.peApplied || [];

@@ -5,9 +5,9 @@ REG("Aggressive", {
 });
 // Amorphous Blob (tiers = States: Solid, Semi-Solid, Liquid). Solid: immune to Physical Status Effects but Knock Down;
 // Semi-Solid: immune to all of them, Direct Physical Damage halved, Combat Spells ×2; Liquid: can't be targeted by Offensive
-// Rolls and can't act. Super Gelatinous: the Bound Roll Strength formula (bindBase). Left as rule text: Stuck, its Pacification
-// Equipment halving, Limited Transformation, Unusual
-// Penetration, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle.
+// Rolls and can't act. Super Gelatinous: the Bound Roll Strength formula (bindBase). Stuck (below), Pacification Equipment's Roll
+// Strength Halved (peStr), Limited Transformation (the ability), Unusual Penetration (holeFor: st.pen.Body / Breasts), Struggle and
+// Resistance vs Magic Halved (blobMagic), and Liquid's escape, unequipping and uses per battle (blobLiquify).
 const PHYS_SE = ["Bleed", "Concussed", "Broken", "Severed", "Knock Down"];
 const blobLiquid = t => {
   const o = recOf(t, "Amorphous Blob");
@@ -78,6 +78,21 @@ REG("Amorphous Blob", {
   // Cannot Transform to Solid during Penetration (penetrated, or penetrating someone): the State goes back
   sync(st, o) {
     const k = o.tier | 0;
+    if (k === 1) ["Body", "Breasts"].forEach(h => st.pen[h] == null && (st.pen[h] = 0));
+    else
+      ["Body", "Breasts"].forEach(h => {
+        delete st.pen[h];
+        if (st.penBy) delete st.penBy[h];
+      });
+    if (k !== 0) stuckEnd(st, "no longer Solid");
+    if (k === 2 && o.blobPrev !== 2) {
+      const why = blobLiquify(st, o);
+      if (why) {
+        o.tier = o.blobPrev | 0;
+        st.log.unshift({ title: "Amorphous Blob", body: why, turn: st.cur.turn, t: Date.now() });
+        return;
+      }
+    }
     const pen =
       Object.values(st.pen || {}).some(v => v > 0) ||
       (typeof holdsOf === "function" && TABS.includes(st) && holdsOf(st).pen.length > 0);
@@ -98,7 +113,12 @@ REG("Amorphous Blob", {
   reaction: {
     has: () => {
       const o = recOf(ST, "Amorphous Blob");
-      return !!o && (o.tier | 0) !== 2 && ST.cur.blobRx !== ST.cur.turn;
+      return (
+        !!o &&
+        (o.tier | 0) !== 2 &&
+        ST.cur.blobRx !== ST.cur.turn &&
+        (!ST.cur.inBattle || (ST.cur.blobUses | 0) < blobMax(ST))
+      );
     },
     when: () => true,
     label: "Amorphous Blob: turn Liquid (Reaction, once per turn)",
@@ -129,9 +149,100 @@ REG("Amorphous Blob", {
   block(st, o) {
     if ((o.tier | 0) === 2) return ["Liquid", "A Puddle can't make Actions"];
   },
+  // "Lasts only 1 Turn per Use": over at the start of their next Turn (back to the State before it)
+  turnStart(st, o, notes) {
+    if ((o.tier | 0) !== 2 || st.cur.blobTurn == null || st.cur.blobTurn === st.cur.turn) return;
+    o.tier = o.blobPrev = o.blobWas === 0 || o.blobWas === 1 ? o.blobWas : 1;
+    delete st.cur.blobTurn;
+    notes.push("Liquid ends: " + ["Solid", "Semi-Solid"][o.tier] + " again");
+  },
+  // Limited Transformation (Semi-Solid): "One Main Body Characteristic (General / Upper / Lower) can be freely exchanged for 1 AP"; and
+  // anyone Stuck: the Escape Roll of 50 or more, or Dropping the Item
+  ability: {
+    name: "Amorphous Blob",
+    cost: {},
+    open: () => !!fxFlag(ST, "stuck"),
+    shown: () => blobOpts().length > 0,
+    ok: () => (blobOpts().length ? "" : "Limited Transformation: only in the Semi-Solid State"),
+    ui: () => sel("", blobOpts(), "", 'class="abil-in" data-in="k" style="width:auto"'),
+    use: i => {
+      const k = i.k || (blobOpts()[0] || [""])[0];
+      if (k === "drop") return stuckDrop(ST);
+      if (!k || (k === "esc" ? !fxFlag(ST, "stuck") : !blobMain(BYKEY[k]) || !blobGel(ST))) return false;
+      if (k === "esc" && ST.cur.stuckTry === ST.cur.turn) {
+        note("Once per Turn.");
+        return false;
+      }
+      if (ST.cur.inBattle && auto("abilityCost")) {
+        if ((ST.cur.ap | 0) < 1) {
+          note("Needs 1 AP.");
+          return false;
+        }
+        ST.cur.ap--;
+      }
+      if (k !== "esc") return "Limited Transformation: " + shapeApply(ST, "add:" + k);
+      ST.cur.stuckTry = ST.cur.turn;
+      const r = rollTotal(ST, "ESC").total;
+      return "Escape " + r + (r >= 50 ? ": " + stuckEnd(ST, "") : ": still Stuck");
+    }
+  },
   always: {
+    send(st, P) {
+      if (P.type === "ATT" && st.roll.weapon) P.wpn = st.roll.weapon; // the Item they Attack with: what gets Stuck
+    },
+    // Stuck (Solid): a Physical Attack at Near Range for 20 Direct Damage or More, rolled within the Top Twenty Percent
+    landed(A, T, p) {
+      const o = T && A !== T && recOf(T, "Amorphous Blob");
+      if (!o || (o.tier | 0) !== 0 || p.type !== "ATT" || p.sr === "Draconic Spirit" || !p.top || (p._dealt | 0) < 20)
+        return;
+      const w = (p.wpn && A.items.find(x => x.id === p.wpn)) || null;
+      if (
+        rangeBetween(A, T) !== "Near" ||
+        (w && BYKEY[w.key] && RANGED_ITEM.test(BYKEY[w.key].x + " " + (BYKEY[w.key].meta || "")))
+      )
+        return;
+      stuckEnd(T, "");
+      const x = { with: w ? itemName(w) : p.using || "Body", item: w ? w.id : "" };
+      [
+        [T, A],
+        [A, T]
+      ].forEach(([a, b]) =>
+        addEffect(a, {
+          name: "Stuck",
+          src: tabName(b),
+          unique: 1,
+          dis: ["EVA"],
+          flags: {
+            stuck: TAB_ID(b),
+            limb: a === A ? (w ? "Item: " + x.with : p.using || "") : "",
+            item: a === A ? x.item : ""
+          },
+          note:
+            (a === A ? "Their " + x.with + " is Stuck in " : x.with + " is Stuck in them: ") +
+            tabName(b) +
+            "; an Escape Roll of 50 or more frees both (Once per Turn)"
+        })
+      );
+      return x.with + " is Stuck in " + tabName(T);
+    },
+    sync(st) {
+      const e = fxFlag(st, "stuck"),
+        t = e && tabOf(e.flags.stuck);
+      if (e && (!t || !fxFlag(t, "stuck") || rangeBetween(st, t) !== "Near")) stuckEnd(st, "");
+    },
     block(st) {
       const t = st.roll.type || "";
+      {
+        const e = fxFlag(st, "stuck"),
+          l = e && e.flags.limb,
+          w = l && /^Item:/.test(l);
+        if (
+          l &&
+          OFFR.includes(t) &&
+          (w ? st.roll.weapon === e.flags.item : st.roll.part === l && !(t === "ATT" && st.roll.weapon))
+        )
+          return ["Stuck", (w ? l.slice(6) : "Their " + l) + " is Stuck in " + e.src];
+      }
       if (!OFFR.includes(t) && !t.startsWith("SPELL:") && !t.startsWith("TSPELL:")) return;
       if (harmRoll()) return; // Harm bypasses Amorphous Blob (All Forms)
       const L = rollTargets().find(x => x !== st && blobLiquid(x));
@@ -611,7 +722,8 @@ REG("Beast Tongue", {
   // the Additional Action is temporarily lost during Any Oral Stage of Penetration
   apOnly: {
     label: "Tongue",
-    re: /Tongue/,
+    re: /^Tongue/,
+    extra: (o, st, h) => mhMore(st, "Beast Tongue", h), // Multi-Headed: +1 AP for Tongue per Extra Head
     lost: (st, P, h) =>
       maskOn(st)
         ? "Mask equipped"
@@ -1453,22 +1565,162 @@ REG("Dangerous Claws", {
   },
   boostRules: { clawDouble: 1 }
 });
+// ---- Detached Body Parts: "wholly separate from them", a sheet each (cur.detOf: whose, cur.detPart: which) with the Character's own
+// Characteristics, Traits and Dice, only that Body Part, its own Position, and the Character's AP and Mana. cur.detached {part: the
+// sheet's id} on the Character: those Body Parts are gone from their sheet (detachParts, called by the engine)
+const DET_GROUPS = ["Lower Body", "Hips", "Ass", "Genitalia"];
+// kind: what it is · rolls: the Offensive Rolls "permissible with that Particular Body Part" · zones a roll can reach on it
+const DET_KIND = {
+  "Head": { rolls: ["ATT", "LEW", "CUR"], zones: ["O", "NE", "EARS"] },
+  "Arm": { rolls: ["ATT", "GRA", "LEW", "VIO"], zones: ["NE"] },
+  "Lower Body": { rolls: ["ATT", "LEW", "VIO"], zones: ["P", "CT", "CK", "A", "TAIL", "NE"] },
+  "Hips": { rolls: ["LEW", "VIO"], zones: ["P", "CT", "CK", "A", "TAIL", "NE"] },
+  "Tail": { rolls: ["ATT", "GRA", "LEW", "VIO"], zones: ["TAIL", "NE"] },
+  "Ass": { rolls: ["LEW", "VIO"], zones: ["A"], noEva: 1 },
+  "Genitalia": { rolls: ["LEW", "VIO"], zones: ["P", "CT", "CK"], noEva: 1 },
+  "Leg": { rolls: ["ATT", "LEW"], zones: ["NE"] },
+  "Tentacle": { rolls: ["ATT", "GRA", "LEW", "VIO"], zones: ["TENT", "NE"] },
+  "Snake Body": { rolls: ["ATT", "GRA", "LEW"], zones: ["SNAKE", "NE"] }
+};
+const DET_LOST = {
+  "Head": ["O", "EARS"],
+  "Lower Body": ["P", "CT", "CK", "A", "TAIL"],
+  "Hips": ["P", "CT", "CK", "A", "TAIL"],
+  "Ass": ["A"],
+  "Genitalia": ["P", "CT", "CK"]
+};
+const detKind = p => Object.keys(DET_KIND).find(k => String(p || "").includes(k)) || "";
+const detList = st => Object.keys((st.cur && st.cur.detached) || {}).filter(k => st.cur.detached[k]);
+const detTab = (st, part) => TABS.find(t => t.cur && t.cur.detOf === TAB_ID(st) && t.cur.detPart === part);
+// the Body Parts that go with a Detached one: the Legs with the Lower Body, a Tail with the Hips
+const detGoes = (part, n) =>
+  n === part || (part === "Lower Body" && /Leg|Tail/.test(n)) || (part === "Hips" && /Tail/.test(n));
+function detachParts(st, parts) {
+  if (st.cur && st.cur.detOf) {
+    const p = st.cur.detPart,
+      L = parts.filter(x => detGoes(p, x.n));
+    if (DET_GROUPS.includes(p)) L.unshift({ n: p, def: 100, pen: 0 });
+    parts.splice(0, parts.length, ...(L.length ? L : [{ n: p, def: 1, pen: 0 }]));
+    return;
+  }
+  const D = detList(st);
+  if (!D.length) return;
+  const keep = parts.filter(x => x.n === "Main Body" || !D.some(d => detGoes(d, x.n)));
+  parts.splice(0, parts.length, ...keep);
+}
+// what they can Detach ("What Body Parts are Detachable can be freely decided": o.det, all when nothing was picked)
+function detEligible(st) {
+  const C0 = computeFor(st),
+    has = n => C0.parts.some(p => p.n.includes(n)),
+    L = C0.parts.map(p => p.n).filter(n => n !== "Main Body" && detKind(n));
+  return L.concat(["Hips", "Ass", "Genitalia"], has("Leg") ? ["Lower Body"] : []).filter(
+    n => !(st.cur.detached || {})[n]
+  );
+}
+const detCan = (st, part) => {
+  const o = recOf(st, "Detachable"),
+    k = detKind(part);
+  return !!o && !!k && !st.cur.detOf && !(o.det && Object.keys(o.det).some(x => o.det[x]) && !o.det[k]);
+};
+const detHP = (st, part) => {
+  const c = computeFor(st),
+    n = DET_GROUPS.includes(part) ? "Main Body" : part;
+  return [c.hpOf(n), c.maxOf(n)];
+};
+function detachTo(st, part, holder) {
+  if (!detCan(st, part) || (st.cur.detached || {})[part]) return "";
+  const [hp, mx] = detHP(st, part),
+    c0 = computeFor(st),
+    d = newState(),
+    J = x => JSON.parse(JSON.stringify(x || []));
+  d.id = Object.assign({}, st.id, { name: tabName(st) + "'s " + part });
+  if (!["Lower Body", "Hips", "Genitalia"].includes(part)) d.id.genitals = "None";
+  if (st.enemy) d.enemy = J(st.enemy);
+  d.lvl = J(st.lvl);
+  d.pts = J(st.pts);
+  d.traits = J(st.traits);
+  d.bc = J(st.bc);
+  d.chars = J(st.chars).filter(x => !["Detachable", "Multi-Headed"].includes((BYKEY[x.key] || {}).n) && !x.head);
+  Object.assign(d.cur, {
+    detOf: TAB_ID(st),
+    detPart: part,
+    turn: st.cur.turn,
+    inBattle: st.cur.inBattle,
+    ap: st.cur.ap,
+    mm: st.cur.mm
+  });
+  d.cur.detAp = st.cur.ap;
+  d.cur.detMm = st.cur.mm;
+  c0.parts
+    .filter(p => detGoes(part, p.n))
+    .concat(DET_GROUPS.includes(part) ? [{ n: part }] : [])
+    .forEach(p => {
+      const own = p.n === part;
+      d.hpMax[p.n] = own ? mx : c0.maxOf(p.n);
+      d.hp[p.n] = own ? hp : c0.hpOf(p.n);
+      if (d.hp[p.n] <= 0) d.hp[p.n] = 0;
+      if (st.bound[p.n]) {
+        d.bound[p.n] = st.bound[p.n]; // Bound before: it still is; "A Bound Detachable Body Part will not affect the Character themselves"
+        (d.boundBy = d.boundBy || {})[p.n] = (st.boundBy || {})[p.n];
+        (d.boundStr = d.boundStr || {})[p.n] = (st.boundStr || {})[p.n];
+        st.bound[p.n] = false;
+        if (st.boundBy) delete st.boundBy[p.n];
+      }
+    });
+  const t = spawnTab(d, holder || st, sideOf(st)),
+    K = DET_KIND[detKind(part)];
+  addEffect(t, {
+    name: "Detached Body Part",
+    src: tabName(st),
+    dis: OFFR.filter(k => !K.rolls.includes(k)).concat(K.noEva ? ["EVA"] : []),
+    note: part + " of " + tabName(st) + ": shares their AP and Mana; anything that affects it doesn't affect them"
+  });
+  (st.cur.detached = st.cur.detached || {})[part] = TAB_ID(t);
+  detachSync(st);
+  if (holder && holder !== st)
+    (holder.prompts = holder.prompts || []).push({
+      id: uid(),
+      title: "Detached Body Part",
+      text: tabName(t) + " came off. Keep it (Bound by you, carried around), or let it go (it remains Near you)?",
+      btns: [
+        { label: "Keep it", fn: "detKeep", arg: TAB_ID(t), cls: "primary" },
+        { label: "Let it go", fn: "detDrop", arg: TAB_ID(t) }
+      ]
+    });
+  return part + " Detached";
+}
+function detachBack(st, part) {
+  const t = detTab(st, part);
+  if (t) {
+    if (rangeBetween(st, t) !== "Near") return "";
+    const c = computeFor(t);
+    c.parts.forEach(p => {
+      if (p.n !== part || !DET_GROUPS.includes(part)) st.hp[p.n] = c.hpOf(p.n);
+    });
+  }
+  delete st.cur.detached[part];
+  if (t) {
+    if (ST === t) ST = st;
+    removeTab(t);
+  }
+  detachSync(st);
+  return part + " Reattached";
+}
 REG("Detachable", {
   order: 20,
   orders: { damaged: 20.08 },
-  // a blow of half a part's Max HP knocks it off
+  entryUI: (st, o, list, i) =>
+    `<div class="small" style="margin-top:4px">Detachable: ${Object.keys(DET_KIND)
+      .map(k => chk(list + "." + i + ".det." + k, (o.det || {})[k], k))
+      .join(" ")} <span class="tiny muted">(none ticked: all of them)</span></div>`,
+  // Strong Impact: a blow of half a part's Max HP knocks it off (the Lower Body or Hips: aimed at, half the Main Body's Max HP)
   damaged(st, o, r, p, part) {
-    if (
-      r.d > 0 &&
-      part !== "Main Body" &&
-      !/Ass|Genital/.test(part) &&
-      r.d >= fl(C.maxOf(part) / 2) &&
-      !(st.cur.detached || {})[part]
-    ) {
-      (st.cur.detached = st.cur.detached || {})[part] = true;
-      detachSync(st);
-      r.txt += part + " knocked off (Detachable) · ";
-    }
+    const g = p && p.detAim && part === "Main Body" ? p.detAim : "",
+      n = g || part;
+    if (!(r.d > 0) || n === "Main Body" || /Ass|Genital/.test(n) || !detCan(st, n)) return r;
+    if ((st.cur.detached || {})[n] || r.d < fl(detHP(st, n)[1] / 2)) return r;
+    (st.cur.detNow = st.cur.detNow || []).push(n); // it comes off once the Damage is taken (landed, below)
+    r.txt += n + " knocked off (Detachable) · ";
     return r;
   },
   ability: {
@@ -1476,18 +1728,152 @@ REG("Detachable", {
     ui: () =>
       sel(
         "",
-        computeFor(ST)
-          .parts.filter(p => p.n !== "Main Body")
-          .map(p => [p.n, (ST.cur.detached || {})[p.n] ? "Reattach " + p.n : "Detach " + p.n]),
+        detList(ST)
+          .map(n => [n, "Reattach " + n])
+          .concat(
+            detEligible(ST)
+              .filter(n => detCan(ST, n))
+              .map(n => [n, "Detach " + n])
+          ),
         "",
         'class="abil-in" data-in="k" style="width:auto"'
       ),
     use: i => {
       if (!i.k) return false;
-      const D = (ST.cur.detached = ST.cur.detached || {});
-      D[i.k] = !D[i.k];
-      detachSync(ST);
-      return i.k + (D[i.k] ? " detached (it has its own position and actions)" : " reattached");
+      if ((ST.cur.detached || {})[i.k]) {
+        const t = detTab(ST, i.k);
+        if (t && heldByOpp(t)) {
+          note(tabName(t) + " is held by an Opponent.");
+          return false;
+        }
+        const x = detachBack(ST, i.k);
+        if (!x) note(tabName(t) + " isn't Near.");
+        return x || false;
+      }
+      const x = detachTo(ST, i.k);
+      return x ? x + " (it has its own Position and Actions)" : false;
+    }
+  },
+  prompts: {
+    detKeep(id) {
+      const t = tabOf(id);
+      if (!t) return;
+      const n = computeFor(t).parts[0].n;
+      t.bound[n] = true;
+      (t.boundBy = t.boundBy || {})[n] = { by: TAB_ID(ST), name: tabName(ST), with: "" };
+      (t.boundStr = t.boundStr || {})[n] = (t.boundStr || {})[n] || 50;
+      log("Detached Body Part", tabName(t) + " kept (Bound)");
+    },
+    detDrop(id) {
+      const t = tabOf(id);
+      if (!t) return;
+      Object.keys(t.bound || {}).forEach(
+        p => t.bound[p] && (t.boundBy || {})[p] && t.boundBy[p].by === TAB_ID(ST) && freeLimb(t, p)
+      );
+      log("Detached Body Part", tabName(t) + " let go: it remains Near");
+    }
+  },
+  always: {
+    // aiming at the Lower Body or Hips (Strong Impact), and Pull Off: a Grapple of double its Current HP on a part they have Bound
+    rollUI(st, rtype) {
+      const T = rollTargets(),
+        t = T[0];
+      if (T.length !== 1 || t === st || !recOf(t, "Detachable") || t.cur.detOf) return;
+      const free = n => detCan(t, n) && !(t.cur.detached || {})[n];
+      if (rtype === "ATT" && st.roll.vsPart === "Main Body") {
+        const L = ["Lower Body", "Hips"].filter(n => free(n) && detEligible(t).includes(n));
+        if (L.length)
+          return `<div><label>Knock off</label>${sel("roll.detAim", [["", "—"]].concat(L.map(n => [n, n + " (" + fl(detHP(t, n)[1] / 2) + " Damage)"])), st.roll.detAim || "")}</div>`;
+      }
+      if (rtype === "GRA" || rtype === "LEW") {
+        const L = detPull(st, t, rtype).filter(free);
+        if (L.length)
+          return `<div><label>Pull Off</label>${sel("roll.detPull", [["", "—"]].concat(L.map(n => [n, n + " (" + 2 * detHP(t, n)[0] + " or more)"])), st.roll.detPull || "")}</div>`;
+      }
+    },
+    send(st, P, t) {
+      if (!t || t === st || !recOf(t, "Detachable")) return;
+      if (P.type === "ATT" && st.roll.detAim && P.part === "Main Body") P.detAim = st.roll.detAim;
+      if (
+        (P.type === "GRA" || P.type === "LEW") &&
+        st.roll.detPull &&
+        detPull(st, t, P.type).includes(st.roll.detPull)
+      ) {
+        P.detPull = st.roll.detPull;
+        P.noSens = P.type === "LEW" ? 1 : P.noSens;
+        P.label += " (Pull Off: " + P.detPull + ")";
+      }
+    },
+    landed(A, T, p) {
+      if (!T || !T.cur) return;
+      const out = [];
+      if (p.detPull) {
+        const need = 2 * detHP(T, p.detPull)[0];
+        out.push(
+          (p.total | 0) >= need
+            ? detachTo(T, p.detPull, A) + " (Pull Off)"
+            : "Pull Off: " + (p.total | 0) + " of " + need + ", " + p.detPull + " stays on"
+        );
+      }
+      (T.cur.detNow || []).forEach(n => detachTo(T, n));
+      delete T.cur.detNow;
+      return out.join(" · ") || undefined;
+    },
+    block(st) {
+      const k = st.roll.type || "",
+        L = detList(st);
+      if (st.cur.detOf && /^(SPELL|TSPELL):/.test(k) && detKind(st.cur.detPart) !== "Head")
+        return ["Detachable", st.cur.detPart + " can't Cast"];
+      if (!L.length || !["LEW", "VIO"].includes(k)) return;
+      const p = st.roll.part || "";
+      if (/^(Pussy|Cock|Clit)$/.test(p) && L.some(n => ["Genitalia", "Hips", "Lower Body"].includes(n)))
+        return ["Detachable", "Their Genitalia are Detached"];
+      if (p === "Ass" && L.some(n => ["Ass", "Hips", "Lower Body"].includes(n)))
+        return ["Detachable", "Their Ass is Detached"];
+    },
+    // Position: Arms and Legs Double AP, the Hips, Ass and Genitalia can't move (Floating or Airborne: Default)
+    moveCost: (st, c) => (st.cur.detOf && /Arm|Leg/.test(st.cur.detPart) && !detFloat(st) ? c * 2 : undefined),
+    sync(st) {
+      if (!st.cur) return;
+      if (st.cur.detOf) {
+        const o = tabOf(st.cur.detOf);
+        if (!o || !(o.cur.detached || {})[st.cur.detPart]) {
+          if (ST === st) ST = o || TABS.find(x => x !== st) || ST;
+          return void removeTab(st);
+        }
+        // Bound: "This will Disable its Evasion and allow it to be freely carried around"
+        const hb = Object.keys(st.bound || {}).find(
+            p => st.bound[p] && (st.boundBy || {})[p] && tabOf(st.boundBy[p].by)
+          ),
+          e = fxNamed(st, "Bound and carried");
+        if (hb && !e)
+          addEffect(st, {
+            name: "Bound and carried",
+            src: "Detachable",
+            unique: 1,
+            dis: ["EVA"],
+            note: "Evasion Disabled while Bound; goes where its holder goes"
+          });
+        if (!hb && e) removeEffect(st, e.id);
+        if (hb) {
+          const H = tabOf(st.boundBy[hb].by),
+            g = groupOf(H);
+          if (g && groupOf(st) !== g) placeIn(st, g.id);
+        }
+        return;
+      }
+      if (st.cur.detNow && !(st.incoming || []).length) {
+        st.cur.detNow.forEach(n => detachTo(st, n)); // knocked off by something that isn't a landed roll
+        delete st.cur.detNow;
+      }
+      const D = TABS.filter(t => t.cur && t.cur.detOf === TAB_ID(st));
+      if (!D.length) return;
+      ["ap", "mm"].forEach(k => {
+        const m = k === "ap" ? "detAp" : "detMm",
+          used = D.reduce((a, d) => a + Math.max(0, (d.cur[m] | 0) - (d.cur[k] | 0)), 0);
+        if (used) st.cur[k] = Math.max(0, (st.cur[k] | 0) - used);
+        D.forEach(d => (d.cur[k] = d.cur[m] = st.cur[k]));
+      });
     }
   }
 });
@@ -1509,6 +1895,27 @@ function disarmingSmile() {
   );
   return "d100 " + r + " < " + sum + ": failed, opponents +5 Offensive / Evasion / Resistance";
 }
+// why a Detached Body Part can't Change Position by itself (positions.js moveTo), or ""
+const detStuck = st =>
+  st.cur && st.cur.detOf && ["Hips", "Ass", "Genitalia"].includes(st.cur.detPart) && !detFloat(st)
+    ? st.cur.detPart + " can't move on its own (only while Floating or Airborne)"
+    : "";
+const detFloat = st => {
+  const o = tabOf(st.cur.detOf);
+  return [st, o].some(x => x && ["Airborne", "Floating"].includes(elevOf(x)));
+};
+// what a Grapple (a Lewd Roll for the Ass and Genitalia) can Pull Off: parts Bound by st; the Lower Body, Hips, Ass and Genitalia once
+// anything of theirs is Bound by st
+function detPull(st, t, k) {
+  const B = Object.keys(t.bound || {}).filter(
+    p => t.bound[p] && (t.boundBy || {})[p] && t.boundBy[p].by === TAB_ID(st)
+  );
+  if (!B.length) return [];
+  return k === "LEW"
+    ? ["Ass", "Genitalia"]
+    : B.filter(n => detKind(n)).concat(["Lower Body", "Hips"].filter(n => detEligible(t).includes(n)));
+}
+
 REG("Disarming Smile", {
   ability: { once: "battle", ok: () => (inBattle() ? "" : "Start the battle first"), use: () => disarmingSmile() }
 });
@@ -2216,3 +2623,103 @@ REG("Extreme Stretchiness", {
     return OFFR.includes(key) && !rollTargets().some(t => rangeBetween(st, t) === "Distant");
   }
 });
+// the Zones a roll can reach when Body Parts are Detached: "" = as usual
+function detZone(t, z) {
+  if (!t.cur) return "";
+  if (t.cur.detOf) return DET_KIND[detKind(t.cur.detPart)].zones.includes(z) ? "" : "Not on their " + t.cur.detPart;
+  const d = detList(t).find(n => (DET_LOST[n] || []).includes(z));
+  return d ? "Their " + d + " is Detached" : "";
+}
+// Unusual Penetration (Semi-Solid): "Violate can be used on them to Penetrate Any Body Part of theirs"
+const blobZone = (t, type, z) => (type === "VIO" && ["NE", "B", "N"].includes(z) && blobGel(t) ? "ok" : "");
+function blobOpts() {
+  const e = fxFlag(ST, "stuck"),
+    L = e
+      ? [["esc", "Stuck: Escape Roll (50 or more, 1 AP)"]].concat(
+          e.flags.item ? [["drop", "Stuck: Drop the Item"]] : []
+        )
+      : [];
+  if (!blobGel(ST)) return L;
+  const G = new Set(ST.chars.filter(o => !o.head && blobMain(BYKEY[o.key])).map(o => BYKEY[o.key].g));
+  return L.concat(
+    E.filter(x => blobMain(x) && G.has(x.g) && !ST.chars.some(o => o.key === x.key)).map(x => [
+      x.key,
+      "Exchange " + x.g + " for " + x.n + " (1 AP)"
+    ])
+  );
+}
+// "If they have Attacked with an Item, they can Drop it to immediately free themselves": it goes to the Character they Attacked
+function stuckDrop(st) {
+  const e = fxFlag(st, "stuck"),
+    t = e && tabOf(e.flags.stuck),
+    w = e && st.items.find(x => x.id === e.flags.item);
+  if (!t || !w) return false;
+  st.items.splice(st.items.indexOf(w), 1);
+  w.eq = false;
+  t.items.push(w);
+  return stuckEnd(st, itemName(w) + " Dropped: now in " + tabName(t) + "'s Inventory");
+}
+const RANGED_ITEM = /\bRange: (Far|Distant)|Ammo|Ranged/;
+const blobMain = e =>
+  !!e &&
+  e.b === "Body" &&
+  e.s === "Main" &&
+  !["Form", "Tentacle", "Non-Human", "Mind", "Personality"].includes(e.g) &&
+  !(e.fl && e.fl.formFixed);
+// Liquid: "Characters will begin with a Max of Three Uses per Battle. This Max will be raised by +1 Every Three Levels"; Enemies by Category
+const blobMax = st =>
+  st.id.type === "Enemy"
+    ? { Lowly: 1, Monstrous: 2, Devil: 3, Fiend: 4, Lord: 5 }[(st.enemy || {}).cat] || 1
+    : 3 + fl(Math.max(1, st.lvl.level | 0) / 3);
+// "Automatically Escape anything Binding or Penetrating them", "Unequipping all Items"; returns why they can't turn Liquid, or ""
+function blobLiquify(st, o) {
+  if (st.cur.inBattle) {
+    if ((st.cur.blobUses | 0) >= blobMax(st)) return "Liquid: no uses left this Battle (" + blobMax(st) + ")";
+    st.cur.blobUses = (st.cur.blobUses | 0) + 1;
+    st.cur.blobTurn = st.cur.turn;
+  }
+  o.blobWas = o.blobPrev;
+  const F = Object.keys(st.bound || {}).filter(p => st.bound[p]),
+    P = Object.keys(st.pen || {}).filter(h => (st.pen[h] | 0) > 0),
+    I = (st.items || []).filter(x => x.eq && !x.dropped);
+  F.forEach(p => freeLimb(st, p));
+  P.forEach(h => {
+    st.pen[h] = 0;
+    if (st.penBy) delete st.penBy[h];
+  });
+  (st.peApplied || []).slice().forEach(r => {
+    const by = tabOf(r.by) || st;
+    if (r.src) by.items.push(Object.assign(r.src, { eq: false, dropped: true }));
+    peEvent(st, r, "removed");
+  });
+  st.peApplied = [];
+  I.forEach(x => (x.eq = false));
+  stuckEnd(st, "Liquid");
+  st.log.unshift({
+    title: "Amorphous Blob: Liquid",
+    body:
+      [
+        F.length ? F.join(", ") + " freed" : "",
+        P.length ? P.join(", ") + " no longer Penetrated" : "",
+        I.length ? I.length + " Item(s) Unequipped" : ""
+      ]
+        .filter(Boolean)
+        .join(" · ") || "a formless Puddle",
+    turn: st.cur.turn,
+    t: Date.now()
+  });
+  return "";
+}
+function stuckEnd(st, why) {
+  const e = fxFlag(st, "stuck");
+  if (!e) return "";
+  const t = tabOf(e.flags.stuck);
+  [st, t].forEach(x => x && (x.temps = x.temps.filter(f => !(f.flags && f.flags.stuck))));
+  return "Unstuck" + (why ? " (" + why + ")" : "");
+}
+// Magical Weakness: "Any Struggle or Resistance Rolls they make against Magic will be Halved (Rounded Down)"
+function blobMagic(st, p, k, v) {
+  if (!["STR", "RES"].includes(k) || !blobGel(st)) return v;
+  const e = p.sr && E.find(x => x.n === p.sr && x.b !== "Item");
+  return ["SPELL", "CUR"].includes(p.type) || (e && e.b === "Magic") ? fl(v / 2) : v;
+}

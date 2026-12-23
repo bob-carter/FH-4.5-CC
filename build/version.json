@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.277.0",
+  "version": "0.7.278.0",
   "changelog": [
+    {
+      "v": "0.7.278.0",
+      "date": "2026-12-23",
+      "notes": [
+        "Detachable: a Detached Body Part has its own sheet, Position and Rolls and shares its Character's AP and Mana; Pull Off, Sliced, Strong Impact on the Lower Body and Hips, being Bound and carried, and the cost to move.",
+        "Multi-Headed: each Extra Head's own Main Mind, Voice, Personality, Hair, Eyes and Lips; every Extra Bonus (Motionless Casting, Incantation, Mana Porosity, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit); Headwear needs every Head.",
+        "Amorphous Blob: Stuck, Halved Pacification Equipment, Limited Transformation, Unusual Penetration, Struggle and Resistance Halved against Magic, and Liquid's escape, unequipping and uses per Battle.",
+        "Unbirth Reincarnation: its requirements, the Escape challenge, the Child and its Pregnancy, the Living Doll, and Unconditional Love's gifts."
+      ]
+    },
     {
       "v": "0.7.277.0",
       "date": "2026-12-23",

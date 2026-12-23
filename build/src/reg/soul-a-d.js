@@ -1145,6 +1145,11 @@ function breathCorr() {
   const S0 = REGS["Draconic Spirit"].special;
   return { breath: 1, dmg: S0.dmg(), dense: 1, name: "Breath", why: S0.ok(), after: S0.after };
 }
+// Multi-Headed's Extra Bonus: "+1 Extra AP for Breath Attack per Extra Head above 0 HP. Each Head can perform a Breath Attack and has its
+// own individual cooldown": the Head's last Breath, and the Extra AP not used yet this Turn
+const breathLast = (st, h) =>
+  h && mhBonusOn(st, "Draconic Spirit") ? (st.cur.breathHeads || {})[h] | 0 : st.cur.breathTurn | 0;
+const breathFree = st => (st.cur.breathFree === st.cur.turn ? 0 : mhMore(st, "Draconic Spirit"));
 REG("Draconic Spirit", {
   order: 20,
   special: {
@@ -1155,12 +1160,13 @@ REG("Draconic Spirit", {
     aoe: "group",
     anyRange: 1,
     noAP: 1,
-    once: "turn",
     ok: () => {
       const m = mouthShut();
       if (m) return m;
-      if (ST.cur.breathTurn | 0 && ST.cur.turn <= (ST.cur.breathTurn | 0) + 1)
-        return "Breath is cooling down (again on turn " + ((ST.cur.breathTurn | 0) + 2) + ")";
+      const last = breathLast(ST, ST.roll.breathHead);
+      if (last && ST.cur.turn <= last + 1) return "Breath is cooling down (again on turn " + (last + 2) + ")";
+      if (ST.roll.breathHead && !mhHeads(ST).includes(ST.roll.breathHead) && mhBonusOn(ST, "Draconic Spirit"))
+        return "that Head is at 0 HP";
       const g = ENC.groups.find(x => x.id === ST.roll.vsGroup);
       const far =
         g &&
@@ -1170,9 +1176,13 @@ REG("Draconic Spirit", {
           .find(t => rangeBetween(ST, t) === "Distant");
       return far && drakeTal(ST) !== "Long Distant" ? "Distant groups need the Long Distant talent" : "";
     },
-    ui: () => `<div><label>AP into Breath</label>${num("roll.breathAP", ST.roll.breathAP | 0, "s", "min=0")}</div>`,
+    ui: () =>
+      `<div><label>AP into Breath${breathFree(ST) ? " (" + breathFree(ST) + " Extra AP added)" : ""}</label>${num("roll.breathAP", ST.roll.breathAP | 0, "s", "min=0")}</div>` +
+      (mhBonusOn(ST, "Draconic Spirit")
+        ? `<div><label>Breath of</label>${sel("roll.breathHead", [["", "Head"]].concat(mhHeads(ST).map(h => [h, h])), ST.roll.breathHead || "")}</div>`
+        : ""),
     dmg: () => {
-      const n = Math.min(ST.roll.breathAP | 0, ST.cur.ap | 0);
+      const n = Math.min(ST.roll.breathAP | 0, ST.cur.ap | 0) + breathFree(ST);
       let d = 20 + 20 * n;
       if (drakeTal(ST) === "Rapid Breath") d = fl(d / 4);
       if (drakeTal(ST) === "Power Breath") d *= 3;
@@ -1181,9 +1191,13 @@ REG("Draconic Spirit", {
     after: () => {
       const n = Math.min(ST.roll.breathAP | 0, ST.cur.ap | 0);
       if (auto("abilityCost")) ST.cur.ap -= n;
-      ST.cur.breathTurn = ST.cur.turn;
+      const free = breathFree(ST);
+      if (mhBonusOn(ST, "Draconic Spirit") && ST.roll.breathHead)
+        (ST.cur.breathHeads = ST.cur.breathHeads || {})[ST.roll.breathHead] = ST.cur.turn;
+      else ST.cur.breathTurn = ST.cur.turn;
+      if (free) ST.cur.breathFree = ST.cur.turn;
       if ((ST.roll.imbue || []).includes("Malignus")) {
-        const d = 20 + 20 * n;
+        const d = 20 + 20 * (n + free);
         addEffect(ST, {
           name: "Malignus Breath",
           src: "Draconic Spirit",

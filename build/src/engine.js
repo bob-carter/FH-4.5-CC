@@ -866,6 +866,7 @@ function itemProps(e, o) {
     const m = meta.match(/Weight: (\w+)/);
     w = m ? (WEIGHTS[m[1]] ?? 0) : 0;
   }
+  if (o && o.dollW != null) w = o.dollW; // a Living Doll: half of their WC
   if (o && o.pod && o.podOD != null) od = o.podOD | 0; // Piece of Divine (Ascension): OD Based On Max SP
   if (od === null) {
     const m = meta.match(/OD:? (\d+)\/(\d+)/);
@@ -1032,6 +1033,7 @@ function compute(st) {
     }
     if (e.n === "Multi-Headed") {
       for (let i = 1; i <= vOf(o); i++) addPart("Extra Head " + i, 20, -40, null, e.n);
+      mhExtraParts(st, o).forEach(p => addPart(p[0], p[1], p[2], null, e.n)); // the Horns or Tongues of the Extra Heads
     }
     if (e.n === "Multi-Tailed") {
       for (let i = 1; i <= vOf(o); i++) addPart("Tail " + (i + 1), 20, -20, "SEN_TAIL", e.n);
@@ -1051,6 +1053,7 @@ function compute(st) {
   parts.forEach(p => {
     if (p.src && /Arm|Leg|Head|Horn|Tongue|Tail|Tentacle/.test(p.n)) p.def = 1;
   });
+  detachParts(st, parts); // Detachable: what is Detached isn't on them; a Detached Body Part is only itself
   C.parts = parts;
   // an Enemy Horde: every body part's HP × the number of members (Base Mechanics p.91)
   const hordeN = st.id.type === "Enemy" && st.enemy && st.enemy.horde ? Math.max(1, st.enemy.members | 0) : 1;
@@ -1387,6 +1390,13 @@ function compute(st) {
       if (bx) {
         const prev = scale;
         scale = (k, v) => bx(k, prev ? prev(k, v) : v);
+      }
+    }
+    {
+      const hx = CHARBOOK(e.b) ? mhScale(st, e, o) : null; // Multi-Headed: Hair and Lips per Head, Mana Porosity's Extra Bonus
+      if (hx) {
+        const prev = scale;
+        scale = (k, v) => hx(k, prev ? prev(k, v) : v);
       }
     }
     // an item given away with a multiplier (o.charityX: Virtue Embodiment's Charity): its MM is multiplied
@@ -1773,7 +1783,7 @@ function compute(st) {
     const sp = e && AP_ONLY[e.n];
     if (!sp || o.on === false || (kind === "trait" && traitsOff)) continue;
     if (CHARBOOK(e.b) && (F.blank[e.g] || (F.replaced || {})[e.g]) && e.s === "Main") continue;
-    const ap = ((e.m && e.m.AP) | 0) + (sp.extra ? sp.extra(o) | 0 : 0); // extra: a tier's own AP on that part (Tail types)
+    const ap = ((e.m && e.m.AP) | 0) + (sp.extra ? sp.extra(o, st, hpOf) | 0 : 0); // extra: a tier's own AP on that part (Tail types)
     if (!ap) continue;
     if (sp.label === "Tentacle") {
       tentMains++;

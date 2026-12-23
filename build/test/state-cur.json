@@ -1761,6 +1761,71 @@
    "lifetime": "turn",
    "note": "Border Crossing: the turn pushes and throws are aimed at the Portals",
    "cleared": []
+  },
+  "detOf": {
+   "lifetime": "saved",
+   "note": "a Detached Body Part's sheet: whose it is",
+   "cleared": []
+  },
+  "detPart": {
+   "lifetime": "saved",
+   "note": "a Detached Body Part's sheet: which Body Part",
+   "cleared": []
+  },
+  "detAp": {
+   "lifetime": "saved",
+   "note": "a Detached Body Part: the AP it last shared with the Character",
+   "cleared": []
+  },
+  "detMm": {
+   "lifetime": "saved",
+   "note": "a Detached Body Part: the Mana it last shared with the Character",
+   "cleared": []
+  },
+  "detNow": {
+   "lifetime": "scratch",
+   "note": "Detachable: the Body Parts a blow knocks off once its Damage is taken",
+   "cleared": []
+  },
+  "breathHeads": {
+   "lifetime": "battle",
+   "note": "Multi-Headed, Draconic Spirit: the turn each Extra Head last used its Breath",
+   "cleared": []
+  },
+  "breathFree": {
+   "lifetime": "turn",
+   "note": "Multi-Headed, Draconic Spirit: the turn the Extra Breath AP was used",
+   "cleared": []
+  },
+  "abilN": {
+   "lifetime": "turn",
+   "note": "an ability with extra uses a Turn: [turn, uses]",
+   "cleared": []
+  },
+  "blobUses": {
+   "lifetime": "battle",
+   "note": "Amorphous Blob: times turned Liquid this Battle",
+   "cleared": []
+  },
+  "blobTurn": {
+   "lifetime": "turn",
+   "note": "Amorphous Blob: the turn they turned Liquid",
+   "cleared": []
+  },
+  "stuckTry": {
+   "lifetime": "turn",
+   "note": "Stuck: the turn an Escape Roll was made to get Unstuck",
+   "cleared": []
+  },
+  "child": {
+   "lifetime": "saved",
+   "note": "Unbirth Reincarnation: whose Child they were reborn as",
+   "cleared": []
+  },
+  "livingDoll": {
+   "lifetime": "saved",
+   "note": "Unbirth Reincarnation with Item Factory: who made them a Living Doll",
+   "cleared": []
   }
  }
 }

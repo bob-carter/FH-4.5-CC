@@ -109,12 +109,19 @@ REG("Blindfold", {
 });
 // Items, Brainwashing Headphones: only one on the Head at a time, and none on a character wearing Headphones or Earmuffs
 // (Earwear tier 1 / 2). Returns why it can't be placed on T, or ""
-function bwHeadBlock(T, e) {
+function bwHeadBlock(T, e, part) {
+  // Multi-Headed: each Head wears its own
+  if (e && /^Extra Head/.test(part || "")) {
+    return (T.peApplied || []).some(r => r.key === e.key && r.part === part)
+      ? "that Head already has " + e.n + " on"
+      : "";
+  }
   // Trance Goggles, Blindfold: Only One placed on or Equipped to the Head at one time
   if (e && (e.n === "Trance Goggles" || e.n === "Blindfold")) {
     const isTG = k => BYKEY[k] && BYKEY[k].n === e.n;
-    return (T.peApplied || []).some(r => isTG(r.key)) || (T.items || []).some(o => o.eq && !o.dropped && isTG(o.key))
-      ? tabName(T) + " already has " + e.n + " on"
+    return (T.peApplied || []).some(r => isTG(r.key) && !/^Extra Head/.test(r.part || "")) ||
+      (T.items || []).some(o => o.eq && !o.dropped && isTG(o.key))
+      ? tabName(T) + " already has " + e.n + " on the Head"
       : "";
   }
   if (!e || e.n !== "Brainwashing Headphones") return "";
@@ -583,7 +590,14 @@ function pePlaceRule(T, o, a) {
   const e = BYKEY[o.key];
   if (!e) return "";
   if (o.locked) return "it is locked with a Special Key: unlock it first";
-  if ((e.s === "Headwear" || e.s === "Collars") && !a.at && a.part && a.part !== "Head" && a.zone !== "O")
+  if (
+    (e.s === "Headwear" || e.s === "Collars") &&
+    !a.at &&
+    a.part &&
+    a.part !== "Head" &&
+    a.zone !== "O" &&
+    !(e.s === "Headwear" && /^Extra Head/.test(a.part))
+  )
     return (e.s === "Collars" ? "a Collar" : "Headwear") + " must Target the Head";
   if (
     e.s === "Collars" &&

@@ -252,6 +252,7 @@ REG("Motionless Casting", {
   rules: { motionless: 1 },
   ability: {
     once: "turn",
+    more: () => mhMore(ST, "Motionless Casting"), // Multi-Headed: +1 Extra Spell Cast per Extra Head above 0 HP
     use: () => {
       ST.cur.motionless = 1;
       delete ST.cur.incant;
@@ -308,13 +309,122 @@ const MH_BONUS = [
   "Sharp Fangs",
   "Draconic Spirit"
 ];
+// "Each Head they have can be given their own Individual Main Characteristic of the following": a record in st.chars with o.head (1 …
+// 7: the Extra Head it belongs to), kept up to date from the Multi-Headed row (o.heads {head: {group: key}})
+const MH_GROUPS = ["Mind", "Voice", "Personality", "Hair", "Eyes", "Lips"];
+const mhRec = st => recOf(st, "Multi-Headed");
+const mhBonusOn = (st, n) => {
+  const o = mhRec(st);
+  return !!o && o.on !== false && o.mhBonus === n && hasName(st, n) ? o : null;
+};
+// the Extra Heads above 0 HP (h: hpOf while the sheet is being worked out)
+const mhHeads = (st, h) => {
+  const o = mhRec(st),
+    f = h || (n => computeFor(st).hpOf(n)),
+    L = [];
+  for (let i = 1; o && i <= (o.v | 0); i++) if (f("Extra Head " + i) > 0) L.push("Extra Head " + i);
+  return L;
+};
+// how many more a Bonus gives now: one per Extra Head above 0 HP (Horny: per Extra Horn above 0 HP on one)
+const mhMore = (st, n, h) => (mhBonusOn(st, n) ? mhHeads(st, h).length : 0);
+function mhExtraParts(st, o) {
+  const n = o.mhBonus,
+    own = x => (st.chars || []).find(c => c.on !== false && BYKEY[c.key] && BYKEY[c.key].n === x),
+    out = [];
+  if (n === "Horny" && own(n)) for (let i = 1; i <= (o.v | 0); i++) out.push(["Extra Horns " + i, 1, -40]);
+  if (n === "Beast Tongue" && own(n))
+    for (let i = 1; i <= (o.v | 0); i++)
+      if (((o.tongues || {})[i] ?? own(n).tier) == 2) out.push(["Extra Tongue " + i, 1, -20]);
+  return out;
+}
+// the Head whose Hair and Lips count now: the one an incoming roll is aimed at (p.vsHead), else the one they roll with
+const mhNow = st => {
+  const p = (st.incoming || [])[0];
+  return (p && p.vsHead) || (p ? 0 : (st.roll && st.roll.myHead) | 0) || 0;
+};
+// Hair: "Mana will be calculated together while the Evasion Penalty from Hair will be calculated separately for Each Head"; Lips:
+// "calculated separately for Each Head"; Mana Porosity's Extra Bonus: "Hair MR is multiplied by the Total Amount of Heads"
+function mhScale(st, e, o) {
+  if (!["Hair", "Lips"].includes(e.g)) return null;
+  const m = (st.chars || []).find(c => c.on !== false && BYKEY[c.key] && BYKEY[c.key].n === "Multi-Headed");
+  if (!m) return o.head ? () => 0 : null;
+  const now = mhNow(st),
+    mine = e.s !== "Main" || (o.head | 0) === (now && (m.heads || {})[now] && m.heads[now][e.g] ? now : 0),
+    por =
+      m.mhBonus === "Mana Porosity" &&
+      (st.chars || []).some(c => c.on !== false && (BYKEY[c.key] || {}).n === "Mana Porosity");
+  return (k, v) => {
+    if (/^HAIRMR/.test(k)) return por ? v * (1 + (m.v | 0)) : v;
+    if (e.g === "Hair") return mine || !/^EVA/.test(k) ? v : 0;
+    return mine ? v : 0;
+  };
+}
+function mhSync(st) {
+  const o = mhRec(st),
+    H = (o && o.on !== false && o.heads) || {},
+    want = [];
+  if (!o && !st.chars.some(c => c.head)) return;
+  for (let i = 1; o && i <= (o.v | 0); i++)
+    MH_GROUPS.forEach(g => {
+      const k = (H[i] || {})[g];
+      if (k && BYKEY[k] && BYKEY[k].g === g && BYKEY[k].s === "Main") want.push([i, k]);
+    });
+  st.chars = st.chars.filter(c => !c.head || want.some(w => w[0] === c.head && w[1] === c.key));
+  want.forEach(([i, k]) => {
+    if (!st.chars.some(c => c.head === i && c.key === k))
+      st.chars.push({ id: uid(), key: k, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true, head: i });
+  });
+  // "Headwear Pacification Equipment will only take Effect if All Heads are Wearing the Same Item"
+  const n = o && o.on !== false ? o.v | 0 : 0;
+  (st.peApplied || []).forEach(r => {
+    if (!BYKEY[r.key] || BYKEY[r.key].s !== "Headwear") return;
+    const on = new Set(st.peApplied.filter(q => q.key === r.key && !(q.odMax && !(q.od > 0))).map(q => q.part)),
+      ok = !n || ["Head"].concat(Array.from({ length: n }, (_, i) => "Extra Head " + (i + 1))).every(h => on.has(h));
+    if (!ok && !r.dis) r.dis = r.headDis = true;
+    else if (ok && r.headDis) {
+      r.dis = false;
+      delete r.headDis;
+    }
+  });
+}
+const mhName = i => (i ? "Extra Head " + i : "Head");
 REG("Multi-Headed", {
   order: 5,
+  orders: { sync: 4, "always.sync": 4 },
   rules: { multiHeaded: 1 },
   entryUI(st, o, list, i) {
-    const L = MH_BONUS.filter(n => hasName(st, n));
-    if (!L.length) return "";
-    return `<div class="small" style="margin-top:4px">Extra Bonus ${sel(`${list}.${i}.mhBonus`, [["", "none"]].concat(L.map(n => [n, n])), o.mhBonus || "")} <span class="tiny muted">(only One; Animal Ears applied, the others by hand)</span></div>`;
+    const L = MH_BONUS.filter(n => hasName(st, n)),
+      p = list + "." + i,
+      N = Array.from({ length: Math.max(1, o.v | 0) }, (_, j) => j + 1),
+      tiers = (n, path, cur) => {
+        const e = E.find(x => x.n === n && x.b === "Body");
+        return N.map(
+          j =>
+            `<label class="inline tiny">${esc(mhName(j))} ${sel(path + "." + j, [["", "the same"]].concat(e.t.map((t, x) => [x, t[0]])), (cur || {})[j] ?? "", 'style="width:auto"')}</label>`
+        ).join(" ");
+      };
+    let h = "";
+    if (L.length)
+      h += `<div class="small" style="margin-top:4px">Extra Bonus ${sel(p + ".mhBonus", [["", "none"]].concat(L.map(n => [n, n])), o.mhBonus || "")} <span class="tiny muted">(only One)</span></div>`;
+    if (o.mhBonus === "Horny" && hasName(st, "Horny"))
+      h += `<div class="small">Horns: ${tiers("Horny", p + ".horns", o.horns)}</div>`;
+    if (o.mhBonus === "Beast Tongue" && hasName(st, "Beast Tongue"))
+      h += `<div class="small">Tongues: ${tiers("Beast Tongue", p + ".tongues", o.tongues)}</div>`;
+    h += `<details class="small" style="margin-top:4px"><summary>Each Head's own Main Characteristics</summary>${N.map(
+      j =>
+        `<div style="margin-top:4px"><b>${esc(mhName(j))}</b> ${MH_GROUPS.map(
+          g =>
+            `<label class="inline tiny">${g} ${sel(
+              p + ".heads." + j + "." + g,
+              [["", "none"]].concat(
+                E.filter(e => e.b === "Body" && e.g === g && e.s === "Main").map(e => [e.key, e.n])
+              ),
+              ((o.heads || {})[j] || {})[g] || "",
+              'style="width:auto"'
+            )}</label>`
+        ).join(" ")}</div>`
+    ).join("")}</details>`;
+    return h;
   },
   // Animal Ears: +5 Evasion per Additional Head
   mods(st, o) {
@@ -326,6 +436,27 @@ REG("Multi-Headed", {
     const sr = curSR(),
       part = (sr && sr.part) || Rl.vsPart || "";
     return /Head/.test(part) && Rl.type === "ATT" ? v + 10 * (o.v | 0) : v;
+  },
+  // which Head they use (its Lips), and which Head of theirs a roll is aimed at (its Hair or Lips)
+  always: {
+    sync: mhSync,
+    rollUI(st, rtype) {
+      const o = mhRec(st),
+        t = rollTargets()[0],
+        to = t && t !== st && rollTargets().length === 1 ? mhRec(t) : null,
+        ors = x => [[0, "Head"]].concat(Array.from({ length: x.v | 0 }, (_, i) => [i + 1, mhName(i + 1)])),
+        oral = ["LEW", "VIO"].includes(rtype);
+      let h = "";
+      if (o && o.heads && oral)
+        h += `<div><label>The Head they use</label>${sel("roll.myHead", ors(o), st.roll.myHead | 0)}</div>`;
+      if (to && to.heads && ((oral && st.roll.vsZone === "O") || (rtype === "GRA" && st.roll.vsPart === "Hair")))
+        h += `<div><label>Which of their Heads</label>${sel("roll.vsHead", ors(to), st.roll.vsHead | 0)}</div>`;
+      return h || undefined;
+    },
+    send(st, P, t) {
+      const m = /^Extra Head (\d+)/.exec(P.part || "");
+      if (t && t !== st && mhRec(t) && mhRec(t).heads) P.vsHead = m ? +m[1] : st.roll.vsHead | 0;
+    }
   }
 });
 // Multi-Breasted: MR bonus by the Main Nipples, × the same factor as the MM bonus (×2 per extra pair), ×3 with Supercharged: Nipples

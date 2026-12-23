@@ -20490,62 +20490,6 @@
    "s": "built",
    "where": "entry Unbirth Reincarnation (its data / registry record)"
   },
-  "Body|Unbirth Reincarnation|Unlike a normal Stage of Penetration, it is impossible for the Opponent to Challenge them with their": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
-  "Body|Unbirth Reincarnation|Once the Opponent has reached Stage 6, they are Defeated and are transformed into her 'Child'. She w": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
-  "Body|Unbirth Reincarnation|Unbirth Reincarnation cannot be used if Opponent is under the influence of a Monumental / Magnificen": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
-  "Body|Unbirth Reincarnation|If combined with Item Factory, her newly born 'Child' can be transformed into a Living Doll. A Livin": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
-  "Body|Unbirth Reincarnation|They can be Equipped by spending 2 AP, allowing whoever Equipped them the ability to utilize their T": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
-  "Body|Unbirth Reincarnation|When Birthed, the Mother can give it Any Two of the following Item Modifications:": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
-  "Body|Unbirth Reincarnation|- Material Means": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
-  "Body|Unbirth Reincarnation|- Size Matters": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
-  "Body|Unbirth Reincarnation|- Gemstone Accessory": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
-  "Body|Unbirth Reincarnation|- Enhanced Armory": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
-  "Body|Unbirth Reincarnation|- Malice Infused": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
-  "Body|Unbirth Reincarnation|- Sentimental Memento": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
-  "Body|Unbirth Reincarnation|- Magick Foci": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
-  "Body|Unbirth Reincarnation|- Artifact of Power": {
-   "s": "gap",
-   "why": "Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not"
-  },
   "Body|Unconditional Love|Requires Breedable, Nursery, or Baby Factory | Requires Unbirth Reincarnation or Seedbed.": {
    "s": "text",
    "why": "Unconditional Love: a GM / narrative entry (no rule for the sheet to apply)"
@@ -21986,85 +21930,13 @@
    "s": "built",
    "where": "entry Legless (its data / registry record)"
   },
-  "Body|Multi-Headed|Each Head they have can be given their own Individual Main Characteristic of the following:": {
-   "s": "gap",
-   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
-  },
-  "Body|Multi-Headed|- Mind": {
-   "s": "gap",
-   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
-  },
-  "Body|Multi-Headed|- Voice": {
-   "s": "gap",
-   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
-  },
-  "Body|Multi-Headed|- Personality": {
-   "s": "gap",
-   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
-  },
-  "Body|Multi-Headed|- Hair": {
-   "s": "gap",
-   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
-  },
-  "Body|Multi-Headed|- Eyes": {
-   "s": "gap",
-   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
-  },
-  "Body|Multi-Headed|- Lips": {
-   "s": "gap",
-   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
-  },
-  "Body|Multi-Headed|Roll Bonuses and Penalties from Mind / Voice / Personality / Eyes for Each Head are calculated toget": {
-   "s": "gap",
-   "why": "Multi-Headed: only the +10 Attack against their Heads and the 0-HP Head penalty are applied: per-Head Main Characteristics, the per-Head bonuses (Motionless Casting, Incantation, Mana Porosity, Animal Ears, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit) and the Headwear rule aren't (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Multi-Headed|A Character can have a Max of Seven Extra Heads. The Number of Secondary Body Characteristics will n": {
    "s": "built",
    "where": "entry Multi-Headed (its data / registry record)"
   },
-  "Body|Multi-Headed|Certain Characteristics will grant Extra Bonuses when chosen. If a Character qualifies for Multiple ": {
-   "s": "gap",
-   "why": "Multi-Headed: the Extra Bonuses for Certain Characteristics aren't built (claim check v34)"
-  },
-  "Body|Multi-Headed|Motionless Casting | +1 Extra Spell Cast per Extra Head above 0 HP.": {
-   "s": "gap",
-   "why": "Multi-Headed: only the +10 Attack against their Heads and the 0-HP Head penalty are applied: per-Head Main Characteristics, the per-Head bonuses (Motionless Casting, Incantation, Mana Porosity, Animal Ears, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit) and the Headwear rule aren't (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Multi-Headed|Incantation | +1 Extra Spell Cast per Extra Head above 0 HP.": {
-   "s": "gap",
-   "why": "Multi-Headed: only the +10 Attack against their Heads and the 0-HP Head penalty are applied: per-Head Main Characteristics, the per-Head bonuses (Motionless Casting, Incantation, Mana Porosity, Animal Ears, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit) and the Headwear rule aren't (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Multi-Headed|Mana Porosity | Hair MR is multiplied by the Total Amount of Heads.": {
-   "s": "gap",
-   "why": "Multi-Headed: only the +10 Attack against their Heads and the 0-HP Head penalty are applied: per-Head Main Characteristics, the per-Head bonuses (Motionless Casting, Incantation, Mana Porosity, Animal Ears, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit) and the Headwear rule aren't (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Multi-Headed|Animal Ears | +5 Evasion per Additional Head. Loud Noise Penalty is multiplied per Head.": {
-   "s": "gap",
-   "why": "Multi-Headed: only the +10 Attack against their Heads and the 0-HP Head penalty are applied: per-Head Main Characteristics, the per-Head bonuses (Motionless Casting, Incantation, Mana Porosity, Animal Ears, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit) and the Headwear rule aren't (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Multi-Headed|Horny | +1 Extra Horn Attack per Extra Horn above 0 HP. Each Head can be given a Different Horn.": {
-   "s": "gap",
-   "why": "Multi-Headed: only the +10 Attack against their Heads and the 0-HP Head penalty are applied: per-Head Main Characteristics, the per-Head bonuses (Motionless Casting, Incantation, Mana Porosity, Animal Ears, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit) and the Headwear rule aren't (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Multi-Headed|Beast Tongue | +1 AP for Tongue per Extra Head. Each Head can be given a Different Tongue.": {
-   "s": "gap",
-   "why": "Multi-Headed: only the +10 Attack against their Heads and the 0-HP Head penalty are applied: per-Head Main Characteristics, the per-Head bonuses (Motionless Casting, Incantation, Mana Porosity, Animal Ears, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit) and the Headwear rule aren't (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Multi-Headed|Sharp Fangs | +1 Extra Bite Attack per Extra Head above 0 HP.": {
-   "s": "gap",
-   "why": "Multi-Headed: only the +10 Attack against their Heads and the 0-HP Head penalty are applied: per-Head Main Characteristics, the per-Head bonuses (Motionless Casting, Incantation, Mana Porosity, Animal Ears, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit) and the Headwear rule aren't (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Multi-Headed|Draconic Spirit | +1 Extra AP for Breath Attack per Extra Head above 0 HP. Each Head can perform a B": {
-   "s": "gap",
-   "why": "Multi-Headed: only the +10 Attack against their Heads and the 0-HP Head penalty are applied: per-Head Main Characteristics, the per-Head bonuses (Motionless Casting, Incantation, Mana Porosity, Animal Ears, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit) and the Headwear rule aren't (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Multi-Headed|Having Additional Heads does make Targeting them much easier. Opponents are granted +10 Attack per E": {
    "s": "built",
    "where": "entry Multi-Headed (its data / registry record)"
-  },
-  "Body|Multi-Headed|Headwear Pacification Equipment will only take Effect if All Heads are Wearing the Same Item.": {
-   "s": "gap",
-   "why": "Multi-Headed: only the +10 Attack against their Heads and the 0-HP Head penalty are applied: per-Head Main Characteristics, the per-Head bonuses (Motionless Casting, Incantation, Mana Porosity, Animal Ears, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit) and the Headwear rule aren't (Body read claim by claim, 2026-10-29)"
   },
   "Body|Multi-Headed|All Offensive, Evasion, Escape, Struggle, and Resistance Rolls suffer a -10 Penalty per Head reduced": {
    "s": "built",
@@ -22518,18 +22390,6 @@
    "s": "built",
    "where": "entry Amorphous Blob (its data / registry record)"
   },
-  "Body|Stuck|While they might be Solid, their Body is still gelatinous enough that anything striking them with en": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Stuck|Stuck will Disable Evasion for Both the Character Themselves and the Opponent. Additionally, this wi": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Stuck|Both the Character Themselves and the Opponent can become Unstuck if either makes an Escape Roll Equ": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Physical Resilience|Their body becomes quite malleable and squishy. Their defense against Physical has increased, giving": {
    "s": "built",
    "where": "entry Amorphous Blob (its data / registry record)"
@@ -22545,86 +22405,6 @@
   "Body|Super Gelatinous|10 + (Grappling Character BPD - Bound Opponent BPD) = Bound Roll Strength": {
    "s": "built",
    "where": "entry Amorphous Blob (bindBase, Semi-Solid)"
-  },
-  "Body|Super Gelatinous|Pacification Equipment can't hold them down either. The Roll Strength of Any Pacification Equipment ": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Super Gelatinous|Even better is their ability to Grapple with their Gelatinous Body. They can initiate a Grapple Roll": {
-   "s": "gap",
-   "why": "Amorphous Blob: Super Gelatinous's Main Body Grapple that Binds Multiple Body Parts isn't built (only its Bound Roll Strength) (claim check v44)"
-  },
-  "Body|Limited Transformation|Their Body is loose enough to allow them to change it at will. One Main Body Characteristic (General": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Limited Transformation|Secondary Body Characteristics cannot be used if their requirements are not meant. Mind and Personal": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Unusual Penetration|Nothing can get Stuck inside them in this State, but in exchange they have become a little too easy ": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Non-Erotic / Breast / Nipples|Stage 1 | N/A | Huh?!": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Non-Erotic / Breast / Nipples|Stage 2 | Double Pleasure, Mana Loss & Sensitivity Roll Damage | Hey, Stop That!": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Non-Erotic / Breast / Nipples|Stage 3 | Double Pleasure, Mana Loss & Sensitivity Roll Damage | You're Going Too Far!": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Non-Erotic / Breast / Nipples|Stage 4 | Triple Pleasure, Mana Loss & Sensitivity Roll Damage | This Feels So Strange!": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Non-Erotic / Breast / Nipples|Stage 5 | Triple Pleasure, Mana Loss & Sensitivity Roll Damage | Too Far!": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Non-Erotic / Breast / Nipples|Stage 6: Special (Optional) | Quadruple Pleasure, Mana Loss & Sensitivity Roll Damage | Wow, That's ": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Magical Weakness|Magic can greatly disrupt and twist them in this State. All Energy Blasts and Combat Spells inflict ": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Puddle Defense|Their body loses all semblance of a solid appearance and they transform into a formless Puddle. They": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Puddle Defense|Costs 0 AP. Lasts only 1 Turn per Use and can only be used a Limited Amount of Times in Battle.": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Heroine, Villain, & Distinguished Only|Characters will begin with a Max of Three Uses per Battle. This Max will be raised by +1 Every Three": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Enemy Only|Lowly | 1": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Enemy Only|Monstrous | 2": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Enemy Only|Devil | 3": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Enemy Only|Fiend | 4": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Enemy Only|Lord | 5": {
-   "s": "gap",
-   "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
   },
   "Body|True Shapeshifter|The Character has full control over their Body. They can mold and shape it like clay, giving them th": {
    "s": "text",
@@ -22754,14 +22534,6 @@
    "s": "built",
    "where": "entry Detachable (its data / registry record)"
   },
-  "Body|Separating|The Detachable Body Part can be Removed or Reattached by the Character themselves for 1 AP. Even whe": {
-   "s": "gap",
-   "why": "Detachable: a Detached Body Part acting on its own (its own Actions at the Character's Dice Size) isn't modelled (claim check v31)"
-  },
-  "Body|Separating|All Reactionary Rolls are possible to perform for All Detached Body Parts. The exceptions are Ass an": {
-   "s": "gap",
-   "why": "Detachable: Reactionary Rolls for Detached Body Parts (Evasion Disabled for Ass and Genitalia) aren't modelled (claim check v31)"
-  },
   "Body|Separating|Others can forcibly Detach them as well. This can be done in Three Ways:": {
    "s": "text",
    "why": "Detachable: a heading for the three ways"
@@ -22769,30 +22541,6 @@
   "Body|Strong Impact|A powerful enough blow against a Detachable Body Part can Remove it from the Character. The Damage i": {
    "s": "built",
    "where": "entry Detachable (its data / registry record)"
-  },
-  "Body|Strong Impact|This method cannot be used to Remove their Ass or Genitalia. For the Lower Body or Hips, it would be": {
-   "s": "gap",
-   "why": "Detachable: the Lower Body or Hips knocked off against the Main Body's Max HP isn't built (only single body parts) (claim check v31)"
-  },
-  "Body|Pull Off|Any Detachable Body Part that has been Bound by the Opponent can be ripped right off. To accomplish ": {
-   "s": "gap",
-   "why": "Detachable: others ripping a Bound part off (Grapple at double its HP; Lewd for Ass / Genitalia), Severed separating it, and Detached parts having their own Position aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Pull Off|A Lewd Roll would be used instead to Remove their Ass or Genitalia. For the Lower Body, Hips, Ass, o": {
-   "s": "gap",
-   "why": "Detachable: others ripping a Bound part off (Grapple at double its HP; Lewd for Ass / Genitalia), Severed separating it, and Detached parts having their own Position aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Pull Off|Once Removed, the Opponent can either keep the now Detached Body Part or let it go. If let go, it wi": {
-   "s": "gap",
-   "why": "Detachable: Pull Off (keeping or letting go of the Detached Body Part) isn't built (claim check v31)"
-  },
-  "Body|Sliced|Successful affliction of Severed will cause the Detachable Body Part to be easily separated. This wi": {
-   "s": "gap",
-   "why": "Detachable: others ripping a Bound part off (Grapple at double its HP; Lewd for Ass / Genitalia), Severed separating it, and Detached parts having their own Position aren't built (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Binding|Detached Body Parts can still be Bound. This will Disable its Evasion and allow it to be freely carr": {
-   "s": "gap",
-   "why": "Detachable: Binding a Detached Body Part (carried around, not affecting the Character) isn't built (claim check v31)"
   },
   "Body|Effect Of Detached Body Parts On Character|Along with being unable to use the Detached Body Parts for Actions associated with them, the Charact": {
    "s": "built",
@@ -22837,14 +22585,6 @@
   "Body|Effect Of Detached Body Parts On Character|Snake Body | -20 | -20": {
    "s": "built",
    "where": "entry Detachable (its data / registry record)"
-  },
-  "Body|Effect Of Detached Body Parts On Character|The upside is that Any Body Parts currently Detached from them are considered wholly separate from t": {
-   "s": "gap",
-   "why": "Detachable: Detached Body Parts as wholly separate characters isn't modelled (claim check v31)"
-  },
-  "Body|Position & Movement|When Detached, they will have their own Position separate from the Main Body. Most are even capable ": {
-   "s": "gap",
-   "why": "Detachable: others ripping a Bound part off (Grapple at double its HP; Lewd for Ass / Genitalia), Severed separating it, and Detached parts having their own Position aren't built (Body read claim by claim, 2026-10-29)"
   },
   "Body|Character Bound|Due to their fabricated body, they are Immune to the following:": {
    "s": "built",

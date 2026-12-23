@@ -1,12 +1,12 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.277.0 (2026-12-23): 777 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.278.0 (2026-12-23): 715 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 1112 | 0 | 137 |
 | Items | 2572 | 0 | 95 |
-| Body | 1760 | 0 | 172 |
+| Body | 1823 | 0 | 110 |
 | Soul | 1393 | 0 | 259 |
 | Magic | 1771 | 0 | 79 |
 | Physical | 802 | 0 | 17 |
@@ -60,26 +60,14 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · new in the Doc of 2026-11-21: this piece isn't built (rule text) (lines 8355)
 - 1 · Power Armor: an Integrated Magic Trait's Mana Recovery going to the Special Gemstone (Gemstone Host) isn't built (lines 8765)
 
-## Body (172 claims)
+## Body (110 claims)
 
 - 94 · Cryptoid Symbiont: main effect missing (lines 4889, 4891, 4893, 4900 …)
-- 22 · Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29) (lines 3726, 3728, 3730, 3746 …)
-- 13 · Unbirth Reincarnation: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the Child / Pregnancy, the Embiggen bar and the Living Doll are not (lines 2323, 2325, 2327, 2329 …)
-- 9 · Multi-Headed: only the +10 Attack against their Heads and the 0-HP Head penalty are applied: per-Head Main Characteristics, the per-Head bonuses (Motionless Casting, Incantation, Mana Porosity, Animal Ears, Horny, Beast Tongue, Sharp Fangs, Draconic Spirit) and the Headwear rule aren't (Body read claim by claim, 2026-10-29) (lines 3484, 3492, 3494, 3496 …)
 - 9 · Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not (lines 4862, 4868, 4870, 4872 …)
-- 7 · Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34) (lines 3475, 3477, 3478, 3479 …)
-- 4 · Detachable: others ripping a Bound part off (Grapple at double its HP; Lewd for Ass / Genitalia), Severed separating it, and Detached parts having their own Position aren't built (Body read claim by claim, 2026-10-29) (lines 3912, 3914, 3920, 3956)
 - 3 · Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34) (lines 2941, 2953, 2955)
 - 1 · Hyper Sensitive Body: the Upper Portion's places (claim check v50) (lines 97)
 - 1 · Hyper Sensitive Body: the Lower Portion's places (claim check v50) (lines 98)
-- 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Super Giant (lines 2303)
 - 1 · White Projectile: on Wings, the extra Wing Evasion Roll and the Near limit aren't removed (note only) (note-only scan, 2026-10-29) (lines 2667)
-- 1 · Detachable: a Detached Body Part acting on its own (its own Actions at the Character's Dice Size) isn't modelled (claim check v31) (lines 3898)
-- 1 · Detachable: Reactionary Rolls for Detached Body Parts (Evasion Disabled for Ass and Genitalia) aren't modelled (claim check v31) (lines 3900)
-- 1 · Detachable: the Lower Body or Hips knocked off against the Main Body's Max HP isn't built (only single body parts) (claim check v31) (lines 3908)
-- 1 · Detachable: Pull Off (keeping or letting go of the Detached Body Part) isn't built (claim check v31) (lines 3916)
-- 1 · Detachable: Binding a Detached Body Part (carried around, not affecting the Character) isn't built (claim check v31) (lines 3924)
-- 1 · Detachable: Detached Body Parts as wholly separate characters isn't modelled (claim check v31) (lines 3952)
 - 1 · Modification Tentacle: the tier drop every second change (and losing Secondaries that need the old Main) is only noted (Body read claim by claim, 2026-10-29) (lines 5324)
 
 ## Soul (259 claims)

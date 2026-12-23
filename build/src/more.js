@@ -143,7 +143,7 @@ function devour(p, kind) {
   const n = "Devoured (" + kind + ")";
   const o = fxNamed(ST, n);
   // Vore-ior: a failed Escape Roll against it "will advance them by Two Stages"
-  const esc = kind === "Vore" && !!o && (p.done || []).includes("ESC");
+  const esc = !!o && (p.done || []).includes("ESC");
   const s = Math.min(6, (o ? o.stage | 0 : 0) + (esc ? 2 : 1));
   if (o) removeEffect(ST, o.id);
   const A = tabOf(p.fromId),
@@ -158,7 +158,10 @@ function devour(p, kind) {
     flags: s >= 6 ? { noMove: 1, devoured: p.fromId } : {},
     note: "Stage " + s + ": " + DEVOUR[s]
   });
-  const more = kind === "Vore" ? (s >= 6 ? voreFull(A, ST) : "") + (esc ? voreSens(A) : "") : "";
+  const more =
+    kind === "Vore"
+      ? (s >= 6 ? voreFull(A, ST) : "") + (esc ? voreSens(A) : "")
+      : (A ? " · " + sensAs(A, "P", 0, "Unbirth (Pussy)") : "") + (s >= 6 ? unbirthFull(A, ST) : "");
   return kind + " Stage " + s + ": " + DEVOUR[s] + (esc ? " (failed Escape: +2 Stages)" : "") + more;
 }
 

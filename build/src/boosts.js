@@ -56,6 +56,14 @@ function grantedTraits(st) {
       const k = TB_KEY(n);
       if (k && !out.some(x => x[0] === k)) out.push([k, s]);
     }
+  // an Equipped Living Doll: "allowing whoever Equipped them the ability to utilize their Traits"
+  if (REG_N)
+    dollsOn(st).forEach(V =>
+      V.traits.forEach(o => {
+        if (o.on !== false && BYKEY[o.key] && !out.some(x => x[0] === o.key))
+          out.push([o.key, "Living Doll (" + tabName(V) + ")"]);
+      })
+    );
   // an effect's Traits (Omniscience: the ones picked; an absorbed Soul gives a Characteristic instead: fx.grant)
   for (const fx of st.temps || [])
     for (const k of fx.traits || []) if (BYKEY[k] && !out.some(x => x[0] === k)) out.push([k, fx.name]);

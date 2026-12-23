@@ -694,6 +694,9 @@ REG("Cleave", {
   prompts: {
     // one Head Severed (0 HP) each time; Defeated once every Head is Severed (Multi-Headed: not before)
     cleaveYes() {
+      // Detachable: Severed can't "Defeat the Character with Cleave if their Head is Detachable"
+      if (detCan(ST, "Head"))
+        return log("Cleave", "Detachable: " + (detachTo(ST, "Head") || "the Head is already off") + ", not Defeated");
       const heads = C.parts.filter(p => /Head/.test(p.n)).map(p => p.n);
       const done = (ST.cur.cleaved = (ST.cur.cleaved || []).filter(n => heads.includes(n) && C.hpOf(n) <= 0)); // a Head that has HP again is back
       const h = heads.find(n => !done.includes(n));
