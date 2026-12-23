@@ -76,7 +76,7 @@ function summary(r,asOf){
     return md; }
 module.exports={check,extract,LABEL,summary};
 if(require.main===module){ const r=check(), a=process.argv.slice(2);
-  if(a[0]==="--summary"){ require("./gap-docs.js").write(); console.log("wrote CLAIMS-GAPS.md, REMAINING-GAPS.md and gap-priorities.html"); }
+  if(a[0]==="--summary"){ require("./gap-docs.js").write(); console.log("wrote CLAIMS-GAPS.md and gap-priorities.html"); }
   else if(a[0]==="--todo"){ r.open.slice(0,+(a[1]||40)).forEach(c=>console.log(c.line+"\t"+c.key)); console.log(r.open.length+" with no status"); }
   else if(a[0]==="--gaps"){ r.all.filter(c=>c.s==="gap").forEach(c=>console.log(c.line+"\t["+c.sec+"] "+c.text.slice(0,140)+"\n\t→ "+((c.st||{}).why||""))); }
   else if(a[0]==="--section"){ r.all.filter(c=>c.sec.includes(a[1])||c.ch.includes(a[1])).forEach(c=>console.log(c.line+"\t"+(c.s||"—").padEnd(8)+"["+c.sec+"] "+c.text.slice(0,150)+(c.checks.length?"  ⟵ "+c.checks.join(", "):""))); }

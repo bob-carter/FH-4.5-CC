@@ -1,1 +1,1 @@
-{"total":2444,"match":2444,"bad":[],"fresh":[],"gone":[]}
+{"total":2444,"match":2442,"bad":[{"id":"Item:T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)|H","step":"entry action","i":13,"what":["log"],"err":"","was":""},{"id":"Item:T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)|E","step":"entry action","i":13,"what":["log"],"err":"","was":""}],"fresh":[],"gone":[]}

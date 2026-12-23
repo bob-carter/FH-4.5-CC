@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.267.0",
+  "version": "0.7.268.0",
   "changelog": [
+    {
+      "v": "0.7.268.0",
+      "date": "2026-12-23",
+      "notes": [
+        "The ⚠ notes on entries (\"partly manual\", \"manual\") are rewritten from what the sheet is really missing today. About a hundred notes for things the sheet has done for a while are gone, the others say what is still left to do by hand, and entries with something missing but no note now have one."
+      ]
+    },
     {
       "v": "0.7.267.0",
       "date": "2026-12-23",

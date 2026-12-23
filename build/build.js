@@ -322,16 +322,8 @@ console.log("override guard: "+(OVR.skipped?"skipped (npm i -D acorn acorn-walk)
 console.log("claims ledger: "+CLM.all.length+" claims ("+CLM.books.join(", ")+"): "+Object.entries(CLM.count).map(([k,v])=>v+" "+require("./test/claims.js").LABEL(k)).join(", ")+(CLM.open.length?", "+CLM.open.length+" with no status":"")+"; "+CLM.entryReviewed+" reviewed by entry, not one by one (node build/test/claims.js)");
 // the unimplemented-entries report, from the registry and the data just built
 { const r=require("./test/report.js").write(); console.log("report: "+r.D.built+" / "+r.D.total+" entries have behaviour, "+r.D.rows.length+" left");
-  { const g=require("./test/gap-docs.js").write(CLM,r.D); console.log("gap documents: "+g.files.join(", ")+" ("+g.gaps+" gaps)"); }
-  // the sheet's advisories for entries that aren't fully implemented: open entries (not the "no effect" ones), narrative ones, and
-  // partly automated ones from the ruleset check (check-log.json: gap verdicts and the "Left:" part of a note, as in REMAINING-GAPS.md).
-  // The hand-written partial table (report-notes.json) only covers entries the check log doesn't have
-  const IMPL={}; r.D.rows.forEach(x=>{ if(x.blk==="NONE") return; IMPL[x.n]=x.blk==="GM"||x.blk==="ISEAL"?{s:"narrative",m:x.p||""}:{s:"open",m:x.p||""}; });
-  const CL=JSON.parse(fs.readFileSync(path.join(__dirname,"test","check-log.json"),"utf8")).entries, tidy=t=>t.replace(/\bv0\.\d+\.\d+: /g,"").replace(/[\s.;,]+$/,"").trim();
-  for(const [n,v] of Object.entries(CL)){ if(IMPL[n]) continue; const m=/(?:Left|Still rule text|still rule text)\s*:?\s*(.*)$/.exec(v.note||"");
-    if(m&&m[1].trim()) { const w=tidy(v.note.slice(0,m.index)); IMPL[n]={s:"partial",w:w.length>400?w.slice(0,w.lastIndexOf(" ",400))+" …":w+".",m:tidy(m[1])+"."}; } else if(v.verdict==="gap") IMPL[n]={s:"partial",w:"",m:tidy(v.note)+"."}; }
-  r.D.partial.forEach(([n,w,m])=>{ if(!IMPL[n]&&!CL[n]&&m&&m!=="—") IMPL[n]={s:"partial",w:w||"",m}; });
-  // the markers written by hand (test/manual-notes.json, user review 2026-10-30) win over the automatic ones; null removes one
-  { const MN=JSON.parse(fs.readFileSync(path.join(__dirname,"test","manual-notes.json"),"utf8")); for(const [n,v] of Object.entries(MN)){ if(n.startsWith("//")) continue; if(v===null) delete IMPL[n]; else IMPL[n]=v; } }
+  { const g=require("./test/gap-docs.js").write(CLM); console.log("gap documents: "+g.files.join(", ")+" ("+g.gaps+" gaps)"); }
+  // the sheet's ⚠ advisories (window.IMPL, test/impl-notes.js): from the open entries, the partial table, manual-notes.json and the ledger
+  const IN=require("./test/impl-notes.js").build(CLM,r.D,new Set(out.map(e=>e.n).concat(itemMods.map(m=>m.n)))), IMPL=IN.IMPL;
   const inj=h=>h.replace("window.APP=",()=>"window.IMPL="+JSON.stringify(IMPL).split("</script").join("<"+String.fromCharCode(92)+"/script")+";window.APP=");
-  fs.writeFileSync(OUT,inj(html)); fs.writeFileSync(path.join(OLD,VER.name+" v"+VER.version+".html"),inj(html)); console.log("advisories: "+Object.keys(IMPL).length); }
+  fs.writeFileSync(OUT,inj(html)); fs.writeFileSync(path.join(OLD,VER.name+" v"+VER.version+".html"),inj(html)); console.log("advisories: "+Object.keys(IMPL).length+" ("+IN.auto.length+" worded from the ledger"+(IN.auto.length?": "+IN.auto.join(", "):"")+")"+(IN.stale.length?"; manual-notes.json entries with nothing left in the ledger or the table (remove them, or keep: 1): "+IN.stale.join(", "):"")+(IN.unknown.length?"; names that aren\u2019t entries: "+IN.unknown.join(", "):"")); }

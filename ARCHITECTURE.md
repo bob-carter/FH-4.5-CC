@@ -44,11 +44,11 @@ in a zip.
    When the build stops, the page isn't rebuilt, so tests run afterwards test the old page.
 5. **Assemble.** The JS files are joined in the fixed order of `build.js`'s `app` list and dropped into `shell.html` with
    `style.css`, the data and the version. The page is written, plus a copy in `old versions/`.
-6. **Report.** `test/report.js` writes `unimplemented-entries.html` and the advisories. The advisories come from
-   `test/report-notes.json` (the partial table), `test/check-log.json` and `test/manual-notes.json`.
-   Then `test/gap-docs.js` writes the three gap documents from the claims ledger and the partial table: `CLAIMS-GAPS.md` (by
-   rulebook line), `REMAINING-GAPS.md` (by entry, `test/tools/gaps.js`) and `gap-priorities.html` (by shared system and effort,
-   `test/tools/gap-priorities/`; its systems and efforts are hand-kept in `classify.js`). Don't edit them by hand.
+6. **Report.** `test/report.js` writes `unimplemented-entries.html`. `test/impl-notes.js` makes the sheet's ⚠ notes from the open
+   entries, the partial table (`test/report-notes.json`), the hand-worded `test/manual-notes.json` and the claims ledger's gaps;
+   the build lists hand-worded notes that have gone out of date. Then `test/gap-docs.js` writes the two gap documents from the
+   ledger: `CLAIMS-GAPS.md` (by rulebook line) and `gap-priorities.html` (by shared system and effort, `test/tools/gap-priorities/`;
+   its systems and efforts are hand-kept in `classify.js`). Don't edit them by hand.
 
 Other scripts in `build/`:
 
