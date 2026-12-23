@@ -1525,6 +1525,19 @@ REG("Task", {
   },
   manual: ["Assigned an Objective", 1, 1]
 });
+const TRIG_NONE = "Incomplete State (no Phrases chosen)";
+// Phrase j (0 Horny, 1 Submissive) said within st's presence
+function phraseHeard(st, o, j) {
+  const s = o.s || (o.s = {}),
+    u = s.phraseTurn || (s.phraseTurn = {});
+  if (u[j] === st.cur.turn) return "That Phrase was already effective this turn (Once per Turn)";
+  u[j] = st.cur.turn;
+  (o.k = o.k || {})[j] = ((o.k || {})[j] | 0) + 1;
+  // Spiral Pupils (someone looking into their eyes with it on): each Successful Activation −1 Resistance, until Triggered is Removed
+  const sp = TABS.find(t => t !== st && spiralOn(t, st));
+  if (sp) s.spiralRes = (s.spiralRes | 0) + 1;
+  return (j ? "Submissive Phrase: Escape −" : "Horny Phrase: Sensitivity +") + o.k[j] + " in all";
+}
 REG("Triggered", {
   order: 10,
   // Brainwashing Headphones on a Triggered character: their steps are permanent (bwPerm); Codependency: the phrases and the Forced Activation doubled
@@ -1566,6 +1579,12 @@ REG("Triggered", {
         ],
         "0",
         'class="abil-in" data-in="w" style="width:auto" aria-label="Phrase"'
+      ) +
+      sel(
+        "",
+        [["", "said by anyone Near"]].concat(TABS.filter(t => t !== ST).map(t => [TAB_ID(t), "said by " + tabName(t)])),
+        "",
+        'class="abil-in" data-in="t" style="width:auto" aria-label="Who said it"'
       ),
     ok: () => {
       const o = ST.bc.find(x => BYKEY[x.key] && BYKEY[x.key].n === "Triggered");
@@ -1575,15 +1594,21 @@ REG("Triggered", {
       const o = ST.bc.find(x => BYKEY[x.key] && BYKEY[x.key].n === "Triggered");
       if (!o) return false;
       const j = (i && i.w) === "1" ? 1 : 0,
-        s = o.s || (o.s = {}),
-        u = s.phraseTurn || (s.phraseTurn = {});
-      if (u[j] === ST.cur.turn) return "That Phrase was already effective this turn (Once per Turn)";
-      u[j] = ST.cur.turn;
-      (o.k = o.k || {})[j] = ((o.k || {})[j] | 0) + 1;
-      // Spiral Pupils (someone looking into their eyes with it on): each Successful Activation −1 Resistance, until Triggered is Removed
-      const sp = TABS.find(t => t !== ST && spiralOn(t, ST));
-      if (sp) s.spiralRes = (s.spiralRes | 0) + 1;
-      return (j ? "Submissive Phrase: Escape −" : "Horny Phrase: Sensitivity +") + o.k[j] + " in all";
+        B = i && i.t ? tabOf(i.t) : null,
+        far = B ? voiceShort(B, ST) : "";
+      if (far) {
+        note(far + ".");
+        return false;
+      }
+      const r = phraseHeard(ST, o, j);
+      // Megaphone: everyone else Triggered hears it too
+      const also =
+        B && megaphoneOn(B)
+          ? TABS.filter(
+              t => t !== ST && t !== B && bcRec(t, "Triggered") && !(bcRec(t, "Triggered").c || {})[TRIG_NONE]
+            ).map(t => tabName(t) + ": " + phraseHeard(t, bcRec(t, "Triggered"), j))
+          : [];
+      return [r].concat(also).join(" · ");
     }
   },
   curse: {

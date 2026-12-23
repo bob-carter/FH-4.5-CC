@@ -116,7 +116,7 @@ REG("Amorphous Blob", {
     return k === 1 ? PHYS_SE.includes(b) : k === 0 ? PHYS_SE.includes(b) && b !== "Knock Down" : false;
   },
   damaged(st, o, r, p) {
-    if ((o.tier | 0) !== 1 || !(r.d > 0) || !p) return r;
+    if ((o.tier | 0) !== 1 || !(r.d > 0) || !p || p.harm) return r; // Harm bypasses the Blob (All Forms)
     if (p.type === "SPELL") {
       r.d *= 2;
       r.txt = (r.txt || "") + "Semi-Solid: Spell damage ×2 · ";
@@ -133,6 +133,7 @@ REG("Amorphous Blob", {
     block(st) {
       const t = st.roll.type || "";
       if (!OFFR.includes(t) && !t.startsWith("SPELL:") && !t.startsWith("TSPELL:")) return;
+      if (harmRoll()) return; // Harm bypasses Amorphous Blob (All Forms)
       const L = rollTargets().find(x => x !== st && blobLiquid(x));
       if (L) return ["Liquid", tabName(L) + " is a Puddle: immune to Offensive Rolls"];
     }

@@ -999,6 +999,19 @@ function armorTotal(st) {
 const armorCovers = (st, part) =>
   (ARMOR_COVER[part] || []).length > 0 &&
   ARMOR_COVER[part].every(cp => armorPieces(st).some(c => c.parts[cp] && effCd(c, cp) > 0));
+// "All Covered Body Parts are granted Protection from the following": Status Effects landing on that part (immuneTo) and the
+// Pacification Equipment placed on it (armorNoPE)
+const ARMOR_PROT = (
+  "Mana Burn|Frigid|Brittle|Wet|Flushed|Chilled|Petrified|Bleed|Broken|Severed|Knock Down|Toxicology" +
+  "|Zip Tie|Zip Ties|Handcuffs|Bridle|Animal Gear"
+).split("|");
+// the body parts a piece of Pacification Equipment goes on, if Armor covers one of them: why it can't be placed
+function armorNoPE(t, e, part) {
+  if (!e || !ARMOR_PROT.includes(e.n)) return "";
+  const L = part ? [part].concat((t.boundPair || {})[part] || []) : [],
+    c = (L.length ? L : ["Head"]).find(p => armorCovers(t, p));
+  return c ? "Armor covers the " + c : "";
+}
 const armorAt = (st, cp) => armorPieces(st).find(c => c.parts[cp] && effCd(c, cp) > 0) || null;
 // Transformative Mech Suit in Full Mech: an Integrated Armor Piece's die and Reactive Armor Plating's (the Damage Negation stat) are
 // one combined die, and it negates Armor Piercing Blow too (Soul, Reactive Armor Plating). With cp: the piece at that section is
@@ -1134,7 +1147,7 @@ function dnPlan(p) {
       L.push({ k: "armor", n, label: comb ? "Integrated Armor + Reactive Armor Plating" : "armor" });
     }
   }
-  const sd = dsPartOff(ST, part) ? 0 : (C.stats.DNEG | 0) * mechNitroX(ST, p);
+  const sd = dsPartOff(ST, part) ? 0 : (p.harm ? harmDN(ST) : C.stats.DNEG | 0) * mechNitroX(ST, p);
   if (sd && !comb && !p.apb) L.push({ k: "nat", n: sd, label: "Damage Negation stat" });
   return L;
 }
@@ -1176,6 +1189,8 @@ function armorHit(p, cp, d) {
         " negated · ";
     }
   }
+  // Harm cannot Damage Items: the Armor Piece keeps its CD (its Damage Negation and the body's quarter are as usual)
+  if (p.harm) return { txt: txt + "Harm can't damage the Armor", body: fl((d - n) / 4), comb };
   const a = d - n,
     was = effCd(c, cp);
   delete ST.ui.spill;
@@ -1208,7 +1223,7 @@ function natDN(p, d) {
   )
     return { d, txt: "" };
   const pt = dsPartOf(p),
-    sd = dsPartOff(ST, pt) ? 0 : (C.stats.DNEG | 0) * mechNitroX(ST, p);
+    sd = dsPartOff(ST, pt) ? 0 : (p.harm ? harmDN(ST) : C.stats.DNEG | 0) * mechNitroX(ST, p);
   if (!sd) return { d, txt: "" };
   dsMeet(p, { part: pt });
   if (dsNoDN(p) || !dnOn()) return { d, txt: "" };
@@ -1229,7 +1244,7 @@ function limbShare(p, part, d0) {
   const d = e.dmg | 0,
     a = natDN(p, d),
     b = recvFor(p, a.d),
-    f = fxOnHit(part, b.d),
+    f = fxOnHit(part, b.d, p),
     half = auto("recvMods") && !p.ignoreDN && !p.apb && C.cyber.parts.has(part) && CY_HALVE.test(part);
   return {
     d: half ? fl(f[0] / 2) : f[0],
@@ -1481,8 +1496,18 @@ function buildPayload(info, type, t, multi, tC) {
     {
       const sp = info.spell,
         md = R.spMode || "Normal";
-      let dp = sp ? sp.dmg : fl(C.stats.BPD * C.pdFactor);
+      let dp = info.cc ? info.cc.dmg : sp ? sp.dmg : fl(C.stats.BPD * C.pdFactor);
       P.dmgPotBase = dp;
+      // "Using Dense or Breath with Corrupted Elementals … Target All Exposed Body Parts"
+      if (info.cc) P.label += " (" + info.cc.name + ")";
+      if (info.cc && info.cc.dense && (type === "LEW" || type === "VIO")) {
+        const L = exposedZones(t, type);
+        if (L.length > 1 || (L.length && !L.includes(P.zone))) {
+          if (!L.includes(P.zone)) P.zone = L[0];
+          P.zonesMore = L.filter(z => z !== P.zone);
+          P.label += " at every Exposed part: " + L.map(z => ZONENAME[z]).join(", ");
+        }
+      }
       if (sp && /Rapid/.test(md)) dp = fl(dp / 4);
       if (sp && /Power/.test(md)) dp *= 3;
       P.dmgPot = dp;
@@ -2074,6 +2099,10 @@ const ENC_ACT = {
     commit();
   },
   incAccept(el) {
+    const p0 = (ST.incoming || []).find(x => x.id === el.dataset.id);
+    return soterWatch(p0 && tabOf(p0.fromId), () => ENC_ACT.incLand(el)); // Soteriology (reg/blessing.js)
+  },
+  incLand(el) {
     const p = takeIncoming(el.dataset.id);
     if (!p) return;
     // Living Armor: a roll at the Main Body hits it instead (reg/toolconv.js)
@@ -2228,6 +2257,7 @@ const ENC_ACT = {
             " · ";
         }
       }
+      if (p.harm) ST.cur._apb = 1; // Harm bypasses Determined
       // Armor Piercing Blow: the clothing over the part takes its share first; Determined can't save them (ST.cur._apb)
       if (p.apb) {
         ST.cur._apb = 1;
@@ -2300,7 +2330,7 @@ const ENC_ACT = {
       // nothing reached the limb past a Shield: no Damage Received to add
       const rd = shielded && !d ? { d: 0, txt: "" } : recvFor(p, d);
       d = rd.d;
-      const fh = fxOnHit(part, d);
+      const fh = fxOnHit(part, d, p);
       d = fh[0];
       rd.txt += fh[1];
       const half = auto("recvMods") && !p.ignoreDN && !p.apb && C.cyber.parts.has(part) && CY_HALVE.test(part);
@@ -2638,6 +2668,19 @@ const ENC_ACT = {
     msg += dsText(p);
     log("Accepted " + p.from + "'s " + p.label + " (" + p.total + ")", msg);
     tellAttacker(p, "Accepted: " + msg);
+    // a Corrupted Elemental cast Dense or as Breath: the same roll lands on each other Exposed part
+    if ((p.zonesMore || []).length) {
+      const L = p.zonesMore.map(z =>
+        Object.assign({}, p, { id: uid(), zone: z, zonesMore: null, _sensQ: 0, label: p.label.split(" at every")[0] })
+      );
+      L.forEach(q => {
+        q.imbue = (p.imbue || []).slice();
+        delete q._sensQ;
+        (ST.incoming = ST.incoming || []).unshift(q);
+        ENC_ACT.incLand({ dataset: { id: q.id } });
+      });
+      return;
+    }
     commit();
   },
   incNegate(el) {

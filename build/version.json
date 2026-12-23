@@ -1,7 +1,22 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.271.0",
+  "version": "0.7.272.0",
   "changelog": [
+    {
+      "v": "0.7.272.0",
+      "date": "2026-12-23",
+      "notes": [
+        "Harm: a hit Disables Magic Devour, Regeneration, Slow Heal, Life Devour and Life Drain for 2 turns. It gets past Amorphous Blob, Draconic Spirit's scales, Lead Weight, Hardened Body, Determined, Magic Devour, Wall, Portal Creation, Mana Barrier and Block, and it can't damage Items or Armor.",
+        "Innocence: a tick under the Spell casts it with an Attack Roll at an Opponent (Resistance or Struggle to Challenge): it Disables Demonic, Tainted, Fallen status, Curses, Malignus and every Enthrallment, Erokinesis and Curse Trait until the battle ends.",
+        "Command, Task and Triggered: whoever gives the Order, Objective or Phrase must be Near. A Photoacoustic Microphone, Projection or a Megaphone carries it to Far and Distant characters, and a Megaphone reaches everyone who has that Curse. Debilitating Roar uses the Microphone too.",
+        "Elemental Absorption on an Enhanced Item always absorbs its chosen Elemental.",
+        "Soteriology: +1 EP for any act that saves an Ally: a landed roll, an ability, an Item or a Spell that frees them from a Grapple or Penetration, restores HP, Mana or SP, removes a Status Effect or ends their Defeat.",
+        "Handholding: pick the two hands; they can't act while held, and the Ally may roll with the character's Roll Modifiers. Using it again lets go, and it ends when they are no longer Near.",
+        "Pitiable: no Attack or Evasion Rolls that turn; the chosen Opponent can't make Offensive Rolls at them while an Ally is there. Alone, the d2 decides.",
+        "Armor Pieces protect fully covered Body Parts from the listed Status Effects and from Zip Ties, Handcuffs, Bridle and Animal Gear.",
+        "Corrupted Elementals: a Lewd, Violate or Curse Roll can be made as a Combat Spell or as Breath. Dense and Breath reach every Exposed body part."
+      ]
+    },
     {
       "v": "0.7.271.0",
       "date": "2026-12-23",

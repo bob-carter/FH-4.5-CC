@@ -489,9 +489,69 @@ REG("Solomon", {
   }
 });
 // Soteriology: +1 EP for helping an ally (helpful Spells here; other records call soter too)
+let SOTER_ACT = null; // the act being watched (soterWatch): {n: EP already given by it}
+// what an act of salvation changes on every ally of A
+const soterSnap = A =>
+  TABS.filter(t => t !== A && isAlly(t, A)).map(t => ({
+    t,
+    hp: Object.assign({}, t.hp),
+    mm: t.cur.mm | 0,
+    sp: t.cur.sp | 0,
+    st: (t.status || []).map(s => s.name),
+    held: Object.keys(t.bound || {}).filter(l => t.bound[l] && soterFoe(t, (t.boundBy || {})[l])),
+    pen: Object.keys(t.pen || {}).filter(h => (t.pen[h] | 0) >= 1 && soterFoe(t, (t.penBy || {})[h])),
+    down: defeatedNow(t)
+  }));
+const soterFoe = (t, b) => {
+  const x = b && b.by && tabOf(b.by);
+  return !!x && x !== t && !isAlly(x, t);
+};
+const soterHelp = b => {
+  const t = b.t,
+    c = Object.keys(b.hp).some(p => b.hp[p] != null && (t.hp[p] == null ? computeFor(t).hpOf(p) : t.hp[p]) > b.hp[p]);
+  return b.down && !defeatedNow(t)
+    ? "no longer Defeated"
+    : b.held.some(l => !(t.bound || {})[l])
+      ? "let go of"
+      : b.pen.some(h => !(t.pen[h] | 0))
+        ? "Penetration interrupted"
+        : c
+          ? "HP restored"
+          : (t.cur.mm | 0) > b.mm
+            ? "Mana restored"
+            : (t.cur.sp | 0) > b.sp
+              ? "SP restored"
+              : b.st.some(n => !(t.status || []).some(s => s.name === n))
+                ? "Status Effect removed"
+                : "";
+};
+// run fn (one act of A's: a landed roll, an ability, an Item, a Spell) and give A +1 EP when it saved an Ally in any of the ways
+// Soteriology lists; one act of salvation is +1 EP, whatever the number of Allies or ways
+function soterWatch(A, fn) {
+  if (SOTER_ACT || !A || !TABS.includes(A) || !bOn(A, "Soteriology")) return fn();
+  const L = soterSnap(A);
+  SOTER_ACT = { n: 0 };
+  let r;
+  try {
+    r = fn();
+  } finally {
+    const n = SOTER_ACT.n;
+    SOTER_ACT = null;
+    const b = n ? null : L.find(x => TABS.includes(x.t) && soterHelp(x));
+    if (b) {
+      soter(A, tabName(b.t) + ": " + soterHelp(b));
+      commit();
+    }
+  }
+  return r;
+}
 function soter(st, why) {
   const o = bOn(st, "Soteriology");
   if (!o) return "";
+  if (SOTER_ACT) {
+    if (SOTER_ACT.n) return "";
+    SOTER_ACT.n++;
+  }
   st.lvl.ep = (st.lvl.ep | 0) + 1;
   bcLog(st, "Soteriology", why + ": +1 EP");
   return " · Soteriology +1 EP";

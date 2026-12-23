@@ -1077,6 +1077,13 @@ const mouthShut = () =>
 // Debilitating Roar: an Item held in the Mouth (Mouthful) blocks it as well, and so does a Gag (Items, Gags)
 const roarShut = () =>
   hornVoice(ST) ? "" : mouthShut() || (mouthItem(ST) ? "An item is held in their Mouth" : gagged(ST) ? "Gagged" : "");
+// Breath carrying a Corrupted Elemental on a Lewd, Violate or Curse Roll (specials.js corrCast): the Damage Potential is the Breath's
+// damage; it costs what Breath costs and cools down with it
+function breathCorr() {
+  if (!hasName(ST, "Draconic Spirit")) return null;
+  const S0 = REGS["Draconic Spirit"].special;
+  return { breath: 1, dmg: S0.dmg(), dense: 1, name: "Breath", why: S0.ok(), after: S0.after };
+}
 REG("Draconic Spirit", {
   order: 20,
   special: {
@@ -1151,9 +1158,7 @@ REG("Draconic Spirit", {
     ok: () => (drakeTal(ST) !== "Debilitating Roar" ? "Needs the Debilitating Roar talent" : roarShut()),
     use: () => {
       const r = rollTotal(ST, "ATT"),
-        L = TABS.filter(
-          t => t !== ST && (megaphoneOn(ST) || hasName(ST, "Projection") || rangeBetween(ST, t) === "Near")
-        ); // Projection: Far and Distant too
+        L = TABS.filter(t => t !== ST && (voiceFar(ST) || rangeBetween(ST, t) === "Near")); // Projection, a Photoacoustic Microphone or a Megaphone: Far and Distant too
       L.forEach(t =>
         pushIncoming(t, ST, {
           type: "ATT",

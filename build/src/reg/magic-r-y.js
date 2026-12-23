@@ -2095,7 +2095,7 @@ REG("Wall", {
   // every Offensive Roll is taken by Wall as it arrives (theirs, or a Barrier Guardian's); the reaction button stays for "by hand"
   always: {
     autoReact(st, p) {
-      if (!wallFor(st) || !(OFFR.includes(p.type) || p.type === "SPELL")) return;
+      if (!wallFor(st) || !(OFFR.includes(p.type) || p.type === "SPELL") || (p.bypass || []).includes("Wall")) return;
       const r = REGS.Wall.reaction.run(p);
       return Object.assign({ name: "Wall" }, r);
     },

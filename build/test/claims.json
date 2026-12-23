@@ -11103,37 +11103,9 @@
    "s": "built",
    "where": "Megaphone: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Megaphone|Let your Voice be heard! This will amplify their Voice immensely, increasing the range of the follow": {
-   "s": "gap",
-   "why": "Megaphone: its voice-range effect isn't built; instead its record is wired as Cheer Gear (Sustained Spells paid with AP), which the rulebook doesn't give it (Items read claim by claim, 2026-10-29)"
-  },
-  "Items|Megaphone|- Sticks & Stones": {
-   "s": "gap",
-   "why": "Megaphone: its voice-range effect isn't built; instead its record is wired as Cheer Gear (Sustained Spells paid with AP), which the rulebook doesn't give it (Items read claim by claim, 2026-10-29)"
-  },
-  "Items|Megaphone|- High-Pitched Shriek": {
-   "s": "gap",
-   "why": "Megaphone: its voice-range effect isn't built; instead its record is wired as Cheer Gear (Sustained Spells paid with AP), which the rulebook doesn't give it (Items read claim by claim, 2026-10-29)"
-  },
-  "Items|Megaphone|- Draconic Spirit: Debilitating Roar": {
-   "s": "gap",
-   "why": "Megaphone: its voice-range effect isn't built; instead its record is wired as Cheer Gear (Sustained Spells paid with AP), which the rulebook doesn't give it (Items read claim by claim, 2026-10-29)"
-  },
   "Items|Megaphone|- Ronove: Dictate": {
-   "s": "gap",
-   "why": "Megaphone: Sticks & Stones, High-Pitched Shriek and Debilitating Roar reach everyone; Command, Task, Triggered and Ronove: Dictate aren't rolls on the sheet, so their range isn't changed (voice system, v0.5.9.0)"
-  },
-  "Items|Megaphone|- Command": {
-   "s": "gap",
-   "why": "Megaphone: Sticks & Stones, High-Pitched Shriek and Debilitating Roar reach everyone; Command, Task, Triggered and Ronove: Dictate aren't rolls on the sheet, so their range isn't changed (voice system, v0.5.9.0)"
-  },
-  "Items|Megaphone|- Task": {
-   "s": "gap",
-   "why": "Megaphone: Sticks & Stones, High-Pitched Shriek and Debilitating Roar reach everyone; Command, Task, Triggered and Ronove: Dictate aren't rolls on the sheet, so their range isn't changed (voice system, v0.5.9.0)"
-  },
-  "Items|Megaphone|- Triggered": {
-   "s": "gap",
-   "why": "Megaphone: Sticks & Stones, High-Pitched Shriek and Debilitating Roar reach everyone; Command, Task, Triggered and Ronove: Dictate aren't rolls on the sheet, so their range isn't changed (voice system, v0.5.9.0)"
+   "s": "text",
+   "why": "Ronove: Dictate is a non-combat Authority that stays rule text (user decision 2026-10-23), so the range of its use is too"
   },
   "Items|Banner|Passive | Weight: Medium | Held | OD: 1/1": {
    "s": "built",
@@ -13707,25 +13679,9 @@
    "s": "built",
    "where": "entry Photoacoustic Microphone (its registry record, 2026-11-23)"
   },
-  "Items|Photoacoustic Microphone|- Draconic Spirit: Debilitating Roar": {
-   "s": "gap",
-   "why": "Photoacoustic Microphone: only the special rolls (Sticks & Stones, High-Pitched Shriek) reach Far / Distant; this one is an ability or a command, not extended"
-  },
   "Items|Photoacoustic Microphone|- Ronove: Dictate": {
-   "s": "gap",
-   "why": "Photoacoustic Microphone: only the special rolls (Sticks & Stones, High-Pitched Shriek) reach Far / Distant; this one is an ability or a command, not extended"
-  },
-  "Items|Photoacoustic Microphone|- Command": {
-   "s": "gap",
-   "why": "Photoacoustic Microphone: only the special rolls (Sticks & Stones, High-Pitched Shriek) reach Far / Distant; this one is an ability or a command, not extended"
-  },
-  "Items|Photoacoustic Microphone|- Task": {
-   "s": "gap",
-   "why": "Photoacoustic Microphone: only the special rolls (Sticks & Stones, High-Pitched Shriek) reach Far / Distant; this one is an ability or a command, not extended"
-  },
-  "Items|Photoacoustic Microphone|- Triggered": {
-   "s": "gap",
-   "why": "Photoacoustic Microphone: only the special rolls (Sticks & Stones, High-Pitched Shriek) reach Far / Distant; this one is an ability or a command, not extended"
+   "s": "text",
+   "why": "Ronove: Dictate is a non-combat Authority that stays rule text (user decision 2026-10-23), so the range of its use is too"
   },
   "Items|Hyperspace Cube|Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP": {
    "s": "built",
@@ -17345,74 +17301,6 @@
   "Items|Left Lower Leg|Max Total Armor CD ÷ 4 = Damage Negation Dice Size (Rounded Down)": {
    "s": "built",
    "where": "the armor Damage Negation die = Max Total Armor CD ÷ 4 (encounter.js; armor.die)"
-  },
-  "Items|Left Lower Leg|Additionally, All Covered Body Parts are granted Protection from the following:": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Mana Burn": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Frigid": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Brittle": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Wet": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Flushed": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Chilled": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Petrified": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Bleed": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Broken": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Severed": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Knock Down": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Toxicology": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Zip Ties": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Handcuffs": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Bridle": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
-  },
-  "Items|Left Lower Leg|- Animal Gear": {
-   "s": "gap",
-   "why": "Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied"
   },
   "Items|Left Lower Leg|Against Attacks, Body Parts protected by Armor Pieces will receive only a Quarter (Rounded Down) of ": {
    "s": "built",
@@ -32489,10 +32377,6 @@
    "s": "built",
    "where": "entry Elemental Absorption (its data / registry record)"
   },
-  "Magic|Elemental Absorption|- Plushy Plumage: Eye of The Storm": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Elemental Absorption doesn't upgrade Plushy Plumage: Eye of the Storm (and the other listed coats) from negating the Elemental to absorbing it"
-  },
   "Magic|Elemental Absorption|- Slippery Slime: Sponge": {
    "s": "built",
    "where": "entry Elemental Absorption (its data / registry record)"
@@ -32516,10 +32400,6 @@
   "Magic|Elemental Absorption|This Positive Modifier can be stockpiled throughout the Entire Battle and can be distributed freely.": {
    "s": "built",
    "where": "entry Elemental Absorption (its data / registry record)"
-  },
-  "Magic|Elemental Absorption|Items Enhanced with this Trait will always be able to Absorb their Chosen Element.": {
-   "s": "gap",
-   "why": "Elemental Absorption: an Enhanced Armory item's Elemental Traits don't reach the passive hooks (claim check v44)"
   },
   "Magic|Elemental Boost|Passive | Can be Chosen Multiple Times. One per Elemental.": {
    "s": "built",
@@ -36654,74 +36534,6 @@
    "s": "text",
    "why": "list heading (Harm: the Traits it disables or bypasses) (claim check v53)"
   },
-  "Magic|Harm|A Successful Hit will Disable the following Traits. Lasts 2 Turns.": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Magic Devour": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Regeneration": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Slow Heal": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Life Devour": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Life Drain": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|Characteristics / Traits that can be Bypassed, allowing Harm to do Direct Damage:": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Amorphous Blob (All Forms)": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Draconic Spirit": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Lead Weight": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Hardened Body": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Determined": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Magic Devour #2": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Wall": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Portal Creation": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Mana Barrier": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Harm|- Block": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
   "Magic|Harm|Harm cannot Damage Characters with the following:": {
    "s": "built",
    "where": "entry Harm (its data / registry record)"
@@ -36753,10 +36565,6 @@
   "Magic|Harm|- Incorporeal (Must Be Active On Character)": {
    "s": "built",
    "where": "entry Harm (its data / registry record)"
-  },
-  "Magic|Harm|Additionally, Harm cannot Damage Items or Wall.": {
-   "s": "gap",
-   "why": "Harm: only its damage, the immunities and healing Undead are built: disabling Magic Devour / Regeneration / Slow Heal / Life Devour / Life Drain for 2 turns, bypassing the listed defences and not damaging Items or Wall aren't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
   },
   "Magic|Harm|Any Undead Characters Targeted with Harm will be Healed instead. The HP Restored is Equivalent to th": {
    "s": "built",
@@ -37093,46 +36901,6 @@
   "Magic|Corruption Stage: Blessed|A Blessed Spell that removes the taint of Corruption. Permanent -10 Corruption. Can only be used Onc": {
    "s": "built",
    "where": "entry Innocence (its data / registry record)"
-  },
-  "Magic|Corruption Stage: Blessed|Can be used with an Attack Roll to Disable the following for the Remainder of the Battle:": {
-   "s": "gap",
-   "why": "Innocence: only the −10 Corruption is built: the Attack Roll that disables Demonic, Tainted, Fallen, Curses, Malignus and the listed Traits isn't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Corruption Stage: Blessed|- Demonic": {
-   "s": "gap",
-   "why": "Innocence: only the −10 Corruption is built: the Attack Roll that disables Demonic, Tainted, Fallen, Curses, Malignus and the listed Traits isn't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Corruption Stage: Blessed|- Tainted": {
-   "s": "gap",
-   "why": "Innocence: only the −10 Corruption is built: the Attack Roll that disables Demonic, Tainted, Fallen, Curses, Malignus and the listed Traits isn't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Corruption Stage: Blessed|- Fallen Magical Girl Transformation (Only Removes Fallen Status)": {
-   "s": "gap",
-   "why": "Innocence: only the −10 Corruption is built: the Attack Roll that disables Demonic, Tainted, Fallen, Curses, Malignus and the listed Traits isn't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Corruption Stage: Blessed|- Curses": {
-   "s": "gap",
-   "why": "Innocence: only the −10 Corruption is built: the Attack Roll that disables Demonic, Tainted, Fallen, Curses, Malignus and the listed Traits isn't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Corruption Stage: Blessed|- Malignus": {
-   "s": "gap",
-   "why": "Innocence: only the −10 Corruption is built: the Attack Roll that disables Demonic, Tainted, Fallen, Curses, Malignus and the listed Traits isn't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Corruption Stage: Blessed|- All Enthrallment Traits": {
-   "s": "gap",
-   "why": "Innocence: only the −10 Corruption is built: the Attack Roll that disables Demonic, Tainted, Fallen, Curses, Malignus and the listed Traits isn't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Corruption Stage: Blessed|- All Erokinesis Traits": {
-   "s": "gap",
-   "why": "Innocence: only the −10 Corruption is built: the Attack Roll that disables Demonic, Tainted, Fallen, Curses, Malignus and the listed Traits isn't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Corruption Stage: Blessed|- All Curse Traits": {
-   "s": "gap",
-   "why": "Innocence: only the −10 Corruption is built: the Attack Roll that disables Demonic, Tainted, Fallen, Curses, Malignus and the listed Traits isn't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Corruption Stage: Blessed|Attack Roll can be Challenged with a Resistance or Struggle Roll.": {
-   "s": "gap",
-   "why": "Innocence: only the −10 Corruption is built: the Attack Roll that disables Demonic, Tainted, Fallen, Curses, Malignus and the listed Traits isn't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
   },
   "Magic|Divine Healer|Passive | Requires Any Vitakinesis": {
    "s": "gap",
@@ -38733,10 +38501,6 @@
   "Magic|Corrupted|Corrupted Elementals can be Imbued into Lewd, Violate, and Curse Rolls. These Rolls can be done as a": {
    "s": "built",
    "where": "Pure into Combat Spells, Attacks and Barriers; Corrupted into Lewd, Violate and Curse (IMBUE)"
-  },
-  "Magic|Corrupted|Using Dense or Breath with Corrupted Elementals will allow Characters to Target All Exposed Body Par": {
-   "s": "gap",
-   "why": "Dense or Breath with a Corrupted Elemental reaching every Exposed body part isn't applied"
   },
   "Magic|Corrupted|For Heroines / Villains / Distinguished, Corrupted Elementals will be Automatically given if they ha": {
    "s": "gap",
@@ -41878,10 +41642,6 @@
    "s": "gap",
    "why": "Solomon: Pacification Equipment Hold Strength + Blessing Strength is by hand (note-only scan, 2026-10-29)"
   },
-  "Curses|Soteriology|Description Show your version of salvation through your good deeds. Activation Saving a Character. T": {
-   "s": "gap",
-   "why": "Soteriology: only helping Spells cast on an ally give the EP: forcing an Opponent to let go, interrupting Penetration, restoring HP / Mana / SP or removing a Status Effect by other means, and ridding an ally of a Defeat Condition don't trigger it (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
   "Curses|Steadfast|Description Determination fills their Body and Soul with the will to continue. Activation Upon Defea": {
    "s": "built",
    "where": "entry Steadfast (its data / registry record)"
@@ -42561,10 +42321,6 @@
   "Curses|Handholding|Active | Love | Neutral Action | Cost: 1 AP": {
    "s": "built",
    "where": "Handholding: meta line (requirements and costs read from it)"
-  },
-  "Curses|Handholding|Don't worry, it's consensual. Holding Hands with an Ally will prevent both of them from making Actio": {
-   "s": "gap",
-   "why": "Handholding: the held hand still acts and the partner's Roll Modifiers aren't offered (note only) (note-only scan, 2026-10-29)"
   },
   "Curses|Clairvoyance|Passive | Memorandum": {
    "s": "built",
@@ -44077,10 +43833,6 @@
   "Curses|4. Resistance|Five Or More Curses | 5": {
    "s": "built",
    "where": "entry Flasher (its data / registry record)"
-  },
-  "Curses|Pitiable|Passive | Inferiority | Neutral Action | Cost: No Attack Or Evasion Rolls During Turn": {
-   "s": "gap",
-   "why": "Pitiable: its cost (no Attack or Evasion Rolls that turn) isn't enforced; being ignored is the opponents' choice (note-only scan, 2026-10-29)"
   },
   "Curses|Pitiable|The Character can induce a sense of high superiority in an Opponent towards them, making them come t": {
    "s": "built",

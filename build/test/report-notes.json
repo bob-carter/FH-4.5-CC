@@ -1665,18 +1665,6 @@
    "L"
   ],
   [
-   "Harm",
-   "its damage, who it can't damage, and healing the Undead.",
-   "Disabling Magic Devour, Regeneration, Slow Heal, Life Devour and Life Drain for 2 turns; ignoring the defences it lists (Mana Barrier, Block, Wall …).",
-   "M"
-  ],
-  [
-   "Innocence",
-   "the −10 Corruption.",
-   "the Attack Roll that Disables Demonic, Tainted, Fallen, Curses, Malignus and the Traits it lists until the battle ends.",
-   "M"
-  ],
-  [
    "Border Crossing",
    "opening, stepping or forcing someone through, Offensive Rolls through them, and holding on through them.",
    "pushing, pulling, throwing or Binding Characters through the Portals with the Traits and Items it lists.",
@@ -1686,18 +1674,6 @@
    "Avatar",
    "the immunities, and not being Defeated by Main Body HP.",
    "the Soul Item (where it is, a hit on it Defeating them, a Grapple taking it) and the Controller.",
-   "M"
-  ],
-  [
-   "Photoacoustic Microphone",
-   "Sticks & Stones and High-Pitched Shriek reaching Far and Distant.",
-   "using Command, Task, Triggered or another ability that isn't a roll at Far or Distant.",
-   "M"
-  ],
-  [
-   "Megaphone",
-   "Sticks & Stones, High-Pitched Shriek and Debilitating Roar reaching everyone.",
-   "Command, Task and Triggered reaching everyone.",
    "M"
   ],
   [
@@ -1726,40 +1702,10 @@
    "Combo Spell"
   ],
   [
-   "Elemental Absorption",
-   "",
-   "absorbing an Elemental that a Bestial coat (Eye of the Storm …) already negates; an Enhanced Armory item's own Absorption.",
-   "M"
-  ],
-  [
    "Empyreal Plane",
    "the EP costs, the turns and the other effects.",
    "what Omniscience (every Trait) and Omnilock (immune to everything but damage) allow.",
    "L"
-  ],
-  [
-   "Soteriology",
-   "+1 EP for helping Spells cast on an Ally.",
-   "+1 EP for the other ways of saving an Ally: forcing an Opponent to let go, interrupting Penetration, restoring HP, Mana or SP, removing a Status Effect or a Defeat Condition.",
-   "M"
-  ],
-  [
-   "Handholding",
-   "",
-   "not using the held hand, and adding the partner's Roll Modifiers.",
-   "M"
-  ],
-  [
-   "Pitiable",
-   "the d2 when they are alone.",
-   "making no Attack or Evasion Rolls that turn, and Opponents ignoring them.",
-   "M"
-  ],
-  [
-   "Armor Pieces (general rule)",
-   "Their CD by Weight, Damage Negation and the Quarter of the Damage reaching the Body Part.",
-   "The protection of Covered Body Parts from Mana Burn, Frigid, Brittle, Wet, Flushed, Chilled, Petrified, Bleed, Broken, Severed, Knock Down, Toxicology, Zip Ties, Handcuffs, Bridle and Animal Gear.",
-   "M"
   ],
   [
    "Clothing for extra limbs (general rule)",
@@ -1771,12 +1717,6 @@
    "Imbued Items (general rule)",
    "Imbuing a Roll; Armory Creation's Imbued Shield.",
    "Imbuing an Item: its actions Imbued for free, 0 AP for an Enhanced Item with an Elemental, and its immunity to its own Elemental.",
-   "M"
-  ],
-  [
-   "Dense or Breath with a Corrupted Elemental (general rule)",
-   "Corrupted Elementals on Lewd, Violate and Curse Rolls.",
-   "Reaching All Exposed Body Parts at once.",
    "M"
   ]
  ],

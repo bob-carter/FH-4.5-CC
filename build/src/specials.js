@@ -196,7 +196,27 @@ function imbueControls(key) {
           'style="width:auto"'
         )
       : ""
-  }</div></div>`;
+  }</div>${
+    ["LEW", "VIO", "CUR"].includes(key) &&
+    ST.roll.type === key &&
+    cur.some(n => IMBUE[n].corrupt) &&
+    corrCastOpts().length
+      ? `<div class="flex small" style="margin-top:4px">${sel("roll.corrAs", [["", "as a Physical Action"]].concat(corrCastOpts().map(([k, l]) => [k, "as " + l])), ST.roll.corrAs || "", 'style="width:auto" aria-label="Made as"')}${
+          /^S:/.test(ST.roll.corrAs || "")
+            ? sel(
+                "roll.spMode",
+                Object.keys(PK_MODES)
+                  .filter(k => k !== "Charge")
+                  .map(k => [k, k + " (" + PK_MODES[k][0] + ")"]),
+                ST.roll.spMode || "Normal",
+                'style="width:auto" aria-label="Casting mode"'
+              )
+            : ST.roll.corrAs === "B"
+              ? `<label class="inline">AP into Breath ${num("roll.breathAP", ST.roll.breathAP | 0, "s", "min=0")}</label>`
+              : ""
+        }</div>`
+      : ""
+  }</div>`;
 }
 // ---- Imbuing costs AP the first time per action or item per battle; after that the action stays Imbued for the battle.
 // An "action" is the item used, or else the roll (every Polemokinesis Combat Spell counts as one action).
@@ -259,6 +279,38 @@ function imbueRollKey() {
   }
   return null;
 }
+// "These Rolls can be done as a Combat Spell or Physical Action" (Corrupted): a Lewd, Violate or Curse Roll with a Corrupted
+// Elemental cast as a Combat Spell of a Tier ("S:Minor", with the Casting mode) or as Breath ("B", reg/soul-a-d.js breathCorr).
+// {spell, breath, dmg: the Damage Potential, dense: it Targets All Exposed Body Parts, name, why: it can't be used now}, or null
+const corrCastOpts = () =>
+  C.spell.map(s => ["S:" + s.tier, "a Combat Spell (" + s.tier + ")"]).concat(breathCorr() ? [["B", "Breath"]] : []);
+function corrCast(key) {
+  const v = ST.roll.corrAs || "";
+  if (!v || !["LEW", "VIO", "CUR"].includes(key) || ST.roll.type !== key) return null;
+  if (!activeImbues(key).some(n => IMBUE[n].corrupt)) return null;
+  if (v === "B") return breathCorr();
+  const s = C.spell.find(x => "S:" + x.tier === v);
+  if (!s) return null;
+  const md = ST.roll.spMode || "Normal";
+  if (md === "Charge" || (/\+/.test(md) && !regRule(ST, "denseMix")))
+    return { spell: s, name: "Combat Spell", why: md + " can't be used here" };
+  return {
+    spell: s,
+    md,
+    dmg: /Power/.test(md) ? s.dmg * 3 : /Rapid/.test(md) ? fl(s.dmg / 4) : s.dmg,
+    dense: /Dense/.test(md),
+    name: "Combat Spell " + s.tier + (md === "Normal" ? "" : ", " + md)
+  };
+}
+// the Zones of t an Offensive Roll reaches when it Targets All Exposed Body Parts (Oral, Breast, Nipples, Ass, Pussy, Clit, Cock)
+const exposedZones = (t, type) =>
+  ["O", "B", "N", "A", "P", "CT", "CK"].filter(z => {
+    const g = t.id.genitals;
+    if ("P CT CK".split(" ").includes(z) && g === "None") return false;
+    if ((z === "P" || z === "CT") && g === "Cock") return false;
+    if (z === "CK" && g === "Pussy") return false;
+    return !zoneBlock(t, type, z) && !zoneCovered(t, z);
+  });
 const activeImbues = key => {
   const ok = imbueOptions(key),
     act = ST.roll ? imbueActionKey(key) : key;

@@ -46066,5 +46066,119 @@
    "b": "Magic",
    "q": "For Heroines / Villains / Distinguished, Corrupted Elementals will be Automatically given if they have the corresponding Pure Version and the appropriate Stage of Corruption. Enemies can freely choose Corrupted, Pure, or Both."
   }
+ ],
+ "v272.harmOff": [
+  {
+   "b": "Magic",
+   "q": "A Successful Hit will Disable the following Traits. Lasts 2 Turns. - Magic Devour - Regeneration - Slow Heal - Life Devour - Life Drain"
+  }
+ ],
+ "v272.harmBypass": [
+  {
+   "b": "Magic",
+   "q": "Characteristics / Traits that can be Bypassed, allowing Harm to do Direct Damage: - Amorphous Blob (All Forms) - Draconic Spirit - Lead Weight - Hardened Body - Determined - Magic Devour - Wall - Portal Creation - Mana Barrier - Block"
+  }
+ ],
+ "v272.harmBypass2": [
+  {
+   "b": "Magic",
+   "q": "Characteristics / Traits that can be Bypassed, allowing Harm to do Direct Damage: - Amorphous Blob (All Forms) - Draconic Spirit - Lead Weight - Hardened Body - Determined - Magic Devour - Wall - Portal Creation - Mana Barrier - Block"
+  }
+ ],
+ "v272.harmItems": [
+  {
+   "b": "Magic",
+   "q": "Additionally, Harm cannot Damage Items or Wall."
+  }
+ ],
+ "v272.innocence": [
+  {
+   "b": "Magic",
+   "q": "Can be used with an Attack Roll to Disable the following for the Remainder of the Battle: - Demonic - Tainted - Fallen Magical Girl Transformation (Only Removes Fallen Status) - Curses - Malignus - All Enthrallment Traits - All Erokinesis Traits - All Curse Traits Attack Roll can be Challenged with a Resistance or Struggle Roll."
+  }
+ ],
+ "v272.voice": [
+  {
+   "b": "Items",
+   "q": "An advanced Microphone that uses a laser instead of vibrations to transmit audio. Can extend the distance of the following to affect Far and Distant Characters. - Sticks & Stones - High-Pitched Shriek - Draconic Spirit: Debilitating Roar - Ronove: Dictate - Command - Task - Triggered"
+  }
+ ],
+ "v272.roarMic": [
+  {
+   "b": "Items",
+   "q": "An advanced Microphone that uses a laser instead of vibrations to transmit audio. Can extend the distance of the following to affect Far and Distant Characters. - Sticks & Stones - High-Pitched Shriek - Draconic Spirit: Debilitating Roar - Ronove: Dictate - Command - Task - Triggered"
+  }
+ ],
+ "v272.megaphone": [
+  {
+   "b": "Items",
+   "q": "Let your Voice be heard! This will amplify their Voice immensely, increasing the range of the following to indiscriminately effect All Allies and Opponents: - Sticks & Stones - High-Pitched Shriek - Draconic Spirit: Debilitating Roar - Ronove: Dictate - Command - Task - Triggered"
+  }
+ ],
+ "v272.absorb": [
+  {
+   "b": "Magic",
+   "q": "They have become one with their Chosen Elemental. The following will have its protection upgraded from Negating Elemental Damage to Absorbing it. - Fuzzy Fluff: Extra Fluffy - Shiny Scales: Heat Lover - Plushy Plumage: Eye of The Storm - Slippery Slime: Sponge - Elemental Affinity"
+  }
+ ],
+ "v272.absorbItem": [
+  {
+   "b": "Magic",
+   "q": "Items Enhanced with this Trait will always be able to Absorb their Chosen Element."
+  }
+ ],
+ "v272.soter": [
+  {
+   "b": "Curses",
+   "q": "Description Show your version of salvation through your good deeds. Activation Saving a Character. This will Activate under the following conditions: Forcing an Opponent to let go of an Ally they have Grappled. Interrupting an Opponent when they are at Penetration Stage 1 or Higher with an Ally. Restoring the HP, Mana, or SP of an Ally. Removing a Status Effect from an Ally. Ridding an Ally of their Defeat Condition. Effects Each act of salvation will earn them +1 EP. Blessing Trait Empyreal Plane Curse Counterpart Statistics"
+  }
+ ],
+ "v272.soterHit": [
+  {
+   "b": "Curses",
+   "q": "Description Show your version of salvation through your good deeds. Activation Saving a Character. This will Activate under the following conditions: Forcing an Opponent to let go of an Ally they have Grappled. Interrupting an Opponent when they are at Penetration Stage 1 or Higher with an Ally. Restoring the HP, Mana, or SP of an Ally. Removing a Status Effect from an Ally. Ridding an Ally of their Defeat Condition. Effects Each act of salvation will earn them +1 EP. Blessing Trait Empyreal Plane Curse Counterpart Statistics"
+  }
+ ],
+ "v272.hands": [
+  {
+   "b": "Curses",
+   "q": "Don’t worry, it’s consensual. Holding Hands with an Ally will prevent both of them from making Actions with the Occupied Hand in exchange for allowing them to use the Roll Modifiers of the Character instead of theirs if they wish."
+  }
+ ],
+ "v272.pitiable": [
+  {
+   "b": "Curses",
+   "q": "Passive | Inferiority | Neutral Action | Cost: No Attack Or Evasion Rolls During Turn"
+  }
+ ],
+ "v272.pitiable2": [
+  {
+   "b": "Curses",
+   "q": "The Character can induce a sense of high superiority in an Opponent towards them, making them come to the conclusion that they are not worth going after and focus their attention on their Allies instead. This Effect lasts for 1 Turn, but can be renewed indefinitely."
+  }
+ ],
+ "v272.armor": [
+  {
+   "b": "Items",
+   "q": "Additionally, All Covered Body Parts are granted Protection from the following: - Mana Burn - Frigid - Brittle - Wet - Flushed - Chilled - Petrified - Bleed - Broken - Severed - Knock Down - Toxicology - Zip Ties - Handcuffs - Bridle - Animal Gear"
+  }
+ ],
+ "v272.armorPE": [
+  {
+   "b": "Items",
+   "q": "Additionally, All Covered Body Parts are granted Protection from the following: - Mana Burn - Frigid - Brittle - Wet - Flushed - Chilled - Petrified - Bleed - Broken - Severed - Knock Down - Toxicology - Zip Ties - Handcuffs - Bridle - Animal Gear"
+  }
+ ],
+ "v272.dense": [
+  {
+   "b": "Magic",
+   "q": "Using Dense or Breath with Corrupted Elementals will allow Characters to Target All Exposed Body Parts (Oral / Breast / Nipples / Ass / Pussy / Clit / Cock)."
+  }
+ ],
+ "v272.corrSpell": [
+  {
+   "b": "Magic",
+   "q": "Corrupted Elementals can be Imbued into Lewd, Violate, and Curse Rolls. These Rolls can be done as a Combat Spell or Physical Action. Although Imbued Corrupted Elemental Rolls do not inflict Damage, they do use the Damage Potential for their effects. The Damage Potential does not include Damage Bonuses or Penalties from interactions with the Target. For Spells, the Damage Potential is Determined by the Spell Tier it is Cast at in addition to anything that boosts or lowers Spell Damage. They can be Cast as either a Single-Target, AOE, or Omni and take advantage of Spell Modes. For Physical, the Damage Potential is Determined by their Base Physical Damage and anything that modifies it. This does not include Extra Physical Damage."
+  }
  ]
 }

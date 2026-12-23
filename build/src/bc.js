@@ -572,6 +572,24 @@ const BC_ACT = {
       what = ($("#bcTxt-" + i) || {}).value || "";
     if (e.b === "Curse") {
       const ctx = { by, order: what, n: 1, near: 1, band: ppBand(ST.cur.pp), hole: "Outside" };
+      const B = by && tabOf(by),
+        sp = B && CURSE[n].spoken ? voiceShort(B, ST) : "";
+      if (sp) {
+        log("Curse: " + n, sp);
+        commit();
+        return;
+      }
+      // Megaphone: "indiscriminately": everyone else with that Curse hears it too
+      if (B && CURSE[n].spoken && megaphoneOn(B)) {
+        TABS.filter(t => t !== ST && t !== B && bcRec(t, n)).forEach(t =>
+          asTab(t, () => {
+            const o2 = bcRec(t, n),
+              c2 = Object.assign({}, ctx, { band: ppBand(t.cur.pp) });
+            const r2 = CURSE[n].can && !CURSE[n].can(t, o2, c2) ? "" : curseAct(t, n, c2);
+            if (r2) log("Curse: " + n, r2 + " (Megaphone)");
+          })
+        );
+      }
       const r =
         CURSE[n].can && !CURSE[n].can(ST, o, ctx)
           ? n + ": not possible right now"

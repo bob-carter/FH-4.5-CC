@@ -1407,6 +1407,9 @@ REG("Elemental Immunity", {
 REG("Elemental Absorption", {
   order: 30,
   elemTaken(st, o, el) {
+    // "Items Enhanced with this Trait will always be able to Absorb their Chosen Element": nothing to upgrade needed
+    if (o._item && IMB_ELEM[o.tier | 0] === el)
+      return { x: 0, up: "abs", txt: "Elemental Absorption (Enhanced Item): " + el };
     if (elemPicked(st, "Elemental Absorption", el)) return { up: "abs" };
   }
 });

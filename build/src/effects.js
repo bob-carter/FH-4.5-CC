@@ -579,7 +579,7 @@ function fxOnAttack() {
 // dividers add (÷2 and ÷2 = ÷4), and together they subtract (factorOf). Sources: every effect's dmgTakenX (below 1 a divider) and
 // dmgTakenHalf, and the entry flags; an effect with dmgTakenOnly strengthens the entry's own one and replaces it (Overwhelming
 // Force's ¼ for Lead Weight's ½, Weightless's ×4 for Feather Weight's ×2). A ×0 (Immoveable) takes nothing
-function fxOnHit(part, d) {
+function fxOnHit(part, d, p) {
   const msgs = [];
   if (d) {
     const L = [];
@@ -591,7 +591,7 @@ function fxOnHit(part, d) {
     });
     if (!repl) {
       if (C.flags.dmgTakenX) L.push([C.flags.dmgTakenX, "Direct Damage taken"]);
-      if (C.flags.dmgTakenHalf) L.push([0.5, "Direct Damage taken"]);
+      if (C.flags.dmgTakenHalf && !(p && p.harm)) L.push([0.5, "Direct Damage taken"]); // Harm bypasses Lead Weight
     }
     // Profane: Pained Existence: All HP Damage is Doubled (each pick)
     blessedOn(ST, "Pained Existence").forEach(p => L.push([2, p.mod + ": " + p.n]));

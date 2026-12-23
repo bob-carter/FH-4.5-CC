@@ -1674,6 +1674,13 @@
    "lifetime": "battle",
    "note": "Beleth: Defeated by an Orgasm or Ejaculation",
    "cleared": []
+  },
+  "handOwn": {
+   "lifetime": "saved",
+   "note": "Handholding: the Ally keeps their own Roll Modifiers",
+   "cleared": [
+    "handLetGo"
+   ]
   }
  }
 }

@@ -1,16 +1,16 @@
-Full check: current v0.7.271.0 against HEAD (3cf9ac1)
+Full check: current v0.7.272.0 against HEAD (fca3bef)
 Goldens: 2444 / 2444 match
 Interactions: 25 / 26 match
-  blessing buttons: rows before log, rows after log
-Tables: 8 differences (494 entries)
-  ABIL Mana Cocoon: differs
-  FX_DEFS Spell Magnet: differs
-  RX Magic Devour: differs
-  CURSE Deep Focus: differs
-  AP_ONLY Prehensile Ponytail: differs
-  AP_ONLY Prehensile Twintail: differs
-  AP_ONLY Beast Tongue: differs
-  TRAIT_BOOSTS Prodigious Spellslinger: differs
-Rules: 2996 / 2996 pass
+  boosts: abilities state log, rolls state log, chained and moved state, turns state log, battle end state
+Tables: 4 differences (494 entries)
+  ABIL Pitiable: differs
+  ABIL Handholding: differs
+  ABIL Triggered: differs
+  SR Harm: differs
+Rules: 3015 / 3015 pass
 Files: 71 / 71 pass
-FAILED in 85 s
+Registry warnings:
+  REG Innocence: hook slots need an order
+  REG Handholding: hook slots need an order
+  REG Pitiable: hook slots need an order
+FAILED in 86 s

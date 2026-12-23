@@ -743,6 +743,38 @@ REG("Gravity Well", {
 });
 // Harm: 20–100% of the target's Max Total HP by tier; heals the Undead; no effect on the listed
 const HARM_NO = ["Magic Null", "Apparition", "Metallic Frame", "Refined Automatonic Pacification Equipment (R.A.P.E)"];
+// A Successful Hit Disables these for 2 Turns
+const HARM_OFF = ["Magic Devour", "Regeneration", "Slow Heal", "Life Devour", "Life Drain"];
+// bypassed, "allowing Harm to do Direct Damage"
+const HARM_BYPASS = [
+  "Amorphous Blob",
+  "Draconic Spirit",
+  "Lead Weight",
+  "Hardened Body",
+  "Determined",
+  "Magic Devour",
+  "Wall",
+  "Portal Creation",
+  "Mana Barrier",
+  "Block"
+];
+const harmRoll = () => (ST.roll.type || "").startsWith("TSPELL:") && (curTraitSpell() || {}).name === "Harm";
+// the Damage Negation stat Harm meets: without what the bypassed entries give (Hardened Body, Scaly Defense)
+function harmDN(st) {
+  const keep = st.temps;
+  st.temps = (keep || []).concat({
+    id: "_harm",
+    name: "Harm",
+    src: "Harm",
+    mods: {},
+    flags: { offNames: HARM_BYPASS }
+  });
+  try {
+    return compute(st).stats.DNEG | 0;
+  } finally {
+    st.temps = keep;
+  }
+}
 REG("Harm", {
   order: 30,
   special: {
@@ -751,9 +783,24 @@ REG("Harm", {
     noImbue: 1, // "Elemental Magic cannot be applied to Harm"
     def: ["RES", "STR"],
     dmg: x => PK_BASE(x.tier) + C.stats.SD,
-    info: () => ({ harmPct: (tierIx(tsTier(curTraitSpell() || { tier: "Minor" })) + 1) * 20 }),
+    info: () => ({
+      harmPct: (tierIx(tsTier(curTraitSpell() || { tier: "Minor" })) + 1) * 20,
+      harm: 1,
+      bypass: HARM_BYPASS.slice() // set as it is sent: Wall answers a roll as it arrives
+    }),
     land: p => {
-      if (!p.harmHeal) return "";
+      if (!p.harmHeal) {
+        if (!p.harm || p.harmNo) return "";
+        addEffect(ST, {
+          name: "Harm",
+          src: p.from,
+          unique: 1,
+          turns: 2,
+          flags: { offNames: HARM_OFF },
+          note: HARM_OFF.join(", ") + " Disabled"
+        });
+        return "Harm: " + HARM_OFF.join(", ") + " Disabled for 2 turns";
+      }
       const c = computeFor(ST);
       c.parts.forEach(x => {
         if (!cyPart(ST, x.n))
@@ -766,6 +813,12 @@ REG("Harm", {
     if (!(info && info.sr && info.sr.name === "Harm") || !t) return;
     const tC = computeFor(t),
       d = fl(((tC.totalHPmax | 0) * (P.harmPct || 20)) / 100);
+    if (P.item || P.cloth) {
+      P.dmg = 0;
+      P.harmNo = 1;
+      P.label += " (Harm can't damage Items)";
+      return;
+    }
     if (
       HARM_NO.some(n => hasName(t, n)) ||
       fxFlag(t, "immuneMagic") ||
@@ -773,6 +826,7 @@ REG("Harm", {
       (tC.cyber && tC.cyber.parts.has(P.part))
     ) {
       P.dmg = 0;
+      P.harmNo = 1;
       P.label += " (Harm can't damage " + tabName(t) + ")";
       return;
     }
@@ -1550,12 +1604,50 @@ REG("Independence", {
     return " · Independence: it moves on its own";
   }
 });
+// what the Attack Roll of Innocence Disables for the Remainder of the Battle, besides the Curses on them (always.sync) and a Magical
+// Girl's Fallen status (fallenMG): Demonic, Tainted, Malignus, All Enthrallment, Erokinesis and Curse Traits (reg/tech.js offKeys)
+const innocentOff = e =>
+  ["Demonic", "Tainted", "Malignus"].includes(e.n) ||
+  (e.b === "Magic" && ["Enthrallment", "Erokinesis"].includes(e.g)) ||
+  (e.b === "BCTrait" && e.g === "Curse Traits");
 REG("Innocence", {
+  order: 31,
+  always: {
+    sync(st) {
+      const on = !!fxFlag(st, "innocent");
+      for (const o of st.bc || []) {
+        if (!BYKEY[o.key] || BYKEY[o.key].b !== "Curse") continue;
+        if (on && !o.dis) {
+          o.dis = true;
+          bcS(o).innocent = 1;
+        } else if (!on && o.s && o.s.innocent) {
+          o.dis = false;
+          delete o.s.innocent;
+        }
+      }
+    }
+  },
+  rollUI(st, o, rtype, ts, R) {
+    if (ts && ts.name === "Innocence" && rollTargets().some(t => t !== st && !isAlly(t, st)))
+      return `<div class="shrink"><label>Innocence</label>${chk("roll.innocAtk", R.innocAtk, "With an Attack Roll: Disable Demonic, Tainted, Fallen, Curses … (instead of −10 Corruption)")}</div>`;
+  },
+  spellLand(p) {
+    addEffect(ST, {
+      name: "Innocence",
+      src: p.from,
+      unique: 1,
+      flags: { innocent: 1, battleOnly: 1 },
+      note: "Demonic, Tainted, Fallen, Curses, Malignus and all Enthrallment, Erokinesis and Curse Traits Disabled until the battle ends"
+    });
+    return "Innocence: Demonic, Tainted, Fallen, Curses, Malignus and all Enthrallment, Erokinesis and Curse Traits Disabled until the battle ends";
+  },
   spell: t => {
     if (t.cur.innocence) {
       return tabName(t) + ": already used this battle";
     }
     t.cur.innocence = 1;
+    // used with an Attack Roll (Challenged with Resistance or Struggle): the pick under the Spell, at an Opponent
+    if (ST.roll.innocAtk && t !== ST && !isAlly(t, ST)) return sendAtUndead(t, "Innocence", { label: "Innocence" });
     const v = boosted(ST, "Innocence") ? 20 : 10;
     t.cur.corrAdj = (t.cur.corrAdj | 0) - v;
     return tabName(t) + " −" + v + " Corruption (permanent)";

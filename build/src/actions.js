@@ -909,9 +909,28 @@ function doCombatRoll() {
       }
     }
   }
+  const cc = corrCast(key); // a Corrupted Elemental's roll made as a Combat Spell or Breath (specials.js)
+  let ccCost = 0;
+  if (cc) {
+    if (cc.why) {
+      log("✕ " + cc.name, cc.why);
+      commit();
+      return;
+    }
+    if (cc.spell) {
+      ccCost = manaAdj(fociCost(ST, cc.spell.tier, "Single", cc.md, cc.spell.pens), true);
+      if (ST.status.some(s => s.name === "Heartache") || (auto("spellMana") && !canPay(ccCost))) {
+        log("✕ Not enough Mana", cc.name + " costs " + ccCost);
+        commit();
+        return;
+      }
+    }
+  }
   {
     const blk =
-      (sr && sr.anyRange) || wcReach(ST, (sr && sr.name) || (ts && ts.name) || "") ? "" : rangeBlock(key, spell || ts);
+      cc || (sr && sr.anyRange) || wcReach(ST, (sr && sr.name) || (ts && ts.name) || "")
+        ? ""
+        : rangeBlock(key, spell || ts);
     if (blk) {
       log("✕ " + blk, "Move Near first (Encounter & Positions), or use Sharpshooter / a Spell.");
       return;
@@ -1071,7 +1090,7 @@ function doCombatRoll() {
         }
       }
     }
-    if (spell) {
+    if (spell || (cc && cc.spell)) {
       const md = R.spMode || "Normal";
       // Rapid's "Double Roll" doubles the number rolled (user ruling 2026-11-20; Rapid Breath instead rolls twice, soul-a-d.js)
       if ((/Rapid/.test(md) && md !== "Rapid+Power+Dense") || md === "Rapid+Power+Dense") {
@@ -1498,6 +1517,11 @@ function doCombatRoll() {
       dmgTxt += " · one-roll damage modifiers applied and cleared";
     }
   }
+  if (cc) {
+    if (cc.spell && auto("spellMana")) payMana(ccCost);
+    if (cc.after) cc.after();
+    dmgTxt += " · as " + cc.name + (cc.spell ? " (−" + ccCost + " Mana)" : "") + ", Damage Potential " + cc.dmg;
+  }
   if (ts) {
     if (auto("spellMana") && !ST.cur.freeCast) payMana(spCost);
     dmgTxt =
@@ -1558,8 +1582,11 @@ function doCombatRoll() {
   if (counter) dmgTxt += " · " + (R.counter.kind === "parry" ? "Parry counter" : "Counter Dodge") + " (no AP)";
   if (OFFR.includes(key) && R.autoAP !== false && auto("actAP") && !counter && ST.cur.ap > 0) {
     let w =
-      (sr && sr.noAP ? 0 : sr && sr.cost && sr.cost.AP != null ? sr.cost.AP : apCostOf(spell, ts)) +
-      babbleAP(ST, (sr && sr.name) || (ts && ts.name) || ""); // Animal Babble
+      ((sr && sr.noAP) || (cc && cc.breath)
+        ? 0
+        : sr && sr.cost && sr.cost.AP != null
+          ? sr.cost.AP
+          : apCostOf(spell, ts)) + babbleAP(ST, (sr && sr.name) || (ts && ts.name) || ""); // Animal Babble
     if (cmb > 1) w *= cmb; // each Combined Action pays its AP; extras (spreading the cheeks, slipping inside) once
     {
       const T0 = rollTargets()[0];
@@ -1807,6 +1834,7 @@ function doCombatRoll() {
           pct: raw / dice,
           anima: !!ST.cur.anima,
           dense: spell && /Dense/.test(R.spMode || ""),
+          cc,
           unavoid: !!ST.cur.unavoidNext || pierce.length > 0,
           pierce,
           bypass,

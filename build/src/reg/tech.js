@@ -249,6 +249,7 @@ const offKeys = st => {
   (st.temps || []).forEach(x => {
     const n = x.flags && x.flags.offNames;
     if (n) E.filter(e => n.includes(e.n)).forEach(e => s.add(e.key));
+    if (x.flags && x.flags.innocent) E.filter(innocentOff).forEach(e => s.add(e.key)); // Innocence (reg/magic-f-i.js)
   });
   // a Frequency / Scent Dial set to off (reg/cymods.js)
   const D = (st.cur || {}).dialOff;

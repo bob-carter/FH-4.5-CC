@@ -503,6 +503,9 @@ function itemManaFix(st, o) {
   return itemName(o) + " repaired for " + c + " Mana";
 }
 function useItem(i) {
+  return soterWatch(ST, () => useItemNow(i)); // Soteriology (reg/blessing.js)
+}
+function useItemNow(i) {
   const o = ST.items[i],
     e = o && BYKEY[o.key],
     R = e && itemUseRec(o);

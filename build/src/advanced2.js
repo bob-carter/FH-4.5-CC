@@ -342,6 +342,8 @@ function pePlaceOn(A, T, o, a) {
     if (pbx) return itemName(o) + " can't be placed: " + pbx;
     if (BYKEY[o.key].s === "Ointments" && stillOn(T))
       return itemName(o) + " can't be placed: Stillness prevents Ointments";
+    const ac = armorNoPE(T, BYKEY[o.key], a.at || a.part || "");
+    if (ac) return itemName(o) + " can't be placed: " + ac;
     const bw = bwHeadBlock(T, BYKEY[o.key]);
     if (bw) return "Brainwashing Headphones can't be placed: " + bw;
     // Headwear and Collars on the Head, One Collar, Chastity Device, a Special Key's lock (reg/item-pacification.js); an

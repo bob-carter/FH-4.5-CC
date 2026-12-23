@@ -1067,31 +1067,119 @@ REG("Godly", {
     if (st.cur.pp <= 0 && boosted(st, "Godly")) return " · Godly: immune to True Damage"; // Negative PP (Composure) counts as 0
   }
 });
+// Handholding: each partner's effect names the Occupied Hand (flags.hand), the partner (flags.handWith) and, on the Ally, whose Roll
+// Modifiers they may use (flags.handMods: the one with Handholding); cur.handOwn: the Ally chose to keep their own
+const handFx = st => (st && (st.temps || []).find(e => e.flags && e.flags.handWith)) || null;
+const armsOf = st => computeFor(st).parts.filter(p => /Arm/.test(p.n));
+const handSel = (k, L, label) =>
+  sel("", L, (L[0] || [""])[0], `class="abil-in" data-in="${k}" style="width:auto" aria-label="${label}"`);
+function handLetGo(st) {
+  const e = handFx(st);
+  if (!e) return "";
+  const o = tabOf(e.flags.handWith);
+  removeEffect(st, e.id);
+  const e2 = o && handFx(o);
+  if (e2 && e2.flags.handWith === TAB_ID(st)) removeEffect(o, e2.id);
+  [st, o].forEach(x => x && delete x.cur.handOwn);
+  return "let go of " + (o ? tabName(o) : "their partner") + "'s hand";
+}
+let HAND_IN = false; // the partner's modifiers being read
 REG("Handholding", {
+  order: 32,
+  always: {
+    // the Occupied Hand can't make Actions: with that Arm, or with what it holds
+    block(st) {
+      const e = handFx(st),
+        R = st.roll;
+      if (!e) return;
+      const it = R.weapon && (st.items || []).find(o => o.id === R.weapon);
+      if (R.part === e.flags.hand || (it && it.slot === e.flags.hand))
+        return ["Holding hands", e.flags.hand + " is occupied: it can't make Actions"];
+    },
+    caps(st, C0) {
+      const e = !HAND_IN && handFx(st),
+        o = e && e.flags.handMods && !st.cur.handOwn ? tabOf(e.flags.handWith) : null;
+      if (!o) return;
+      HAND_IN = true;
+      const keep = ST;
+      try {
+        ST = o;
+        const P = compute(o).rolls;
+        for (const r of ROLLS) C0.rolls[r] = Object.assign({}, P[r]);
+      } finally {
+        ST = keep;
+        HAND_IN = false;
+      }
+    },
+    rollUI(st) {
+      const e = handFx(st);
+      if (e && e.flags.handMods)
+        return `<div class="shrink"><label>Holding hands</label>${chk("cur.handOwn", st.cur.handOwn, "Use their own Roll Modifiers (not " + tabName(tabOf(e.flags.handWith) || { id: {} }) + "'s)")}</div>`;
+    },
+    // apart, or the partner gone or defeated: it ends
+    sync(st) {
+      const e = handFx(st);
+      if (!e) return;
+      const o = tabOf(e.flags.handWith);
+      if (!o || !handFx(o) || rangeBetween(st, o) !== "Near") handLetGo(st);
+    }
+  },
   ability: {
-    cost: { AP: 1 },
-    ok: () => (bOn(ST, "Love") ? "" : "Needs Love"),
+    get cost() {
+      return handFx(ST) ? {} : { AP: 1 };
+    },
+    toggle: () => !!handFx(ST),
+    ok: () => (handFx(ST) || bOn(ST, "Love") ? "" : "Needs Love"),
     ui: () =>
-      pickTab(
-        nearOf(ST).filter(t => isAlly(t, ST)),
-        "Near ally"
-      ),
+      handFx(ST)
+        ? ""
+        : pickTab(
+            nearOf(ST).filter(t => isAlly(t, ST)),
+            "Near ally"
+          ) +
+          handSel(
+            "h",
+            armsOf(ST).map(p => [p.n, "with their " + p.n]),
+            "Their hand"
+          ) +
+          handSel(
+            "h2",
+            [
+              ["Right Arm", "the ally's Right Arm"],
+              ["Left Arm", "the ally's Left Arm"]
+            ],
+            "The ally's hand"
+          ),
     use: i => {
+      if (handFx(ST)) return handLetGo(ST);
       const t = tabOf(i.t);
       if (!t) return false;
-      [ST, t].forEach(x =>
+      if (handFx(t)) {
+        note(tabName(t) + " is already holding hands.");
+        return false;
+      }
+      const hand = (x, h) => (armsOf(x).some(p => p.n === h) ? h : (armsOf(x)[0] || { n: "" }).n),
+        mine = hand(ST, i.h || "Left Arm"),
+        theirs = hand(t, i.h2 || "Right Arm");
+      if (!mine || !theirs) {
+        note((mine ? tabName(t) : tabName(ST)) + " has no hand to hold.");
+        return false;
+      }
+      const put = (x, y, h, m) =>
         addEffect(x, {
           name: "Holding hands",
           src: tabName(ST),
           unique: 1,
+          flags: Object.assign({ hand: h, handWith: TAB_ID(y) }, m ? { handMods: 1 } : {}),
           note:
-            "The held hand can't act; either may roll with " +
-            tabName(ST) +
-            "'s modifiers" +
-            (boosted(ST, "Handholding") ? " and cast with their partner's Mana" : "")
-        })
-      );
-      return "Holding hands with " + tabName(t);
+            h +
+            " can't make Actions" +
+            (m ? "; rolls with " + tabName(y) + "'s Roll Modifiers if they wish" : "") +
+            (boosted(ST, "Handholding") ? "; may cast with their partner's Mana" : "")
+        });
+      put(ST, t, mine);
+      put(t, ST, theirs, 1);
+      return "Holding hands with " + tabName(t) + " (" + mine + " and their " + theirs + ")";
     }
   }
 });
@@ -1680,63 +1768,69 @@ REG("Pestilence", {
     }
   }
 });
+// the Allies an Opponent can focus on instead: in play and not Defeated
+const pityAllies = st => TABS.filter(x => x !== st && isAlly(x, st) && !defeatedNow(x));
 REG("Pitiable", {
+  order: 33,
+  always: {
+    // an Opponent it worked on goes after the Allies instead: no Offensive Rolls at them while an Ally is there to focus on
+    block(st) {
+      const t = st.roll.type || "";
+      if (!OFFR.includes(t) && !/^(SPELL|TSPELL|SR):/.test(t)) return;
+      const x = rollTargets().find(
+        y =>
+          y !== st &&
+          ((fxFlag(y, "pity") || { flags: {} }).flags.pity || []).includes(TAB_ID(st)) &&
+          pityAllies(y).length
+      );
+      if (x) return ["Pitiable", tabName(x) + " isn't worth going after: they focus on the Allies (1 turn)"];
+    }
+  },
   ability: {
     ui: () =>
       pickTab(
         TABS.filter(t => t !== ST && !isAlly(t, ST)),
-        "opponent (when alone)"
+        "opponent"
       ),
+    ok: () => (ST.cur.atkTurn === ST.cur.turn && ST.cur.inBattle ? "They made an Attack Roll this turn" : ""),
     use: i => {
-      if (boosted(ST, "Pitiable")) {
-        const t0 = tabOf(i.t),
-          g = t0 && groupOf(t0);
-        if (g) {
-          if (auto("abilityCost")) {
-            if (ST.cur.ap < 1) {
-              note("Needs 1 AP.");
-              return false;
-            }
-            ST.cur.ap--;
-          }
-          const out = g.members
-            .map(tabOf)
-            .filter(x => x && !isAlly(x, ST))
-            .map(x => {
-              const r = rnd(2);
-              if (r === 1)
-                addEffect(x, {
-                  name: "Hesitant",
-                  src: tabName(ST),
-                  turns: 1,
-                  dis: ["ATT", "GRA", "LEW", "CUR", "VIO"]
-                });
-              return tabName(x) + " d2=" + r;
-            });
-          return "Pitiable on the group: " + out.join(", ");
+      const t0 = tabOf(i.t);
+      if (!t0) return false;
+      // Tainted Heart …: a Group of Opponents for 1 AP per Turn
+      const g = boosted(ST, "Pitiable") ? groupOf(t0) : null;
+      if (g && auto("abilityCost")) {
+        if (ST.cur.ap < 1) {
+          note("Needs 1 AP.");
+          return false;
         }
+        ST.cur.ap--;
       }
+      const L = g ? g.members.map(tabOf).filter(x => x && !isAlly(x, ST)) : [t0],
+        alone = !pityAllies(ST).length;
       addEffect(ST, {
         name: "Pitiable",
         src: "Pitiable",
         unique: 1,
         turns: 1,
-        note: "Opponents ignore them and go after their allies (no Attack or Evasion this turn)"
+        dis: ["ATT", "EVA"],
+        flags: alone ? {} : { pity: L.map(TAB_ID) },
+        note:
+          (alone ? "" : L.map(tabName).join(", ") + " ignore them and go after their Allies; ") +
+          "no Attack or Evasion Rolls this turn"
       });
-      const t = tabOf(i.t);
-      if (t && !TABS.some(x => x !== ST && isAlly(x, ST))) {
+      if (!alone) return L.map(tabName).join(", ") + " focus on the Allies for 1 turn";
+      return L.map(x => {
         const r = rnd(2);
         if (r === 1)
-          addEffect(t, {
+          addEffect(x, {
             name: "Hesitant",
             src: tabName(ST),
             turns: 1,
             dis: ["ATT", "GRA", "LEW", "CUR", "VIO"],
             note: "Can't bring themselves to attack " + tabName(ST)
           });
-        return "d2 = " + r + (r === 1 ? ": " + tabName(t) + " can't make Offensive Rolls" : ": no effect");
-      }
-      return "opponents focus on the allies this turn";
+        return tabName(x) + " d2 = " + r + (r === 1 ? ": can't make Offensive Rolls" : ": no effect");
+      }).join(", ");
     }
   }
 });

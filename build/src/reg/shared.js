@@ -18,7 +18,7 @@ const recOf = (st, n) =>
 // a Fallen Magical Girl: Magical Girl Transformation at its Fallen tier (there is no entry of that name)
 const fallenMG = st => {
   const o = recOf(st, "Magical Girl Transformation");
-  return !!o && (o.tier | 0) === 1;
+  return !!o && (o.tier | 0) === 1 && !fxFlag(st, "innocent"); // Innocence: the Fallen Status is Removed for the battle
 };
 // Clawed Feet: Dangerous Claws of the Feet (or Both) type (there is no entry of that name)
 // ("Claws for their Hands, Feet, or Both": Both is two of the entry)

@@ -1045,6 +1045,15 @@ function immuneTo(st, n) {
   // effects on them (a Spell cast on them: Levitation, Flight): their immune lists
   for (const e of fxList(st))
     if (Array.isArray(e.immune) && (e.immune.includes(n) || e.immune.includes(b))) return e.name;
+  // Armor Pieces: "All Covered Body Parts are granted Protection from" these (encounter.js ARMOR_PROT)
+  if (ARMOR_PROT.includes(b) || ARMOR_PROT.includes(n)) {
+    if (
+      STATUS_AT
+        ? armorCovers(st, STATUS_AT)
+        : armorPieces(st).length && computeFor(st).parts.every(p => armorCovers(st, p.n))
+    )
+      return "Armor Pieces";
+  }
   const e = E.find(x => x.n === b && x.b !== "Item");
   // an Item whose immunity needs it only on their person (carried, not dropped or stored: the Cross): its carriedImmune test
   for (const o of st.items || []) {

@@ -100,6 +100,17 @@ const megaphoneOn = st =>
     o => o.eq && !o.dropped && BYKEY[o.key] && BYKEY[o.key].n === "Megaphone"
   ); /* Debilitating Roar (an ability) reads it */
 const MICROPHONE = ["Sticks & Stones", "High-Pitched Shriek"];
+const voiceItem = (st, n) =>
+  !!st && st.items.some(o => o.eq && !o.dropped && !o.broken && BYKEY[o.key] && BYKEY[o.key].n === n);
+// their voice (Debilitating Roar, Command, Task, Triggered) reaches Far and Distant Characters: a Megaphone, a Photoacoustic
+// Microphone or Projection
+const voiceFar = st => megaphoneOn(st) || voiceItem(st, "Photoacoustic Microphone") || hasName(st, "Projection");
+// why an Order, an Objective or a Phrase from by can't reach t ("The Character giving the Order must be Near"); "" when it can. In a
+// Magical Bond (Wordless Connection) the words go mind to mind at Any Distance
+const voiceShort = (by, t) =>
+  !by || by === t || rangeBetween(by, t) === "Near" || voiceFar(by) || tpShared(by, t)
+    ? ""
+    : tabName(by) + " is " + rangeBetween(by, t) + ": they must be Near";
 REG("Photoacoustic Microphone", {
   order: 20,
   orders: { targets: 20.06 },
