@@ -1,16 +1,16 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.272.0 (2026-12-23): 956 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.273.0 (2026-12-23): 932 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 1112 | 0 | 137 |
-| Items | 2562 | 0 | 104 |
-| Body | 1688 | 0 | 243 |
-| Soul | 1387 | 0 | 265 |
-| Magic | 1689 | 0 | 156 |
+| Items | 2565 | 0 | 102 |
+| Body | 1694 | 0 | 237 |
+| Soul | 1393 | 0 | 259 |
+| Magic | 1700 | 0 | 150 |
 | Physical | 792 | 0 | 27 |
-| Curses | 660 | 0 | 24 |
+| Curses | 664 | 0 | 20 |
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
 
@@ -26,16 +26,16 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Lactation: the Thermos has no record: it doesn't gather Milk (claim check v45) (lines 1625)
 - 1 · Harm (Holy Version) inflicting Physical Status Effects (claim check v49) (lines 2261)
 
-## Items (104 claims)
+## Items (102 claims)
 
 - 28 · Seal Shan: no behaviour (lines 5754, 5758, 5762, 5764 …)
 - 9 · Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0) (lines 8455, 8461, 8467, 8469 …)
 - 8 · Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table) (lines 649, 655, 657, 658 …)
 - 6 · Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47) (lines 1861, 2260, 2696, 3062 …)
 - 6 · Musical Instrument: the Pitch (combined Instrument weight) and its improved versions aren't built; playing it improves the four dancer entries (lines 4436, 4438, 4440, 4442 …)
-- 5 · new in the Doc of 2026-11-21: this piece isn't built (rule text) (lines 4994, 4996, 6627, 6629 …)
 - 5 · Bridle: no behaviour (lines 7105, 7107, 7109, 7111 …)
 - 4 · Clothing CD scaled to extra limbs (Four Arms double the Upper Arm CD, the extra added to Total Max) isn't applied (lines 684, 686, 688, 690)
+- 3 · new in the Doc of 2026-11-21: this piece isn't built (rule text) (lines 6627, 6629, 8355)
 - 3 · Gags: Autosuggestion, Command and Task aren't stopped when the one using them is gagged (claim check v45) (lines 7053, 7054, 7055)
 - 3 · Voodoo Onahole: no behaviour (lines 7322, 7324, 7326)
 - 2 · Earwear: Headphones keep Sensational Dancer's rhythm; Battle Dancer's +3 Leg AP, The Art of War's Dance Traits and Whirlwind Dance's all body parts aren't applied (voice system, v0.5.9.0) (lines 3878, 3890)
@@ -62,7 +62,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Ass Onahole: no behaviour (lines 7311)
 - 1 · Power Armor: an Integrated Magic Trait's Mana Recovery going to the Special Gemstone (Gemstone Host) isn't built (lines 8765)
 
-## Body (243 claims)
+## Body (237 claims)
 
 - 94 · Cryptoid Symbiont: main effect missing (lines 4889, 4891, 4893, 4900 …)
 - 23 · Super Giant: the size interactions aren't applied: Enlarged Items only and other weight ignored, a Moderate Miniaturize disabling it, the Physical Attack options (all parts / Power Attack / a group), Grapples binding all parts with four Escape Rolls, no Full Nelson / Lift / Squeezing Hug, Violate / Struggle doubled or halved, Stage 2 limit, the targeting limit, Combat Spells on every part (Dense ×6) (Body read claim by claim, 2026-10-29) (lines 466, 470, 488, 490 …)
@@ -73,7 +73,6 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 9 · Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not (lines 4862, 4868, 4870, 4872 …)
 - 8 · Handicapped: the Prosthetic (a Wearable Unique Item with 20 OD; losing it stops Grounded movement and Leg actions) and its Modifications aren't on the sheet (Body read claim by claim, 2026-10-29) (lines 143, 145, 146, 147 …)
 - 7 · Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34) (lines 3475, 3477, 3478, 3479 …)
-- 6 · Avatar: the Soul Item and the Controller (what does Defeat them) aren't built; Main Body HP no longer Defeats them (defeatAt, 2026-10-29) (lines 3995, 3997, 3999, 4001 …)
 - 4 · Detachable: others ripping a Bound part off (Grapple at double its HP; Lewd for Ass / Genitalia), Severed separating it, and Detached parts having their own Position aren't built (Body read claim by claim, 2026-10-29) (lines 3912, 3914, 3920, 3956)
 - 4 · Multi-Tentacled: healing a Tentacle healing the Main Body and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (per-Tentacle Characteristics and Tentacle AP are, v0.6.3.3 / v0.6.4.0) (lines 5210, 5214, 5219, 5220)
 - 3 · Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34) (lines 2941, 2953, 2955)
@@ -97,7 +96,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · R.A.P.E Object: another Character Equipping it and using its Traits from its Mana isn't built (claim check v30) (lines 4786)
 - 1 · Modification Tentacle: the tier drop every second change (and losing Secondaries that need the old Main) is only noted (Body read claim by claim, 2026-10-29) (lines 5324)
 
-## Soul (265 claims)
+## Soul (259 claims)
 
 - 102 · Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29) (lines 3812, 3816, 3820, 3824 …)
 - 83 · The Art of War: there is no custom Physical Trait builder on the sheet (points, AP cost, Roll Types, Effects) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4099, 4103, 4107, 4111 …)
@@ -105,11 +104,8 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 9 · Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0) (lines 2956, 3025, 3029, 3030 …)
 - 8 · Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29) (lines 3472, 3474, 3478, 3484 …)
 - 7 · Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34) (lines 3535, 3537, 3538, 3539 …)
-- 3 · Magical Girl Transformation: the Relic isn't on the sheet; becoming Fallen at Damned is a tier picked by hand; Fallen vs Pure (rolls ×2, damage taken ×2) isn't applied; and Sacratus / Cleanse / Purify / Exonerate never treat her as Fallen: the code looks for an entry named "Fallen Magical Girl", which doesn't exist (Fallen is this entry's tier) (Soul read claim by claim, 2026-10-29) (lines 586, 588, 611)
-- 2 · Magic Null's immunity to Supernatural Item effects (Doc of 2026-11-21) isn't built; its Spell immunity is (lines 406, 424)
 - 1 · Prodigious Spellslinger: the Combo Spell boost isn't built (the report's boost list) (Soul read claim by claim, 2026-10-29) (lines 331)
 - 1 · hand sample 2026-10-29: Tsukumogami Ideal: Resilience (Physical: +1 Physical Damage Negation, −1 Max Total ID) isn't built (the ledger filed it under Fundamental Force Imbalance) (lines 532)
-- 1 · Silver Heart: Yin Yang Mastery isn't given automatically (only Sacratus is) (Soul read claim by claim, 2026-10-29) (lines 1177)
 - 1 · Talisman User: Talismans are a stock per Tier, not items Equipped to a Limb; combining them on one Limb to change the Spell Type for 1 AP isn't modelled (the Spell Type is picked on the roll) (claim check v27) (lines 2490)
 - 1 · Talisman User: casting up to Four different Spells at Once isn't built; each cast is its own roll (claim check v27) (lines 2510)
 - 1 · Talisman User: Heart Protection with a Barrier Talisman after a Failed Resistance Roll isn't built (Barrier Rolls are disabled for Talisman Users; the Mana Barrier version adds a Barrier Roll) (claim check v27) (lines 2590)
@@ -118,7 +114,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Explosive Crash: Item Proficiency (unaffected by their own Explosives; a Skill Issue's Explosive goes off after 1 Turn) is only text (the partial table) (lines 2715)
 - 1 · Minion Recruitment: Items in a Minion's possession staying in its Inventory and inaccessible isn't built (claim check v34) (lines 3546)
 
-## Magic (156 claims)
+## Magic (150 claims)
 
 - 42 · Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table) (lines 3767, 3771, 3773, 3775 …)
 - 18 · Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 598, 600, 602, 604 …)
@@ -129,19 +125,15 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 6 · Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33) (lines 1063, 1064, 1065, 1066 …)
 - 5 · Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34) (lines 1614, 1615, 1616, 1617 …)
 - 5 · Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33) (lines 4032, 4034, 4036, 4038 …)
-- 3 · Imbuing Items (their actions imbued for free; Enhanced Items 0 AP; imbued Items immune to their own Elemental) isn't handled (lines 54, 56, 58)
 - 3 · Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35) (lines 3694, 3708, 3718)
 - 3 · Animate Object: an Animated Item Equipped by an Opponent (its Escape with EPD, jerking them around with Struggle, removing it with an Escape against its ID) isn't built (claim check v32) (lines 3892, 3894, 3896)
 - 3 · False Shapeshifter: the General, Upper and Lower Main Characteristics other than Form and Breast aren't offered (only their Secondaries) (claim check v33) (lines 4454, 4455, 4456)
 - 3 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk (lines 4593, 4618, 4636)
 - 1 · Wordless Connection ignoring Shan: No Evil (Hearing) (claim check v50) (lines 967)
-- 1 · Empathy Sponge: an Orgasm's prompts (follow-up rolls, dropped Items, PP -800) stay on the Protectee's sheet (lines 977)
 - 1 · Unseen Hand: the Sinful Lewd & Violate use (Far / Distant, Evasion allowed, Penetration Stage kept) isn't built (claim check v33) (lines 1088)
 - 1 · Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32) (lines 1419)
 - 1 · Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32) (lines 1437)
 - 1 · Exchange: Unresolved Physical Actions that need the Target Near don't continue to a Near character after the swap; they stay with their original target (claim check v28 sample) (lines 1637)
-- 1 · Leave Luck To The Heavens result 55 isn't applied: the sheet only names it for the GM (extras.js luckApply, "apply by hand"). Found by the Luck row check (lines 1887)
-- 1 · Leave Luck To The Heavens result 56 isn't applied: the sheet only names it for the GM (extras.js luckApply, "apply by hand"). Found by the Luck row check (numbered 56 in the Google Doc of 2026-11-27; it was the second 54) (lines 1889)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Weightless / Target Must Have Feather Weight (lines 2203)
 - 1 · hand sample 2026-10-29: Ethereal on someone under Weightless adds to it instead of overriding it (Evasion +100 over Feather Weight, not +75) (lines 2213)
 - 1 · Reverse Shadow Puppetry: main effect missing (lines 2417)
@@ -172,7 +164,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Handyman: limited to Apparel, Ordinary, Pacification Equipment and Something (the Repair ability takes any damaged item) (claim check v52) (lines 1889)
 - 1 · Multipartite: R.A.P.E's Body Parts with Integrated Items aren't built (the partial table) (lines 2105)
 
-## Curses (24 claims)
+## Curses (20 claims)
 
 - 5 · Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29) (lines 1122, 1124, 1126, 1128 …)
 - 3 · Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29) (lines 1114, 1116, 1118)
@@ -183,10 +175,6 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Dramatic Call's Call List isn't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0) (lines 659)
 - 1 · Empyreal Plane: Omniscience (access to all Traits for the turn) is a note only, nothing is applied (note-only scan, 2026-10-29) (lines 924)
 - 1 · Empyreal Plane: Omnilock (immune to all non-damage actions) is a note only, nothing is applied (note-only scan, 2026-10-29) (lines 926)
-- 1 · Curse Manifestation: the Curse Roll is offered on any Top-20% Attack / Lewd / Violate; whether the targeted Body Part is Exposed is left to the player (claim check v28) (lines 1018)
-- 1 · Curse Manifestation: several Curses activated at once are each resisted on their own; one collective Resistance Roll isn't offered (claim check v28) (lines 1025)
-- 1 · Curse Placement: what Opponents know of a Character's Curses (Exposed place, a triggered one, Curse Sight; hidden by Clothing) isn't modelled: every sheet shows them (claim check v28) (lines 1063)
-- 1 · Curse Removal & Purification: reverting a corrupted Chaste Blessing (the Removal roll plus EP equal to the Curse Strength) isn't built (claim check v28) (lines 1069)
 - 1 · hand sample 2026-10-29: Animalistic Animal Babble at 300–599 PP: the +2 AP for voice actions isn't applied (lines 1142)
 - 1 · Animalistic: the +1 / +2 AP on voice actions at 100 / 300 PP isn't applied, and Triggered isn't affected at all (random sample of built claims, 2026-10-29) (lines 1167)
 - 1 · short-line sample 2026-10-29: Inferiority: the sheet lowers the dice one tier; the rulebook's table sets the die by PP (0–49 d75, 50–99 d50, 100–299 d25, 300–599 d10) (lines 1281)

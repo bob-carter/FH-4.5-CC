@@ -1000,6 +1000,13 @@ const ACT = {
       note("Already tried to Remove " + e.n + " during this Rest.");
       return;
     }
+    // a Curse that was a Chaste Blessing: "they must also Spend EP Equivalent to the Curse Strength. This will Transform it into its
+    // Blessing Counterpart" (o.toBless)
+    const back = rm && o.wasB && o.toBless;
+    if (back && (ST.lvl.ep | 0) < (o.str | 0)) {
+      note("Turning it back into " + BYKEY[o.wasB].n + " needs " + o.str + " EP.");
+      return;
+    }
     if (rm) ST.cur.repaired["curse:" + o.id] = 1;
     if (e.b === "Blessing" && !ok) {
       const drop = regReduce("blessingDrop", ST, 10, o);
@@ -1024,7 +1031,21 @@ const ACT = {
     );
     if (rm && ok && e.b === "Curse" && badgeOn(ST, "Forever Marked"))
       log("Forever Marked (Challenge Badge)", e.n + " can't be Removed");
-    else if (rm && ok) ST.bc = ST.bc.filter(x => x !== o);
+    else if (back && ok) {
+      ST.lvl.ep -= o.str | 0;
+      ST.bc[ST.bc.indexOf(o)] = {
+        id: uid(),
+        key: o.wasB,
+        str: o.str,
+        temp: o.str,
+        loc: o.loc,
+        tier: 0,
+        c: {},
+        k: {},
+        v: BYKEY[o.wasB].v ? BYKEY[o.wasB].v[1] : 0
+      };
+      log("Purification", e.n + " turns back into " + BYKEY[o.wasB].n + " (Strength " + o.str + ", −" + o.str + " EP)");
+    } else if (rm && ok) ST.bc = ST.bc.filter(x => x !== o);
     commit();
   },
   awardEP() {

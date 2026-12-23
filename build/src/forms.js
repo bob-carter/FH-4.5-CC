@@ -159,6 +159,10 @@ const FORM_ACT = {
     if (id === F.active) return;
     const toPowered = F.active === "base" && id !== "base";
     const warn = [];
+    if (isMG(ST)) {
+      const rb = mgRelicBlock(ST); // "Transformation … and visa versa must be performed with her Relic"
+      if (rb) warn.push(rb);
+    }
     if (toPowered && ST.cur.inBattle) {
       if (isMG(ST)) warn.push("A Magical Girl can only transform during a successful Short or Long Rest.");
       else {

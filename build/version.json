@@ -1,7 +1,22 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.272.0",
+  "version": "0.7.273.0",
   "changelog": [
+    {
+      "v": "0.7.273.0",
+      "date": "2026-12-23",
+      "notes": [
+        "Silver Heart gives Yin Yang Mastery too, and its True Damage can go to another Body Part or be spread over all of them.",
+        "Magical Girl Transformation: pick her Relic; she needs it to transform, and a Rest restores it. She becomes Fallen at Damned. A Fallen one's Rolls against a Pure Magical Girl are doubled, and so is the damage she takes from her.",
+        "Empathy Sponge: an Orgasm's own effects (dropped Items, PP −800) go to the Empath.",
+        "Avatar: the Soul Item (hidden, searched for, hit or taken) and the Character Bound Controller decide whether an Avatar is Defeated.",
+        "Leave Luck To The Heavens: results 55, 56 and 95 to 99 are applied; the choices are made under Abilities.",
+        "Magic Null: Supernatural Items, conjured Weapons and Shields, Phantom Armor and Chastity Barrier don't affect or stop them.",
+        "Poppet: Fluid Transfer, Spells and Curse Rolls through it, its Modifications on the Subject, and the ways its Bond ends.",
+        "Imbued Items: Imbue any equipped Item; an Enhanced Item takes its own Elemental for 0 AP; an Imbued Item is Immune to its own Elemental.",
+        "Lewd Curses: placed on an Exposed Body Part you pick, one Resistance Roll against several at once if you like, the Curses you know a target has, and a corrupted Blessing can be turned back for EP."
+      ]
+    },
     {
       "v": "0.7.272.0",
       "date": "2026-12-23",

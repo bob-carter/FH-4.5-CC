@@ -1593,12 +1593,6 @@
    "Seal Berith"
   ],
   [
-   "Leave Luck To The Heavens",
-   "who is affected (d8) and the other d100 results.",
-   "results 55 and 56 (losing or gaining a Trait until the battle ends) and 95–99 (the GM's choice).",
-   "M"
-  ],
-  [
    "Unbirth Reincarnation",
    "the stages with their Pleasure, Attack Disabled and the Defeat at Stage 6.",
    "the Child and Pregnancy after Stage 6, the Living Doll, and who it can't be used on (Super Giant, a Monumental or Magnificent Embiggen); its Super Giant requirement isn't checked.",
@@ -1617,18 +1611,6 @@
    "L"
   ],
   [
-   "Magic Null",
-   "Spells of every kind against them are stopped; their Combat Spells and Magic Traits are disabled; their rolls ignore Mana Barriers.",
-   "Supernatural Items, Chastity Barriers, Items from Armory Creation or White Armoury, and Phantom Armor: they have no effect on them.",
-   "M"
-  ],
-  [
-   "Magical Girl Transformation",
-   "Pure / Fallen bonuses and Corruption, Civilian d10, no Level Up bonuses, −100 Mana per turn.",
-   "the Relic; becoming Fallen at Damned (pick the tier); a Fallen one's rolls against Pure Magical Girls doubled, and the damage from them doubled.",
-   "M"
-  ],
-  [
    "Handicapped",
    "no Offensive Rolls or Spells without both Arms; a Missing Leg doubles moving AP while Grounded and halves Leg rolls, both Legs disable them; no Items with both Arms missing.",
    "the Prosthetic's damage (set its OD on the row) and its Modifications; don't take Battle Dancer, Right To Bear Legs or a Movement Trait with both Legs missing.",
@@ -1638,18 +1620,6 @@
    "Multi-Tentacled",
    "AP per tentacle, +4 Offensive per tentacle for whoever targets a Tentacle, −1 AP per Tentacle at 0 HP, Tentacle damage also hits the Main Body.",
    "HP Restored to a Tentacle also Restores the Main Body; no Early Sacrifice Exchange, Battle Dancer or Technique Traits with the Tentacles.",
-   "M"
-  ],
-  [
-   "Silver Heart",
-   "grants Sacratus, keeps Blessings; the True Damage and d6 penalty for Sacratus, Sanitization Spells and Blessing Traits.",
-   "taking Yin Yang Mastery, which it gives for free (Sacratus is given by itself); spreading the True Damage over other Body Parts (it all goes to the Main Body).",
-   "M"
-  ],
-  [
-   "Empathy Sponge",
-   "the Protectee's PP, Mana loss, Sexual Damage, Penalty Effects and Ahegao / Mindbreak / Surrender go to the Empath.",
-   "An Orgasm's prompts (follow-up rolls, dropping items, PP −800) stay on the Protectee's sheet: apply them to the Empath yourself.",
    "M"
   ],
   [
@@ -1669,24 +1639,6 @@
    "opening, stepping or forcing someone through, Offensive Rolls through them, and holding on through them.",
    "pushing, pulling, throwing or Binding Characters through the Portals with the Traits and Items it lists.",
    "L"
-  ],
-  [
-   "Avatar",
-   "the immunities, and not being Defeated by Main Body HP.",
-   "the Soul Item (where it is, a hit on it Defeating them, a Grapple taking it) and the Controller.",
-   "M"
-  ],
-  [
-   "Yoni Worship",
-   "the Curse Rolls, the Strengths and Curse Removal.",
-   "whether the targeted Body Part is Exposed; one Resistance Roll against several Curses at once; what Opponents know of the Curses; turning a corrupted Blessing back.",
-   "M"
-  ],
-  [
-   "Poppet",
-   "the Bond and its material, damage, healing, Lewd and Violate on it reaching the Subject.",
-   "Fluid Transfer; Spells, Blessings, Curses and Modifications passing to the Subject; the Rest with it in the Subject's inventory, and Nympha: Pure.",
-   "M"
   ],
   [
    "N.U.L.L (Non-Euclidean Universal Limb Link)",
@@ -1711,12 +1663,6 @@
    "Clothing for extra limbs (general rule)",
    "Clothing CD for Two Arms and Two Legs.",
    "CD for extra limbs (Four Arms: twice the Upper Arm CD, the extra added to the Total Max).",
-   "M"
-  ],
-  [
-   "Imbued Items (general rule)",
-   "Imbuing a Roll; Armory Creation's Imbued Shield.",
-   "Imbuing an Item: its actions Imbued for free, 0 AP for an Enhanced Item with an Elemental, and its immunity to its own Elemental.",
    "M"
   ]
  ],

@@ -1681,6 +1681,23 @@
    "cleared": [
     "handLetGo"
    ]
+  },
+  "luckPick": {
+   "lifetime": "battle",
+   "note": "Leave Luck To The Heavens: the choices waiting (55, 56, 97, 98)",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "curseOne": {
+   "lifetime": "saved",
+   "note": "one Resistance Roll against every Curse activated at once",
+   "cleared": []
+  },
+  "_ogTot": {
+   "lifetime": "scratch",
+   "note": "Empathy Sponge: the Orgasm the Empath takes",
+   "cleared": []
   }
  }
 }

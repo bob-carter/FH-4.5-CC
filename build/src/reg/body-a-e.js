@@ -384,11 +384,158 @@ function awakenSync(st) {
     setCond(o, "Backlash", age >= 3 && age < 6);
   });
 }
+// Avatar's Controller (o.ctl): a Soul Item ("", hidden at o.soulAt: a Body Part, or "I:" + one of their Weapons / Pacification
+// Equipment; o.soulSeen: the place where it was found; o.soulBy: who took it; o.soulHit: an Attack hit it) or another Character
+// ("bound", o.ctlBy). "An Avatar, however, cannot be a Controller for Another Avatar"
+const avRec = st => recOf(st, "Avatar");
+const avPlaces = st =>
+  computeFor(st)
+    .parts.map(p => [p.n, p.n])
+    .concat(
+      (st.items || [])
+        .filter(x => (itemIs(x, "weapon") || BYKEY[x.key].g === "Pacification Equipment") && !x.dropped)
+        .map(x => ["I:" + x.id, itemName(x)])
+    );
+const avAt = o => o.soulAt || "Main Body";
+const avAtName = (st, o) => (avPlaces(st).find(x => x[0] === avAt(o)) || ["", "their body"])[1];
+const avSoul = o => !!o && o.ctl !== "bound" && !o.soulBy;
+const avFound = o => avSoul(o) && o.soulSeen === avAt(o);
+const avOf = f => TABS.filter(t => t !== ST && t.chars && avRec(t) && f(t, avRec(t)));
+// what the active character can do about Avatars: [[value, label], …]
+const avActs = () =>
+  avOf((t, o) => avSoul(o) && !avFound(o) && !isAlly(t, ST) && rangeBetween(ST, t) === "Near")
+    .map(t => ["S:" + TAB_ID(t), "Search " + tabName(t)])
+    .concat(
+      avOf((t, o) => o.soulBy === TAB_ID(ST)).map(t => ["O:" + TAB_ID(t), "Order " + tabName(t)]),
+      avOf((t, o) => o.ctl === "bound" && o.ctlBy === TAB_ID(ST)).map(t => [
+        "P:" + TAB_ID(t),
+        "Give AP to " + tabName(t)
+      ])
+    );
 REG("Avatar", {
   order: 30,
-  // no conventional Defeat: the Main Body at 0 HP only disables their Traits (the Controller isn't built, so nothing Defeats them yet)
-  defeatAt() {
-    return "no";
+  // no conventional Defeat: the Main Body at 0 HP only disables their Traits. The Soul Item hit by an Attack, or the Character who
+  // controls them Defeated, does
+  defeatAt(st, o) {
+    if (o.ctl !== "bound") return o.soulHit ? "yes" : "no";
+    const c = o.ctlBy && tabOf(o.ctlBy);
+    return c && c !== st && !avRec(c) && defeatedNow(c) ? "yes" : "no";
+  },
+  // "The Weight of All Soul Items is Light": 1, on their body (one of their Weapons keeps its own Weight)
+  extraWeight(st, o, w) {
+    return w + (avSoul(o) && !/^I:/.test(avAt(o)) ? 1 : 0);
+  },
+  battleStart(st, o) {
+    delete o.soulHit;
+  },
+  // "Their Soul Object can be taken back by Defeating / Killing the Character who has it"
+  sync(st, o) {
+    if (!o.soulBy) return;
+    const h = tabOf(o.soulBy);
+    if (h && !defeatedNow(h)) return;
+    delete o.soulBy;
+    delete o.soulSeen;
+    bcLog(st, "Avatar", "The Soul Item is taken back" + (h ? " (" + tabName(h) + " is Defeated)" : ""));
+  },
+  entryUI(st, o, list, i) {
+    const b = `${list}.${i}.`,
+      inB = !!st.cur.inBattle,
+      C2 = TABS.filter(t => t !== st && !avRec(t));
+    return (
+      `<div class="flex small" style="margin-top:4px">Controller ${sel(
+        b + "ctl",
+        [
+          ["", "Soul Item"],
+          ["bound", "Character Bound"]
+        ],
+        o.ctl || "",
+        'style="width:auto"'
+      )}` +
+      (o.ctl === "bound"
+        ? sel(
+            b + "ctlBy",
+            [["", "— who —"]].concat(C2.map(t => [TAB_ID(t), tabName(t)])),
+            o.ctlBy || "",
+            'style="width:auto"'
+          )
+        : o.soulBy
+          ? `<span class="warnline">Soul Item taken by ${esc(tabName(tabOf(o.soulBy) || { id: {} }))}</span>`
+          : (inB
+              ? `<span class="muted">Soul Item placed (it can be moved after the battle)</span>`
+              : "hidden at " + sel(b + "soulAt", avPlaces(st), avAt(o), 'style="width:auto"')) +
+            (avFound(o) ? `<span class="warnline">found</span>` : "")) +
+      "</div>"
+    );
+  },
+  // once found, the Soul Item can be aimed at (on their body or Equipped: −50)
+  itemTargets(st, o) {
+    if (!avFound(o)) return;
+    const it = /^I:/.test(avAt(o)) && st.items.find(x => "I:" + x.id === avAt(o));
+    return [{ id: "soul:" + o.id, label: "Soul Item (" + avAtName(st, o) + ")", pen: it && !it.eq ? 0 : -50 }];
+  },
+  itemTargetHit(st, o, p, A) {
+    if ((p.item || {}).id !== "soul:" + o.id) return;
+    if (p.type === "GRA") {
+      o.soulBy = p.fromId;
+      return "the Soul Item is taken by " + p.from + ": the Avatar must follow Any Order they give (1 AP each, 1 Turn)";
+    }
+    if (p.type !== "ATT" && p.type !== "SPELL") return RNAME[p.type] + " on the Soul Item: no effect";
+    o.soulHit = 1;
+    return "the Soul Item is hit: the Avatar is Defeated";
+  },
+  ability: {
+    name: "Avatar: Soul Item and Controller",
+    open: () => avActs().length > 0,
+    shown: () => avActs().length > 0,
+    skipOnce: () => true,
+    ui: () => {
+      const L = avActs(),
+        T = L.filter(x => /^S:/.test(x[0])).map(x => tabOf(x[0].slice(2)));
+      return (
+        sel("", L, "", 'class="abil-in" data-in="a" style="width:auto"') +
+        (T.length
+          ? sel(
+              "",
+              T.flatMap(t => avPlaces(t).map(p => [p[0], (T.length > 1 ? tabName(t) + ": " : "") + p[1]])),
+              "",
+              'class="abil-in" data-in="p" style="width:auto" title="The Body Part to Search, or the Weapon / Pacification Equipment to Examine"'
+            )
+          : "") +
+        (L.some(x => /^O:/.test(x[0]))
+          ? '<input class="s abil-in" data-in="w" placeholder="the Order" aria-label="the Order">'
+          : "") +
+        (L.some(x => /^P:/.test(x[0]))
+          ? '<input class="s abil-in" data-in="n" type="number" min="1" value="1" style="width:4em" aria-label="AP">'
+          : "")
+      );
+    },
+    use: i => {
+      const L = avActs(),
+        a = L.some(x => x[0] === i.a) ? i.a : (L[0] || [""])[0],
+        t = tabOf(a.slice(2));
+      if (!t) return false;
+      const o = avRec(t),
+        n = a[0] === "P" ? Math.max(1, i.n | 0) : 1;
+      if (auto("abilityCost")) {
+        if ((ST.cur.ap | 0) < n) return (note("This costs " + n + " AP."), false);
+        ST.cur.ap -= n;
+      }
+      if (a[0] === "S") {
+        const P = avPlaces(t),
+          p = P.find(x => x[0] === i.p) || P[0];
+        if (p[0] !== avAt(o)) return "−1 AP · " + tabName(t) + "'s " + p[1] + ": the Soul Item isn't there";
+        o.soulSeen = p[0];
+        return (
+          "−1 AP · the Soul Item is found: " + tabName(t) + "'s " + p[1] + " (it can be aimed at like an Item, −50)"
+        );
+      }
+      if (a[0] === "O") {
+        addEffect(t, { name: "Order", src: tabName(ST), turns: 1, note: i.w || "an Order from " + tabName(ST) });
+        return "−1 AP · " + tabName(t) + " must follow the Order for 1 Turn" + (i.w ? ": " + i.w : "");
+      }
+      t.cur.ap = (t.cur.ap | 0) + n;
+      return "−" + n + " AP · " + tabName(t) + " +" + n + " AP";
+    }
   },
   rules: { avatar: 1, scentless: 1, downTraitsOff: 1 },
   immune: [

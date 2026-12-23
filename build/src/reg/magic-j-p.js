@@ -44,24 +44,140 @@ REG("Lacerate", {
     }
   }
 });
+// Leave Luck To The Heavens: both rolls (the caster active)
+function luckRun() {
+  const who = rnd(8),
+    c = rnd(100);
+  const opp = TABS.filter(x => x !== ST && !isAlly(x, ST)),
+    al = TABS.filter(x => x !== ST && isAlly(x, ST));
+  const pick = ST.roll.vs && tabOf(ST.roll.vs);
+  const W = [
+    [ST],
+    pick && isAlly(pick, ST) ? [pick] : al.length ? [al[0]] : [ST],
+    al.length ? al : [ST],
+    [ST].concat(al),
+    pick && !isAlly(pick, ST) ? [pick] : opp.slice(0, 1),
+    opp,
+    TABS.filter(x => x !== ST),
+    TABS.slice()
+  ][who - 1];
+  return "d8 = " + who + ", d100 = " + c + " → " + W.map(tabName).join(", ") + ": " + luckApply(c, W);
+}
+// a consequence that is a choice (55, 56, 97, 98): waits on the chooser's sheet (cur.luckPick: {k: "lose" | "gain" | "any", w: who
+// the chosen consequence is for}) until they pick it under Abilities
+const luckAsk = (t, x) => (t.cur.luckPick = (t.cur.luckPick || []).concat(x));
+const luckNext = () => (ST.cur.luckPick || [])[0];
+const luckOwn = st =>
+  st.traits.filter(o => o.on !== false && BYKEY[o.key] && hasName(st, BYKEY[o.key].n)).map(o => BYKEY[o.key].n);
+const luckGain = st =>
+  E.filter(e => ["Physical", "Magic", "BCTrait"].includes(e.b) && !hasName(st, e.n))
+    .map(e => [e.key, e.n])
+    .sort((a, b) => a[1].localeCompare(b[1]));
+// 95: the Traits of the last Character they targeted, for 1 Turn (o.luckTill: gone when their turn counter reaches it)
+function luckBorrow(t) {
+  const v = t.roll.vs && tabOf(t.roll.vs);
+  if (!v || v === t) return tabName(t) + " has targeted nobody";
+  const L = v.traits.filter(
+    x => x.on !== false && !x.copied && BYKEY[x.key] && !t.traits.some(y => y.key === x.key && y.on !== false)
+  );
+  L.forEach(x =>
+    t.traits.push(
+      Object.assign(JSON.parse(JSON.stringify(x)), {
+        id: uid(),
+        copied: "Leave Luck To The Heavens",
+        free: true,
+        luckTill: (t.cur.turn | 0) + (t === ST ? 1 : 2)
+      })
+    )
+  );
+  return (
+    tabName(t) +
+    " can use " +
+    tabName(v) +
+    "'s Traits for 1 turn (" +
+    (L.map(x => BYKEY[x.key].n).join(", ") || "none") +
+    ")"
+  );
+}
+const luckDrop = (st, f) => {
+  if (st.traits.some(f)) st.traits = st.traits.filter(x => !f(x));
+};
 REG("Leave Luck To The Heavens", {
-  spell: () => {
-    const who = rnd(8),
-      c = rnd(100);
-    const opp = TABS.filter(x => x !== ST && !isAlly(x, ST)),
-      al = TABS.filter(x => x !== ST && isAlly(x, ST));
-    const pick = ST.roll.vs && tabOf(ST.roll.vs);
-    const W = [
-      [ST],
-      pick && isAlly(pick, ST) ? [pick] : al.length ? [al[0]] : [ST],
-      al.length ? al : [ST],
-      [ST].concat(al),
-      pick && !isAlly(pick, ST) ? [pick] : opp.slice(0, 1),
-      opp,
-      TABS.filter(x => x !== ST),
-      TABS.slice()
-    ][who - 1];
-    return "d8 = " + who + ", d100 = " + c + " → " + W.map(tabName).join(", ") + ": " + luckApply(c, W);
+  order: 35,
+  spell: () => luckRun(),
+  always: {
+    turnStart(st) {
+      luckDrop(st, x => x.luckTill && x.luckTill <= (st.cur.turn | 0));
+    },
+    battleEnd(st) {
+      luckDrop(st, x => x.copied === "Leave Luck To The Heavens");
+      delete st.cur.luckPick;
+    }
+  },
+  ability: {
+    name: "Luck: make the choice",
+    open: () => !!luckNext(),
+    shown: () => !!luckNext(),
+    skipOnce: () => true,
+    cost: {},
+    ui: () => {
+      const x = luckNext();
+      if (!x) return "";
+      return sel(
+        "",
+        x.k === "lose"
+          ? luckOwn(ST).map(n => [n, "Lose " + n])
+          : x.k === "gain"
+            ? luckGain(ST)
+            : LUCK_TXT.map((t, i) => [String(i), i + ": " + t]).slice(1),
+        "",
+        'class="abil-in" data-in="w" style="width:auto;max-width:100%" aria-label="The choice"'
+      );
+    },
+    use: i => {
+      const x = luckNext();
+      if (!x) return false;
+      const drop = () => {
+        ST.cur.luckPick.shift();
+        if (!ST.cur.luckPick.length) delete ST.cur.luckPick;
+      };
+      if (x.k === "lose") {
+        const L = luckOwn(ST),
+          n = L.includes(i.w) ? i.w : L[0];
+        drop();
+        if (!n) return "no Trait to lose";
+        addEffect(ST, {
+          name: "Luck: " + n + " lost",
+          src: "Leave Luck To The Heavens",
+          flags: { offNames: [n], battleOnly: 1 },
+          note: "The Trait is lost until the battle ends"
+        });
+        return n + " is lost until the battle ends";
+      }
+      if (x.k === "gain") {
+        const L = luckGain(ST),
+          g = L.find(y => y[0] === i.w || y[1] === i.w);
+        if (!g) return (note("Pick the Trait to gain."), false);
+        drop();
+        ST.traits.push({
+          id: uid(),
+          key: g[0],
+          tier: 0,
+          tier2: 0,
+          v: 0,
+          k: {},
+          c: {},
+          on: true,
+          free: true,
+          copied: "Leave Luck To The Heavens"
+        });
+        return g[1] + " gained until the battle ends";
+      }
+      const c = i.w | 0;
+      if (c < 1 || c >= LUCK_TXT.length) return (note("Pick a consequence."), false);
+      drop();
+      return "chose " + c + ": " + luckApply(c, x.w.map(tabOf).filter(Boolean));
+    }
   }
 });
 // An Enemy Drained: "Which is selected is decided with a 2 Sided Dice": Max HP (by Category, %) or Max Mana, which the Drainer

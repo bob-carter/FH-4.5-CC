@@ -743,6 +743,7 @@ REG("Chastity Barrier", {
     when: p =>
       (["VIO", "CUR"].includes(p.type) ||
         (p.type === "LEW" && p.zone === "CT" && cyMod(ST, "Clit", "Mini Barrier") > 0)) &&
+      !p.magNull && // Magic Null ignores it
       chaDice() > 0,
     label: "Chastity Barrier",
     run: p => {

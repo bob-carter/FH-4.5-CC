@@ -554,6 +554,37 @@ REG("Composure", {
   }
 });
 REG("Curse Sight", {
+  order: 37,
+  // for everyone (this record hosts it): the Curse Roll's placement, and the Curses the roller knows their target has
+  always: {
+    rollUI(st, rtype, ts, R) {
+      const t = rollTargets().find(x => x !== st);
+      if (!t) return "";
+      const L = rtype === "CUR" ? curseLocs(t, R.vsPart || "Main Body") : [],
+        K = isAlly(st, t) ? [] : cursesKnown(st, t);
+      return (
+        (rtype === "CUR"
+          ? `<div class="shrink"><label>Placed on</label>${
+              L.length
+                ? sel(
+                    "roll.curLoc",
+                    L.map(n => [n, n + " (Resistance " + sgn((BC_LOCS.find(x => x[0] === n) || [0, 0])[1]) + ")"]),
+                    L.includes(R.curLoc) ? R.curLoc : L[0],
+                    'style="width:auto"'
+                  )
+                : '<span class="small warnline">no Exposed place there</span>'
+            }</div>`
+          : "") +
+        (K.length
+          ? `<div class="small muted" style="flex-basis:100%">Curses you know ${esc(tabName(t))} has: ${esc(K.map(o => BYKEY[o.key].n + " (" + (o.loc || "Stomach") + ")").join(", "))}</div>`
+          : "")
+      );
+    },
+    send(st, P, t) {
+      if (P.type !== "CUR" || !t || !st.roll.curLoc) return;
+      if (curseLocs(t, P.part).includes(st.roll.curLoc)) P.curLoc = st.roll.curLoc;
+    }
+  },
   rules: { seesCursed: 1 },
   ability: {
     ok: () => (boosted(ST, "Curse Sight") ? "" : "Needs Demonic for the gaze"),

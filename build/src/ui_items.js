@@ -465,6 +465,7 @@ function itemUIHTML(o, i) {
     Rc = c && REGS[(BYKEY[c.key] || {}).n];
   if (Rc && typeof Rc.itemUI === "function")
     h += regSafe(Rc, "itemUI", () => Rc.itemUI(ST, c, i + ".combo.craft")) || "";
+  h += itemImbUI(o, i);
   if (o.combo && o.combo.max) h += `<span class="muted">${o.combo.uses} of ${o.combo.max} Combo use(s) left</span>`;
   return h ? `<span class="flex tiny itui">${h}</span>` : "";
 }
@@ -526,6 +527,13 @@ function useItemNow(i) {
     const sb = silenceBlock(ST, e.n); // Silence (reg/shared.js)
     if (sb) {
       note(sb);
+      return;
+    }
+  }
+  {
+    const nu = nullUse(ST, o, o.to && tabOf(o.to)); // Magic Null: Supernatural Items and conjured ones
+    if (nu) {
+      note(nu);
       return;
     }
   }
@@ -626,6 +634,11 @@ const ITEM_ACT = {
     const o = ST.items[+el.dataset.i];
     if (!o) return;
     log("Repair (Mana)", itemManaFix(ST, o));
+    commit();
+  },
+  itemImbue(el) {
+    const o = ST.items[+el.dataset.i];
+    if (o) itemImbue(o);
     commit();
   },
   useItem(el) {

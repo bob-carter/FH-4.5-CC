@@ -1,16 +1,25 @@
-Full check: current v0.7.272.0 against HEAD (fca3bef)
+Full check: current v0.7.273.0 against HEAD (8e76799)
 Goldens: 2444 / 2444 match
-Interactions: 25 / 26 match
-  boosts: abilities state log, rolls state log, chained and moved state, turns state log, battle end state
-Tables: 4 differences (494 entries)
-  ABIL Pitiable: differs
-  ABIL Handholding: differs
-  ABIL Triggered: differs
-  SR Harm: differs
-Rules: 3015 / 3015 pass
+Interactions: 14 / 26 match
+  defeat chain: heavy hits state, partner down state, turns state
+  rolls sent: turns state
+  semen: semen state, continence gone state, ejaculation state, forced ejaculation state
+  sensitivity: setup state, kiss state, rolls state, violated state, pp drop state, battle end state
+  turn start: turns state, all-mother state, radiance moved away state, battle end state
+  curse rolls: curses state
+  pp watch: pp up state, pp down state, turn state
+  blessing buttons: rows before log, curse rows state, pmc allow state, birth state, rows after state log, nuke state
+  cum and milk: setup state, ejaculate state, milk state
+  boosts: setup state, sheets state, abilities state, rolls state, chained and moved state, turns state, battle end state
+  incoming rules: setup state, tentacle rolls state, accept rules state, defences state, restraint state
+  misc rules: repair state, inferiority dice state, defend state
+Tables: 6 differences (494 entries)
+  ABIL : key order differs
+  ABIL Avatar: added
+  ABIL Leave Luck To The Heavens: added
+  RX Block: differs
+  RX Chastity Barrier: differs
+  TRAIT_BOOSTS Silver Heart: differs
+Rules: 3042 / 3042 pass
 Files: 71 / 71 pass
-Registry warnings:
-  REG Innocence: hook slots need an order
-  REG Handholding: hook slots need an order
-  REG Pitiable: hook slots need an order
-FAILED in 86 s
+FAILED in 99 s

@@ -1,4 +1,44 @@
 // a Sensitivity Roll; prompts made while it (or a follow-up from one of its prompts) runs are reactions (SENS_CTX, actions.js prompt_)
+// an Orgasm's own effects on the active character: the Held items dropped and the Pleasure Reduction (on the Empath instead with Empathy Sponge)
+function orgasmAfter(total) {
+  const held = heldItems(),
+    hn = held.map(o => o.label || BYKEY[o.key].n).join(", ");
+  // Orgasm: drop the Held items; Orgasm Pleasure Reduction (Base Mechanics): "Once they reach 1000 PP, it will be reduced by 800"
+  // on a Sensitivity Roll of 61 or Higher (this roll's PP already added). Automatic with Automation "Orgasms handle themselves",
+  // otherwise a prompt
+  const ppRed = total >= 61 && (ST.cur.pp | 0) >= 1000;
+  if (auto("orgasmAuto")) {
+    if (held.length) PROMPT_FN.dropHeld();
+    if (ppRed) PROMPT_FN.ppMinus800();
+    orgasmNotice(ST, "Orgasm (" + total + ")" + (held.length ? ": dropped " + hn : "") + (ppRed ? ", PP −800" : ""));
+  } else {
+    const btns = [];
+    if (held.length && ppRed)
+      btns.push({ label: "Drop held items and reduce PP by 800", fn: "orgasmBoth", cls: "primary" });
+    if (held.length)
+      btns.push({ label: "Drop held items" + (ppRed ? " only" : ""), fn: "dropHeld", cls: ppRed ? "" : "primary" });
+    if (ppRed)
+      btns.push({
+        label: "Reduce PP by 800" + (held.length ? " only" : ""),
+        fn: "ppMinus800",
+        cls: held.length ? "" : "primary"
+      });
+    if (btns.length) {
+      btns.push({ label: "Not now", fn: "none" });
+      prompt_(
+        "Orgasm (" + total + ")",
+        (held.length ? "Drop all equipped Held items (" + hn + ")" : "") +
+          (held.length && ppRed ? " and " : "") +
+          (ppRed
+            ? (held.length ? "reduce" : "Reduce") + " PP by 800 (1000 PP and a Sensitivity Roll of 61 or Higher)"
+            : "") +
+          ".",
+        btns
+      );
+    }
+    orgasmNotice(ST, "Orgasm (" + total + ")");
+  }
+}
 function doSensRoll(extra, label) {
   SENS_CTX++;
   try {
@@ -341,43 +381,9 @@ function sensRollRaw(extra, label) {
         corrEvent(ST, 1, "forced to Orgasm") + corrEvent(tabOf(forcedBy), 1, "forced " + tabName(ST) + " to Orgasm");
       if (c) applied.push(c.slice(3));
     }
-    const held = heldItems(),
-      hn = held.map(o => o.label || BYKEY[o.key].n).join(", ");
-    // Orgasm: drop the Held items; Orgasm Pleasure Reduction (Base Mechanics): "Once they reach 1000 PP, it will be reduced by 800"
-    // on a Sensitivity Roll of 61 or Higher (this roll's PP already added). Automatic with Automation "Orgasms handle themselves",
-    // otherwise a prompt
-    const ppRed = total >= 61 && (ST.cur.pp | 0) >= 1000;
-    if (auto("orgasmAuto")) {
-      if (held.length) PROMPT_FN.dropHeld();
-      if (ppRed) PROMPT_FN.ppMinus800();
-      orgasmNotice(ST, "Orgasm (" + total + ")" + (held.length ? ": dropped " + hn : "") + (ppRed ? ", PP −800" : ""));
-    } else {
-      const btns = [];
-      if (held.length && ppRed)
-        btns.push({ label: "Drop held items and reduce PP by 800", fn: "orgasmBoth", cls: "primary" });
-      if (held.length)
-        btns.push({ label: "Drop held items" + (ppRed ? " only" : ""), fn: "dropHeld", cls: ppRed ? "" : "primary" });
-      if (ppRed)
-        btns.push({
-          label: "Reduce PP by 800" + (held.length ? " only" : ""),
-          fn: "ppMinus800",
-          cls: held.length ? "" : "primary"
-        });
-      if (btns.length) {
-        btns.push({ label: "Not now", fn: "none" });
-        prompt_(
-          "Orgasm (" + total + ")",
-          (held.length ? "Drop all equipped Held items (" + hn + ")" : "") +
-            (held.length && ppRed ? " and " : "") +
-            (ppRed
-              ? (held.length ? "reduce" : "Reduce") + " PP by 800 (1000 PP and a Sensitivity Roll of 61 or Higher)"
-              : "") +
-            ".",
-          btns
-        );
-      }
-      orgasmNotice(ST, "Orgasm (" + total + ")");
-    }
+    if (empathOf(ST))
+      ST.cur._ogTot = total; // Empathy Sponge: tpSensPost gives these to the Empath
+    else orgasmAfter(total);
   }
   // Action Negation: the Second or any later Sensitivity Roll in the Turn at 26 Or Higher Disables Neutral Actions for 1 Turn, the
   // Fourth or later at 51 Or Higher Offensive Actions (neutralOff reads noNeutral; the Offensive Rolls are a dis list). Automation:

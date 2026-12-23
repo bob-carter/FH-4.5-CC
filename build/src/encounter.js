@@ -345,7 +345,8 @@ const nRollsSel = R =>
 // Elevation Levels (reg/elevation.js elevBlock): a Near-Ranged Action can't reach a Near character at an Elevation the table says No
 // to; a Submerged character can only Target themselves or their Items
 function rangeBlock(key, spell) {
-  const T = rollTargets();
+  const T = rollTargets().filter(t => !((spell || key === "CUR") && poppetAims(ST, t)));
+  if (!T.length && rollTargets().length) return ""; // all through a Poppet (reg/item-combat.js)
   if (spell && spellsNearOn(ST)) {
     const far = T.filter(t => t !== ST && rangeBetween(ST, t) !== "Near");
     return far.length
@@ -364,7 +365,7 @@ function rangeBlock(key, spell) {
 }
 // a record's rule rangeMod {Distant, Near} replaces this for its owner's Offensive Rolls (Eagle Eyed)
 function rangePenalty(spell, off, key) {
-  const T = rollTargets(),
+  const T = rollTargets().filter(t => !((spell || key === "CUR") && poppetAims(ST, t))),
     at = r => T.some(t => rangeBetween(ST, t) === r);
   const rm = off && regRule(ST, "rangeMod");
   let v = spell && T.some(t => rangeBetween(ST, t) === "Distant" && !regRule(t, "seenFar")) ? -10 : 0;
@@ -989,7 +990,10 @@ const ARMOR_COVER = {
   "Left Leg": ["L Upper Leg", "L Lower Leg"],
   "Right Leg": ["R Upper Leg", "R Lower Leg"]
 };
-const armorPieces = st => (st.simpleCloth ? [] : st.clothes || []).filter(c => c.eq !== false && c.layer === "Armor");
+const armorPieces = st =>
+  (st.simpleCloth ? [] : st.clothes || []).filter(
+    c => c.eq !== false && c.layer === "Armor" && !(c.phantom && NULL_HIT)
+  );
 function armorTotal(st) {
   return armorPieces(st).reduce(
     (a, c) => a + Object.keys(c.parts).reduce((b, p) => b + (effCd(c, p) > 0 ? effMax(c, p) : 0), 0),
@@ -1093,6 +1097,7 @@ const indoOn = p =>
   !C.dice.disabled.has("EVA") &&
   (C.dice.RES | 0) > 0;
 function dnPlan(p) {
+  if (p && p.magNull && !NULL_HIT) return nullHit(p, () => dnPlan(p));
   const L = [];
   if (p && indoOn(p)) L.push({ k: "indo", n: C.dice.RES, label: "Indomitable Resistance", roll: "RES" });
   if (
@@ -1708,6 +1713,13 @@ function sendIncoming(info) {
       immune.push(tabName(t));
       return;
     }
+    {
+      const nw = t !== ST && type === "ATT" && R.weapon && ST.items.find(o => o.id === R.weapon);
+      if (nw && regRule(t, "magicNull") && nullItem(nw)) {
+        immune.push(tabName(t) + " (Magic Null: " + itemName(nw) + ")");
+        return;
+      }
+    }
     if (
       ["ATT", "GRA", "LEW", "VIO"].includes(type) &&
       !info.ts &&
@@ -2100,7 +2112,8 @@ const ENC_ACT = {
   },
   incAccept(el) {
     const p0 = (ST.incoming || []).find(x => x.id === el.dataset.id);
-    return soterWatch(p0 && tabOf(p0.fromId), () => ENC_ACT.incLand(el)); // Soteriology (reg/blessing.js)
+    // Magic Null (reg/soul-i-r.js nullHit), Soteriology (reg/blessing.js)
+    return nullHit(p0, () => soterWatch(p0 && tabOf(p0.fromId), () => ENC_ACT.incLand(el)));
   },
   incLand(el) {
     const p = takeIncoming(el.dataset.id);

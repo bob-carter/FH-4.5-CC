@@ -158,8 +158,10 @@ function imbueOptions(key) {
     const sr = ST.roll && curSR();
     if (sr && sr.noImbue) return []; // a special that takes no Elemental Magic (Unseen Hand)
   }
+  const own = ST.roll ? enhElems(actItem(imbueActionKey(key))) : []; // an Enhanced Item with an Elemental: only that one
   return Object.keys(IMBUE).filter(
     n =>
+      (!own.length || own.includes(n)) &&
       (hasName(ST, n) || corrGiven(ST, n)) &&
       (imbueNative(n, key) || imbueExtra(n, key)) &&
       (imbueStageOk(IMBUE[n]) || (REG_N && regReduce("imbueAnyStage", ST, false, n))) &&
@@ -231,6 +233,60 @@ function imbueActionKey(key) {
   return key;
 }
 const imbuedOn = act => (ST.cur.imbued || {})[act] || [];
+const actItem = act => /^ITEM:/.test(act) && (ST.items || []).find(o => "ITEM:" + o.id === act);
+// "Imbued Items will become Immune to Any Damage from the Same Elemental. Attacks Imbued with Multiple Elementals will still be able to
+// inflict Damage unless" all of them are Imbued onto the Item too: text, or ""
+function itemElemProof(st, o, p) {
+  const L = (p.imbue || []).map(elemOf);
+  if (!o || !L.length) return "";
+  const H = (((st.cur || {}).imbued || {})["ITEM:" + o.id] || []).map(elemOf).concat(o.armEl || []);
+  return L.every(n => H.includes(n))
+    ? "Imbued with " + [...new Set(L)].join(", ") + ": Immune, its Damage is Negated"
+    : "";
+}
+// Imbuing an Item by itself (a button on its row): for the rest of the battle
+const itemImbOpts = o => {
+  const A = enhElems(o),
+    L = Object.keys(IMBUE).filter(
+      n => (hasName(ST, n) || corrGiven(ST, n)) && (imbueStageOk(IMBUE[n]) || regReduce("imbueAnyStage", ST, false, n))
+    );
+  return A.length ? L.filter(n => A.includes(n)) : L;
+};
+const itemImbAP = (o, n) => (enhElems(o).includes(n) || !imbueCharged() ? 0 : imbueCostOf(n));
+function itemImbUI(o, i) {
+  const e = BYKEY[o.key] || {};
+  if (
+    !ST.cur.inBattle ||
+    !o.eq ||
+    !(itemIs(o, "weapon") || itemIs(o, "shield") || e.g === "Pacification Equipment" || e.g === "Apparel")
+  )
+    return "";
+  const have = imbuedOn("ITEM:" + o.id),
+    L = itemImbOpts(o).filter(n => !have.includes(n));
+  return (
+    (have.length ? `<span class="chip">Imbued: ${esc(have.join(", "))}</span>` : "") +
+    (L.length && have.length < imbueMax()
+      ? sel(
+          `items.${i}.imbPick`,
+          L,
+          L.includes(o.imbPick) ? o.imbPick : L[0],
+          'style="width:auto" aria-label="Elemental"'
+        ) +
+        `<button class="sm" data-a="itemImbue" data-i="${i}" title="Imbue the Item for the rest of the battle: its Actions are Imbued for free, and it is Immune to that Elemental's Damage">Imbue (${itemImbAP(o, L.includes(o.imbPick) ? o.imbPick : L[0])} AP)</button>`
+      : "")
+  );
+}
+function itemImbue(o) {
+  const act = "ITEM:" + o.id,
+    have = imbuedOn(act),
+    L = itemImbOpts(o).filter(n => !have.includes(n)),
+    n = L.includes(o.imbPick) ? o.imbPick : L[0];
+  if (!n || have.length >= imbueMax()) return;
+  if (!imbueComboOk(have.concat(n))) return note("These Elementals can't be combined.");
+  const ap = itemImbAP(o, n);
+  if ((ST.cur.ap | 0) < ap) return note("Imbuing costs " + ap + " AP.");
+  log(itemName(o), imbuePay({ act, L: [n], ap }));
+}
 // AP for one Elemental: 2, or 1 for the Elemental Affinity Elemental / an Apparition, then −1 for World Flow
 function imbueCostOf(n) {
   return Math.max(0, regReduce("imbueCost", ST, 2, n));
@@ -241,7 +297,12 @@ function imbueDue(key) {
   const act = imbueActionKey(key),
     have = imbuedOn(act);
   const L = activeImbues(key).filter(n => !have.includes(n));
-  return { act, L, ap: imbueCharged() && L.length ? Math.max(...L.map(imbueCostOf)) : 0 };
+  const own = enhElems(actItem(act)); // an Enhanced Item with its own Elemental: 0 AP
+  return {
+    act,
+    L,
+    ap: imbueCharged() && L.length ? Math.max(...L.map(n => (own.includes(n) ? 0 : imbueCostOf(n)))) : 0
+  };
 }
 function imbuePay(due) {
   if (!due.L.length) return "";

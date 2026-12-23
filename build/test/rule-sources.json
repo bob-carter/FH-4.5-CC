@@ -46180,5 +46180,187 @@
    "b": "Magic",
    "q": "Corrupted Elementals can be Imbued into Lewd, Violate, and Curse Rolls. These Rolls can be done as a Combat Spell or Physical Action. Although Imbued Corrupted Elemental Rolls do not inflict Damage, they do use the Damage Potential for their effects. The Damage Potential does not include Damage Bonuses or Penalties from interactions with the Target. For Spells, the Damage Potential is Determined by the Spell Tier it is Cast at in addition to anything that boosts or lowers Spell Damage. They can be Cast as either a Single-Target, AOE, or Omni and take advantage of Spell Modes. For Physical, the Damage Potential is Determined by their Base Physical Damage and anything that modifies it. This does not include Extra Physical Damage."
   }
+ ],
+ "v273.silver": [
+  {
+   "b": "Soul",
+   "q": "Sacratus and Yin Yang Mastery is Automatically given upon taking Silver Heart."
+  }
+ ],
+ "v273.silverTrue": [
+  {
+   "b": "Soul",
+   "q": "Every use of Sacratus, Sanitization, or a Blessing Trait will inflict True Damage on themselves and make them suffer a Roll Penalty on their Next Turn. Passive Blessing Traits will cause these detrimental effects Every Turn, but can be avoided by Disabling the Blessing Trait for 0 AP. They can be Reinabled for 0 AP."
+  }
+ ],
+ "v273.relic": [
+  {
+   "b": "Soul",
+   "q": "Transformation from her Civilian State to Magical Girl State and visa versa must be performed with her Relic. Any Item except Consumable or Unique can be given the Relic Modification and be used to control her Transformation. This Modification can only be given to One Item."
+  }
+ ],
+ "v273.relicRest": [
+  {
+   "b": "Soul",
+   "q": "If Damaged, the Relic will Completely Restore its ID during a Successful Short Rest or Long Rest."
+  }
+ ],
+ "v273.fallen": [
+  {
+   "b": "Soul",
+   "q": "She will become Fallen upon reaching Damned."
+  }
+ ],
+ "v273.fallenVs": [
+  {
+   "b": "Soul",
+   "q": "- All Rolls against Pure Magical Girls are Doubled in exchange for taking Double Damage against them."
+  }
+ ],
+ "v273.avSearch": [
+  {
+   "b": "Body",
+   "q": "A seemingly ordinary Item that acts as the true heart of the Avatar. It will be located on the Avatar themself, but identifying where it is isn’t so easy. The Soul Item will be hidden on one of the Avatar’s Body Parts or as one of their Weapons / Pacification Equipment. In order to Target it, the Opponent must first find it by being Near and Spending 1 AP to Search One of their Body Parts or Examine One of their Weapons / Pacification Equipment. Once found, the Opponent can Target it with either an Attack or Grapple Roll. Targeting a Soul Object that is on their Body or Equipped will induce a -50 Attack Penalty."
+  }
+ ],
+ "v273.avHit": [
+  {
+   "b": "Body",
+   "q": "Their Body is nothing more than an empty husk being puppeteered by someone or something else. An Avatar, regardless of their Character Role, cannot be Defeated with conventional means. Reducing the HP of their Main Body will not Defeat an Avatar Villain / Distinguished / Enemy or allow an Avatar Heroine to be Defeated at 1000 PP. This will only Disable their Traits. The Controller puppeteering them must be Taken or Defeated. Otherwise, the Avatar will remain Active. There are Two Types of Controllers; Soul Item and Character Bound."
+  },
+  {
+   "b": "Body",
+   "q": "Any Successful Attack will Instantly Defeat them."
+  }
+ ],
+ "v273.avTake": [
+  {
+   "b": "Body",
+   "q": "Any Successful Grapple will allow the Opponent to take ownership of the Soul Object. The Avatar will be compelled to follow Any Order given to them by the Opponent who stole it. Each Order Costs the Character 1 AP and lasts 1 Turn. Their Soul Object can be taken back by Defeating / Killing the Character who has it."
+  }
+ ],
+ "v273.avBound": [
+  {
+   "b": "Body",
+   "q": "The one acting as the Controller is Another Character. A Character can Spend their own Action Points to give the Avatar Additional Actions. Defeating this Character will immediately Defeat the Avatar."
+  },
+  {
+   "b": "Body",
+   "q": "One Character can have Multiple Avatars. An Avatar, however, cannot be a Controller for Another Avatar."
+  }
+ ],
+ "v273.luckLose": [
+  {
+   "b": "Magic",
+   "q": "55 | Temporarily Lose One Trait Of Choice For The Remainder Of Battle 56 | Temporarily Gain One Trait Of Choice For The Remainder Of Battle"
+  }
+ ],
+ "v273.luckMore": [
+  {
+   "b": "Magic",
+   "q": "95 | Traits From The Last Character They Targeted Can Be Used For 1 Turn. 96 | Redo Both Rolls 97 | Character Is Free To Choose Any Consequence 98 | All Chosen Characters are Free To Choose A Consequence For Themselves 99 | Roll For Two Consequences"
+  }
+ ],
+ "v273.nullItem": [
+  {
+   "b": "Soul",
+   "q": "No Magic can touch them. All Spells and Supernatural Item Effects harmlessly disperse into nothingness upon contact. Mana Barrier, Chastity Barrier, Items from Armory Creation or White Armory, and Phantom Armor are ignored as if they don’t exist. Whether it be friend or foe, Any Spells or Magic Targeting them will be nullified."
+  },
+  {
+   "b": "Soul",
+   "q": "Does not give immunity to Energy Blast, Unseen Hand (Attack Only), or Anima. Incompatible with the following: - Utility Mage - One Spell Pony - Mana Barrier - Chastity Barrier - Prodigious Spellslinger - Magic Resistant - Magical Girl Transformation - Polemokinesis - Apparition - Talisman User - Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation - Magic Devour - Supernatural Items"
+  }
+ ],
+ "v273.nullArmor": [
+  {
+   "b": "Soul",
+   "q": "No Magic can touch them. All Spells and Supernatural Item Effects harmlessly disperse into nothingness upon contact. Mana Barrier, Chastity Barrier, Items from Armory Creation or White Armory, and Phantom Armor are ignored as if they don’t exist. Whether it be friend or foe, Any Spells or Magic Targeting them will be nullified."
+  }
+ ],
+ "v273.poppetFluid": [
+  {
+   "b": "Items",
+   "q": "Damage & Healing Any change to the Poppet OD will be reflected on the Subject HP and visa versa. The Character inflicting this change can freely dictate what Body Parts of the Subject is Affected. Lewd & Violate Both Lewd and Violate can be used freely on the Poppet to force the Subject to make Sensitivity Rolls. While the appearance of the Popplet is, for the most part, a simplified caricature of the Subject, their Mouth, Ass, and Genitalia can complete All Stages of Penetration. Since the violation is being technically done to the Popplet, this does prevent the Subject from making Struggle Rolls against the Penetration. Virginity cannot be taken with this method. Fluid Transfer Any Fluids given to the Poppet will be magically transported to the Subject. This includes the following: Consumable Liquids Injectables Concoctions Toxins Milk Semen Supernatural Spells, Authorities, Blessings, and Curses placed on the Poppet will transfer to the Subject as long as they are not either Immune or have Effects that do not apply to them. The Character weaving these can freely dictate what Body Parts of the Subject are Affected. Item Modifications Any Modifications given to the Poppet will Affect the Subject as if it had been Equipped to their Main Body."
+  }
+ ],
+ "v273.poppetMagic": [
+  {
+   "b": "Items",
+   "q": "Damage & Healing Any change to the Poppet OD will be reflected on the Subject HP and visa versa. The Character inflicting this change can freely dictate what Body Parts of the Subject is Affected. Lewd & Violate Both Lewd and Violate can be used freely on the Poppet to force the Subject to make Sensitivity Rolls. While the appearance of the Popplet is, for the most part, a simplified caricature of the Subject, their Mouth, Ass, and Genitalia can complete All Stages of Penetration. Since the violation is being technically done to the Popplet, this does prevent the Subject from making Struggle Rolls against the Penetration. Virginity cannot be taken with this method. Fluid Transfer Any Fluids given to the Poppet will be magically transported to the Subject. This includes the following: Consumable Liquids Injectables Concoctions Toxins Milk Semen Supernatural Spells, Authorities, Blessings, and Curses placed on the Poppet will transfer to the Subject as long as they are not either Immune or have Effects that do not apply to them. The Character weaving these can freely dictate what Body Parts of the Subject are Affected. Item Modifications Any Modifications given to the Poppet will Affect the Subject as if it had been Equipped to their Main Body."
+  }
+ ],
+ "v273.poppetMods": [
+  {
+   "b": "Items",
+   "q": "Damage & Healing Any change to the Poppet OD will be reflected on the Subject HP and visa versa. The Character inflicting this change can freely dictate what Body Parts of the Subject is Affected. Lewd & Violate Both Lewd and Violate can be used freely on the Poppet to force the Subject to make Sensitivity Rolls. While the appearance of the Popplet is, for the most part, a simplified caricature of the Subject, their Mouth, Ass, and Genitalia can complete All Stages of Penetration. Since the violation is being technically done to the Popplet, this does prevent the Subject from making Struggle Rolls against the Penetration. Virginity cannot be taken with this method. Fluid Transfer Any Fluids given to the Poppet will be magically transported to the Subject. This includes the following: Consumable Liquids Injectables Concoctions Toxins Milk Semen Supernatural Spells, Authorities, Blessings, and Curses placed on the Poppet will transfer to the Subject as long as they are not either Immune or have Effects that do not apply to them. The Character weaving these can freely dictate what Body Parts of the Subject are Affected. Item Modifications Any Modifications given to the Poppet will Affect the Subject as if it had been Equipped to their Main Body."
+  }
+ ],
+ "v273.poppetEnd": [
+  {
+   "b": "Items",
+   "q": "Both the Transformation and Magical Bond will be undone under the following conditions: - The Subject has a Successful Short Rest or Long Rest while the Poppet is in their Inventory."
+  },
+  {
+   "b": "Items",
+   "q": "- Poppet is Successfully Targeted with an Action Imbued with Nympha: Pure."
+  }
+ ],
+ "v273.imbItem": [
+  {
+   "b": "Magic",
+   "q": "Both Pure and Corrupted can be Imbued into Items. Any Actions performed with an Imbued Item will be Automatically Imbued to those Actions without the need to spend Additional AP. The Elementals Imbued into an Item will always override whatever Elementals had been previously Imbued into that Action."
+  }
+ ],
+ "v273.imbEnh": [
+  {
+   "b": "Magic",
+   "q": "Enhanced Items that possess an Elemental can only be Imbued with that Elemental. The upside is that the AP Cost for Imbuing the Enhanced Item is Reduced to 0."
+  }
+ ],
+ "v273.imbProof": [
+  {
+   "b": "Magic",
+   "q": "Imbued Items will become Immune to Any Damage from the Same Elemental. Attacks Imbued with Multiple Elementals will still be able to inflict Damage unless the Character is able to Imbue these Same Elementals onto their Item."
+  }
+ ],
+ "v273.curseExposed": [
+  {
+   "b": "Curses",
+   "q": "- An Exposed Body Part to Target. - Roll within the Top Twenty Percent of their Dice on either an Attack, Lewd, or Violate Roll."
+  },
+  {
+   "b": "Curses",
+   "q": "Lewd Curses manifest as sinister Tattoos on the Body. Their placement is Determined by the Character inflicting the Curse and Resistance Rolls against them will receive a Modifier based on where the Curse is placed. Curses can be Hidden by Clothing as long as the Body Part is Covered."
+  }
+ ],
+ "v273.curseOne": [
+  {
+   "b": "Curses",
+   "q": "If Multiple Curses have their conditions met at once, the Character is free to either make a Single Resistance Roll to collectively challenge Every Activated Curse or make a Resistance Roll for Each Individual Curse."
+  }
+ ],
+ "v273.curseKnown": [
+  {
+   "b": "Curses",
+   "q": "Unless they placed the Curse themself, Opponents will not be aware of what Curses the Character has unless the appropriate place on the Character is Exposed, they accidently trigger one, or they possess Curse Sight."
+  }
+ ],
+ "v273.curseBack": [
+  {
+   "b": "Curses",
+   "q": "If the Lewd Curse was previously a Chaste Blessing, it is possible to revert it back to its uncorrupted form. It is similar to the process of Removing a Lewd Curse, but they must also Spend EP Equivalent to the Curse Strength. This will Transform it into its Blessing Counterpart. The Blessing Strength will be Equivalent to its previous Curse Strength."
+  }
+ ],
+ "v273.sponge": [
+  {
+   "b": "Magic",
+   "q": "All PP Earned, Sexual Damage, and Penalties from Sensitivity Rolls meant for the Protectee will instead transfer to the Empath."
+  }
+ ],
+ "v273.avPlace": [
+  {
+   "b": "Body",
+   "q": "The placement of the Soul Object can be changed after each Battle. The Weight of All Soul Items is Light."
+  }
  ]
 }

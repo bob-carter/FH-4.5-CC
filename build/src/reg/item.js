@@ -82,8 +82,9 @@ function shieldTake(o, p, res, dub) {
   // Shield Mastery: an attacker's roll in the bottom 20% does no damage to the Shield
   if (!dub && smBot(ST, p)) return "blocked with " + itemName(o) + " (Shield Mastery: their low roll does no damage)";
   // Armory Creation: a Materialized Shield imbued with an Elemental Negates Any Damage from the Same Elemental
-  if (o.armEl && (p.imbue || []).map(elemOf).includes(o.armEl))
-    return "blocked with " + itemName(o) + " (imbued with " + o.armEl + ": the " + o.armEl + " Damage is Negated)";
+  // (and any Shield Imbued with every Elemental of the Attack)
+  const ep = itemElemProof(ST, o, p);
+  if (ep) return "blocked with " + itemName(o) + " (" + ep + ")";
   const fulgur = (p.imbue || []).some(n => /^Fulgur/.test(n)) && !(dub && o.fulgImb);
   const dn = dnD && !fulgur && dnOn() ? dnRoll("shield", dnD) : 0,
     d = Math.max(0, (p.dmg | 0) - dn),

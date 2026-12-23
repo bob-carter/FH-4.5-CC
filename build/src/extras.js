@@ -458,6 +458,22 @@ function luckApply(c, W) {
     });
     return LUCK_TXT[c] + ": " + out.join(", ");
   }
+  if (c === 55 || c === 56) {
+    each(t => luckAsk(t, { k: c === 55 ? "lose" : "gain" }));
+    return LUCK_TXT[c] + " (choose it under Abilities)";
+  }
+  if (c === 95) return LUCK_TXT[c] + ": " + W.map(luckBorrow).join(", ");
+  if (c === 96) return LUCK_TXT[c] + ": " + luckRun();
+  if (c === 97) {
+    luckAsk(ST, { k: "any", w: W.map(TAB_ID) });
+    return LUCK_TXT[c] + " (choose it under Abilities)";
+  }
+  if (c === 98) {
+    each(t => luckAsk(t, { k: "any", w: [TAB_ID(t)] }));
+    return LUCK_TXT[c] + " (each under Abilities)";
+  }
+  if (c === 99)
+    return LUCK_TXT[c] + ": " + [rnd(100), rnd(100)].map(x => "d100 = " + x + ": " + luckApply(x, W)).join(" · ");
   const auto =
     [2, 3, 4, 5, 6, 7, 8, 9, 10, 34, 35, 36, 37, 50, 51, 52, 53, 54, 91, 92].includes(c) ||
     (c >= 38 && c <= 41) ||

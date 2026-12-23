@@ -264,7 +264,11 @@ REG("Block", {
       const I =
         p.type === "ATT" || p.type === "SPELL"
           ? ST.items.filter(
-              o => itemActive(o) && heldReady(o) && (itemIs(o, "shield") || (o.od ?? itemProps(BYKEY[o.key], o).od) > 0)
+              o =>
+                itemActive(o) &&
+                heldReady(o) &&
+                !(p.magNull && nullItem(o)) &&
+                (itemIs(o, "shield") || (o.od ?? itemProps(BYKEY[o.key], o).od) > 0)
             )
           : [];
       if (!L.length && !I.length) return { txt: "nothing to block with" };

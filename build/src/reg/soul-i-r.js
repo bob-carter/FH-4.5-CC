@@ -316,6 +316,25 @@ REG("Item Proficiency", {
 });
 // Magic Null: Spells against them are nullified (incoming), their own Combat Spells and Magic Traits are disabled, and their
 // rolls ignore Mana Barriers
+// "Mana Barrier, Chastity Barrier, Items from Armory Creation or White Armory, and Phantom Armor are ignored as if they don't exist",
+// and "Supernatural Item Effects harmlessly disperse": an Item that does nothing to a Character with Magic Null
+const nullItem = o => !!o && !!BYKEY[o.key] && (!!o.vanish || !!o.milkMade || BYKEY[o.key].s === "Supernatural");
+// why this Item does nothing here ("": it works): its user or the Character it is used on has Magic Null
+const nullUse = (st, o, t) => {
+  if (!nullItem(o)) return "";
+  const w = [st, t].find(x => x && regRule(x, "magicNull"));
+  return w ? itemName(o) + ": no effect (" + tabName(w) + "'s Magic Null)" : "";
+};
+let NULL_HIT = false; // the roll being accepted comes from a Character with Magic Null: Phantom Armor doesn't exist for it
+const nullHit = (p, f) => {
+  const was = NULL_HIT;
+  NULL_HIT = !!(p && p.magNull);
+  try {
+    return f();
+  } finally {
+    NULL_HIT = was;
+  }
+};
 REG("Magic Null", {
   order: 30,
   rules: { magicNull: 1, noCombatSpells: 1 },
@@ -326,6 +345,7 @@ REG("Magic Null", {
   },
   send(st, o, P) {
     P.noBar = 1;
+    P.magNull = 1;
   }
 });
 // Magic Resistant's d2; Refined Gold (Improved): +1 Additional Reroll when it comes up 2
@@ -363,8 +383,56 @@ REG("Magic Resistant", {
     }
   }
 });
+// the Relic (o.relic, an Item of hers): "Any Item except Consumable or Unique … This Modification can only be given to One Item"
+const mgRelics = st =>
+  (st.items || []).filter(o => BYKEY[o.key] && BYKEY[o.key].s !== "Consumable" && !o.unique && !o.ppProxy);
+const mgRelic = st => {
+  const o = recOf(st, "Magical Girl Transformation");
+  return (o && o.relic && (st.items || []).find(x => x.id === o.relic)) || null;
+};
+// why her Relic can't be used now ("" when it can)
+const mgRelicBlock = st => {
+  const x = mgRelic(st);
+  if (!x) return "A Magical Girl transforms with her Relic: pick the Item on her Magical Girl Transformation entry.";
+  if (x.dropped || x.stored) return "Her Relic (" + itemName(x) + ") isn't in her hands.";
+  if (x.broken || (x.od != null && x.od <= 0)) return "Her Relic (" + itemName(x) + ") is destroyed until she Rests.";
+  return "";
+};
 REG("Magical Girl Transformation", {
-  rules: { magicalGirl: 1 }
+  order: 34,
+  rules: { magicalGirl: 1 },
+  entryUI(st, o, list, i) {
+    return `<label class="inline small" style="margin-top:4px" title="Magical Transformation Relic: she transforms with it. Any Item except a Consumable or Unique one">Relic ${sel(`${list}.${i}.relic`, [["", "— none —"]].concat(mgRelics(st).map(x => [x.id, itemName(x)])), o.relic || "", 'style="width:auto"')}</label>`;
+  },
+  // "She will become Fallen upon reaching Damned"
+  sync(st, o) {
+    if ((o.tier | 0) !== 0 || st.id.type === "Enemy" || computeFor(st).stage !== "Damned") return;
+    o.tier = 1;
+    bcLog(st, "Magical Girl Transformation", "She reached Damned: she is now a Fallen Magical Girl");
+  },
+  // "If Damaged, the Relic will Completely Restore its ID during a Successful Short Rest or Long Rest"
+  rest(st) {
+    const x = mgRelic(st),
+      mx = x && itemProps(BYKEY[x.key], x).od;
+    if (!x || mx == null || (!x.broken && (x.od ?? mx) >= mx)) return "";
+    x.od = mx;
+    delete x.broken;
+    return "her Relic (" + itemName(x) + ") is restored";
+  },
+  // Fallen: "All Rolls against Pure Magical Girls are Doubled"
+  send(st, o, P, t) {
+    if (!fallenVsPure(st, t)) return;
+    P.total = (P.total | 0) * 2;
+    if (P.type === "GRA") P.bstr = (P.bstr | 0) * 2;
+    P.label += " (×2 against a Pure Magical Girl)";
+  },
+  defendResult(st, o, win, p, k, lc) {
+    if (win || !p || !lc || p.total == null || !fallenVsPure(st, tabOf(p.fromId))) return win;
+    const t = evaHalfOf(p, k, (lc.total | 0) * 2);
+    win = p.under ? t < p.total : st.id.type === "Enemy" && !p.orGreater ? t > p.total : t >= p.total;
+    if (win) log("Fallen Magical Girl", RNAME[k] + " doubled against a Pure Magical Girl: " + t);
+    return win;
+  }
 });
 // the Elementals a character has access to (owned imbue entries)
 const mbGuard = st => {

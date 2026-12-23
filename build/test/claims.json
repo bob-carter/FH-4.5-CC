@@ -23078,34 +23078,6 @@
    "s": "gap",
    "why": "Detachable: others ripping a Bound part off (Grapple at double its HP; Lewd for Ass / Genitalia), Severed separating it, and Detached parts having their own Position aren't built (Body read claim by claim, 2026-10-29)"
   },
-  "Body|Avatar|Their Body is nothing more than an empty husk being puppeteered by someone or something else. An Ava": {
-   "s": "gap",
-   "why": "Avatar: the Soul Item and the Controller (what does Defeat them) aren't built; Main Body HP no longer Defeats them (defeatAt, 2026-10-29)"
-  },
-  "Body|Soul Item|A seemingly ordinary Item that acts as the true heart of the Avatar. It will be located on the Avata": {
-   "s": "gap",
-   "why": "Avatar: the Soul Item and the Controller (what does Defeat them) aren't built; Main Body HP no longer Defeats them (defeatAt, 2026-10-29)"
-  },
-  "Body|Soul Item|Any Successful Attack will Instantly Defeat them.": {
-   "s": "gap",
-   "why": "Avatar: the Soul Item and the Controller (what does Defeat them) aren't built; Main Body HP no longer Defeats them (defeatAt, 2026-10-29)"
-  },
-  "Body|Soul Item|Any Successful Grapple will allow the Opponent to take ownership of the Soul Object. The Avatar will": {
-   "s": "gap",
-   "why": "Avatar: the Soul Item and the Controller (what does Defeat them) aren't built; Main Body HP no longer Defeats them (defeatAt, 2026-10-29)"
-  },
-  "Body|Soul Item|The placement of the Soul Object can be changed after each Battle. The Weight of All Soul Items is L": {
-   "s": "gap",
-   "why": "Avatar: the Soul Item and the Controller (what does Defeat them) aren't built; Main Body HP no longer Defeats them (defeatAt, 2026-10-29)"
-  },
-  "Body|Character Bound|The one acting as the Controller is Another Character. A Character can Spend their own Action Points": {
-   "s": "gap",
-   "why": "Avatar: the Soul Item and the Controller (what does Defeat them) aren't built; Main Body HP no longer Defeats them (defeatAt, 2026-10-29)"
-  },
-  "Body|Character Bound|One Character can have Multiple Avatars. An Avatar, however, cannot be a Controller for Another Avat": {
-   "s": "gap",
-   "why": "Avatar: the Soul Item and the Controller (what does Defeat them) aren't built; Main Body HP no longer Defeats them (defeatAt, 2026-10-29)"
-  },
   "Body|Character Bound|Due to their fabricated body, they are Immune to the following:": {
    "s": "built",
    "where": "entry Avatar (its data / registry record)"
@@ -26211,14 +26183,6 @@
    "s": "built",
    "where": "entry Magical Girl Transformation (its data / registry record)"
   },
-  "Soul|Special Item Modification|Transformation from her Civilian State to Magical Girl State and visa versa must be performed with h": {
-   "s": "gap",
-   "why": "Magical Girl Transformation: the Relic isn't on the sheet; becoming Fallen at Damned is a tier picked by hand; Fallen vs Pure (rolls ×2, damage taken ×2) isn't applied; and Sacratus / Cleanse / Purify / Exonerate never treat her as Fallen: the code looks for an entry named \"Fallen Magical Girl\", which doesn't exist (Fallen is this entry's tier) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Special Item Modification|If Damaged, the Relic will Completely Restore its ID during a Successful Short Rest or Long Rest.": {
-   "s": "gap",
-   "why": "Magical Girl Transformation: the Relic isn't on the sheet; becoming Fallen at Damned is a tier picked by hand; Fallen vs Pure (rolls ×2, damage taken ×2) isn't applied; and Sacratus / Cleanse / Purify / Exonerate never treat her as Fallen: the code looks for an entry named \"Fallen Magical Girl\", which doesn't exist (Fallen is this entry's tier) (Soul read claim by claim, 2026-10-29)"
-  },
   "Soul|Corruption Points Earned: -10|Her new Powered Magical Girl State will bestow her with the following Bonuses:": {
    "s": "built",
    "where": "entry Magical Girl Transformation (its data / registry record)"
@@ -26235,10 +26199,6 @@
    "s": "built",
    "where": "entry Magical Girl Transformation (its data / registry record)"
   },
-  "Soul|Corruption Points Earned: -10|She will become Fallen upon reaching Damned.": {
-   "s": "gap",
-   "why": "Magical Girl Transformation: the Relic isn't on the sheet; becoming Fallen at Damned is a tier picked by hand; Fallen vs Pure (rolls ×2, damage taken ×2) isn't applied; and Sacratus / Cleanse / Purify / Exonerate never treat her as Fallen: the code looks for an entry named \"Fallen Magical Girl\", which doesn't exist (Fallen is this entry's tier) (Soul read claim by claim, 2026-10-29)"
-  },
   "Soul|Corruption Points Earned: +10|Her Soul had been corrupted, muddling her once strong sense of justice. Although Fallen, this has no": {
    "s": "built",
    "where": "entry Magical Girl Transformation (its data / registry record)"
@@ -26254,10 +26214,6 @@
   "Soul|Corruption Points Earned: +10|- +10 to All Offensive, Evasion, Escape, Struggle, and Resistance Rolls": {
    "s": "built",
    "where": "entry Magical Girl Transformation (its data / registry record)"
-  },
-  "Soul|Corruption Points Earned: +10|- All Rolls against Pure Magical Girls are Doubled in exchange for taking Double Damage against them": {
-   "s": "gap",
-   "why": "Magical Girl Transformation: the Relic isn't on the sheet; becoming Fallen at Damned is a tier picked by hand; Fallen vs Pure (rolls ×2, damage taken ×2) isn't applied; and Sacratus / Cleanse / Purify / Exonerate never treat her as Fallen: the code looks for an entry named \"Fallen Magical Girl\", which doesn't exist (Fallen is this entry's tier) (Soul read claim by claim, 2026-10-29)"
   },
   "Soul|Corruption Points Earned: +10|This new corrupted power does come at a price. Certain Traits have Unique Properties when used again": {
    "s": "text",
@@ -27267,10 +27223,6 @@
   "Soul|Corruption Points Earned: -50|Although their Body is Damned, their Soul has remained untainted. The Character is capable of utiliz": {
    "s": "built",
    "where": "entry Silver Heart (its data / registry record)"
-  },
-  "Soul|Corruption Points Earned: -50|Sacratus and Yin Yang Mastery is Automatically given upon taking Silver Heart.": {
-   "s": "gap",
-   "why": "Silver Heart: Yin Yang Mastery isn't given automatically (only Sacratus is) (Soul read claim by claim, 2026-10-29)"
   },
   "Soul|Corruption Points Earned: -50|Every use of Sacratus, Sanitization, or a Blessing Trait will inflict True Damage on themselves and ": {
    "s": "built",
@@ -34446,10 +34398,6 @@
    "s": "built",
    "where": "entry Leave Luck To The Heavens (its data / registry record)"
   },
-  "Magic|Skip To Next Trait|55 | Temporarily Lose One Trait Of Choice For The Remainder Of Battle": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 55 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
-  },
   "Magic|Skip To Next Trait|95 | Traits From The Last Character They Targeted Can Be Used For 1 Turn.": {
    "s": "text",
    "why": "Leave Luck To The Heavens result 95: a choice, a reroll or nothing; the sheet names it for the GM on purpose (luckApply)"
@@ -38505,18 +38453,6 @@
   "Magic|Corrupted|For Heroines / Villains / Distinguished, Corrupted Elementals will be Automatically given if they ha": {
    "s": "gap",
    "why": "Corrupted Elementals given automatically with the Pure one and the right Corruption Stage aren't (taken by hand)"
-  },
-  "Magic|Both|Both Pure and Corrupted can be Imbued into Items. Any Actions performed with an Imbued Item will be ": {
-   "s": "gap",
-   "why": "Imbuing Items (their actions imbued for free; Enhanced Items 0 AP; imbued Items immune to their own Elemental) isn't handled"
-  },
-  "Magic|Both|Enhanced Items that possess an Elemental can only be Imbued with that Elemental. The upside is that ": {
-   "s": "gap",
-   "why": "Imbuing Items (their actions imbued for free; Enhanced Items 0 AP; imbued Items immune to their own Elemental) isn't handled"
-  },
-  "Magic|Both|Imbued Items will become Immune to Any Damage from the Same Elemental. Attacks Imbued with Multiple ": {
-   "s": "gap",
-   "why": "Imbuing Items (their actions imbued for free; Enhanced Items 0 AP; imbued Items immune to their own Elemental) isn't handled"
   },
   "Magic|Both|There is no Corrupted Version of Sacratus or Pure Version of Malignus.": {
    "s": "built",
@@ -42738,10 +42674,6 @@
    "s": "built",
    "where": "entry Yoni Worship (its data / registry record)"
   },
-  "Curses|Curse Manifestation|- An Exposed Body Part to Target.": {
-   "s": "gap",
-   "why": "Curse Manifestation: the Curse Roll is offered on any Top-20% Attack / Lewd / Violate; whether the targeted Body Part is Exposed is left to the player (claim check v28)"
-  },
   "Curses|Curse Manifestation|- Roll within the Top Twenty Percent of their Dice on either an Attack, Lewd, or Violate Roll.": {
    "s": "built",
    "where": "entry Yoni Worship (its data / registry record)"
@@ -42753,10 +42685,6 @@
   "Curses|Curse Manifestation|Curses can be prevented from taking Effect with a Resistance Roll. For Every Turn the Curse Activati": {
    "s": "built",
    "where": "entry Yoni Worship (its data / registry record)"
-  },
-  "Curses|Curse Manifestation|If Multiple Curses have their conditions met at once, the Character is free to either make a Single ": {
-   "s": "gap",
-   "why": "Curse Manifestation: several Curses activated at once are each resisted on their own; one collective Resistance Roll isn't offered (claim check v28)"
   },
   "Curses|Curse Placement|Lewd Curses manifest as sinister Tattoos on the Body. Their placement is Determined by the Character": {
    "s": "built",
@@ -42822,17 +42750,9 @@
    "s": "built",
    "where": "entry Yoni Worship (its data / registry record)"
   },
-  "Curses|Curse Placement|Unless they placed the Curse themself, Opponents will not be aware of what Curses the Character has ": {
-   "s": "gap",
-   "why": "Curse Placement: what Opponents know of a Character's Curses (Exposed place, a triggered one, Curse Sight; hidden by Clothing) isn't modelled: every sheet shows them (claim check v28)"
-  },
   "Curses|Curse Removal & Purification|To Remove a Lewd Curse, the Character must make a Resistance Roll during a Succussful Short Rest or ": {
    "s": "built",
    "where": "entry Yoni Worship (its data / registry record)"
-  },
-  "Curses|Curse Removal & Purification|If the Lewd Curse was previously a Chaste Blessing, it is possible to revert it back to its uncorrup": {
-   "s": "gap",
-   "why": "Curse Removal & Purification: reverting a corrupted Chaste Blessing (the Removal roll plus EP equal to the Curse Strength) isn't built (claim check v28)"
   },
   "Curses|How Curses Are Chosen|Curses will be chosen by the Character from the below list and modified to fit their needs. These Cu": {
    "s": "built",
@@ -44654,25 +44574,13 @@
    "s": "flavour",
    "why": "description (its rules are read from the lines after it)"
   },
-  "Items|Effects Of A Transformed Poppet|Damage & Healing Any change to the Poppet OD will be reflected on the Subject HP and visa versa. The": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
-  },
   "Items|Reverting The Transformation|Both the Transformation and Magical Bond will be undone under the following conditions:": {
    "s": "text",
    "why": "lead-in to the list below (OD at zero is built; the rest is rule text)"
   },
-  "Items|Reverting The Transformation|- The Subject has a Successful Short Rest or Long Rest while the Poppet is in their Inventory.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
-  },
   "Items|Reverting The Transformation|- Poppet OD is Reduced to Zero.": {
    "s": "built",
    "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
-  },
-  "Items|Reverting The Transformation|- Poppet is Successfully Targeted with an Action Imbued with Nympha: Pure.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   },
   "Items|High Tech|- N.U.L.L (Non-Euclidean Universal Limb Link)": {
    "s": "skip",
@@ -44746,14 +44654,6 @@
    "s": "gap",
    "why": "coded (Spell Magnet flags.need 2 when the caster's Prodigious Spellslinger boosts it) but not tested"
   },
-  "Soul|Magic Null|No Magic can touch them. All Spells and Supernatural Item Effects harmlessly disperse into nothingne": {
-   "s": "gap",
-   "why": "Magic Null's immunity to Supernatural Item effects (Doc of 2026-11-21) isn't built; its Spell immunity is"
-  },
-  "Soul|Magic Null|- Supernatural Items": {
-   "s": "gap",
-   "why": "Magic Null's immunity to Supernatural Item effects (Doc of 2026-11-21) isn't built; its Spell immunity is"
-  },
   "Soul|Spellbound|They are truly beloved by Spells to an obsessive degree. All Spells Cast Near Them or Targeting Near": {
    "s": "built",
    "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
@@ -44817,10 +44717,6 @@
   "Base|Dice Size Percentage Chance|There are a number of Characteristics and Traits that Active Effects upon Rolling within a Certain P": {
    "s": "text",
    "why": "no mechanic to test (claim check v49)"
-  },
-  "Magic|Skip To Next Trait|56 | Temporarily Gain One Trait Of Choice For The Remainder Of Battle": {
-   "s": "gap",
-   "why": "Leave Luck To The Heavens result 56 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check (numbered 56 in the Google Doc of 2026-11-27; it was the second 54)"
   },
   "Magic|Skip To Next Trait|57 | Double Damage Dealt For 1 Turn": {
    "s": "built",
@@ -45193,11 +45089,6 @@
   "Physical|Shields|Effect: Protects Trap from Damage. Adds the OD of the Shield used and allows it to Negate Damage to ": {
    "s": "built",
    "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
-  },
-  "Magic|Empathy Sponge|All PP Earned, Sexual Damage, and Penalties from Sensitivity Rolls meant for the Protectee will inst": {
-   "part": "an Orgasm's prompts (follow-up rolls, dropped Items, PP -800) stay on the Protectee's sheet",
-   "s": "built",
-   "where": "entry Empathy Sponge (its registry record)"
   }
  }
 }

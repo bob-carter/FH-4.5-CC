@@ -512,6 +512,14 @@ function tpSensTake(st, s, D) {
   st.temps = fxList(st).filter(e => !D.temps.includes(e));
   st.status = st.status.filter(x => !D.status.includes(x.name));
 }
+// Empathy Sponge: the Empath who takes this Protectee's Sensitivity Rolls' results, or undefined
+const empathOf = st => {
+  if (!telepathic(st)) return undefined;
+  const id = tpWith(st, "Empathy Sponge")
+    .map(({ b }) => b.roles["Empathy Sponge"])
+    .find(x => x && x !== TAB_ID(st));
+  return id && tabOf(id);
+};
 function tpSensPre(st) {
   if (!telepathic(st)) return void TP_SENS.push({ st, skip: 1 });
   const c = computeFor(st);
@@ -535,16 +543,16 @@ function tpSensPost(st) {
   tpWith(st, "Pain To Pleasure").forEach(({ b }) => {
     if (b.roles["Pain To Pleasure"] === TAB_ID(st)) b.ptpHP = tpTotalHP(st);
   });
-  const D = tpSensDelta(st, s);
-  if (!tpSensAny(D)) return;
-  const sp = tpWith(st, "Empathy Sponge")
-    .map(({ b }) => b.roles["Empathy Sponge"])
-    .find(id => id && id !== TAB_ID(st));
-  const E = sp && tabOf(sp);
+  const D = tpSensDelta(st, s),
+    og = st.cur._ogTot | 0;
+  delete st.cur._ogTot;
+  if (!tpSensAny(D) && !og) return;
+  const E = empathOf(st);
   if (E) {
     tpSensTake(st, s, D);
     log("Empathy Sponge", tabName(E) + " takes it: " + tpSensGive(E, D));
     tpNote(E, "Empathy Sponge", "From " + tabName(st) + "'s Sensitivity Roll");
+    if (og) asTab(E, () => orgasmAfter(og)); // the Orgasm: their Held items and their Pleasure Reduction
   }
   const V = tpWith(st, "Voodoo Ritual").filter(({ b }) => b.kinds["Voodoo Ritual"] === "Victims");
   const T = [...new Set(V.flatMap(({ b }) => b.members.filter(m => m !== TAB_ID(st))))].map(tabOf).filter(Boolean);

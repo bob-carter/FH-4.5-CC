@@ -484,7 +484,15 @@ const shBless = st =>
   fl(Math.max(0, ...st.bc.filter(o => BYKEY[o.key] && BYKEY[o.key].b === "Blessing").map(o => o.str | 0)) / 5);
 function silverCost(st, n, why) {
   if (!(n > 0) || resOn(st, "Silver Heart")) return ""; // Resonate: the negative consequences are removed
-  trueHit(st, "Main Body", n, "Silver Heart");
+  // "inflict True Damage on themselves": on the Body Part they picked, or spread evenly over All of them (o.shPart)
+  const shP = (recOf(st, "Silver Heart") || {}).shPart || "Main Body",
+    shL = computeFor(st).parts.map(p => p.n);
+  if (shP === "all")
+    shL.forEach((p, i) => {
+      const v = fl(n / shL.length) + (i < n % shL.length ? 1 : 0);
+      if (v) trueHit(st, p, v, "Silver Heart");
+    });
+  else trueHit(st, shP, n, "Silver Heart");
   const d = rnd(6),
     k = SH_ROLL[d - 1];
   addEffect(st, {
@@ -500,8 +508,20 @@ const shIsBless = e => !!e && e.b === "BCTrait" && e.g === "Blessing Traits";
 REG("Silver Heart", {
   order: 20,
   // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
-  boosts: { grant: ["Sacratus"], traits: {} },
+  boosts: { grant: ["Sacratus", "Yin Yang Mastery"], traits: {} },
   rules: { keepBlessings: 1 },
+  entryUI(st, o, list, i) {
+    const L = computeFor(st).parts.map(p => p.n);
+    return `<label class="inline small" style="margin-top:4px">True Damage goes to ${sel(
+      `${list}.${i}.shPart`,
+      [["", "the Main Body"]].concat(
+        L.filter(n => n !== "Main Body").map(n => [n, "the " + n]),
+        [["all", "all Body Parts, spread evenly"]]
+      ),
+      o.shPart || "",
+      'style="width:auto"'
+    )}</label>`;
+  },
   afterRoll(st, o, res, sent) {
     if (!sent || !sent.length) return;
     const ts = curTraitSpell();

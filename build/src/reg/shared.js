@@ -20,6 +20,13 @@ const fallenMG = st => {
   const o = recOf(st, "Magical Girl Transformation");
   return !!o && (o.tier | 0) === 1 && !fxFlag(st, "innocent"); // Innocence: the Fallen Status is Removed for the battle
 };
+// a Fallen Magical Girl (in her Magical Girl State) against a Pure one: her Rolls and the Damage she takes are Doubled
+const pureMG = st => {
+  const o = recOf(st, "Magical Girl Transformation");
+  return !!o && (o.tier | 0) === 0;
+};
+const mgState = st => isTransformed(st) || !(st.forms && (st.forms.list || []).length);
+const fallenVsPure = (a, b) => !!a && !!b && a !== b && fallenMG(a) && mgState(a) && pureMG(b);
 // Clawed Feet: Dangerous Claws of the Feet (or Both) type (there is no entry of that name)
 // ("Claws for their Hands, Feet, or Both": Both is two of the entry)
 const clawFeetRec = st =>

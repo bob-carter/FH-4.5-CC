@@ -36,6 +36,7 @@ function apFollow(st) {
   };
 }
 function commit() {
+  CURSE_ONE.clear();
   advHooks();
   sonSync(ST);
   TABS.forEach(enemyReqGrant);

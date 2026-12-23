@@ -114,6 +114,7 @@ const pileWho = x => {
 const pileChip = o =>
   BYKEY[o.key] && BYKEY[o.key].g === "Pacification Equipment" ? '<span class="chip">PE</span>' : "";
 function rangeBetween(a, b) {
+  if (a !== b && PP_FEED && (a === PP_FEED || b === PP_FEED)) return "Near"; // through a Poppet
   return a === b ? "Self" : relOf(groupOf(a), groupOf(b));
 }
 function sideOf(st) {

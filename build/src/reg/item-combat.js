@@ -475,8 +475,72 @@ REG("Broom", {
 // Poppet: a Magical Bond (one of the materials, taken from themselves or a Near character; 2 AP: obtaining and absorbing it) makes
 // it the Subject: damage and healing done to it go to the Subject's chosen body part, Lewd / Violate on it force the Subject's
 // Sensitivity Rolls (Violate: Penetration advances with no Struggle Roll; Virginity can't be taken: the rule text). Its OD is then
-// the Subject's current Total HP; at 0 the Bond ends. Left as rule text: Fluid Transfer, Spells / Blessings / Curses and
-// Modifications passing to the Subject, a Rest with the Poppet in the Subject's inventory, Nympha: Pure.
+// the Subject's current Total HP; at 0 the Bond ends, and so it does after the Subject's Rest with it in their Inventory or a hit
+// Imbued with Nympha: Pure. Fluid Transfer: a Consumable, Injectable or Concoction, Milk or Semen given to it reaches the Subject.
+// o.ppAim: Spells, Authorities and Curse Rolls at the Subject go through it (at any distance). Its Modifications affect the Subject as
+// if Equipped to their Main Body: a stand-in Item on the Subject (o.ppProxy: the Poppet's id) carries them (poppetProxy).
+const poppetFluids = st =>
+  (st.items || []).filter(
+    x =>
+      BYKEY[x.key] &&
+      !x.dropped &&
+      !x.stored &&
+      itemUseRec(x) &&
+      (x.vial || x.dubious || ["Consumable", "Medical"].includes(BYKEY[x.key].s))
+  );
+let PP_FEED = null; // the Subject while a fluid passes through the Poppet: no roll, no range
+const poppetAims = (a, b) =>
+  !!a && !!a.items && a.items.some(o => o.ppAim && !o.dropped && o.bond && o.bond.t === TAB_ID(b));
+function poppetProxy(st) {
+  const own = TABS.flatMap(t =>
+    (t.items || []).filter(o => o.bond && o.bond.t === TAB_ID(st) && (o.mods || []).length)
+  );
+  if (!own.length && !(st.items || []).some(o => o.ppProxy)) return;
+  st.items = st.items.filter(o => !o.ppProxy || own.some(x => x.id === o.ppProxy));
+  own.forEach(x => {
+    let q = st.items.find(o => o.ppProxy === x.id);
+    if (!q)
+      st.items.push(
+        (q = {
+          id: uid(),
+          key: E.find(e => e.n === "Something of Note" && e.b === "Item").key,
+          label: "Poppet's Modifications",
+          mode: "Wearable",
+          eq: true,
+          qty: 1,
+          tier: 0,
+          hidden: 1,
+          ppProxy: x.id
+        })
+      );
+    q.mods = x.mods;
+  });
+}
+function poppetFluid(st, o, s) {
+  const f = o.ppFluid || "";
+  if (f === "milk") {
+    if ((trkGet(st, "mj") | 0) < 10) return (note("Needs 10 MJ."), false);
+    trkAdd(st, "mj", -10);
+    return "Milk (10 MJ) reaches " + tabName(s) + milkContact(s, st, true);
+  }
+  if (/^semen/.test(f)) {
+    const h = f.slice(6) || "Oral";
+    return "Semen reaches " + tabName(s) + " (" + h + ")" + bcSemen(s, h, st);
+  }
+  const x = poppetFluids(st).find(y => y.id === f) || poppetFluids(st)[0];
+  if (!x) return (note("Nothing to give it: a Consumable, an Injectable or a Concoction."), false);
+  const to = x.to,
+    nm = itemName(x);
+  x.to = TAB_ID(s);
+  PP_FEED = s;
+  try {
+    useItemNow(st.items.indexOf(x));
+  } finally {
+    PP_FEED = null;
+    if (st.items.includes(x)) x.to = to;
+  }
+  return nm + " reaches " + tabName(s);
+}
 const POPPET_MAT = ["Blood", "Breast Milk", "Clothing Scrap", "Cum", "Hair", "Pussy Juices", "Sentimental Memento"];
 const poppetOf = o => (o.bond && tabOf(o.bond.t)) || null;
 const poppetHP = t => {
@@ -490,6 +554,7 @@ const poppetActs = o =>
         ["heal", "Heal"],
         ["lewd", "Lewd"],
         ["vio", "Violate"],
+        ["fluid", "Fluid Transfer"],
         ["undo", "End the Bond"]
       ]
     : [["bond", "Bond"]];
@@ -508,6 +573,21 @@ function poppetMatBlock(st, t, m) {
 }
 REG("Poppet", {
   order: 5,
+  orders: { "always.sync": 36, "always.rest": 36 },
+  always: {
+    sync(st) {
+      poppetProxy(st);
+    },
+    // "The Subject has a Successful Short Rest or Long Rest while the Poppet is in their Inventory"
+    rest(st) {
+      const L = (st.items || []).filter(o => o.bond && o.bond.t === TAB_ID(st) && BYKEY[o.key].n === "Poppet");
+      L.forEach(o => {
+        delete o.bond;
+        o.od = itemProps(BYKEY[o.key], o).od;
+      });
+      return L.length ? "Poppet: the Transformation and the Bond are undone (their Rest)" : "";
+    }
+  },
   itemUI: (st, o, i) => {
     const s = poppetOf(o),
       act = poppetAct(o);
@@ -537,6 +617,26 @@ REG("Poppet", {
       );
     else if (s && act === "vio")
       h += sel(`items.${i}.ppHole`, ["Oral", "Pussy", "Ass"], o.ppHole || "Pussy", 'style="width:auto"');
+    else if (s && act === "fluid")
+      h += sel(
+        `items.${i}.ppFluid`,
+        poppetFluids(st)
+          .map(x => [x.id, itemName(x)])
+          .concat(
+            [["milk", "Milk (10 MJ)"]],
+            st.id.genitals === "Cock" || st.id.genitals === "Both"
+              ? ["Oral", "Pussy", "Ass"].map(x => ["semen:" + x, "Semen (" + x + ")"])
+              : []
+          ),
+        o.ppFluid || "",
+        'style="width:auto"'
+      );
+    if (s)
+      h += chk(
+        `items.${i}.ppAim`,
+        o.ppAim,
+        "Spells and Curse Rolls at " + tabName(s) + " go through it (any distance)"
+      );
     if (s) h += `<span class="muted">Subject: ${esc(tabName(s))} (OD = Total HP ${poppetHP(s)})</span>`;
     return h;
   },
@@ -570,7 +670,11 @@ REG("Poppet", {
       }
       const sC = computeFor(s);
       let out = "";
-      if (act === "hurt" || act === "heal") {
+      if (act === "fluid") {
+        const t = poppetFluid(st, o, s);
+        if (t === false) return false;
+        out = t;
+      } else if (act === "hurt" || act === "heal") {
         const part = sC.parts.some(p => p.n === o.ppPart) ? o.ppPart : "Main Body",
           n = Math.max(0, +o.ppN || 0),
           was = sC.hpOf(part);
@@ -601,6 +705,11 @@ REG("Poppet", {
   // aimed at: the damage goes to the Subject's Main Body (the attacker could pick the part: that's by hand)
   itemHit(st, o, A, p) {
     const s = poppetOf(o);
+    // "Poppet is Successfully Targeted with an Action Imbued with Nympha: Pure"
+    if (s && (p.imbue || []).includes("Nympha: Pure")) {
+      delete o.bond;
+      return { txt: "Poppet (Nympha: Pure): the Transformation and the Bond are undone", done: 1 };
+    }
     if (!s || !(p.dmg > 0)) return;
     const c = computeFor(s);
     s.hp["Main Body"] = Math.max(0, c.hpOf("Main Body") - (p.dmg | 0));

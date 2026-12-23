@@ -593,6 +593,7 @@ function fxOnHit(part, d, p) {
       if (C.flags.dmgTakenX) L.push([C.flags.dmgTakenX, "Direct Damage taken"]);
       if (C.flags.dmgTakenHalf && !(p && p.harm)) L.push([0.5, "Direct Damage taken"]); // Harm bypasses Lead Weight
     }
+    if (p && fallenVsPure(ST, tabOf(p.fromId))) L.push([2, "Fallen, against a Pure Magical Girl"]);
     // Profane: Pained Existence: All HP Damage is Doubled (each pick)
     blessedOn(ST, "Pained Existence").forEach(p => L.push([2, p.mod + ": " + p.n]));
     if (L.some(([v]) => v === 0)) {

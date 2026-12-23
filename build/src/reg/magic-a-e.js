@@ -1506,6 +1506,14 @@ REG("Enfeeble", {
     if (fxNamed(st, "Enfeeble")) setCond(o, "Affecting self", false);
   }
 });
+// "Enhanced Items that possess an Elemental can only be Imbued with that Elemental … the AP Cost … is Reduced to 0": the Elementals an
+// Enhanced Item possesses
+const enhElems = o =>
+  ((o && o.mods) || [])
+    .filter(m => m && m.n === "Enhanced Armory" && !m.disabled)
+    .flatMap(m => [m.trait, m.trait2])
+    .map(k => (BYKEY[k] || {}).n)
+    .filter(n => IMBUE[n]);
 // the items Enhancement can Imprint: a Weapon, Shield, Apparel, Utility, Pacification Equipment or Something
 const enhanceable = o => {
   const e = BYKEY[o.key] || {};

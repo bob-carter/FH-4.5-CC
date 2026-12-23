@@ -18,7 +18,7 @@ const targetPick = (st, o, i, label, force, noAlly) => {
       )}</label>`
     : "";
 };
-const isFoe = (st, t) => !!t && t !== st && !isAlly(t, st);
+const isFoe = (st, t) => !!t && t !== st && !isAlly(t, st) && t !== PP_FEED; // through a Poppet: no roll
 const itemSnap = o => {
   const c = JSON.parse(JSON.stringify(o));
   delete c.to;

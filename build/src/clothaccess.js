@@ -60,7 +60,7 @@ function hitClothParts(c, parts, amt) {
 // A displaced piece is pulled aside, so whatever is under it takes the hit if there is something.
 function outerPieceAt(st, p) {
   const L = (st.clothes || []).filter(
-    c => c.eq !== false && c.parts[p] && effCd(c, p) > 0 && clothAccessible(st, c, p)
+    c => c.eq !== false && c.parts[p] && effCd(c, p) > 0 && clothAccessible(st, c, p) && !(c.phantom && NULL_HIT)
   );
   L.sort((a, b) => clothDisp(a, p) - clothDisp(b, p) || (LAYER_RANK[b.layer] | 0) - (LAYER_RANK[a.layer] | 0));
   return L[0] || null;
@@ -509,6 +509,10 @@ function itemAccept(p) {
   const e = BYKEY[o.key],
     R = REGS[e.n],
     ip = itemProps(e, o);
+  if (p.type === "ATT" || p.type === "SPELL") {
+    const ep = itemElemProof(ST, o, p);
+    if (ep) return itemName(o) + ": no damage (" + ep + ")";
+  }
   const own = R && typeof R.itemHit === "function" ? regSafe(R, "itemHit", () => R.itemHit(ST, o, A, p)) : "";
   if (own && own.done) return own.txt;
   if (p.type === "CUR") return (own && own.txt ? own.txt + " · " : "") + itemCurseOn(ST, o, p);

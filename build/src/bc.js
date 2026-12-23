@@ -58,6 +58,7 @@ function resTotal(st, mod) {
   const r = rnd(sC.dice.RES || 100);
   return clamp(fl(r * sC.rolls.RES.factor) + sC.rolls.RES.add + z.add + (mod | 0), 1, sC.dice.cap || 100);
 }
+const CURSE_ONE = new Map(); // cur.curseOne: this action's one Resistance Roll, by character (cleared on every commit)
 function curseResist(st, o, mod) {
   const v = regFirst("resistCurse", st, o);
   if (v) return v;
@@ -66,7 +67,10 @@ function curseResist(st, o, mod) {
   if (pg && pg.ok) return { ok: true, total: pg.total, txt: pg.txt };
   const sC = computeFor(st);
   const z = sC.g("RES", "CUR");
-  const r = rnd(sC.dice.RES || 100);
+  // "either make a Single Resistance Roll to collectively challenge Every Activated Curse" (cur.curseOne) or one for each
+  const one = st.cur.curseOne && CURSE_ONE.get(st);
+  const r = one || rnd(sC.dice.RES || 100);
+  if (st.cur.curseOne) CURSE_ONE.set(st, r);
   const tot = clamp(
     fl(r * sC.rolls.RES.factor) + sC.rolls.RES.add + z.add + bcLocMod(o) + (mod | 0),
     1,
@@ -83,6 +87,7 @@ function curseResist(st, o, mod) {
       " vs " +
       o.str +
       (mod ? " (" + sgn(mod) + ")" : "") +
+      (one ? " (the same Roll)" : "") +
       (ok ? ": resisted" : ": failed")
   };
 }
@@ -148,6 +153,7 @@ function curseAct(st, n, ctx, mode) {
     const by = ctx.by ? tabOf(ctx.by) : HIT_FROM ? tabOf(HIT_FROM.fromId) : null;
     if (by && by !== st && REG_N) regFire("curseOn", by, st, n);
   }
+  bcS(o).seen = 1; // it was triggered: Opponents know of it now
   const line = n + (mode === "forced" ? " (Forced Activation)" : "") + ": " + r.txt + (t ? " · " + t : "");
   bcLog(st, "Curse: " + n, line);
   return line;
@@ -392,7 +398,9 @@ function curseLanded(p) {
   }
   // Friend Shaped (curseStrX): a Curse Inflicted by Malignus at half Strength (Rounded Down)
   let str = fl(pStr * (typeof curseStrX === "function" ? curseStrX(ST, p) : 1));
-  const loc = partLoc(p.part);
+  // "An Exposed Body Part to Target": where the roller placed it (roll.curLoc), or an Exposed place on the part aimed at
+  const loc = p.curLoc || curseLocs(ST, p.part)[0] || partLoc(p.part);
+  if (!locExposed(ST, loc)) return e.n + ": no effect, the " + loc + " isn't Exposed";
   const bn = blessingOf(e.n);
   let cp = bn ? ST.bc.find(o => BYKEY[o.key] && BYKEY[o.key].n === bn) : null;
   // Corrupt Transformation: a Curse applied upon a Body Part where a Chaste Blessing dwells can Transform that Blessing into its
@@ -440,7 +448,12 @@ function curseLanded(p) {
     }
     return e.n + " rolled again but weaker: no change";
   }
-  ST.bc.push({ id: uid(), key: e.key, str, temp: str, loc, tier: 0, c: {}, k: {}, v: e.v ? e.v[1] : 0, by });
+  ST.bc.push(
+    Object.assign(
+      { id: uid(), key: e.key, str, temp: str, loc, tier: 0, c: {}, k: {}, v: e.v ? e.v[1] : 0, by },
+      cp ? { wasB: cp.key } : {}
+    )
+  );
   let t =
     (cp ? BYKEY[cp.key].n + " corrupted into " : "Cursed with ") +
     e.n +
@@ -457,6 +470,41 @@ const blessingOf = curse => {
   const b = E.find(e => e.b === "Blessing" && e.counter === curse);
   return b ? b.n : "";
 };
+// a Curse location Exposed on st (an Arm or Leg: on either side)
+const LOC_CLOTH = { Breast: ["Chest"], Pussy: ["Genitalia"], Cock: ["Genitalia"], Balls: ["Genitalia"] };
+const locExposed = (st, loc) =>
+  (LOC_CLOTH[loc] || (/^(Upper|Lower) /.test(loc) ? ["L " + loc, "R " + loc] : [loc])).some(p => isExposed(st, p));
+// the Exposed Curse locations on t, those on the Body Part aimed at (the usual one first)
+const curseLocs = (t, part) => {
+  const g = t.id.genitals,
+    d = partLoc(part),
+    on = /Head/.test(part || "")
+      ? /^Head/
+      : /Arm/.test(part || "")
+        ? /Arm$/
+        : /Leg/.test(part || "")
+          ? /Leg$/
+          : /^(Shoulders|Chest|Breast|Stomach|Pussy|Cock|Balls|Ass|Hips)$/;
+  return BC_LOCS.map(x => x[0])
+    .filter(
+      n => (part == null || on.test(n)) && !(n === "Pussy" && g === "Cock") && !(/Cock|Balls/.test(n) && g === "Pussy")
+    )
+    .sort((a, b) => (b === d) - (a === d))
+    .filter(n => locExposed(t, n));
+};
+// "Unless they placed the Curse themself, Opponents will not be aware of what Curses the Character has unless the appropriate place on
+// the Character is Exposed, they accidently trigger one, or they possess Curse Sight": the Curses v knows t has
+const cursesKnown = (v, t) =>
+  t.bc.filter(
+    o =>
+      BYKEY[o.key] &&
+      BYKEY[o.key].b === "Curse" &&
+      (isAlly(v, t) ||
+        o.by === TAB_ID(v) ||
+        (o.s || {}).seen ||
+        regRule(v, "seesCursed") ||
+        locExposed(t, o.loc || "Stomach"))
+  );
 const partLoc = part =>
   /Head/.test(part || "")
     ? "Head"
@@ -509,6 +557,14 @@ function bcRowHTML(i, o, e) {
   if (e.b === "Blessing" && M)
     h += `<div class="flex" style="gap:4px;margin-top:4px">${own("manualUI")}<button class="sm" data-a="bcTrigger" data-i="${i}">${esc(M[0])}</button></div>`;
   h += own("rowUI");
+  if (
+    e.b === "Curse" &&
+    ST.bc.findIndex(x => BYKEY[x.key] && BYKEY[x.key].b === "Curse") === i &&
+    ST.bc.filter(x => BYKEY[x.key] && BYKEY[x.key].b === "Curse").length > 1
+  )
+    h += `<div class="tiny">${chk("cur.curseOne", ST.cur.curseOne, "One Resistance Roll against every Curse activated at once")}</div>`;
+  if (o.wasB)
+    h += `<div class="tiny">${chk(`bc.${i}.toBless`, o.toBless, "Resisted at a Rest: back into " + BYKEY[o.wasB].n + " (" + o.str + " EP)")}</div>`;
   const st = [];
   {
     const x = own("rowStatus");
