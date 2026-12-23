@@ -1653,11 +1653,6 @@ function hitCloth(c, part, amt, more) {
     amt = fl(amt * blessedF(ST, "To Shreds", "Protected Dignity")); // Profane ×2 / Sanctified ÷2 (rounded down)
   }
   const ds = (HIT_FROM && HIT_FROM.ds) || ""; // Deadly Shape (reg/mods-items.js)
-  if (ds === "Flat" && !dsFlatHits(c)) {
-    ST.ui.lastHit = c.name + " (" + part + "): a Flat Weapon can't Damage it";
-    log("Clothing hit", ST.ui.lastHit);
-    return;
-  }
   const SR_ = styleRec(sty);
   if (ST.cur.sp > 0 && !SR_.noSP && !ST.ui.hitDirect && ds !== "Edged") {
     const d = SR_.spX ? amt * SR_.spX : amt,
@@ -1683,6 +1678,10 @@ function hitCloth(c, part, amt, more) {
       ST.ui.spill = over;
       return;
     }
+  } else if (ds === "Flat" && !dsFlatHits(c)) {
+    // it uses up the SP like any hit, but never the CD (the user's ruling, 2026-12-23)
+    msg = c.name + " (" + part + "): a Flat Weapon can't Damage it, CD unchanged";
+    log("Clothing hit", msg);
   } else if (SR_.hit && amt > 0) {
     // a style that handles the hit at 0 SP itself (reg/styles.js: Cute)
     msg = SR_.hit(c, part, amt);

@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.265.0",
+  "version": "0.7.266.0",
   "changelog": [
+    {
+      "v": "0.7.266.0",
+      "date": "2026-12-23",
+      "notes": [
+        "A Flat Weapon's hit on Clothing it can't damage now uses up SP. The Clothing's CD still never goes down."
+      ]
+    },
     {
       "v": "0.7.265.0",
       "date": "2026-12-23",

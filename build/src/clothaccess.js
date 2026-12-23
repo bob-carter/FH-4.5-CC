@@ -201,7 +201,6 @@ function clothAccept(p) {
       ST.simple[L][k.part] = "Removed";
       return L + " on " + k.part + " displaced (marked Removed)";
     }
-    if (p.ds === "Flat" && L !== "Armor") return L + " on " + k.part + ": a Flat Weapon can't Damage it";
     if (ST.cur.sp > 0 && !ST.ui.hitDirect && p.ds !== "Edged") {
       const b = ST.cur.sp;
       ST.cur.sp = Math.max(0, b - (p.dmg | 0));
@@ -225,6 +224,7 @@ function clothAccept(p) {
         (over ? " · " + L + " on " + k.part + " Destroyed (Pointed)" : "")
       );
     }
+    if (p.ds === "Flat" && L !== "Armor") return L + " on " + k.part + ": a Flat Weapon can't Damage it";
     ST.simple[L][k.part] = "Destroyed";
     return L + " on " + k.part + " Destroyed";
   }

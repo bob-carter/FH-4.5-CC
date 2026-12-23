@@ -45487,6 +45487,10 @@
   {
    "b": "Items",
    "q": "Most Clothing cannot be Damaged. Only the following Clothing can be Damaged:\n\n- All Protective Gear Helmets\n- Gas Mask\n- Atmospheric Diver Suit\n- Armor Pieces"
+  },
+  {
+   "r": "A Flat hit on Clothing it can't Damage still consumes SP.",
+   "d": "2026-12-23"
   }
  ],
  "v265.edgedSP": [
