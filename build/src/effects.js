@@ -95,6 +95,7 @@ function fxTargets(ts) {
 function fxTargetsRaw(ts) {
   const R = ST.roll,
     tp = tsType(ts);
+  if ((REGS[ts.name] || {}).selfOnly) return [ST]; // a Spell that only changes its caster
   if (tp === "Omni") return TABS.slice();
   if (tp === "AOE") {
     encNormalize();
@@ -462,7 +463,7 @@ const seesThrough = (t, v) =>
   );
 // a spiral (Spiral Pupils) from caster c works on t only while both can see each other: no worn rule noSight (Blindfold) or rule noSight
 // on either, neither hidden from the other, and t not immune to the effect (Headless, Blind Savant)
-const sightless = st => !!(wornRule(st, "noSight") || regRule(st, "noSight"));
+const sightless = st => !!(wornRule(st, "noSight") || regRule(st, "noSight") || noEvil(st, "Sight"));
 function spiralOn(c, t) {
   const e = c && fxFlag(c, "spiral");
   return !!e && !!t && !sightless(c) && !sightless(t) && !hiddenFrom(t, c) && !hiddenFrom(c, t) && !immuneTo(t, e.name);

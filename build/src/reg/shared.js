@@ -508,12 +508,18 @@ const SILENCE_OWN = ["Incantation", "Iron Bell", "Purson: Enochian", "Ronove: Di
 // (a Voice ability in a Magical Bond goes mind to mind: Wordless Connection ignores Silence)
 // Animalistic, Animal Babble (600+ PP): these voice actions are Disabled too (animalBabble, reg/curse.js)
 const BABBLE_VOICE = ["Command", "Task", "Incantation", "Purson: Enochian", "Ronove: Dictate"];
+// Shan, No Evil (Hearing): the sound abilities they can neither use nor be affected by, and those they only can't use. noEvil: the
+// sense Shan's Authority has stolen from them ("Sight" / "Hearing" / "Understanding"), its effect or undefined
+const SHAN_HEAR = SILENCE_LIST.filter(n => !["Animal Ears", "Audio Recorder", "Sonic Boom"].includes(n));
+const SHAN_OWN = ["Incantation", "Purson: Enochian", "Ronove: Dictate"];
+const noEvil = (st, k) => fxList(st).find(e => e.flags && e.flags.noEvil === k);
 const silenceBlock = (st, n) => {
   if (st === ST && BABBLE_VOICE.includes(n) && typeof animalBabble === "function" && animalBabble())
     return animalBabble();
-  if (!fxFlag(st, "silenced") || !(SILENCE_LIST.includes(n) || SILENCE_OWN.includes(n))) return "";
+  const sil = fxFlag(st, "silenced") && (SILENCE_LIST.includes(n) || SILENCE_OWN.includes(n));
+  if (!sil && !(noEvil(st, "Hearing") && (SHAN_HEAR.includes(n) || SHAN_OWN.includes(n)))) return "";
   if (typeof telepathic === "function" && telepathic(st) && metaKind(E.find(e => e.n === n)) === "Voice") return "";
-  return n + " can't be used under Silence";
+  return n + " can't be used " + (sil ? "under Silence" : "without Hearing (Shan: No Evil)");
 };
 const metaKind = e => (((e && e.meta) || "").match(/Metaphysical: (Mind|Voice|Soul)/) || [])[1] || "";
 // a Spell header's "Can only be Cast with Anima" and "Requires an Equipped Soul Fragment" (Animakinesis)
@@ -539,6 +545,8 @@ function metaBlock(st, e) {
     if (!horn && (st.pen.Oral | 0) > 0) return e.n + " (Metaphysical: Voice) is disabled during Oral Penetration";
     if (!horn && gagged(st)) return e.n + " (Metaphysical: Voice) is disabled while gagged";
     if (fxFlag(st, "silenced")) return e.n + " (Metaphysical: Voice) is disabled by Silence";
+    if (noEvil(st, "Hearing") && !telepathic(st))
+      return e.n + " (Metaphysical: Voice) is disabled without Hearing (Shan: No Evil)";
     const u = META_USED.get(TAB_ID(st));
     if (u && u.turn === st.cur.turn && u.n !== e.n) return "Only one Voice action a turn (" + u.n + " was used)";
   }

@@ -135,7 +135,13 @@ const cyBael = t => cyStep(t) && demonOf(t) === sealFull("Bael");
 const hornVoice = st => cyMod(st, "Horns", "Devil Horns") > 0 && !(st.bound || {}).Horns;
 const voiceBlockNS = () => {
   if (!hornVoice(ST)) return voiceBlock();
-  return telepathic(ST) ? "" : fxFlag(ST, "silenced") ? "Silenced" : animalBabble();
+  return telepathic(ST)
+    ? ""
+    : fxFlag(ST, "silenced")
+      ? "Silenced"
+      : noEvil(ST, "Hearing")
+        ? "No Hearing (Shan: No Evil)"
+        : animalBabble();
 };
 // ---- Cock: how many times an Ejaculation can be Delayed (Control: +1 each)
 const ejacDelayMax = st => (regRule(st, "longEjacDelay") ? 6 : 3) + cyMod(st, "Cock", "Control");

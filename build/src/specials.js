@@ -14,13 +14,15 @@ const voiceBlock = () =>
     ? ""
     : fxFlag(ST, "silenced")
       ? "Silenced"
-      : (ST.pen.Oral | 0) > 0
-        ? "Mouth is penetrated"
-        : mouthItem(ST)
-          ? "An item is held in their Mouth"
-          : gagged(ST)
-            ? "Gagged (" + gagged(ST) + ")"
-            : animalBabble();
+      : noEvil(ST, "Hearing")
+        ? "No Hearing (Shan: No Evil)"
+        : (ST.pen.Oral | 0) > 0
+          ? "Mouth is penetrated"
+          : mouthItem(ST)
+            ? "An item is held in their Mouth"
+            : gagged(ST)
+              ? "Gagged (" + gagged(ST) + ")"
+              : animalBabble();
 const SR = {};
 // Chi Block pressure points (Seal): body part → disabled action
 const CHI = {

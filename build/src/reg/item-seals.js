@@ -301,6 +301,10 @@ REG("Seal: Purson (Enochian)", {
         note("Enochian: once per turn.");
         return false;
       }
+      if (noEvil(st, "Hearing")) {
+        note("Enochian: Disabled without Hearing (Shan: No Evil).");
+        return false;
+      }
       if ((st.pen.Oral | 0) > 0 || fxFlag(st, "silenced") || mouthItem(st)) {
         note("Enochian: not with the Mouth penetrated, an Item held in the Mouth, or Silenced.");
         return false;
@@ -670,6 +674,103 @@ REG("Seal: Marchosias (Loyalty of the Fallen)", {
       en.spell = fl(en.spell / 2);
       e.base.AP = fl(e.base.AP / 2);
       e.base.TP = fl(e.base.TP / 2);
+    }
+  }
+});
+// Shan, No Evil: "steal away the Sight, Hearing, or Understanding of One Character for 1 AP … Lasts until Shan is no longer present".
+// Each is an effect (flags.noEvil) on the one it is stolen from. Hearing: the listed abilities neither used nor heard (immune, and
+// reg/shared.js silenceBlock), Voice actions Disabled, Animal Ears off (offNames). Understanding: every Trait off (traitsOff), no Items
+const NO_EVIL = {
+  Sight: {
+    note: "Offensive and Evasion Rolls on a d10"
+  },
+  Hearing: {
+    flags: { offNames: ["Animal Ears"] },
+    immune: SHAN_HEAR.slice(),
+    note: "Animal Ears Disabled; can't use, and isn't affected by, what must be heard; no Voice actions"
+  },
+  Understanding: { flags: { traitsOff: 1 }, note: "Can't use Items or Traits" }
+};
+const SHAN_SEES = ["Blind Savant", "Animal Ears", "Nosey Snout"];
+const shanTo = st => TABS.filter(t => t !== st);
+REG("Seal: Shan (No Evil)", {
+  order: 5,
+  orders: { "always.dice": 92.5 },
+  itemUI: (st, o, i) => {
+    const L = shanTo(st);
+    return L.length
+      ? `<label class="inline">Steal the ${sel(
+          `items.${i}.sense`,
+          Object.keys(NO_EVIL).map(k => [k, k]),
+          o.sense || "Sight",
+          'style="width:auto"'
+        )}</label><label class="inline">of ${sel(
+          `items.${i}.to`,
+          L.map(t => [TAB_ID(t), tabName(t)]),
+          o.to || TAB_ID(L[0]),
+          'style="width:auto"'
+        )}</label>`
+      : "";
+  },
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      if (!sealOn(st, o)) {
+        note("Shan isn't summoned.");
+        return false;
+      }
+      const t = shanTo(st).find(x => TAB_ID(x) === o.to) || shanTo(st)[0],
+        k = NO_EVIL[o.sense] ? o.sense : "Sight";
+      if (!t) return false;
+      const T = sealTo(st, t, o);
+      if (!T.length) return "No Evil: " + tabName(t) + " is immune";
+      return (
+        "No Evil: " +
+        sealToTxt(T, t) +
+        T.map(y => {
+          const im = k === "Sight" && SHAN_SEES.find(n => hasName(y, n));
+          if (im) return tabName(y) + " is Immune to losing their Sight (" + im + ")";
+          if (noEvil(y, k)) return tabName(y) + " has already lost their " + k;
+          const N = NO_EVIL[k];
+          addEffect(y, {
+            name: "Shan: No Evil (" + k + ")",
+            src: tabName(st),
+            flags: Object.assign({ noEvil: k, shanBy: TAB_ID(st) }, N.flags || {}),
+            immune: (N.immune || []).slice(),
+            note: N.note
+          });
+          return tabName(y) + " loses their " + k;
+        }).join(" · ")
+      );
+    }
+  },
+  always: {
+    dice(st, D) {
+      if (!noEvil(st, "Sight")) return;
+      let n = 0;
+      for (const k of OFFR.concat("EVA"))
+        if (D[k] > 10) {
+          D[k] = 10;
+          n++;
+        }
+      if (n) D.why.shan = "Shan, No Evil (Sight): Offensive and Evasion Rolls on a d10";
+    },
+    // no Understanding: no Offensive Roll with an Item either (a Weapon, Pacification Equipment, an Item's own special Roll)
+    block(st) {
+      if (!noEvil(st, "Understanding")) return;
+      const R = st.roll,
+        k = R.type || "",
+        sr = k.startsWith("SR:") && E.find(e => e.n === k.slice(3) && e.b === "Item");
+      if ((k === "ATT" && R.weapon) || peUsing() || (k === "GRA" && R.placeId) || k === "SHD" || sr)
+        return ["Shan: No Evil", "no Understanding: they can't use Items"];
+    },
+    sync(st) {
+      fxList(st)
+        .filter(e => e.flags && e.flags.noEvil)
+        .forEach(e => {
+          const by = tabOf(e.flags.shanBy);
+          if (!by || demonOf(by) !== sealFull("Shan")) removeEffect(st, e.id);
+        });
     }
   }
 });

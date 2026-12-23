@@ -515,7 +515,7 @@ function abilEntries() {
   // an ability someone without the entry can use now (open: getting on or off a Carrier, stepping through an open Portal)
   for (const n in ABIL)
     if (ABIL[n].open && !seen.has(n) && ABIL[n].open()) {
-      const e = E.find(x => x.n === n && x.b !== "Item");
+      const e = E.find(x => x.n === n && x.b !== "Item") || E.find(x => x.n === n); // an Item's: the Reins of a Bridle someone wears
       if (e) out.push([e, ABIL[n], null]);
     }
   return out;
@@ -676,7 +676,7 @@ function useAbilityNow(n, inputs) {
     U[e.n] = ST.cur.turn;
   }
   {
-    const au = regText(regFire("abilityUsed", ST, e, res));
+    const au = regText(regFire("abilityUsed", ST, e, res, inputs));
     if (au) log("Triggered", au.replace(/^ · /, ""));
   }
   log(

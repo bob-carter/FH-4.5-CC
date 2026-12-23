@@ -505,6 +505,14 @@ const REG_ORDER = {
         note(immuneTxt(t, n, src) + ".");
         return false;
       }
+      const dop = t ? dopStop(ST, t) : "";
+      if (dop) {
+        if (dop.never) {
+          note(dop.txt + ".");
+          return false;
+        }
+        return dop.txt; // the d2 lost it: the use is spent
+      }
       return src ? wcRun(() => u.apply(this, arguments)) : u.apply(this, arguments);
     };
   }

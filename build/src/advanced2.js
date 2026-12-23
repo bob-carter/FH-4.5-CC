@@ -452,7 +452,7 @@ function peUseCtl() {
 }
 // pieces inserted in the hole a Violate aims at (zone), not yet at their Max Penetration Stage: another character can push them deeper
 function peInserted(t, zone) {
-  const h = PE_HOLE_OF[zone];
+  const h = PE_HOLE_OF[zone] || (zone === "TENT" ? "Tentacle" : "");
   if (!t || !h) return [];
   return (t.peApplied || []).filter(
     r =>

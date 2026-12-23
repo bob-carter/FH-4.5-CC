@@ -1,16 +1,16 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.281.0 (2026-12-23): 675 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.282.0 (2026-12-23): 622 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 1115 | 0 | 134 |
-| Items | 2588 | 0 | 79 |
+| Items | 2624 | 0 | 43 |
 | Body | 1823 | 0 | 110 |
 | Soul | 1414 | 0 | 238 |
-| Magic | 1771 | 0 | 79 |
+| Magic | 1787 | 0 | 63 |
 | Physical | 802 | 0 | 17 |
-| Curses | 666 | 0 | 18 |
+| Curses | 667 | 0 | 17 |
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
 
@@ -23,15 +23,12 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Lactation: the Thermos has no record: it doesn't gather Milk (claim check v45) (lines 1625)
 - 1 · Harm (Holy Version) inflicting Physical Status Effects (claim check v49) (lines 2261)
 
-## Items (79 claims)
+## Items (43 claims)
 
-- 28 · Seal Shan: no behaviour (lines 5754, 5758, 5762, 5764 …)
 - 8 · Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table) (lines 649, 655, 657, 658 …)
 - 6 · Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47) (lines 1861, 2260, 2696, 3062 …)
 - 6 · Musical Instrument: the Pitch (combined Instrument weight) and its improved versions aren't built; playing it improves the four dancer entries (lines 4436, 4438, 4440, 4442 …)
-- 5 · Bridle: no behaviour (lines 7105, 7107, 7109, 7111 …)
 - 3 · Gags: Autosuggestion, Command and Task aren't stopped when the one using them is gagged (claim check v45) (lines 7053, 7054, 7055)
-- 3 · Voodoo Onahole: no behaviour (lines 7322, 7324, 7326)
 - 2 · Earwear: Headphones keep Sensational Dancer's rhythm; Battle Dancer's +3 Leg AP, The Art of War's Dance Traits and Whirlwind Dance's all body parts aren't applied (voice system, v0.5.9.0) (lines 3878, 3890)
 - 2 · Musical Instrument: the Pitch improvements aren't built (lines 4460, 4466)
 - 1 · Explosive Crash set off early by damage to its carrier: the carrier takes it; the blast on the other characters in its radius is by hand (a thrown one reaches them all) (lines 439)
@@ -71,10 +68,9 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · hand sample 2026-10-29: Tsukumogami Ideal: Resilience (Physical: +1 Physical Damage Negation, −1 Max Total ID) isn't built (the ledger filed it under Fundamental Force Imbalance) (lines 532)
 - 1 · Explosive Crash: Item Proficiency (unaffected by their own Explosives; a Skill Issue's Explosive goes off after 1 Turn) is only text (the partial table) (lines 2715)
 
-## Magic (79 claims)
+## Magic (63 claims)
 
 - 18 · Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 598, 600, 602, 604 …)
-- 15 · Doppelganger: no behaviour (lines 2598, 2600, 2601, 2602 …)
 - 9 · Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30) (lines 1192, 1194, 1196, 1197 …)
 - 6 · Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33) (lines 1063, 1064, 1065, 1066 …)
 - 5 · Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34) (lines 1614, 1615, 1616, 1617 …)
@@ -82,7 +78,6 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 3 · Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35) (lines 3694, 3708, 3718)
 - 3 · False Shapeshifter: the General, Upper and Lower Main Characteristics other than Form and Breast aren't offered (only their Secondaries) (claim check v33) (lines 4454, 4455, 4456)
 - 3 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk (lines 4593, 4618, 4636)
-- 1 · Wordless Connection ignoring Shan: No Evil (Hearing) (claim check v50) (lines 967)
 - 1 · Unseen Hand: the Sinful Lewd & Violate use (Far / Distant, Evasion allowed, Penetration Stage kept) isn't built (claim check v33) (lines 1088)
 - 1 · Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32) (lines 1437)
 - 1 · Exchange: Unresolved Physical Actions that need the Target Near don't continue to a Near character after the swap; they stay with their original target (claim check v28 sample) (lines 1637)
@@ -108,7 +103,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Mouthful: Ronove: Dictate has no record (the Seal isn't built) (claim check v32) (lines 1856)
 - 1 · Handyman: limited to Apparel, Ordinary, Pacification Equipment and Something (the Repair ability takes any damaged item) (claim check v52) (lines 1889)
 
-## Curses (18 claims)
+## Curses (17 claims)
 
 - 5 · Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29) (lines 1122, 1124, 1126, 1128 …)
 - 3 · Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29) (lines 1114, 1116, 1118)
@@ -121,4 +116,3 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Animalistic: the +1 / +2 AP on voice actions at 100 / 300 PP isn't applied, and Triggered isn't affected at all (random sample of built claims, 2026-10-29) (lines 1167)
 - 1 · short-line sample 2026-10-29: Inferiority: the sheet lowers the dice one tier; the rulebook's table sets the die by PP (0–49 d75, 50–99 d50, 100–299 d25, 300–599 d10) (lines 1281)
 - 1 · Vibrancy: Secondary Characteristics that need the changed Main Characteristic being Lost isn't applied (lines 1469)
-- 1 · Curse Sight: Doppelganger has no record, so there's nothing to see through (claim check v44) (lines 1666)

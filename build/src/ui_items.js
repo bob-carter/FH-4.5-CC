@@ -527,6 +527,10 @@ function useItemNow(i) {
     note(defeatGate(ST) + ".");
     return;
   }
+  if (noEvil(ST, "Understanding")) {
+    note(tabName(ST) + " has no Understanding (Shan: No Evil): they can't use Items.");
+    return;
+  }
   {
     const sb = silenceBlock(ST, e.n); // Silence (reg/shared.js)
     if (sb) {

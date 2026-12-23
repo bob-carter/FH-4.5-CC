@@ -387,6 +387,7 @@ async function moveTo(st, tg, to) {
   let fm = regRule(st, "freeMove");
   if (typeof fm === "function") fm = fm(st);
   if (!fm && fxFlag(st, "freeMove")) fm = 1;
+  if (!fm && dopFreeMove(st)) fm = 1; // Doppelganger: against Oblivious Opponents (reg/magic-a-e.js)
   if (!fm && elevFreeMove(st)) fm = 1; // Floating & Airborne: Can freely Change Position while Threatened or Surrounded
   if (!fm && typeof slowedFree === "function" && slowedFree(st)) fm = 1; // Decelerate / Slow on every Opponent in the Group
   const free =
@@ -490,7 +491,9 @@ function moveApply(st, g, tg, to) {
 // Challenge that beats the Escape Roll lands as Successfully Targeted (no defence) and the Character remains where they are; with
 // none beating it, they move. st.moveChal = {gid, to, esc, n, asked, made, beat}; the Challenges are prompts (moveChal / moveChalNo)
 function moveChalStart(st, g, tg, to, d, hz) {
-  const asked = (g ? g.members.map(tabOf) : []).filter(t => t && t !== st && !isAlly(t, st));
+  const asked = (g ? g.members.map(tabOf) : []).filter(
+    t => t && t !== st && !isAlly(t, st) && dopAware(t, st) !== "Oblivious" && !bridlePair(t, st)
+  );
   if (!asked.length) return false;
   const n = hz || (d.dyn === "Threatened" ? 1 : Math.min(6, Math.max(1, (d.ow | 0) - (d.aw | 0))));
   const esc = rollTotal(st, "ESC").total;

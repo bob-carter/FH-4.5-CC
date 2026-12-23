@@ -2183,3 +2183,244 @@ REG("Eyes On Me", {
     }
   }
 });
+// ---- Doppelganger: a disguise on its caster (flags.doppel: {as: "" a stranger, "absent" an Opponent who isn't present, or the tab of
+// one who is; ok: a condition was met for everyone; far: the Opponents who were Far or Distant; sure: those they Attacked; sus: a Trait
+// that gave them away, or an Ally helped; set: a level picked by hand}). The level is per Opponent: dopAware(viewer, disguised)
+const dopFx = t => fxFlag(t, "doppel");
+const dopFoes = st => TABS.filter(t => t !== st && !isAlly(t, st) && !(t.cur && t.cur.dollOf));
+// the conditions met right now for every Opponent (the last one, Far or Distant, is per Opponent)
+const dopConds = st => {
+  const sm = fxNamed(st, "Smoke Bomb"); // it lasts the Turn it was used on
+  return [
+    !st.cur.inBattle && "before the battle",
+    sm && sm.src === tabName(st) && "Smoke Bomb this Turn",
+    demonOf(st) === sealFull("Bael") && "Bael",
+    fxFlag(st, "stealth") && "Stealth",
+    fxFlag(st, "invisible") && "Invisibility"
+  ].filter(Boolean);
+};
+const DOP_LV = ["Oblivious", "Suspicious", "Certain"];
+function dopAware(v, t) {
+  const e = v && t && v !== t && dopFx(t);
+  if (!e || isAlly(v, t)) return "";
+  if (immuneTo(v, "Doppelganger") || cursedSeen(v, t)) return "Certain";
+  const D = e.flags.doppel,
+    id = TAB_ID(v);
+  if (DOP_LV.includes((D.set || {})[id])) return D.set[id];
+  if (D.as === id || (D.sure || {})[id] || !(D.ok || (D.far || []).includes(id)))
+    return demonOf(t) === sealFull("Ose") ? "Suspicious" : "Certain"; // Ose: "Opponents will never become Certain"
+  return D.sus || (D.as && D.as !== "absent" && tabOf(D.as)) ? "Suspicious" : "Oblivious";
+}
+// an Opponent (v) trying to act against t: "" = as normal, {txt, never: 1} = Oblivious, {txt} = Suspicious and the d2 came up 2
+function dopStop(v, t) {
+  const a = dopAware(v, t);
+  if (a === "Oblivious")
+    return { never: 1, txt: tabName(v) + " is Oblivious to " + tabName(t) + "'s disguise: no Actions against them" };
+  if (a !== "Suspicious") return "";
+  const r = rnd(2);
+  if (r === 1) {
+    log("Doppelganger", "Suspicious of " + tabName(t) + ": d2 = 1, the Action goes ahead");
+    return "";
+  }
+  return { txt: "Suspicious of " + tabName(t) + ": d2 = 2, they don't Act" };
+}
+// "Can freely Change Position while Threatened or Surrounded against Oblivious Opponents"
+const dopFreeMove = st => {
+  if (!dopFx(st)) return false;
+  const g = groupOf(st),
+    L = (g ? g.members.map(tabOf) : []).filter(t => t && t !== st && !isAlly(t, st));
+  return L.length > 0 && L.every(t => dopAware(t, st) === "Oblivious");
+};
+const dopSus = (st, why) => {
+  const e = dopFx(st);
+  if (!e || e.flags.doppel.sus) return;
+  e.flags.doppel.sus = why;
+  return "Doppelganger: Oblivious Opponents become Suspicious (" + why + ")";
+};
+// a Trait used while mimicking an Opponent who isn't present: the sheet can't know whether they possess it
+function dopTrait(st, n) {
+  const e = dopFx(st),
+    x = E.find(q => q.n === n && ["Physical", "Magic", "BCTrait"].includes(q.b));
+  if (!e || !x || n === "Doppelganger" || e.flags.doppel.as !== "absent" || e.flags.doppel.sus) return;
+  st.prompts.push({
+    id: uid(),
+    title: "Doppelganger",
+    text:
+      "Does the Opponent " +
+      tabName(st) +
+      " is mimicking possess " +
+      n +
+      "? If not, Oblivious Opponents become Suspicious.",
+    btns: [
+      { label: "They have it", fn: "none", cls: "primary" },
+      { label: "They don't", fn: "dopNo", arg: n }
+    ]
+  });
+}
+const dopHelp = (st, t) =>
+  t && t !== st && isAlly(t, st) && dopFx(st) ? dopSus(st, "they helped " + tabName(t)) : undefined;
+const dopRollName = st => {
+  const k = st.roll.type || "",
+    ts = curTraitSpell();
+  return k.startsWith("SR:") ? k.slice(3) : ts ? ts.name : "";
+};
+const dopAsTxt = as =>
+  !as
+    ? "a stranger"
+    : as === "absent"
+      ? "an Opponent who isn't present"
+      : tabName(tabOf(as) || { id: { name: "someone gone" } });
+REG("Doppelganger", {
+  order: 5,
+  orders: { "always.block": 5.08, "always.send": 5.08, "always.afterRoll": 5.08, "always.targets": 5.08 },
+  selfOnly: 1,
+  // who to resemble, and whether a condition is met now
+  rollUI(st, o, rtype, ts) {
+    if (!ts || ts.name !== "Doppelganger") return;
+    const F = dopFoes(st),
+      c = dopConds(st),
+      far = F.filter(t => rangeBetween(st, t) !== "Near");
+    return (
+      `<div><label>Disguised as</label>${sel(
+        "roll.dopAs",
+        [
+          ["", "A stranger"],
+          ["absent", "An Opponent who isn't present"]
+        ].concat(F.map(t => [TAB_ID(t), tabName(t) + " (present)"])),
+        st.roll.dopAs || ""
+      )}</div><div class="tiny muted">` +
+      (c.length
+        ? "Fools every Opponent: " + esc(c.join(", "))
+        : far.length
+          ? "Fools only those Far or Distant now: " + esc(far.map(tabName).join(", "))
+          : "No condition met: every Opponent will be Certain") +
+      "</div>"
+    );
+  },
+  spellFx: (tier, x) => {
+    if (!x || !x.apply) return { note: "A disguise that fools all five senses" };
+    const st = x.caster,
+      c = dopConds(st),
+      as = st.roll.dopAs === "absent" || tabOf(st.roll.dopAs) ? st.roll.dopAs : "",
+      far = dopFoes(st)
+        .filter(t => rangeBetween(st, t) !== "Near")
+        .map(TAB_ID);
+    return {
+      unique: 1,
+      flags: { doppel: { as, ok: c.length ? 1 : 0, far, sure: {}, set: {}, sus: "" } },
+      note:
+        "Disguised as " +
+        dopAsTxt(as) +
+        (c.length
+          ? " (" + c.join(", ") + ")"
+          : far.length
+            ? " (fools those who were Far or Distant)"
+            : " (no condition met)") +
+        ": Oblivious Opponents can't act against them, Suspicious ones roll a d2 first"
+    };
+  },
+  // each Opponent's level, and a level set by hand
+  entryUI(st) {
+    const e = dopFx(st);
+    if (!e) return "";
+    const j = st.temps.indexOf(e),
+      set = e.flags.doppel.set || {};
+    return (
+      `<div class="flex tiny" style="gap:6px;flex-wrap:wrap"><span>Disguised as ${esc(dopAsTxt(e.flags.doppel.as))}.</span>` +
+      dopFoes(st)
+        .map(t => {
+          const id = TAB_ID(t);
+          return `<label class="inline">${esc(tabName(t))}: <b>${dopAware(t, st)}</b> ${sel(
+            `temps.${j}.flags.doppel.set.${id}`,
+            [["", "by the rules"]].concat(DOP_LV.map(x => [x, x])),
+            set[id] || "",
+            'style="width:auto"'
+          )}</label>`;
+        })
+        .join("") +
+      "</div>"
+    );
+  },
+  prompts: {
+    dopNo(n) {
+      const t = dopSus(ST, "they used " + n);
+      if (t) log("Doppelganger", t);
+    },
+    // the d2 came up 2: act against the Ally being mimicked, or not at all
+    dopTurn(id) {
+      if (!tabOf(id)) return;
+      ST.roll.vs = id;
+      doCombatRoll();
+    },
+    dopWait() {
+      if (auto("actAP") && ST.cur.inBattle && ST.cur.ap > 0) ST.cur.ap--;
+      log("Doppelganger", tabName(ST) + " doesn't Act (the AP is spent)");
+    }
+  },
+  spellCast(st, o, n) {
+    if (n === "Doppelganger") return;
+    dopTrait(st, n);
+    const t = st.roll.vs && tabOf(st.roll.vs);
+    const h = dopHelp(st, t);
+    if (h) log("Doppelganger", h);
+  },
+  abilityUsed(st, o, e, res, i) {
+    dopTrait(st, e.n);
+    return dopHelp(st, i && i.t && tabOf(i.t));
+  },
+  always: {
+    // "An Oblivious Opponent cannot make any Actions against them. A Suspicious Opponent … Roll a 2 Sided Dice first"
+    block(st) {
+      delete st.roll._dopOut;
+      if (!TABS.some(t => t !== st && dopFx(t))) return;
+      const k = st.roll.type || "",
+        ts = curTraitSpell();
+      if (!OFFR.includes(k) && !k.startsWith("SPELL") && !k.startsWith("SR:") && !ts) return;
+      if (ts && (REGS[ts.name] || {}).selfOnly) return;
+      const all = rollTargets(),
+        T = all.filter(t => dopAware(st, t));
+      if (!T.length) return;
+      const many = all.length > 1 || ["group", "omni", "near", "whirl"].includes(rollMode());
+      if (many) {
+        const out = T.map(t => [t, dopStop(st, t)]).filter(x => x[1]);
+        if (!out.length) return;
+        out.forEach(x => log("Doppelganger", x[1].txt));
+        if (out.length === all.length) return ["Doppelganger", "nobody left to act against"];
+        st.roll._dopOut = out.map(x => TAB_ID(x[0]));
+        return;
+      }
+      const s = dopStop(st, T[0]);
+      if (!s) return;
+      if (s.never) return ["Doppelganger", s.txt];
+      const m = tabOf(dopFx(T[0]).flags.doppel.as);
+      if (m && m !== st)
+        st.prompts.push({
+          id: uid(),
+          title: "Doppelganger",
+          text: s.txt + ". Instead take Action against " + tabName(m) + ", the Ally they mimic?",
+          btns: [
+            { label: "Act against " + tabName(m), fn: "dopTurn", arg: TAB_ID(m), cls: "primary" },
+            { label: "Don't Act", fn: "dopWait" }
+          ]
+        });
+      else if (auto("actAP") && st.cur.inBattle && st.cur.ap > 0) st.cur.ap--;
+      return ["Doppelganger", s.txt];
+    },
+    targets(st, L) {
+      const x = st.roll && st.roll._dopOut;
+      return x && x.length ? L.filter(t => !x.includes(TAB_ID(t))) : undefined;
+    },
+    rollAborted(st) {
+      delete st.roll._dopOut;
+    },
+    // "Attacked the Opponent": Certain from then on
+    send(st, P, t) {
+      const e = t && t !== st && !isAlly(t, st) && dopFx(st);
+      if (e) (e.flags.doppel.sure = e.flags.doppel.sure || {})[TAB_ID(t)] = 1;
+    },
+    afterRoll(st) {
+      delete st.roll._dopOut;
+      if (dopFx(st) && dopRollName(st)) dopTrait(st, dopRollName(st));
+    }
+  }
+});

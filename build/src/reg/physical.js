@@ -481,6 +481,8 @@ const carriedBy = t => {
 };
 const carryRiders = st => TABS.filter(t => t !== st && carriedBy(t) === st);
 const carryForced = t => !!(fxNamed(t, "Carried") || { flags: {} }).flags.forced;
+// riding a Mount by its Bridle (reg/item-pacification.js): the same effect, without Carry!'s own rules (its Evasion, reach and drops)
+const onBridle = t => !!(fxNamed(t, "Carried") || { flags: {} }).flags.bridle;
 // Dangerous Claws: Feet: "+1. Must be capable of becoming Airborne. Will Disable Battle Dancer"
 const carryClaws = st => clawedFeet(st) && !clawFeetIn(st) && (elevOf(st) === "Airborne" || !!elevWays(st).Airborne);
 // how many st can Carry (t: who is next); a Super Mini doesn't count unless the Carrier is one
@@ -550,7 +552,7 @@ REG("Carry!", {
         carryRiders(st).length > carryLimit(st, carryRiders(st)[0], true)
       )
         return "Battle Dancer is Disabled while their Clawed Feet Carry someone";
-      if (spell || ts || !fxNamed(st, "Carried") || !["ATT", "GRA", "LEW", "VIO"].includes(key)) return;
+      if (spell || ts || !fxNamed(st, "Carried") || onBridle(st) || !["ATT", "GRA", "LEW", "VIO"].includes(key)) return;
       if (CARRY_REACH.some(n => hasName(st, n))) return;
       if (key === "LEW" && hasName(st, "Trick Riding")) return; // Trick Riding: Lewd Rolls without the need for Additional Traits
       // an Opponent forced onto the same Carrier: "without the restrictions of 'Carry!'"
@@ -560,7 +562,7 @@ REG("Carry!", {
     },
     // "Characters Targeted by Offensive Rolls while Riding will use the Evasion Roll of the one being ridden upon"
     dice(st, D) {
-      const by = !carryForced(st) && carriedBy(st);
+      const by = !carryForced(st) && !onBridle(st) && carriedBy(st);
       if (!by || by === st || carriedBy(by) || hatOn(st, "Ranger")) return; // Ranger Hat: their own, then the Carrier's too
       const bD = computeFor(by).dice;
       D.EVA = bD.EVA;
@@ -569,7 +571,7 @@ REG("Carry!", {
       D.why.carry = "Evasion: " + tabName(by) + "'s (Riding)";
     },
     caps(st, C0) {
-      const by = !carryForced(st) && carriedBy(st);
+      const by = !carryForced(st) && !onBridle(st) && carriedBy(st);
       if (!by || by === st || carriedBy(by) || hatOn(st, "Ranger")) return;
       const r = computeFor(by).rolls.EVA;
       if (r) C0.rolls.EVA = Object.assign({}, r);
@@ -577,7 +579,7 @@ REG("Carry!", {
     // forced to drop their Allies if their Evasion is Disabled or they are Defeated; an Ally is forced off by Knock Down
     sync(st) {
       const c = fxNamed(st, "Carried");
-      if (!c) return;
+      if (!c || c.flags.bridle) return;
       const by = tabOf(c.flags.carriedBy);
       const why = !by
         ? "carrier gone"
@@ -597,7 +599,7 @@ REG("Carry!", {
   ability: {
     cost: () => ({ AP: hasName(ST, "Carry!") && regRule(ST, "dwUpgrades") ? 0 : 1 }), // Dedicated Warrior (~Movement~): 0 AP
     // "Getting off or on a Character with 'Carry!' will Cost 1 AP": for the Riders, with or without the Trait
-    open: () => !!fxNamed(ST, "Carried") || carryOn(ST).length > 0,
+    open: () => (!!fxNamed(ST, "Carried") && !onBridle(ST)) || carryOn(ST).length > 0,
     ok: () => (carryOpts().length ? "" : "nobody to Carry, set down or ride"),
     ui: () => sel("", carryOpts(), "", 'class="abil-in" data-in="k" style="width:auto"'),
     use: i => {
@@ -649,7 +651,8 @@ const carryOn = st =>
   fxNamed(st, "Carried") ? [] : nearOf(st).filter(t => isAlly(t, st) && hasName(t, "Carry!") && nearReach(st, t));
 function carryOpts() {
   const L = [];
-  if (fxNamed(ST, "Carried")) L.push(["off", "Get off " + (fxNamed(ST, "Carried").src || "the Carrier")]);
+  if (fxNamed(ST, "Carried") && !onBridle(ST))
+    L.push(["off", "Get off " + (fxNamed(ST, "Carried").src || "the Carrier")]);
   if (hasName(ST, "Carry!")) {
     nearOf(ST)
       .filter(t => isAlly(t, ST) && nearReach(ST, t) && !carriedBy(t))

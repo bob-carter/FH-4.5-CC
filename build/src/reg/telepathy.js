@@ -47,7 +47,9 @@ const wcReach = (st, n) => {
   const T = rollTargets().filter(t => t !== st);
   return T.length > 0 && T.every(t => tpShared(st, t));
 };
-const wcHears = (src, a, b, n) => src === "Earwear" && WC_ANY.includes(n) && tpShared(a, b);
+// … and so are Silence and Shan: No Evil (Hearing): the immunities those give are passed by the same way
+const WC_DEAF = ["Earwear", "Silence", "Shan: No Evil (Hearing)"];
+const wcHears = (src, a, b, n) => WC_DEAF.includes(src) && WC_ANY.includes(n) && tpShared(a, b);
 // while an action heard through the bond runs: the effects it adds pass Earplugs too (the addEffect wrapper, reg/core.js)
 let WC_PASS = 0;
 function wcRun(f) {

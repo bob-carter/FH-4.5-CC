@@ -2482,3 +2482,105 @@ REG("Special Ammo", {
     return " · Special Ammo used" + (vol > 1 ? " ×" + vol + " (volley)" : "") + x;
   }
 });
+// ---- Voodoo Onahole: linked to One Character's Pussy, Ass or Mouth (o.link: {t, z}) for 1 AP. Each Successful Use (a landed Violate
+// with it, or Masturbation with it held) makes them roll that Sensitivity at −10 per use so far (o.uses, kept for the battle), with
+// the Penetration Stage of the Cock or Tentacle inside it. An Ejaculation inside it reaches the Linked Character (cumHook)
+const VOO = "Voodoo Onahole";
+const VOO_HOLE = { P: "Pussy", A: "Ass", O: "Oral" };
+const vooZones = t => MIMIC_Z.filter(([z]) => z !== "P" || t.id.genitals !== "Cock");
+const vooLink = o => (o && o.link && tabOf(o.link.t) && VOO_HOLE[o.link.z] ? o.link : null);
+const vooTxt = o => {
+  const L = vooLink(o);
+  return L ? "Linked to " + tabName(tabOf(L.t)) + "'s " + MIMIC_Z.find(x => x[0] === L.z)[1] : "not linked";
+};
+function vooRoll(o, by, stage, total) {
+  const L = vooLink(o);
+  if (!L) return "";
+  const t = tabOf(L.t);
+  o.uses = (o.uses | 0) + 1;
+  sensQueue(t, {
+    type: "VIO",
+    zone: L.z,
+    label: VOO,
+    from: tabName(by),
+    fromId: TAB_ID(by),
+    total: total | 0,
+    sensBonus: -10 * o.uses,
+    penAt: Math.min(5, stage | 0),
+    done: []
+  });
+  return (
+    VOO +
+    ": " +
+    tabName(t) +
+    " rolls " +
+    ZONENAME[L.z] +
+    " Sensitivity at −" +
+    10 * o.uses +
+    " (Stage " +
+    Math.min(5, stage | 0) +
+    ")"
+  );
+}
+// the held one used to Masturbate a Cock or Tentacle: each time one Stage deeper, to Stage 5
+const vooHeld = st =>
+  (st.items || []).find(o => BYKEY[o.key] && BYKEY[o.key].n === VOO && itemActive(o) && heldReady(o) && vooLink(o));
+function vooMast(st, z, total) {
+  const o = (z === "CK" || z === "TENT") && !noEvil(st, "Understanding") && vooHeld(st);
+  if (!o) return "";
+  o.mStage = Math.min(5, (o.mStage | 0) + 1);
+  o.mTurn = st.cur.turn;
+  return vooRoll(o, st, o.mStage, total);
+}
+// where st's Ejaculation goes when their Cock is inside a linked one: [the Linked Character, the hole], or null
+function vooInside(st) {
+  const r = (st.peApplied || []).find(
+      q => !q.dis && BYKEY[q.key] && BYKEY[q.key].n === VOO && q.part === "Cock" && vooLink(q.src)
+    ),
+    h = vooHeld(st),
+    L = r ? vooLink(r.src) : h && h.mTurn === st.cur.turn ? vooLink(h) : null;
+  return L ? [tabOf(L.t), VOO_HOLE[L.z]] : null;
+}
+REG("Voodoo Onahole", {
+  order: 5,
+  itemUI(st, o, i) {
+    const to = tabOf(o.to) || TABS.find(t => t !== st) || st;
+    return `<label class="inline">Link to ${sel(
+      `items.${i}.to`,
+      TABS.map(t => [TAB_ID(t), tabName(t)]),
+      TAB_ID(to),
+      'style="width:auto"'
+    )}</label><label class="inline">'s ${sel(
+      `items.${i}.lz`,
+      vooZones(to),
+      vooZones(to).some(([z]) => z === o.lz) ? o.lz : vooZones(to)[0][0],
+      'style="width:auto"'
+    )}</label><span class="muted">${esc(vooTxt(o))}</span>`;
+  },
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      const t = tabOf(o.to) || TABS.find(x => x !== st) || st,
+        Z = vooZones(t),
+        z = Z.some(x => x[0] === o.lz) ? o.lz : Z[0][0];
+      o.link = { t: TAB_ID(t), z };
+      o.uses = 0;
+      delete o.mStage;
+      return vooTxt(o);
+    }
+  },
+  peUI: (st, r) => `<span class="muted">${esc(vooTxt(r.src))}</span>`,
+  battleEnd(st, o) {
+    o.uses = 0;
+    delete o.mStage;
+  },
+  applied: {
+    used(w, r, p) {
+      if (p.zone === "TENT") {
+        r.part = "Tentacle";
+        r.stage = Math.min(5, (r.stage | 0) + 1);
+      }
+      return vooRoll(r.src, tabOf(p.fromId) || w, r.stage || 1, p.total);
+    }
+  }
+});

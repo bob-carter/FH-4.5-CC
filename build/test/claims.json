@@ -10899,10 +10899,6 @@
    "s": "built",
    "where": "Belt: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Belt|Mostly used to keep pants secured. More adventurous individuals strap on multiple of them as a fashi": {
-   "s": "gap",
-   "why": "Belt: no behaviour (Not automated after Item plan phase 4: keeping a clothing piece from being Taken (its name only appears as a Chastity Device type).)"
-  },
   "Items|Enchanted Jewelry|Active & Passive | Outerwear (Unless Attached) | Weight: Feathery | OD: 100/100": {
    "s": "built",
    "where": "Enchanted Jewelry: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -12988,116 +12984,8 @@
    "why": "Seal Sabnock: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A long legged Stock-Dove.": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Authority: No Evil|The Summoner can steal away the Sight, Hearing, or Understanding of One Character for 1 AP. Only One": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Sight|Blind to their Surroundings, the Dice Size for Offensive and Evasion Rolls are Reduced to a mere 10.": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Sight|Characters with the following are Immune:": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Sight|- Blind Savant": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Sight|- Animal Ears": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Sight|- Nosey Snout": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|Mute to the World, Animal Ears are Disabled. Their lack of Hearing makes it both Impossible to Use o": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Sticks & Stones": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Come Get Some": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- High-Pitched Shriek": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Ventriloquist": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Attack Order": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Musical Instrument": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Draconic Spirit: Debilitating Roar": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Hypnotic Suggestion": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Honeyed Words": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Hypnagogic Tone": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Help Me": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Autosuggestion": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Command": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Task": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Triggered": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|There are a few abilities that do not prevent a Character from being Affected by them, but can be Di": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Incantation": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Purson: Enochian": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Hearing|- Ronove: Dictate": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
-  },
-  "Items|Understanding|Knowledge they once know lost, they are unable to use Items or Traits.": {
-   "s": "gap",
-   "why": "Seal Shan: no behaviour (none)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Most Common Appearance|A Mighty Lion riding a Black Horse.": {
    "s": "text",
@@ -13368,10 +13256,6 @@
    "why": "Seal Ose: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Authority: Master Illusionist|Unseen Danger | Spell Tier lowered to Moderate.": {
-   "s": "text",
-   "why": "Seal Ose: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Master Illusionist|Doppelganger | Opponents will never become Certain.": {
    "s": "text",
    "why": "Seal Ose: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -14295,90 +14179,6 @@
    "s": "built",
    "where": "Obedience Collar: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Obedience Collar|A metal collar with a derogatory word engraved on it. Allows Any Character without Hypnotic Suggesti": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Anything Non-Sexual | N/A | Opponent Roll - 34 => Character Roll": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Remove Clothing | Remove One Clothing Item. | Opponent Roll - 32 => Character Roll": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Present | -5 To All Future Struggle Rolls Against Character. Can Stack. | Opponent Roll - 30 => Char": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Masturbate | Make A Pussy or Cock Sensitivity Roll With -10 Modifier. | Opponent Roll - 28 => Charac": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Allow Touching | -5 To All Future Evasion Rolls Against Lewd Rolls. Can Stack. | Opponent Roll - 26 ": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Handjob | Allows Character To Make A Lewd Roll For Ejaculation & Lowers Threshold By 20%. | Opponent": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Boobjob | Allows One Extra Lewd Roll Against Breast. | Opponent Roll - 22 => Character Roll": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Blowjob | Allows One Extra Violate Roll Against Oral. | Opponent Roll - 20 => Character Roll": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Hotdogging | Allows One Extra Lewd Roll Against Ass. | Opponent Roll - 18 => Character Roll": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Cock Teasing | Allows One Extra Lewd Roll Against Pussy, Clit or Cock. | Opponent Roll - 16 => Chara": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Ass Pounding | Allows One Extra Violate Roll Against Ass. | Opponent Roll - 14 => Character Roll": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|No Barrier | Chastity Barrier Disabled. Restored After Battle. | Opponent Roll - 12 => Character Rol": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Raw Sex | Allows One Extra Violate Roll Against Pussy or Cock. | Opponent Roll - 10 => Character Rol": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Attack Ally | Forces Opponent to waste a Turn making Attack Rolls against their Allies. | Opponent R": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Restrain Ally | Forces Opponent to waste a Turn making Grapple Rolls against their Allies. | Opponen": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Pleasure Ally | Forces Opponent to waste a Turn making Lewd Rolls against their Allies. | Opponent R": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Fuck Ally | Forces Opponent to waste a Turn making Violate Rolls against their Allies. | Opponent Ro": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Damn Ally | Forces Opponent to waste a Turn making Curse Rolls against their Allies. | Opponent Roll": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
-  "Items|Obedience Collar|Only One Suggestion per Turn. Opponent must be Near.": {
-   "s": "gap",
-   "why": "Obedience Collar: one suggestion per turn is kept; the Opponent being Near isn't checked (voice system, v0.5.9.0)"
-  },
-  "Items|Obedience Collar|Cannot be used on if the Character's Mouth is being Penetrated. Can only be used Once per Turn.": {
-   "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
-  },
   "Items|Shock Collar|Passive | Initiated By Grapple | Weight: Medium | Wearable: Outerwear | Roll Strength: 70 | OD 40/40": {
    "s": "built",
    "where": "Shock Collar: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -14615,26 +14415,6 @@
    "s": "built",
    "where": "Bridle: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Bridle|Getty up! This gear, originally created to guide and control horses, has been redesigned for those w": {
-   "s": "gap",
-   "why": "Bridle: no behaviour (Not automated after Item plan phase 2: Riding the wearer as a Mount (2 AP), bucking off with Escape, the shared d10 Evasion and the −10 for the Mount's allies.)"
-  },
-  "Items|Bridle|Once a Character has been Equipped with a Bridle, the Character can be ridden like a horse, turning ": {
-   "s": "gap",
-   "why": "Bridle: no behaviour (Not automated after Item plan phase 2: Riding the wearer as a Mount (2 AP), bucking off with Escape, the shared d10 Evasion and the −10 for the Mount's allies.)"
-  },
-  "Items|Bridle|50 + (Grappling Character BPD - Bound Opponent BPD) = Bound Roll Strength": {
-   "s": "gap",
-   "why": "Bridle: no behaviour (Not automated after Item plan phase 2: Riding the wearer as a Mount (2 AP), bucking off with Escape, the shared d10 Evasion and the −10 for the Mount's allies.)"
-  },
-  "Items|Bridle|The Rider can force the Mount to transport them. Changing Position Physically will Increase their AP": {
-   "s": "gap",
-   "why": "Bridle: no behaviour (Not automated after Item plan phase 2: Riding the wearer as a Mount (2 AP), bucking off with Escape, the shared d10 Evasion and the −10 for the Mount's allies.)"
-  },
-  "Items|Bridle|A Super Giant Ridder can only be Carried by Another Super Giant. The same is true of Super Mini Moun": {
-   "s": "gap",
-   "why": "Bridle: no behaviour (Not automated after Item plan phase 2: Riding the wearer as a Mount (2 AP), bucking off with Escape, the shared d10 Evasion and the −10 for the Mount's allies.)"
-  },
   "Items|Tentacle Gag|Passive | Initiated By Grapple | Weight: Heavy | Wearable: Body Adornment | Roll Strength: 80 | HP 3": {
    "s": "built",
    "where": "Tentacle Gag: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -14830,18 +14610,6 @@
   "Items|Voodoo Onahole|Active | Initiated By Violate | Weight: Medium | Held | OD 10/10": {
    "s": "built",
    "where": "Voodoo Onahole: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
-  "Items|Voodoo Onahole|A strange Onahole capable of linking Any One Character to it for 1 AP. Once linked, Any Violate Roll": {
-   "s": "gap",
-   "why": "Voodoo Onahole: no behaviour (Not automated after Item plan phase 2: Linking a character (1 AP) and their Sensitivity Rolls, Semen transport.)"
-  },
-  "Items|Voodoo Onahole|Penetration Stage Multiplier will be applied depending on the Penetration Stage of the Cock or Tenta": {
-   "s": "gap",
-   "why": "Voodoo Onahole: no behaviour (Not automated after Item plan phase 2: Linking a character (1 AP) and their Sensitivity Rolls, Semen transport.)"
-  },
-  "Items|Voodoo Onahole|Ejaculating inside the Voodoo Onahole will transport it inside the Linked Character. If Linked to th": {
-   "s": "gap",
-   "why": "Voodoo Onahole: no behaviour (Not automated after Item plan phase 2: Linking a character (1 AP) and their Sensitivity Rolls, Semen transport.)"
   },
   "Items|Mimic Onahole|Active | Initiated By Violate | Weight: Light | Held | OD 5/5": {
    "s": "built",
@@ -32134,10 +31902,6 @@
    "s": "built",
    "where": "entry Wordless Connection (its data / registry record)"
   },
-  "Magic|Wordless Connection|- Shan: No Evil | Hearing": {
-   "s": "gap",
-   "why": "Wordless Connection ignoring Shan: No Evil (Hearing) (claim check v50)"
-  },
   "Magic|Wordless Connection|- Silence": {
    "s": "built",
    "where": "entry Wordless Connection (its data / registry record)"
@@ -34281,66 +34045,6 @@
   "Magic|Doppelganger|Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major": {
    "s": "built",
    "where": "Doppelganger: meta line (requirements and costs read from it)"
-  },
-  "Magic|Doppelganger|A Character can fabricate a magical disguise that can fool all five senses to make them resemble Any": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|- Activate Doppelganger before the battle.": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|- After the use of a Smoke Bomb within the Same Turn.": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|- Have Bael Active.": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|- Have Stealth Active.": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|- Have Invisibility Active.": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|- Be Far or Distant from the Opponent when Activating Doppelganger.": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|There are Three Levels of Awareness: Oblivious, Suspicious, & Certain.": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|Oblivious | Character has fulfilled any of the conditions and has the appearance of a stranger or an": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|Suspicious | Character has fulfilled any of the conditions, has the appearance of another Opponent w": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|Certain | Character has failed to fulfill any of the conditions, has taken the appearance of the Opp": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|An Oblivious Opponent cannot make any Actions against them.": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|A Suspicious Opponent can take Action against them, but they will need to Roll a 2 Sided Dice first.": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|A Certain Opponent can take Action as normal.": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Doppelganger|Can freely Change Position while Threatened or Surrounded against Oblivious Opponents.": {
-   "s": "gap",
-   "why": "Doppelganger: no behaviour: the disguise conditions and the Oblivious / Suspicious / Certain awareness rules aren't built (it only appears in immunity lists) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
   },
   "Magic|Corruption Stage: Perverse Or Higher|Active | Curse Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn": {
    "s": "built",
@@ -42041,10 +41745,6 @@
   "Curses|Passive|- Invisibility": {
    "s": "built",
    "where": "entry Curse Sight (its data / registry record)"
-  },
-  "Curses|Passive|- Doppelganger": {
-   "s": "gap",
-   "why": "Curse Sight: Doppelganger has no record, so there's nothing to see through (claim check v44)"
   },
   "Curses|Malicious Gift|Active | Cost: 1 AP": {
    "s": "built",

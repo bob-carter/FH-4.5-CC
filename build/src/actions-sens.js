@@ -111,7 +111,8 @@ function sensRollRaw(extra, label) {
   }
   const b = band(total);
   const hole = holeFor(zone),
-    stg = hole ? Math.max(ST.pen[hole] | 0, devourStage(ST, hole)) : 0, // Vore-ior / Unbirth: the Devour stage counts
+    penAt = R.penAt, // the Stage of the Cock inside a linked Voodoo Onahole counts in place of their own
+    stg = penAt != null ? penAt : hole ? Math.max(ST.pen[hole] | 0, devourStage(ST, hole)) : 0, // Vore-ior / Unbirth: the Devour stage counts
     pm = hole === "Nipples" ? NIP_PEN_MULT[stg] : PEN_MULT[stg];
   let ppF = C.pp[zone] ? C.pp[zone].f : 1;
   const ppNotes = [];

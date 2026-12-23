@@ -20,11 +20,6 @@
   "w": "",
   "m": "Combine the Spells by hand: the sheet has no Combo Spell builder."
  },
- "Doppelganger": {
-  "s": "open",
-  "w": "",
-  "m": "The disguise and the Oblivious / Suspicious / Certain awareness rules."
- },
  "Power Armor Upgrade": null,
  "Vore-ior": null,
  "Sanctified": {
@@ -72,11 +67,6 @@
  "Vibrancy": null,
  "Prehensile Tail": null,
  "Animalistic": null,
- "Voodoo Onahole": {
-  "s": "open",
-  "w": "",
-  "m": "all of it: Linking someone (1 AP), their Sensitivity Rolls, and Semen reaching them."
- },
  "Shan": null,
  "Cryptoid Symbiont": {
   "s": "open",
@@ -87,10 +77,5 @@
   "s": "narrative",
   "w": "",
   "m": "What the children inherit is up to the Player and GM."
- },
- "Belt": {
-  "s": "open",
-  "w": "",
-  "m": "It keeps a piece of Clothing from being Taken."
  }
 }

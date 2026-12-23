@@ -447,14 +447,17 @@ REG("Hat", {
     // characters' Evasion Rolls is chosen
     defendResult(st, win, p, k) {
       if (win || k !== "EVA" || !p || !OFFR.includes(p.type)) return;
-      const c = fxNamed(st, "Carried"),
+      const c = !onBridle(st) && fxNamed(st, "Carried"),
         by = c && tabOf(c.flags.carriedBy);
       const x =
         by && hatOn(st, "Ranger")
           ? by
           : TABS.find(
               r =>
-                r !== st && hatOn(r, "Ranger") && ((fxNamed(r, "Carried") || {}).flags || {}).carriedBy === TAB_ID(st)
+                r !== st &&
+                hatOn(r, "Ranger") &&
+                !onBridle(r) &&
+                ((fxNamed(r, "Carried") || {}).flags || {}).carriedBy === TAB_ID(st)
             );
       if (!x) return;
       const t = rollTotal(x, "EVA"),

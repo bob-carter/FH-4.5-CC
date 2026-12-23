@@ -287,6 +287,10 @@ function rollTargets() {
   return a.L;
 }
 function rollTargetsRaw() {
+  if (isSpellRoll()) {
+    const ts = curTraitSpell();
+    if (ts && (REGS[ts.name] || {}).selfOnly) return [ST]; // a Spell that only changes its caster
+  }
   const R = ST.roll,
     mode = rollMode();
   if (mode === "omni") {
@@ -1955,7 +1959,12 @@ function sensLand(p) {
   }
   ST.cur.sensFrom = p.fromId; // who forced it (Corruption tracking, Healslut, War Trophy)
   if (p.anima) ST.cur.sensAnima = 1;
-  doSensRoll(ex, "from " + p.from);
+  if (p.penAt != null) R.penAt = p.penAt;
+  try {
+    doSensRoll(ex, "from " + p.from);
+  } finally {
+    delete R.penAt;
+  }
   const s1 = R.lastS ? R.lastS.total : "";
   if ((p.zone === "B" || p.zone === "N") && ST.status.some(s => s.name === "Lactating")) {
     const A = tabOf(p.fromId),
@@ -1975,7 +1984,7 @@ function sensLand(p) {
     "Sensitivity Roll " +
     s1 +
     (p.doubleSens ? " and " + (R.lastS ? R.lastS.total : "") : "") +
-    (ex ? " (+" + ex + ")" : "");
+    (ex ? " (" + sgn(ex) + ")" : "");
   return msg;
 }
 // Sensitivity Rolls wait as reactions (automation sensAuto off): one React card per landed roll, rolled with sensReact
@@ -2708,7 +2717,7 @@ const ENC_ACT = {
       const r = (ST.peApplied || []).find(q => q.id === p.peIn),
         h = holeFor(p.zone);
       if (r && h && h in ST.pen) {
-        const mx = peMeta(BYKEY[r.key]).maxStage || 6;
+        const mx = peMeta(BYKEY[r.key]).maxStage || 5; // "Max Penetration: Stage 5" on every held piece
         r.stage = Math.min(mx, Math.max((r.stage | 0) + 1, ST.pen[h] | 0));
         ST.pen[h] = r.stage;
         msg +=
@@ -2718,6 +2727,10 @@ const ENC_ACT = {
           r.stage +
           (r.stage >= mx ? " (its Max Penetration Stage)" : "");
       }
+    }
+    if (p.type === "VIO" && (p.pe || p.peIn)) {
+      const t = peUsed(ST, p);
+      if (t) msg += " · " + t;
     }
     if (S && S.land) {
       const t = S.land(p);

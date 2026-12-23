@@ -1,7 +1,21 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.281.0",
+  "version": "0.7.282.0",
   "changelog": [
+    {
+      "v": "0.7.282.0",
+      "date": "2026-12-23",
+      "notes": [
+        "Doppelganger works. Casting it asks whom to resemble (a stranger, an Opponent who isn't present, or one who is) and checks the conditions: before the battle, a Smoke Bomb this Turn, Bael, Stealth, Invisibility, or being Far or Distant. Each Opponent is Oblivious, Suspicious or Certain: an Oblivious one can't act against the disguised Character, a Suspicious one rolls a d2 first (on a 2 they don't act, or act against the Ally being mimicked), a Certain one acts as normal. Attacking an Opponent makes them Certain; helping an Ally, or using a Trait the mimicked Opponent doesn't have, makes Oblivious ones Suspicious. The Trait's row shows each Opponent's level and can set it by hand.",
+        "Doppelganger: moving is free while Threatened or Surrounded by Oblivious Opponents only, and Oblivious ones can't Challenge a move. Curse Sight, Nosey Snout, Observant and Vassago see through it; with Ose nobody becomes Certain.",
+        "Voodoo Onahole works. Link it to one Character's Pussy, Ass or Mouth for 1 AP; each Successful Use (a landed Violate with it, or Masturbation while holding it) gives them a Sensitivity Roll at −10 per use so far, with the Penetration Stage of the Cock or Tentacle inside it. An Ejaculation inside it reaches the Linked Character, Impregnation included.",
+        "Bridle works. It counts as a Gag, and whoever is Near its wearer can ride them for 2 AP. Moving costs either of them 1 AP more and takes both along, both evade on a d10, and the Mount's Allies take −10 to Offensive and Resistance Rolls. The Mount can try to buck the Rider off once per Turn.",
+        "Seal: Shan works. No Evil (1 AP) steals one Character's Sight (Offensive and Evasion Rolls on a d10), Hearing (the listed abilities neither used nor heard, no Voice actions, Animal Ears Disabled) or Understanding (no Items or Traits) until Shan is gone.",
+        "Wordless Connection reaches Opponents under Silence or without Hearing, as it already did through Earplugs.",
+        "Held Pacification Equipment pushed deeper stops at Penetration Stage 5, not 6.",
+        "The page of unimplemented entries was corrected: Belt and Obedience Collar were listed as missing though they work, and S.P.E.L.L Creation and The Art of War weren't listed."
+      ]
+    },
     {
       "v": "0.7.281.0",
       "date": "2026-12-23",

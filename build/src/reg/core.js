@@ -417,6 +417,7 @@ const REG_SLOTS = new Set(
     "manualUI",
     "rowStatus",
     "entryUI",
+    "selfOnly", // a Spell that only changes its caster, whoever is picked as the target (effects.js fxTargetsRaw)
     "integrates",
     "partMods",
     "tipNote",
@@ -478,7 +479,7 @@ function REG(name, rec) {
           .filter(
             s =>
               !REG_HOOKS.includes(s) &&
-              !(g === "applied" && ["placed", "removed", "escapeFail", "escNeed", "escGone"].includes(s))
+              !(g === "applied" && ["placed", "removed", "escapeFail", "escNeed", "escGone", "used"].includes(s))
           )
           .map(s => g + "." + s)
       )
@@ -985,6 +986,14 @@ function peEvent(st, r, ev) {
   const f = R && R.applied && R.applied[ev];
   return typeof f === "function" ? regSafe(R, ev, () => f.call(R, st, r, (r.by && tabOf(r.by)) || null)) || "" : "";
 }
+// a Violate made with a piece (or pushing one deeper) landed on st: the record's applied.used(wearer, piece, payload)
+function peUsed(st, p) {
+  const L = st.peApplied || [],
+    r = p.peIn ? L.find(q => q.id === p.peIn) : L.filter(q => q.key === p.pe.key).pop(),
+    R = r && !r.manual && REGS[BYKEY[r.key].n],
+    f = R && R.applied && R.applied.used;
+  return typeof f === "function" ? regSafe(R, "used", () => f.call(R, st, r, p)) || "" : "";
+}
 // what a placed piece adds to Barrier Burst's Mana Cost: its Roll Strength, or its record's burstCost (Titanium Carbon Fiber Net: 200)
 function peBurstCost(r) {
   const e = BYKEY[r.key],
@@ -1333,7 +1342,7 @@ function evaHalfOf(p, k, t) {
     let src = IMMUNE_FX.includes(b) || (def && def.sus && def.sus.by !== TAB_ID(st)) ? immuneTo(st, b) : "";
     // an immunity the same Spell's own effect gave them doesn't stop its Sustained part (Magnificent Miniaturize: Super Mini)
     if (src && fxList(st).some(e => e.name === n && (e.grant || []).includes(src))) src = "";
-    if (src && WC_PASS && src === "Earwear") src = ""; // heard through Wordless Connection (reg/telepathy.js wcHears)
+    if (src && WC_PASS && WC_DEAF.includes(src)) src = ""; // heard through Wordless Connection (reg/telepathy.js wcHears)
     if (src) {
       (st.log = st.log || []).unshift({
         title: "Immune",

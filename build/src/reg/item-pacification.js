@@ -935,3 +935,151 @@ REG("Crystal Butt Plug", {
     }
   }
 });
+// ---- Bridle: whoever wears it can be ridden as a Mount: Near them, 2 AP (the ability below, open to anybody Near a Mount). The Rider
+// has the Carried effect (flags.bridle), so they go where the Mount goes; the Rider's own move takes the Mount along (companions).
+// Each move of either costs +1 AP, both evade on a d10, and the Mount's Allies take −10 to Offensive and Resistance Rolls. The Mount can
+// try to buck them off once per Turn (the row's button) against 50 + (Rider BPD − Mount BPD)
+const bridleOf = t =>
+  (t.peApplied || []).find(r => !r.dis && BYKEY[r.key] && BYKEY[r.key].n === "Bridle" && (!r.odMax || r.od > 0));
+const bridleRider = t => TABS.find(r => r !== t && onBridle(r) && carriedBy(r) === t);
+const bridlePair = (a, b) => bridleRider(a) === b || bridleRider(b) === a; // neither Challenges the other's move: they go together
+const bridleStr = (rider, mount) => 50 + ((computeFor(rider).stats.BPD | 0) - (computeFor(mount).stats.BPD | 0));
+// "A Super Giant Rider can only be Carried by Another Super Giant. The same is true of Super Mini Mounts."
+function bridleWhy(mount, rider) {
+  const sm = x => hasName(x, "Super Mini") || !!fxFlag(x, "miniMax"),
+    sg = x => hasName(x, "Super Giant") || !!fxFlag(x, "bigMax");
+  if (sg(rider) && !sg(mount)) return "Only another Super Giant can carry a Super Giant";
+  if (sm(mount) && !sm(rider)) return "A Super Mini Mount can only carry another Super Mini";
+  return "";
+}
+const bridleMounts = st =>
+  fxNamed(st, "Carried")
+    ? []
+    : nearOf(st).filter(t => bridleOf(t) && !bridleRider(t) && carriedBy(t) !== st && nearReach(st, t));
+// Trick Riding: "Characters riding on those who have 'Carry!' or a Bridle Equipped gain +10"
+const trickRide = (st, on) => {
+  const o = recOf(st, "Trick Riding");
+  if (o) setCond(o, "Riding a Carry!", on);
+};
+function bridleOff(st, why) {
+  const c = fxNamed(st, "Carried");
+  if (!c || !c.flags.bridle) return "";
+  const m = tabOf(c.flags.carriedBy);
+  removeEffect(st, c.id);
+  trickRide(st, false);
+  (st.log = st.log || []).unshift({
+    title: "Bridle",
+    body: "No longer riding" + (m ? " " + tabName(m) : "") + ": " + why,
+    turn: st.cur.turn,
+    t: Date.now()
+  });
+  return tabName(st) + " is off " + (m ? tabName(m) : "the Mount");
+}
+REG("Bridle", {
+  order: 5,
+  orders: { "always.dice": 92 },
+  worn: { gag: 1 },
+  ability: {
+    name: "Bridle (ride)",
+    cost: () => (onBridle(ST) ? {} : { AP: 2 }),
+    open: () => onBridle(ST) || bridleMounts(ST).length > 0,
+    shown: () => onBridle(ST) || bridleMounts(ST).length > 0,
+    ok: () => (onBridle(ST) || bridleMounts(ST).length ? "" : "nobody Near wears a Bridle to ride them by"),
+    ui: () =>
+      onBridle(ST)
+        ? "<span>Get off " + esc(tabName(carriedBy(ST) || { id: { name: "the Mount" } })) + "</span>"
+        : pickTab(bridleMounts(ST), "the Mount"),
+    use: i => {
+      if (onBridle(ST)) return bridleOff(ST, "got off");
+      const t = bridleMounts(ST).find(x => TAB_ID(x) === (i && i.t)) || bridleMounts(ST)[0];
+      if (!t) return false;
+      const why = bridleWhy(t, ST);
+      if (why) {
+        note(why + ".");
+        return false;
+      }
+      addEffect(ST, {
+        name: "Carried",
+        src: tabName(t),
+        flags: { carriedBy: TAB_ID(t), bridle: 1 },
+        note:
+          "Riding " + tabName(t) + " by the Bridle: Evasion on a d10 for both; moving costs +1 AP and takes both along"
+      });
+      if (elevOf(ST) !== elevOf(t)) elevSet(ST, elevOf(t), "Bridle");
+      trickRide(ST, true);
+      return "Riding " + tabName(t) + " (Bound Roll Strength " + bridleStr(ST, t) + ")";
+    }
+  },
+  peUI(st) {
+    const r = bridleRider(st);
+    return r ? `<span class="muted">Ridden by ${esc(tabName(r))} (Strength ${bridleStr(r, st)})</span>` : "";
+  },
+  peActions: {
+    "Buck the Rider off": (st, r) => {
+      const by = bridleRider(st);
+      if (!by) {
+        note("Nobody is riding them.");
+        return "";
+      }
+      if (st.cur.inBattle && r.buck === st.cur.turn) {
+        note("Once per Turn.");
+        return "";
+      }
+      const need = bridleStr(by, st);
+      st.roll._peEsc = 1;
+      let t;
+      try {
+        t = escapeRoll("");
+      } finally {
+        delete st.roll._peEsc;
+      }
+      if (t == null) return "";
+      r.buck = st.cur.turn;
+      return t >= need
+        ? "Escape " + t + " ≥ " + need + ": " + bridleOff(by, "bucked off")
+        : "Escape " + t + " < " + need + ": " + tabName(by) + " holds on";
+    }
+  },
+  always: {
+    dice(st, D) {
+      if (!(onBridle(st) || bridleRider(st)) || !(D.EVA > 10)) return;
+      D.EVA = 10;
+      D.why.bridle = "Bridle: Evasion of the Rider and the Mount on a d10";
+    },
+    mods(st) {
+      const m = TABS.find(t => t !== st && isAlly(t, st) && bridleRider(t) && bridleRider(t) !== st);
+      if (m)
+        return [
+          ["OFF", -10, "Bridle (" + tabName(m) + " is ridden)"],
+          ["RES", -10, "Bridle (" + tabName(m) + " is ridden)"]
+        ];
+    },
+    moveCost: (st, c) => (onBridle(st) || bridleRider(st) ? c + 1 : undefined),
+    // "The Rider can force the Mount to transport them"
+    companions(st) {
+      const m = onBridle(st) && carriedBy(st),
+        g = m && groupOf(st);
+      if (!g || groupOf(m) === g) return;
+      BC_VOLUNTARY++;
+      try {
+        placeInRaw(m, g.id);
+      } finally {
+        BC_VOLUNTARY--;
+      }
+      return tabName(m) + " is made to carry them there";
+    },
+    // the Bridle off or destroyed, the Mount Defeated or gone: no longer riding
+    sync(st) {
+      if (!onBridle(st)) return;
+      const m = carriedBy(st),
+        why = !m
+          ? "the Mount is gone"
+          : !bridleOf(m)
+            ? "the Bridle came off"
+            : defeatedNow(m)
+              ? "the Mount is Defeated"
+              : "";
+      if (why) bridleOff(st, why);
+    }
+  }
+});

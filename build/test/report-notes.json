@@ -93,32 +93,26 @@
   },
   "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation": {
    "x": "Through experimentation and gathering esoteric knowledge, they can craft their very own unique Custom Spells. These can be Original Spells or Modified Existing Spells from Traits. Creation is divided into Four Parts; Identity, Spell Tier, Roll Type, and Effect. Each Custom Spell will be considered a Magic Trait and thus will be treated as such. Crafting a Custom Spell is the same as selecting a Trait. Identity Give t",
-   "blk": "GM",
+   "blk": "EDIT",
    "p": "Custom Spell creation: add a \"Custom Spell\" Magic Trait editor (name, tier, roll type, effect text) that appears in the roll list like other Spells.",
    "kind": "none"
   },
   "The Art of War": {
    "x": "Becoming a master at combat takes more than learning techniques and skills from those before you. Innovating is key to staying ahead of your Opponents. Using their knowledge of fighting techniques and creativity, they can craft their own Custom Physical. Creation is divided into Four Parts; Identity, Action Cost, Roll Type, and Effect. Each Custom Physical will be considered a Physical Trait and thus will be treated ",
-   "blk": "GM",
+   "blk": "EDIT",
    "p": "Custom Physical creation: \"Custom Physical\" Trait editor (name, AP cost, roll type, effect text) that appears as a roll option.",
    "kind": "none"
   },
   "Dramatic Call": {
    "x": "Add more oomph to spice up Actions or Traits you perform with a powerful Shout! Increase their potential by Energizing them with your fiery spirit! Energizing is divided into Three Parts; Chosen Action, Extra Effect, and Technique Name! Chosen Action! Pick what Action or Trait you wish to Energize! Your choices are the following! Multiple can be chosen! Offensive Roll! Attack Lewd Curse Grapple Violate Reactionary Ro",
-   "blk": "GM",
+   "blk": "EDIT",
    "p": "An Energized-Action editor (Call List, points, technique names): larger than a quick win; keep as rule text or build as its own editor later. Ability with the Energizing tiers from the rule text; adds the chosen bonus to the next roll (like Focused Release).",
    "kind": "none"
   },
   "Combo Spell": {
    "x": "With some magical knowhow, a Character can take Two Spells and combine them together either during a Successful Short Rest or Long Rest to create an Unique Combo Spell that has the properties of both. Combing will prevent them from using the Spells used separately until they are split back up. Every Spell Tier Combat Spell a Character has from Polemokinesis is considered its Own Individual Spell which can be used to ",
-   "blk": "GM",
+   "blk": "EDIT",
    "p": "Combine two Spells during a rest into a Combo Spell; needs a custom-spell editor (same as S.P.E.L.L Creation).",
-   "kind": "none"
-  },
-  "Doppelganger": {
-   "x": "A Character can fabricate a magical disguise that can fool all five senses to make them resemble Anyone they desire. In order for the disguise to fool Opponents, the Character must fulfill one of the following conditions: - Activate Doppelganger before the battle. - After the use of a Smoke Bomb within the Same Turn. - Have Bael Active. - Have Stealth Active. - Have Invisibility Active. - Be Far or Distant from the O",
-   "blk": "GM",
-   "p": "Disguise as anyone (fool opponents if conditions hold); narrative. Add a \"Disguised as…\" label on the tab.",
    "kind": "none"
   },
   "Forbearance": {
@@ -218,12 +212,6 @@
    "blk": "IAPP",
    "p": "Plan phase 4: its passive effect while worn.",
    "kind": "none"
-  },
-  "Belt": {
-   "x": "Mostly used to keep pants secured. Equip it to Clothing to prevent it from being Taken.",
-   "blk": "IAPP",
-   "p": "Not automated after Item plan phase 4: keeping a clothing piece from being Taken (its name only appears as a Chastity Device type).",
-   "kind": "main effect missing"
   },
   "Clasp": {
    "x": "A good way to deal with unruly Hair. Disables use of One Tail or Tendril from Ponytail,\nTwintail, and Tangled.",
@@ -561,12 +549,6 @@
    "p": "Plan phase 2: its effects while placed (placement, Roll Strength and OD already work).",
    "kind": "none"
   },
-  "Obedience Collar": {
-   "x": "Allows Any Character without Hypnotic Suggestion to make commands to Any Opponent wearing the Collar…",
-   "blk": "IPE",
-   "p": "Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).",
-   "kind": "main effect missing"
-  },
   "Shock Collar": {
    "x": "40/40\n\nA spiked black collar with metal prongs on the inside. Each one is paired with a single remote.\n\nThe owner of the remote can simulate the Collared Character with shocks, forcing them to\nmake Sensitivity Rolls. All Sensitivity Rolls will be done with a -10 Modifier. The Targeted\nBody Part is D",
    "blk": "IPE",
@@ -619,12 +601,6 @@
    "x": "Gulp it down. This interesting Gag has a Funnel attached to the mouthpiece to make the Wearer\nswallow whatever liquid is poured down their throat. Oral Struggle Rolls are Disabled against\nbeing force fed Liquid Consumables and Concoctions.They can also intake Semen, Milk,\nand Aphrodisiac Fluid orall",
    "blk": "IPE",
    "p": "Plan phase 2: its effects while placed (placement, Roll Strength and OD already work).",
-   "kind": "none"
-  },
-  "Bridle": {
-   "x": "30/30\n\nGetty up! This gear, originally created to guide and control horses, has been redesigned for\nthose who are a bit more humanoid. It consists of a leather headstall with a Bit that goes into\nthe Mouth and a handy set of Reins.\n\nOnce a Character has been Equipped with a Bridle, the Character can",
-   "blk": "IPE",
-   "p": "Not automated after Item plan phase 2: Riding the wearer as a Mount (2 AP), bucking off with Escape, the shared d10 Evasion and the −10 for the Mount's allies.",
    "kind": "none"
   },
   "Tentacle Gag": {
@@ -727,12 +703,6 @@
    "x": "An Artificial Ass designed to pleasure Cocks and Tentacles made with squishy cheeks to\ngrab. Comes in a variety of Different Ass Models.\n\nChoose Only One Option Per Onahole\n\nExtra Thick | Effect\nFuckable Cheeks\nItem HP Increased to 30.\nGripping | Can be Initiated by Lewd.\nIrresistibly Tight\nPP gaine",
    "blk": "IPE",
    "p": "Not automated after Item plan phase 2: The model options (HP 30, Lewd initiation, PP, no delaying).",
-   "kind": "none"
-  },
-  "Voodoo Onahole": {
-   "x": "A strange Onahole capable of linking Any One Character to it for 1 AP. Once linked, Any\nViolate Roll or Masturbation made with the Voodoo Onahole will force the Linked Character\nto make a Sensitivity Roll with a -10 Modifier for each Successful Use. Which Sensitivity Roll\nis used depends on if the L",
-   "blk": "IPE",
-   "p": "Not automated after Item plan phase 2: Linking a character (1 AP) and their Sensitivity Rolls, Semen transport.",
    "kind": "none"
   },
   "Mimic Onahole": {
@@ -1414,6 +1384,12 @@
    "name": "No effect",
    "d": "\"No bonuses or penalties\" by design.",
    "eff": "—"
+  },
+  {
+   "k": "EDIT",
+   "name": "Their own editor (to build)",
+   "d": "A Spell or Trait the player puts together from parts: S.P.E.L.L Creation, The Art of War, Combo Spell and Dramatic Call.",
+   "eff": "L"
   }
  ],
  "partial": [
@@ -1467,13 +1443,6 @@
    "Custom Spells"
   ],
   [
-   "Curse Sight",
-   "Seeing through Stealth, Invisibility, Smoke Bomb, Bael and False Doll on a Cursed opponent.",
-   "Doppelganger (it has no record).",
-   "S",
-   "Doppelganger"
-  ],
-  [
    "Lactation and Milk",
    "Impregnation, the Lactation Curse, White Fountain, Dribble and D.R.A.I.N cause it; Milk Jugs and Mana lost; Dribble and S.P.L.U.R.T gather Milk; Lactokinesis Spells and the Milk Rifle spend it.",
    "The Thermos (no record).",
@@ -1482,17 +1451,10 @@
   ],
   [
    "Gags (Items)",
-   "Blocking Oral Penetration and Consumables; the Voice actions, Bite Down, Autosuggestion, Command, Task and the listed Specials while gagged, by every Gag but the Bridle.",
-   "Custom Acoustikinesis Spells while gagged (Custom Spells are by hand); the Bridle (not built) as a Gag.",
+   "Blocking Oral Penetration and Consumables; the Voice actions, Bite Down, Autosuggestion, Command, Task and the listed Specials while gagged, by every Gag.",
+   "Custom Acoustikinesis Spells while gagged (Custom Spells are by hand).",
    "S",
-   "Custom Spells and the Bridle"
-  ],
-  [
-   "Wordless Connection",
-   "Voice actions through the bond while Silenced or with the Mouth Penetrated; the listed voice actions at Any Distance toward those in the bond; ignoring the targets' Earplugs.",
-   "Ignoring Shan: No Evil (Hearing), which isn't built (Seal: Shan's Authority).",
-   "S",
-   "Seal Shan"
+   "Custom Spells"
   ],
   [
    "Disenchant",
@@ -1561,7 +1523,9 @@
  ],
  "listedOnly": {
   "Heal": "Undead's record lists it among the healing Spells Holy makes them immune to; the Spell itself has no behaviour.",
-  "Lovely Teat": "Multi-Breasted's record lists it in its MR table (+8); the Main Nipple itself has no bonuses."
+  "Lovely Teat": "Multi-Breasted's record lists it in its MR table (+8); the Main Nipple itself has no bonuses.",
+  "The Art of War": "Soul Rend lists what losing it stops; there is no Custom Physical editor.",
+  "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation": "Other records only name it (Soul Rend among them); there is no Custom Spell editor."
  },
  "labelOnly": {
   "Passed": "advanced2.js uses \"Passed\" as a button label (Gemstone lust check), not this entry.",

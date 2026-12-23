@@ -204,35 +204,43 @@ function cumHook(st, willing, cause) {
   OVF = ov;
   if (ov > 1) out.push("Overflow: Semen Mana Loss and Cum effects doubled");
   if (gx && gx.refr) st.ejac.refrMin = gx.refr; // the refractory set after this Ejaculation is at least this long
+  // voo: through a linked Voodoo Onahole (inside them whatever their own Penetration Stage)
+  const into = (t, hole, voo) => {
+    const gxx = gx && gx.t === TAB_ID(t) ? gx.x : 1,
+      deep = voo || (t.pen[hole] | 0) > 0;
+    CUM_X = gxx * ov;
+    try {
+      if (stillOn(t)) out.push(tabName(t) + ": Stillness (no Effects From Semen)");
+      else out.push(...regFire("cumInto", st, t, hole).filter(x => typeof x === "string"));
+    } finally {
+      if (gxx !== 1) out.push("Glutton: Cum penalties ×" + gxx);
+    }
+    if (voo) out.push("transported inside " + tabName(t) + " (" + hole + ")");
+    if ((willing || voo) && hole in CUM_AT && deep) {
+      inside = 1;
+      if (!regFirst("semenGuard", t, hole, st) && auto("sensMana")) {
+        const m = Math.min(t.cur.mm | 0, cumX(CUM_MANA[CUM_AT[hole]]));
+        t.cur.mm = (t.cur.mm | 0) - m;
+        out.push(tabName(t) + " Mana −" + m + " (" + hole + ")");
+      }
+    }
+    {
+      const b = bcSemen(t, hole, st);
+      if (b) out.push(tabName(t) + ": " + b);
+    }
+    if (hole === "Pussy" && deep && !stillOn(t) && !regFirst("semenGuard", t, hole, st)) out.push(impregCheck(t, st)); // Impregnation (actions-sens.js)
+    CUM_X = 1;
+  };
   TABS.forEach(t => {
     if (t === st) return;
     Object.entries(t.penBy || {}).forEach(([hole, b]) => {
-      if (!b || b.by !== TAB_ID(st)) return;
-      const gxx = gx && gx.t === TAB_ID(t) ? gx.x : 1;
-      CUM_X = gxx * ov;
-      try {
-        if (stillOn(t)) out.push(tabName(t) + ": Stillness (no Effects From Semen)");
-        else out.push(...regFire("cumInto", st, t, hole).filter(x => typeof x === "string"));
-      } finally {
-        if (gxx !== 1) out.push("Glutton: Cum penalties ×" + gxx);
-      }
-      if (willing && hole in CUM_AT && (t.pen[hole] | 0) > 0) {
-        inside = 1;
-        if (!regFirst("semenGuard", t, hole, st) && auto("sensMana")) {
-          const m = Math.min(t.cur.mm | 0, cumX(CUM_MANA[CUM_AT[hole]]));
-          t.cur.mm = (t.cur.mm | 0) - m;
-          out.push(tabName(t) + " Mana −" + m + " (" + hole + ")");
-        }
-      }
-      {
-        const b = bcSemen(t, hole, st);
-        if (b) out.push(tabName(t) + ": " + b);
-      }
-      if (hole === "Pussy" && (t.pen.Pussy | 0) > 0 && !stillOn(t) && !regFirst("semenGuard", t, hole, st))
-        out.push(impregCheck(t, st)); // Impregnation (actions-sens.js)
-      CUM_X = 1;
+      if (b && b.by === TAB_ID(st)) into(t, hole);
     });
   });
+  {
+    const v = vooInside(st);
+    if (v) into(v[0], v[1], 1);
+  }
   if (willing && !inside) {
     // Outside (ruling 2026-11-27): it lands on one Near Character of the ejaculator's choice, who loses 25 Mana unless their
     // Evasion Roll beats the roll that caused the Ejaculation (cause, carried by the Willing prompt's button)

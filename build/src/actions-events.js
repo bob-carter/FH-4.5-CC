@@ -1142,6 +1142,10 @@ const ACT = {
         );
       t += hit ? " · Willing Ejaculation chance" : "";
     }
+    {
+      const v = vooMast(ST, z, raw);
+      if (v) t += " · " + v;
+    }
     log("Masturbation", t + (inBattle() ? " (1 AP)" : ""));
     lewdSelfOffer(ST, z);
     commit();

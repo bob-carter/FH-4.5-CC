@@ -164,7 +164,8 @@ REG("Shield Bearer", {
   // against any Offensive Roll (not Rune Trap / Devious Trap): a Shield Roll (d100). Won, the Shield takes the hit (shieldTake)
   // once per attack (p.tried)
   reaction: {
-    has: () => ST.items.some(o => o.eq && !o.dropped && itemIs(o, "shield") && heldReady(o)),
+    has: () =>
+      !noEvil(ST, "Understanding") && ST.items.some(o => o.eq && !o.dropped && itemIs(o, "shield") && heldReady(o)),
     when: p =>
       (OFFR.includes(p.type) || p.type === "SPELL") &&
       p.type !== "CUR" && // Roll Order: Curse | Resistance (Doc of 2026-11-21)

@@ -47574,5 +47574,297 @@
    "b": "Magic",
    "q": "If Soul Rend is Successful, the Caster will gain a Soul Fragment. Soul Fragments can be created from Characters without needing to Remove a Soul Characteristic. Those formed from a Stolen Soul Characteristic can be Absorbed for 1 AP, granting the Character the Soul Characteristic."
   }
+ ],
+ "v282.dopWhen": [
+  {
+   "b": "Magic",
+   "q": "A Character can fabricate a magical disguise that can fool all five senses to make them resemble Anyone they desire. In order for the disguise to fool Opponents, the Character must fulfill one of the following conditions:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Activate Doppelganger before the battle."
+  },
+  {
+   "b": "Magic",
+   "q": "- After the use of a Smoke Bomb within the Same Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "- Have Stealth Active."
+  },
+  {
+   "b": "Magic",
+   "q": "- Have Invisibility Active."
+  },
+  {
+   "b": "Magic",
+   "q": "- Be Far or Distant from the Opponent when Activating Doppelganger."
+  }
+ ],
+ "v282.dopBael": [
+  {
+   "b": "Magic",
+   "q": "- Have Bael Active."
+  },
+  {
+   "b": "Items",
+   "q": "Doppelganger | Opponents will never become Certain."
+  }
+ ],
+ "v282.dopLevels": [
+  {
+   "b": "Magic",
+   "q": "There are Three Levels of Awareness: Oblivious, Suspicious, & Certain."
+  },
+  {
+   "b": "Magic",
+   "q": "Oblivious | Character has fulfilled any of the conditions and has the appearance of a stranger or an Opponent who is not currently present."
+  },
+  {
+   "b": "Magic",
+   "q": "Suspicious | Character has fulfilled any of the conditions, has the appearance of another Opponent who is currently present, uses a Trait that the Opponent they are mimicking does not possess, or has helped one of their own Allies."
+  },
+  {
+   "b": "Magic",
+   "q": "Certain | Character has failed to fulfill any of the conditions, has taken the appearance of the Opponent, or Attacked the Opponent."
+  }
+ ],
+ "v282.dopSus": [
+  {
+   "b": "Magic",
+   "q": "Suspicious | Character has fulfilled any of the conditions, has the appearance of another Opponent who is currently present, uses a Trait that the Opponent they are mimicking does not possess, or has helped one of their own Allies."
+  }
+ ],
+ "v282.dopAct": [
+  {
+   "b": "Magic",
+   "q": "An Oblivious Opponent cannot make any Actions against them."
+  },
+  {
+   "b": "Magic",
+   "q": "A Suspicious Opponent can take Action against them, but they will need to Roll a 2 Sided Dice first. The Opponent must Roll a 1 to Succeed. If a 2 is Rolled, they will either not Act or instead take Action against the Ally the Character is mimicking."
+  },
+  {
+   "b": "Magic",
+   "q": "A Certain Opponent can take Action as normal."
+  }
+ ],
+ "v282.dopAlly": [
+  {
+   "b": "Magic",
+   "q": "A Suspicious Opponent can take Action against them, but they will need to Roll a 2 Sided Dice first. The Opponent must Roll a 1 to Succeed. If a 2 is Rolled, they will either not Act or instead take Action against the Ally the Character is mimicking."
+  }
+ ],
+ "v282.dopMany": [
+  {
+   "b": "Magic",
+   "q": "An Oblivious Opponent cannot make any Actions against them."
+  }
+ ],
+ "v282.dopMove": [
+  {
+   "b": "Magic",
+   "q": "Can freely Change Position while Threatened or Surrounded against Oblivious Opponents."
+  }
+ ],
+ "v282.dopSight": [
+  {
+   "b": "Curses",
+   "q": "- Doppelganger"
+  }
+ ],
+ "v282.vooLink": [
+  {
+   "b": "Items",
+   "q": "A strange Onahole capable of linking Any One Character to it for 1 AP. Once linked, Any Violate Roll or Masturbation made with the Voodoo Onahole will force the Linked Character to make a Sensitivity Roll with a -10 Modifier for each Successful Use. Which Sensitivity Roll is used depends on if the Link is to their Pussy, Ass, or Mouth."
+  }
+ ],
+ "v282.vooUse": [
+  {
+   "b": "Items",
+   "q": "A strange Onahole capable of linking Any One Character to it for 1 AP. Once linked, Any Violate Roll or Masturbation made with the Voodoo Onahole will force the Linked Character to make a Sensitivity Roll with a -10 Modifier for each Successful Use. Which Sensitivity Roll is used depends on if the Link is to their Pussy, Ass, or Mouth."
+  },
+  {
+   "b": "Items",
+   "q": "Voodoo Onahole  Active | Initiated By Violate | Weight: Medium | Held | OD 10/10  A strange Onahole capable of linking Any One Character to it for 1 AP. Once linked, Any Violate Roll or Masturbation made with the Voodoo Onahole will force the Linked Character to make a Sensitivity Roll with a -10 Modifier for each Successful Use. Which Sensitivity Roll is used depends on if the Link is to their Pussy, Ass, or Mouth.  Penetration Stage Multiplier will be applied depending on the Penetration Stage of the Cock or Tentacle the Voodoo Onahole is being used on.  Ejaculating inside the Voodoo Onahole will transport it inside the Linked Character. If Linked to their Pussy, it can Impregnate them.  Max Penetration: Stage 5"
+  }
+ ],
+ "v282.vooStage": [
+  {
+   "b": "Items",
+   "q": "Penetration Stage Multiplier will be applied depending on the Penetration Stage of the Cock or Tentacle the Voodoo Onahole is being used on."
+  }
+ ],
+ "v282.vooCum": [
+  {
+   "b": "Items",
+   "q": "Ejaculating inside the Voodoo Onahole will transport it inside the Linked Character. If Linked to their Pussy, it can Impregnate them."
+  }
+ ],
+ "v282.bridleRide": [
+  {
+   "b": "Items",
+   "q": "Getty up! This gear, originally created to guide and control horses, has been redesigned for those who are a bit more humanoid. It consists of a leather headstall with a Bit that goes into the Mouth and a handy set of Reins."
+  },
+  {
+   "b": "Items",
+   "q": "Once a Character has been Equipped with a Bridle, the Character can be ridden like a horse, turning them into a Mount. It’s as easy as getting a firm grip on their Reins and jumping right on for 2 AP. The Mount, like any untamed horse, can try to buck them off with an Escape Roll against the Bound Roll Strength of the Rider Once per Turn. The Formula used is the same as the one used for Bound Limbs."
+  }
+ ],
+ "v282.bridleNums": [
+  {
+   "b": "Items",
+   "q": "The Rider can force the Mount to transport them. Changing Position Physically will Increase their AP Cost by +1. Evasion for both the Rider and Mount will be reduced to a 10 Sided Dice, but the demotivating display can make it easier to Battle the Mount’s Allies. -10 to All Offensive and Resistance Rolls of Any Ally of their Mount."
+  }
+ ],
+ "v282.bridleBuck": [
+  {
+   "b": "Items",
+   "q": "Once a Character has been Equipped with a Bridle, the Character can be ridden like a horse, turning them into a Mount. It’s as easy as getting a firm grip on their Reins and jumping right on for 2 AP. The Mount, like any untamed horse, can try to buck them off with an Escape Roll against the Bound Roll Strength of the Rider Once per Turn. The Formula used is the same as the one used for Bound Limbs."
+  },
+  {
+   "b": "Items",
+   "q": "50 + (Grappling Character BPD - Bound Opponent BPD) = Bound Roll Strength"
+  }
+ ],
+ "v282.bridleMove": [
+  {
+   "b": "Items",
+   "q": "The Rider can force the Mount to transport them. Changing Position Physically will Increase their AP Cost by +1. Evasion for both the Rider and Mount will be reduced to a 10 Sided Dice, but the demotivating display can make it easier to Battle the Mount’s Allies. -10 to All Offensive and Resistance Rolls of Any Ally of their Mount."
+  }
+ ],
+ "v282.bridleSize": [
+  {
+   "b": "Items",
+   "q": "A Super Giant Ridder can only be Carried by Another Super Giant. The same is true of Super Mini Mounts."
+  }
+ ],
+ "v282.shanSight": [
+  {
+   "b": "Items",
+   "q": "The Summoner can steal away the Sight, Hearing, or Understanding of One Character for 1 AP. Only One be chosen per 1 AP, but it is possible for Multiple to be inflicted on a Single Character. Lasts until Shan is no longer present."
+  },
+  {
+   "b": "Items",
+   "q": "Blind to their Surroundings, the Dice Size for Offensive and Evasion Rolls are Reduced to a mere 10."
+  },
+  {
+   "b": "Items",
+   "q": "Blind to their Surroundings, the Dice Size for Offensive and Evasion Rolls are Reduced to a mere 10.  Characters with the following are Immune:  - Blind Savant - Animal Ears - Nosey Snout"
+  }
+ ],
+ "v282.shanHear": [
+  {
+   "b": "Items",
+   "q": "Mute to the World, Animal Ears are Disabled. Their lack of Hearing makes it both Impossible to Use or be Affected by the following:"
+  },
+  {
+   "b": "Items",
+   "q": "Mute to the World, Animal Ears are Disabled. Their lack of Hearing makes it both Impossible to Use or be Affected by the following:  - Sticks & Stones - Come Get Some - High-Pitched Shriek - Ventriloquist - Attack Order - Musical Instrument - Draconic Spirit: Debilitating Roar - Hypnotic Suggestion - Honeyed Words - Hypnagogic Tone - Help Me - Autosuggestion - Command - Task - Triggered"
+  },
+  {
+   "b": "Items",
+   "q": "There are a few abilities that do not prevent a Character from being Affected by them, but can be Disabled:  - Incantation - Purson: Enochian - Ronove: Dictate"
+  },
+  {
+   "b": "Base",
+   "q": "Voice Description Bridge connections. Unique Limitation Must be heard. Disabled during Oral Penetration or with the following: Shan: No Evil Gags Silence Multiple Voice Actions cannot be used within the Same Turn."
+  }
+ ],
+ "v282.shanKnow": [
+  {
+   "b": "Items",
+   "q": "Knowledge they once know lost, they are unable to use Items or Traits."
+  }
+ ],
+ "v282.shanEnd": [
+  {
+   "b": "Items",
+   "q": "The Summoner can steal away the Sight, Hearing, or Understanding of One Character for 1 AP. Only One be chosen per 1 AP, but it is possible for Multiple to be inflicted on a Single Character. Lasts until Shan is no longer present."
+  }
+ ],
+ "v282.wcHears": [
+  {
+   "b": "Magic",
+   "q": "Because the words are transmitted directly into the minds of others, this makes them useable while their Mouth is being Penetrated and allows them to ignore the following:  - Earplugs - Shan: No Evil | Hearing - Silence"
+  }
+ ],
+ "v282.collarTable": [
+  {
+   "b": "Items",
+   "q": "A metal collar with a derogatory word engraved on it. Allows Any Character without Hypnotic Suggestion to make commands to Any Opponent wearing the Collar. Any command given to a Collared Opponent will always be Rolled with a 100 Sided Dice regardless of their Dice Size. For Characters who do possess Hypnotic Suggestion, the Collar strengthens its power. Below is the strengthened version for Characters who possess Hypnotic Suggestion."
+  },
+  {
+   "b": "Items",
+   "q": "Anything Non-Sexual | N/A | Opponent Roll - 34 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Remove Clothing | Remove One Clothing Item. | Opponent Roll - 32 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Present | -5 To All Future Struggle Rolls Against Character. Can Stack. | Opponent Roll - 30 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Masturbate | Make A Pussy or Cock Sensitivity Roll With -10 Modifier. | Opponent Roll - 28 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Allow Touching | -5 To All Future Evasion Rolls Against Lewd Rolls. Can Stack. | Opponent Roll - 26 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Handjob | Allows Character To Make A Lewd Roll For Ejaculation & Lowers Threshold By 20%. | Opponent Roll - 24 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Boobjob | Allows One Extra Lewd Roll Against Breast. | Opponent Roll - 22 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Blowjob | Allows One Extra Violate Roll Against Oral. | Opponent Roll - 20 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Hotdogging | Allows One Extra Lewd Roll Against Ass. | Opponent Roll - 18 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Cock Teasing | Allows One Extra Lewd Roll Against Pussy, Clit or Cock. | Opponent Roll - 16 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Ass Pounding | Allows One Extra Violate Roll Against Ass. | Opponent Roll - 14 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "No Barrier | Chastity Barrier Disabled. Restored After Battle. | Opponent Roll - 12 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Raw Sex | Allows One Extra Violate Roll Against Pussy or Cock. | Opponent Roll - 10 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Attack Ally | Forces Opponent to waste a Turn making Attack Rolls against their Allies. | Opponent Roll - 8 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Restrain Ally | Forces Opponent to waste a Turn making Grapple Rolls against their Allies. | Opponent Roll - 6 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Pleasure Ally | Forces Opponent to waste a Turn making Lewd Rolls against their Allies. | Opponent Roll - 4 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Fuck Ally | Forces Opponent to waste a Turn making Violate Rolls against their Allies. | Opponent Roll - 2 => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "Damn Ally | Forces Opponent to waste a Turn making Curse Rolls against their Allies. | Opponent Roll => Character Roll"
+  }
  ]
 }
