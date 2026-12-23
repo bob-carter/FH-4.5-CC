@@ -322,6 +322,7 @@ console.log("override guard: "+(OVR.skipped?"skipped (npm i -D acorn acorn-walk)
 console.log("claims ledger: "+CLM.all.length+" claims ("+CLM.books.join(", ")+"): "+Object.entries(CLM.count).map(([k,v])=>v+" "+require("./test/claims.js").LABEL(k)).join(", ")+(CLM.open.length?", "+CLM.open.length+" with no status":"")+"; "+CLM.entryReviewed+" reviewed by entry, not one by one (node build/test/claims.js)");
 // the unimplemented-entries report, from the registry and the data just built
 { const r=require("./test/report.js").write(); console.log("report: "+r.D.built+" / "+r.D.total+" entries have behaviour, "+r.D.rows.length+" left");
+  { const g=require("./test/gap-docs.js").write(CLM,r.D); console.log("gap documents: "+g.files.join(", ")+" ("+g.gaps+" gaps)"); }
   // the sheet's advisories for entries that aren't fully implemented: open entries (not the "no effect" ones), narrative ones, and
   // partly automated ones from the ruleset check (check-log.json: gap verdicts and the "Left:" part of a note, as in REMAINING-GAPS.md).
   // The hand-written partial table (report-notes.json) only covers entries the check log doesn't have

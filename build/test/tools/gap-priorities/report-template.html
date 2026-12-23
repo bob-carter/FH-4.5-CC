@@ -51,37 +51,12 @@ td .why{color:var(--muted);font-size:13px}
 <body>
 <main>
 <h1>Gap priorities</h1>
-<p class="sub">Fallen Heroine 4.5 Simulator sheet, v0.6.4.8 · claims ledger as of __DATE__ · every gap grouped by its entry, the effort to close it, and the shared systems that would close many at once.</p>
+<p class="sub">Fallen Heroine 4.5 Simulator, as of __ASOF__ · written by every build · every gap grouped by its entry, the effort to close it, and the shared systems that would close many at once.</p>
 
 <div class="stats" id="stats"></div>
 
-<div class="box fixed">
-<h3>This pass: Gap check plan, Phases 0 and 1 (2026-11-15)</h3>
-<ul>
-<li><b>Phase 1 sample</b>: 150 untested claims drawn at random; 61 tested in the sheet, 47 pass and 14 fail (about 1 in 4). The 14 failures are new gaps marked "Phase 1 sample 2026-11-15": targeting limits (Hidden, the Clit before 150 PP, Violate at a Tail, Omni and the caster), unread table rows (Dedicated Warrior upgrades, Scavenger, Combo Craft), incomplete lists (Brainwashing Headphones, Focalor, Stop, Unseen Hand) and two half-built effects (Classy's SP repair, Magnificent Miniaturize).</li>
-<li><b>Rule text re-imported</b> from the Google Doc (2026-11-15). Only Items changed: C.O.N.D.O.M.S. (now built: no Changing Position, Sustained Spells held, Bound limbs freed and Penetration separated when it turns On, the reaction's AP) and one S.U.C.C sentence (text, like the rest of S.U.C.C).</li>
-<li><b>Stale gap reasons reconciled</b>: 98 gap claims whose reasons predate later versions. 24 are built now (Power Armor from v0.5.21.0 / v0.6.4.5, Tsukumogami Endow and Gift from v0.5.20.0, Tentacle AP, the Take action, Extra Storage); they count as built (untested) until Phase 1 and the sweeps test them. The rest keep a current reason.</li>
-</ul>
-<p class="muted" style="margin-top:8px">Earlier passes are in git history. Next: Phase 2 sweeps, in the order the user picks (GAP-CHECK-PLAN.md).</p>
-</div>
-
-<div class="box fixed">
-<h3>Done since the first version of this report</h3>
-<ul>
-<li><b>Defeat conditions</b>: a <code>defeatAt</code> hook lets an entry set its own Defeat condition.
-  <ul>
-  <li>Undead: Defeated only when every part but the Main Body is at 0 HP; the Main Body at 0 HP disables their Traits; afterwards those parts are left at 1 HP.</li>
-  <li>Avatar: Main Body HP no longer Defeats them, and at 0 it disables their Traits.</li>
-  <li>Off With Their Head: Defeated at 0 Head HP.</li>
-  <li>Tentacle Abomination: Singular is Defeated when its Tentacle is at 0 HP; Hydra only when every Tentacle is.</li>
-  </ul>
-  Four new rules checks; all 208 pass; all 2,425 golden tests match. What's left on those entries (Avatar's Soul Item and Controller, Hydra actions, Severed on a Singular) is under Standalone entries.</li>
-<li><b>Narrative by your decision</b>: 526 claims moved from gap to text: the Narrative-tool Items and the Seal Authorities with no behaviour. Shan is the exception and stays a gap: its Authority (stealing Sight, Hearing or Understanding for 1 AP) is combat-relevant, and an earlier ruling says it has no behaviour <i>yet</i>.</li>
-</ul>
-</div>
-
 <h2>Suggested order</h2>
-<p class="muted">Ranked by how many gaps a piece of work closes for its effort, with bugs first, and by what other work depends on it. Effort: S about an hour per item, M a day, L several days, XL a week or more.</p>
+<p class="muted">Ranked by gaps closed per unit of effort (the score below). Effort is a rough estimate from what is missing: S small, M medium, L large, XL very large. Terrain is left out: optional rules, out of scope for now.</p>
 <div class="prio" id="prio"></div>
 
 <h2>Shared systems</h2>
@@ -101,24 +76,12 @@ td .why{color:var(--muted);font-size:13px}
 <script>
 const D=__DATA__;
 const SYSN=Object.fromEntries(D.sys.map(s=>[s.id,s.name]));
-const tot=D.rows.reduce((a,r)=>a+r.gap,0), narr=D.rows.filter(r=>r.sys==="narrative").reduce((a,r)=>a+r.gap,0), bugs=D.rows.filter(r=>r.bug).length;
-document.getElementById("stats").innerHTML=[[tot.toLocaleString(),"gaps in the ledger"],[D.rows.length,"entries and sections with gaps"],[772,"claims marked text (526 moved from gap this pass)"],[bugs,"entries with a known bug"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+const tot=D.rows.reduce((a,r)=>a+r.gap,0);
+document.getElementById("stats").innerHTML=[[tot.toLocaleString(),"gaps in the ledger"],[D.rows.length,"entries and sections with gaps"],[D.text.toLocaleString(),"claims kept as rule text"],[D.checked.toLocaleString(),"claims built and checked"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
 const S=id=>D.sys.find(s=>s.id===id);
-const P=[
- ["voice","The best value per day. One suggestion table serves both Hypnotic Suggestion and Obedience Collar. A voice range / potency modifier fixes Megaphone, which is wired as Cheer Gear by mistake, and covers Codependency and the Headphones."],
- ["tech","The largest cluster that one system closes (191 gaps in 9 entries). Mech Suit, Power Armor, Cybernetics Mods and the hacking traits all need the same pieces: a Mana Battery, Tech toggles, and disabled or hacked states. Its Tool Form rows wait on Tool Forms."],
- ["devour","Small, and it fixes a bug: Unbirth and Vore-ior share one stage model. Attack should be disabled at Stage 3, not 5."],
- ["semen","One set of hooks (Ejaculation, Semen landing, Impregnation, a protection flag) closes a dozen small entries. Do it before the toy models, which read Ejaculation thresholds."],
- ["mods","152 gaps, most in Tsukumogami. Profane and Sanctified options are each small once the pattern exists. Cleanse and Purify negating Profane Items only matter once Profane does something."],
- ["quick","A backlog of 74 one-entry fixes (116 gaps; Off With Their Head joined it), each a note turned into a flag or modifier. Good to work through between systems; each needs its own test."],
- ["toys","The Pacification toy models that Item plan phase 2 left out. Easier after the Ejaculation hooks."],
- ["size","Super Giant and Super Mini: one size model that weights, targeting and attacks read."],
- ["terrain","Optional GM rules (129 gaps across the Base Mechanics Terrain sections). Worth a ruling first: build it, or mark it text like the narrative Items."],
- ["tool","Tool Conversion as a whole (134 gaps). Large, but it also unblocks Seedbed, and the Tool Form rows of Virtual Illness and Multipartite."],
- ["builder","The largest single items: one point-buy framework, then builders for S.P.E.L.L, The Art of War, Dramatic Call and Combo Spell. Leave for last; the sheet works without them."]
-];
+const P=D.sys.filter(s=>s.entries&&s.id!=="standalone"&&s.id!=="terrain").sort((a,b)=>b.score-a.score).map(s=>[s.id,s.desc]);
 document.getElementById("prio").innerHTML=P.map(([id,t])=>{ const s=S(id); const ef=s.effort==="-"?'<span class="tag">no code</span>':`<span class="tag e-${s.effort}">${s.effort}</span>`;
-  return `<div class="card"><h3>${s.name}</h3><div class="meta">${ef}<span class="tag">${s.gaps} gaps</span><span class="tag">${s.entries} ${s.entries===1?"entry":"entries"}</span>${s.bugs?`<span class="tag bug">${s.bugs} with a bug</span>`:""}</div><p>${t}</p>${s.deps?`<div class="deps">Depends on: ${s.deps}</div>`:""}</div>`; }).join("");
+  return `<div class="card"><h3>${s.name}</h3><div class="meta">${ef}<span class="tag">${s.gaps} gaps</span><span class="tag">${s.entries} ${s.entries===1?"entry":"entries"}</span></div><p>${t}</p>${s.deps?`<div class="deps">Depends on: ${s.deps}</div>`:""}</div>`; }).join("");
 const so=D.sys.filter(s=>s.entries).sort((a,b)=>(a.id==="narrative")-(b.id==="narrative")||(a.id==="standalone")-(b.id==="standalone")||b.score-a.score);
 document.querySelector("#sys tbody").innerHTML=so.map(s=>`<tr><td><b>${s.name}</b><div class="why">${s.desc}</div>${s.deps?`<div class="deps">Depends on: ${s.deps}</div>`:""}</td><td>${s.effort in {S:1,M:1,L:1,XL:1}?`<span class="tag e-${s.effort}">${s.effort}</span>`:`<span class="tag">${s.effort==="-"?"no code":s.effort}</span>`}</td><td class="num">${s.entries}</td><td class="num">${s.gaps}</td><td class="num">${s.id==="narrative"?"–":s.score}</td><td class="why">${s.unblocks}</td></tr>`).join("");
 const fb=document.getElementById("fb"), fs=document.getElementById("fs"), fe=document.getElementById("fe"), q=document.getElementById("q");
@@ -130,7 +93,7 @@ function draw(){ const t=q.value.trim().toLowerCase();
   let R=D.rows.filter(r=>(!fb.value||r.book===fb.value)&&(!fs.value||r.sys===fs.value)&&(!fe.value||r.effort===fe.value)&&(!t||(r.n+" "+r.why).toLowerCase().includes(t)));
   R.sort((a,b)=>{ const va=sk==="effort"?ER[a.effort]||9:sk==="sys"?SYSN[a.sys]:a[sk], vb=sk==="effort"?ER[b.effort]||9:sk==="sys"?SYSN[b.sys]:b[sk]; return (va>vb?1:va<vb?-1:0)*sd||b.gap-a.gap; });
   document.getElementById("cnt").textContent=R.length+" of "+D.rows.length+" · "+R.reduce((a,r)=>a+r.gap,0)+" gaps";
-  document.querySelector("#ent tbody").innerHTML=R.map(r=>`<tr><td><b>${esc(r.n)}</b> ${r.bug?'<span class="tag bug">bug</span>':""}<div class="why">${esc(r.why)}</div></td><td>${esc(r.book)}<div class="why">${esc(r.kind)}</div></td><td>${esc(SYSN[r.sys])}</td><td>${r.effort==="-"?'<span class="tag">narrative</span>':`<span class="tag e-${r.effort}">${r.effort}</span>`}</td><td class="num">${r.gap}</td><td class="num">${r.built}</td></tr>`).join(""); }
+  document.querySelector("#ent tbody").innerHTML=R.map(r=>`<tr><td><b>${esc(r.n)}</b><div class="why">${esc(r.why)}</div></td><td>${esc(r.book)}<div class="why">${esc(r.kind)}</div></td><td>${esc(SYSN[r.sys])}</td><td>${r.effort==="-"?'<span class="tag">narrative</span>':`<span class="tag e-${r.effort}">${r.effort}</span>`}</td><td class="num">${r.gap}</td><td class="num">${r.built}</td></tr>`).join(""); }
 document.querySelectorAll("#ent th[data-k]").forEach(th=>th.onclick=()=>{ const k=th.dataset.k; sd=sk===k?-sd:(k==="n"||k==="book"||k==="sys"||k==="effort"?1:-1); sk=k; draw(); });
 [q,fb,fs,fe].forEach(x=>x.oninput=draw); draw();
 </script>

@@ -46,6 +46,9 @@ in a zip.
    `style.css`, the data and the version. The page is written, plus a copy in `old versions/`.
 6. **Report.** `test/report.js` writes `unimplemented-entries.html` and the advisories. The advisories come from
    `test/report-notes.json` (the partial table), `test/check-log.json` and `test/manual-notes.json`.
+   Then `test/gap-docs.js` writes the three gap documents from the claims ledger and the partial table: `CLAIMS-GAPS.md` (by
+   rulebook line), `REMAINING-GAPS.md` (by entry, `test/tools/gaps.js`) and `gap-priorities.html` (by shared system and effort,
+   `test/tools/gap-priorities/`; its systems and efforts are hand-kept in `classify.js`). Don't edit them by hand.
 
 Other scripts in `build/`:
 

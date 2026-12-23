@@ -67,14 +67,16 @@ function check(){ const D=load(); D.areas=D.areas||{}; D.claims=D.claims||{}; co
   return {all,count,open,bad,base,rose,built,builtBase:bbase,builtRose,books:BOOKS_IN,entryReviewed}; }
 // how a status is printed: "built" is implemented with no rules check, so it reads as untested (refactor plan A4)
 const LABEL=s=>s==="built"?"built (untested)":s;
-module.exports={check,extract,LABEL};
-if(require.main===module){ const r=check(), a=process.argv.slice(2);
-  if(a[0]==="--summary"){ // CLAIMS-GAPS.md: every gap, grouped by book and reason, the most claims first
-    let md="# Rulebook claims the sheet doesn't apply\n\nBuilt by `node build/test/claims.js --summary` from the claims ledger (build/test/claims.json), "+new Date().toISOString().slice(0,10)+". Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.\n";
+// CLAIMS-GAPS.md: every gap, grouped by book and reason, the most claims first (written by every build: test/gap-docs.js)
+function summary(r,asOf){
+    let md="# Rulebook claims the sheet doesn't apply\n\nWritten by every build from the claims ledger (build/test/claims.json), as of "+asOf+": "+(r.count.gap||0)+" gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.\n";
     md+="\n| Book | checked | built (untested) | gap |\n|---|---|---|---|\n"+BOOKS_IN.map(b=>{ const n=s=>r.all.filter(c=>c.book===b&&c.s===s).length; return "| "+b+" | "+n("checked")+" | "+n("built")+" | "+n("gap")+" |"; }).join("\n")+"\n\n\"Checked\": a rules check quotes the claim. \"Built (untested)\": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.\n";
     for(const b of BOOKS_IN){ const g={}; r.all.filter(c=>c.book===b&&c.s==="gap").forEach(c=>{ const w=((c.st||{}).why||"").replace(/^(.*?): (no behaviour|main effect missing|named in shared code only).*/,"$1: $2"); (g[w]=g[w]||[]).push(c.line); });
       const E=Object.entries(g).sort((x,y)=>y[1].length-x[1].length); md+="\n## "+b+" ("+E.reduce((t,x)=>t+x[1].length,0)+" claims)\n\n"+E.map(([w,L])=>"- "+L.length+" · "+w+" (lines "+L.slice(0,4).join(", ")+(L.length>4?" …":"")+")").join("\n")+"\n"; }
-    fs.writeFileSync(path.join(T,"..","..","CLAIMS-GAPS.md"),md); console.log("wrote CLAIMS-GAPS.md"); }
+    return md; }
+module.exports={check,extract,LABEL,summary};
+if(require.main===module){ const r=check(), a=process.argv.slice(2);
+  if(a[0]==="--summary"){ require("./gap-docs.js").write(); console.log("wrote CLAIMS-GAPS.md, REMAINING-GAPS.md and gap-priorities.html"); }
   else if(a[0]==="--todo"){ r.open.slice(0,+(a[1]||40)).forEach(c=>console.log(c.line+"\t"+c.key)); console.log(r.open.length+" with no status"); }
   else if(a[0]==="--gaps"){ r.all.filter(c=>c.s==="gap").forEach(c=>console.log(c.line+"\t["+c.sec+"] "+c.text.slice(0,140)+"\n\t→ "+((c.st||{}).why||""))); }
   else if(a[0]==="--section"){ r.all.filter(c=>c.sec.includes(a[1])||c.ch.includes(a[1])).forEach(c=>console.log(c.line+"\t"+(c.s||"—").padEnd(8)+"["+c.sec+"] "+c.text.slice(0,150)+(c.checks.length?"  ⟵ "+c.checks.join(", "):""))); }
