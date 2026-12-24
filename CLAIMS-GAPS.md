@@ -1,95 +1,45 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.304.0 (2026-12-24): 255 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.305.0 (2026-12-24): 443 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
-| Base | 1116 | 0 | 133 |
-| Items | 2975 | 0 | 27 |
-| Body | 1917 | 0 | 16 |
-| Soul | 1680 | 0 | 11 |
-| Magic | 1812 | 0 | 39 |
-| Physical | 803 | 0 | 16 |
-| Curses | 671 | 0 | 13 |
+| Base | 1120 | 0 | 135 |
+| Items | 3030 | 0 | 3 |
+| Body | 1954 | 0 | 90 |
+| Soul | 1695 | 0 | 16 |
+| Magic | 1846 | 0 | 190 |
+| Physical | 819 | 0 | 8 |
+| Curses | 683 | 0 | 1 |
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
 
-## Base (133 claims)
+## Base (135 claims)
 
-- 129 · Terrain (optional GM rules: water, land, vegetation, artificial flooring and their Elemental and Characteristic interactions) isn't in the sheet (lines 3168, 3170, 3171, 3172 …)
-- 1 · Swap (two Allies switching an Equipped Item) isn't built (claim check v49) (lines 980)
-- 1 · Give puts the Item into the Ally's Inventory only; it can't be given Equipped (claim check v49) (lines 984)
-- 1 · Swap: two Allies switching an Equipped Item, both spending AP, isn't built (the partial table: General Item Mechanics) (lines 988)
-- 1 · Harm (Holy Version) inflicting Physical Status Effects (claim check v49) (lines 2261)
+- 129 · Terrain (optional GM rules: water, land, vegetation, artificial flooring and their Elemental and Characteristic interactions) isn't in the sheet (lines 3188, 3190, 3191, 3192 …)
+- 6 · new in the Doc of 2026-12-24, not built yet (lines 834, 836, 1913, 1917 …)
 
-## Items (27 claims)
+## Items (3 claims)
 
-- 8 · Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table) (lines 649, 655, 657, 658 …)
-- 6 · Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47) (lines 1861, 2260, 2696, 3062 …)
-- 1 · Explosive Crash set off early by damage to its carrier: the carrier takes it; the blast on the other characters in its radius is by hand (a thrown one reaches them all) (lines 439)
-- 1 · Rolled Gauze: HP recovered doubled on its body part (the partial table) (lines 554)
-- 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): A Ranged Weapon To Use (lines 613)
-- 1 · Only the Amount of EPD is chosen (the Power tiers); the Era and the Trait aren't (the Special Ammo row) (lines 615)
-- 1 · Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46) (lines 2819)
-- 1 · Enchanted Jewelry: the Mana in its own section below the Main Mana Meter, one line per Accessory (text sheet) (claim check v49) (lines 4157)
-- 1 · Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; the Teleportation / Toss! / Jump! / Vacuum Jump! turn limits aren't built (lines 4543)
-- 1 · Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0) (lines 6354)
-- 1 · Max Penetration: Stage 5 belongs to Violate Rolls against the Strap-On Gag, which aren't built (the Strap-On Gag row); blocking Oral Penetration and Consumables is (lines 7089)
-- 1 · Strap-On Dildo: no behaviour (lines 7218)
-- 1 · Exotic Dildo: no behaviour (lines 7238)
-- 1 · Ass Onahole: no behaviour (lines 7311)
-- 1 · Power Armor: an Integrated Magic Trait's Mana Recovery going to the Special Gemstone (Gemstone Host) isn't built (lines 8765)
+- 2 · new in the Doc of 2026-12-24, not built yet (lines 8495, 8559)
+- 1 · O.R.A.L.'s immunity is on its list, but Funny Funga itself is new in the Doc of 2026-12-24, not built yet (lines 6458)
 
-## Body (16 claims)
+## Body (90 claims)
 
-- 9 · Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not (lines 4862, 4868, 4870, 4872 …)
-- 3 · Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34) (lines 2941, 2953, 2955)
-- 1 · Hyper Sensitive Body: the Upper Portion's places (claim check v50) (lines 97)
-- 1 · Hyper Sensitive Body: the Lower Portion's places (claim check v50) (lines 98)
-- 1 · White Projectile: on Wings, the extra Wing Evasion Roll and the Near limit aren't removed (note only) (note-only scan, 2026-10-29) (lines 2667)
-- 1 · Modification Tentacle: the tier drop every second change (and losing Secondaries that need the old Main) is only noted (Body read claim by claim, 2026-10-29) (lines 5324)
+- 90 · new in the Doc of 2026-12-24, not built yet (lines 124, 162, 3429, 3455 …)
 
-## Soul (11 claims)
+## Soul (16 claims)
 
-- 9 · Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0) (lines 2956, 3025, 3029, 3030 …)
-- 1 · hand sample 2026-10-29: Tsukumogami Ideal: Resilience (Physical: +1 Physical Damage Negation, −1 Max Total ID) isn't built (the ledger filed it under Fundamental Force Imbalance) (lines 532)
-- 1 · Explosive Crash: Item Proficiency (unaffected by their own Explosives; a Skill Issue's Explosive goes off after 1 Turn) is only text (the partial table) (lines 2715)
+- 16 · new in the Doc of 2026-12-24, not built yet (lines 1685, 1779, 1781, 2046 …)
 
-## Magic (39 claims)
+## Magic (190 claims)
 
-- 9 · Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30) (lines 1192, 1194, 1196, 1197 …)
-- 6 · Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33) (lines 1063, 1064, 1065, 1066 …)
-- 5 · Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34) (lines 1614, 1615, 1616, 1617 …)
-- 5 · Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33) (lines 4032, 4034, 4036, 4038 …)
-- 3 · False Shapeshifter: the General, Upper and Lower Main Characteristics other than Form and Breast aren't offered (only their Secondaries) (claim check v33) (lines 4454, 4455, 4456)
-- 3 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk (lines 4593, 4618, 4636)
-- 1 · Unseen Hand: the Sinful Lewd & Violate use (Far / Distant, Evasion allowed, Penetration Stage kept) isn't built (claim check v33) (lines 1088)
-- 1 · Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32) (lines 1437)
-- 1 · Exchange: Unresolved Physical Actions that need the Target Near don't continue to a Near character after the swap; they stay with their original target (claim check v28 sample) (lines 1637)
-- 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Weightless / Target Must Have Feather Weight (lines 2203)
-- 1 · hand sample 2026-10-29: Ethereal on someone under Weightless adds to it instead of overriding it (Evasion +100 over Feather Weight, not +75) (lines 2213)
-- 1 · Reverse Shadow Puppetry: main effect missing (lines 2417)
-- 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Any Vitakinesis (lines 3690)
-- 1 · Anima Imbued into Shields and Mana Barriers (and their rolls replaced with Resistance Rolls) (claim check v49) (lines 3730)
+- 190 · new in the Doc of 2026-12-24, not built yet (lines 444, 446, 448, 450 …)
 
-## Physical (16 claims)
+## Physical (8 claims)
 
-- 6 · Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31) (lines 377, 378, 379, 380 …)
-- 3 · Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30) (lines 1779, 1783, 1787)
-- 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Jump! & Legs (lines 323)
-- 1 · short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (10: Attack) isn't looked up (lines 1465)
-- 1 · short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (28: Pure Ventus) isn't looked up (lines 1501)
-- 1 · short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (60: Weakness) isn't looked up (lines 1565)
-- 1 · short-line sample 2026-10-29: Scavenger: the Pacification Equipment roll is shown as a number (d72); the table's item (72: Leather Bullwhip) isn't looked up (lines 1715)
-- 1 · Combo Craft: the category chart isn't enforced; any two items can be combined (random sample of built claims, 2026-10-29) (lines 1821)
-- 1 · Handyman: limited to Apparel, Ordinary, Pacification Equipment and Something (the Repair ability takes any damaged item) (claim check v52) (lines 1889)
+- 8 · new in the Doc of 2026-12-24, not built yet (lines 334, 336, 338, 863 …)
 
-## Curses (13 claims)
+## Curses (1 claims)
 
-- 5 · Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29) (lines 1122, 1124, 1126, 1128 …)
-- 3 · Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29) (lines 1114, 1116, 1118)
-- 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Character To Be At 0 PP (lines 469)
-- 1 · hand sample 2026-10-29: Animalistic Animal Babble at 300–599 PP: the +2 AP for voice actions isn't applied (lines 1142)
-- 1 · Animalistic: the +1 / +2 AP on voice actions at 100 / 300 PP isn't applied, and Triggered isn't affected at all (random sample of built claims, 2026-10-29) (lines 1167)
-- 1 · short-line sample 2026-10-29: Inferiority: the sheet lowers the dice one tier; the rulebook's table sets the die by PP (0–49 d75, 50–99 d50, 100–299 d25, 300–599 d10) (lines 1281)
-- 1 · Vibrancy: Secondary Characteristics that need the changed Main Characteristic being Lost isn't applied (lines 1469)
+- 1 · new in the Doc of 2026-12-24, not built yet (lines 625)

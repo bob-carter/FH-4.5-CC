@@ -513,6 +513,8 @@ Epimedium | Double All PP Gained. | Making Lewd or Violate Rolls will inflict 5 
 
 Ferrous Sulfate | Double All HP Recovered. | Changing Position will inflict 5 True Damage to the Main Body.
 
+Fluconzone | Prevents and Removes Funny Funga: Mushroom Host. | Inflicted with Heartache. Cannot be Removed until Side Effect wears off.
+
 Gabapentin | Prevents and Removes Paralyzed. | Cannot Roll against Ahegao.
 
 Haloperidol | Gives Immunity to Hallucikinesis. | Double Damage from Actions Imbued with Elementals.
@@ -4623,6 +4625,7 @@ Supernatural
 - Thoth Tarot
 - Spiritual Object
 - Poppet
+- Curse Tablet
 - Iron Bell
 - Yoni Egg
 - Grimoire
@@ -4994,6 +4997,17 @@ Both the Transformation and Magical Bond will be undone under the following cond
 - The Subject has a Successful Short Rest or Long Rest while the Poppet is in their Inventory.
 - Poppet OD is Reduced to Zero.
 - Poppet is Successfully Targeted with an Action Imbued with Nympha: Pure.
+
+~~~~
+Curse Tablet
+
+Active | Weight: Heavy | Held | OD: 20/20 | Cost: 1 AP To Write & Erase Name
+
+Originating from Greco-Roman society, these thin sheets of lead were used to ask supernatural entities to perform Curses on anyone written upon it. Upon writing the name of the Victim and the Curse, it will appear on their Body. Where it is placed is decided by the one inflicting the Curse.
+
+Any Curse placed by the Tablet is impossible to Roll against and cannot be Removed by conventional means. The only way to Remove the Curse is to either erase their name from the Tablet or Destroy it.
+
+Only One Character can be Cursed per Tablet and only One Curse can be given. All Curses have a Strength of 100.
 
 ~~~~
 Iron Bell
@@ -6232,6 +6246,7 @@ High Tech
 - Augmented Reality Visor
 - C.O.N.D.O.M.S (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular Shield)
 - O.R.A.L (Oxygen Recycler Artificial Lung)
+- S.C.R.E.W (Special Cordless Rotary Excavation Wecker)
 - M.A.T.E.D (Mass Atomization Temporal Euclid Device)
 - R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)
 - T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)
@@ -6240,6 +6255,7 @@ High Tech
 - P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)
 - S.U.C.C (Supernatural Unit Concavity Creator)
 - S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)
+- F.L.A.S.H (Focused Lust Activator and Sensitivity Heightener)
 - D.R.A.I.N (Detain Remove Analyze Isolate Negate)
 - Pacification Equipment
 
@@ -6439,9 +6455,21 @@ A mask-like device is Equipped to the Head, sealing itself over the mouth and no
 - Airhead
 - On Your Knees For Your Queen
 - On Your Knees For Your King
+- Funny Funga: Mushroom Host Infection
 - Focalor: Drowning Effect Only
 - Aphrodisiac Breath
 - Pheromone Attraction
+
+~~~~
+S.C.R.E.W (Special Cordless Rotary Excavation Wecker)
+
+Active | Weight: Leaden | Held | OD: 100/100 | Cost: 1 AP To Toggle On or Off
+
+This massive drill was built to devour rocks and soil with a neverending appetite. While SCREW is quite unwieldy, it can easily carve a path through the Earth, allowing the Wielder to become Subsurface for 1 AP and travel to Any Position while Submerged for 0 AP.
+
+Take great care when using SCREW. Rocks are not the only thing it can chew through with ease. While not advisable, it can be used to inflict great harm with an Attack Roll. All Attacks done with it will Disable the DN of Any Body Part or Item it manages to Successfully Target. This Effect is Removed upon the Body Part or Item being Fully Healed or Repaired.
+
+Always remember; safety first! SCREW cannot be placed in an Inventory, Storage Item, or Hyperspace Cube until it is properly Toggled Off.
 
 ~~~~
 M.A.T.E.D. (Mass Atomization Temporal Euclid Device)
@@ -6755,6 +6783,29 @@ Cumbersome | 160 | 80
 Leaden | 320 | 160
 
 Although the Milk Rifle is listed as a High Tech Item, it is classified as a Weapon.
+
+~~~~
+F.L.A.S.H (Focused Lust Activator and Sensitivity Heightener)
+
+Active | Weight: Heavy | Held | OD: 10/10 | Cost: 1 AP To Fire Or Change Beam Intensity
+
+A gun-like device capable of generating pink lasers that can cause Any Character to lose themselves to Pleasure. Every shot against an Exposed Body Part will inflict Sexual Damage and give a Fixed Sensitivity Result based on the Beam Intensity.
+
+The Greater the Beam Intensity, the Higher the Fixed Sensitivity Result. However, higher Beam Intensity also means an increase in lag time before the laser is fired, reducing its Lewd Roll Strength.
+
+It is set to Very Low by Default, but can be changed to Any Intensity for 1 AP.
+
+| Lewd Roll Strength | Fixed Sensitivity Result
+
+Very Low | 100 | 10
+
+Low | 80 | 25
+
+Medium | 60 | 50
+
+High | 40 | 75
+
+Very High | 20 | 100
 
 ~~~~
 D.R.A.I.N (Detain Remove Analyze Isolate Negate)
@@ -7390,25 +7441,60 @@ Active | Initiated For 1 AP | Weight: Light | Held | OD 1/1
 A slipperary, wet substance. Gives +10 Violate Roll when used on a Cock, Tentacle, Fingers, or Vibrator / Dildo. Can be stacked up to Three Times.
 
 ~~~~
-Aphrodisiac Oil
+Ylang Ylang Oil
 
 Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
 
-A sweet-smelling substance. +10 to All Sensitivity Rolls to the Body Part it was applied to. Can be Stacked up to Three Times per Body Part.
+A sweet-smelling substance. +10 to the Sensitivity Roll of the Exposed Body Part it was applied to. Can be Stacked up to Three Times per Body Part.
 
 ~~~~
-Sedative Oil
+Clary Sage Oil
 
 Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
 
-A flowery-smelling substance. -10 to Escape and Struggle Rolls. Can be stacked up to Three Times.
+An earthy-smelling substance. Must make +1 Additional Resistance Roll against Impregnation. They will become Impregnated if they Fail even a Single Resistance Roll. Can be Stacked up to Three Times.
 
 ~~~~
-Brainwash Oil
+Rose Oil
 
 Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
 
-A woody-smelling substance. -10 to Resistance Rolls. Can be stacked up to Three Times.
+A dewy-smelling substance. PP Reduction by Orgasm or Ejaculation will Require +1 Additional Orgasm or Ejaculation. Can be Stacked up to Three Times.
+
+~~~~
+Jasmine Oil
+
+Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
+
+A rich flora-smelling substance. -10 to Attack Rolls. Can be Stacked up to Three Times.
+
+~~~~
+Lavender Oil
+
+Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
+
+A soft flowery-smelling substance. -10 to Escape and Struggle Rolls. Can be Stacked up to Three Times.
+
+~~~~
+Sandalwood Oil
+
+Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
+
+A woody-smelling substance. -10 to Resistance Rolls. Can be Stacked up to Three Times.
+
+~~~~
+Neroli Oil
+
+Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
+
+A citrus-smelling substance. -10 to Evasion Rolls. Can be Stacked up to Three Times.
+
+~~~~
+Ginger Oil
+
+Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
+
+A dry spicy-smelling substance. Prevents PP from being Reduced by Any Means.
 
 Restraints
 
@@ -8406,6 +8492,8 @@ Talisman User | Can refill Halve (Rounded up) of the Max of Any Tier of Talisman
 
 Item Proficiency | All Penalties from Soul are Removed.
 
+Armed & Dangerous | +1 AP. Limited to Actions made with Unequipped Arms or Legs.
+
 Sharpshooter | Magic is no longer limited to Near.
 
 Popularity Contest | No Penalties for being at 0 SP.
@@ -8467,6 +8555,8 @@ Shinobi No Jutsu | Always 3 Max Uses of One Specific Specialized Equipment. Repl
 Talisman User | Number of Talismans scale with Level or Category. Item must be Equipped to use Talismans.
 
 Item Proficiency | Proficiency Bonus matches the Item the Soul inhabits. Every other Item of the Same Category will be affected by its Skill Issue Penalty unless they also house Item Proficiency.
+
+Armed & Dangerous | No Sacrifice is needed, but only One Status Effect can be chosen. Will only take effect for Attacks made with the Arm or Leg it is Equipped to.
 
 Sharpshooter | If Soul is attached to a Weapon, Sharpshooter will be limited to use of that Weapon and will not affect Spell Range.
 

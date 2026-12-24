@@ -1292,7 +1292,7 @@ REG("Detox", {
     const n = t.temps.length;
     t.temps = t.temps.filter(x => !re.test((x.name || "") + " " + (x.src || "")));
     const oils = (t.peApplied || []).filter(r =>
-      /^(Aphrodisiac|Sedative|Brainwash) Oil$/.test((BYKEY[r.key] || {}).n || "")
+      /^(Ylang Ylang|Lavender|Sandalwood) Oil$/.test((BYKEY[r.key] || {}).n || "")
     );
     if (oils.length) t.peApplied = t.peApplied.filter(r => !oils.includes(r));
     const k = n - t.temps.length + oils.length;

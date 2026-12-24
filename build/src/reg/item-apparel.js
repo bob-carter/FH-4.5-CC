@@ -228,7 +228,7 @@ function clothStoreUI(st, c, i) {
   const r = clothR(c);
   if (!r || !r.storeDiv) return "";
   const inside = st.items.filter(y => y.stored === c.id && BYKEY[y.key]),
-    L = st.items.filter(y => !y.stored && !y.dropped && BYKEY[y.key]);
+    L = st.items.filter(y => !y.stored && !y.dropped && !drillOn(y) && BYKEY[y.key]);
   return (
     `<div class="flex small" style="margin-top:6px"><span>Inside: ${inside.length ? inside.map(y => `${esc(itemName(y))} <button class="sm" data-a="clothUnstore" data-i="${i}" data-id="${y.id}" title="Take it out (1 AP in battle)">out</button>`).join(" ") : '<span class="muted">nothing</span>'} · ${clothStoreW(st, c)}/${clothStoreCap(c)} W</span>` +
     (L.length

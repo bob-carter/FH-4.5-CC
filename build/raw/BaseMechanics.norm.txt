@@ -831,6 +831,10 @@ Wings: Wondrous Wings Opponent Offensive Roll Penalty -10 Consequence From Takin
 
 Snake Body: Serpentine Creature Opponent Offensive Roll Penalty N/A Zero HP Consequence Evasion is Halved for the Snake Body and Main Body (Rounded Down).
 
+Roots: Fresh Flora Opponent Offensive Roll Penalty -10 Zero HP Consequence Evasion is Disabled.
+
+Mushroom Cap: Funny Funga Opponent Offensive Roll Penalty Depends on Size Zero HP Consequence Ability to use Spores are Disabled.
+
 Tentacle: Tentacle Opponent Offensive Roll Penalty -20 Zero HP Consequence All Offensive Rolls Are Disabled for that Particular Tentacle.
 
 ~~~~
@@ -1905,6 +1909,22 @@ Escape Roll
 
 No. | Yes. | Yes.
 
+~~~~
+Fresh Flora: Roots | Funny Funga: Mushroom Cap
+
+AP
+
+N/A | N/A
+
+Evasion
+
+Disabled. | Disabled.
+
+Escape Roll
+
+Yes. | No.
+
+~~~~
 Special Note For Airborne Characters
 
 In the event an Airborne Character has Any of their Body Parts Successfully Grappled by a Character who managed to become Airborne but is incapable of remaining Airborne themselves, both parties will have their Evasion Disable. The Grappling Character will remain Airborne as long as they can keep their grip on the Airborne Character.
@@ -2313,7 +2333,7 @@ Given by the following Characteristics:
 
 Severed
 
-With a single stroke, a Character can cleanly bisect Tentacles, Tails, and Tongues. This will Reduce their HP to Zero regardless of how much HP they have.
+With a single stroke, a Character can cleanly bisect Tentacles, Tails, Tongues, and Mushroom Caps. This will Reduce their HP to Zero regardless of how much HP they have.
 
 Alternatively, it can be used to Disable without removing the Body Part, resulting in the same Effect as if it was sliced off.
 

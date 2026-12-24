@@ -1524,3 +1524,199 @@ REG("Tria Prima", {
     }
   }
 });
+// ---- Curse Tablet (Doc of 2026-12-24): 1 AP writes a Victim's name and a Curse on it (o.wrote {t, key, loc}), 1 AP erases it. The Curse has
+// a Strength of 100, can't be Rolled against and stays while the Tablet does: the row (tablet: the Item's id) is put back when
+// anything else removes it. A Curse they had already is raised to 100 meanwhile, and a Blessing Counterpart is replaced (tabWas: what it was)
+const tabletRow = (t, id) => (t.bc || []).find(r => r.tablet === id);
+const tabletGood = o => !!o.wrote && !o.broken && (o.od ?? 1) > 0;
+const tabletAll = () =>
+  TABS.flatMap(t => t.items || []).concat(
+    Object.values(ENC.piles || {})
+      .flat()
+      .map(x => x && x.o)
+      .filter(Boolean)
+  );
+function tabletPut(t, o) {
+  const w = o.wrote,
+    e = BYKEY[w.key],
+    had = t.bc.find(r => r.key === w.key && !r.tablet);
+  if (had) {
+    had.tabWas = { str: had.str, temp: had.temp };
+    had.str = had.temp = 100;
+    had.tablet = o.id;
+    return;
+  }
+  const cp = t.bc.find(r => BYKEY[r.key] && BYKEY[r.key].b === "Blessing" && BYKEY[r.key].n === e.counter);
+  if (cp) t.bc = t.bc.filter(r => r !== cp);
+  t.bc.push(
+    Object.assign(
+      { id: uid(), key: w.key, str: 100, temp: 100, loc: w.loc, tier: 0, c: {}, k: {}, v: e.v ? e.v[1] : 0, by: w.by },
+      { tablet: o.id },
+      cp ? { tabWas: { bless: cp } } : {}
+    )
+  );
+}
+function tabletLift(t, r) {
+  const w = r.tabWas || {};
+  if (w.str != null) {
+    r.str = w.str;
+    r.temp = w.temp;
+    delete r.tablet;
+    delete r.tabWas;
+    return;
+  }
+  t.bc = t.bc.filter(x => x !== r);
+  if (w.bless) t.bc.push(w.bless);
+}
+REG("Curse Tablet", {
+  order: 5,
+  itemUI(st, o, i) {
+    if (o.wrote) {
+      const t = tabOf(o.wrote.t);
+      return `<span class="chip">${esc((t ? tabName(t) : "?") + ": " + BYKEY[o.wrote.key].n)}</span> <span class="tiny muted">Use erases the name</span>`;
+    }
+    const L = TABS.filter(t => t !== st).concat(st);
+    return (
+      sealPickSel(
+        i,
+        "to",
+        "Victim",
+        L.map(t => [TAB_ID(t), tabName(t)]),
+        o.to
+      ) +
+      sealPickSel(
+        i,
+        "crs",
+        "Curse",
+        E.filter(e => e.b === "Curse").map(e => [e.key, e.n]),
+        o.crs
+      ) +
+      sealPickSel(
+        i,
+        "loc",
+        "on the",
+        BC_LOCS.map(x => [x[0], x[0]]),
+        o.loc
+      )
+    );
+  },
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      if (o.wrote) {
+        const t = tabOf(o.wrote.t),
+          n = BYKEY[o.wrote.key].n,
+          r = t && tabletRow(t, o.id);
+        if (r) tabletLift(t, r);
+        delete o.wrote;
+        return (t ? tabName(t) + "'s name" : "The name") + " erased: " + n + " Removed";
+      }
+      const t = tabOf(o.to) || TABS.find(x => x !== st) || st,
+        e = BYKEY[o.crs] || E.find(x => x.b === "Curse");
+      if (tabletAll().some(x => x !== o && tabletGood(x) && x.wrote.t === TAB_ID(t) && x.wrote.key === e.key)) {
+        note("Another Curse Tablet already gives them this Curse.");
+        return false;
+      }
+      o.wrote = { t: TAB_ID(t), key: e.key, loc: o.loc || BC_LOCS[0][0], by: TAB_ID(st) };
+      tabletPut(t, o);
+      return tabName(t) + ": Cursed with " + e.n + " (Strength 100, " + o.wrote.loc + ")";
+    }
+  },
+  always: {
+    resistCurse: (st, r) =>
+      r && r.tablet ? { ok: false, total: 0, txt: "can't be Rolled against (Curse Tablet)" } : null,
+    sync(st) {
+      const L = tabletAll().filter(o => tabletGood(o) && o.wrote.t === TAB_ID(st));
+      (st.bc || [])
+        .filter(r => r.tablet && !L.some(o => o.id === r.tablet))
+        .forEach(r => {
+          tabletLift(st, r);
+          bcLog(st, "Curse Tablet", BYKEY[r.key].n + " Removed: the Tablet is Destroyed or gone");
+        });
+      L.forEach(o => {
+        const r = tabletRow(st, o.id);
+        if (!r) tabletPut(st, o);
+        else r.str = r.temp = 100;
+      });
+    }
+  }
+});
+// ---- S.C.R.E.W (Doc of 2026-12-24): Toggled On or Off for 1 AP (o.on). On: Subsurface for 1 AP (elevWays), any Position for 0 AP while
+// Submerged, and an Attack with it Disables the Damage Negation it meets (P.drill: dsMeet in mods-items.js) until Fully Healed or
+// Repaired; it can't be Unequipped or stored while it runs
+const drillOn = o => !!o && !!o.drill;
+REG("S.C.R.E.W (Special Cordless Rotary Excavation Wecker)", {
+  order: 5,
+  orders: { moveCost: 90 },
+  item: { weapon: 1 },
+  itemUI: (st, o) => `<span class="chip">${o.drill ? "On" : "Off"}</span>`,
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      o.drill = o.drill ? 0 : 1;
+      return "Toggled " + (o.drill ? "On" : "Off");
+    }
+  },
+  moveCost: (st, o, c) => (itemActive(o) && o.drill && submerged(st) ? 0 : c),
+  send(st, o, P) {
+    if (P.type === "ATT" && !P.textSpell && itemActive(o) && o.drill && st.roll.weapon === o.id) P.drill = 1;
+  },
+  destroyed(st, o) {
+    delete o.drill;
+  }
+});
+// ---- F.L.A.S.H (Doc of 2026-12-24): 1 AP to Fire (its special Lewd Roll: a set Roll Strength) or to change the Beam Intensity (its Use)
+const FLASH = [
+  ["Very Low", 100, 10],
+  ["Low", 80, 25],
+  ["Medium", 60, 50],
+  ["High", 40, 75],
+  ["Very High", 20, 100]
+];
+const FLASH_N = "F.L.A.S.H (Focused Lust Activator and Sensitivity Heightener)";
+const flashOf = st => (st.items || []).find(o => itemActive(o) && BYKEY[o.key].n === FLASH_N);
+const flashBeam = o => FLASH[Math.max(0, Math.min(4, (o && o.beam) | 0))];
+REG("F.L.A.S.H (Focused Lust Activator and Sensitivity Heightener)", {
+  order: 5,
+  itemUI: (st, o, i) =>
+    `<span class="chip">${flashBeam(o)[0]}: Lewd ${flashBeam(o)[1]}, Sensitivity ${flashBeam(o)[2]}</span>` +
+    sealPickSel(
+      i,
+      "beamTo",
+      "Change to",
+      FLASH.map((x, k) => [String(k), x[0]]),
+      o.beamTo ?? String(o.beam | 0)
+    ),
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      const k = (o.beamTo ?? 0) | 0;
+      if (k === (o.beam | 0)) {
+        note("The Beam Intensity is already " + flashBeam(o)[0] + ".");
+        return false;
+      }
+      o.beam = k;
+      return "Beam Intensity: " + flashBeam(o)[0];
+    }
+  },
+  special: {
+    roll: "LEW",
+    anyRange: 1,
+    noMods: 1,
+    replace: 1,
+    label: "F.L.A.S.H",
+    info: () => ({ flash: flashBeam(flashOf(ST))[2] }),
+    land: p => {
+      const z = p.zone || "P";
+      if (z !== "NE" && zoneCovered(ST, z)) return "the Body Part isn't Exposed: no effect";
+      ST.cur.sensFixed = p.flash;
+      const t = sensAs(ST, z, 0, "F.L.A.S.H from " + p.from);
+      delete ST.cur.sensFixed;
+      return t;
+    }
+  },
+  raw(st, o, r, dice, type) {
+    if (st.roll.type === "SR:" + FLASH_N && itemActive(o))
+      return [flashBeam(o)[1], "F.L.A.S.H (" + flashBeam(o)[0] + ")"];
+  }
+});

@@ -868,28 +868,28 @@ function oilsOff(t) {
   t.peApplied = t.peApplied.filter(r => !L.includes(r));
   return " · " + L.map(r => BYKEY[r.key].n).join(", ") + " removed";
 }
-REG("Aphrodisiac Oil", {
+REG("Ylang Ylang Oil", {
   order: 5,
   stack: 3,
   applied: Object.assign(
     {
       mods(w, r) {
         const k = Math.max(1, r.stk | 0);
-        return [["SEN_" + peZone(r), 10 * k, "Aphrodisiac Oil" + (k > 1 ? " ×" + k : "")]].concat(
-          noseyOn(w) ? [["SEN", 15, "Aphrodisiac Oil (Nosey Snout)"]] : []
+        return [["SEN_" + peZone(r), 10 * k, "Ylang Ylang Oil" + (k > 1 ? " ×" + k : "")]].concat(
+          noseyOn(w) ? [["SEN", 15, "Ylang Ylang Oil (Nosey Snout)"]] : []
         );
       }
     },
     OIL_APPLIED
   )
 });
-// Nosey Snout is more susceptible: Brainwash Oil −15 Resistance, Sedative Oil −15 Escape and Struggle
-REG("Brainwash Oil", {
+// Nosey Snout is more susceptible: Sandalwood Oil −15 Resistance, Lavender Oil −15 Escape and Struggle
+REG("Sandalwood Oil", {
   order: 5,
   stack: 3,
-  applied: Object.assign({ mods: w => (noseyOn(w) ? [["RES", -15, "Brainwash Oil (Nosey Snout)"]] : []) }, OIL_APPLIED)
+  applied: Object.assign({ mods: w => (noseyOn(w) ? [["RES", -15, "Sandalwood Oil (Nosey Snout)"]] : []) }, OIL_APPLIED)
 });
-REG("Sedative Oil", {
+REG("Lavender Oil", {
   order: 5,
   stack: 3,
   applied: Object.assign(
@@ -897,8 +897,8 @@ REG("Sedative Oil", {
       mods: w =>
         noseyOn(w)
           ? [
-              ["ESC", -15, "Sedative Oil (Nosey Snout)"],
-              ["STR", -15, "Sedative Oil (Nosey Snout)"]
+              ["ESC", -15, "Lavender Oil (Nosey Snout)"],
+              ["STR", -15, "Lavender Oil (Nosey Snout)"]
             ]
           : []
     },
@@ -1084,4 +1084,44 @@ REG("Bridle", {
       if (why) bridleOff(st, why);
     }
   }
+});
+// ---- Ointments of the Doc of 2026-12-24
+const oilStk = (t, n) =>
+  (t.peApplied || []).reduce((a, r) => a + ((BYKEY[r.key] || {}).n === n ? Math.max(1, r.stk | 0) : 0), 0);
+// Clary Sage Oil: "Must make +1 Additional Resistance Roll against Impregnation" for each application
+const pregExtra = t => oilStk(t, "Clary Sage Oil");
+// Ginger Oil: "Prevents PP from being Reduced by Any Means"
+const ppKept = t => oilStk(t, "Ginger Oil") > 0;
+// an Orgasm's or Ejaculation's PP −800. Rose Oil: "PP Reduction by Orgasm or Ejaculation will Require +1 Additional Orgasm or
+// Ejaculation" for each application (roseN on it: how many so far)
+function ppCut(t) {
+  if (ppKept(t)) return;
+  const L = (t.peApplied || []).filter(r => (BYKEY[r.key] || {}).n === "Rose Oil");
+  if (L.length) {
+    const r = L[0],
+      n = oilStk(t, "Rose Oil");
+    r.roseN = (r.roseN | 0) + 1;
+    if (r.roseN <= n) {
+      bcLog(t, "Rose Oil", "PP isn't Reduced: " + (n + 1 - r.roseN) + " more Orgasm or Ejaculation needed");
+      return;
+    }
+    r.roseN = 0;
+  }
+  t.cur.pp = Math.max(0, t.cur.pp - 800);
+}
+["Clary Sage Oil", "Rose Oil", "Jasmine Oil", "Neroli Oil"].forEach(n =>
+  REG(n, { order: 5, stack: 3, applied: Object.assign({}, OIL_APPLIED) })
+);
+REG("Ginger Oil", {
+  order: 5,
+  applied: Object.assign({}, OIL_APPLIED, {
+    // whatever lowered the PP since the last look (r.pp0), it goes back; a Rest resets it, and so may Blurred Horizon
+    sync(w, r) {
+      if (!w.cur.blur && r.pp0 != null && (w.cur.pp | 0) < r.pp0) w.cur.pp = r.pp0;
+      r.pp0 = w.cur.pp | 0;
+    },
+    rest(w, r) {
+      delete r.pp0;
+    }
+  })
 });

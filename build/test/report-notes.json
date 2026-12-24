@@ -1,12 +1,6 @@
 {
  "note": "Curated notes for the unimplemented-entries report (build/test/report.js merges them with what the build finds). rows: plans for entries without effects; blocks: work groups; partial: entries that work in part; boosts: boost texts checked by hand.",
  "rows": {
-  "Modulated": {
-   "x": "Pleasant enough. No bonuses or penalties.",
-   "blk": "NONE",
-   "p": "Main Characteristic with no listed bonuses or penalties.",
-   "kind": "name only"
-  },
   "Support Slut": {
    "x": "They love servicing their Allies. The Character is free to become a Tool for their Allies. This will give them access to becoming a Willing Tool and One Additional Tool Form.",
    "blk": "GM",
@@ -21,12 +15,6 @@
   },
   "Perfect Pear": {
    "x": "Not too big. Not too small. No bonuses or penalties.",
-   "blk": "NONE",
-   "p": "Main Characteristic with no listed bonuses or penalties.",
-   "kind": "name only"
-  },
-  "Lovely Teat": {
-   "x": "Serviceable. No bonuses or penalties.",
    "blk": "NONE",
    "p": "Main Characteristic with no listed bonuses or penalties.",
    "kind": "name only"
@@ -367,12 +355,6 @@
    "p": "Narrative tool: stays rule text (user decision, 2026-10-23).",
    "kind": "none"
   },
-  "Seals of Ars Goetia": {
-   "x": "Engraved on a metal disk is a Seal, each design associated with a Demon. Holding a Seal\nwhile Summoning with use of Otherworldly Entity will call forth the Demon represented by that\nSeal. There are a Total of 72 Demons, each with their own Authority they can impose on\nReality. When Summoned, their A",
-   "blk": "GM",
-   "p": "Narrative tool: stays rule text (user decision, 2026-10-23).",
-   "kind": "none"
-  },
   "Photoacoustic Microphone": {
    "x": "An advanced Microphone that uses a laser instead of vibrations to transmit audio. Can extend\nthe distance of the following to affect Far and Distant Characters.\n\n- Sticks & Stones\n- High-Pitched Shriek\n- Draconic Spirit: Debilitating Roar\n- Ronove: Dictate\n- Command\n- Task\n- Triggered",
    "blk": "GM",
@@ -677,12 +659,6 @@
    "x": "10/10\n\nA Butt Plug with a decorative animal tail on its end. Touching the fake tail will send pleasurable\nsensations to the Wearer. It must be Equipped for its effect to take place. Lewd Rolls on their\nTail will force them to make a Tail Sensitivity Roll.",
    "blk": "IPE",
    "p": "Not automated after Item plan phase 2: Lewd Rolls on its tail force Tail Sensitivity Rolls.",
-   "kind": "none"
-  },
-  "Aphrodisiac Oil": {
-   "x": "A sweet-smelling substance. +10 to All Sensitivity Rolls to the Body Part it was applied to.\nCan be Stacked up to Three Times per Body Part.",
-   "blk": "IPE",
-   "p": "Plan phase 2: its effects while placed (placement, Roll Strength and OD already work).",
    "kind": "none"
   },
   "Tape": {
@@ -1186,7 +1162,86 @@
    "eff": "—"
   }
  ],
- "partial": [],
+ "partial": [
+  [
+   "Divine Right Hand",
+   "Nothing yet: new in the rulebook of 2026-12-24.",
+   "The whole Characteristic.",
+   "L"
+  ],
+  [
+   "Fresh Flora",
+   "Nothing yet: new in the rulebook of 2026-12-24.",
+   "The whole Characteristic (Roots, Photosynthesis, Aromatherapy, Dispersion, the Network), and its name on the Incompatible lists.",
+   "L"
+  ],
+  [
+   "Funny Funga",
+   "Nothing yet: new in the rulebook of 2026-12-24.",
+   "The whole Characteristic (Mushroom Cap, Mushroom Host, Spores, Mushroom Pieces), and the Items that name it.",
+   "L"
+  ],
+  [
+   "Armed & Dangerous",
+   "Nothing yet: new in the rulebook of 2026-12-24.",
+   "The whole Characteristic, with its Boosts.",
+   "M"
+  ],
+  [
+   "Burrow!",
+   "Nothing yet: new in the rulebook of 2026-12-24.",
+   "The whole Trait, with its Boost.",
+   "M"
+  ],
+  [
+   "Another One",
+   "Nothing yet: new in the rulebook of 2026-12-24.",
+   "The whole Trait, with its Boost.",
+   "S"
+  ],
+  [
+   "Denied",
+   "Nothing yet: new in the rulebook of 2026-12-24.",
+   "The whole Trait, with its Boost.",
+   "S"
+  ],
+  [
+   "Pyrokinesis",
+   "Nothing yet: new in the rulebook of 2026-12-24.",
+   "All 8 of its Traits.",
+   "L"
+  ],
+  [
+   "Electrokinesis",
+   "Nothing yet: new in the rulebook of 2026-12-24.",
+   "All 8 of its Traits.",
+   "L"
+  ],
+  [
+   "Glaciokinesis",
+   "Nothing yet: new in the rulebook of 2026-12-24.",
+   "All 8 of its Traits.",
+   "L"
+  ],
+  [
+   "Geokinesis",
+   "Nothing yet: new in the rulebook of 2026-12-24.",
+   "All 8 of its Traits.",
+   "L"
+  ],
+  [
+   "Aerokinesis",
+   "Nothing yet: new in the rulebook of 2026-12-24.",
+   "All 8 of its Traits.",
+   "L"
+  ],
+  [
+   "Hydrokinesis",
+   "Nothing yet: new in the rulebook of 2026-12-24.",
+   "All 8 of its Traits.",
+   "L"
+  ]
+ ],
  "boosts": [
   {
    "s": "Holy",
@@ -1253,220 +1308,92 @@
   "Items: Wearable Types": "Wearable Items",
   "Base: Lactation": "Lactation and Milk",
   "Items: Gags": "Gags (Items)",
-  "Maternal Symbol": "Moovement"
+  "Maternal Symbol": "Moovement",
+  "Body: Lewd Roll": "Fresh Flora",
+  "Handicapped": "Fresh Flora",
+  "Multi-Armed": "Divine Right Hand",
+  "Armless": "Divine Right Hand",
+  "Battle Dancer": "Fresh Flora",
+  "O.R.A.L. (Oxygen Recycler Artificial Lung)": "Funny Funga",
+  "Tsukumogami": "Armed & Dangerous",
+  "Dedicated Warrior": "Burrow!",
+  "Soul Rend": "Armed & Dangerous",
+  "Refined Gold": "Armed & Dangerous",
+  "Magic: Advanced Techniques": "Pyrokinesis",
+  "Base: Non-Human Parts": "Fresh Flora",
+  "Base: Escape Roll": "Fresh Flora",
+  "Base: AP": "Fresh Flora",
+  "Base: Evasion": "Fresh Flora",
+  "Body: Divine Right Hand": "Divine Right Hand",
+  "Body: Legless": "Divine Right Hand",
+  "Body: Fresh Flora": "Fresh Flora",
+  "Body: Photosynthesis": "Fresh Flora",
+  "Body: Aromatherapy": "Fresh Flora",
+  "Body: Dispersion": "Fresh Flora",
+  "Body: Establishing Network": "Fresh Flora",
+  "Body: Transporting": "Fresh Flora",
+  "Body: Mushroom Cap Requires HP To Be Used": "Funny Funga",
+  "Body: Mycelial Network": "Funny Funga",
+  "Body: Mushroom Host": "Funny Funga",
+  "Body: Infectious Spores": "Funny Funga",
+  "Body: Preventing & Removing Mushroom Host": "Funny Funga",
+  "Body: Edible Cap": "Funny Funga",
+  "Body: Mushroom Piece": "Funny Funga",
+  "Soul: Armed & Dangerous": "Armed & Dangerous",
+  "Magic: Heat Wave": "Pyrokinesis",
+  "Magic: Microwave": "Pyrokinesis",
+  "Magic: Sun Spot": "Pyrokinesis",
+  "Magic: Desertification": "Pyrokinesis",
+  "Magic: Explosive Power": "Pyrokinesis",
+  "Magic: EXPLOSION!": "Pyrokinesis",
+  "Magic: Super Heated": "Pyrokinesis",
+  "Magic: Passive": "Pyrokinesis",
+  "Magic: Path of Least Resistance": "Electrokinesis",
+  "Magic: Complete Circuit": "Electrokinesis",
+  "Magic: Strike Down": "Electrokinesis",
+  "Magic: Ghost In The Machine": "Electrokinesis",
+  "Magic: Hyper Impulse": "Electrokinesis",
+  "Magic: Twitch": "Electrokinesis",
+  "Magic: Cold Front": "Glaciokinesis",
+  "Magic: Frostbite": "Glaciokinesis",
+  "Magic: Popsicle": "Glaciokinesis",
+  "Magic: Frozen Coffin": "Glaciokinesis",
+  "Magic: Permafrost": "Glaciokinesis",
+  "Magic: Active": "Glaciokinesis",
+  "Magic: Icy Coating": "Glaciokinesis",
+  "Magic: Sinkhole": "Geokinesis",
+  "Magic: Seismic Sense": "Geokinesis",
+  "Magic: Unearth": "Geokinesis",
+  "Magic: Treasure Hunter": "Geokinesis",
+  "Magic: Weight": "Geokinesis",
+  "Magic: Type": "Geokinesis",
+  "Magic: Gemstone Love": "Geokinesis",
+  "Magic: Green Thumb": "Geokinesis",
+  "Magic: Pillar": "Geokinesis",
+  "Magic: Buoyancy Lock": "Aerokinesis",
+  "Magic: Tailwind": "Aerokinesis",
+  "Magic: Favorable Wind": "Aerokinesis",
+  "Magic: Cushion": "Aerokinesis",
+  "Magic: Updraft": "Aerokinesis",
+  "Magic: Blowout": "Aerokinesis",
+  "Magic: Purified Bubble": "Aerokinesis",
+  "Magic: Thin Air": "Aerokinesis",
+  "Magic: Downpour": "Hydrokinesis",
+  "Magic: Waterlogged": "Hydrokinesis",
+  "Magic: Dehydrate": "Hydrokinesis",
+  "Magic: Temperature Dial": "Hydrokinesis",
+  "Magic: Water Abstraction": "Hydrokinesis",
+  "Magic: Dense Pressure": "Hydrokinesis",
+  "Magic: Harmless Splash": "Hydrokinesis",
+  "Physical: Burrow!": "Burrow!",
+  "Physical: Another One": "Another One",
+  "Physical: Denied": "Denied"
  },
- "leftover": {
-  "Special Ammo": [
-   10,
-   "v233.ammoEra, v234.ammoElem, v254.ammoTrait"
-  ],
-  "Animalistic": [
-   10,
-   "v237.strange, v29.animForced"
-  ],
-  "Vore-ior": [
-   9,
-   "v238.voreEscape, v238.voreFull"
-  ],
-  "Transformative Mech Suit": [
-   9,
-   "mech.armor, v262.bbWilling (its reason lists only built parts)"
-  ],
-  "Push & Pull": [
-   9,
-   "pb5.pull, pb5.pullGroup"
-  ],
-  "Unseen Hand": [
-   7,
-   "v246.unseen, v246.unseenLewd"
-  ],
-  "Carry!": [
-   6,
-   "v248.carryForce, v248.carryEva"
-  ],
-  "Teleportation": [
-   5,
-   "v251.sky, v251.caught"
-  ],
-  "Level Drain": [
-   5,
-   "v251.drainEnemy, v251.drainTrait"
-  ],
-  "Scavenger": [
-   4,
-   "v254.dubious, bulk.scavQ"
-  ],
-  "Combo Craft": [
-   4,
-   "v251.comboUse; comboCat in reg/physical.js"
-  ],
-  "Prehensile Tail": [
-   3,
-   "v232.tailTypes, v255.tailType"
-  ],
-  "False Shapeshifter": [
-   3,
-   "v247.falseShape"
-  ],
-  "Hyper Sensitive Body": [
-   2,
-   "v251.hyperPart"
-  ],
-  "Technokinesis": [
-   2,
-   "v213.tkGrem, v213.tkVirus"
-  ],
-  "Ethereal": [
-   2,
-   "pb1.weightless"
-  ],
-  "Base: Items & Weight Capacity (WC)": [
-   1,
-   "v238.swap"
-  ],
-  "Base: Give": [
-   1,
-   "v238.swap"
-  ],
-  "Base: Swap": [
-   1,
-   "v238.swap"
-  ],
-  "Base: Physical Status Effects": [
-   1,
-   "v241.harm"
-  ],
-  "Explosive Crash": [
-   1,
-   "v245.blast"
-  ],
-  "Items: Shorts": [
-   1,
-   "v201.half"
-  ],
-  "Items: Dresses": [
-   1,
-   "v201.half"
-  ],
-  "Items: One-Piece": [
-   1,
-   "v201.half"
-  ],
-  "Items: Coat": [
-   1,
-   "v201.half"
-  ],
-  "Items: Jacket": [
-   1,
-   "v201.half"
-  ],
-  "Items: Robe": [
-   1,
-   "v201.half"
-  ],
-  "Items: Protective Gear": [
-   1,
-   "v201.half"
-  ],
-  "Enchanted Jewelry": [
-   1,
-   "v255.jewelry"
-  ],
-  "White Projectile": [
-   1,
-   "wingsGlued in reg/elevation.js"
-  ],
-  "Modification Tentacle": [
-   1,
-   "v240.modTent"
-  ],
-  "Fundamental Force Imbalance": [
-   1,
-   "v33.ffiItem; reg/mods-tsuku.js"
-  ],
-  "Item Proficiency": [
-   1,
-   "its Explosive Crash record (reg/item-expendables.js)"
-  ],
-  "Exchange": [
-   1,
-   "v247.exchange"
-  ],
-  "Reverse Shadow Puppetry": [
-   1,
-   "v246.reverse"
-  ],
-  "Anima": [
-   1,
-   "v229.animaDef"
-  ],
-  "Creampuff": [
-   1,
-   "cc6.creampuff"
-  ],
-  "Nurse": [
-   1,
-   "cc6.nurse"
-  ],
-  "Cold Storage": [
-   1,
-   "cc7.coldStorage"
-  ],
-  "Vacuum Jump!": [
-   1,
-   "gl26.PhysicalVacuumJump327"
-  ],
-  "Handyman": [
-   1,
-   "pbF3.repair"
-  ],
-  "Godly": [
-   1,
-   "cc16.godly"
-  ],
-  "Inferiority": [
-   1,
-   "v38.inferiority"
-  ],
-  "Vibrancy": [
-   1,
-   "v240.vibrancy"
-  ],
-  "Rolled Gauze": [
-   1,
-   "wire.gauze"
-  ],
-  "Umbrella": [
-   1,
-   "v248.umbrella"
-  ],
-  "Augmented Reality Visor": [
-   1,
-   "v239.scanner, v239.xray"
-  ],
-  "Strap-On Gag": [
-   1,
-   "v251.strapGag"
-  ],
-  "Strap-On Dildo": [
-   1,
-   "v252.exoCursed"
-  ],
-  "Exotic Dildo": [
-   1,
-   "v252.exoDildo"
-  ],
-  "Ass Onahole": [
-   1,
-   "b21.assOna"
-  ],
-  "Power Armor Upgrade": [
-   1,
-   "the battery's Mana Recovery into the Special Gemstone, reg/tech.js"
-  ],
-  "Divine Healer": [
-   1,
-   "v215.dhHeal, v215.dhRevive, v216.dhOverflow, v216.dhNecro, v285.healer, v285.dhAura"
-  ]
+ "leftover": {},
+ "nothing": {
+  "Passed": "a school report result: no bonus or penalty",
+  "Modulated": "\"Pleasant enough. No bonuses or penalties.\"",
+  "Lovely Teat": "\"Serviceable. No bonuses or penalties.\"",
+  "Seals of Ars Goetia": "the general rule of the 72 Seals, each of which is its own entry"
  }
 }

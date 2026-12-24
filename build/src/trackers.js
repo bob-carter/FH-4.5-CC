@@ -113,7 +113,7 @@ function onLanded(p, dealt) {
 function oprLanded(A, p) {
   if (!["Pussy", "Ass"].includes(p.using) || (A.cur.pp | 0) < 1000) return "";
   const b = A.cur.pp;
-  A.cur.pp = Math.max(0, b - 800);
+  ppCut(A);
   A.orgasms = (A.orgasms | 0) + 1;
   return " · Orgasm Pleasure Reduction (" + tabName(A) + ", " + p.using + "): PP " + b + " → " + A.cur.pp;
 }

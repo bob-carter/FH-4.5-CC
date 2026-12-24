@@ -1404,18 +1404,6 @@
    "s": "text",
    "why": "the Item categories (the Items book has their rules)"
   },
-  "Base|Items & Weight Capacity (WC)|Items need to be Equipped in order for them to be used. Equipping and Unequipping can be done for 1 ": {
-   "s": "gap",
-   "why": "Swap (two Allies switching an Equipped Item) isn't built (claim check v49)"
-  },
-  "Base|Give|An Equipped Item is either Equipped or put into the Inventory of an Ally.": {
-   "s": "gap",
-   "why": "Give puts the Item into the Ally's Inventory only; it can't be given Equipped (claim check v49)"
-  },
-  "Base|Swap|Two Allies switch One Equipped Item to each other. Requires Both Characters to spend AP.": {
-   "s": "gap",
-   "why": "Swap: two Allies switching an Equipped Item, both spending AP, isn't built (the partial table: General Item Mechanics)"
-  },
   "Base|Place|An Equipped Item can be either Equipped if the Item is Wearable or put into the Inventory of an Oppo": {
    "s": "gap",
    "why": "Place needs no Grapple Roll on the sheet (only the Opponent's Evasion Disabled) (claim check v49)"
@@ -3257,10 +3245,6 @@
    "s": "built",
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
-  "Base|Physical Status Effects|Triggered by Attacks with Silk Hiding Steel, Weapons, Surgical Precision, True Shapeshifter, Harm (H": {
-   "s": "gap",
-   "why": "Harm (Holy Version) inflicting Physical Status Effects (claim check v49)"
-  },
   "Base|Physical Status Effects|All Physical Status Effects can be prevented with a Successful Struggle Roll against the Attack Roll": {
    "s": "built",
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
@@ -3366,10 +3350,6 @@
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
   },
   "Base|Broken|- Augmented Reality Visor": {
-   "s": "built",
-   "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
-  },
-  "Base|Severed|With a single stroke, a Character can cleanly bisect Tentacles, Tails, and Tongues. This will Reduce": {
    "s": "built",
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
   },
@@ -4531,10 +4511,6 @@
    "s": "built",
    "where": "entry Explosive Crash (its data / registry record)"
   },
-  "Items|Blast Radius|How far reaching the Damage of the Explosive is. The Weight of the Explosive is Multiplied depending": {
-   "s": "gap",
-   "why": "Explosive Crash set off early by damage to its carrier: the carrier takes it; the blast on the other characters in its radius is by hand (a thrown one reaches them all)"
-  },
   "Items|Blast Radius|| | Weight Multiplier": {
    "s": "built",
    "where": "entry Explosive Crash (its data / registry record)"
@@ -4639,10 +4615,6 @@
    "s": "built",
    "where": "Rolled Gauze: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Rolled Gauze|Best used for really bad injuries. Temporarily Negates Bleed on a Body Part and Doubles All HP Recov": {
-   "s": "gap",
-   "why": "Rolled Gauze: HP recovered doubled on its body part (the partial table)"
-  },
   "Items|Povidone-Iodine Wipe|Active | OD: 1/1 | Held | Cost: 1 AP | Number of Uses: 1": {
    "s": "built",
    "where": "Povidone-Iodine Wipe: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -4688,12 +4660,8 @@
    "where": "entry Quick Treatments (its data / registry record)"
   },
   "Items|Special Ammo|Passive | Weight: Varies | Held | OD: 1/1 | Requires A Ranged Weapon To Use": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): A Ranged Weapon To Use"
-  },
-  "Items|Special Ammo|Sometimes normal projectiles are not enough for the job. Thankfully, your Character has a supply of ": {
-   "s": "gap",
-   "why": "Only the Amount of EPD is chosen (the Power tiers); the Era and the Trait aren't (the Special Ammo row)"
+   "s": "text",
+   "why": "its Requires line isn't a list of entries, so it is shown as text and not enforced; what it does is checked"
   },
   "Items|Special Ammo|Each individual piece of Ammo is considered an Item. To use Ammo, it must be Equipped to a Ranged We": {
    "s": "built",
@@ -4735,39 +4703,7 @@
    "s": "gap",
    "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
-  "Items|Energy|Ammo such as Flamer Fuel and Energy Cells belong in this category. 1 AP to Equip up to Any Amount of": {
-   "s": "gap",
-   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
-  },
   "Items|Trait|Each individual piece of Ammo can be given a Physical Trait or Imbued with a Pure Elemental.": {
-   "s": "gap",
-   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
-  },
-  "Items|Trait|Below are the Physical Traits that can be given to Ammo:": {
-   "s": "gap",
-   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
-  },
-  "Items|Trait|- Full Force": {
-   "s": "gap",
-   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
-  },
-  "Items|Trait|- Up Close & Personal": {
-   "s": "gap",
-   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
-  },
-  "Items|Trait|- Armor Piercing Blow": {
-   "s": "gap",
-   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
-  },
-  "Items|Trait|- No Need For Spells": {
-   "s": "gap",
-   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
-  },
-  "Items|Trait|- Quick Strike": {
-   "s": "gap",
-   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
-  },
-  "Items|Trait|- Whirlwind Dance": {
    "s": "gap",
    "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
@@ -10903,10 +10839,6 @@
    "s": "built",
    "where": "entry Enchanted Jewelry (its data / registry record)"
   },
-  "Items|Enchanted Jewelry|When creating their Character Sheet, place the additional Mana in its own section below their Main M": {
-   "s": "gap",
-   "why": "Enchanted Jewelry: the Mana in its own section below the Main Mana Meter, one line per Accessory (text sheet) (claim check v49)"
-  },
   "Items|Mana [MP] : 1000/1000 (D100)|Accessory [Name of Body Part its Equipped To] [MP] : X/X": {
    "s": "gap",
    "why": "Enchanted Jewelry: the text sheet shows one total line \"Accessory [MP] : X/X\", not one line per Accessory with the Body Part it is Equipped To (claim check v46 sample)"
@@ -12403,10 +12335,6 @@
    "s": "gap",
    "why": "Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0)"
   },
-  "Items|Scanner|The Player or GM of a Scanned Opponent, if they wish, can provide extra information about their Char": {
-   "s": "gap",
-   "why": "Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0)"
-  },
   "Items|Aim Assist|An advanced program capable of judging distance, potential discrepancies caused by wind drift, and m": {
    "s": "built",
    "where": "entry Augmented Reality Visor (its data / registry record)"
@@ -13079,10 +13007,6 @@
    "s": "gap",
    "why": "Strap-On Gag: Violate Rolls against it and with the wearer's Head; Exotic / Cursed Dildo properties (the partial table)"
   },
-  "Items|Strap-On Gag|Max Penetration: Stage 5. Prevents Oral Penetration and using Consumables.": {
-   "s": "gap",
-   "why": "Max Penetration: Stage 5 belongs to Violate Rolls against the Strap-On Gag, which aren't built (the Strap-On Gag row); blocking Oral Penetration and Consumables is"
-  },
   "Items|Funnel Gag|Passive | Initiated By Grapple | Weight: Medium | Wearable: Body Adornment | Roll Strength: 50 | OD ": {
    "s": "built",
    "where": "Funnel Gag: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -13231,10 +13155,6 @@
    "s": "gap",
    "why": "Strap-On Dildo: no behaviour (Not automated after Item plan phase 2: Worn Dildo with Exotic / Cursed properties; Max Stage 5.)"
   },
-  "Items|Strap-On Dildo|Only One Strap-On Dildo can be Equipped at one time. Cannot be Equipped while Pussy is being Penetra": {
-   "s": "gap",
-   "why": "Strap-On Dildo: no behaviour (Not automated after Item plan phase 2: Worn Dildo with Exotic / Cursed properties; Max Stage 5.)"
-  },
   "Items|Double-Sided Dildo|Active | Initiated By Violate | Weight: Medium | Held | OD 25/25": {
    "s": "built",
    "where": "Double-Sided Dildo: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -13248,10 +13168,6 @@
    "where": "Exotic Dildo: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Exotic Dildo|Tired of normal, human-like Dildo? Want something a little more… Exotic? Why don't you give these a ": {
-   "s": "gap",
-   "why": "Exotic Dildo: no behaviour (Not automated after Item plan phase 2: Exotic Meat effects through the dildo.)"
-  },
-  "Items|Exotic Dildo|Only One Exotic Meat per Exotic Dildo.": {
    "s": "gap",
    "why": "Exotic Dildo: no behaviour (Not automated after Item plan phase 2: Exotic Meat effects through the dildo.)"
   },
@@ -13282,10 +13198,6 @@
   "Items|Ass Onahole|Active | Initiated By Violate | Weight: Medium | Held | OD 10/10": {
    "s": "built",
    "where": "Ass Onahole: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
-  "Items|Choose Only One Option Per Onahole|Gripping | PP gained is Doubled.": {
-   "s": "gap",
-   "why": "Ass Onahole: no behaviour (Not automated after Item plan phase 2: The model options (HP 30, Lewd initiation, PP, no delaying).)"
   },
   "Items|Voodoo Onahole|Active | Initiated By Violate | Weight: Medium | Held | OD 10/10": {
    "s": "built",
@@ -13362,30 +13274,6 @@
   "Items|Lube|A slipperary, wet substance. Gives +10 Violate Roll when used on a Cock, Tentacle, Fingers, or Vibra": {
    "s": "built",
    "where": "entry Lube (its data / registry record)"
-  },
-  "Items|Aphrodisiac Oil|Active | Initiated By Lewd | Weight: Light | Held | OD 1/1": {
-   "s": "built",
-   "where": "Aphrodisiac Oil: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
-  "Items|Aphrodisiac Oil|A sweet-smelling substance. +10 to All Sensitivity Rolls to the Body Part it was applied to. Can be ": {
-   "s": "built",
-   "where": "entry Aphrodisiac Oil (its data / registry record)"
-  },
-  "Items|Sedative Oil|Active | Initiated By Lewd | Weight: Light | Held | OD 1/1": {
-   "s": "built",
-   "where": "Sedative Oil: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
-  "Items|Sedative Oil|A flowery-smelling substance. -10 to Escape and Struggle Rolls. Can be stacked up to Three Times.": {
-   "s": "built",
-   "where": "entry Sedative Oil (its data / registry record)"
-  },
-  "Items|Brainwash Oil|Active | Initiated By Lewd | Weight: Light | Held | OD 1/1": {
-   "s": "built",
-   "where": "Brainwash Oil: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
-  "Items|Brainwash Oil|A woody-smelling substance. -10 to Resistance Rolls. Can be stacked up to Three Times.": {
-   "s": "built",
-   "where": "entry Brainwash Oil (its data / registry record)"
   },
   "Items|Tape|Active | Initiated By Grapple | Weight: Feathery | Wearable: Over Adornment | Roll Strength: 25 | OD": {
    "s": "built",
@@ -15337,10 +15225,6 @@
    "s": "built",
    "where": "Shorts group: storing items inside, Serpentine Creature limit"
   },
-  "Items|Shorts|A piece of clothing worn on the lower part of the Body that goes from the Hips to above the knee of ": {
-   "s": "gap",
-   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
-  },
   "Items|Shorts|Items can be stored inside the Shorts, preventing them from being Targeted and reducing their Weight": {
    "s": "built",
    "where": "Shorts group: storing items inside, Serpentine Creature limit"
@@ -15365,10 +15249,6 @@
    "s": "built",
    "where": "Dresses group: the −10 at the Genitalia"
   },
-  "Items|Dresses|A one-piece Outfit that consists of a bodice attached to a Skirt. Cannot be Taken during Battle unle": {
-   "s": "gap",
-   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
-  },
   "Items|Dresses|Characters attempting to Target the Genitalia of the wearer with a Lewd or Violate Roll will be give": {
    "s": "built",
    "where": "Dresses group: the −10 at the Genitalia"
@@ -15376,10 +15256,6 @@
   "Items|One-Piece|Passive | Equipped To: Shoulders | Weight: Feathery": {
    "s": "built",
    "where": "One-Piece group rule text (parsed: noTake)"
-  },
-  "Items|One-Piece|An Outfit that combines both top and bottom for ease of wear and style. Cannot be Taken during Battl": {
-   "s": "gap",
-   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Overwear|- Outerwear": {
    "s": "skip",
@@ -15409,10 +15285,6 @@
    "s": "built",
    "where": "Coat group: immunities on covered parts (reg/item.js imCov; cloth.worn)"
   },
-  "Items|Coat|Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down).": {
-   "s": "gap",
-   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
-  },
   "Items|Jacket|Passive | Equipped To: Shoulders | Weight: Feathery": {
    "s": "built",
    "where": "Jacket group rule text (parsed: noTake)"
@@ -15421,17 +15293,9 @@
    "s": "flavour",
    "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
-  "Items|Jacket|Cannot be Taken during Battle even when Evasion is Disabled unless the Shoulders and All Arm CD have": {
-   "s": "gap",
-   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
-  },
   "Items|Robe|Passive | Equipped To: Shoulders | Weight: Light": {
    "s": "built",
    "where": "Robe group: MR doubled (reg/item.js caps; cloth.worn)"
-  },
-  "Items|Robe|A long, loose-fitting garment with sleeves that flows down the whole body. Cannot be Taken during Ba": {
-   "s": "gap",
-   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Robe|Each Robe is deeply intertwined with cultural and religious ties to the society that created them. M": {
    "s": "built",
@@ -15444,10 +15308,6 @@
   "Items|Protective Gear|These Clothing provide protection from specific hazards. Each one will state what hazard they reduce": {
    "s": "text",
    "why": "Protective Gear: the group heading (its pieces state their own rules) and its introduction"
-  },
-  "Items|Protective Gear|Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down).": {
-   "s": "gap",
-   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Environmental Suit & Helmet|These Suits are a specialized form of personal protective equipment designed to minimize danger to t": {
    "s": "built",
@@ -16116,14 +15976,6 @@
   "Body|Hyper Sensitive Body|For the Body Part, Lewd Rolls will be able to Target it whenever Non-Erotic is Exposed for the Appro": {
    "s": "gap",
    "why": "Hyper Sensitive Body: the chosen Body Part becoming Lewd-Targetable when Non-Erotic is Exposed (claim check v50)"
-  },
-  "Body|Hyper Sensitive Body|- Upper Portion | Small of the Back / Neck / Ears / Armpits / Etc": {
-   "s": "gap",
-   "why": "Hyper Sensitive Body: the Upper Portion's places (claim check v50)"
-  },
-  "Body|Hyper Sensitive Body|- Lower Portion | Thighs / Stomach / Feet / Etc": {
-   "s": "gap",
-   "why": "Hyper Sensitive Body: the Lower Portion's places (claim check v50)"
   },
   "Body|Hyper Sensitive Body|The Non-Erotic Sensitivity Roll for the Chosen Body Part will be given an Additive Modifier in excha": {
    "s": "built",
@@ -19373,10 +19225,6 @@
    "s": "gap",
    "why": "Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34)"
   },
-  "Body|Physical Only|Milking Organ | +1 AP for Violate against Cock or Tentacle.": {
-   "s": "gap",
-   "why": "Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34)"
-  },
   "Body|Physical Only|Bouncy | +1 AP for Position Changing.": {
    "s": "gap",
    "why": "Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34)"
@@ -19388,14 +19236,6 @@
   "Body|Spell Only|Silky | +100 MM": {
    "s": "built",
    "where": "entry Prehensile Tail (its data / registry record)"
-  },
-  "Body|Spell Only|Mesmerizing | +1 AP for Hallucikinesis": {
-   "s": "gap",
-   "why": "Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34)"
-  },
-  "Body|Spell Only|Desirable | +1 AP for Erokinesis": {
-   "s": "gap",
-   "why": "Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34)"
   },
   "Body|Any|Talented | Can use both Physical Offensive Rolls and Spells.": {
    "s": "gap",
@@ -19953,10 +19793,6 @@
    "s": "built",
    "where": "entry Serpentine Creature (its data / registry record)"
   },
-  "Body|Serpentine Creature|Incompatible with Multi-Legged.": {
-   "s": "built",
-   "where": "entry Serpentine Creature (its data / registry record)"
-  },
   "Body|Exotic Meat|Requires Any Cock Characteristic.": {
    "s": "built",
    "where": "Exotic Meat: meta line (requirements and costs read from it)"
@@ -20082,10 +19918,6 @@
    "where": "entry Multi-Legged (its data / registry record)"
   },
   "Body|Multi-Legged|The Character will be capable of inflicting Knock Down if they have Armless.": {
-   "s": "built",
-   "where": "entry Multi-Legged (its data / registry record)"
-  },
-  "Body|Multi-Legged|Incompatible with Handicapped: Missing Leg, Legless, and Serpentine Creature.": {
    "s": "built",
    "where": "entry Multi-Legged (its data / registry record)"
   },
@@ -22165,43 +21997,7 @@
    "s": "built",
    "where": "Vore-ior / Unbirth stages: the swallower Sensitivity Roll uses the Devour stage (devourStage, actions-sens.js), Attack disabled from Stage 3, Defeat at Stage 6 (Vore-ior always defeatAt; more.js devour); check v187.voreStages"
   },
-  "Body|Vore-ior|Unlike a normal Stage of Penetration, it is impossible for the Opponent to Challenge them with their": {
-   "s": "gap",
-   "why": "Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not"
-  },
   "Body|Vore-ior|Once they completely devour someone, the extra pounds on their stomach will take their toll. AP for ": {
-   "s": "gap",
-   "why": "Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not"
-  },
-  "Body|Vore-ior|Mini | -10": {
-   "s": "gap",
-   "why": "Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not"
-  },
-  "Body|Vore-ior|Shorty | -15": {
-   "s": "gap",
-   "why": "Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not"
-  },
-  "Body|Vore-ior|Petite | -20": {
-   "s": "gap",
-   "why": "Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not"
-  },
-  "Body|Vore-ior|Standard | -25": {
-   "s": "gap",
-   "why": "Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not"
-  },
-  "Body|Vore-ior|Lanky | -30": {
-   "s": "gap",
-   "why": "Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not"
-  },
-  "Body|Vore-ior|Statuesque | -35": {
-   "s": "gap",
-   "why": "Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not"
-  },
-  "Body|Vore-ior|Giant | -40": {
-   "s": "gap",
-   "why": "Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not"
-  },
-  "Body|Vore-ior|If the Character has Super Giant or is under the Effects of Monumental / Magnificent Embiggen, they ": {
    "s": "gap",
    "why": "Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not"
   },
@@ -22394,10 +22190,6 @@
    "where": "entry Modification Tentacle (its data / registry record)"
   },
   "Body|Modification Tentacle|Depending on what Penalty is chosen, they can Permanently lose or change Certain Body Characteristic": {
-   "s": "gap",
-   "why": "Modification Tentacle: the tier drop every second change (and losing Secondaries that need the old Main) is only noted (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Modification Tentacle|Any Secondary Characteristics that require a Specific Main Characteristic will be lost. They are fre": {
    "s": "gap",
    "why": "Modification Tentacle: the tier drop every second change (and losing Secondaries that need the old Main) is only noted (Body read claim by claim, 2026-10-29)"
   },
@@ -23381,10 +23173,6 @@
   "Soul|Vulnerability|Vehement | -1 Corruption. Cannot go beyond -200. | -1 Resistance Against Curse.": {
    "s": "built",
    "where": "entry Fundamental Force Imbalance (its data / registry record)"
-  },
-  "Soul|Resilience|Physical | +1 Physical Damage Negation. | -1 Max Total ID. Cannot be dropped below 1 ID.": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Tsukumogami Ideal: Resilience (Physical: +1 Physical Damage Negation, −1 Max Total ID) isn't built (the ledger filed it under Fundamental Force Imbalance)"
   },
   "Soul|Resilience|Magic | +1 Spell Damage Negation. | -5 Max Total MM. Cannot be dropped below 0 MM.": {
    "s": "built",
@@ -25764,10 +25552,6 @@
    "s": "built",
    "where": "entry Battle Dancer (its data / registry record)"
   },
-  "Soul|Battle Dancer|Incompatible with Serpentine Creature and Multi-Tailed: Immediate.": {
-   "s": "built",
-   "where": "entry Battle Dancer (its data / registry record)"
-  },
   "Soul|Apothecary|Tonics. Potions. Poisons. Concoctions. The Character can whip up all matter of chemical cocktails fo": {
    "s": "built",
    "where": "entry Apothecary (its data / registry record)"
@@ -27060,10 +26844,6 @@
    "s": "gap",
    "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
   },
-  "Soul|Requires Mana Barrier|While in Full Mech Mode, the Character will have access to an advanced AI that can assist with regul": {
-   "s": "gap",
-   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
-  },
   "Soul|Manual|Users will take full control of employing their Mana Barrier. No changes to how Mana Barrier is used": {
    "s": "gap",
    "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
@@ -27176,27 +26956,11 @@
    "s": "gap",
    "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
   },
-  "Soul|Power Source|Selecting an Elemental to serve as a Power Source will not reduce the Total Amount of Traits the Cha": {
-   "s": "gap",
-   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
-  },
   "Soul|Power Source|Enables Characters with the following to use Spells, Barriers (Mana and Chastity), remove Curses and": {
    "s": "gap",
    "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
-  "Soul|Power Source|- Mundane": {
-   "s": "gap",
-   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
-  },
-  "Soul|Power Source|- One Spell Pony": {
-   "s": "gap",
-   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
-  },
   "Soul|Power Source|- Chosen Discipline": {
-   "s": "gap",
-   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
-  },
-  "Soul|Power Source|- Dedicated Warrior": {
    "s": "gap",
    "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
@@ -27253,22 +27017,6 @@
    "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Increased Size|- Lanky": {
-   "s": "gap",
-   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
-  },
-  "Soul|Increased Size|- Statuesque": {
-   "s": "gap",
-   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
-  },
-  "Soul|Increased Size|- Giant": {
-   "s": "gap",
-   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
-  },
-  "Soul|Increased Size|- Unneeded Aggression": {
-   "s": "gap",
-   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
-  },
-  "Soul|Increased Size|- Intimidation": {
    "s": "gap",
    "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
@@ -29049,30 +28797,6 @@
    "s": "gap",
    "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
   },
-  "Magic|Combat (Requires Polemokinesis)|- Whirlwind Dance": {
-   "s": "gap",
-   "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
-  },
-  "Magic|Combat (Requires Polemokinesis)|- Weapon Mastery": {
-   "s": "gap",
-   "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
-  },
-  "Magic|Combat (Requires Polemokinesis)|- Full Force": {
-   "s": "gap",
-   "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
-  },
-  "Magic|Combat (Requires Polemokinesis)|- Armor Piercing Blow": {
-   "s": "gap",
-   "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
-  },
-  "Magic|Combat (Requires Polemokinesis)|- Reversal": {
-   "s": "gap",
-   "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
-  },
-  "Magic|Combat (Requires Polemokinesis)|- Deflect": {
-   "s": "gap",
-   "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
-  },
   "Magic|Combat (Requires Polemokinesis)|Weapon Mastery and Double Cast can be used together, giving Two Additional Unseen Hand Offensive Rol": {
    "s": "gap",
    "why": "Unseen Hand: Weapon Mastery and Double Cast together (Two Additional Unseen Hand Offensive Rolls) isn't built (claim check v33)"
@@ -29096,10 +28820,6 @@
   "Magic|Passive|Elemental Magic cannot be applied to Unseen Hand.": {
    "s": "built",
    "where": "fixed in v0.6.4.9 (Phase 1 sample failure); rules check p1.unseenImbue"
-  },
-  "Magic|Corruption Stage: Sinful Or Higher|Active | Lewd & Violate Roll | Immediate Spell | Single-Target | Tier: Moderate": {
-   "s": "gap",
-   "why": "Unseen Hand: the Sinful Lewd & Violate use (Far / Distant, Evasion allowed, Penetration Stage kept) isn't built (claim check v33)"
   },
   "Magic|Corruption Stage: Sinful Or Higher|Lewd or Violate Rolls can be used against Far & Distant Characters to molest them. Unlike regular Vi": {
    "s": "gap",
@@ -29284,42 +29004,6 @@
   "Magic|Push & Pull|Ex: #2": {
    "s": "flavour",
    "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
-  },
-  "Magic|Push & Pull|- Group 1 #4": {
-   "s": "gap",
-   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
-  },
-  "Magic|Push & Pull|- Members #3": {
-   "s": "gap",
-   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
-  },
-  "Magic|Push & Pull|- Character B #7": {
-   "s": "gap",
-   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
-  },
-  "Magic|Push & Pull|- Character A #6": {
-   "s": "gap",
-   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
-  },
-  "Magic|Push & Pull|- Distant #6": {
-   "s": "gap",
-   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
-  },
-  "Magic|Push & Pull|- Caster #6": {
-   "s": "gap",
-   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
-  },
-  "Magic|Push & Pull|- Caster #7": {
-   "s": "gap",
-   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
-  },
-  "Magic|Push & Pull|- Distant #7": {
-   "s": "gap",
-   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
-  },
-  "Magic|Push & Pull|- Group 1 #5": {
-   "s": "gap",
-   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
   },
   "Magic|Fling|Active | Neutral Action (For Opponent Being Moved) | Attack Roll (For Second Opponent) | Immediate S": {
    "s": "built",
@@ -29600,10 +29284,6 @@
   "Magic|Technokinesis|Cast Certain Tech Savvy Traits as Spells to manipulate technology with the power of Magic! Due to co": {
    "s": "built",
    "where": "entry Technokinesis (its data / registry record)"
-  },
-  "Magic|Virtual Illness|Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any": {
-   "s": "gap",
-   "why": "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
   },
   "Magic|Virtual Illness|Virus HP is Determined by Spell Tier.": {
    "s": "gap",
@@ -29889,26 +29569,6 @@
    "s": "gap",
    "why": "Teleportation: Teleporting Another Character only Once per Turn isn't enforced (claim check v34)"
   },
-  "Magic|Vertical Distance|- Unseen Hand": {
-   "s": "gap",
-   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
-  },
-  "Magic|Vertical Distance|- Teleportation": {
-   "s": "gap",
-   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
-  },
-  "Magic|Vertical Distance|- Reverse": {
-   "s": "gap",
-   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
-  },
-  "Magic|Vertical Distance|- Exchange": {
-   "s": "gap",
-   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
-  },
-  "Magic|Vertical Distance|- Portal Creation": {
-   "s": "gap",
-   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
-  },
   "Magic|Vertical Distance|All Apparel, with the exception of Armor, will be left unharmed by the fall.": {
    "s": "gap",
    "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
@@ -29932,10 +29592,6 @@
   "Magic|Exchange|All Unresolved Spells and Physical Actions made with a Ranged Weapon, Sharpshooter, Vacuum Blast, or": {
    "s": "gap",
    "why": "Exchange redirecting Unresolved Spells and Ranged Physical Actions to whoever was switched (claim check v50)"
-  },
-  "Magic|Exchange|Physical Actions that require the Target to be Near will continue unhindered to either Any Character": {
-   "s": "gap",
-   "why": "Exchange: Unresolved Physical Actions that need the Target Near don't continue to a Near character after the swap; they stay with their original target (claim check v28 sample)"
   },
   "Magic|Exchange|Only Dropped Items can be Switched with a Character.": {
    "s": "gap",
@@ -30682,8 +30338,8 @@
    "where": "entry Immoveable (its data / registry record)"
   },
   "Magic|Ethereal|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental | Requires": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Weightless / Target Must Have Feather Weight"
+   "s": "text",
+   "why": "its Requires line isn't a list of entries, so it is shown as text and not enforced; what it does is checked"
   },
   "Magic|Ethereal|Immensely strengthens the Effects of Feather Weight.": {
    "s": "built",
@@ -30704,10 +30360,6 @@
   "Magic|Ethereal|- Weight Capacity is set to Zero.": {
    "s": "built",
    "where": "entry Ethereal (its data / registry record)"
-  },
-  "Magic|Ethereal|Can freely Change Position while Threatened or Surrounded. Casting Ethereal on anybody or anything u": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Ethereal on someone under Weightless adds to it instead of overriding it (Evasion +100 over Feather Weight, not +75)"
   },
   "Magic|Gravity Well|Active | Neutral Action | Sustained Spell | Omni | Tier: Major": {
    "s": "built",
@@ -30926,10 +30578,6 @@
    "where": "entry Reverse Shadow Puppetry (its data / registry record)"
   },
   "Magic|Reverse Shadow Puppetry|The Shadow must be Near the Caster for Reverse Shadow Puppetry to be used and will Cost the Caster t": {
-   "s": "gap",
-   "why": "Reverse Shadow Puppetry: main effect missing for these: only freeing the Bound parts is built; the Shadow's AP / Mana / Roll Strength, the Advanced Puppetry exception and the Same Body Parts condition are left to the player (claim check v5, 2026-11-24)"
-  },
-  "Magic|Reverse Shadow Puppetry|While Reverse Shadow Puppetry allows for perfect mimicry, the changes by Advanced Puppetry will not ": {
    "s": "gap",
    "why": "Reverse Shadow Puppetry: main effect missing for these: only freeing the Bound parts is built; the Shadow's AP / Mana / Roll Strength, the Advanced Puppetry exception and the Same Body Parts condition are left to the player (claim check v5, 2026-11-24)"
   },
@@ -32678,8 +32326,8 @@
    "where": "entry Innocence (its data / registry record)"
   },
   "Magic|Divine Healer|Passive | Requires Any Vitakinesis": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Any Vitakinesis"
+   "s": "text",
+   "why": "its Requires line isn't a list of entries, so it is shown as text and not enforced; what it does is checked"
   },
   "Magic|Corruption Stage: Blessed|Healing so amazing it almost feels like divine intervention. All Vitakinesis Traits have been Improv": {
    "s": "gap",
@@ -32724,10 +32372,6 @@
   "Magic|Active|Mastery of Soul. With this power, they can Imbue spiritual power into Spells and Physical Actions fo": {
    "s": "built",
    "where": "entry Anima (its data / registry record)"
-  },
-  "Magic|Imbuement Effect|Anima can be Imbued into Spells, Physical Actions, Shields, and Mana Barriers. Regardless of what is": {
-   "s": "gap",
-   "why": "Anima Imbued into Shields and Mana Barriers (and their rolls replaced with Resistance Rolls) (claim check v49)"
   },
   "Magic|Imbuement Effect|Any use of Anima will Reduce the Max HP of the Character. This can be taken from Any Body Part. Any ": {
    "s": "built",
@@ -32922,26 +32566,6 @@
    "why": "Level Drain: an Enemy keeping the stolen Stat Bonuses and Traits, the Levels returned if the Drainer is Defeated by them, and the Max of Five per Battle aren't built (claim check v33)"
   },
   "Magic|Enemy|The Penalties they receive depends on their Enemy Tier. All Max HP Loss is Rounded Down. Which is se": {
-   "s": "gap",
-   "why": "Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33)"
-  },
-  "Magic|2. Max Mana Loss|Lowly | 100% | 200": {
-   "s": "gap",
-   "why": "Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33)"
-  },
-  "Magic|2. Max Mana Loss|Monstrous | 80% | 400": {
-   "s": "gap",
-   "why": "Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33)"
-  },
-  "Magic|2. Max Mana Loss|Devil | 60% | 600": {
-   "s": "gap",
-   "why": "Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33)"
-  },
-  "Magic|2. Max Mana Loss|Fiend | 40% | 800": {
-   "s": "gap",
-   "why": "Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33)"
-  },
-  "Magic|2. Max Mana Loss|Lord | 20% | 1000": {
    "s": "gap",
    "why": "Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33)"
   },
@@ -33585,18 +33209,6 @@
    "s": "built",
    "where": "entry False Shapeshifter (its data / registry record)"
   },
-  "Magic|False Shapeshifter|- General": {
-   "s": "gap",
-   "why": "False Shapeshifter: the General, Upper and Lower Main Characteristics other than Form and Breast aren't offered (only their Secondaries) (claim check v33)"
-  },
-  "Magic|False Shapeshifter|- Upper": {
-   "s": "gap",
-   "why": "False Shapeshifter: the General, Upper and Lower Main Characteristics other than Form and Breast aren't offered (only their Secondaries) (claim check v33)"
-  },
-  "Magic|False Shapeshifter|- Lower": {
-   "s": "gap",
-   "why": "False Shapeshifter: the General, Upper and Lower Main Characteristics other than Form and Breast aren't offered (only their Secondaries) (claim check v33)"
-  },
   "Magic|False Shapeshifter|- Bestial": {
    "s": "built",
    "where": "entry False Shapeshifter (its data / registry record)"
@@ -33846,8 +33458,8 @@
    "where": "entry Suckle (its data / registry record)"
   },
   "Magic|Creampuff|Active | Attack Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Moderate | Requires Milk": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk"
+   "s": "text",
+   "why": "its Requires line isn't a list of entries, so it is shown as text and not enforced; what it does is checked"
   },
   "Magic|Creampuff|Inflicts SD on Opponents with high speed milky blasts by spending MJ. The SD is Equivalent to the Am": {
    "s": "built",
@@ -33878,8 +33490,8 @@
    "where": "entry Moovement (its data / registry record)"
   },
   "Magic|Nurse|Active | Cost: 1 AP | Requires Milk": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk"
+   "s": "text",
+   "why": "its Requires line isn't a list of entries, so it is shown as text and not enforced; what it does is checked"
   },
   "Magic|Nurse|The Character can feed Any Near, Far, or Distant Character with Milk. When used against Opponents, t": {
    "s": "built",
@@ -33902,8 +33514,8 @@
    "where": "entry Refresh (its data / registry record)"
   },
   "Magic|Cold Storage|Passive | Requires Milk": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk"
+   "s": "text",
+   "why": "its Requires line isn't a list of entries, so it is shown as text and not enforced; what it does is checked"
   },
   "Magic|Cold Storage|Any MJ gathered in Battle will be retained after it has Ended.": {
    "s": "built",
@@ -34410,8 +34022,8 @@
    "where": "entry Jump! (its data / registry record)"
   },
   "Physical|Vacuum Jump!|Active | Cost: 1 AP per Turn | Neutral Action | Requires Jump! & Legs": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Jump! & Legs"
+   "s": "text",
+   "why": "its Requires line isn't a list of entries, so it is shown as text and not enforced; what it does is checked"
   },
   "Physical|Vacuum Jump!|They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Red": {
    "s": "built",
@@ -34484,30 +34096,6 @@
   "Physical|Corruption Stage: Sinful Or Higher|Opponents can be forcibly placed on the Character, Disabling their Evasion and allowing any Allies r": {
    "s": "gap",
    "why": "Carry!: forcibly placing an Opponent on the Character (Sinful or higher: Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words, Stage 6 Penetration) isn't built; only carrying an Ally (claim check v30 sample)"
-  },
-  "Physical|Corruption Stage: Sinful Or Higher|- Lift": {
-   "s": "gap",
-   "why": "Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31)"
-  },
-  "Physical|Corruption Stage: Sinful Or Higher|- Teleportation": {
-   "s": "gap",
-   "why": "Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31)"
-  },
-  "Physical|Corruption Stage: Sinful Or Higher|- Exchange": {
-   "s": "gap",
-   "why": "Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31)"
-  },
-  "Physical|Corruption Stage: Sinful Or Higher|- Hypnotic Suggestion": {
-   "s": "gap",
-   "why": "Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31)"
-  },
-  "Physical|Corruption Stage: Sinful Or Higher|- Honeyed Words": {
-   "s": "gap",
-   "why": "Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31)"
-  },
-  "Physical|Corruption Stage: Sinful Or Higher|- Stage 6 Penetration": {
-   "s": "gap",
-   "why": "Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31)"
   },
   "Physical|Corruption Stage: Sinful Or Higher|Opponents who have been forced to ride can remove themselves at the cost of 1 AP. However, if they a": {
    "s": "gap",
@@ -35681,10 +35269,6 @@
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
   },
-  "Physical|Roll Table|10 | Attack": {
-   "s": "gap",
-   "why": "short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (10: Attack) isn't looked up"
-  },
   "Physical|Roll Table|11 | Lewd": {
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
@@ -35752,10 +35336,6 @@
   "Physical|Roll Table|27 | Pure Terra": {
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
-  },
-  "Physical|Roll Table|28 | Pure Ventus": {
-   "s": "gap",
-   "why": "short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (28: Pure Ventus) isn't looked up"
   },
   "Physical|Roll Table|29 | Pure Nympha": {
    "s": "built",
@@ -35880,10 +35460,6 @@
   "Physical|Roll Table|59 | Vulnerable": {
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
-  },
-  "Physical|Roll Table|60 | Weakness": {
-   "s": "gap",
-   "why": "short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (60: Weakness) isn't looked up"
   },
   "Physical|Something Questionable|A Dubious Pacification Equipment that makes you question why it's there. Roll a 72 Sided Dice to Det": {
    "s": "built",
@@ -36173,10 +35749,6 @@
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
   },
-  "Physical|Something Questionable|72 | Leather Bullwhip": {
-   "s": "gap",
-   "why": "short-line sample 2026-10-29: Scavenger: the Pacification Equipment roll is shown as a number (d72); the table's item (72: Leather Bullwhip) isn't looked up"
-  },
   "Physical|Junk|This Item is Unique in the worst way possible. All Junk has 1 OD and is considered a Held Item. Thei": {
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
@@ -36253,18 +35825,6 @@
    "s": "gap",
    "why": "Combo Craft: the Craft Item's Effects aren't inherited by the Combo Item (by hand) (claim check v30)"
   },
-  "Physical|Method of Use|A Combo Item can have Effects with multiple different ways to trigger them. What Method is used depe": {
-   "s": "gap",
-   "why": "Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30)"
-  },
-  "Physical|Passive / Passive|Will work as normal without the need to Spend AP or make Rolls.": {
-   "s": "gap",
-   "why": "Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30)"
-  },
-  "Physical|Active / Passive|The Combo Item will Spend AP or make Rolls derived from the Base or Craft Item with the Active Effec": {
-   "s": "gap",
-   "why": "Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30)"
-  },
   "Physical|Active / Active|The Combo Item will Spend AP or make Rolls derived by the Base Item. This will trigger Both Effects ": {
    "s": "gap",
    "why": "Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30)"
@@ -36308,10 +35868,6 @@
   "Physical|Craft|Explosive | Yes | No | No | Yes | No | No | No | No | No | No | No | No | Yes | No": {
    "s": "built",
    "where": "entry Combo Craft (its data / registry record)"
-  },
-  "Physical|Craft|Medical | No | No | Yes | Yes | Yes | No | No | No | No | No | No | No | Yes | No": {
-   "s": "gap",
-   "why": "Combo Craft: the category chart isn't enforced; any two items can be combined (random sample of built claims, 2026-10-29)"
   },
   "Physical|Craft|Ammo | No | No | No | Yes | No | Yes | No | No | No | No | No | No | Yes | Yes": {
    "s": "built",
@@ -36436,10 +35992,6 @@
   "Physical|Active|Can Only be used Once Per Item during a Successful Short Rest or Long Rest.": {
    "s": "built",
    "where": "entry Blacksmith (its data / registry record)"
-  },
-  "Physical|Active|A Character can mend Apparel, Ordinary, Pacification Equipment, and Something without using Mana wit": {
-   "s": "gap",
-   "why": "Handyman: limited to Apparel, Ordinary, Pacification Equipment and Something (the Repair ability takes any damaged item) (claim check v52)"
   },
   "Physical|Active|Can Only be used Once Per Item during a Successful Short Rest or Long Rest. #2": {
    "s": "built",
@@ -37366,8 +36918,8 @@
    "where": "entry Sanctified Article (its data / registry record)"
   },
   "Curses|Godly|Passive | Ascension | Requires Character To Be At 0 PP": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Character To Be At 0 PP"
+   "s": "text",
+   "why": "its Requires line isn't a list of entries, so it is shown as text and not enforced; what it does is checked"
   },
   "Curses|Godly|They exist simultaneously within the Material World and somewhere beyond mortal comprehension. It ha": {
    "s": "built",
@@ -38417,38 +37969,6 @@
    "s": "gap",
    "why": "Animalistic: the Thresholds are built; the Additional Resistance Roll for Every +200 PP above an Effect's Threshold, and Strange Sensitivity, aren't (claim check v29)"
   },
-  "Curses|Animalistic|Belly | Stomach.": {
-   "s": "gap",
-   "why": "Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29)"
-  },
-  "Curses|Animalistic|Along The Back | Chest & Stomach.": {
-   "s": "gap",
-   "why": "Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29)"
-  },
-  "Curses|Animalistic|Under The Chin | Head. Enclosed Helmet Only.": {
-   "s": "gap",
-   "why": "Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29)"
-  },
-  "Curses|Animalistic|1 - 10 Result | +5 PP | +10 PP | +15 PP": {
-   "s": "gap",
-   "why": "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
-  },
-  "Curses|Animalistic|11 - 25 Result | +10 PP | +15 PP | +20 PP": {
-   "s": "gap",
-   "why": "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
-  },
-  "Curses|Animalistic|26 - 50 Result | +15 PP | +20 PP | +25 PP": {
-   "s": "gap",
-   "why": "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
-  },
-  "Curses|Animalistic|51 - 75 Result | +20 PP | +25 PP | +30 PP": {
-   "s": "gap",
-   "why": "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
-  },
-  "Curses|Animalistic|76 - +100 Result | +25 PP | +30 PP | +35 PP": {
-   "s": "gap",
-   "why": "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
-  },
   "Curses|Animal Babble (≥50 PP)|The Character will start making sounds similar to what animal they identify with the most. The Highe": {
    "s": "text",
    "why": "Animal Babble: how their speech sounds (roleplay; the mechanics are the voice-action table)"
@@ -38460,10 +37980,6 @@
   "Curses|Animal Babble (≥50 PP)|100 ~ 299 PP | Animal noises are consistently mixed in their speech.": {
    "s": "text",
    "why": "Animal Babble: how their speech sounds (roleplay)"
-  },
-  "Curses|Animal Babble (≥50 PP)|300 ~ 599 PP | Forming words becomes incredibly difficult.": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Animalistic Animal Babble at 300–599 PP: the +2 AP for voice actions isn't applied"
   },
   "Curses|Animal Babble (≥50 PP)|600 ~ +1000 PP | Incapable of speaking words.": {
    "s": "text",
@@ -38516,10 +38032,6 @@
   "Curses|Animal Babble (≥50 PP)|- Task": {
    "s": "built",
    "where": "entry Animalistic (its data / registry record)"
-  },
-  "Curses|Animal Babble (≥50 PP)|- Triggered": {
-   "s": "gap",
-   "why": "Animalistic: the +1 / +2 AP on voice actions at 100 / 300 PP isn't applied, and Triggered isn't affected at all (random sample of built claims, 2026-10-29)"
   },
   "Curses|Animal Babble (≥50 PP)|- Incantation": {
    "s": "built",
@@ -38648,10 +38160,6 @@
   "Curses|Inferiority|100 ~ 299 PP | 25": {
    "s": "built",
    "where": "entry Inferiority (its data / registry record)"
-  },
-  "Curses|Inferiority|300 ~ 599 PP | 10": {
-   "s": "gap",
-   "why": "short-line sample 2026-10-29: Inferiority: the sheet lowers the dice one tier; the rulebook's table sets the die by PP (0–49 d75, 50–99 d50, 100–299 d25, 300–599 d10)"
   },
   "Curses|Inferiority|600 ~ 1000 PP | Disabled": {
    "s": "built",
@@ -38820,10 +38328,6 @@
   "Curses|Vibrancy|Depending on what Penalty is chosen, they can Permanently Lose or Change Certain Body Characteristic": {
    "s": "gap",
    "why": "Vibrancy: every Two Activations of the Same Body Part moving it to the Next Tier Down is only a note (done by hand)"
-  },
-  "Curses|Vibrancy|Any Secondary Characters that require a Specific Main Characteristic will be Lost. They are free to ": {
-   "s": "gap",
-   "why": "Vibrancy: Secondary Characteristics that need the changed Main Characteristic being Lost isn't applied"
   },
   "Curses|Violove|Description Being abused turns them on and forces them to develop a strong crush on their abuser. Th": {
    "s": "built",
@@ -40493,10 +39997,6 @@
    "s": "gap",
    "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; the Teleportation / Toss! / Jump! / Vacuum Jump! turn limits aren't built"
   },
-  "Items|Umbrella|Jump! | Can last a Max of 2 Turns before becoming Grounded.": {
-   "s": "gap",
-   "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; the Teleportation / Toss! / Jump! / Vacuum Jump! turn limits aren't built"
-  },
   "Items|Umbrella|Vacuum Jump! | 0 AP to remain Airborne. Can last a Max of 3 Turns before becoming Grounded if Trait ": {
    "s": "gap",
    "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; the Teleportation / Toss! / Jump! / Vacuum Jump! turn limits aren't built"
@@ -40580,6 +40080,1446 @@
   "Physical|Shields|Effect: Protects Trap from Damage. Adds the OD of the Shield used and allows it to Negate Damage to ": {
    "s": "built",
    "where": "Devious Trap (reg/physical.js dtGo, dtDmg, dtLaunch); checks v250.trap*, v254.launcher, v256.launcher*"
+  },
+  "Base|Non-Human Parts|Roots: Fresh Flora Opponent Offensive Roll Penalty -10 Zero HP Consequence Evasion is Disabled.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Base|Non-Human Parts|Mushroom Cap: Funny Funga Opponent Offensive Roll Penalty Depends on Size Zero HP Consequence Abilit": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Base|Escape Roll|Fresh Flora: Roots | Funny Funga: Mushroom Cap": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Base|AP|N/A | N/A": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Base|Evasion|Disabled. | Disabled.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Base|Escape Roll|Yes. | No.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Items|Effect Chart|Fluconzone | Prevents and Removes Funny Funga: Mushroom Host. | Inflicted with Heartache. Cannot be ": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Supernatural|- Curse Tablet": {
+   "s": "skip",
+   "why": "contents list / the entry's own heading"
+  },
+  "Items|Curse Tablet|Active | Weight: Heavy | Held | OD: 20/20 | Cost: 1 AP To Write & Erase Name": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Curse Tablet|Originating from Greco-Roman society, these thin sheets of lead were used to ask supernatural entiti": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Curse Tablet|Any Curse placed by the Tablet is impossible to Roll against and cannot be Removed by conventional m": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Curse Tablet|Only One Character can be Cursed per Tablet and only One Curse can be given. All Curses have a Stren": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|High Tech|- S.C.R.E.W (Special Cordless Rotary Excavation Wecker)": {
+   "s": "skip",
+   "why": "contents list / the entry's own heading"
+  },
+  "Items|High Tech|- F.L.A.S.H (Focused Lust Activator and Sensitivity Heightener)": {
+   "s": "skip",
+   "why": "contents list / the entry's own heading"
+  },
+  "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|- Funny Funga: Mushroom Host Infection": {
+   "s": "gap",
+   "why": "O.R.A.L.'s immunity is on its list, but Funny Funga itself is new in the Doc of 2026-12-24, not built yet"
+  },
+  "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|S.C.R.E.W (Special Cordless Rotary Excavation Wecker)": {
+   "s": "skip",
+   "why": "contents list / the entry's own heading"
+  },
+  "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|Active | Weight: Leaden | Held | OD: 100/100 | Cost: 1 AP To Toggle On or Off": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|This massive drill was built to devour rocks and soil with a neverending appetite. While SCREW is qu": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|Take great care when using SCREW. Rocks are not the only thing it can chew through with ease. While ": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|Always remember; safety first! SCREW cannot be placed in an Inventory, Storage Item, or Hyperspace C": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Milk Rifle|F.L.A.S.H (Focused Lust Activator and Sensitivity Heightener)": {
+   "s": "skip",
+   "why": "contents list / the entry's own heading"
+  },
+  "Items|Milk Rifle|Active | Weight: Heavy | Held | OD: 10/10 | Cost: 1 AP To Fire Or Change Beam Intensity": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Milk Rifle|A gun-like device capable of generating pink lasers that can cause Any Character to lose themselves ": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Milk Rifle|The Greater the Beam Intensity, the Higher the Fixed Sensitivity Result. However, higher Beam Intens": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Milk Rifle|It is set to Very Low by Default, but can be changed to Any Intensity for 1 AP.": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Milk Rifle|Very Low | 100 | 10": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Milk Rifle|Low | 80 | 25": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Milk Rifle|Medium | 60 | 50": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Milk Rifle|High | 40 | 75": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Milk Rifle|Very High | 20 | 100": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Clary Sage Oil|Active | Initiated By Lewd | Weight: Light | Held | OD 1/1": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Clary Sage Oil|An earthy-smelling substance. Must make +1 Additional Resistance Roll against Impregnation. They wil": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Rose Oil|Active | Initiated By Lewd | Weight: Light | Held | OD 1/1": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Rose Oil|A dewy-smelling substance. PP Reduction by Orgasm or Ejaculation will Require +1 Additional Orgasm o": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Jasmine Oil|Active | Initiated By Lewd | Weight: Light | Held | OD 1/1": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Jasmine Oil|A rich flora-smelling substance. -10 to Attack Rolls. Can be Stacked up to Three Times.": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Neroli Oil|Active | Initiated By Lewd | Weight: Light | Held | OD 1/1": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Neroli Oil|A citrus-smelling substance. -10 to Evasion Rolls. Can be Stacked up to Three Times.": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Ginger Oil|Active | Initiated By Lewd | Weight: Light | Held | OD 1/1": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Ginger Oil|A dry spicy-smelling substance. Prevents PP from being Reduced by Any Means.": {
+   "s": "built",
+   "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
+  },
+  "Items|Mastery|Armed & Dangerous | +1 AP. Limited to Actions made with Unequipped Arms or Legs.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Items|Endow|Armed & Dangerous | No Sacrifice is needed, but only One Status Effect can be chosen. Will only take": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Missing Arm|- Divine Right Hand": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Single|- Fresh Flora": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Serpentine Creature|- Fresh Flora": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Serpentine Creature|- Battle Dancer": {
+   "s": "built",
+   "where": "checks v305.undead, v305.incompat"
+  },
+  "Body|Serpentine Creature|- Right To Bear Legs": {
+   "s": "built",
+   "where": "checks v305.undead, v305.incompat"
+  },
+  "Body|Fantastical|- Divine Right Hand": {
+   "s": "skip",
+   "why": "contents list"
+  },
+  "Body|Fantastical|- Fresh Flora": {
+   "s": "skip",
+   "why": "contents list"
+  },
+  "Body|Fantastical|- Funny Funga": {
+   "s": "skip",
+   "why": "contents list"
+  },
+  "Body|Multi-Armed|- Divine Right Hand": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Armless|- Divine Right Hand": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|Requires a Right Arm. Will Be Disabled If Right Arm Is Reduced To Zero HP.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|A significant symbol within many religions, the Right Hand has deep connections to divinity. Your ow": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|There are Seven Divine Authorities. Only One can be Chosen. Regardless of what Divine Authority is p": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|The Character can also invoke it with an Offensive Action or a Touch. They are free to Touch their o": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|Justice Inflict True Damage Equivalent to exactly what is needed to Reduce the HP or ID of the Targe": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|Care Fully Restore the HP or ID of Any Body Part or Item. Any Held Items Equipped or Body Parts Grap": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|Truth Their Right Arm will Negate or Remove the following: The Effects of Almost Any Magic Trait or ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|Favor An Exposed Body Part will have an Chaste Blessing with 200 Strength imprinted upon it without ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|Protection Grant Invulnerability to All Damage for 1 Turn. Any Held Items Equipped or Body Parts Gra": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|Skilled Any Held Item they have Equipped to their Right Arm will always Automatically Success in exc": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|Reach Can make Near-Ranged Actions towards Anyone or Anything regardless of Position or Elevation Le": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|Incomparable with the following:": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|- Handicapped: Missing Right Arm": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|- Multi-Armed": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Divine Right Hand|- Armless": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Legless|- Fresh Flora": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|Roots Requires HP To Be Used | Roots Replace Legs And Are Given 40 HP As The Default": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|More Plant than Beast. Even among those who look fairly humanoid, the green pigmentation of their sk": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|Their Plant-Like Physiology makes them Incompatible with All Bestial Characterstics and Funny Funga ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|- Sweet Suffocation": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|Where their Legs should be instead are Roots. They are surprisingly versatile, their long tubular fo": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|Max Total Roots HP ÷ 10 = Item Equip Limit (Rounded Down)": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|Unfortunately, Roots are nowhere near as flexible or precise to control. The Offensive Roll Penalty ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|They are Incompatible with the following:": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|- Handicapped: Missing Leg": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|- Multi-Legged": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|- Legless": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|- Serpentine Creature": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|- Cybernetics: Leg Mod": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|- Battle Dancer": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|- Right To Bear Legs": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|- All Movement Traits": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|Not all Flora are the same. Different Flora have Different Abilities.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Photosynthesis|Similar to their more immobile cousins, they are Autotrophic. This makes them incapable of eating So": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Photosynthesis|The Amount of HP Recovered is Determined by their Max Total SP.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Photosynthesis|20% of Max Total SP = HP Recovered For Exposed Body Part Per Turn (Rounded Down)": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Aromatherapy|Active | Cost: 2 AP To Choose Or Switch Ointments": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Aromatherapy|Mmmmm! What an enchanting smell! They are capable of replicating the Effects of Ointments without th": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Aromatherapy|Only One Ointment Effect is applicable at time. Due to the Oils they constantly secrete, they are qu": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Lewd Roll|Application is identical to how it is used as an Item.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Dispersion|Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP To Toggle On Or Off | Once Per Turn": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Dispersion|All Ointments, with the exception of Lube, will apply their Effect to All Near Characters. Dispersed": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Dispersion|Ylang Ylang Oil works slightly differently as a Dispersed Ointment. Instead of increasing the Sensit": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Establishing Network|Passive | 2 Turns Without Changing Position Must Pass | Must Be Grounded Or Subsurface": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Establishing Network|Their Roots can be used for more than slurping up nutrients from the tasty soil below. With a bit of": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Establishing Network|All Far and Distant Roots from the Character themselves are incapable of Equipping Items. They simpl": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Transporting|Active | Cost: 1 AP To Swallow & Transport": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Transporting|An established Root Network is capable of Transporting Items to Far and Distant Characters through t": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Transporting|Vore-ior Characters are not only capable of Transporting Any Item regardless of Weight, but can even": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|More Mushroom than Beast. They come in a variety of appearances, ranging from fairly humanoid to an ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|Their Fungus-Like Physiology makes them Incompatible with All Bestial Characterstics and Fresh Flora": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|- Bleed": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|- Concussed": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|- Sweet Suffocation": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|- Hemokinesis Spells": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|- Breath Play": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|All Fungus have Mushroom Caps attached to their Heads or Main Body. These Mushroom Caps are consider": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|The Range of the Spores is Determined by the Size of their Mushroom Cap. The Bigger the Mushroom Cap": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|Small | One Near Character | -40": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|Medium | All Near Characters | -20": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|Large | All Near & Far Characters | 0": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|Massive | All Characters | +20": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Cap Requires HP To Be Used|Not all Funga are the same. Different Funga have Different Abilities.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mycelial Network|Passive | 1 Turn Without Changing Position Must Pass | Must Be Grounded Or Subsurface": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mycelial Network|Spread thousands upon thousands of very fine threads throughout the ground in a massive wide area. U": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Host|As it turns out, the Mushroom Cap is the true form of the Character. The Body is just simply a Host ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Host|The Character cannot be Defeated unless the Mushroom Cap HP is Reduced to Zero along with the Main B": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Host|If the Character has Avatar or Immortal, there will be a slight change to how these Characteristics ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Host|Avatar Mushroom Cap must be the Controller. Immortal Two Additional Conditions that can force them t": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Infectious Spores|Successfully Targeting the Head of an Opponent with Spores will Infect them and give them the Funny ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Infectious Spores|They can only be compelled by the Character who originally Infected them.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Preventing & Removing Mushroom Host|Active | Cost: 1 AP": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Preventing & Removing Mushroom Host|There are a number of eligible methods that can be used to either Preemptively Prevent or Remove Mus": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Preventing & Removing Mushroom Host|- Fluconazole": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Preventing & Removing Mushroom Host|- Incendium": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Preventing & Removing Mushroom Host|- Glacialis": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Preventing & Removing Mushroom Host|- Sanitize": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Preventing & Removing Mushroom Host|- Detox": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Edible Cap|Active | Cost: 1 AP & 5 HP From Mushroom Cap": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Edible Cap|Share yourself with those you care about. Create an Unique Mushroom Solid Consumable from your own M": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Edible Cap|Small | 1": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Edible Cap|Medium | 2": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Edible Cap|Large | 4": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Edible Cap|Massive | 8": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Piece|Unique | Consumable: Solid | Active | Weight: Feathery | OD: 1/1": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Mushroom Piece|A strange Mushroom from a strange being. Fully Restores SP. Does nothing when Consumed by Any Charac": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Corruption Points Earned: +20|- Sweet Suffocation": {
+   "s": "built",
+   "where": "checks v305.undead, v305.incompat"
+  },
+  "Body|Corruption Points Earned: +20|- Lightheaded": {
+   "s": "built",
+   "where": "checks v305.undead, v305.incompat"
+  },
+  "Body|Corruption Points Earned: +20|- Airhead": {
+   "s": "built",
+   "where": "checks v305.undead, v305.incompat"
+  },
+  "Body|Corruption Points Earned: +20|- Focalor: Drowning Effect Only": {
+   "s": "built",
+   "where": "checks v305.undead, v305.incompat"
+  },
+  "Body|Corruption Points Earned: +20|- Breath Play": {
+   "s": "built",
+   "where": "checks v305.undead, v305.incompat"
+  },
+  "Soul|Koinos Kosmos|- Armed & Dangerous": {
+   "s": "skip",
+   "why": "contents list"
+  },
+  "Soul|~Movement~|Burrow! | -1 AP Cost.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|~Style~|Another One | Can Reactive Twice within the Same Turn or Battle.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|~Style~|Denied | Can prevent One Neutral or Offensive Action from All Near Opponents.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|Battle Dancer|- Fresh Flora": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|Armed & Dangerous|After years of training, you have crafted your very own Body into a Weapon. Because of their dedicat": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|Armed & Dangerous|Only the following Item Modifications can be Chosen:": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|Armed & Dangerous|- Gemstone Accessory": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|Armed & Dangerous|- Enhanced Armory": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|Armed & Dangerous|- Deadly Shape": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|Armed & Dangerous|Each Status Effect and Item Modification Requires them to Sacrifice either their MM or SP. Adding It": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|Armed & Dangerous|Physical Status Effect | -100 | -2": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|Armed & Dangerous|Deadly Shape | -200 | -4": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|Armed & Dangerous|Gemstone Accessory | -400 | -8": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|Armed & Dangerous|Enhanced Armory | -800 | -16": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|Armed & Dangerous|Since you are the perfect Weapon, there is no need to use an actual Weapon. They will be completely ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Soul|Armed & Dangerous|Only Wearable Items can be given a Tsukumogami Modification with Armed & Dangerous.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Advanced Techniques|The ability to channel Elementals can be trained to go beyond merely Imbuing. Those with the will or": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Advanced Techniques|Many Elemental Traits below use the Target Range Rules of Spells and are capable of Targeting Charac": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Advanced Techniques|Target Range Single-Target A Single-Target Costs 1 AP. Only One Character or Item can be selected. A": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Advanced Techniques|Each Advanced Technique will Require the possession of the Elemental it focuses on.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Advanced Techniques|Pyrokinesis | Incendium": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Advanced Techniques|Electrokinesis | Fulgur": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Advanced Techniques|Glaciokinesis | Glacialis": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Advanced Techniques|Geokinesis | Terra": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Advanced Techniques|Aerokinesis | Ventus": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Advanced Techniques|Hydrokinesis | Nympha": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Heat Wave|Active | Neutral Action | Single-Target / AOE / Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Heat Wave|Make them sweat! Greatly spike the temperature to Inflict a Guaranteed Mana Burn or Flushed. The swe": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Microwave|Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Microwave|Hot enough to cook steak right on the hood of a car. Both Penalties from Glacialis and Ice are Remov": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Sun Spot|Passive | Requires Microwave": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Sun Spot|Drunk on vitamin D. All Near Characters in range of Microwave with Max Total CD higher than 80 will ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Sun Spot|Max Total CD - 80 = Struggle & Resistance Penalty": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Desertification|Active | Neutral Action | Single-Target / AOE / Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Desertification|Nothing but dust and rancid goods. Everything Imbued with Nympha on the Character is Removed and All": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Desertification|- Liquid Consumable": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Desertification|- Concoction": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Desertification|- Milk": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Desertification|It even works on Semen. Desertification will cause Any Character under its Effect for the Next 2 Tur": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Desertification|Only Liquids carried in a Thermos, Milk preserved by Cold Storage, or Liquids within the Inventory o": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Explosive Power|Active | Combat Spell Or Energy Blast Must Have Only Incendium Imbued": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|EXPLOSION!|Fire has been the bringer of destruction since the day man was gifted with its brilliance. Incendium": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Super Heated|Passive | Physical Attacks Must Have Only Incendium Imbued": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Super Heated|Red hot! Melee Weapons with Deadly Shape will never Falter while Imbued with Incendium.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Passive|AAAAAA! Anything that Cost SP will be Halved (Rounded Down).": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Passive|The will of the Soul. The Weight of 🜍 is Reduced to Zero and can be used infinitely.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Path of Least Resistance|Passive | Must Have Only Fulgur Imbued": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Path of Least Resistance|Negative to positive. Automatically Succeed when Targeting the following with Any Fulgur Imbued Offe": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Path of Least Resistance|- Any Metal Item": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Path of Least Resistance|- Any Body Part Equipped with a Metal or High Tech Item": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Path of Least Resistance|- The Main Body of a Wet Character": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Path of Least Resistance|- Superionic Ice": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Path of Least Resistance|- Any Cybernetic Body Part": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Path of Least Resistance|- Any Body Part of a Character with Metallic Frame": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Path of Least Resistance|- Anything with a Positive Charge": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Path of Least Resistance|Beware; as long as the Character they are Targeting has anything that can Activate Path of Least Res": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Complete Circuit|Passive | Must Have Only Fulgur Imbued": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Complete Circuit|A shock to the whole system. Single-Target Fulgur Attack or Lewd Actions affect All Body Parts. The ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Complete Circuit|Airborne | x1": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Complete Circuit|Floating | ÷2": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Complete Circuit|Grounded | ÷4": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Complete Circuit|Subsurface | ÷8": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Strike Down|Passive | Must Have Only Fulgur Imbued": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Strike Down|Send them crashing back to Earth. Fulgur Attack or Lewd Actions will make an Airborne Target go into": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Passive|You are your own battery. Not only are Rolls for Power Armor and Transformative Mech Suit no longer ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Ghost In The Machine|Active | Neutral Action | Single-Target": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Ghost In The Machine|How the hell is that pile of junk still working?! High Tech Items can be forced into an usable state": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Ghost In The Machine|- Cybernetics": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Ghost In The Machine|- Metallic Frame": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Ghost In The Machine|- Transformative Mech Suit": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Ghost In The Machine|- Tool Conversion: War Trophy (Robotification Only)": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Ghost In The Machine|- Tool Conversion: Perverse Palladium (Robotification Only)": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Ghost In The Machine|- Tool Conversion: Battery Bitch": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Ghost In The Machine|Be aware this is only a temporary measure. Any further Damage will push the Item or Body Part into t": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Passive|Expanded capacity. Charge limit is increased to Six.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Hyper Impulse|Active | Neutral Action | Single-Target": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Hyper Impulse|Stimulate the nervous system and muscle fibers with controlled bursts of bioelectricity, pushing the": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Hyper Impulse|This great power comes at a steep price. Every Roll made will inflict 10 True Damage to All Their Bo": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Twitch|Active | Neutral Action | Cost: Varies | Single-Target": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Twitch|An involuntary movement. Force a Character to make One Physical Action or Disable One Reactionary Ac": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Twitch|1 AP | 25": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Twitch|2 AP | 50": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Twitch|3 AP | 75": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Twitch|4 AP | Guaranteed Succuss": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Cold Front|Active | Neutral Action | Single-Target / AOE / Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Cold Front|Cold enough to see your every breath. Greatly lower the temperature to Inflict a Guaranteed Frigid o": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Frostbite|Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Frostbite|Temperatures so low that you can use the ground as your own personal refrigerator. Near Characters w": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Popsicle|Passive | Requires Frostbite": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Popsicle|Frozen solid. All Near Characters in range of Frostbite with Max Total CD lower than 360 will have O": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Popsicle|Ice Bound Strength and Ice OD is Determined differently with Popsicle. It is based on the Max Total ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Popsicle|360 - (Max Total CD x 2) = Ice Bound Strength & Ice OD": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Popsicle|Those with Any Means to Reduce Glacialis Damage or possess Incendium are Immune.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Passive|Cooler than ice. Max SP is Doubled.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Frozen Coffin|Active | Neutral Action | Single-Target / AOE / Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Frozen Coffin|Completely entomb Opponents in a beautiful crystal prison. Instant Defeat on Any Character that has ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Permafrost|Active | Neutral Action | Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Permafrost|Transform the Earth below into a frozen wasteland. Double the AP Cost for All Subsurface Characters.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Active|Bizarrely hot and black as tar, Superionic Ice is Immune to Incendium and the Effects of Microwave. ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Active|It does, however, have a crippling weakness to Fulgur. All it takes is Single Point of Damage from a": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Icy Coating|Active | Neutral Action | Single-Target / AOE / Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Icy Coating|An outer coating of protective frost. +4 DN to the Target. Lasts 3 Turns or upon taking Direct Damag": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Sinkhole|Active | Neutral Action | Single-Target / AOE / Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Sinkhole|Watch your step! Changes the Elevation Level of Grounded Characters and Dropped Items to Subsurface.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Sinkhole|- PRISON": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Sinkhole|- Shinobi No Jutsu: Traps": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Sinkhole|- Sticky Goop: Gooey Trap": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Sinkhole|- Devious Trap": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Seismic Sense|Passive | Must Be Grounded or Subsurfaced": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Seismic Sense|Become one with the Earth. Allows them to Target Grounded Characters while Submerged, Subsurface Cha": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Seismic Sense|- Doesn't require a Roll.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Seismic Sense|- Is Challenged by Struggle or Resistance by Default.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Unearth|Active | Neutral Action | Single-Target / AOE / Omni | Requires Seismic Sense": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Unearth|Gifts from Gaia. Change the Elevation Level of Subsurface Characters or Items to Grounded.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Treasure Hunter|Active | Neutral Action | Cost: 2 AP | Requires Unearth | Must Be Grounded Or Subsurface": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Treasure Hunter|There be gems in those hills! Mine Unrefined Gemstones from the Earth. One per Use of Treasure Hunte": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Weight|1 | Feathery": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Weight|2 | Light": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Weight|3 | Medium": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Weight|4 | Heavy": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Weight|5 | Cumbersome": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Weight|6 | Leaden": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Type|1 | Sunstone": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Type|2 | Amethyst": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Type|3 | Celestite": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Type|4 | Jade": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Type|5 | Kyanite": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Type|6 | Aquamarine": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Type|7 | Labradorite": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Type|8 | Opal": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Gemstone Love|Active | Neutral Action | Cost: 2 AP | Must Be Grounded Or Subsurface": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Gemstone Love|Make those precious stones shine! Restore the OD and Mana of One Special Gemstone or Gemstoned Item ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Green Thumb|Active | Neutral Action | Cost: 2 AP | Must Be Grounded": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Green Thumb|The whole world is your garden. Grow One Solid Consumable of choice.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Pillar|Active | Reactionary Action | Cost: Varies | Must Be Grounded": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Pillar|Mother Gaia will protect you. Create a large solid block of Earth to protect Yourself and Allies wit": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Pillar|OD depends on AP Spent and is only reduced by Spell or Physical Attacks. Once their Turn Ends, the P": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Passive|Crystallization of the Material World.The Weight of 🜔 is Reduced to Zero and can be used infinitely": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Buoyancy Lock|Active | Neutral Action | Single-Target / AOE / Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Buoyancy Lock|Vertically stuck. Prevent Floating and Airborne from being Removed or Changed for 3 Turns.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Tailwind|Active | Neutral Action | Single-Target / AOE / Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Tailwind|A playful gale dances with you! One Additional Evasion Roll after Failing for 1 Turn.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Favorable Wind|Active | Neutral Action | Single-Target / AOE / Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Favorable Wind|The direction of the wind is always exactly what you need. +1 AP for Physically Changing Position fo": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Cushion|Active | Neutral Action | Single-Target / AOE / Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Cushion|Softer than a pillow. Change the Elevation Level of Any Grounded or Freefalling Character to Floatin": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Updraft|Active | Neutral Action | Single-Target / AOE / Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Updraft|Up, up and away! Change the Elevation Level of Any Grounded or Floating Character to Airborne for 1 ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Updraft|Characters can prevent themselves from being blown into the sky with an Evasion Roll Equal or Greate": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Updraft|1 AP | 25": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Updraft|2 AP | 50": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Updraft|3 AP | 75": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Updraft|4 AP | Guaranteed Succuss": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Blowout|Active | Neutral Action | Cost: 2 AP": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Blowout|Whosh! All Near Characters and Dropped Items are pushed to Far. This will separate Any Characters be": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Blowout|Those with Featherweight have it worse and will be blown to Distant.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Purified Bubble|Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Purified Bubble|Clean the surrounding air of any impurities Near the Character. The following will be Negated while ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Purified Bubble|- On Your Knees For Your Queen": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Purified Bubble|- On Your Knees for Your King": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Purified Bubble|- Funny Funga: Spores": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Purified Bubble|- Shinobi No Jutsu: Glitter Bomb": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Thin Air|Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Thin Air|Feeling dizzy. Oxygen is rapidly Removed from their surroundings, Negating Incendium and Inflicting ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Thin Air|Any Characters who haven't Changed Position after 1 Turn will start receiving Penalties to All Offen": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Thin Air|If the Character Fails to Change Position after 3 Turns have passed, they will fall unconscious and ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Downpour|Active | Neutral Action | Single-Target / AOE / Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Downpour|Soak them good! Summon rain to Inflict a Guaranteed Wet or Thirsty. The sudden moisture is enough to": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Waterlogged|Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Wet": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Waterlogged|Soggy, uncomfortable, and heavy with water. -1 AP per Equipped Clothing Item. Most Overwear Clothing": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Waterlogged|- Coats": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Waterlogged|- Jackets": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Waterlogged|- Protective Wear": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Waterlogged|- Armor Pieces": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Waterlogged|Wearing any of the above will also prevent Any Clothing underneath it from being affected by Waterlo": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Waterlogged|Waterlogged is Removed upon Wet being Removed.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Dehydrate|Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Thirsty": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Dehydrate|Mouth drier than the Sahara Desert. Thirsty lasts indefinitely and can only be Removed by drinking t": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Dehydrate|- Liquid Consumable": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Dehydrate|- Concoction": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Dehydrate|- Milk": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Dehydrate|- Semen": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Temperature Dial|Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Wet Or Thirsty": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Temperature Dial|From hot to cold to hot again at the flick of a wrist. Any Character with Wet or Thirsty can be infl": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Temperature Dial|- Mana Burn": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Temperature Dial|- Frigid (Main Body Only)": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Temperature Dial|- Flushed": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Temperature Dial|- Chilled (Main Body Only)": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Temperature Dial|Only One Additional Status Effect per Character. New Status Effects replace the Previous One.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Water Abstraction|Active | Neutral Action Or Attack Roll | Cost: Varies": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Water Abstraction|Draw crisp, pure water from your Surroundings or an Opponent with an Attack Roll. Create a Liquid Co": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Water Abstraction|Light | 1": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Water Abstraction|Medium | 2": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Water Abstraction|Heavy | 4": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Water Abstraction|Drawing from an Opponent is riskier as they can defend themselves with a Struggle Roll and prevent t": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Dense Pressure|Active | Combat Spell Or Energy Blast Must Have Only Nympha Imbued": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Dense Pressure|Water so tightly condensed that it resembles a laser. A Dense Single-Target Combat Spell can be comp": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Harmless Splash|Active | Neutral Action | Single-Target / AOE / Omni": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Harmless Splash|The equivalent of getting sprayed with a supersoaker. Damage and Mana Cost from Any Action Imbued wi": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Passive|Fromless and transcendent. The Weight of ☿ is Reduced to Zero and can be used infinitely.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Soul Rend|Armed & Dangerous | MM and SP Sacrifices remain intact, but the Status Effects and Item Modification": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Physical|Burrow!|Time to dig! They can tunnel straight down into the Earth, changing their Evaluation Level to Subsur": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Physical|Burrow!|It can be used defensively, allowing them to Burrow underneath to avoid Offensive Actions instead of": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Physical|Burrow!|-1 AP Cost if the Character possesses Dangerous Claws.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Physical|Another One|Active | Cost: 0 AP | Neutral Action": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Physical|Another One|Wasn't that awesome! Want to see me do it again? Spend 20 SP to reuse Any Characteristic or Trait st": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Physical|Another One|Turn Limited Characteristics and Traits can only be Reactivated Once More within that Same Turn. Lik": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Physical|Denied|Active | Cost: 0 AP | Reactionary Or Neutral Action": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Physical|Denied|Sorry, I can't let you do that. Spend 20 SP to prevent One Neutral or Offensive Action from Any Near": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Curses|Koinos Kosmos|Armed & Dangerous | +1 AP. Limited to Actions made with Unequipped Arms or Legs.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Body|Fresh Flora|- Breath Play": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Ghost In The Machine|- R.A.P.E": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Sinkhole|- Rune Trap": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Purified Bubble|- Shinobi No Jutsu: Smoke Bomb": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Purified Bubble|- Aphrodisiac Breath": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
+  },
+  "Magic|Purified Bubble|- Pheromone Attraction": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-12-24, not built yet"
   }
  }
 }

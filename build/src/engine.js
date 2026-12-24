@@ -573,12 +573,18 @@ function persist() {
   all.auto = AUTO;
   saveAll(all);
 }
+const OIL_NEW = { Aphrodisiac: "Ylang Ylang", Sedative: "Lavender", Brainwash: "Sandalwood" };
 function migrate(s) {
   if (typeof cxRegAll === "function") cxRegAll(s); // Custom Spells and Physicals (reg/custom.js)
   // an entry renamed in the Doc of 2026-12-07
   (s.items || []).forEach(o => {
     if (o.key === "Item|S.P.L.U.R (Super Pressurized Lactation Udder Rifle)")
       o.key = "Item|S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)";
+  });
+  // Ointments renamed in the Doc of 2026-12-24
+  (s.items || []).concat(s.peApplied || []).forEach(o => {
+    const m = String(o.key).match(/^Item\|(\w+) Oil$/);
+    if (m && OIL_NEW[m[1]]) o.key = "Item|" + OIL_NEW[m[1]] + " Oil";
   });
   (s.items || []).forEach(o => normMods(o));
   ["chars", "traits"].forEach(k =>

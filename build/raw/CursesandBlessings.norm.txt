@@ -622,6 +622,8 @@ Talisman User | Can refill Halve (Rounded up) of the Max of Any Tier of Talisman
 
 Item Proficiency | All Penalties from Soul are Removed.
 
+Armed & Dangerous | +1 AP. Limited to Actions made with Unequipped Arms or Legs.
+
 Sharpshooter | Magic is no longer limited to Near.
 
 Popularity Contest | No Penalties for being at 0 SP.

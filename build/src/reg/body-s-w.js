@@ -1586,7 +1586,15 @@ REG("Undead", {
       if (p.n !== "Main Body" && sC.hpOf(p.n) <= 0) st.hp[p.n] = 1;
     });
   },
-  immune: ["Bleed", "Concussed", "Broken", "Mana Void", "Toxicology", "Hibernate"],
+  immune: [
+    "Bleed",
+    "Concussed",
+    "Broken",
+    "Sweet Suffocation",
+    "Lightheaded",
+    "Airhead",
+    "Focalor: Drowning Effect Only"
+  ].concat(["Mana Void", "Toxicology", "Hibernate", "Breath Play"]),
   immuneTest(st, o, n, b, e) {
     const holy = hasName(st, "Holy");
     return (

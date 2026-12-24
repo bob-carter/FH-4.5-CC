@@ -6,7 +6,7 @@ function orgasmAfter(total) {
   // Orgasm: drop the Held items; Orgasm Pleasure Reduction (Base Mechanics): "Once they reach 1000 PP, it will be reduced by 800"
   // on a Sensitivity Roll of 61 or Higher (this roll's PP already added). Automatic with Automation "Orgasms handle themselves",
   // otherwise a prompt
-  const ppRed = total >= 61 && (ST.cur.pp | 0) >= 1000;
+  const ppRed = total >= 61 && (ST.cur.pp | 0) >= 1000 && !ppKept(ST);
   if (auto("orgasmAuto")) {
     if (held.length) PROMPT_FN.dropHeld();
     if (ppRed) PROMPT_FN.ppMinus800();
@@ -518,7 +518,7 @@ function addStatus(n, turns) {
 }
 function climax() {
   const before = ST.cur.pp;
-  ST.cur.pp = Math.max(0, ST.cur.pp - 800);
+  ppCut(ST);
   ST.orgasms++;
   if (auto("corrTrack")) ST.cur.orgBattle = 1;
   const og = REG_N ? regFire("orgasmed", ST).filter(x => typeof x === "string") : [];
@@ -687,7 +687,7 @@ const PROMPT_FN = {
   },
   ppMinus800() {
     const b = ST.cur.pp;
-    ST.cur.pp = Math.max(0, ST.cur.pp - 800);
+    ppCut(ST);
     log("Orgasm Pleasure Reduction", "PP " + b + " → " + ST.cur.pp);
   },
   orgasmBoth() {
@@ -735,7 +735,7 @@ const PROMPT_FN = {
       if (iv) log("Invigorating Cum", iv);
     }
     const b = ST.cur.pp;
-    ST.cur.pp = Math.max(0, ST.cur.pp - 800);
+    ppCut(ST);
     ST.ejac.refractory = Math.max(refractoryTurns(ST), ST.ejac.refrMin | 0);
     OVF = 1;
     delete ST.ejac.refrMin;
@@ -1236,10 +1236,13 @@ function pregSpellClash(t, n) {
 // her Resistance Roll against Impregnation: Resistance plus the Impregnation Resistance (RES@IMP)
 function impregRes(t, need) {
   const sC = computeFor(t);
-  const r = rnd(sC.dice.RES || 100);
-  const tot =
-    fl(r * ((sC.rolls.RES || {}).factor || 1)) + ((sC.rolls.RES || {}).add | 0) + (sC.g("RES", "IMP").add | 0);
-  return { ok: tot >= need, tot };
+  const one = () =>
+    fl(rnd(sC.dice.RES || 100) * ((sC.rolls.RES || {}).factor || 1)) +
+    ((sC.rolls.RES || {}).add | 0) +
+    (sC.g("RES", "IMP").add | 0);
+  const L = Array.from({ length: 1 + pregExtra(t) }, one); // Clary Sage Oil: more Rolls, every one must Succeed
+  const tot = Math.min(...L);
+  return { ok: tot >= need, tot: L.length > 1 ? L.join(" / ") : tot };
 }
 PROMPT_FN.impregRes = a => {
   const A = tabOf(a.a);

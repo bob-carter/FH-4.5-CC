@@ -142,6 +142,7 @@ REG("O.R.A.L. (Oxygen Recycler Artificial Lung)", {
     "On Your Knees For Your Queen",
     "On Your Knees For Your King",
     "Focalor: Drowning Effect Only", // read by focalorDrown (reg/item-seals.js)
+    "Funny Funga: Mushroom Host Infection",
     "Aphrodisiac Breath",
     "Pheromone Attraction"
   ]

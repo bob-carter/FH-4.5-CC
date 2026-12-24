@@ -5208,7 +5208,7 @@
     "Aphrodisiac Breath",
     "Stalker Tentacle",
     "Shinobi No Jutsu",
-    "Aphrodisiac Oil"
+    "Ylang Ylang Oil"
    ],
    "partial": null,
    "len": 1097
@@ -13532,9 +13532,9 @@
     "Aphrodisiac Breath",
     "Brainwashing Cum",
     "Aphrodisiac Cum",
-    "Aphrodisiac Oil",
-    "Brainwash Oil",
-    "Sedative Oil",
+    "Ylang Ylang Oil",
+    "Sandalwood Oil",
+    "Lavender Oil",
     "Toxicology"
    ],
    "partial": null,
@@ -17059,7 +17059,7 @@
    "len": 207
   },
   {
-   "n": "Aphrodisiac Oil",
+   "n": "Ylang Ylang Oil",
    "b": "Item",
    "g": "Pacification Equipment · Ointments",
    "tier": "T4",
@@ -17077,7 +17077,7 @@
    "len": 200
   },
   {
-   "n": "Sedative Oil",
+   "n": "Lavender Oil",
    "b": "Item",
    "g": "Pacification Equipment · Ointments",
    "tier": "T2",
@@ -17095,7 +17095,7 @@
    "len": 157
   },
   {
-   "n": "Brainwash Oil",
+   "n": "Sandalwood Oil",
    "b": "Item",
    "g": "Pacification Equipment · Ointments",
    "tier": "T2",

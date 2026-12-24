@@ -1093,7 +1093,7 @@ const ACT = {
         if (be) log("Curses", be);
       }
       const b = ST.cur.pp;
-      ST.cur.pp = Math.max(0, ST.cur.pp - 800);
+      ppCut(ST);
       ST.ejac.refractory = refractoryTurns(ST);
       OVF = 1;
       ST.ejac.consec = 0;

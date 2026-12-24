@@ -438,6 +438,540 @@ Anything that grants Immunity to an Elemental will have its protection greatly d
 
 Anything upgraded with Elemental Absorption will have its protection somewhat degraded, its ability to Replenish HP and Mana Negated. All Elemental Imbuded Damage will be Quartered (Rounded Down) instead of Absorbed.
 
+~~~~
+Advanced Techniques
+
+The ability to channel Elementals can be trained to go beyond merely Imbuing. Those with the will or knowledge can expand the influence of an Elemental to directly affect their surroundings.
+
+Many Elemental Traits below use the Target Range Rules of Spells and are capable of Targeting Characters or Items of Any Position, but are not Spells themselves.
+
+Target Range Single-Target A Single-Target Costs 1 AP. Only One Character or Item can be selected. Area-of-Effect (AOE) An Area-of-Effect (AOE) will Target All Characters or Items within a Group at the Cost of 2 AP. Omni An Omni will Target All Characters or Items at the Cost of 4 AP. The Caster can exclude themselves if they wish.
+
+Each Advanced Technique will Require the possession of the Elemental it focuses on.
+
+Pyrokinesis | Incendium
+
+Electrokinesis | Fulgur
+
+Glaciokinesis | Glacialis
+
+Geokinesis | Terra
+
+Aerokinesis | Ventus
+
+Hydrokinesis | Nympha
+
+~~~~
+Pyrokinesis
+
+Heat Wave
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Make them sweat! Greatly spike the temperature to Inflict a Guaranteed Mana Burn or Flushed. The swelling heat is enough to Remove Frigid and Chilled from All Body Parts from those caught in the haze.
+
+~~~~
+Microwave
+
+Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requires Heat Wave
+
+Hot enough to cook steak right on the hood of a car. Both Penalties from Glacialis and Ice are Removed after 1 Turn. This affects both the Character Themselves and Anybody Near who remains within range of Microwave.
+
+~~~~
+Sun Spot
+
+Passive | Requires Microwave
+
+Drunk on vitamin D. All Near Characters in range of Microwave with Max Total CD higher than 80 will suffer Struggle and Resistance Roll Penalties. Those with Any Means to Reduce Incendium Damage or possess Glacialis are Immune.
+
+Max Total CD - 80 = Struggle & Resistance Penalty
+
+~~~~
+Desertification
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Nothing but dust and rancid goods. Everything Imbued with Nympha on the Character is Removed and All Effects from Fluids in their Inventory are rendered useless. They are not Destroyed, but their Effects will be Permanently Removed. This includes:
+
+- Liquid Consumable
+- Concoction
+- Milk
+
+It even works on Semen. Desertification will cause Any Character under its Effect for the Next 2 Turns to have a ‘Dry Ejaculation’. They will still have their PP Reduced upon Ejaculation and take Sexually Damage if it was Forced, but will fail to release Semen or suffer Any Sensitivity Penlites.
+
+Only Liquids carried in a Thermos, Milk preserved by Cold Storage, or Liquids within the Inventory of a Character with Glacialis are Immune.
+
+~~~~
+Explosive Power
+
+Active | Combat Spell Or Energy Blast Must Have Only Incendium Imbued
+
+EXPLOSION!
+
+Fire has been the bringer of destruction since the day man was gifted with its brilliance. Incendium Spell Damage for a Power Cast can be increased to Sextuple in exchange for also increasing the Mana Cost to Triple.
+
+~~~~
+Super Heated
+
+Passive | Physical Attacks Must Have Only Incendium Imbued
+
+Red hot! Melee Weapons with Deadly Shape will never Falter while Imbued with Incendium.
+
+~~~~
+Hot Blooded
+
+Passive
+
+AAAAAA! Anything that Cost SP will be Halved (Rounded Down).
+
+~~~~
+True 🜍 Maniplation
+
+Passive
+
+The will of the Soul. The Weight of 🜍 is Reduced to Zero and can be used infinitely.
+
+~~~~
+Electrokinesis
+
+Path of Least Resistance
+
+Passive | Must Have Only Fulgur Imbued
+
+Negative to positive. Automatically Succeed when Targeting the following with Any Fulgur Imbued Offensive Roll:
+
+- Any Metal Item
+- Any Body Part Equipped with a Metal or High Tech Item
+- The Main Body of a Wet Character
+- Superionic Ice
+- Any Cybernetic Body Part
+- Any Body Part of a Character with Metallic Frame
+- Anything with a Positive Charge
+
+Beware; as long as the Character they are Targeting has anything that can Activate Path of Least Resistance, they will be incapable of Targeting Anything Else. They cannot even Target a Character if they possess nothing that would attract Fulgur as long as they are Near Another Character who does.
+
+~~~~
+Complete Circuit
+
+Passive | Must Have Only Fulgur Imbued
+
+A shock to the whole system. Single-Target Fulgur Attack or Lewd Actions affect All Body Parts. The Targeted Body Part will always receive Full Damage, but the Remaining Body Parts will receive a Damage Modifier based on Elevation Level of the Target.
+
+| Damage Modifier
+
+Airborne | x1
+
+Floating | ÷2
+
+Grounded | ÷4
+
+Subsurface | ÷8
+
+~~~~
+Strike Down
+
+Passive | Must Have Only Fulgur Imbued
+
+Send them crashing back to Earth. Fulgur Attack or Lewd Actions will make an Airborne Target go into Freefall.
+
+~~~~
+Generator
+
+Passive
+
+You are your own battery. Not only are Rolls for Power Armor and Transformative Mech Suit no longer have a Mana Cost, but Any Spells Cast from High Tech Items will have Zero Mana Cost.
+
+~~~~
+Ghost In The Machine
+
+Active | Neutral Action | Single-Target
+
+How the hell is that pile of junk still working?! High Tech Items can be forced into an usable state even if they are Reduced to 0 ID. This brute force method can even be used on Characters with the following to Negate All Zero HP Body Part Consequences.
+
+- Cybernetics
+- Metallic Frame
+- R.A.P.E
+- Transformative Mech Suit
+- Tool Conversion: War Trophy (Robotification Only)
+- Tool Conversion: Perverse Palladium (Robotification Only)
+- Tool Conversion: Battery Bitch
+
+Be aware this is only a temporary measure. Any further Damage will push the Item or Body Part into the Negatives. Once the Battle has concluded, Ghost In The Machine will be incapable of keeping the Item or Body Part functional anymore and cannot be used again until their ID or HP is at Least Zero.
+
+~~~~
+Battery Charge
+
+Passive
+
+Expanded capacity. Charge limit is increased to Six.
+
+~~~~
+Hyper Impulse
+
+Active | Neutral Action | Single-Target
+
+Stimulate the nervous system and muscle fibers with controlled bursts of bioelectricity, pushing the Body far past its limit. All Offensive and Reactionary Roll, with the exception of Sensitivity, will have their Dice Size increased by +100 for 1 Turn.
+
+This great power comes at a steep price. Every Roll made will inflict 10 True Damage to All Their Body Parts.
+
+~~~~
+Twitch
+
+Active | Neutral Action | Cost: Varies | Single-Target
+
+An involuntary movement. Force a Character to make One Physical Action or Disable One Reactionary Action of your choice. The Character can prevent having their Body suddenly jerk about with a Struggle Roll Equal or Greater than the Roll Strength of Twitch. The Roll Strength is Determined by the AP Cost.
+
+| Roll Strength
+
+1 AP | 25
+
+2 AP | 50
+
+3 AP | 75
+
+4 AP | Guaranteed Succuss
+
+~~~~
+Glaciokinesis
+
+Cold Front
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Cold enough to see your every breath. Greatly lower the temperature to Inflict a Guaranteed Frigid or Chilled on All Body Parts. The icy atmosphere is enough to Remove Mana Burn and Flushed from those caught in its arctic grasp.
+
+~~~~
+Frostbite
+
+Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requires Cold Front
+
+Temperatures so low that you can use the ground as your own personal refrigerator. Near Characters will be completely unable to use Any Held Item that is Equipped to a Body Part with Frigid or Chilled.
+
+~~~~
+Popsicle
+
+Passive | Requires Frostbite
+
+Frozen solid. All Near Characters in range of Frostbite with Max Total CD lower than 360 will have One Unbound Body Part encased in Ice at the Beginning of their Turn as long as they are in range of Popsicle. Which Body Part gets encased will be chosen by the Character who called upon Frostbite.
+
+Ice Bound Strength and Ice OD is Determined differently with Popsicle. It is based on the Max Total CD of the Character.
+
+360 - (Max Total CD x 2) = Ice Bound Strength & Ice OD
+
+Those with Any Means to Reduce Glacialis Damage or possess Incendium are Immune.
+
+~~~~
+Stay Frosty
+
+Passive
+
+Cooler than ice. Max SP is Doubled.
+
+~~~~
+Frozen Coffin
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Completely entomb Opponents in a beautiful crystal prison. Instant Defeat on Any Character that has All Limbs Bound with Ice. Defeat is Removed if Any Limbs are freed from the Ice.
+
+~~~~
+Permafrost
+
+Active | Neutral Action | Omni
+
+Transform the Earth below into a frozen wasteland. Double the AP Cost for All Subsurface Characters.
+
+~~~~
+Superionic Ice
+
+Active
+
+Bizarrely hot and black as tar, Superionic Ice is Immune to Incendium and the Effects of Microwave. Its unique properties also grants it improved durability, Doubling both its Bound Strength and OD. The increased OD and Immunity to Incendium even includes Any Items that are Imbued with Glacialis.
+
+It does, however, have a crippling weakness to Fulgur. All it takes is Single Point of Damage from a Fulgur Imbued Attack to Destroy a Superionic Ice or anything Imbued with it.
+
+~~~~
+Icy Coating
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+An outer coating of protective frost. +4 DN to the Target. Lasts 3 Turns or upon taking Direct Damage. Can be Stacked.
+
+~~~~
+Geokinesis
+
+Sinkhole
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Watch your step! Changes the Elevation Level of Grounded Characters and Dropped Items to Subsurface. Can Remove Traps such as:
+
+- PRISON
+- Shinobi No Jutsu: Traps
+- Rune Trap
+- Sticky Goop: Gooey Trap
+- Devious Trap
+
+~~~~
+Seismic Sense
+
+Passive | Must Be Grounded or Subsurfaced
+
+Become one with the Earth. Allows them to Target Grounded Characters while Submerged, Subsurface Characters, and Hidden Subsurface Items with Spells as long as fits either of the following:
+
+- Doesn’t require a Roll.
+- Is Challenged by Struggle or Resistance by Default.
+
+~~~~
+Unearth
+
+Active | Neutral Action | Single-Target / AOE / Omni | Requires Seismic Sense
+
+Gifts from Gaia. Change the Elevation Level of Subsurface Characters or Items to Grounded.
+
+~~~~
+Treasure Hunter
+
+Active | Neutral Action | Cost: 2 AP | Requires Unearth | Must Be Grounded Or Subsurface
+
+There be gems in those hills! Mine Unrefined Gemstones from the Earth. One per Use of Treasure Hunter. The Weight is Determined by a 6 Sided Dice while the Type is Determined with an 8 Sided Dice.
+
+Weight
+
+1 | Feathery
+
+2 | Light
+
+3 | Medium
+
+4 | Heavy
+
+5 | Cumbersome
+
+6 | Leaden
+
+Type
+
+1 | Sunstone
+
+2 | Amethyst
+
+3 | Celestite
+
+4 | Jade
+
+5 | Kyanite
+
+6 | Aquamarine
+
+7 | Labradorite
+
+8 | Opal
+
+~~~~
+Gemstone Love
+
+Active | Neutral Action | Cost: 2 AP | Must Be Grounded Or Subsurface
+
+Make those precious stones shine! Restore the OD and Mana of One Special Gemstone or Gemstoned Item in their possession to Full.
+
+~~~~
+Green Thumb
+
+Active | Neutral Action | Cost: 2 AP | Must Be Grounded
+
+The whole world is your garden. Grow One Solid Consumable of choice.
+
+~~~~
+Pillar
+
+Active | Reactionary Action | Cost: Varies | Must Be Grounded
+
+Mother Gaia will protect you. Create a large solid block of Earth to protect Yourself and Allies with its earthly bulk. All Offensive Actions will Target the Pillar as long as they do not Change Position.
+
+OD depends on AP Spent and is only reduced by Spell or Physical Attacks. Once their Turn Ends, the Pillar will recede back down into the ground if it hasn't been Destroyed.
+
+40 x AP = OD
+
+~~~~
+True 🜔 Maniplation
+
+Passive
+
+Crystallization of the Material World.The Weight of 🜔 is Reduced to Zero and can be used infinitely.
+
+~~~~
+Aerokinesis
+
+Buoyancy Lock
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Vertically stuck. Prevent Floating and Airborne from being Removed or Changed for 3 Turns.
+
+~~~~
+Tailwind
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+A playful gale dances with you! One Additional Evasion Roll after Failing for 1 Turn.
+
+~~~~
+Favorable Wind
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+The direction of the wind is always exactly what you need. +1 AP for Physically Changing Position for 3 Turns.
+
+~~~~
+Cushion
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Softer than a pillow. Change the Elevation Level of Any Grounded or Freefalling Character to Floating for 1 Turn.
+
+~~~~
+Updraft
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Up, up and away! Change the Elevation Level of Any Grounded or Floating Character to Airborne for 1 Turn.
+
+Characters can prevent themselves from being blown into the sky with an Evasion Roll Equal or Greater than the Roll Strength of Updraft. The Roll Strength is Determined by the AP Cost.
+
+| Roll Strength
+
+1 AP | 25
+
+2 AP | 50
+
+3 AP | 75
+
+4 AP | Guaranteed Succuss
+
+~~~~
+Blowout
+
+Active | Neutral Action | Cost: 2 AP
+
+Whosh! All Near Characters and Dropped Items are pushed to Far. This will separate Any Characters being Bound by Another Character, freeing them from their grasp.
+
+Those with Featherweight have it worse and will be blown to Distant.
+
+~~~~
+Purified Bubble
+
+Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off
+
+Clean the surrounding air of any impurities Near the Character. The following will be Negated while Purified Bubble is Active:
+
+- On Your Knees For Your Queen
+- On Your Knees for Your King
+- Funny Funga: Spores
+- Shinobi No Jutsu: Smoke Bomb
+- Shinobi No Jutsu: Glitter Bomb
+- Aphrodisiac Breath
+- Pheromone Attraction
+
+~~~~
+Thin Air
+
+Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requires Two Aerokinesis Traits
+
+Feeling dizzy. Oxygen is rapidly Removed from their surroundings, Negating Incendium and Inflicting a Guaranteed Lightheaded or Airhead on Near Characters that remains indefinitely as long as they remain Near.
+
+Any Characters who haven’t Changed Position after 1 Turn will start receiving Penalties to All Offensive and Resistance Rolls. -10 per Turn Thin Air is Active. The Effect is Cumulative. Once freed, these Penalties will be Removed at a rate of 10 per Turn.
+
+If the Character Fails to Change Position after 3 Turns have passed, they will fall unconscious and will be Defeated. Those with Any Means to Reduce Vento Damage, possess Vento, or become Subsurface are Immune.
+
+Hydrokinesis
+
+Downpour
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Soak them good! Summon rain to Inflict a Guaranteed Wet or Thirsty. The sudden moisture is enough to Remove Brittle and Petrified from All Body Parts from those drenched like a drowned rat.
+
+~~~~
+Waterlogged
+
+Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Wet
+
+Soggy, uncomfortable, and heavy with water. -1 AP per Equipped Clothing Item. Most Overwear Clothing is not affected. These are the following:
+
+- Coats
+- Jackets
+- Protective Wear
+- Armor Pieces
+
+Wearing any of the above will also prevent Any Clothing underneath it from being affected by Waterlogged as long as they are Completely Covered.
+
+Waterlogged is Removed upon Wet being Removed.
+
+~~~~
+Dehydrate
+
+Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Thirsty
+
+Mouth drier than the Sahara Desert. Thirsty lasts indefinitely and can only be Removed by drinking the following:
+
+- Liquid Consumable
+- Concoction
+- Milk
+- Semen
+
+~~~~
+Temperature Dial
+
+Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Wet Or Thirsty
+
+From hot to cold to hot again at the flick of a wrist. Any Character with Wet or Thirsty can be inflicted with an Additional Status Effect from the following options:
+
+- Mana Burn
+- Frigid (Main Body Only)
+- Flushed
+- Chilled (Main Body Only)
+
+Only One Additional Status Effect per Character. New Status Effects replace the Previous One.
+
+~~~~
+Water Abstraction
+
+Active | Neutral Action Or Attack Roll | Cost: Varies
+
+Draw crisp, pure water from your Surroundings or an Opponent with an Attack Roll. Create a Liquid Consumable with a Single-Turn Effect that Restores Mana or HP. Weight Determined by AP Cost. Must be Consumed immediately or placed in a Thermos.
+
+| AP Cost
+
+Light | 1
+
+Medium | 2
+
+Heavy | 4
+
+Drawing from an Opponent is riskier as they can defend themselves with a Struggle Roll and prevent their precious liquids from being taken. A Successful Abstraction will make the Opponent lose 20% (Rounded Down) of either their Mana or HP depending on whether a Liquid Consumable for Restoring HP or Mana is being created.
+
+~~~~
+Dense Pressure
+
+Active | Combat Spell Or Energy Blast Must Have Only Nympha Imbued
+
+Water so tightly condensed that it resembles a laser. A Dense Single-Target Combat Spell can be compressed to Target only One Body Part of a Character in exchange for multiplying its Damage based on the Number of Body Parts the Target has.
+
+~~~~
+Harmless Splash
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+The equivalent of getting sprayed with a supersoaker. Damage and Mana Cost from Any Action Imbued with Nympha is Reduced to Zero for 1 Turn.
+
+~~~~
+True ☿ Maniplation
+
+Passive
+
+Fromless and transcendent. The Weight of ☿ is Reduced to Zero and can be used infinitely.
+
 Manakinesis
 
 Spell Manipulation
@@ -3789,6 +4323,8 @@ Shinobi No Jutsu | Specialized Equipment remains, but unable to use them. Penalt
 Talisman User | Talismans remain, but unable to use them. Can Cast Spells normally again.
 
 Item Proficiency | Completely Disabled.
+
+Armed & Dangerous | MM and SP Sacrifices remain intact, but the Status Effects and Item Modifications are Disabled.
 
 Sharpshooter | Completely Disabled.
 

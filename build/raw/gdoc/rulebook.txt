@@ -831,6 +831,10 @@ Wings: Wondrous Wings Opponent Offensive Roll Penalty -10 Consequence From Takin
 
 Snake Body: Serpentine Creature Opponent Offensive Roll Penalty N/A Zero HP Consequence Evasion is Halved for the Snake Body and Main Body (Rounded Down).
 
+Roots: Fresh Flora Opponent Offensive Roll Penalty -10 Zero HP Consequence Evasion is Disabled.
+
+Mushroom Cap: Funny Funga Opponent Offensive Roll Penalty Depends on Size Zero HP Consequence Ability to use Spores are Disabled.
+
 Tentacle: Tentacle Opponent Offensive Roll Penalty -20 Zero HP Consequence All Offensive Rolls Are Disabled for that Particular Tentacle.
 
 ~~~~
@@ -1905,6 +1909,22 @@ Escape Roll
 
 No. | Yes. | Yes.
 
+~~~~
+Fresh Flora: Roots | Funny Funga: Mushroom Cap
+
+AP
+
+N/A | N/A
+
+Evasion
+
+Disabled. | Disabled.
+
+Escape Roll
+
+Yes. | No.
+
+~~~~
 Special Note For Airborne Characters
 
 In the event an Airborne Character has Any of their Body Parts Successfully Grappled by a Character who managed to become Airborne but is incapable of remaining Airborne themselves, both parties will have their Evasion Disable. The Grappling Character will remain Airborne as long as they can keep their grip on the Airborne Character.
@@ -2313,7 +2333,7 @@ Given by the following Characteristics:
 
 Severed
 
-With a single stroke, a Character can cleanly bisect Tentacles, Tails, and Tongues. This will Reduce their HP to Zero regardless of how much HP they have.
+With a single stroke, a Character can cleanly bisect Tentacles, Tails, Tongues, and Mushroom Caps. This will Reduce their HP to Zero regardless of how much HP they have.
 
 Alternatively, it can be used to Disable without removing the Body Part, resulting in the same Effect as if it was sliced off.
 
@@ -5165,6 +5185,7 @@ Their Missing Arm reduces their ability to perform Actions. Regardless if they a
 
 - Multi-Armed
 - Armless
+- Divine Right Hand
 - Cybernetics: Arm Mod
 
 Single
@@ -5202,6 +5223,7 @@ Incompatible with the following:
 
 - Multi-Legged
 - Legless
+- Fresh Flora
 - Serpentine Creature
 - Cybernetics: Leg Mod
 
@@ -5213,6 +5235,7 @@ Incompatible with the following:
 
 - Multi-Legged
 - Legless
+- Fresh Flora
 - Serpentine Creature
 - Cybernetics: Leg Mod
 - Battle Dancer
@@ -8381,7 +8404,14 @@ Their Snake Body can be Targeted with Lewd Rolls, forcing them to make Snake Bod
 
 Snake Body replaces Legs and is given 40 HP as the Default.
 
-Incompatible with Multi-Legged.
+They are Incompatible with the following:
+
+- Handicapped: Missing Leg
+- Multi-Legged
+- Fresh Flora
+- Cybernetics: Leg Mod
+- Battle Dancer
+- Right To Bear Legs
 
 ~~~~
 Exotic Meat
@@ -8412,6 +8442,7 @@ Fantastical
 
 - Multi-Armed
 - Armless
+- Divine Right Hand
 - Multi-Legged
 - Legless
 - Multi-Headed
@@ -8420,6 +8451,8 @@ Fantastical
 - Multi-Breasted
 - Lead Weight
 - Feather Weight
+- Fresh Flora
+- Funny Funga
 - Rooted
 - Extreme Stretchiness
 - Amorphous Blob
@@ -8457,6 +8490,7 @@ While having many Arms allows them to Attack numerous times in a row, there are 
 - Multi-Tailed
 - Multi-Tentacled
 - Armless
+- Divine Right Hand
 
 ~~~~
 Armless
@@ -8482,7 +8516,39 @@ They are Incompatible with the following:
 
 - Handicapped: Missing Arm
 - Multi-Armed
+- Divine Right Hand
 - Cybernetics: Arm Mod
+
+~~~~
+Divine Right Hand
+
+Requires a Right Arm. Will Be Disabled If Right Arm Is Reduced To Zero HP.
+
+A significant symbol within many religions, the Right Hand has deep connections to divinity. Your own Right Hand has inherited a fraction of this majestic power, allowing them to perform impossible feats with a single touch in the form of a Divine Authority.
+
+There are Seven Divine Authorities. Only One can be Chosen. Regardless of what Divine Authority is picked, they are Passive Abilities that always enforce their Effect upon Physical Contact. Any Succussful Offensive Rolls against their Right Arm can count as Physical Contact.
+
+The Character can also invoke it with an Offensive Action or a Touch. They are free to Touch their own Body Part, the Body Part of an Ally, or Item within their possession for 1 AP.
+
+Justice Inflict True Damage Equivalent to exactly what is needed to Reduce the HP or ID of the Target to Zero. No more, no less. This does make Equipping Held Items and Gloves to their Right Arm highly inconvenient as their Right Hand will Reduce those to Zero ID.
+
+Care Fully Restore the HP or ID of Any Body Part or Item. Any Held Items Equipped or Body Parts Grappled with their Right Hand will be Fully Restored Once per Turn.
+
+Truth Their Right Arm will Negate or Remove the following: The Effects of Almost Any Magic Trait or Spell. Immediate Spells must be dealt with in the Same Turn they were Cast. For Sunstained Spells, this will Cancel them. The sole exception is Attacks from Unseen Hand. Both Mana or Chastity Barriers can be Ignored. Blessings and Curses. It can only Temporarily Disable their Effects for the Reminder of the Battle if the Character with the Tattoo is unwilling. Otherwise, the Blessing or Curse will be Completely Removed. Supernatural Item Effects. Demon and Divine Authorities. Dragon Breath. Energy Blast.
+
+Favor An Exposed Body Part will have an Chaste Blessing with 200 Strength imprinted upon it without having the EP required to Level Up being permanently increased. All other rules for Blessings will still be followed.
+
+Protection Grant Invulnerability to All Damage for 1 Turn. Any Held Items Equipped or Body Parts Grappled with their Right Hand will also be granted Invulnerability.
+
+Skilled Any Held Item they have Equipped to their Right Arm will always Automatically Success in exchange for inflicting 5 True Damage to their Right Arm per use.
+
+Reach Can make Near-Ranged Actions towards Anyone or Anything regardless of Position or Elevation Level. Their Right Arm must be Unbound and have No Items Equipped.
+
+Incomparable with the following:
+
+- Handicapped: Missing Right Arm
+- Multi-Armed
+- Armless
 
 ~~~~
 Multi-Legged
@@ -8493,7 +8559,12 @@ Additionally, if Any Leg is Bound, their Evasion will be Disabled.
 
 The Character will be capable of inflicting Knock Down if they have Armless.
 
-Incompatible with Handicapped: Missing Leg, Legless, and Serpentine Creature.
+They are Incompatible with the following:
+
+- Handicapped: Missing Leg
+- Legless
+- Fresh Flora
+- Serpentine Creature
 
 ~~~~
 Legless
@@ -8507,6 +8578,7 @@ They are Incompatible with the following:
 
 - Handicapped: Missing Leg
 - Multi-Legged
+- Fresh Flora
 - Serpentine Creature
 - Cybernetics: Leg Mod
 - Battle Dancer
@@ -8725,6 +8797,177 @@ Their tiny mass gives them +25 Evasion / Attack / Lewd, but makes them receive t
 - Weight Capacity is Halved (Rounded Down)
 
 Incompatible with Lead Weight.
+
+~~~~
+Fresh Flora
+
+Roots Requires HP To Be Used | Roots Replace Legs And Are Given 40 HP As The Default
+
+More Plant than Beast. Even among those who look fairly humanoid, the green pigmentation of their skin and vegetation growing out of them makes it obvious they are not a member of the Kingdom of Animalia.
+
+Their Plant-Like Physiology makes them Incompatible with All Bestial Characterstics and Funny Funga along with Immunity to the following:
+
+- Bleed
+- Concussed
+- Sweet Suffocation
+- Hemokinesis Spells
+- Breath Play
+
+Where their Legs should be instead are Roots. They are surprisingly versatile, their long tubular form capable of performing the Same Actions as a Tentacle. Their great numbers allow them to Equip Items and wield them. Multiple Items can be Equipped to Roots. The Amount is Determined by their Max Total Roots HP.
+
+Max Total Roots HP ÷ 10 = Item Equip Limit (Rounded Down)
+
+Unfortunately, Roots are nowhere near as flexible or precise to control. The Offensive Roll Penalty for Targeting Roots is -10 and their own Offensive Rolls suffer a -10 Penalty. Additionally, they are incapable of Ejaculation.
+
+They are Incompatible with the following:
+
+- Handicapped: Missing Leg
+- Multi-Legged
+- Legless
+- Serpentine Creature
+- Cybernetics: Leg Mod
+- Battle Dancer
+- Right To Bear Legs
+- All Movement Traits
+
+Not all Flora are the same. Different Flora have Different Abilities.
+
+Choose No More than One
+
+Photosynthesis
+
+Similar to their more immobile cousins, they are Autotrophic. This makes them incapable of eating Solid Consumables. Instead, they produce their own food through the use of Photosynthesis. This allows them to Recover HP to Any Exposed Body Part as long as they are outside during daytime and the Sun isn’t obstructed. Being Submerged while Subsurface will also prevent them from using Photosynthesis.
+
+The Amount of HP Recovered is Determined by their Max Total SP.
+
+20% of Max Total SP = HP Recovered For Exposed Body Part Per Turn (Rounded Down)
+
+Aromatherapy
+
+Active | Cost: 2 AP To Choose Or Switch Ointments
+
+Mmmmm! What an enchanting smell! They are capable of replicating the Effects of Ointments without the need of the Item itself. Ointments can be applied with a Lewd Roll or by Dispersion.
+
+Only One Ointment Effect is applicable at time. Due to the Oils they constantly secrete, they are quite flammable. Both Incendium and Fulgur inflict Double Damage.
+
+Lewd Roll
+
+Application is identical to how it is used as an Item.
+
+Dispersion
+
+Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP To Toggle On Or Off | Once Per Turn
+
+All Ointments, with the exception of Lube, will apply their Effect to All Near Characters. Dispersed Ointments cannot be Stacked, but the Effect will remain indefinitely as long as Characters remain Near them. Once they Change Position, the Effects of the Dispersed Ointment will be Removed.
+
+Ylang Ylang Oil works slightly differently as a Dispersed Ointment. Instead of increasing the Sensitivity of a Targeted Body Part, it will apply to All Sensitivity Rolls.
+
+Root Network
+
+Establishing Network
+
+Passive | 2 Turns Without Changing Position Must Pass | Must Be Grounded Or Subsurface
+
+Their Roots can be used for more than slurping up nutrients from the tasty soil below. With a bit of time, they can dig their Roots into the ground and extend them out far beyond themselves. This enables their Roots to make Near-Ranged Physical Actions towards All Grounded and Subsurface Characters or Items. The inverse is also possible, allowing All Grounded and Subsurface Characters to make Near-Ranged Attack or Lewd Actions against their Roots.
+
+All Far and Distant Roots from the Character themselves are incapable of Equipping Items. They simply lack the dexterity.
+
+Transporting
+
+Active | Cost: 1 AP To Swallow & Transport
+
+An established Root Network is capable of Transporting Items to Far and Distant Characters through the Roots themselves. Any Item with a Weight of 4 or Less can be Swallowed and transported to Another Character. All Items transported in this matter are Dropped Near the Character.
+
+Vore-ior Characters are not only capable of Transporting Any Item regardless of Weight, but can even Transport Any Character they have Swallowed who reached Stage 6. Keep in mind doing this will Release them.
+
+~~~~
+Funny Funga
+
+Mushroom Cap Requires HP To Be Used
+
+More Mushroom than Beast. They come in a variety of appearances, ranging from fairly humanoid to an outright incomprehensible abomination.
+
+Their Fungus-Like Physiology makes them Incompatible with All Bestial Characterstics and Fresh Flora along with Immunity to the following:
+
+- Bleed
+- Concussed
+- Sweet Suffocation
+- Hemokinesis Spells
+- Breath Play
+
+All Fungus have Mushroom Caps attached to their Heads or Main Body. These Mushroom Caps are considered a Separate Body Part and are used to disperse a concentrated mass of Spores. This can be done Once per Turn for 0 AP with an Attack Roll. The Spores are considered a Physical Attack, but they do not inflict Any Damage. By themselves, they are simply a bit irritating.
+
+The Range of the Spores is Determined by the Size of their Mushroom Cap. The Bigger the Mushroom Cap, the Bigger the Range. However, a bigger Mushroom Cap also means the Offensive Penalty for Targeting is Smaller or even Completely Reversed.
+
+| Range | Offensive Penalty
+
+Small | One Near Character | -40
+
+Medium | All Near Characters | -20
+
+Large | All Near & Far Characters | 0
+
+Massive | All Characters | +20
+
+Not all Funga are the same. Different Funga have Different Abilities.
+
+Choose No More than One
+
+Mycelial Network
+
+Passive | 1 Turn Without Changing Position Must Pass | Must Be Grounded Or Subsurface
+
+Spread thousands upon thousands of very fine threads throughout the ground in a massive wide area. Use your Mycelium to split Any HP or Mana you Recover with Any Grounded and Subsurface Allies.
+
+Mushroom Host
+
+As it turns out, the Mushroom Cap is the true form of the Character. The Body is just simply a Host they are manipulating. As such, the Immunities of Funga do not apply and they are capable of possessing Bestial Characterstics or Fresh Flora. The Mushroom Top is still Immune to Bleed however.
+
+The Character cannot be Defeated unless the Mushroom Cap HP is Reduced to Zero along with the Main Body.
+
+If the Character has Avatar or Immortal, there will be a slight change to how these Characteristics work.
+
+Avatar Mushroom Cap must be the Controller. Immortal Two Additional Conditions that can force them to become Knocked Unconscious. Successful Attack against their Mushroom Cap. Receive Damage Equal or Greater than their Max Total HP to the Main Body or Mushroom Cap within One Turn.
+
+Infectious Spores
+
+Successfully Targeting the Head of an Opponent with Spores will Infect them and give them the Funny Funga: Mushroom Host Characteristic after 5 Turns. All Opponents they transform can be compelled to obey them or join them as an Ally. The Opponent can suppress the Mushroom from forcing them to obey with a Successful Resistance Roll of 70 or Greater at the Beginning of Their Turn anytime they are compelled to obey.
+
+They can only be compelled by the Character who originally Infected them.
+
+Preventing & Removing Mushroom Host
+
+Active | Cost: 1 AP
+
+There are a number of eligible methods that can be used to either Preemptively Prevent or Remove Mushroom Host. This can be enacted by either the Character Themselves or a Near Ally. It can only be used if the Character is willing.
+
+- Fluconazole
+- Incendium
+- Glacialis
+- Sanitize
+- Detox
+
+Edible Cap
+
+Active | Cost: 1 AP & 5 HP From Mushroom Cap
+
+Share yourself with those you care about. Create an Unique Mushroom Solid Consumable from your own Mushroom Cap. The Number of Uses the Mushroom Piece has is Determined by the Size of their Cap.
+
+| Number of Uses
+
+Small | 1
+
+Medium | 2
+
+Large | 4
+
+Massive | 8
+
+Mushroom Piece
+
+Unique | Consumable: Solid | Active | Weight: Feathery | OD: 1/1
+
+A strange Mushroom from a strange being. Fully Restores SP. Does nothing when Consumed by Any Character with Funga.
 
 ~~~~
 Rooted
@@ -9082,11 +9325,16 @@ Undead are Immune to the following:
 - Concussed
 - Broken
 
+- Sweet Suffocation
+- Lightheaded
+- Airhead
+- Focalor: Drowning Effect Only
 - Mana Void
 - Toxicology
 - Malignus
 - Hibernate
 - Hemokinesis Spells
+- Breath Play
 
 Certain Traits have Unique Properties when used against Undead.
 
@@ -12044,6 +12292,7 @@ Koinos Kosmos
 - Shinobi No Jutsu
 - Talisman User
 - Item Proficiency
+- Armed & Dangerous
 - Sharpshooter
 - Popularity Contest
 - Style Is Substance
@@ -12297,6 +12546,8 @@ Jump! | Can simultaneously change their Position and make a Physical Offensive R
 
 Vacuum Jump! | 0 AP Cost.
 
+Burrow! | -1 AP Cost.
+
 Follow! | One Extra Action.
 
 Carry! | 0 AP Cost.
@@ -12388,6 +12639,10 @@ Showboasting | AP Cost of the Next Offensive or Neutral Action is lowered by -2.
 My Turn Loser | Increased to the Next Two Actions.
 
 Sick Maneuvering | Spend 20 SP to gain +2 AP.
+
+Another One | Can Reactive Twice within the Same Turn or Battle.
+
+Denied | Can prevent One Neutral or Offensive Action from All Near Opponents.
 
 Stylish Finisher | Extra EP is Doubled.
 
@@ -12646,7 +12901,13 @@ Beware; if they Roll within the Bottom Twenty Percent of their Current Attack Di
 
 Their 2 Additional AP will be Disabled if at least One Leg is Bound or HP is Zero. Because of their greater reliance on their Legs for Battle, their ability to use Offensive Rolls will also be negatively affected. -10 to Offensive Rolls per Leg that is Bound or at Zero HP.
 
-Incompatible with Serpentine Creature and Multi-Tailed: Immediate.
+They are Incompatible with the following:
+
+- Handicapped: Missing Leg
+- Legless
+- Multi-Tailed: Immediate
+- Serpentine Creature
+- Fresh Flora
 
 ~~~~
 Apothecary
@@ -13353,6 +13614,33 @@ Unique Proficiency Bonus You are the master at wielding the unconventional. Any 
 Incompatible with Refined Automatonic Pacification Equipment (R.A.P.E)
 
 ~~~~
+Armed & Dangerous
+
+After years of training, you have crafted your very own Body into a Weapon. Because of their dedication, their very Arms can inflict Physical Status Effects and be given Item Modifications. Each Arm can be given One Physical Status Effect of Choice and its own set of Item Modifications. For those with Battle Dancer, this includes their Legs as well.
+
+Only the following Item Modifications can be Chosen:
+
+- Gemstone Accessory
+- Enhanced Armory
+- Deadly Shape
+
+Each Status Effect and Item Modification Requires them to Sacrifice either their MM or SP. Adding Item Modifications to a Body Part will not count towards the Creation Item Limit.
+
+| MM | SP
+
+Physical Status Effect | -100 | -2
+
+Deadly Shape | -200 | -4
+
+Gemstone Accessory | -400 | -8
+
+Enhanced Armory | -800 | -16
+
+Since you are the perfect Weapon, there is no need to use an actual Weapon. They will be completely unwilling to ever use Weapons even if Equipped with one.
+
+Only Wearable Items can be given a Tsukumogami Modification with Armed & Dangerous.
+
+~~~~
 Sharpshooter
 
 Instead of slinging Spells at Far or Distant Opponents, the Character can utilize Ranged Physical Attacks. All Physical Attacks can reach Far or Distant Opponents in exchange for limiting All Spells to Near Range.
@@ -13797,7 +14085,7 @@ Roll too low and the Parasites will survive. Rolling too high will kill the Para
 
 Medication
 
-Requires Apothecary to Create.
+Requires Ivermectin or Apothecary to Create.
 
 A dose of Ivermectin can be used to help rid themselves of Parasites.
 
@@ -15635,6 +15923,8 @@ Caffeine | +50 Resistance & Struggle. | All Actions Cost an Extra +1 AP.
 Epimedium | Double All PP Gained. | Making Lewd or Violate Rolls will inflict 5 True Damage to the Main Body.
 
 Ferrous Sulfate | Double All HP Recovered. | Changing Position will inflict 5 True Damage to the Main Body.
+
+Fluconzone | Prevents and Removes Funny Funga: Mushroom Host. | Inflicted with Heartache. Cannot be Removed until Side Effect wears off.
 
 Gabapentin | Prevents and Removes Paralyzed. | Cannot Roll against Ahegao.
 
@@ -19746,6 +20036,7 @@ Supernatural
 - Thoth Tarot
 - Spiritual Object
 - Poppet
+- Curse Tablet
 - Iron Bell
 - Yoni Egg
 - Grimoire
@@ -20117,6 +20408,17 @@ Both the Transformation and Magical Bond will be undone under the following cond
 - The Subject has a Successful Short Rest or Long Rest while the Poppet is in their Inventory.
 - Poppet OD is Reduced to Zero.
 - Poppet is Successfully Targeted with an Action Imbued with Nympha: Pure.
+
+~~~~
+Curse Tablet
+
+Active | Weight: Heavy | Held | OD: 20/20 | Cost: 1 AP To Write & Erase Name
+
+Originating from Greco-Roman society, these thin sheets of lead were used to ask supernatural entities to perform Curses on anyone written upon it. Upon writing the name of the Victim and the Curse, it will appear on their Body. Where it is placed is decided by the one inflicting the Curse.
+
+Any Curse placed by the Tablet is impossible to Roll against and cannot be Removed by conventional means. The only way to Remove the Curse is to either erase their name from the Tablet or Destroy it.
+
+Only One Character can be Cursed per Tablet and only One Curse can be given. All Curses have a Strength of 100.
 
 ~~~~
 Iron Bell
@@ -21355,6 +21657,7 @@ High Tech
 - Augmented Reality Visor
 - C.O.N.D.O.M.S (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular Shield)
 - O.R.A.L (Oxygen Recycler Artificial Lung)
+- S.C.R.E.W (Special Cordless Rotary Excavation Wecker)
 - M.A.T.E.D (Mass Atomization Temporal Euclid Device)
 - R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)
 - T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)
@@ -21363,6 +21666,7 @@ High Tech
 - P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)
 - S.U.C.C (Supernatural Unit Concavity Creator)
 - S.P.L.U.R.T (Super Pressurized Lactation Udder Rifle and Tank)
+- F.L.A.S.H (Focused Lust Activator and Sensitivity Heightener)
 - D.R.A.I.N (Detain Remove Analyze Isolate Negate)
 - Pacification Equipment
 
@@ -21562,9 +21866,21 @@ A mask-like device is Equipped to the Head, sealing itself over the mouth and no
 - Airhead
 - On Your Knees For Your Queen
 - On Your Knees For Your King
+- Funny Funga: Mushroom Host Infection
 - Focalor: Drowning Effect Only
 - Aphrodisiac Breath
 - Pheromone Attraction
+
+~~~~
+S.C.R.E.W (Special Cordless Rotary Excavation Wecker)
+
+Active | Weight: Leaden | Held | OD: 100/100 | Cost: 1 AP To Toggle On or Off
+
+This massive drill was built to devour rocks and soil with a neverending appetite. While SCREW is quite unwieldy, it can easily carve a path through the Earth, allowing the Wielder to become Subsurface for 1 AP and travel to Any Position while Submerged for 0 AP.
+
+Take great care when using SCREW. Rocks are not the only thing it can chew through with ease. While not advisable, it can be used to inflict great harm with an Attack Roll. All Attacks done with it will Disable the DN of Any Body Part or Item it manages to Successfully Target. This Effect is Removed upon the Body Part or Item being Fully Healed or Repaired.
+
+Always remember; safety first! SCREW cannot be placed in an Inventory, Storage Item, or Hyperspace Cube until it is properly Toggled Off.
 
 ~~~~
 M.A.T.E.D. (Mass Atomization Temporal Euclid Device)
@@ -21878,6 +22194,29 @@ Cumbersome | 160 | 80
 Leaden | 320 | 160
 
 Although the Milk Rifle is listed as a High Tech Item, it is classified as a Weapon.
+
+~~~~
+F.L.A.S.H (Focused Lust Activator and Sensitivity Heightener)
+
+Active | Weight: Heavy | Held | OD: 10/10 | Cost: 1 AP To Fire Or Change Beam Intensity
+
+A gun-like device capable of generating pink lasers that can cause Any Character to lose themselves to Pleasure. Every shot against an Exposed Body Part will inflict Sexual Damage and give a Fixed Sensitivity Result based on the Beam Intensity.
+
+The Greater the Beam Intensity, the Higher the Fixed Sensitivity Result. However, higher Beam Intensity also means an increase in lag time before the laser is fired, reducing its Lewd Roll Strength.
+
+It is set to Very Low by Default, but can be changed to Any Intensity for 1 AP.
+
+| Lewd Roll Strength | Fixed Sensitivity Result
+
+Very Low | 100 | 10
+
+Low | 80 | 25
+
+Medium | 60 | 50
+
+High | 40 | 75
+
+Very High | 20 | 100
 
 ~~~~
 D.R.A.I.N (Detain Remove Analyze Isolate Negate)
@@ -22513,25 +22852,60 @@ Active | Initiated For 1 AP | Weight: Light | Held | OD 1/1
 A slipperary, wet substance. Gives +10 Violate Roll when used on a Cock, Tentacle, Fingers, or Vibrator / Dildo. Can be stacked up to Three Times.
 
 ~~~~
-Aphrodisiac Oil
+Ylang Ylang Oil
 
 Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
 
-A sweet-smelling substance. +10 to All Sensitivity Rolls to the Body Part it was applied to. Can be Stacked up to Three Times per Body Part.
+A sweet-smelling substance. +10 to the Sensitivity Roll of the Exposed Body Part it was applied to. Can be Stacked up to Three Times per Body Part.
 
 ~~~~
-Sedative Oil
+Clary Sage Oil
 
 Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
 
-A flowery-smelling substance. -10 to Escape and Struggle Rolls. Can be stacked up to Three Times.
+An earthy-smelling substance. Must make +1 Additional Resistance Roll against Impregnation. They will become Impregnated if they Fail even a Single Resistance Roll. Can be Stacked up to Three Times.
 
 ~~~~
-Brainwash Oil
+Rose Oil
 
 Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
 
-A woody-smelling substance. -10 to Resistance Rolls. Can be stacked up to Three Times.
+A dewy-smelling substance. PP Reduction by Orgasm or Ejaculation will Require +1 Additional Orgasm or Ejaculation. Can be Stacked up to Three Times.
+
+~~~~
+Jasmine Oil
+
+Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
+
+A rich flora-smelling substance. -10 to Attack Rolls. Can be Stacked up to Three Times.
+
+~~~~
+Lavender Oil
+
+Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
+
+A soft flowery-smelling substance. -10 to Escape and Struggle Rolls. Can be Stacked up to Three Times.
+
+~~~~
+Sandalwood Oil
+
+Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
+
+A woody-smelling substance. -10 to Resistance Rolls. Can be Stacked up to Three Times.
+
+~~~~
+Neroli Oil
+
+Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
+
+A citrus-smelling substance. -10 to Evasion Rolls. Can be Stacked up to Three Times.
+
+~~~~
+Ginger Oil
+
+Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
+
+A dry spicy-smelling substance. Prevents PP from being Reduced by Any Means.
 
 Restraints
 
@@ -23529,6 +23903,8 @@ Talisman User | Can refill Halve (Rounded up) of the Max of Any Tier of Talisman
 
 Item Proficiency | All Penalties from Soul are Removed.
 
+Armed & Dangerous | +1 AP. Limited to Actions made with Unequipped Arms or Legs.
+
 Sharpshooter | Magic is no longer limited to Near.
 
 Popularity Contest | No Penalties for being at 0 SP.
@@ -23590,6 +23966,8 @@ Shinobi No Jutsu | Always 3 Max Uses of One Specific Specialized Equipment. Repl
 Talisman User | Number of Talismans scale with Level or Category. Item must be Equipped to use Talismans.
 
 Item Proficiency | Proficiency Bonus matches the Item the Soul inhabits. Every other Item of the Same Category will be affected by its Skill Issue Penalty unless they also house Item Proficiency.
+
+Armed & Dangerous | No Sacrifice is needed, but only One Status Effect can be chosen. Will only take effect for Attacks made with the Arm or Leg it is Equipped to.
 
 Sharpshooter | If Soul is attached to a Weapon, Sharpshooter will be limited to use of that Weapon and will not affect Spell Range.
 
@@ -24406,6 +24784,540 @@ Anything that grants Immunity to an Elemental will have its protection greatly d
 - Elemental Immunity
 
 Anything upgraded with Elemental Absorption will have its protection somewhat degraded, its ability to Replenish HP and Mana Negated. All Elemental Imbuded Damage will be Quartered (Rounded Down) instead of Absorbed.
+
+~~~~
+Advanced Techniques
+
+The ability to channel Elementals can be trained to go beyond merely Imbuing. Those with the will or knowledge can expand the influence of an Elemental to directly affect their surroundings.
+
+Many Elemental Traits below use the Target Range Rules of Spells and are capable of Targeting Characters or Items of Any Position, but are not Spells themselves.
+
+Target Range Single-Target A Single-Target Costs 1 AP. Only One Character or Item can be selected. Area-of-Effect (AOE) An Area-of-Effect (AOE) will Target All Characters or Items within a Group at the Cost of 2 AP. Omni An Omni will Target All Characters or Items at the Cost of 4 AP. The Caster can exclude themselves if they wish.
+
+Each Advanced Technique will Require the possession of the Elemental it focuses on.
+
+Pyrokinesis | Incendium
+
+Electrokinesis | Fulgur
+
+Glaciokinesis | Glacialis
+
+Geokinesis | Terra
+
+Aerokinesis | Ventus
+
+Hydrokinesis | Nympha
+
+~~~~
+Pyrokinesis
+
+Heat Wave
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Make them sweat! Greatly spike the temperature to Inflict a Guaranteed Mana Burn or Flushed. The swelling heat is enough to Remove Frigid and Chilled from All Body Parts from those caught in the haze.
+
+~~~~
+Microwave
+
+Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requires Heat Wave
+
+Hot enough to cook steak right on the hood of a car. Both Penalties from Glacialis and Ice are Removed after 1 Turn. This affects both the Character Themselves and Anybody Near who remains within range of Microwave.
+
+~~~~
+Sun Spot
+
+Passive | Requires Microwave
+
+Drunk on vitamin D. All Near Characters in range of Microwave with Max Total CD higher than 80 will suffer Struggle and Resistance Roll Penalties. Those with Any Means to Reduce Incendium Damage or possess Glacialis are Immune.
+
+Max Total CD - 80 = Struggle & Resistance Penalty
+
+~~~~
+Desertification
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Nothing but dust and rancid goods. Everything Imbued with Nympha on the Character is Removed and All Effects from Fluids in their Inventory are rendered useless. They are not Destroyed, but their Effects will be Permanently Removed. This includes:
+
+- Liquid Consumable
+- Concoction
+- Milk
+
+It even works on Semen. Desertification will cause Any Character under its Effect for the Next 2 Turns to have a ‘Dry Ejaculation’. They will still have their PP Reduced upon Ejaculation and take Sexually Damage if it was Forced, but will fail to release Semen or suffer Any Sensitivity Penlites.
+
+Only Liquids carried in a Thermos, Milk preserved by Cold Storage, or Liquids within the Inventory of a Character with Glacialis are Immune.
+
+~~~~
+Explosive Power
+
+Active | Combat Spell Or Energy Blast Must Have Only Incendium Imbued
+
+EXPLOSION!
+
+Fire has been the bringer of destruction since the day man was gifted with its brilliance. Incendium Spell Damage for a Power Cast can be increased to Sextuple in exchange for also increasing the Mana Cost to Triple.
+
+~~~~
+Super Heated
+
+Passive | Physical Attacks Must Have Only Incendium Imbued
+
+Red hot! Melee Weapons with Deadly Shape will never Falter while Imbued with Incendium.
+
+~~~~
+Hot Blooded
+
+Passive
+
+AAAAAA! Anything that Cost SP will be Halved (Rounded Down).
+
+~~~~
+True 🜍 Maniplation
+
+Passive
+
+The will of the Soul. The Weight of 🜍 is Reduced to Zero and can be used infinitely.
+
+~~~~
+Electrokinesis
+
+Path of Least Resistance
+
+Passive | Must Have Only Fulgur Imbued
+
+Negative to positive. Automatically Succeed when Targeting the following with Any Fulgur Imbued Offensive Roll:
+
+- Any Metal Item
+- Any Body Part Equipped with a Metal or High Tech Item
+- The Main Body of a Wet Character
+- Superionic Ice
+- Any Cybernetic Body Part
+- Any Body Part of a Character with Metallic Frame
+- Anything with a Positive Charge
+
+Beware; as long as the Character they are Targeting has anything that can Activate Path of Least Resistance, they will be incapable of Targeting Anything Else. They cannot even Target a Character if they possess nothing that would attract Fulgur as long as they are Near Another Character who does.
+
+~~~~
+Complete Circuit
+
+Passive | Must Have Only Fulgur Imbued
+
+A shock to the whole system. Single-Target Fulgur Attack or Lewd Actions affect All Body Parts. The Targeted Body Part will always receive Full Damage, but the Remaining Body Parts will receive a Damage Modifier based on Elevation Level of the Target.
+
+| Damage Modifier
+
+Airborne | x1
+
+Floating | ÷2
+
+Grounded | ÷4
+
+Subsurface | ÷8
+
+~~~~
+Strike Down
+
+Passive | Must Have Only Fulgur Imbued
+
+Send them crashing back to Earth. Fulgur Attack or Lewd Actions will make an Airborne Target go into Freefall.
+
+~~~~
+Generator
+
+Passive
+
+You are your own battery. Not only are Rolls for Power Armor and Transformative Mech Suit no longer have a Mana Cost, but Any Spells Cast from High Tech Items will have Zero Mana Cost.
+
+~~~~
+Ghost In The Machine
+
+Active | Neutral Action | Single-Target
+
+How the hell is that pile of junk still working?! High Tech Items can be forced into an usable state even if they are Reduced to 0 ID. This brute force method can even be used on Characters with the following to Negate All Zero HP Body Part Consequences.
+
+- Cybernetics
+- Metallic Frame
+- R.A.P.E
+- Transformative Mech Suit
+- Tool Conversion: War Trophy (Robotification Only)
+- Tool Conversion: Perverse Palladium (Robotification Only)
+- Tool Conversion: Battery Bitch
+
+Be aware this is only a temporary measure. Any further Damage will push the Item or Body Part into the Negatives. Once the Battle has concluded, Ghost In The Machine will be incapable of keeping the Item or Body Part functional anymore and cannot be used again until their ID or HP is at Least Zero.
+
+~~~~
+Battery Charge
+
+Passive
+
+Expanded capacity. Charge limit is increased to Six.
+
+~~~~
+Hyper Impulse
+
+Active | Neutral Action | Single-Target
+
+Stimulate the nervous system and muscle fibers with controlled bursts of bioelectricity, pushing the Body far past its limit. All Offensive and Reactionary Roll, with the exception of Sensitivity, will have their Dice Size increased by +100 for 1 Turn.
+
+This great power comes at a steep price. Every Roll made will inflict 10 True Damage to All Their Body Parts.
+
+~~~~
+Twitch
+
+Active | Neutral Action | Cost: Varies | Single-Target
+
+An involuntary movement. Force a Character to make One Physical Action or Disable One Reactionary Action of your choice. The Character can prevent having their Body suddenly jerk about with a Struggle Roll Equal or Greater than the Roll Strength of Twitch. The Roll Strength is Determined by the AP Cost.
+
+| Roll Strength
+
+1 AP | 25
+
+2 AP | 50
+
+3 AP | 75
+
+4 AP | Guaranteed Succuss
+
+~~~~
+Glaciokinesis
+
+Cold Front
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Cold enough to see your every breath. Greatly lower the temperature to Inflict a Guaranteed Frigid or Chilled on All Body Parts. The icy atmosphere is enough to Remove Mana Burn and Flushed from those caught in its arctic grasp.
+
+~~~~
+Frostbite
+
+Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requires Cold Front
+
+Temperatures so low that you can use the ground as your own personal refrigerator. Near Characters will be completely unable to use Any Held Item that is Equipped to a Body Part with Frigid or Chilled.
+
+~~~~
+Popsicle
+
+Passive | Requires Frostbite
+
+Frozen solid. All Near Characters in range of Frostbite with Max Total CD lower than 360 will have One Unbound Body Part encased in Ice at the Beginning of their Turn as long as they are in range of Popsicle. Which Body Part gets encased will be chosen by the Character who called upon Frostbite.
+
+Ice Bound Strength and Ice OD is Determined differently with Popsicle. It is based on the Max Total CD of the Character.
+
+360 - (Max Total CD x 2) = Ice Bound Strength & Ice OD
+
+Those with Any Means to Reduce Glacialis Damage or possess Incendium are Immune.
+
+~~~~
+Stay Frosty
+
+Passive
+
+Cooler than ice. Max SP is Doubled.
+
+~~~~
+Frozen Coffin
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Completely entomb Opponents in a beautiful crystal prison. Instant Defeat on Any Character that has All Limbs Bound with Ice. Defeat is Removed if Any Limbs are freed from the Ice.
+
+~~~~
+Permafrost
+
+Active | Neutral Action | Omni
+
+Transform the Earth below into a frozen wasteland. Double the AP Cost for All Subsurface Characters.
+
+~~~~
+Superionic Ice
+
+Active
+
+Bizarrely hot and black as tar, Superionic Ice is Immune to Incendium and the Effects of Microwave. Its unique properties also grants it improved durability, Doubling both its Bound Strength and OD. The increased OD and Immunity to Incendium even includes Any Items that are Imbued with Glacialis.
+
+It does, however, have a crippling weakness to Fulgur. All it takes is Single Point of Damage from a Fulgur Imbued Attack to Destroy a Superionic Ice or anything Imbued with it.
+
+~~~~
+Icy Coating
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+An outer coating of protective frost. +4 DN to the Target. Lasts 3 Turns or upon taking Direct Damage. Can be Stacked.
+
+~~~~
+Geokinesis
+
+Sinkhole
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Watch your step! Changes the Elevation Level of Grounded Characters and Dropped Items to Subsurface. Can Remove Traps such as:
+
+- PRISON
+- Shinobi No Jutsu: Traps
+- Rune Trap
+- Sticky Goop: Gooey Trap
+- Devious Trap
+
+~~~~
+Seismic Sense
+
+Passive | Must Be Grounded or Subsurfaced
+
+Become one with the Earth. Allows them to Target Grounded Characters while Submerged, Subsurface Characters, and Hidden Subsurface Items with Spells as long as fits either of the following:
+
+- Doesn’t require a Roll.
+- Is Challenged by Struggle or Resistance by Default.
+
+~~~~
+Unearth
+
+Active | Neutral Action | Single-Target / AOE / Omni | Requires Seismic Sense
+
+Gifts from Gaia. Change the Elevation Level of Subsurface Characters or Items to Grounded.
+
+~~~~
+Treasure Hunter
+
+Active | Neutral Action | Cost: 2 AP | Requires Unearth | Must Be Grounded Or Subsurface
+
+There be gems in those hills! Mine Unrefined Gemstones from the Earth. One per Use of Treasure Hunter. The Weight is Determined by a 6 Sided Dice while the Type is Determined with an 8 Sided Dice.
+
+Weight
+
+1 | Feathery
+
+2 | Light
+
+3 | Medium
+
+4 | Heavy
+
+5 | Cumbersome
+
+6 | Leaden
+
+Type
+
+1 | Sunstone
+
+2 | Amethyst
+
+3 | Celestite
+
+4 | Jade
+
+5 | Kyanite
+
+6 | Aquamarine
+
+7 | Labradorite
+
+8 | Opal
+
+~~~~
+Gemstone Love
+
+Active | Neutral Action | Cost: 2 AP | Must Be Grounded Or Subsurface
+
+Make those precious stones shine! Restore the OD and Mana of One Special Gemstone or Gemstoned Item in their possession to Full.
+
+~~~~
+Green Thumb
+
+Active | Neutral Action | Cost: 2 AP | Must Be Grounded
+
+The whole world is your garden. Grow One Solid Consumable of choice.
+
+~~~~
+Pillar
+
+Active | Reactionary Action | Cost: Varies | Must Be Grounded
+
+Mother Gaia will protect you. Create a large solid block of Earth to protect Yourself and Allies with its earthly bulk. All Offensive Actions will Target the Pillar as long as they do not Change Position.
+
+OD depends on AP Spent and is only reduced by Spell or Physical Attacks. Once their Turn Ends, the Pillar will recede back down into the ground if it hasn't been Destroyed.
+
+40 x AP = OD
+
+~~~~
+True 🜔 Maniplation
+
+Passive
+
+Crystallization of the Material World.The Weight of 🜔 is Reduced to Zero and can be used infinitely.
+
+~~~~
+Aerokinesis
+
+Buoyancy Lock
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Vertically stuck. Prevent Floating and Airborne from being Removed or Changed for 3 Turns.
+
+~~~~
+Tailwind
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+A playful gale dances with you! One Additional Evasion Roll after Failing for 1 Turn.
+
+~~~~
+Favorable Wind
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+The direction of the wind is always exactly what you need. +1 AP for Physically Changing Position for 3 Turns.
+
+~~~~
+Cushion
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Softer than a pillow. Change the Elevation Level of Any Grounded or Freefalling Character to Floating for 1 Turn.
+
+~~~~
+Updraft
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Up, up and away! Change the Elevation Level of Any Grounded or Floating Character to Airborne for 1 Turn.
+
+Characters can prevent themselves from being blown into the sky with an Evasion Roll Equal or Greater than the Roll Strength of Updraft. The Roll Strength is Determined by the AP Cost.
+
+| Roll Strength
+
+1 AP | 25
+
+2 AP | 50
+
+3 AP | 75
+
+4 AP | Guaranteed Succuss
+
+~~~~
+Blowout
+
+Active | Neutral Action | Cost: 2 AP
+
+Whosh! All Near Characters and Dropped Items are pushed to Far. This will separate Any Characters being Bound by Another Character, freeing them from their grasp.
+
+Those with Featherweight have it worse and will be blown to Distant.
+
+~~~~
+Purified Bubble
+
+Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off
+
+Clean the surrounding air of any impurities Near the Character. The following will be Negated while Purified Bubble is Active:
+
+- On Your Knees For Your Queen
+- On Your Knees for Your King
+- Funny Funga: Spores
+- Shinobi No Jutsu: Smoke Bomb
+- Shinobi No Jutsu: Glitter Bomb
+- Aphrodisiac Breath
+- Pheromone Attraction
+
+~~~~
+Thin Air
+
+Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requires Two Aerokinesis Traits
+
+Feeling dizzy. Oxygen is rapidly Removed from their surroundings, Negating Incendium and Inflicting a Guaranteed Lightheaded or Airhead on Near Characters that remains indefinitely as long as they remain Near.
+
+Any Characters who haven’t Changed Position after 1 Turn will start receiving Penalties to All Offensive and Resistance Rolls. -10 per Turn Thin Air is Active. The Effect is Cumulative. Once freed, these Penalties will be Removed at a rate of 10 per Turn.
+
+If the Character Fails to Change Position after 3 Turns have passed, they will fall unconscious and will be Defeated. Those with Any Means to Reduce Vento Damage, possess Vento, or become Subsurface are Immune.
+
+Hydrokinesis
+
+Downpour
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+Soak them good! Summon rain to Inflict a Guaranteed Wet or Thirsty. The sudden moisture is enough to Remove Brittle and Petrified from All Body Parts from those drenched like a drowned rat.
+
+~~~~
+Waterlogged
+
+Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Wet
+
+Soggy, uncomfortable, and heavy with water. -1 AP per Equipped Clothing Item. Most Overwear Clothing is not affected. These are the following:
+
+- Coats
+- Jackets
+- Protective Wear
+- Armor Pieces
+
+Wearing any of the above will also prevent Any Clothing underneath it from being affected by Waterlogged as long as they are Completely Covered.
+
+Waterlogged is Removed upon Wet being Removed.
+
+~~~~
+Dehydrate
+
+Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Thirsty
+
+Mouth drier than the Sahara Desert. Thirsty lasts indefinitely and can only be Removed by drinking the following:
+
+- Liquid Consumable
+- Concoction
+- Milk
+- Semen
+
+~~~~
+Temperature Dial
+
+Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Wet Or Thirsty
+
+From hot to cold to hot again at the flick of a wrist. Any Character with Wet or Thirsty can be inflicted with an Additional Status Effect from the following options:
+
+- Mana Burn
+- Frigid (Main Body Only)
+- Flushed
+- Chilled (Main Body Only)
+
+Only One Additional Status Effect per Character. New Status Effects replace the Previous One.
+
+~~~~
+Water Abstraction
+
+Active | Neutral Action Or Attack Roll | Cost: Varies
+
+Draw crisp, pure water from your Surroundings or an Opponent with an Attack Roll. Create a Liquid Consumable with a Single-Turn Effect that Restores Mana or HP. Weight Determined by AP Cost. Must be Consumed immediately or placed in a Thermos.
+
+| AP Cost
+
+Light | 1
+
+Medium | 2
+
+Heavy | 4
+
+Drawing from an Opponent is riskier as they can defend themselves with a Struggle Roll and prevent their precious liquids from being taken. A Successful Abstraction will make the Opponent lose 20% (Rounded Down) of either their Mana or HP depending on whether a Liquid Consumable for Restoring HP or Mana is being created.
+
+~~~~
+Dense Pressure
+
+Active | Combat Spell Or Energy Blast Must Have Only Nympha Imbued
+
+Water so tightly condensed that it resembles a laser. A Dense Single-Target Combat Spell can be compressed to Target only One Body Part of a Character in exchange for multiplying its Damage based on the Number of Body Parts the Target has.
+
+~~~~
+Harmless Splash
+
+Active | Neutral Action | Single-Target / AOE / Omni
+
+The equivalent of getting sprayed with a supersoaker. Damage and Mana Cost from Any Action Imbued with Nympha is Reduced to Zero for 1 Turn.
+
+~~~~
+True ☿ Maniplation
+
+Passive
+
+Fromless and transcendent. The Weight of ☿ is Reduced to Zero and can be used infinitely.
 
 Manakinesis
 
@@ -27759,6 +28671,8 @@ Talisman User | Talismans remain, but unable to use them. Can Cast Spells normal
 
 Item Proficiency | Completely Disabled.
 
+Armed & Dangerous | MM and SP Sacrifices remain intact, but the Status Effects and Item Modifications are Disabled.
+
 Sharpshooter | Completely Disabled.
 
 Popularity Contest | SP is dropped to 0 and Soul is Disabled.
@@ -28952,6 +29866,17 @@ Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in
 They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Reduced to 0 HP.
 
 ~~~~
+Burrow!
+
+Active | Cost: 2 AP | Neutral Action | Must Be Grounded
+
+Time to dig! They can tunnel straight down into the Earth, changing their Evaluation Level to Subsurface.
+
+It can be used defensively, allowing them to Burrow underneath to avoid Offensive Actions instead of making an Evasion Roll. However, if Any of the Offensive Rolls are within the Top Twenty Percent, the Character will still be required to Roll against it. Failing against these Rolls will prevent the Character from Borrowing away from Any Remaining Offensive Rolls Targeting them for the Reminder of their Turn.
+
+-1 AP Cost if the Character possesses Dangerous Claws.
+
+~~~~
 Follow!
 
 Active
@@ -29470,6 +30395,22 @@ Sick Maneuvering
 Active | Cost: 0 AP | Neutral Action
 
 So Cool! Anytime they Gain SP, they may Spend 20 SP to gain +1 AP to use on their Current Turn.
+
+~~~~
+Another One
+
+Active | Cost: 0 AP | Neutral Action
+
+Wasn’t that awesome! Want to see me do it again? Spend 20 SP to reuse Any Characteristic or Trait stated to be limited to Once per Turn or Battle.
+
+Turn Limited Characteristics and Traits can only be Reactivated Once More within that Same Turn. Likewise, those that are Battle Limited can only be Reactivated Once More within that Same Battle.
+
+~~~~
+Denied
+
+Active | Cost: 0 AP | Reactionary Or Neutral Action
+
+Sorry, I can’t let you do that. Spend 20 SP to prevent One Neutral or Offensive Action from Any Near Opponent.
 
 ~~~~
 Stylish Finisher
@@ -31572,6 +32513,8 @@ Shinobi No Jutsu | Roll Penalties from Soul are Removed.
 Talisman User | Can refill Halve (Rounded up) of the Max of Any Tier of Talismans at the Cost of their Turn.
 
 Item Proficiency | All Penalties from Soul are Removed.
+
+Armed & Dangerous | +1 AP. Limited to Actions made with Unequipped Arms or Legs.
 
 Sharpshooter | Magic is no longer limited to Near.
 

@@ -1428,6 +1428,7 @@ Koinos Kosmos
 - Shinobi No Jutsu
 - Talisman User
 - Item Proficiency
+- Armed & Dangerous
 - Sharpshooter
 - Popularity Contest
 - Style Is Substance
@@ -1681,6 +1682,8 @@ Jump! | Can simultaneously change their Position and make a Physical Offensive R
 
 Vacuum Jump! | 0 AP Cost.
 
+Burrow! | -1 AP Cost.
+
 Follow! | One Extra Action.
 
 Carry! | 0 AP Cost.
@@ -1772,6 +1775,10 @@ Showboasting | AP Cost of the Next Offensive or Neutral Action is lowered by -2.
 My Turn Loser | Increased to the Next Two Actions.
 
 Sick Maneuvering | Spend 20 SP to gain +2 AP.
+
+Another One | Can Reactive Twice within the Same Turn or Battle.
+
+Denied | Can prevent One Neutral or Offensive Action from All Near Opponents.
 
 Stylish Finisher | Extra EP is Doubled.
 
@@ -2030,7 +2037,13 @@ Beware; if they Roll within the Bottom Twenty Percent of their Current Attack Di
 
 Their 2 Additional AP will be Disabled if at least One Leg is Bound or HP is Zero. Because of their greater reliance on their Legs for Battle, their ability to use Offensive Rolls will also be negatively affected. -10 to Offensive Rolls per Leg that is Bound or at Zero HP.
 
-Incompatible with Serpentine Creature and Multi-Tailed: Immediate.
+They are Incompatible with the following:
+
+- Handicapped: Missing Leg
+- Legless
+- Multi-Tailed: Immediate
+- Serpentine Creature
+- Fresh Flora
 
 ~~~~
 Apothecary
@@ -2737,6 +2750,33 @@ Unique Proficiency Bonus You are the master at wielding the unconventional. Any 
 Incompatible with Refined Automatonic Pacification Equipment (R.A.P.E)
 
 ~~~~
+Armed & Dangerous
+
+After years of training, you have crafted your very own Body into a Weapon. Because of their dedication, their very Arms can inflict Physical Status Effects and be given Item Modifications. Each Arm can be given One Physical Status Effect of Choice and its own set of Item Modifications. For those with Battle Dancer, this includes their Legs as well.
+
+Only the following Item Modifications can be Chosen:
+
+- Gemstone Accessory
+- Enhanced Armory
+- Deadly Shape
+
+Each Status Effect and Item Modification Requires them to Sacrifice either their MM or SP. Adding Item Modifications to a Body Part will not count towards the Creation Item Limit.
+
+| MM | SP
+
+Physical Status Effect | -100 | -2
+
+Deadly Shape | -200 | -4
+
+Gemstone Accessory | -400 | -8
+
+Enhanced Armory | -800 | -16
+
+Since you are the perfect Weapon, there is no need to use an actual Weapon. They will be completely unwilling to ever use Weapons even if Equipped with one.
+
+Only Wearable Items can be given a Tsukumogami Modification with Armed & Dangerous.
+
+~~~~
 Sharpshooter
 
 Instead of slinging Spells at Far or Distant Opponents, the Character can utilize Ranged Physical Attacks. All Physical Attacks can reach Far or Distant Opponents in exchange for limiting All Spells to Near Range.
@@ -3181,7 +3221,7 @@ Roll too low and the Parasites will survive. Rolling too high will kill the Para
 
 Medication
 
-Requires Apothecary to Create.
+Requires Ivermectin or Apothecary to Create.
 
 A dose of Ivermectin can be used to help rid themselves of Parasites.
 

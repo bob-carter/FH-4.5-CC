@@ -203,7 +203,7 @@ function dsShape(st, o) {
   return m && !m.disabled && m.shape && !wpnRanged(o) && dsAble(st, o, m.shape) ? m.shape : "";
 }
 // this Attack meets no Damage Negation: Flat, or Pointed in the Top 20%
-const dsNoDN = p => !!p && (p.ds === "Flat" || (p.ds === "Pointed" && !!p.top));
+const dsNoDN = p => !!p && (!!p.drill || p.ds === "Flat" || (p.ds === "Pointed" && !!p.top));
 // the DN of a body part Disabled by a Pointed Weapon (cur.dnOffP); an Item's or Clothing piece's: dnOff on it
 const dsPartOff = (st, part) => !!(st.cur.dnOffP || {})[part];
 const dsPartOf = p => p._dsPart || (C.parts.some(x => x.n === p.part) ? p.part : "Main Body");
@@ -231,10 +231,10 @@ function dsWear(p, d, why) {
 }
 // the Attack meets something with Damage Negation on ST ({o}: an Item or Clothing piece, {part}: a body part)
 function dsMeet(p, x) {
-  if (!p || !p.ds) return;
+  if (!p || !(p.ds || p.drill)) return;
   p._dsDN = 1;
-  if (p.ds !== "Pointed") return;
-  if (p.top) {
+  if (p.ds !== "Pointed" && !p.drill) return;
+  if (p.top || p.drill) {
     if (x.o) x.o.dnOff = 1;
     else (ST.cur.dnOffP = ST.cur.dnOffP || {})[x.part] = 1;
     const t = (x.o ? itemName(x.o) : x.part) + "'s Damage Negation is Disabled";
@@ -247,7 +247,7 @@ const dsClash = (p, n) => {
 };
 // what the Shape did, for the Accept message (read once)
 function dsText(p) {
-  const t = p._dsTxt ? " · Deadly Shape (" + p.ds + "): " + p._dsTxt : "";
+  const t = p._dsTxt ? " · " + (p.ds ? "Deadly Shape (" + p.ds + ")" : "S.C.R.E.W") + ": " + p._dsTxt : "";
   delete p._dsTxt;
   return t;
 }

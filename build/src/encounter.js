@@ -1345,7 +1345,7 @@ function recvAdj(type, d, p) {
     sp = type === "SPELL",
     r = (sp ? s.SDR : s.PDR) | 0,
     n0 =
-      (p && p.apb) || (p && p.ds && dsPartOff(ST, dsPartOf(p)))
+      (p && p.apb) || (p && dsPartOff(ST, dsPartOf(p)))
         ? 0
         : Math.max(0, ((sp ? s.SDN : s.PDN) | 0) - (!sp && p && p.dnPierce | 0));
   if (n0 && d > 0) dsMeet(p, { part: p ? dsPartOf(p) : "" });

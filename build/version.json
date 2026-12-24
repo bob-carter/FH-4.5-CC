@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.304.0",
+  "version": "0.7.305.0",
   "changelog": [
+    {
+      "v": "0.7.305.0",
+      "date": "2026-12-24",
+      "notes": [
+        "The rulebook is up to date with the Doc of 2026-12-24.",
+        "New Items: Curse Tablet, S.C.R.E.W, F.L.A.S.H, Fluconazole (Pills & Injectables), and the Clary Sage, Rose, Jasmine, Neroli and Ginger Oils.",
+        "Aphrodisiac, Sedative and Brainwash Oil are now Ylang Ylang, Lavender and Sandalwood Oil, as in the Doc; saved sheets carry over.",
+        "Undead are also Immune to Sweet Suffocation, Lightheaded, Airhead, Focalor's Drowning and Breath Play; Serpentine Creature and Battle Dancer warn about everything on their new Incompatible lists.",
+        "The two gap lists no longer name entries that are built, and show the Doc's new entries that aren't yet."
+      ]
+    },
     {
       "v": "0.7.304.0",
       "date": "2026-12-24",

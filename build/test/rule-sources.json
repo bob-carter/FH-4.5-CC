@@ -693,7 +693,7 @@
  "item.sedativeOil": [
   {
    "b": "Items",
-   "q": "A flowery-smelling substance. -10 to Escape and Struggle Rolls. Can be stacked up to Three Times."
+   "q": "A soft flowery-smelling substance. -10 to Escape and Struggle Rolls. Can be Stacked up to Three Times."
   }
  ],
  "item.ringGag": [
@@ -6375,11 +6375,11 @@
   },
   {
    "b": "Items",
-   "q": "~~~~ Sedative Oil … Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
+   "q": "~~~~ Lavender Oil … Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
   },
   {
    "b": "Items",
-   "q": "~~~~ Brainwash Oil … Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
+   "q": "~~~~ Sandalwood Oil … Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
   },
   {
    "b": "Items",
@@ -8283,7 +8283,7 @@
   },
   {
    "b": "Physical",
-   "q": "Active | Cost: 2 AP | Neutral Action"
+   "q": "Corruption Stage: Blemished Or Higher Active | Cost: 2 AP | Neutral Action"
   },
   {
    "b": "Physical",
@@ -8915,7 +8915,7 @@
   },
   {
    "b": "Body",
-   "q": "Incompatible with Multi-Legged."
+   "q": "They are Incompatible with the following: - Handicapped: Missing Leg - Multi-Legged"
   },
   {
    "b": "Body",
@@ -8951,7 +8951,7 @@
   },
   {
    "b": "Body",
-   "q": "They are Incompatible with the following:"
+   "q": "Legs | Attack / Curse They are Incompatible with the following:"
   },
   {
    "b": "Body",
@@ -9587,7 +9587,7 @@
   },
   {
    "b": "Body",
-   "q": "- Breath Play"
+   "q": "- All Hemokinesis Traits - Lewd Healing - Breath Play"
   },
   {
    "b": "Body",
@@ -13874,6 +13874,42 @@
   {
    "b": "Soul",
    "q": "Weight of Armor Pieces will only affect them in Full Mech Mode. Power Armor Pieces cannot be Integrated."
+  },
+  {
+   "b": "Soul",
+   "q": "While in Full Mech Mode, the Character will have access to an advanced AI that can assist with regulating their Mana Barrier. Named Calculating Onboard Computer Barrier Logic Operator Chip or C.O.C.B.L.O.C, this AI has Three Different Modes it can be Toggled to. The Character can Switch between the Three Modes for 1 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "Selecting an Elemental to serve as a Power Source will not reduce the Total Amount of Traits the Character can have nor will it allow the Character to use it in Battle."
+  },
+  {
+   "b": "Soul",
+   "q": "Enables Characters with the following to use Spells, Barriers (Mana and Chastity), remove Curses and Any Traits or Characteristics that require Mana while in Full Mech Mode. - Mundane"
+  },
+  {
+   "b": "Soul",
+   "q": "- Mundane - One Spell Pony"
+  },
+  {
+   "b": "Soul",
+   "q": "- Chosen Discipline - Dedicated Warrior"
+  },
+  {
+   "b": "Soul",
+   "q": "- Statuesque"
+  },
+  {
+   "b": "Soul",
+   "q": "- Giant"
+  },
+  {
+   "b": "Soul",
+   "q": "- Unneeded Aggression"
+  },
+  {
+   "b": "Soul",
+   "q": "- Intimidation"
   }
  ],
  "mech.noMana": [
@@ -15310,6 +15346,10 @@
   {
    "r": "Rolled Gauze: HP recovered on the body part it is worn on is doubled (partial table: 'HP recovered doubled on its body part').",
    "d": "2026-11-23"
+  },
+  {
+   "b": "Items",
+   "q": "Best used for really bad injuries. Temporarily Negates Bleed on a Body Part and Doubles All HP Recovered on the Body Part it is Equipped to. Effect is lost when the Body Part it is Equipped to takes Direct Damage a total of Three Times or the next time they take Any Rest."
   }
  ],
  "wire.rocketMisc": [
@@ -16837,7 +16877,7 @@
   },
   {
    "b": "Magic",
-   "q": "- R.A.P.E"
+   "q": "- Cybernetic Body Parts - R.A.P.E"
   },
   {
    "b": "Magic",
@@ -16937,7 +16977,7 @@
   },
   {
    "b": "Magic",
-   "q": "- Rune Trap"
+   "q": "- Sacratus - Rune Trap"
   }
  ],
  "cc4.void": [
@@ -17639,7 +17679,7 @@
  "cc5.sonicBoom": [
   {
    "b": "Magic",
-   "q": "- Shinobi No Jutsu: Smoke Bomb"
+   "q": "Crash. Bang. Boom. The Character can harness the power of sound to devastating results. The Damage is Equivalent to the Particular Combat Spell Tier it was Cast, but Attack Rolls are done with a 200 Sided Dice and unaffected by All Dice Modifiers. It can still have its Dice Size changed by the following: - Shinobi No Jutsu: Smoke Bomb"
   },
   {
    "b": "Magic",
@@ -20479,11 +20519,15 @@
   },
   {
    "b": "Body",
-   "q": "- Handicapped: Missing Leg"
+   "q": "- Evasion. Permanently Reduced to a 10 Sided Dice. They are Incompatible with the following: - Handicapped: Missing Leg"
   },
   {
    "b": "Body",
    "q": "- Handicapped: Missing Leg … - Cybernetics: Leg Mod"
+  },
+  {
+   "b": "Body",
+   "q": "- Multi-Legged - Fresh Flora - Serpentine Creature - Cybernetics: Leg Mod"
   }
  ],
  "cc9.featherWeight": [
@@ -22731,13 +22775,13 @@
  "cc15.aphroOil": [
   {
    "b": "Items",
-   "q": "A sweet-smelling substance. +10 to All Sensitivity Rolls to the Body Part it was applied to. Can be Stacked up to Three Times per Body Part."
+   "q": "A sweet-smelling substance. +10 to the Sensitivity Roll of the Exposed Body Part it was applied to. Can be Stacked up to Three Times per Body Part."
   }
  ],
  "cc15.brainOil": [
   {
    "b": "Items",
-   "q": "A woody-smelling substance. -10 to Resistance Rolls. Can be stacked up to Three Times."
+   "q": "A woody-smelling substance. -10 to Resistance Rolls. Can be Stacked up to Three Times."
   }
  ],
  "cc15.zipTie": [
@@ -23828,6 +23872,10 @@
   {
    "b": "Items",
    "q": "Irresistibly Tight | Delaying Ejaculation is Impossible."
+  },
+  {
+   "b": "Items",
+   "q": "Gripping | PP gained is Doubled."
   }
  ],
  "b21.pussyOna": [
@@ -29482,6 +29530,10 @@
   {
    "b": "Soul",
    "q": "Physical | +1 EPD | +1 To All Physical Damage Received"
+  },
+  {
+   "b": "Soul",
+   "q": "Physical | +1 Physical Damage Negation. | -1 Max Total ID. Cannot be dropped below 1 ID."
   }
  ],
  "v33.superMode": [
@@ -31673,7 +31725,7 @@
   },
   {
    "b": "Soul",
-   "q": "Incompatible with Serpentine Creature and Multi-Tailed: Immediate."
+   "q": "They are Incompatible with the following: - Handicapped: Missing Leg - Legless - Multi-Tailed: Immediate - Serpentine Creature"
   }
  ],
  "v36.heroicBW": [
@@ -31759,11 +31811,11 @@
   },
   {
    "b": "Magic",
-   "q": "- Aphrodisiac Breath"
+   "q": "- Toxicology - Aphrodisiac Breath"
   },
   {
    "b": "Magic",
-   "q": "- Pheromone Attraction"
+   "q": "- Toxicology - Aphrodisiac Breath - Pheromone Attraction"
   },
   {
    "b": "Magic",
@@ -32888,6 +32940,10 @@
   {
    "b": "Curses",
    "q": "Dice Size is Decreased by a Single Tier against the Specific Opponent who Triggered the Forced Activation."
+  },
+  {
+   "b": "Curses",
+   "q": "300 ~ 599 PP | 10"
   }
  ],
  "v38.noBind": [
@@ -32985,7 +33041,7 @@
   },
   {
    "b": "Body",
-   "q": "Incompatible with Handicapped: Missing Leg, Legless, and Serpentine Creature."
+   "q": "They are Incompatible with the following: - Handicapped: Missing Leg - Legless - Fresh Flora - Serpentine Creature"
   }
  ],
  "v38.serpentine": [
@@ -34651,7 +34707,7 @@
   },
   {
    "b": "Base",
-   "q": "With a single stroke, a Character can cleanly bisect Tentacles, Tails, and Tongues. This will Reduce their HP to Zero regardless of how much HP they have."
+   "q": "With a single stroke, a Character can cleanly bisect Tentacles, Tails, Tongues, and Mushroom Caps. This will Reduce their HP to Zero regardless of how much HP they have."
   }
  ],
  "v46.knockDown": [
@@ -35447,7 +35503,7 @@
   },
   {
    "b": "Base",
-   "q": "With a single stroke, a Character can cleanly bisect Tentacles, Tails, and Tongues. … Permanent unless Removed with Traits or True Shapeshifter."
+   "q": "With a single stroke, a Character can cleanly bisect Tentacles, Tails, Tongues, and Mushroom Caps. … Permanent unless Removed with Traits or True Shapeshifter."
   }
  ],
  "v49.special": [
@@ -38192,6 +38248,10 @@
   {
    "b": "Magic",
    "q": "Can freely Change Position while Threatened or Surrounded. Can have its effects overridden by Ethereal. This will not Cancel the Spell."
+  },
+  {
+   "b": "Magic",
+   "q": "Can freely Change Position while Threatened or Surrounded. Casting Ethereal on anybody or anything under the influence of Weightless will override its effects, but not Cancel the Spell itself."
   }
  ],
  "pb1.frizzled": [
@@ -38622,6 +38682,42 @@
   {
    "b": "Magic",
    "q": "Using an invisible force, a Character can remotely change the Position of either a Single Character or Multiple Characters within a Group. Characters with a Different Elevation can be Pulled Near the Caster and forcibly given the Elevation Level of the Caster. Alternatively, they can be Pushed to Grounded or Airborne."
+  },
+  {
+   "b": "Magic",
+   "q": "- 4. Caster uses Push on Character A and places them Near Character B. - Group 1"
+  },
+  {
+   "b": "Magic",
+   "q": "- 4. Caster uses Push on Character A and places them Near Character B. - Group 1 - Members"
+  },
+  {
+   "b": "Magic",
+   "q": "- Members - Character B"
+  },
+  {
+   "b": "Magic",
+   "q": "- Members - Character B - Character A"
+  },
+  {
+   "b": "Magic",
+   "q": "- Character B - Character A - Distant"
+  },
+  {
+   "b": "Magic",
+   "q": "- Character A - Distant - Caster"
+  },
+  {
+   "b": "Magic",
+   "q": "- Caster - Caster"
+  },
+  {
+   "b": "Magic",
+   "q": "- Caster - Caster - Distant"
+  },
+  {
+   "b": "Magic",
+   "q": "- Caster - Distant - Group 1"
   }
  ],
  "pb5.pullGroup": [
@@ -40686,6 +40782,10 @@
   {
    "b": "Physical",
    "q": "Can Only be used Once Per Item during a Successful Short Rest or Long Rest. … Can Only be used Once Per Item during a Successful Short Rest or Long Rest. … Can Only be used Once Per Item during a Successful Short Rest or Long Rest."
+  },
+  {
+   "b": "Physical",
+   "q": "A Character can mend Apparel, Ordinary, Pacification Equipment, and Something without using Mana with a can-do attitude and some elbow grease. The Amount of ID regained is Determined by a Dice Roll and its Size is Equivalent to its Max Total ID."
   }
  ],
  "pbF3.barrier": [
@@ -42128,6 +42228,34 @@
   {
    "b": "Items",
    "q": "Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down)."
+  },
+  {
+   "b": "Items",
+   "q": "A piece of clothing worn on the lower part of the Body that goes from the Hips to above the knee of the wearer. They are quite comfy and easy to wear. Cannot be Taken during Battle even when Evasion is Disabled unless the Hips CD has been reduced to Zero."
+  },
+  {
+   "b": "Items",
+   "q": "A one-piece Outfit that consists of a bodice attached to a Skirt. Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down)."
+  },
+  {
+   "b": "Items",
+   "q": "An Outfit that combines both top and bottom for ease of wear and style. Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down)."
+  },
+  {
+   "b": "Items",
+   "q": "- Toxicology Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down)."
+  },
+  {
+   "b": "Items",
+   "q": "Cannot be Taken during Battle even when Evasion is Disabled unless the Shoulders and All Arm CD have been reduced to Zero. Jackets that do not have Shoulders or Arm CD are considered to have Zero CD by default."
+  },
+  {
+   "b": "Items",
+   "q": "A long, loose-fitting garment with sleeves that flows down the whole body. Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down)."
+  },
+  {
+   "b": "Items",
+   "q": "These Clothing provide protection from specific hazards. Each one will state what hazard they reduce or eliminate harm from. Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down)."
   }
  ],
  "v201.free": [
@@ -43031,6 +43159,10 @@
   },
   {
    "a": "The Spell version is cast Single-Target for 1 AP and the Spell Tier's Mana; Gremlin's Once per Turn still applies."
+  },
+  {
+   "b": "Magic",
+   "q": "Virtual Illness Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
   }
  ],
  "v213.tkVirus": [
@@ -43453,6 +43585,10 @@
   {
    "b": "Magic",
    "q": "Anima Mana Barriers will Always Succeed regardless of Roll. Anima Shields are Invulnerable. They Cost 5 Max HP for Every Attack they endure."
+  },
+  {
+   "b": "Magic",
+   "q": "Anima can be Imbued into Spells, Physical Actions, Shields, and Mana Barriers. Regardless of what is being Imbued, all Rolls are replaced with Resistance Rolls."
   }
  ],
  "v229.hkStatus": [
@@ -43491,6 +43627,18 @@
   {
    "b": "Body",
    "q": "+1 AP for Violate against Oral, Ass, or Pussy."
+  },
+  {
+   "b": "Body",
+   "q": "Milking Organ | +1 AP for Violate against Cock or Tentacle."
+  },
+  {
+   "b": "Body",
+   "q": "Mesmerizing | +1 AP for Hallucikinesis"
+  },
+  {
+   "b": "Body",
+   "q": "Desirable | +1 AP for Erokinesis"
   }
  ],
  "v233.ammoEra": [
@@ -43509,6 +43657,42 @@
   {
    "b": "Items",
    "q": "2 AP to Equip up to 20 Ammo to a Weapon."
+  },
+  {
+   "b": "Items",
+   "q": "Sometimes normal projectiles are not enough for the job. Thankfully, your Character has a supply of Special Ammo they keep on hand for those certain situations that require a bit more oomph. A Character can choose the Amount of EPD, their Era, and what Trait they can use."
+  },
+  {
+   "b": "Items",
+   "q": "Ammo such as Flamer Fuel and Energy Cells belong in this category. 1 AP to Equip up to Any Amount of Ammo to a Weapon. Any Ammo still Equipped in the Weapon will become useless and need to be thrown away any time they have a Rest."
+  },
+  {
+   "b": "Items",
+   "q": "Below are the Physical Traits that can be given to Ammo:"
+  },
+  {
+   "b": "Items",
+   "q": "- Full Force"
+  },
+  {
+   "b": "Items",
+   "q": "- Up Close & Personal"
+  },
+  {
+   "b": "Items",
+   "q": "- Up Close & Personal - Armor Piercing Blow"
+  },
+  {
+   "b": "Items",
+   "q": "- No Need For Spells"
+  },
+  {
+   "b": "Items",
+   "q": "- Quick Strike"
+  },
+  {
+   "b": "Items",
+   "q": "- Whirlwind Dance"
   }
  ],
  "v234.ammoElem": [
@@ -43601,6 +43785,46 @@
   {
    "b": "Curses",
    "q": "The following Non-Erotic Body Parts gain Alternate Pleasure Results if Successfully Targeted and forced to make a Sensitivity Roll"
+  },
+  {
+   "b": "Curses",
+   "q": "Belly | Stomach."
+  },
+  {
+   "b": "Curses",
+   "q": "Along The Back | Chest & Stomach."
+  },
+  {
+   "b": "Curses",
+   "q": "Under The Chin | Head. Enclosed Helmet Only."
+  },
+  {
+   "b": "Curses",
+   "q": "1 - 10 Result | +5 PP | +10 PP | +15 PP"
+  },
+  {
+   "b": "Curses",
+   "q": "11 - 25 Result | +10 PP | +15 PP | +20 PP"
+  },
+  {
+   "b": "Curses",
+   "q": "26 - 50 Result | +15 PP | +20 PP | +25 PP"
+  },
+  {
+   "b": "Curses",
+   "q": "51 - 75 Result | +20 PP | +25 PP | +30 PP"
+  },
+  {
+   "b": "Curses",
+   "q": "76 - +100 Result | +25 PP | +30 PP | +35 PP"
+  },
+  {
+   "b": "Curses",
+   "q": "300 ~ 599 PP | Forming words becomes incredibly difficult."
+  },
+  {
+   "b": "Curses",
+   "q": "- Autosuggestion - Command - Task - Triggered"
   }
  ],
  "v237.comfy": [
@@ -43645,6 +43869,42 @@
   {
    "b": "Body",
    "q": "will advance them by Two Stages"
+  },
+  {
+   "b": "Body",
+   "q": "Unlike a normal Stage of Penetration, it is impossible for the Opponent to Challenge them with their own Violate Roll. Instead, they can Challenge with Escape Rolls. A Successful Escape Roll will put them down One Stage. A Failed Roll, however, will advance them by Two Stages. If the Character has the right conditions to trigger an Oral Sensitivity Roll they will be forced to make the Roll regardless of if the Opponent Success or Fails their Escape Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "Mini | -10"
+  },
+  {
+   "b": "Body",
+   "q": "Shorty | -15"
+  },
+  {
+   "b": "Body",
+   "q": "Petite | -20"
+  },
+  {
+   "b": "Body",
+   "q": "Standard | -25"
+  },
+  {
+   "b": "Body",
+   "q": "Lanky | -30"
+  },
+  {
+   "b": "Body",
+   "q": "Statuesque | -35"
+  },
+  {
+   "b": "Body",
+   "q": "Giant | -40"
+  },
+  {
+   "b": "Body",
+   "q": "If the Character has Super Giant or is under the Effects of Monumental / Magnificent Embiggen, they will not receive Any Penalties. Likewise, if their Opponent has Super Mini or is under the Effects of Monumental / Magnificent Miniaturize the Character will not suffer Any Penalties from Swallowing them."
   }
  ],
  "v238.voreFull": [
@@ -43695,6 +43955,18 @@
   {
    "b": "Items",
    "q": "An Item is either Equipped onto or put into the Inventory of an Ally"
+  },
+  {
+   "b": "Base",
+   "q": "Items need to be Equipped in order for them to be used. Equipping and Unequipping can be done for 1 AP and an Available Limb to use. Additionally, Characters can Give, Swap, Place, or Take One Item for 1 AP."
+  },
+  {
+   "b": "Base",
+   "q": "An Equipped Item is either Equipped or put into the Inventory of an Ally."
+  },
+  {
+   "b": "Base",
+   "q": "Two Allies switch One Equipped Item to each other. Requires Both Characters to spend AP."
   }
  ],
  "v238.formUp": [
@@ -43711,6 +43983,10 @@
   {
    "b": "Items",
    "q": "Only One Opponent can be Scanned at a time"
+  },
+  {
+   "b": "Items",
+   "q": "The Player or GM of a Scanned Opponent, if they wish, can provide extra information about their Character."
   }
  ],
  "v239.xray": [
@@ -43753,12 +44029,20 @@
   {
    "b": "Curses",
    "q": "A Max Limit for how much a Body Part can be Changed can be placed"
+  },
+  {
+   "b": "Curses",
+   "q": "Any Secondary Characters that require a Specific Main Characteristic will be Lost. They are free to replace the Lost Secondary Characteristic with a Different Characteristic ."
   }
  ],
  "v240.modTent": [
   {
    "b": "Body",
    "q": "Every Two Successful Rolls with Modification Tentacle will change the Character to the Next Tier Down in the Chart"
+  },
+  {
+   "b": "Body",
+   "q": "Any Secondary Characteristics that require a Specific Main Characteristic will be lost. They are free to replace the Lost Secondary Characteristic with a different one."
   }
  ],
  "v240.tentEjac": [
@@ -43797,6 +44081,10 @@
   {
    "b": "Magic",
    "q": "Can inflict One Physical Status Effect per Successful Cast"
+  },
+  {
+   "b": "Base",
+   "q": "Triggered by Attacks with Silk Hiding Steel, Weapons, Surgical Precision, True Shapeshifter, Harm (Holy Version), or Other Specific Characteristics. These Other Characteristics will be listed alongside the Physical Status Effect."
   }
  ],
  "v242.minionNo": [
@@ -43843,6 +44131,10 @@
   {
    "b": "Items",
    "q": "The Attack Roll Strength of a prematurely detonated Explosive is 50"
+  },
+  {
+   "b": "Items",
+   "q": "How far reaching the Damage of the Explosive is. The Weight of the Explosive is Multiplied depending on how large the Explosion can become upon detonation."
   }
  ],
  "v245.dw": [
@@ -43877,6 +44169,10 @@
   {
    "b": "Magic",
    "q": "will Cost the Caster the Same Amount of AP and Mana as the Shadow that initiated the Action. The Roll Strength of an Action for the Caster will be the same as their Shadow"
+  },
+  {
+   "b": "Magic",
+   "q": "While Reverse Shadow Puppetry allows for perfect mimicry, the changes by Advanced Puppetry will not be reflected on the Caster nor can Reverse Shadow Puppetry be used as long as the Shadow does not share the Same Amount of Body Parts as its Caster."
   }
  ],
  "v246.unseen": [
@@ -43887,6 +44183,34 @@
   {
    "b": "Magic",
    "q": "Weapon Mastery and Double Cast can be used together"
+  },
+  {
+   "b": "Magic",
+   "q": "- Whirlwind Dance"
+  },
+  {
+   "b": "Magic",
+   "q": "- Weapon Mastery"
+  },
+  {
+   "b": "Magic",
+   "q": "- Full Force"
+  },
+  {
+   "b": "Magic",
+   "q": "- Armor Piercing Blow"
+  },
+  {
+   "b": "Magic",
+   "q": "- Reversal"
+  },
+  {
+   "b": "Magic",
+   "q": "- Deflect"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Lewd & Violate Roll | Immediate Spell | Single-Target | Tier: Moderate"
   }
  ],
  "v246.unseenWeapon": [
@@ -43935,6 +44259,18 @@
   {
    "b": "Magic",
    "q": "All alterations can be Removed by either changing it back with False Shapeshifter or at the End of Battle. Characters are, however, free to keep any alterations"
+  },
+  {
+   "b": "Magic",
+   "q": "- General"
+  },
+  {
+   "b": "Magic",
+   "q": "- Upper"
+  },
+  {
+   "b": "Magic",
+   "q": "- Lower"
   }
  ],
  "v247.baleful": [
@@ -43955,6 +44291,10 @@
   {
    "b": "Magic",
    "q": "Only Dropped Items can be Switched with a Character"
+  },
+  {
+   "b": "Magic",
+   "q": "Physical Actions that require the Target to be Near will continue unhindered to either Any Character of their choice Near them if they are the ones who have been Switched or the Character who Switched with the one they were Targeting."
   }
  ],
  "v247.milkRemote": [
@@ -43991,6 +44331,30 @@
   {
    "b": "Physical",
    "q": "Opponents who have been forced to ride can remove themselves at the cost of 1 AP. However, if they are Bound, they will be unable to get off."
+  },
+  {
+   "b": "Physical",
+   "q": "- Lift"
+  },
+  {
+   "b": "Physical",
+   "q": "- Lift - Teleportation"
+  },
+  {
+   "b": "Physical",
+   "q": "- Lift - Teleportation - Exchange"
+  },
+  {
+   "b": "Physical",
+   "q": "- Exchange - Hypnotic Suggestion"
+  },
+  {
+   "b": "Physical",
+   "q": "- Exchange - Hypnotic Suggestion - Honeyed Words"
+  },
+  {
+   "b": "Physical",
+   "q": "- Stage 6 Penetration"
   }
  ],
  "v248.carryClaws": [
@@ -44045,6 +44409,10 @@
   {
    "b": "Items",
    "q": "0 AP to remain Airborne."
+  },
+  {
+   "b": "Items",
+   "q": "Jump! | Can last a Max of 2 Turns before becoming Grounded."
   }
  ],
  "v249.repairCloth": [
@@ -44183,6 +44551,26 @@
   {
    "b": "Magic",
    "q": "Which is selected is decided with a 2 Sided Dice. The Character will have their HP or Mana Recover based on what they took from the Enemy."
+  },
+  {
+   "b": "Magic",
+   "q": "Lowly | 100% | 200"
+  },
+  {
+   "b": "Magic",
+   "q": "Monstrous | 80% | 400"
+  },
+  {
+   "b": "Magic",
+   "q": "Devil | 60% | 600"
+  },
+  {
+   "b": "Magic",
+   "q": "Fiend | 40% | 800"
+  },
+  {
+   "b": "Magic",
+   "q": "Lord | 20% | 1000"
   }
  ],
  "v251.drainTrait": [
@@ -44219,6 +44607,22 @@
   {
    "b": "Physical",
    "q": "Any Effect that will Permanently Destroy the Item upon use will not occur if it is inherited from a Craft Item."
+  },
+  {
+   "b": "Physical",
+   "q": "A Combo Item can have Effects with multiple different ways to trigger them. What Method is used depends on the combination of Passive and Active Effects."
+  },
+  {
+   "b": "Physical",
+   "q": "Will work as normal without the need to Spend AP or make Rolls."
+  },
+  {
+   "b": "Physical",
+   "q": "The Combo Item will Spend AP or make Rolls derived from the Base or Craft Item with the Active Effect. This will only trigger the Active Effect. Its Passive Effect will work as normal without the need to Spend AP or make Rolls."
+  },
+  {
+   "b": "Physical",
+   "q": "Medical | No | No | Yes | Yes | Yes | No | No | No | No | No | No | No | Yes | No"
   }
  ],
  "v251.comboSpent": [
@@ -44245,6 +44649,10 @@
   {
    "b": "Items",
    "q": "The Wearer can make Struggle Rolls to Challenge Violate Rolls against the Strap-On Gag, but Failing will not make them Roll for Sensitivity."
+  },
+  {
+   "b": "Items",
+   "q": "Max Penetration: Stage 5. Prevents Oral Penetration and using Consumables."
   }
  ],
  "v251.morphWeapon": [
@@ -44295,6 +44703,14 @@
   {
    "b": "Body",
    "q": "The Non-Erotic Sensitivity Roll for the Chosen Body Part will be given an Additive Modifier in exchange for a Bonus in either MM or MR."
+  },
+  {
+   "b": "Body",
+   "q": "- Upper Portion | Small of the Back / Neck / Ears / Armpits / Etc"
+  },
+  {
+   "b": "Body",
+   "q": "- Lower Portion | Thighs / Stomach / Feet / Etc"
   }
  ],
  "v251.hyperCloth": [
@@ -44307,6 +44723,26 @@
   {
    "b": "Magic",
    "q": "Items can also be Teleported into the sky. They will receive 20 Physical Direct Damage upon plummeting into the ground"
+  },
+  {
+   "b": "Magic",
+   "q": "Items can also be Teleported into the sky. They will receive 20 Physical Direct Damage upon plummeting into the ground at the end of the Following Character’s Turn unless caught. This will require a Character to either become Near and grab it for 1 AP or use the following: - Unseen Hand"
+  },
+  {
+   "b": "Magic",
+   "q": "- Teleportation"
+  },
+  {
+   "b": "Magic",
+   "q": "- Reverse"
+  },
+  {
+   "b": "Magic",
+   "q": "- Exchange"
+  },
+  {
+   "b": "Magic",
+   "q": "- Exchange - Portal Creation"
   }
  ],
  "v251.caught": [
@@ -44319,6 +44755,10 @@
   {
    "b": "Items",
    "q": "There is a line of Exotic Dildos modeled after each of the Four Exotic Meat Cocks, allowing their Effects to be used."
+  },
+  {
+   "b": "Items",
+   "q": "Only One Exotic Meat per Exotic Dildo."
   }
  ],
  "v252.exoCursed": [
@@ -44329,6 +44769,10 @@
   {
    "b": "Items",
    "q": "A newly afflicted Curse will disappear upon removal of the Cursed Dildo."
+  },
+  {
+   "b": "Items",
+   "q": "Only One Strap-On Dildo can be Equipped at one time. Cannot be Equipped while Pussy is being Penetrated."
   }
  ],
  "v252.exoKnot": [
@@ -44423,6 +44867,22 @@
   {
    "b": "Physical",
    "q": "23 | Damage Negation"
+  },
+  {
+   "b": "Physical",
+   "q": "10 | Attack"
+  },
+  {
+   "b": "Physical",
+   "q": "28 | Pure Ventus"
+  },
+  {
+   "b": "Physical",
+   "q": "60 | Weakness"
+  },
+  {
+   "b": "Physical",
+   "q": "72 | Leather Bullwhip"
   }
  ],
  "v254.suckle": [
@@ -44555,6 +45015,10 @@
   {
    "b": "Items",
    "q": "If the Item has its ID reduced to Zero, the Attached Jewelry will Drop onto the ground Near the Character."
+  },
+  {
+   "b": "Items",
+   "q": "Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to their Accessories and cast Spells from them. Transferring Mana to and from their Accessories, however, will Cost 1 AP. When creating their Character Sheet, place the additional Mana in its own section below their Main Mana Meter. It should look like this:"
   }
  ],
  "v255.tailBattle": [
@@ -45076,7 +45540,7 @@
  "v261.ivermectin": [
   {
    "b": "Soul",
-   "q": "Requires Apothecary to Create.\n\nA dose of Ivermectin can be used to help rid themselves of Parasites.\n\nAlternatively, those skilled in the art of Concoctions can formulate a potent solution to purge the Host of any Parasites. Unlike a normal Concoction, this one is specialized in only one thing; ridding Parasites. As such, it cannot be given any other Effect.\n\nCreating the Anti-Parasite Concoction requires collecting the Sexual Fluids of the Host by having the Host Orgasm. Both Semen and Pussy Juices can be used as material. The Anti-Parasite Concoction can only be made with fresh Sexual Fluids. As such, the Anti-Parasite Concoction must be crafted immediately after the Host has Orgasmed.\n\nRegardless of which is used, neither will completely cure them. They will instead be reverted back to Stage 4 Parasitization. During this recovery period, Parasitization cannot advance up Stages until they are back to normal.\n\nTaking a dose of Ivermectin or Anti-Parasite Concoction during an Incomplete Conversion will drop them by Two Stages."
+   "q": "Requires Ivermectin or Apothecary to Create.\n\nA dose of Ivermectin can be used to help rid themselves of Parasites.\n\nAlternatively, those skilled in the art of Concoctions can formulate a potent solution to purge the Host of any Parasites. Unlike a normal Concoction, this one is specialized in only one thing; ridding Parasites. As such, it cannot be given any other Effect.\n\nCreating the Anti-Parasite Concoction requires collecting the Sexual Fluids of the Host by having the Host Orgasm. Both Semen and Pussy Juices can be used as material. The Anti-Parasite Concoction can only be made with fresh Sexual Fluids. As such, the Anti-Parasite Concoction must be crafted immediately after the Host has Orgasmed.\n\nRegardless of which is used, neither will completely cure them. They will instead be reverted back to Stage 4 Parasitization. During this recovery period, Parasitization cannot advance up Stages until they are back to normal.\n\nTaking a dose of Ivermectin or Anti-Parasite Concoction during an Incomplete Conversion will drop them by Two Stages."
   }
  ],
  "v261.conc": [
@@ -46402,7 +46866,7 @@
  "v274.prosBoth": [
   {
    "b": "Body",
-   "q": "Incompatible with the following: - Multi-Legged - Legless - Serpentine Creature - Cybernetics: Leg Mod - Battle Dancer - Right To Bear Legs - All Movement Traits"
+   "q": "Incompatible with the following: - Multi-Legged - Legless - Fresh Flora - Serpentine Creature - Cybernetics: Leg Mod - Battle Dancer - Right To Bear Legs - All Movement Traits"
   }
  ],
  "v274.rapeLift": [
@@ -51165,6 +51629,210 @@
   {
    "b": "Base",
    "q": "Automatically Removed at the End of Battle."
+  }
+ ],
+ "v305.rename": [
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Ylang Ylang Oil"
+  },
+  {
+   "b": "Items",
+   "q": "Lavender Oil"
+  },
+  {
+   "b": "Items",
+   "q": "Sandalwood Oil"
+  }
+ ],
+ "v305.rollOils": [
+  {
+   "b": "Items",
+   "q": "Jasmine Oil Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "A rich flora-smelling substance. -10 to Attack Rolls. Can be Stacked up to Three Times."
+  },
+  {
+   "b": "Items",
+   "q": "Neroli Oil Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "A citrus-smelling substance. -10 to Evasion Rolls. Can be Stacked up to Three Times."
+  }
+ ],
+ "v305.clarySage": [
+  {
+   "b": "Items",
+   "q": "Clary Sage Oil Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "An earthy-smelling substance. Must make +1 Additional Resistance Roll against Impregnation. They will become Impregnated if they Fail even a Single Resistance Roll. Can be Stacked up to Three Times."
+  }
+ ],
+ "v305.rose": [
+  {
+   "b": "Items",
+   "q": "Rose Oil Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "A dewy-smelling substance. PP Reduction by Orgasm or Ejaculation will Require +1 Additional Orgasm or Ejaculation. Can be Stacked up to Three Times."
+  }
+ ],
+ "v305.ginger": [
+  {
+   "b": "Items",
+   "q": "Ginger Oil Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "A dry spicy-smelling substance. Prevents PP from being Reduced by Any Means."
+  }
+ ],
+ "v305.flucon": [
+  {
+   "b": "Items",
+   "q": "Fluconzone | Prevents and Removes Funny Funga: Mushroom Host. | Inflicted with Heartache. Cannot be Removed until Side Effect wears off."
+  }
+ ],
+ "v305.tablet": [
+  {
+   "b": "Items",
+   "q": "Active | Weight: Heavy | Held | OD: 20/20 | Cost: 1 AP To Write & Erase Name"
+  },
+  {
+   "b": "Items",
+   "q": "Originating from Greco-Roman society, these thin sheets of lead were used to ask supernatural entities to perform Curses on anyone written upon it. Upon writing the name of the Victim and the Curse, it will appear on their Body. Where it is placed is decided by the one inflicting the Curse."
+  },
+  {
+   "b": "Items",
+   "q": "Only One Character can be Cursed per Tablet and only One Curse can be given. All Curses have a Strength of 100."
+  }
+ ],
+ "v305.tabletHold": [
+  {
+   "b": "Items",
+   "q": "Any Curse placed by the Tablet is impossible to Roll against and cannot be Removed by conventional means. The only way to Remove the Curse is to either erase their name from the Tablet or Destroy it."
+  },
+  {
+   "b": "Items",
+   "q": "Only One Character can be Cursed per Tablet and only One Curse can be given. All Curses have a Strength of 100."
+  }
+ ],
+ "v305.tabletHad": [
+  {
+   "b": "Items",
+   "q": "Any Curse placed by the Tablet is impossible to Roll against and cannot be Removed by conventional means. The only way to Remove the Curse is to either erase their name from the Tablet or Destroy it."
+  }
+ ],
+ "v305.screwMove": [
+  {
+   "b": "Items",
+   "q": "Active | Weight: Leaden | Held | OD: 100/100 | Cost: 1 AP To Toggle On or Off"
+  },
+  {
+   "b": "Items",
+   "q": "This massive drill was built to devour rocks and soil with a neverending appetite. While SCREW is quite unwieldy, it can easily carve a path through the Earth, allowing the Wielder to become Subsurface for 1 AP and travel to Any Position while Submerged for 0 AP."
+  }
+ ],
+ "v305.screwDN": [
+  {
+   "b": "Items",
+   "q": "Take great care when using SCREW. Rocks are not the only thing it can chew through with ease. While not advisable, it can be used to inflict great harm with an Attack Roll. All Attacks done with it will Disable the DN of Any Body Part or Item it manages to Successfully Target. This Effect is Removed upon the Body Part or Item being Fully Healed or Repaired."
+  }
+ ],
+ "v305.screwItem": [
+  {
+   "b": "Items",
+   "q": "Take great care when using SCREW. Rocks are not the only thing it can chew through with ease. While not advisable, it can be used to inflict great harm with an Attack Roll. All Attacks done with it will Disable the DN of Any Body Part or Item it manages to Successfully Target. This Effect is Removed upon the Body Part or Item being Fully Healed or Repaired."
+  }
+ ],
+ "v305.screwStore": [
+  {
+   "b": "Items",
+   "q": "Always remember; safety first! SCREW cannot be placed in an Inventory, Storage Item, or Hyperspace Cube until it is properly Toggled Off."
+  }
+ ],
+ "v305.flash": [
+  {
+   "b": "Items",
+   "q": "Active | Weight: Heavy | Held | OD: 10/10 | Cost: 1 AP To Fire Or Change Beam Intensity"
+  },
+  {
+   "b": "Items",
+   "q": "A gun-like device capable of generating pink lasers that can cause Any Character to lose themselves to Pleasure. Every shot against an Exposed Body Part will inflict Sexual Damage and give a Fixed Sensitivity Result based on the Beam Intensity."
+  },
+  {
+   "b": "Items",
+   "q": "The Greater the Beam Intensity, the Higher the Fixed Sensitivity Result. However, higher Beam Intensity also means an increase in lag time before the laser is fired, reducing its Lewd Roll Strength."
+  },
+  {
+   "b": "Items",
+   "q": "It is set to Very Low by Default, but can be changed to Any Intensity for 1 AP."
+  },
+  {
+   "b": "Items",
+   "q": "Very Low | 100 | 10"
+  },
+  {
+   "b": "Items",
+   "q": "Low | 80 | 25"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | 60 | 50"
+  },
+  {
+   "b": "Items",
+   "q": "High | 40 | 75"
+  },
+  {
+   "b": "Items",
+   "q": "Very High | 20 | 100"
+  }
+ ],
+ "v305.flashDress": [
+  {
+   "b": "Items",
+   "q": "A gun-like device capable of generating pink lasers that can cause Any Character to lose themselves to Pleasure. Every shot against an Exposed Body Part will inflict Sexual Damage and give a Fixed Sensitivity Result based on the Beam Intensity."
+  }
+ ],
+ "v305.undead": [
+  {
+   "b": "Body",
+   "q": "Undead are Immune to the following: - Certain Physical Status Effects. This includes: - Bleed - Concussed - Broken - Sweet Suffocation - Lightheaded - Airhead - Focalor: Drowning Effect Only - Mana Void - Toxicology - Malignus - Hibernate - Hemokinesis Spells - Breath Play"
+  }
+ ],
+ "v305.incompat": [
+  {
+   "b": "Body",
+   "q": "Snake Body replaces Legs and is given 40 HP as the Default. They are Incompatible with the following: - Handicapped: Missing Leg - Multi-Legged - Fresh Flora - Cybernetics: Leg Mod - Battle Dancer - Right To Bear Legs"
+  }
+ ],
+ "v305.glued": [
+  {
+   "b": "Body",
+   "q": "Can be used to Target Wings. Disables the Additional Evasion Roll from Wings and allows Anyone to become Near. Lasts 3 Turns. Can be Removed with Cleanse or Purify. Alternatively, it can be prevented outright with Stillness."
+  }
+ ],
+ "v305.ownBlast": [
+  {
+   "b": "Soul",
+   "q": "Explosive Crash Proficiency Bonus Ka-boom. Character is unaffected by their own Explosives. Skill Issue Penalty No, you cannot just put the pin back in. Any Explosive they Equip will prematurely explode after 1 Turn has passed."
+  }
+ ],
+ "v305.gemMR": [
+  {
+   "b": "Items",
+   "q": "Mana Recovery for Mana Batteries is added. +5 per Integrated Trait. This is Multiplied by the Number of Equipped Mana Batteries. Using Battery Bitch will instead grant it as a MR Bonus for the Character with it without the Multiplier. Likewise, for those with Gemstone Host, it can be added to their Special Gemstone instead without the Multiplier."
   }
  ]
 }

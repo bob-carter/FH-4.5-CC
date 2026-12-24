@@ -542,5 +542,281 @@
  "Items|heading|Pointed": {
   "s": "skip",
   "why": "a Shape of Deadly Shape's rule text (read with it)"
+ },
+ "BodyCharacteristics|unread|Divine Right Hand": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "BodyCharacteristics|unread|Fresh Flora": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "BodyCharacteristics|unread|Funny Funga": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "BodyCharacteristics|heading|Aromatherapy": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "BodyCharacteristics|heading|Dispersion": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "BodyCharacteristics|heading|Establishing Network": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "BodyCharacteristics|heading|Transporting": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "BodyCharacteristics|heading|Mycelial Network": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "BodyCharacteristics|heading|Preventing & Removing Mushroom Host": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "BodyCharacteristics|heading|Edible Cap": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "BodyCharacteristics|heading|Mushroom Piece": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "SoulCharacteristics|unread|Armed & Dangerous": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "PhysicalTraits|unread|Burrow!": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "PhysicalTraits|unread|Another One": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "PhysicalTraits|unread|Denied": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Advanced Techniques": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Pyrokinesis": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Microwave": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Sun Spot": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Desertification": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Explosive Power": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Super Heated": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Hot Blooded": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|True 🜍 Maniplation": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Electrokinesis": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Complete Circuit": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Strike Down": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Generator": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Ghost In The Machine": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Battery Charge": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Hyper Impulse": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Twitch": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Glaciokinesis": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Frostbite": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Popsicle": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Stay Frosty": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Frozen Coffin": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Permafrost": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Superionic Ice": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Icy Coating": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Geokinesis": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Seismic Sense": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Unearth": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Treasure Hunter": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Gemstone Love": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Green Thumb": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Pillar": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|True 🜔 Maniplation": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Aerokinesis": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Tailwind": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Favorable Wind": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Cushion": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Updraft": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Blowout": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Purified Bubble": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Thin Air": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Waterlogged": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Dehydrate": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Temperature Dial": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Water Abstraction": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Dense Pressure": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|Harmless Splash": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|unread|True ☿ Maniplation": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|heading|Heat Wave": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|heading|Path of Least Resistance": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|heading|Cold Front": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|heading|Sinkhole": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|heading|Buoyancy Lock": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
+ },
+ "MagicTraits|heading|Downpour": {
+  "s": "gap",
+  "why": "new in the Doc of 2026-12-24, not built yet"
  }
 }

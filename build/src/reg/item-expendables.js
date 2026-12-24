@@ -444,6 +444,10 @@ const PILLS = {
       note: "No PP gained (Sensitivity Rolls, Consumables), Mindbreak prevented"
     },
     { dice: { SEN: 100 }, note: "Sensitivity Rolls on a d100" }
+  ],
+  "Fluconazole": [
+    { flags: { noFunga: 1 }, note: "Prevents and removes Funny Funga: Mushroom Host" },
+    { status: "Heartache" }
   ]
 };
 function pillPart(t, name, def, turns, next, side) {
@@ -680,7 +684,7 @@ REG("Extra Storage", {
   aimPen: (t, o) => STORE_AIM[o.tier | 0] | 0,
   itemUI: (st, o, i) => {
     const L = st.items.filter(
-      x => x !== o && !x.stored && !x.dropped && BYKEY[x.key] && BYKEY[x.key].n !== "Extra Storage"
+      x => x !== o && !x.stored && !x.dropped && !drillOn(x) && BYKEY[x.key] && BYKEY[x.key].n !== "Extra Storage"
     );
     const inside = st.items.filter(x => x.stored === o.id);
     return (
@@ -1580,7 +1584,7 @@ REG("Hyperspace Cube", {
   order: 5,
   itemUI: (st, o, i) => {
     const L = st.items.filter(
-      x => x !== o && !x.stored && !x.dropped && BYKEY[x.key] && BYKEY[x.key].n !== "Hyperspace Cube"
+      x => x !== o && !x.stored && !x.dropped && !drillOn(x) && BYKEY[x.key] && BYKEY[x.key].n !== "Hyperspace Cube"
     );
     const inside = st.items.filter(x => x.stored === o.id);
     const broken = (o.od ?? itemProps(BYKEY[o.key], o).od) <= 0;

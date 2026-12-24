@@ -1,7 +1,9 @@
-Full check: current v0.7.304.0 against HEAD (7144449)
-Goldens: 2442 / 2444 match; 2 differ: Body:Intimidation|E (battle end: state), Body:Intimidation|H (battle end: state)
+Full check: current v0.7.305.0 against HEAD (2220975)
+Goldens: 2438 / 2460 match; 22 new; 6 gone
 Interactions: 26 / 26 match
-Tables: identical (510 entries)
-Rules: 3631 / 3631 pass
+Tables: 2 differences (510 entries)
+  SR : key order differs
+  SR F.L.A.S.H (Focused Lust Activator and Sensitivity Heightener): added
+Rules: 3651 / 3651 pass
 Files: 71 / 71 pass
-FAILED in 255 s
+FAILED in 260 s

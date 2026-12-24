@@ -10,7 +10,7 @@ X("Fuzzy Fluff",{},{inc:"Shiny Scales,Plushy Plumage,Slippery Slime",t:[["Extra 
 X("Shiny Scales",{},{inc:"Fuzzy Fluff,Plushy Plumage,Slippery Slime",t:[["Heat Lover",{}],["Reflective",{}],["Aquatic",{}],["Shed Skin",{}],["Natural Armor",{},{DNEG:"floor(HPMAX/10)"}]]});
 X("Plushy Plumage",{},{inc:"Fuzzy Fluff,Shiny Scales,Slippery Slime",t:[["Eye of the Storm",{}],["Downery",{}],["Waterproof",{}],["Vibrant",{}],["Sky Dancer",{},{},[["Airborne (+1 AP)",{AP:1}]]]]});
 X("Slippery Slime",{},{inc:"Fuzzy Fluff,Shiny Scales,Plushy Plumage",t:[["Sponge",{}],["Mud Bath",{}],["Permeability",{}],["Super Slippery",{},{},[["Escaping bound parts (×2)",{"ESC*":2},1]]],["Thick Coating",{}]]});
-X("Serpentine Creature",{"ESC@SNAKE":10},{inc:"Multi-Legged,Prehensile Tail",parts:[["Snake Body",40,0,"SEN_SNAKE"]],fl:{noLegs:1}});
+X("Serpentine Creature",{"ESC@SNAKE":10},{inc:"Multi-Legged,Prehensile Tail,Handicapped: Missing Leg,Cybernetics: Leg Mod,Battle Dancer,Right To Bear Legs",parts:[["Snake Body",40,0,"SEN_SNAKE"]],fl:{noLegs:1}});
 X("Exotic Meat",{},{req:"cock",t:[["Tying The Knot",{}],["Bumpy Ride (+5 opp. Sens; 2 dmg)",{"VIO@CK":-5}],["Drill Bit (Cock Violate ×2)",{"VIO@CK*":2},{},[],[],{cockDmgX:1}],["Prehensile Worm (Cock Violate ½)",{"VIO@CK/":2}]]});
 
 G("Non-Human","Fantastical",0);

@@ -327,6 +327,17 @@ Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in
 They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Reduced to 0 HP.
 
 ~~~~
+Burrow!
+
+Active | Cost: 2 AP | Neutral Action | Must Be Grounded
+
+Time to dig! They can tunnel straight down into the Earth, changing their Evaluation Level to Subsurface.
+
+It can be used defensively, allowing them to Burrow underneath to avoid Offensive Actions instead of making an Evasion Roll. However, if Any of the Offensive Rolls are within the Top Twenty Percent, the Character will still be required to Roll against it. Failing against these Rolls will prevent the Character from Borrowing away from Any Remaining Offensive Rolls Targeting them for the Reminder of their Turn.
+
+-1 AP Cost if the Character possesses Dangerous Claws.
+
+~~~~
 Follow!
 
 Active
@@ -845,6 +856,22 @@ Sick Maneuvering
 Active | Cost: 0 AP | Neutral Action
 
 So Cool! Anytime they Gain SP, they may Spend 20 SP to gain +1 AP to use on their Current Turn.
+
+~~~~
+Another One
+
+Active | Cost: 0 AP | Neutral Action
+
+Wasn’t that awesome! Want to see me do it again? Spend 20 SP to reuse Any Characteristic or Trait stated to be limited to Once per Turn or Battle.
+
+Turn Limited Characteristics and Traits can only be Reactivated Once More within that Same Turn. Likewise, those that are Battle Limited can only be Reactivated Once More within that Same Battle.
+
+~~~~
+Denied
+
+Active | Cost: 0 AP | Reactionary Or Neutral Action
+
+Sorry, I can’t let you do that. Spend 20 SP to prevent One Neutral or Offensive Action from Any Near Opponent.
 
 ~~~~
 Stylish Finisher
