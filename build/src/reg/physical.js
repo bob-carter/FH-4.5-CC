@@ -102,19 +102,19 @@ REG("Ambush", {
 // Survival crafting (Ammo Run, Brown Bagger, Explosive Cook, Prepared Aid): during a Long Rest (after it: cur.repaired._long);
 // Dedicated Warrior (~Survival~): during a Short Rest too, its Hostile Surroundings / Enemy Territory roll a 1 (Ammo Run: the roll
 // must be a 1). cur.repaired.danger: the rest roll (restRoll)
-function restCraft(strict) {
+function restCraft(n, strict) {
   const R = ST.cur.repaired;
   if (inBattle() || !R) return "Only during a Long Rest";
   if (R._long) return "";
-  if (regRule(ST, "dwUpgrades") && (strict ? R.danger === 1 : !R.danger || R.danger === 1)) return "";
-  return regRule(ST, "dwUpgrades")
+  if (dwFor(ST, n) && (strict ? R.danger === 1 : !R.danger || R.danger === 1)) return "";
+  return dwFor(ST, n)
     ? "A Short Rest only with " +
         (strict ? "a rest roll of 1" : "a rest roll of 1 in Hostile Surroundings / Enemy Territory")
     : "Only during a Long Rest";
 }
 REG("Ammo Run", {
   ability: {
-    ok: () => restCraft(true),
+    ok: () => restCraft("Ammo Run", true),
     ui: () => pickTab([ST].concat(allies()), "who") + numIn("how many", 10),
     use: i => {
       const t = tabOf(i.t) || ST;
@@ -134,7 +134,7 @@ REG("Aphrodisiac Breath", {
     land: p => {
       const n = Math.min(4, (ST.cur.aphroBreath | 0) + 1);
       ST.cur.aphroBreath = n;
-      const bx = tabOf(p.fromId) && regRule(tabOf(p.fromId), "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Perversion~): Doubled
+      const bx = tabOf(p.fromId) && dwFor(tabOf(p.fromId), "Aphrodisiac Breath") ? 2 : 1; // Dedicated Warrior (~Perversion~): Doubled
       const pp = 10 * n * bx * (noseyOn(ST) ? 2 : 1), // Nosey Snout: PP Gained Doubled
         sb = 5 * n * bx;
       ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + pp);
@@ -175,7 +175,7 @@ REG("Aphrodisiac Fluid", {
         src: p.from,
         unique: 1,
         // Dedicated Warrior (~Perversion~): a Resistance Roll against Double the Strength of the Original Roll
-        flags: { aphroFluid: (p.total | 0) * (tabOf(p.fromId) && regRule(tabOf(p.fromId), "dwUpgrades") ? 2 : 1) },
+        flags: { aphroFluid: (p.total | 0) * (tabOf(p.fromId) && dwFor(tabOf(p.fromId), "Aphrodisiac Fluid") ? 2 : 1) },
         note:
           "Every Offensive / Reactionary Roll and Neutral Action forces a Non-Erotic Sensitivity Roll (−10) until a Resistance Roll of " +
           p.total +
@@ -237,7 +237,7 @@ REG("Beastly Desire", {
   landed(A, o, T, p) {
     // Dedicated Warrior (~Perversion~): Two Additional Violate Rolls for Zero Action on their Next Turn
     if (!p.freeRoll && p.type === "VIO") {
-      if (regRule(A, "dwUpgrades")) freeNext(A, "VIO", "Beastly Desire");
+      if (dwFor(A, "Beastly Desire")) freeNext(A, "VIO", "Beastly Desire");
       return freeNext(A, "VIO", "Beastly Desire");
     }
   }
@@ -292,7 +292,7 @@ REG("Block", {
       // Dedicated Warrior (~Defense~): All Damage to Arms and Shields are Halved (Rounded Down)
       {
         const it = a.item && ST.items.find(o => o.id === a.item);
-        if (regRule(ST, "dwUpgrades") && ((a.part && /Arm/.test(a.part)) || (it && itemIs(it, "shield")))) {
+        if (dwFor(ST, "Block") && ((a.part && /Arm/.test(a.part)) || (it && itemIs(it, "shield")))) {
           p.dmg = fl((p.dmg | 0) / 2);
           p.label += " (Block ½)";
         }
@@ -352,7 +352,10 @@ REG("Brace Yourself", {
     run: p => {
       const r = rollTotal(ST, "STR");
       // Dedicated Warrior (~Defense~): Up Percentage Reduction by +20%
-      const cut = Math.min(1, pctMult(r.raw / r.dice, [0.8, 0.6, 0.4, 0.2, 0]) + (regRule(ST, "dwUpgrades") ? 0.2 : 0));
+      const cut = Math.min(
+        1,
+        pctMult(r.raw / r.dice, [0.8, 0.6, 0.4, 0.2, 0]) + (dwFor(ST, "Brace Yourself") ? 0.2 : 0)
+      );
       p.dmg = (Math.round((p.dmg | 0) * (1 - cut) * 1000) / 1000) | 0;
       p.sensCut = cut;
       return {
@@ -416,7 +419,7 @@ REG("Breath Play", {
       e.n = (e.n | 0) + 1;
       if (e.n >= 2) {
         const by = tabOf(e.flags.choke); // Dedicated Warrior (~Perversion~): −10 Rolls instead of −5 per Turn
-        e.pen = (by && regRule(by, "dwUpgrades") ? -10 : -5) * (e.n - 1);
+        e.pen = (by && dwFor(by, "Breath Play") ? -10 : -5) * (e.n - 1);
         e.mods = { "EVA/": 2, OFF: e.pen, EVA: e.pen, RES: e.pen };
         notes.push("Breath Play: " + e.pen + " Offensive / Evasion / Resistance");
       }
@@ -437,7 +440,7 @@ REG("Breathless Succession", {
   order: 30,
   // Dedicated Warrior (~Item Mastery~): +5 Offensive Roll when using Breathless Succession
   mods(st) {
-    if (st.roll && st.roll.breathless && regRule(st, "dwUpgrades"))
+    if (st.roll && st.roll.breathless && dwFor(st, "Breathless Succession"))
       return [["OFF", 5, "Breathless Succession (Dedicated Warrior)"]];
   },
   ability: {
@@ -450,7 +453,7 @@ REG("Breathless Succession", {
 });
 REG("Brown Bagger", {
   ability: {
-    ok: () => restCraft(),
+    ok: () => restCraft("Brown Bagger"),
     ui: () => pickTab([ST].concat(allies()), "who") + numIn("how many", 1),
     use: i => {
       const t = tabOf(i.t) || ST;
@@ -597,7 +600,7 @@ REG("Carry!", {
     }
   },
   ability: {
-    cost: () => ({ AP: hasName(ST, "Carry!") && regRule(ST, "dwUpgrades") ? 0 : 1 }), // Dedicated Warrior (~Movement~): 0 AP
+    cost: () => ({ AP: hasName(ST, "Carry!") && dwFor(ST, "Carry!") ? 0 : 1 }), // Dedicated Warrior (~Movement~): 0 AP
     // "Getting off or on a Character with 'Carry!' will Cost 1 AP": for the Riders, with or without the Trait
     open: () => (!!fxNamed(ST, "Carried") && !onBridle(ST)) || carryOn(ST).length > 0,
     ok: () => (carryOpts().length ? "" : "nobody to Carry, set down or ride"),
@@ -720,7 +723,7 @@ REG("Clit Play", {
   orders: { send: 5.1 },
   send(st, o, P) {
     // Dedicated Warrior (~Perversion~): a +20 Modifier
-    if (P.type === "LEW" && P.zone === "CT") P.sensBonus = (P.sensBonus | 0) + (regRule(st, "dwUpgrades") ? 20 : 10);
+    if (P.type === "LEW" && P.zone === "CT") P.sensBonus = (P.sensBonus | 0) + (dwFor(st, "Clit Play") ? 20 : 10);
   }
 });
 // Code Swap works on Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor (an item), Tool Conversion's
@@ -770,7 +773,7 @@ function codeSlots(st) {
 }
 // what can take a Trait's place: a Physical or Magic Trait for one of those, a Curse or Blessing Trait of the same group for an Infused one
 const codeFits = (a, b) => (a.b === "BCTrait" ? b.b === "BCTrait" && b.g === a.g : ["Physical", "Magic"].includes(b.b));
-const codeN = st => (regRule(st, "dwUpgrades") ? 2 : 1); // Dedicated Warrior (~Tech Savvy~): "Can Swap out Two Traits"
+const codeN = st => (dwFor(st, "Code Swap") ? 2 : 1); // Dedicated Warrior (~Tech Savvy~): "Can Swap out Two Traits"
 function codeSwapUI(st) {
   const L = codeSlots(st),
     u = st.ui.codeSwap || {};
@@ -899,7 +902,10 @@ function cpItemDmg(o) {
   const w = o ? itemProps(BYKEY[o.key], o).w : 0,
     e = o && BYKEY[o.key],
     // Dedicated Warrior (~Item Mastery~): doubled for Shields, Pacification Equipment and Unique Items
-    x2 = e && regRule(ST, "dwUpgrades") && (e.s === "Shields" || e.g === "Pacification Equipment" || o.unique) ? 2 : 1;
+    x2 =
+      e && dwFor(ST, "Combat Pragmatist") && (e.s === "Shields" || e.g === "Pacification Equipment" || o.unique)
+        ? 2
+        : 1;
   return fl((C.stats.BPD + Math.max(1, w * 2) * x2) * C.pdFactor);
 }
 // Physical, Combo Craft: the chart of Base → Craft Item Categories that combine (Base row: the Craft categories marked Yes).
@@ -1059,7 +1065,7 @@ REG("Combo Craft", {
       st.items.forEach(o => {
         if (!o.combo || o.combo.max || !o.combo.worn) return;
         const mx = itemProps(BYKEY[o.key], o).od,
-          at = regRule(st, "dwUpgrades") ? 0 : fl(mx / 2);
+          at = dwFor(st, "Combo Craft") ? 0 : fl(mx / 2);
         if (!mx || (o.od ?? mx) > at) return;
         (st.log = st.log || []).unshift({
           title: "Combo Craft",
@@ -1150,7 +1156,7 @@ REG("Combo Craft", {
       }
       a.combo.uses = a.combo.max =
         (comboCat(a) === "Explosive" ? 1 : Math.max(1, itemProps(BYKEY[a.key], a).w)) *
-        (regRule(ST, "dwUpgrades") ? 2 : 1); // the Combo Item's Weight (Base + Craft); an Explosive Base: One Use; Dedicated Warrior: Uses Doubled
+        (dwFor(ST, "Combo Craft") ? 2 : 1); // the Combo Item's Weight (Base + Craft); an Explosive Base: One Use; Dedicated Warrior: Uses Doubled
       return a.label + " (" + a.combo.uses + " uses)";
     }
   }
@@ -1194,11 +1200,12 @@ REG("Counter Dodge", {
   rules: { counterDodge: 1 }
 });
 REG("Coward", {
+  rules: { coward: 1 },
   order: 5,
   orders: { rxButtons: 5.02 },
   // hide behind a Near ally (2 AP; 1 AP with Dedicated Warrior)
   rxButtons(st, o, p) {
-    const ap = regRule(st, "dwUpgrades") ? 1 : 2;
+    const ap = dwFor(st, "Coward") ? 1 : 2;
     return TABS.filter(t => t !== st && isAlly(t, st) && rangeBetween(st, t) === "Near")
       .map(
         t =>
@@ -1254,7 +1261,7 @@ REG("Determined", {
   // the Main Body at 0 HP: survives on 1 HP once per battle
   defeat(st) {
     // Dedicated Warrior (~Defense~): twice per battle
-    if ((st.cur.determined | 0) >= (regRule(st, "dwUpgrades") ? 2 : 1) || st.cur._apb) return;
+    if ((st.cur.determined | 0) >= (dwFor(st, "Determined") ? 2 : 1) || st.cur._apb) return;
     st.cur.determined = (st.cur.determined | 0) + 1;
     st.hp["Main Body"] = 1;
     return " · Determined: survives on 1 HP (once per battle)";
@@ -1526,7 +1533,7 @@ REG("Devious Trap", {
         ln = !k && dtLauncher(o),
         shield = !k, // Roll Used: None (a Shield, the Launcher): it takes no AP of its own
         // Dedicated Warrior (~Item Mastery~): Two Items can be used per AP
-        half = !shield && regRule(ST, "dwUpgrades") && ST.cur.dtHalf === ST.cur.turn,
+        half = !shield && dwFor(ST, "Devious Trap") && ST.cur.dtHalf === ST.cur.turn,
         // a Trap costs at least 1 AP: a Shield or Launcher that starts one pays it, and it covers the first Item that makes a Roll (tr.pre)
         was = dtHere(ST);
       if (ln && was && was.launch) return false;
@@ -1541,7 +1548,7 @@ REG("Devious Trap", {
         }
         ST.cur.ap = Math.max(0, (ST.cur.ap | 0) - 1);
       }
-      if (!shield && regRule(ST, "dwUpgrades")) {
+      if (!shield && dwFor(ST, "Devious Trap")) {
         if (half) delete ST.cur.dtHalf;
         else ST.cur.dtHalf = ST.cur.turn;
       }
@@ -1599,6 +1606,7 @@ REG("Devious Trap", {
   }
 });
 REG("Disposable Weapon", {
+  rules: { disposeWeapon: 1 },
   ability: {
     ui: () => {
       const w = ST.items.filter(o => o.eq && BYKEY[o.key] && BYKEY[o.key].n === "Weapon User");
@@ -1655,7 +1663,7 @@ REG("Drag!", {
       }
       out.push(tabName(t) + " dragged along" + (gg ? " (10 damage to every body part)" : ""));
       // Dedicated Warrior (~Movement~): 5 Damage to any Appendages Binding them
-      if (regRule(st, "dwUpgrades"))
+      if (dwFor(st, "Drag!"))
         Object.entries(st.boundBy || {})
           .filter(([l, b]) => b && b.by === TAB_ID(t) && st.bound[l])
           .forEach(([l, b]) => {
@@ -1672,6 +1680,7 @@ REG("Drag!", {
   }
 });
 REG("Dress Malfunction", {
+  rules: { dressPull: 1 },
   // a Lewd Roll that pulls a piece of clothing aside instead of damaging it (clothAccept: k.dress)
   special: {
     roll: "LEW",
@@ -1734,7 +1743,7 @@ function dressUI(st) {
     ) +
     clothPresetSelect() +
     sel("ui.dress.style", [["", "— no Stunning Style —"]].concat(Object.keys(STYLES).map(k => [k, k])), u.style || "") +
-    (regRule(st, "dwUpgrades") && c
+    (dwFor(st, "Dressed For The Occasion") && c
       ? sel("ui.dress.mod", [["", "— no other Modification —"]].concat(dressMods(c).map(n => [n, n])), u.mod || "")
       : "")
   );
@@ -1746,7 +1755,7 @@ function dressSwap(st) {
   if (i < 0 || !c) return (note("Pick the Clothing to swap out and the new piece."), false);
   const was = st.clothes[i];
   if (STYLES[u.style]) c.mods.push({ n: "Stunning Style", style: u.style });
-  if (u.mod && regRule(st, "dwUpgrades") && dressMods(c).includes(u.mod))
+  if (u.mod && dwFor(st, "Dressed For The Occasion") && dressMods(c).includes(u.mod))
     c.mods.push(Object.assign({ n: u.mod }, (MODS[u.mod] || {}).defaults || {}));
   c.noCost = was.noCost || !!c.mods.length; // the Trait gives its Modifications: no Points
   st.clothes[i] = c;
@@ -1860,7 +1869,7 @@ REG("Technokinesis", {
 });
 REG("Energy Conserver", {
   ability: {
-    cost: () => (regRule(ST, "dwUpgrades") ? {} : { AP: 1 }), // Dedicated Warrior (~Tech Savvy~): Toggling On or Off Cost 0 AP
+    cost: () => (dwFor(ST, "Energy Conserver") ? {} : { AP: 1 }), // Dedicated Warrior (~Tech Savvy~): Toggling On or Off Cost 0 AP
     toggle: () => !!fxNamed(ST, "Energy Conserver"),
     use: () => {
       if (techFxOff(ST, "Energy Conserver")) {
@@ -1880,7 +1889,7 @@ REG("Excitement", {
   orders: { landed: 5.02 },
   landed(A, o, T, p) {
     if (p.type === "LEW" || p.type === "VIO") {
-      const n = regRule(A, "dwUpgrades") ? 10 : 5; // Dedicated Warrior (~Sensitivity~): Increase PP by 10
+      const n = dwFor(A, "Excitement") ? 10 : 5; // Dedicated Warrior (~Sensitivity~): Increase PP by 10
       A.cur.pp = Math.min(computeFor(A).ppMax, A.cur.pp + n);
       return "Excitement: " + tabName(A) + " +" + n + " PP";
     }
@@ -1889,7 +1898,7 @@ REG("Excitement", {
 const cookBoom = () => E.find(e => e.b === "Item" && e.s === "Explosive");
 REG("Explosive Cook", {
   ability: {
-    ok: () => restCraft() || (cookBoom() ? "" : "no Explosive item"),
+    ok: () => restCraft("Explosive Cook") || (cookBoom() ? "" : "no Explosive item"),
     ui: () => {
       const X = cookBoom();
       return (
@@ -1954,7 +1963,7 @@ REG("Fashion Coordinator", {
   turnStart(st, o, notes) {
     const s = fashionStyle(st);
     // Dedicated Warrior (~Style~): +2 SP per Turn as long as All Equipped Clothing has the Same Style
-    if (s && regRule(st, "dwUpgrades")) {
+    if (s && dwFor(st, "Fashion Coordinator")) {
       addSP(st, 2, "Fashion Coordinator");
       notes.push("Fashion Coordinator: +2 SP");
     }
@@ -2095,9 +2104,11 @@ REG("Full Nelson / Mating Press", {
           t =>
             t !== ST &&
             Object.values(t.boundBy || {}).filter(b => b && b.by === TAB_ID(ST)).length >=
-              (regRule(ST, "dwUpgrades") ? 1 : 2)
+              (dwFor(ST, "Full Nelson / Mating Press") ? 1 : 2)
         ),
-        regRule(ST, "dwUpgrades") ? "opponent with a limb Bound by you" : "opponent with 2+ limbs Bound by you"
+        dwFor(ST, "Full Nelson / Mating Press")
+          ? "opponent with a limb Bound by you"
+          : "opponent with 2+ limbs Bound by you"
       ),
     use: i => {
       const t = tabOf(i.t);
@@ -2110,7 +2121,7 @@ REG("Full Nelson / Mating Press", {
           .filter(([l, b]) => b && b.by === TAB_ID(ST) && t.bound[l])
           .map(([l]) => l),
         // Dedicated Warrior (~Restrain~): Only One Arm or Leg is required to fulfill either Condition
-        need = regRule(ST, "dwUpgrades") ? 1 : 2,
+        need = dwFor(ST, "Full Nelson / Mating Press") ? 1 : 2,
         arms = mine.filter(l => /Arm/.test(l)).length >= need,
         legs = mine.filter(l => /Leg/.test(l)).length >= need,
         ex = z => isExposed(t, z === "A" ? "Ass" : "Genitalia");
@@ -2632,7 +2643,7 @@ REG("Gremlin", {
       const bonus = comp ? (+(comp.flags || {}).companion || 5) * (comp.age | 0) : 0;
       const r = sp ? TK_GREM[sp] : rollTotal(ST, "ATT").total + bonus;
       // Dedicated Warrior (~Tech Savvy~): an Instruction higher than the Roll can be chosen if the Roll is within 10 below it
-      const slack = regRule(ST, "dwUpgrades") ? 10 : 0;
+      const slack = dwFor(ST, "Gremlin") ? 10 : 0;
       if (r + slack < g[1])
         return "Attack " + r + (bonus ? " (+" + bonus + " Companion)" : "") + " vs " + g[1] + ": the hack fails";
       const out = [],
@@ -2748,7 +2759,7 @@ REG("Hold Back The Moan", {
     win: p => {
       p.noSens = 1;
       (ST.incoming = ST.incoming || []).push(p);
-      ST.cur.moanPen = (ST.cur.moanPen | 0) + (regRule(ST, "dwUpgrades") ? 5 : 10); // Dedicated Warrior (~Sensitivity~): Penalty lowered to -5
+      ST.cur.moanPen = (ST.cur.moanPen | 0) + (dwFor(ST, "Hold Back The Moan") ? 5 : 10); // Dedicated Warrior (~Sensitivity~): Penalty lowered to -5
       return "no Sensitivity Roll when accepted";
     },
     keep: 1,
@@ -2779,7 +2790,7 @@ REG("Hostage", {
       // Dedicated Warrior (~Defense~): regardless of which Body Part is Targeted
       if (
         fxNamed(st, "Hostage") &&
-        ((P.part || "Main Body") === "Main Body" || regRule(st, "dwUpgrades")) &&
+        ((P.part || "Main Body") === "Main Body" || dwFor(st, "Hostage")) &&
         OFFR.includes(P.type)
       ) {
         P.total = fl((P.total | 0) / 4);
@@ -2849,7 +2860,7 @@ REG("How Dare You", {
       ST.cur.sp = 0;
       // Dedicated Warrior (~Style~): Opponents cannot gain SP for 1 Turn
       const A = tabOf(p.fromId);
-      if (A && regRule(A, "dwUpgrades")) {
+      if (A && dwFor(A, "How Dare You")) {
         addEffect(ST, { name: "How Dare You", src: p.from, turns: 1, flags: { noSPGain: 1 }, note: "Can't gain SP" });
         return "SP → 0 · can't gain SP for 1 turn";
       }
@@ -2900,7 +2911,7 @@ REG("Jump!", {
       );
     },
     use: i => {
-      const dw = regRule(ST, "dwUpgrades") ? " · a Physical Offensive Roll this turn goes with the jump (0 AP)" : "";
+      const dw = dwFor(ST, "Jump!") ? " · a Physical Offensive Roll this turn goes with the jump (0 AP)" : "";
       if (dw) ST.cur.jumpAtk = ST.cur.turn;
       let where = "";
       const g0 = i.t && i.t !== "dist" && ENC.groups.find(g => g.id === i.t);
@@ -2990,7 +3001,7 @@ REG("Lift", {
         src: tabName(ST),
         unique: 1,
         dis: ["EVA"],
-        mods: regRule(ST, "dwUpgrades") ? { "ESC/": 2 } : {}, // Dedicated Warrior (~Restrain~): All Escape Rolls are Halved while Active
+        mods: dwFor(ST, "Lift") ? { "ESC/": 2 } : {}, // Dedicated Warrior (~Restrain~): All Escape Rolls are Halved while Active
         flags: { lifted: TAB_ID(ST) },
         note: "Held in the air by " + tabName(ST) + ": Evasion disabled until every bound body part is freed"
       });
@@ -3025,7 +3036,7 @@ REG("Massage Therapist", {
     }
     const had = mtLeft(st);
     // Dedicated Warrior (~Item Mastery~): Three Times in a Row for 1 AP
-    const left = had > 0 ? had - 1 : regRule(st, "dwUpgrades") ? 2 : 1;
+    const left = had > 0 ? had - 1 : dwFor(st, "Massage Therapist") ? 2 : 1;
     if (left) st.cur.mtRow = { turn: st.cur.turn, left, id: st.roll.peUse };
     else delete st.cur.mtRow;
     return had > 0
@@ -3037,7 +3048,7 @@ REG("Mobile Pharmacy", {
   order: 5,
   // Medical Supplies weigh 1 per 20
   extraWeight(st, o, w) {
-    return w + fl(((st.trk || {}).med | 0) / (regRule(st, "dwUpgrades") ? 30 : 20)); // Dedicated Warrior (~Survival~): every 30
+    return w + fl(((st.trk || {}).med | 0) / (dwFor(st, "Mobile Pharmacy") ? 30 : 20)); // Dedicated Warrior (~Survival~): every 30
   }
 });
 REG("Molester", {
@@ -3046,7 +3057,7 @@ REG("Molester", {
   landed(A, o, T, p) {
     // Dedicated Warrior (~Perversion~): Two Additional Lewd Rolls for Zero Action on their Next Turn
     if (!p.freeRoll && p.type === "LEW") {
-      if (regRule(A, "dwUpgrades")) freeNext(A, "LEW", "Molester");
+      if (dwFor(A, "Molester")) freeNext(A, "LEW", "Molester");
       return freeNext(A, "LEW", "Molester");
     }
   }
@@ -3105,7 +3116,7 @@ REG("My Turn Loser", {
   prompts: {
     turnLoser() {
       ST.cur.unavoidNext = 1;
-      const n = regRule(ST, "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Style~): Increased to the Next Two Actions
+      const n = dwFor(ST, "My Turn Loser") ? 2 : 1; // Dedicated Warrior (~Style~): Increased to the Next Two Actions
       ST.cur.autoWin = n;
       log(
         "My Turn Loser",
@@ -3124,7 +3135,7 @@ REG("Natural Lube", {
   // +10 per stack to Pacification Equipment started by Violate
   peApplied(by, o, r, init) {
     const n = by.cur.lube | 0,
-      per = regRule(by, "dwUpgrades") ? 20 : 10; // Dedicated Warrior (~Item Mastery~): +20 to the Roll
+      per = dwFor(by, "Natural Lube") ? 20 : 10; // Dedicated Warrior (~Item Mastery~): +20 to the Roll
     if (n && /Violate/.test(init || "")) {
       r.str = (r.str | 0) + per * n;
       log("Natural Lube", "+" + per * n + " to the equipment's Roll Strength");
@@ -3144,7 +3155,7 @@ REG("Natural Lube", {
       ST.cur.lube = (ST.cur.lube | 0) + 1;
       return (
         "+" +
-        (regRule(ST, "dwUpgrades") ? 20 : 10) * ST.cur.lube +
+        (dwFor(ST, "Natural Lube") ? 20 : 10) * ST.cur.lube +
         " to Pacification Equipment started by Violate for the rest of the battle"
       );
     }
@@ -3156,7 +3167,7 @@ REG("Nipple Play", {
   orders: { send: 5.09 },
   send(st, o, P) {
     // Dedicated Warrior (~Perversion~): a +20 Modifier
-    if (P.type === "LEW" && P.zone === "N") P.sensBonus = (P.sensBonus | 0) + (regRule(st, "dwUpgrades") ? 20 : 10);
+    if (P.type === "LEW" && P.zone === "N") P.sensBonus = (P.sensBonus | 0) + (dwFor(st, "Nipple Play") ? 20 : 10);
   }
 });
 REG("Nitro Charge", {
@@ -3191,7 +3202,7 @@ REG("Observant", {
   order: 5,
   // Dedicated Warrior (~Defense~): +5 Evasion
   mods(st) {
-    if (regRule(st, "dwUpgrades")) return [["EVA", 5, "Observant (Dedicated Warrior)"]];
+    if (dwFor(st, "Observant")) return [["EVA", 5, "Observant (Dedicated Warrior)"]];
   },
   immune: [
     "Bael",
@@ -3272,7 +3283,7 @@ REG("Pin Down", {
     }
   },
   ability: {
-    cost: () => ({ AP: regRule(ST, "dwUpgrades") ? 1 : 2 }), // Dedicated Warrior (~Restrain~): AP Cost reduced to 1 AP
+    cost: () => ({ AP: dwFor(ST, "Pin Down") ? 1 : 2 }), // Dedicated Warrior (~Restrain~): AP Cost reduced to 1 AP
     ui: () =>
       pickTab(
         TABS.filter(t => t !== ST && rangeBetween(ST, t) === "Near" && computeFor(t).dice.disabled.has("EVA")),
@@ -3345,7 +3356,7 @@ REG("Prepared", {
 });
 REG("Prepared Aid", {
   ability: {
-    ok: () => restCraft(),
+    ok: () => restCraft("Prepared Aid"),
     ui: () => pickTab([ST].concat(allies()), "who") + numIn("how many", 5),
     use: i => {
       const t = tabOf(i.t) || ST;
@@ -3362,7 +3373,7 @@ REG("Professional Dom", {
     const e = BYKEY[r.key],
       M = peMeta(e);
     if (!/Violate/.test(init) || !M.maxStage) return;
-    const n = regRule(by, "dwUpgrades") ? 3 : 2; // Dedicated Warrior (~Item Mastery~): Three Stages
+    const n = dwFor(by, "Professional Dom") ? 3 : 2; // Dedicated Warrior (~Item Mastery~): Three Stages
     r.stage = Math.min(n, M.maxStage, ST.penMax ?? 6);
     const h = r.part === "Mouth" ? "Oral" : r.part;
     if (h in ST.pen) ST.pen[h] = Math.max(ST.pen[h] | 0, r.stage);
@@ -3399,7 +3410,7 @@ REG("Protector", {
     rxButtons(t, o, st, p) {
       if (!isAlly(t, st) || rangeBetween(st, t) !== "Near" || heldBy(st, p.fromId)) return;
       // Dedicated Warrior: an AOE / Omni roll too, in place of every Near ally (specials.js incMove)
-      if (p.multi && !(p.grp && regRule(t, "dwUpgrades"))) return;
+      if (p.multi && !(p.grp && dwFor(t, "Protector"))) return;
       if ((p.imbue || []).some(n => /^Fulgur/.test(n))) return;
       return { protect: t };
     }
@@ -3486,7 +3497,7 @@ REG("Regeneration", {
     if (fxFlag(st, "noHeal") || !(sC.hpOf("Main Body") > 0)) return;
     const [pct, turns] = REGEN[o.tier | 0] || REGEN[0];
     // Dedicated Warrior (~Defense~): Double HP Gain
-    let left = Math.ceil(((sC.stats.HP | 0) * pct) / 100) * (regRule(st, "dwUpgrades") ? 2 : 1),
+    let left = Math.ceil(((sC.stats.HP | 0) * pct) / 100) * (dwFor(st, "Regeneration") ? 2 : 1),
       got = 0;
     const P = sC.parts
       .slice()
@@ -3525,7 +3536,7 @@ REG("Relaxing Massage", {
       const t = tabOf(i.t);
       if (!t) return false;
       const b = t.cur.pp;
-      t.cur.pp = regRule(ST, "dwUpgrades") ? 0 : fl(b / 2);
+      t.cur.pp = dwFor(ST, "Relaxing Massage") ? 0 : fl(b / 2);
       return tabName(t) + " PP " + b + " → " + t.cur.pp;
     }
   }
@@ -3592,7 +3603,7 @@ REG("Reversal", {
   order: 30,
   preRoll(st, o) {
     if (revAttack() && (o.c || {})[condLabel(o, "Unleash")]) {
-      const v = regRule(st, "dwUpgrades") ? st.cur.revLost | 0 : fl((st.cur.revLost | 0) / 2); // Dedicated Warrior (~Damage~): HP Loss = Bonus
+      const v = dwFor(st, "Reversal") ? st.cur.revLost | 0 : fl((st.cur.revLost | 0) / 2); // Dedicated Warrior (~Damage~): HP Loss = Bonus
       if (v) st.cur.xDmg = { v, src: "Reversal" };
     }
   },
@@ -3710,7 +3721,7 @@ REG("Right Back At Ya", {
   // Dedicated Warrior (~Item Mastery~): Can hit Two Targets if the first hit is Successful
   landed(A, o, T, p) {
     if (p.sr !== "Think Fast" || !p.rbay) return;
-    if (p.rbay2 || p.rbayBack || !regRule(A, "dwUpgrades")) return rbayReturn(A, p);
+    if (p.rbay2 || p.rbayBack || !dwFor(A, "Right Back At Ya")) return rbayReturn(A, p);
     A.cur.rbay = { k: "two", turn: A.cur.turn | 0, first: T ? TAB_ID(T) : null };
     return " · Right Back At Ya: it can hit a second target — throw it again with Think Fast for 0 AP";
   },
@@ -3849,7 +3860,7 @@ REG("Shove!", {
       // nor on anyone Binding or Penetrating another character (Shove!); with Dedicated Warrior (~Movement~) it can be used on a
       // Bound / Penetrated character, or an opponent Binding / Penetrating an ally (not one holding anybody else)
       const tid = TAB_ID(t),
-        dw = regRule(ST, "dwUpgrades"),
+        dw = dwFor(ST, "Shove!"),
         holding = TABS.some(
           o =>
             o !== t &&
@@ -3873,7 +3884,7 @@ REG("Sick Maneuvering", {
     cost: { SP: 20 },
     ok: () => (ST.cur.sp < 20 ? "Needs 20 SP" : ST.cur.spGain !== ST.cur.turn ? "Only after gaining SP this turn" : ""),
     use: () => {
-      const n = regRule(ST, "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Style~): +2 AP
+      const n = dwFor(ST, "Sick Maneuvering") ? 2 : 1; // Dedicated Warrior (~Style~): +2 AP
       ST.cur.ap += n;
       return "+" + n + " AP";
     }
@@ -3897,7 +3908,7 @@ REG("Slam!", {
   order: 20,
   // Dedicated Warrior (~Movement~): Failing the Second Roll will still Damage the Opponent they moved
   missed(A, o, p, k, T) {
-    if (p.landBy !== "Slam!" || !regRule(A, "dwUpgrades")) return;
+    if (p.landBy !== "Slam!" || !dwFor(A, "Slam!")) return;
     const m = tabOf(p.slamT);
     if (!m) return;
     const d = p.dmg | 0,
@@ -3978,7 +3989,7 @@ REG("Slap", {
       R.cloth = C.cov && R.zone && clothPenaltyFor(C, R.zone).armor ? "auto" : "0";
       R.src = "Other / forced";
       const by = tabOf(p.fromId),
-        n = by && regRule(by, "dwUpgrades") ? 10 : 5; // Dedicated Warrior (~Perversion~): a +10 Modifier
+        n = by && dwFor(by, "Slap") ? 10 : 5; // Dedicated Warrior (~Perversion~): a +10 Modifier
       if (p.anima) ST.cur.sensAnima = 1; // Anima: its Sexual Damage cuts Max HP
       doSensRoll(n, "Slap from " + p.from);
       const s = R.lastS ? R.lastS.total : "";
@@ -3992,7 +4003,7 @@ REG("Slow Breathing", {
     cost: { AP: 2 },
     ok: () => (!inBattle() ? "Battle only" : heldDown() ? "Not while Bound or Penetrated" : ""),
     use: () => {
-      const n = regRule(ST, "dwUpgrades") ? 100 : 50; // Dedicated Warrior (~Sensitivity~): Reduce PP by 100
+      const n = dwFor(ST, "Slow Breathing") ? 100 : 50; // Dedicated Warrior (~Sensitivity~): Reduce PP by 100
       ST.cur.pp = Math.max(0, ST.cur.pp - n);
       return "PP −" + n;
     }
@@ -4543,7 +4554,7 @@ REG("Striking Pose", {
     ok: () => (TABS.length > 1 ? "" : "Nobody is watching"),
     use: () => {
       // Dedicated Warrior (~Style~): Striking Pose +4, Flourish +6, Showboasting −2 AP, Centerpiece +6, Outshine −6
-      const dw = regRule(ST, "dwUpgrades");
+      const dw = dwFor(ST, "Striking Pose");
       const n = hasName(ST, "Flourish") && ST.cur.actedTurn === ST.cur.turn ? (dw ? 6 : 4) : dw ? 4 : 2;
       ST.cur.sp = Math.min(C.stats.SP, ST.cur.sp + n);
       ST.cur.spGain = ST.cur.turn;
@@ -4575,7 +4586,7 @@ REG("Stylish Finisher", {
   landed(A, o, T, p, dealt) {
     const aC = computeFor(A);
     if (dealt > 0 && (T ? computeFor(T).hpOf("Main Body") <= 0 : p.defeated) && A.cur.sp >= aC.stats.SP) {
-      const ep = fl(aC.stats.SP / 4) * (regRule(A, "dwUpgrades") ? 2 : 1); // Dedicated Warrior (~Style~): Extra EP is Doubled
+      const ep = fl(aC.stats.SP / 4) * (dwFor(A, "Stylish Finisher") ? 2 : 1); // Dedicated Warrior (~Style~): Extra EP is Doubled
       A.lvl.ep = (A.lvl.ep | 0) + ep;
       return "Stylish Finisher: +" + ep + " EP";
     }
@@ -4619,7 +4630,7 @@ REG("Takedown Flip", {
         });
       let x = tabName(t) + " Knocked Down";
       // Dedicated Warrior (~Restrain~): Inflict Physical Damage based on their BPD to the Main Body (or Head)
-      if (regRule(ST, "dwUpgrades")) {
+      if (dwFor(ST, "Takedown Flip")) {
         const d = fl((C.stats.BPD | 0) * (C.pdFactor || 1)),
           tC = computeFor(t),
           part = i.part === "Head" && tC.parts.some(p => p.n === "Head") ? "Head" : "Main Body";
@@ -4645,7 +4656,7 @@ REG("Tension Relief", {
   orders: { landed: 5.01 },
   landed(A, o, T, p) {
     if (hitIsAtt(p)) {
-      const n = regRule(A, "dwUpgrades") ? 10 : 5; // Dedicated Warrior (~Sensitivity~): Reduce PP by 10
+      const n = dwFor(A, "Tension Relief") ? 10 : 5; // Dedicated Warrior (~Sensitivity~): Reduce PP by 10
       A.cur.pp = Math.max(0, A.cur.pp - n);
       return "Tension Relief: " + tabName(A) + " −" + n + " PP";
     }
@@ -4698,7 +4709,7 @@ REG("Think Fast", {
             ")"
           );
       }
-      return !regRule(ST, "dwUpgrades") && rollTargets().some(t => t !== ST && rangeBetween(ST, t) === "Distant")
+      return !dwFor(ST, "Think Fast") && rollTargets().some(t => t !== ST && rangeBetween(ST, t) === "Distant")
         ? "Think Fast reaches Far characters (Distant with Dedicated Warrior)"
         : "";
     },
@@ -4764,7 +4775,7 @@ REG("Too Cool For You", {
         last.dmg = 0;
         last.coolSP = 1;
         // Dedicated Warrior (~Style~): Can bypass Immunities (user ruling 2026-11-21: everything except C.O.N.D.O.M.S.)
-        if (regRule(st, "dwUpgrades")) last.coolBypass = 1;
+        if (dwFor(st, "Too Cool For You")) last.coolBypass = 1;
         last.label += " (True Damage)";
         return r + " · Too Cool For You: " + last.label + " deals True Damage";
       }
@@ -4822,7 +4833,7 @@ REG("Toss!", {
       if (t2 && t2 !== ST) {
         ST.hp["Main Body"] = Math.max(0, C.hpOf("Main Body") - d);
         // Dedicated Warrior (~Movement~): Full Base Physical Damage inflicted on the Second Opponent
-        const full = A && regRule(A, "dwUpgrades"),
+        const full = A && dwFor(A, "Toss!"),
           h = full ? d : fl(d / 2),
           t2C = computeFor(t2);
         t2.hp["Main Body"] = Math.max(0, t2C.hpOf("Main Body") - h);
@@ -4888,7 +4899,7 @@ REG("Vacuum Jump!", {
     });
   },
   ability: {
-    cost: () => (regRule(ST, "dwUpgrades") ? {} : { AP: 1 }), // Dedicated Warrior (~Movement~): 0 AP Cost
+    cost: () => (dwFor(ST, "Vacuum Jump!") ? {} : { AP: 1 }), // Dedicated Warrior (~Movement~): 0 AP Cost
     toggle: () => !!fxNamed(ST, "Airborne (Vacuum Jump!)"),
     use: () => {
       const o = fxNamed(ST, "Airborne (Vacuum Jump!)");
@@ -5031,7 +5042,7 @@ function virusOn(t, i, sp, ap) {
         mechSync(t, mo);
       }
       // Dedicated Warrior (~Tech Savvy~): Virus HP is Doubled; Polymorphic needs a Resistance Roll of 70 or Higher
-      const vhp = (sp ? TK_VIRUS[sp] : ap * 20) * (regRule(ST, "dwUpgrades") ? 2 : 1); // Technokinesis: by Spell Tier
+      const vhp = (sp ? TK_VIRUS[sp] : ap * 20) * (dwFor(ST, "Virtual Illness") ? 2 : 1); // Technokinesis: by Spell Tier
       addEffect(t, {
         name: "Virus" + (i.k ? ": " + i.k : ""),
         src: tabName(ST),
@@ -5041,9 +5052,9 @@ function virusOn(t, i, sp, ap) {
           { virus: 1 },
           vf,
           // Dedicated Warrior (~Tech Savvy~): Multipartite's True Damage is Increased to 10; Companion: Number of Turns x 10
-          i.k === "Multipartite" ? { multipartite: regRule(ST, "dwUpgrades") ? 10 : 5 } : {},
-          i.k === "Companion" ? { companion: regRule(ST, "dwUpgrades") ? 10 : 5 } : {},
-          i.k === "Polymorphic" ? { hidden: 1, findRes: regRule(ST, "dwUpgrades") ? 70 : 50 } : {}
+          i.k === "Multipartite" ? { multipartite: dwFor(ST, "Virtual Illness") ? 10 : 5 } : {},
+          i.k === "Companion" ? { companion: dwFor(ST, "Virtual Illness") ? 10 : 5 } : {},
+          i.k === "Polymorphic" ? { hidden: 1, findRes: dwFor(ST, "Virtual Illness") ? 70 : 50 } : {}
         ),
         age: 0,
         note:
@@ -5051,9 +5062,11 @@ function virusOn(t, i, sp, ap) {
           " · Virus HP " +
           vhp +
           " (Anti-Virus attacks: no roll; AP, Mana and damage as the infected character's own)" +
-          (i.k === "Polymorphic" ? " · hidden until Resistance " + (regRule(ST, "dwUpgrades") ? 70 : 50) + "+" : "") +
-          (i.k === "Multipartite" ? " · " + (regRule(ST, "dwUpgrades") ? 10 : 5) + " True Damage per turn" : "") +
-          (i.k === "Companion" ? " · +" + (regRule(ST, "dwUpgrades") ? 10 : 5) + " to Gremlin per turn" : "")
+          (i.k === "Polymorphic"
+            ? " · hidden until Resistance " + (dwFor(ST, "Virtual Illness") ? 70 : 50) + "+"
+            : "") +
+          (i.k === "Multipartite" ? " · " + (dwFor(ST, "Virtual Illness") ? 10 : 5) + " True Damage per turn" : "") +
+          (i.k === "Companion" ? " · +" + (dwFor(ST, "Virtual Illness") ? 10 : 5) + " to Gremlin per turn" : "")
       });
       return tabName(t) + " infected (" + tech + ", " + vhp + " HP)";
     }
@@ -5064,7 +5077,7 @@ REG("Waist Grab", {
     roll: "GRA",
     part: "Main Body",
     // Soul, Dedicated Warrior (~Restrain~): Waist Grab | +10 Grapple when Targeting Main Body
-    bonus: st => (regRule(st, "dwUpgrades") ? [10, "Waist Grab (Dedicated Warrior)"] : null),
+    bonus: st => (dwFor(st, "Waist Grab") ? [10, "Waist Grab (Dedicated Warrior)"] : null),
     land: p => {
       addEffect(ST, { name: "Waist Grab", src: p.from, dis: ["EVA"], note: "Grabbed around the waist by " + p.from });
       return "Evasion disabled";
@@ -5096,7 +5109,7 @@ REG("Work Up", {
     cost: { AP: 1 },
     ok: () => (inBattle() ? "" : "Battle only"),
     use: () => {
-      const n = regRule(ST, "dwUpgrades") ? 100 : 50; // Dedicated Warrior (~Sensitivity~): Increase PP by 100
+      const n = dwFor(ST, "Work Up") ? 100 : 50; // Dedicated Warrior (~Sensitivity~): Increase PP by 100
       ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + n);
       return "PP +" + n;
     }

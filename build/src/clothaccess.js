@@ -313,7 +313,7 @@ function clothAccept(p) {
     P.forEach(pp => (c.parts[pp].disp = true));
     // Dedicated Warrior (~Perversion~): the Opponent must spend 2 AP to fix it
     const A = tabOf(p.fromId);
-    if (A && regRule(A, "dwUpgrades")) c.dispAP = 2;
+    if (A && dwFor(A, "dressPull")) c.dispAP = 2;
     return c.name + " displaced (" + P.join(", ") + ")";
   }
   HIT_FROM = p;

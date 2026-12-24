@@ -351,14 +351,14 @@ function afterBind(path, val) {
       if (!cl && !val && regRule(ST, "swiftWithdraw")) {
         c--;
         // Dedicated Warrior (~Item Mastery~): One Extra AP to use on their Current Turn, Once per Turn
-        if (ST.cur.inBattle && regRule(ST, "dwUpgrades") && ST.cur.swTurn !== ST.cur.turn) {
+        if (ST.cur.inBattle && dwFor(ST, "swiftWithdraw") && ST.cur.swTurn !== ST.cur.turn) {
           ST.cur.swTurn = ST.cur.turn;
           ST.cur.ap++;
           log("Swift Withdraw", "+1 AP (Dedicated Warrior)");
         }
       }
       if (cl && regRule(ST, "quickChange")) c--;
-      if (cl && !val && regRule(ST, "quickChange") && regRule(ST, "dwUpgrades")) c = 0; // Dedicated Warrior (~Style~): Unequipping Clothing Cost 0 AP
+      if (cl && !val && regRule(ST, "quickChange") && dwFor(ST, "quickChange")) c = 0; // Dedicated Warrior (~Style~): Unequipping Clothing Cost 0 AP
       if (!cl && val && slowLoader(ST, ST.items[+m[2]])) c++; // Reload: Slow Loader
       c = Math.max(0, c);
       if (!cl && typeof junkOn === "function" && junkOn(ST, "Viscous").length) c *= 2; // Junk: Viscous
@@ -918,7 +918,7 @@ function doCombatRoll() {
       else {
         placeIn(ST, groupOf(T[0]).id);
         R.charge = false;
-        if (regRule(ST, "dwUpgrades")) R._chargeDW = 1; // Dedicated Warrior (~Movement~): +10 Extra Physical Damage on this Attack
+        if (dwFor(ST, "charge")) R._chargeDW = 1; // Dedicated Warrior (~Movement~): +10 Extra Physical Damage on this Attack
         log("Charge!", "Moved Near " + tabName(T[0]));
       }
     }
@@ -1385,7 +1385,7 @@ function doCombatRoll() {
       const w = weps.find(o => o.id === R.weapon);
       epd = s.EPD - all + (w ? itemEPD(w) : 0);
       if (w && ST.cur.dispose === w.id) {
-        const dx = regRule(ST, "dwUpgrades") ? 4 : 3; // Dedicated Warrior (~Item Mastery~): Extra Physical Damage is Quadrupled
+        const dx = dwFor(ST, "disposeWeapon") ? 4 : 3; // Dedicated Warrior (~Item Mastery~): Extra Physical Damage is Quadrupled
         epd += itemEPD(w) * (dx - 1);
         w.od = 0;
         w.eq = false;
@@ -1459,7 +1459,7 @@ function doCombatRoll() {
     // Armor Piercing Blow: Double Damage on a top-20% roll; Dedicated Warrior (~Damage~): the Top Sixty Percent
     const apb =
       auto("dmgRules") &&
-      (top || (regRule(ST, "dwUpgrades") && raw > dice - fl(dice * 0.6))) &&
+      (top || (dwFor(ST, "armorPiercing") && raw > dice - fl(dice * 0.6))) &&
       !spell &&
       regRule(ST, "armorPiercing");
     if (apb) dmg *= 2;
@@ -1606,7 +1606,7 @@ function doCombatRoll() {
   if (sr && sr.once) {
     const k = srUseKey(sr),
       U = (ST.cur.srUsed = ST.cur.srUsed || {});
-    if (sr.dwTwice) {
+    if (sr.dwTwice || dcAgainN(ST, sr.name)) {
       const N = (ST.cur.srTwice = ST.cur.srTwice || {});
       N[k] = U[k] === ST.cur.turn ? (N[k] | 0) + 1 : 1;
     }
@@ -1658,7 +1658,7 @@ function doCombatRoll() {
         bd &&
         bd.id === R.weapon &&
         bd.turn === ST.cur.turn &&
-        (bd.used | 0) < (regRule(ST, "dwUpgrades") ? 2 : 1)
+        (bd.used | 0) < (dwFor(ST, "blindingDraw") ? 2 : 1)
       ) {
         w = 0;
         bd.used = (bd.used | 0) + 1;
@@ -1709,7 +1709,7 @@ function doCombatRoll() {
     const tb = (ST.boundBy || {})[R.part],
       TH = tb && tabOf(tb.by);
     // Tight Hold: one more successful Escape (Dedicated Warrior ~Restrain~: Three in all)
-    const thN = TH && regRule(TH, "tightHold") ? (regRule(TH, "dwUpgrades") ? 2 : 1) : 0,
+    const thN = TH && regRule(TH, "tightHold") ? (dwFor(TH, "tightHold") ? 2 : 1) : 0,
       four = simEscFour(ST, R.part, total, bs);
     if (four) dmgTxt += four;
     else if (total >= bs && tb && tb.need > 1 && (tb.hits | 0) + 1 < tb.need) {
@@ -1749,7 +1749,7 @@ function doCombatRoll() {
       // Escape Artist: one more Escape after a failed one a turn (Dedicated Warrior ~Defense~: two)
       if (
         regRule(ST, "escapeArtist") &&
-        (ST.cur.escArtist !== ST.cur.turn || (regRule(ST, "dwUpgrades") && (ST.cur.escArtistN | 0) < 2))
+        (ST.cur.escArtist !== ST.cur.turn || (dwFor(ST, "escapeArtist") && (ST.cur.escArtistN | 0) < 2))
       )
         prompt_("Escape Artist", "The Escape failed. Roll one more Escape for " + R.part + "?", [
           { label: "Roll Escape again", fn: "escAgain", cls: "alt" },
@@ -2083,7 +2083,7 @@ function offRollExempt(R, key, spell) {
     bd &&
     bd.id === R.weapon &&
     bd.turn === ST.cur.turn &&
-    (bd.used | 0) < (regRule(ST, "dwUpgrades") ? 2 : 1)
+    (bd.used | 0) < (dwFor(ST, "blindingDraw") ? 2 : 1)
   );
 }
 // the roll key a Combine applies to: a plain Attack / Grapple / Lewd / Violate / Curse, a Combat Spell (Attack), or a special roll or

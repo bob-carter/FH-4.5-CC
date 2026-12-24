@@ -91,30 +91,6 @@
    "p": "The Companion uses its own sheet: open it as a tab. Nothing to automate.",
    "kind": "none"
   },
-  "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation": {
-   "x": "Through experimentation and gathering esoteric knowledge, they can craft their very own unique Custom Spells. These can be Original Spells or Modified Existing Spells from Traits. Creation is divided into Four Parts; Identity, Spell Tier, Roll Type, and Effect. Each Custom Spell will be considered a Magic Trait and thus will be treated as such. Crafting a Custom Spell is the same as selecting a Trait. Identity Give t",
-   "blk": "EDIT",
-   "p": "Custom Spell creation: add a \"Custom Spell\" Magic Trait editor (name, tier, roll type, effect text) that appears in the roll list like other Spells.",
-   "kind": "none"
-  },
-  "The Art of War": {
-   "x": "Becoming a master at combat takes more than learning techniques and skills from those before you. Innovating is key to staying ahead of your Opponents. Using their knowledge of fighting techniques and creativity, they can craft their own Custom Physical. Creation is divided into Four Parts; Identity, Action Cost, Roll Type, and Effect. Each Custom Physical will be considered a Physical Trait and thus will be treated ",
-   "blk": "EDIT",
-   "p": "Custom Physical creation: \"Custom Physical\" Trait editor (name, AP cost, roll type, effect text) that appears as a roll option.",
-   "kind": "none"
-  },
-  "Dramatic Call": {
-   "x": "Add more oomph to spice up Actions or Traits you perform with a powerful Shout! Increase their potential by Energizing them with your fiery spirit! Energizing is divided into Three Parts; Chosen Action, Extra Effect, and Technique Name! Chosen Action! Pick what Action or Trait you wish to Energize! Your choices are the following! Multiple can be chosen! Offensive Roll! Attack Lewd Curse Grapple Violate Reactionary Ro",
-   "blk": "EDIT",
-   "p": "An Energized-Action editor (Call List, points, technique names): larger than a quick win; keep as rule text or build as its own editor later. Ability with the Energizing tiers from the rule text; adds the chosen bonus to the next roll (like Focused Release).",
-   "kind": "none"
-  },
-  "Combo Spell": {
-   "x": "With some magical knowhow, a Character can take Two Spells and combine them together either during a Successful Short Rest or Long Rest to create an Unique Combo Spell that has the properties of both. Combing will prevent them from using the Spells used separately until they are split back up. Every Spell Tier Combat Spell a Character has from Polemokinesis is considered its Own Individual Spell which can be used to ",
-   "blk": "EDIT",
-   "p": "Combine two Spells during a rest into a Combo Spell; needs a custom-spell editor (same as S.P.E.L.L Creation).",
-   "kind": "none"
-  },
   "Forbearance": {
    "x": "Good things come to those who wait. They can grant One Chaste Blessing with a 50 Blessing Strength without the Increased EP Level Up Cost whenever they earn 1000 EP.",
    "blk": "GM",
@@ -1384,21 +1360,15 @@
    "name": "No effect",
    "d": "\"No bonuses or penalties\" by design.",
    "eff": "—"
-  },
-  {
-   "k": "EDIT",
-   "name": "Their own editor (to build)",
-   "d": "A Spell or Trait the player puts together from parts: S.P.E.L.L Creation, The Art of War, Combo Spell and Dramatic Call.",
-   "eff": "L"
   }
  ],
  "partial": [
   [
    "Refined Gold",
-   "Every Improved Soul Characteristic that matches a Tsukumogami Resonate (Idios Kosmos: Utility Mage, Mana Barrier, Chastity Barrier, Power Inverter, Miasma Immunity, Perfect Miasma Control, the three Transformations, Sexual Learning, Draconic Spirit, Holy, Demonic, Silver / Tarnished Heart, Inner Confidence, Idol Love, Reserved Spirit, Reckless Drive) or Mastery (the Koinos Kosmos table), while Deliberation is active; and Energy Blast, Magic Resistant, Master Of None, Extra Extraordinary, Prodigious Spellslinger, Special, Mana Powered, Apparition, Immortal, Mundane, S.P.E.L.L Creation, The Art of War and Tool Conversion (Any Tool Form regardless of the Method).",
-   "The Improved Faithful Companion and Dramatic Call (those Characteristics aren't built themselves).",
+   "Every Improved Soul Characteristic that matches a Tsukumogami Resonate (Idios Kosmos: Utility Mage, Mana Barrier, Chastity Barrier, Power Inverter, Miasma Immunity, Perfect Miasma Control, the three Transformations, Sexual Learning, Draconic Spirit, Holy, Demonic, Silver / Tarnished Heart, Inner Confidence, Idol Love, Reserved Spirit, Reckless Drive) or Mastery (the Koinos Kosmos table), while Deliberation is active; and Energy Blast, Magic Resistant, Master Of None, Extra Extraordinary, Prodigious Spellslinger, Special, Mana Powered, Apparition, Immortal, Mundane, S.P.E.L.L Creation, The Art of War, Dramatic Call and Tool Conversion (Any Tool Form regardless of the Method).",
+   "The Improved Faithful Companion (the Characteristic isn't built itself).",
    "S",
-   "Dramatic Call"
+   "Faithful Companion"
   ],
   [
    "Mouthful",

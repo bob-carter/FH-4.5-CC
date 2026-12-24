@@ -68,7 +68,10 @@ const srUseKey = sr => (sr.once === "target" ? sr.name + "@" + (ST.roll.vs || ""
 const srUsed = sr => {
   const u = (ST.cur.srUsed || {})[srUseKey(sr)];
   // a special that Dedicated Warrior lets them use twice a turn (sr.dwTwice): used up after the second
-  if (sr.dwTwice && sr.once === "turn" && dwFor(ST, sr.name))
+  if (
+    (sr.dwTwice && sr.once === "turn" && dwFor(ST, sr.name)) ||
+    (sr.once && u === ST.cur.turn && dcAgainN(ST, sr.name))
+  )
     return u === ST.cur.turn && ((ST.cur.srTwice || {})[srUseKey(sr)] | 0) >= 2;
   return sr.once === "battle" ? !!u : sr.once === "turn" || sr.once === "target" ? u === ST.cur.turn : false;
 };
@@ -399,7 +402,8 @@ function rxButtons(p) {
       !(r.has ? r.has() : hasName(ST, n)) ||
       !r.when(p) ||
       (p.bypass || []).includes(n) ||
-      (REG_N && regFirst("rxBlock", ST, n, p))
+      (REG_N && regFirst("rxBlock", ST, n, p)) ||
+      (dcTraitN(ST, n) && dcMute(ST)) // an Energized reaction has to be shouted
     )
       continue;
     b += `<button class="sm alt" data-a="incRx" data-id="${p.id}" data-n="${esc(n)}">${esc(r.label)}</button>`;
@@ -447,6 +451,7 @@ const SPEC_ACT = {
     const p = L.find(x => x.id === el.dataset.id);
     const r = RX[el.dataset.n];
     if (!p || !r) return;
+    if (dcTraitN(ST, el.dataset.n)) dcUsed(ST, dcTraitN(ST, el.dataset.n), [ST]);
     // a reaction that dodges (r.dodge: Twitchy Antennae, Teleportation, Darkness Dive, a second Evasion) offers Counter Dodge like a won Evasion
     if (r.run) {
       const o = r.run(p);
@@ -501,7 +506,7 @@ const SPEC_ACT = {
     const t = tabOf(to);
     if (!p || !t) return;
     // Coward: 2 AP, 1 AP with Dedicated Warrior
-    const cost = regRule(ST, "dwUpgrades") ? 1 : 2;
+    const cost = dwFor(ST, "coward") ? 1 : 2;
     if (el.dataset.k === "coward" && auto("abilityCost")) {
       if (ST.cur.ap < cost) {
         (ST.incoming = ST.incoming || []).push(p);

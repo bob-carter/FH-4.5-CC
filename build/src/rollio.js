@@ -268,7 +268,7 @@ function rollText(r, d) {
   if (p.dnPierce) L.push("Damage Negation pierced: " + p.dnPierce);
   if (p.ds) L.push("Deadly Shape: " + p.ds + (p.dsPD ? " (PD " + p.dsPD + ")" : ""));
   if (p.apbCloth) L.push("Clothing share: " + p.apbCloth + (p.apbPart ? " (" + p.apbPart + ")" : ""));
-  if (p.cdef) L.push("Custom Spell: " + JSON.stringify(cxCarry(p)));
+  if (p.cdef || p.dcx) L.push("Custom Spell: " + JSON.stringify(cxCarry(p)));
   if (p.bareSkin) L.push("Ignores clothing: yes");
   if (p.noNegSens) L.push("Ignores negative Sensitivity modifiers: yes");
   if (p.pierce && p.pierce.length) L.push("Pierces: " + txtVal(p.pierce));

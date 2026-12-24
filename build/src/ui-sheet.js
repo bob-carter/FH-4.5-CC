@@ -335,7 +335,7 @@ function entryControls(list, i, o, e) {
   return h;
 }
 function condToggles(list, i, o, e) {
-  const conds = entryConds(e, o, regRule(ST, "dwUpgrades"));
+  const conds = entryConds(e, o, dwFor(ST, e.n));
   return conds
     .map(c => {
       const auto = !!c[3];
@@ -350,7 +350,7 @@ function condToggles(list, i, o, e) {
     .join("");
 }
 function entryModChips(e, o) {
-  const hasDW = regRule(ST, "dwUpgrades");
+  const hasDW = dwFor(ST, e.n);
   let m = Object.assign({}, hasDW && e.dw && e.dw.m ? e.dw.m : e.m || {});
   const t1 = tierOf(e, o, 1),
     t2 = tierOf(e, o, 2);

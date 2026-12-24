@@ -1,16 +1,16 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.287.0 (2026-12-24): 398 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.288.0 (2026-12-24): 355 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 1115 | 0 | 134 |
-| Items | 2644 | 0 | 27 |
+| Items | 2646 | 0 | 27 |
 | Body | 1823 | 0 | 110 |
-| Soul | 1600 | 0 | 52 |
+| Soul | 1641 | 0 | 11 |
 | Magic | 1809 | 0 | 42 |
 | Physical | 802 | 0 | 17 |
-| Curses | 668 | 0 | 16 |
+| Curses | 670 | 0 | 14 |
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
 
@@ -51,9 +51,8 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · White Projectile: on Wings, the extra Wing Evasion Roll and the Near limit aren't removed (note only) (note-only scan, 2026-10-29) (lines 2667)
 - 1 · Modification Tentacle: the tier drop every second change (and losing Secondaries that need the old Main) is only noted (Body read claim by claim, 2026-10-29) (lines 5324)
 
-## Soul (52 claims)
+## Soul (11 claims)
 
-- 41 · Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4354, 4358, 4396, 4398 …)
 - 9 · Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0) (lines 2956, 3025, 3029, 3030 …)
 - 1 · hand sample 2026-10-29: Tsukumogami Ideal: Resilience (Physical: +1 Physical Damage Negation, −1 Max Total ID) isn't built (the ledger filed it under Fundamental Force Imbalance) (lines 532)
 - 1 · Explosive Crash: Item Proficiency (unaffected by their own Explosives; a Skill Issue's Explosive goes off after 1 Turn) is only text (the partial table) (lines 2715)
@@ -91,14 +90,12 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Mouthful: Ronove: Dictate has no record (the Seal isn't built) (claim check v32) (lines 1856)
 - 1 · Handyman: limited to Apparel, Ordinary, Pacification Equipment and Something (the Repair ability takes any damaged item) (claim check v52) (lines 1889)
 
-## Curses (16 claims)
+## Curses (14 claims)
 
 - 5 · Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29) (lines 1122, 1124, 1126, 1128 …)
 - 3 · Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29) (lines 1114, 1116, 1118)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Character To Be At 0 PP (lines 469)
 - 1 · Faithful Companion's Companion sheet isn't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0) (lines 647)
-- 1 · S.P.E.L.L Creation's created Spells aren't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0) (lines 655)
-- 1 · Dramatic Call's Call List isn't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0) (lines 659)
 - 1 · hand sample 2026-10-29: Animalistic Animal Babble at 300–599 PP: the +2 AP for voice actions isn't applied (lines 1142)
 - 1 · Animalistic: the +1 / +2 AP on voice actions at 100 / 300 PP isn't applied, and Triggered isn't affected at all (random sample of built claims, 2026-10-29) (lines 1167)
 - 1 · short-line sample 2026-10-29: Inferiority: the sheet lowers the dice one tier; the rulebook's table sets the die by PP (0–49 d75, 50–99 d50, 100–299 d25, 300–599 d10) (lines 1281)

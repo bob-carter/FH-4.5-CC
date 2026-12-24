@@ -261,7 +261,7 @@ function consApply(st, o, t, lt) {
 const consTwo = (st, o) => !!o.chef || hasName(st, "Gourmet Chef");
 // Dedicated Warrior (~Survival~): "Gourmet Chef | +1 Turn Duration to Effects for Consumables they cook"
 const consChefDW = (st, o) =>
-  !o.apo && ((o.chef && o.chefDW) || (hasName(st, "Gourmet Chef") && regRule(st, "dwUpgrades"))) ? 1 : 0;
+  !o.apo && ((o.chef && o.chefDW) || (hasName(st, "Gourmet Chef") && dwFor(st, "Gourmet Chef"))) ? 1 : 0;
 const consSecond = o =>
   Object.assign({}, o, {
     fx: o.fx2 || "HP",

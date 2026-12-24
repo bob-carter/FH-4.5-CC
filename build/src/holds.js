@@ -179,7 +179,7 @@ function interruptUsing(st, k) {
     .concat(
       k === "VIO" && regRule(st, "itemViolate")
         ? st.items
-            .filter(o => BYKEY[o.key] && itemProps(BYKEY[o.key], o).w <= (regRule(st, "dwUpgrades") ? 2 : 1))
+            .filter(o => BYKEY[o.key] && itemProps(BYKEY[o.key], o).w <= (dwFor(st, "itemViolate") ? 2 : 1))
             .map(o => ["Item: " + itemName(o), "Item: " + itemName(o)])
         : []
     );

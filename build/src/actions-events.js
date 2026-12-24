@@ -911,7 +911,7 @@ const ACT = {
     if (
       ST.cur.inBattle &&
       regRule(ST, "quickRetrieval") &&
-      regRule(ST, "dwUpgrades") &&
+      dwFor(ST, "quickRetrieval") &&
       ST.cur.qrTurn !== ST.cur.turn
     ) {
       ST.cur.qrTurn = ST.cur.turn;

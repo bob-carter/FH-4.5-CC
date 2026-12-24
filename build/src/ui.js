@@ -373,6 +373,7 @@ function rollCostPreview() {
     else if (sr && sr.cost && sr.cost.AP != null) ap = sr.cost.AP;
     else if (OFFR.includes(key) || spell || ts) ap = apCostOf(spell, ts);
     if (cmbN(ST) > 1) ap *= cmbN(ST);
+    ap += dcExtra(ST); // Dramatic Call
     if (spell || ts) mana = rollManaNow();
     else if (t === "BAR") note = "Mana = the number rolled";
     if (sr && sr.cost)
@@ -482,7 +483,7 @@ function renderS2() {
       regRule(ST, "itemViolate") && R.type === "VIO"
         ? ST.items
             // Wrongful Insertion: Weight 1 or lighter (Dedicated Warrior ~Perversion~: up to 2 Weight)
-            .filter(o => BYKEY[o.key] && itemProps(BYKEY[o.key], o).w <= (regRule(ST, "dwUpgrades") ? 2 : 1))
+            .filter(o => BYKEY[o.key] && itemProps(BYKEY[o.key], o).w <= (dwFor(ST, "itemViolate") ? 2 : 1))
             .map(o => ["Item: " + itemName(o), "Item: " + itemName(o)])
         : []
     )

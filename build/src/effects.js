@@ -264,7 +264,8 @@ function sustainCancel(st, link, why) {
         if (f) falls.push(tabName(t) + ": " + f);
       }
     });
-    (st.cur.fxCD = st.cur.fxCD || {})[s.name] = st.cur.turn + (resOn(st, "Utility Mage") ? 1 : 2); // Utility Mage · Resonate: −1 turn
+    (st.cur.fxCD = st.cur.fxCD || {})[s.name] =
+      st.cur.turn + Math.max(0, (resOn(st, "Utility Mage") ? 1 : 2) - dcCD(st, s.name)); // Utility Mage · Resonate: −1 turn; Dramatic Call: Cooldown Reduced
   });
   st.cur.sustain = (st.cur.sustain || []).filter(s => !L.includes(s));
   const txt =
@@ -827,7 +828,7 @@ function physStatusLand(p) {
   const n = p.pstat || bn;
   // Dedicated Warrior (~Brutality~): the attacker's Blue Blood / Confused / Cracked / Cleave / Bulldozed lands its Status in the Top 40%
   const A0 = tabOf(p.fromId),
-    top40 = !!A0 && regRule(A0, "dwUpgrades") && regRule(A0, "brutal40:" + n) && (p.pct != null ? p.pct : 0) > 0.6;
+    top40 = !!A0 && dwFor(A0, "brutal40:" + n) && regRule(A0, "brutal40:" + n) && (p.pct != null ? p.pct : 0) > 0.6;
   // Deadly Shape (Edged): Bleed and Severed are guaranteed against a Target without Damage Negation (p._dsDN: this Attack met some)
   const edged = p.ds === "Edged" && !p._dsDN && (n === "Bleed" || n === "Severed");
   if (!n || (!bn && !p.pstatG && !edged && !p.top && !top40 && !p.str50 && !p.statusSure)) return "";

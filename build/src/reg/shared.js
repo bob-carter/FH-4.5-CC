@@ -551,6 +551,8 @@ const traitBlock = (st, e) => {
 function metaBlock(st, e) {
   const cb = cboLockE(st, e); // inside a Combo Spell
   if (cb) return cb;
+  const dc = dcStop(st, e); // an Energized Trait has to be shouted (reg/dramatic-call.js)
+  if (dc) return dc;
   const kn = traitBlock(st, e);
   if (kn) return kn;
   if (mustGround(e) && elevOf(st) !== "Grounded") return e.n + " Must Be Grounded (" + elevOf(st) + ")";

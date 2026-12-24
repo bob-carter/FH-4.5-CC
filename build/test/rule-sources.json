@@ -48844,5 +48844,229 @@
    "b": "Magic",
    "q": "Spending the initial Cost of the Combo Spell will have it behave as an Immediate Spell. The Effects of the Spell can be extended beyond its 1 Turn by spending Additional Mana upon its Initial Casting. The Max Number of Turns a Combo Spell can last is 5."
   }
+ ],
+ "v288.parts": [
+  {
+   "b": "Soul",
+   "q": "Add more oomph to spice up Actions or Traits you perform with a powerful Shout! Increase their potential by Energizing them with your fiery spirit! Energizing is divided into Three Parts; Chosen Action, Extra Effect, and Technique Name!"
+  },
+  {
+   "b": "Soul",
+   "q": "Pick what Action or Trait you wish to Energize! Your choices are the following! Multiple can be chosen!"
+  }
+ ],
+ "v288.kinds": [
+  {
+   "b": "Soul",
+   "q": "Trait! Magic Physical Curse"
+  }
+ ],
+ "v288.off": [
+  {
+   "b": "Soul",
+   "q": "Energized Rolls Cost an Extra 1 AP! An Energized Trait that requires AP to use will not Cost Extra AP! Passive Traits that do not Cost AP, however, will remain dormant until the Character announces them to the world for 1 AP! Once they do, they will bestow their powers to the Character for 3 Turns before needing to be renewed! Only One Energized Passive Trait can be active at a time!"
+  },
+  {
+   "b": "Soul",
+   "q": "Offensive Roll! Attack Lewd Curse Grapple Violate"
+  }
+ ],
+ "v288.plain": [
+  {
+   "b": "Soul",
+   "q": "Energized Rolls Cost an Extra 1 AP! An Energized Trait that requires AP to use will not Cost Extra AP! Passive Traits that do not Cost AP, however, will remain dormant until the Character announces them to the world for 1 AP! Once they do, they will bestow their powers to the Character for 3 Turns before needing to be renewed! Only One Energized Passive Trait can be active at a time!"
+  }
+ ],
+ "v288.ap": [
+  {
+   "b": "Soul",
+   "q": "Energized Rolls Cost an Extra 1 AP! An Energized Trait that requires AP to use will not Cost Extra AP! Passive Traits that do not Cost AP, however, will remain dormant until the Character announces them to the world for 1 AP! Once they do, they will bestow their powers to the Character for 3 Turns before needing to be renewed! Only One Energized Passive Trait can be active at a time!"
+  }
+ ],
+ "v288.react": [
+  {
+   "b": "Soul",
+   "q": "Energized Rolls Cost an Extra 1 AP! An Energized Trait that requires AP to use will not Cost Extra AP! Passive Traits that do not Cost AP, however, will remain dormant until the Character announces them to the world for 1 AP! Once they do, they will bestow their powers to the Character for 3 Turns before needing to be renewed! Only One Energized Passive Trait can be active at a time!"
+  },
+  {
+   "b": "Soul",
+   "q": "Reactionary Roll! Evasion Escape Struggle Resistance"
+  }
+ ],
+ "v288.shield": [
+  {
+   "b": "Soul",
+   "q": "Unique Rolls! Shield Damage Negation"
+  }
+ ],
+ "v288.trait": [
+  {
+   "b": "Soul",
+   "q": "Energized Rolls Cost an Extra 1 AP! An Energized Trait that requires AP to use will not Cost Extra AP! Passive Traits that do not Cost AP, however, will remain dormant until the Character announces them to the world for 1 AP! Once they do, they will bestow their powers to the Character for 3 Turns before needing to be renewed! Only One Energized Passive Trait can be active at a time!"
+  },
+  {
+   "b": "Soul",
+   "q": "Energized Traits are limited to One Specific Trait and said Trait must be used in place of its Non-Energized Version! All Energized Actions can only be used by loudly announcing the Technique Name to the heavens! This is the only way to manifest your burning passion! It also has the unfortunate drawback of Disabling Stealth and Invisibility upon letting loose the fire in your heart!"
+  }
+ ],
+ "v288.passive": [
+  {
+   "b": "Soul",
+   "q": "Energized Rolls Cost an Extra 1 AP! An Energized Trait that requires AP to use will not Cost Extra AP! Passive Traits that do not Cost AP, however, will remain dormant until the Character announces them to the world for 1 AP! Once they do, they will bestow their powers to the Character for 3 Turns before needing to be renewed! Only One Energized Passive Trait can be active at a time!"
+  }
+ ],
+ "v288.stealth": [
+  {
+   "b": "Soul",
+   "q": "Energized Traits are limited to One Specific Trait and said Trait must be used in place of its Non-Energized Version! All Energized Actions can only be used by loudly announcing the Technique Name to the heavens! This is the only way to manifest your burning passion! It also has the unfortunate drawback of Disabling Stealth and Invisibility upon letting loose the fire in your heart!"
+  }
+ ],
+ "v288.mute": [
+  {
+   "b": "Soul",
+   "q": "Of course, if your Mouth is currently occupied with something Penetrating it or under the influence of a nefarious Silence Spell, Energized Actions cannot be used! DO NOT LET SUCH A TRAGIC FATE BEFALL YOU! YOUR VOICE MUST BE HEARD! LET IT CARRY ON THE BACKS OF THE WINDS ITSELF!"
+  }
+ ],
+ "v288.list": [
+  {
+   "b": "Soul",
+   "q": "Heroines, Villains and Distinguished can create as many Energized Actions as they want, but only up to Three can be placed on their Call List and used in Battle! The Energized Actions on their Call List can be swapped out whenever they Rest! It is not necessary to fill the whole Call List, BUT WHY WOULDN’T YOU!?"
+  },
+  {
+   "b": "Soul",
+   "q": "The Max for the Call List will be raised by +1 every Three Levels!"
+  }
+ ],
+ "v288.enemy": [
+  {
+   "b": "Soul",
+   "q": "Enemies can also create Energized Actions as well! The Max for their Call List is Determined by their Category!"
+  },
+  {
+   "b": "Soul",
+   "q": "| Max Call List Lowly | 3 Monstrous | 4 Devil | 5 Fiend | 6 Lord | 7"
+  }
+ ],
+ "v288.swap": [
+  {
+   "b": "Soul",
+   "q": "Heroines, Villains and Distinguished can create as many Energized Actions as they want, but only up to Three can be placed on their Call List and used in Battle! The Energized Actions on their Call List can be swapped out whenever they Rest! It is not necessary to fill the whole Call List, BUT WHY WOULDN’T YOU!?"
+  }
+ ],
+ "v288.name": [
+  {
+   "b": "Soul",
+   "q": "Technique Name!"
+  },
+  {
+   "b": "Soul",
+   "q": "Now is time for the most important part; giving it a kickass name! Make sure to fill your yell full of passion to get the full effect of your improved technique!"
+  }
+ ],
+ "v288.points": [
+  {
+   "b": "Soul",
+   "q": "Choose what Extra Effects an Energized Action will have! Each Effect will earn Points! The Max Number Points is 100!"
+  },
+  {
+   "b": "Soul",
+   "q": "Main Stats (Multiple Can Be Chosen) | Effect | Points Earned Damage | 1 HP & CD. | 5 Mana Damage | 10 Mana. | 5 PP | +/- 10 | 5 AP (Lasts 1 Turn) | +/- 1 | 75"
+  }
+ ],
+ "v288.main": [
+  {
+   "b": "Soul",
+   "q": "Universal (Only Affects The Character Being Targeted)"
+  },
+  {
+   "b": "Soul",
+   "q": "Main Stats (Multiple Can Be Chosen) | Effect | Points Earned Damage | 1 HP & CD. | 5 Mana Damage | 10 Mana. | 5 PP | +/- 10 | 5 AP (Lasts 1 Turn) | +/- 1 | 75"
+  }
+ ],
+ "v288.rolls": [
+  {
+   "b": "Soul",
+   "q": "Offensive Roll (Multiple Can Be Chosen) | Effect | Points Earned Attack | +/- 1 | 10 Lewd | +/- 1 | 10 Curse | +/- 1 | 10 Grapple | +/- 1 | 10 Violate | +/- 1 | 10 Reactionary Rolls (Multiple Can Be Chosen) | Effect | Points Earned Evasion | +/- 1 | 10 Barrier | +/- 1 | 10 Escape | +/- 1 | 10 Struggle | +/- 1 | 10 Resistance | +/- 1 | 10 Sensitivity | +/- 1 | 10 Unique Rolls (Multiple Can Be Chosen) | Effect | Points Earned Chastity Barrier | +/- 1 | 5 Shield | +/- 1 | 5 Damage Negation | +/- 5 | 5"
+  }
+ ],
+ "v288.stack": [
+  {
+   "b": "Soul",
+   "q": "Note: The Turn Duration for Rolls is 1 Turn! Can be Stacked!"
+  }
+ ],
+ "v288.mana": [
+  {
+   "b": "Soul",
+   "q": "Magic (Multiple Can Be Chosen) | Effect | Points Earned Reduced Mana Cost | -20% | 20 Sunstained Cooldown Reduced | -1 Turn | 40"
+  }
+ ],
+ "v288.cd": [
+  {
+   "b": "Soul",
+   "q": "Magic (Multiple Can Be Chosen) | Effect | Points Earned Reduced Mana Cost | -20% | 20 Sunstained Cooldown Reduced | -1 Turn | 40"
+  }
+ ],
+ "v288.pose": [
+  {
+   "b": "Soul",
+   "q": "Physical (Effect Can Only Be Chosen Once) | Effect | Points Earned Pose | Spend an Extra AP to strike an awesome pose, Doubling Universal Effects for Trait. | 20 Dedicated | Allow Character to use the upgraded Dedicated Warrior Version of Trait without the need of the Characteristic. | 40"
+  }
+ ],
+ "v288.ded": [
+  {
+   "b": "Soul",
+   "q": "Physical (Effect Can Only Be Chosen Once) | Effect | Points Earned Pose | Spend an Extra AP to strike an awesome pose, Doubling Universal Effects for Trait. | 20 Dedicated | Allow Character to use the upgraded Dedicated Warrior Version of Trait without the need of the Characteristic. | 40"
+  }
+ ],
+ "v288.nb": [
+  {
+   "b": "Soul",
+   "q": "Curse (Effect Can Only Be Chosen Once) | Effect | Points Earned No Backlash | Effects of the Curse connected to the Trait is Disabled for the Duration its Trait is used. | 20 Once More | Can be used twice in a row in the Same Turn. | 40"
+  }
+ ],
+ "v288.again": [
+  {
+   "b": "Soul",
+   "q": "Curse (Effect Can Only Be Chosen Once) | Effect | Points Earned No Backlash | Effects of the Curse connected to the Trait is Disabled for the Duration its Trait is used. | 20 Once More | Can be used twice in a row in the Same Turn. | 40"
+  }
+ ],
+ "v288.abort": [
+  {
+   "b": "Soul",
+   "q": "Energized Traits are limited to One Specific Trait and said Trait must be used in place of its Non-Energized Version! All Energized Actions can only be used by loudly announcing the Technique Name to the heavens! This is the only way to manifest your burning passion! It also has the unfortunate drawback of Disabling Stealth and Invisibility upon letting loose the fire in your heart!"
+  }
+ ],
+ "v288.save": [
+  {
+   "b": "Soul",
+   "q": "Heroines, Villains and Distinguished can create as many Energized Actions as they want, but only up to Three can be placed on their Call List and used in Battle! The Energized Actions on their Call List can be swapped out whenever they Rest! It is not necessary to fill the whole Call List, BUT WHY WOULDN’T YOU!?"
+  }
+ ],
+ "v288.gold": [
+  {
+   "b": "Items",
+   "q": "S.P.E.L.L Creation | The Tier of All Spells created are lowered by One Tier. Minor Spells can be Cast for Zero Mana. The Art of War | AP Cost for Custom Physical Traits are Halved (Rounded Up). Dramatic Call | +1 to Call List."
+  },
+  {
+   "b": "Items",
+   "q": "S.P.E.L.L Creation | Spells created do not count towards their Trait Total, but can only be used while Item is Equipped. The Art of War | Physical Traits created do not count towards their Trait Total, but can only be used while Item is Equipped. Dramatic Call | No Call List limit, but Upgraded Traits can only be used while Item is Equipped."
+  },
+  {
+   "b": "Curses",
+   "q": "S.P.E.L.L Creation | The Tier of All Spells created are lowered by One Tier. Minor Spells can be Cast for Zero Mana. The Art of War | AP Cost for Custom Physical Traits are Halved (Rounded Up). Dramatic Call | +1 to Call List."
+  }
+ ],
+ "v288.form": [
+  {
+   "b": "Items",
+   "q": "Form Fitting Very tight. Can only be Enhanced or Integrated with Physical Traits from Technique and Deception. Can use the Upgraded Version from Dedicated Warrior without the need to possess that Soul. If they have Dedicated Warrior, each Trait will instead give a Bonus of +2 Evasion."
+  }
+ ],
+ "v288.log": [
+  {
+   "b": "Soul",
+   "q": "Energized Rolls Cost an Extra 1 AP! An Energized Trait that requires AP to use will not Cost Extra AP! Passive Traits that do not Cost AP, however, will remain dormant until the Character announces them to the world for 1 AP! Once they do, they will bestow their powers to the Character for 3 Turns before needing to be renewed! Only One Energized Passive Trait can be active at a time!"
+  }
  ]
 }

@@ -1605,7 +1605,7 @@ function buildPayload(info, type, t, multi, tC) {
     }
   }
   // Death Grip with Dedicated Warrior (~Restrain~): Ignore Broken
-  if (type === "ATT" && brokenPart(ST, R.part) && !(regRule(ST, "deathGrip") && regRule(ST, "dwUpgrades"))) {
+  if (type === "ATT" && brokenPart(ST, R.part) && !(regRule(ST, "deathGrip") && dwFor(ST, "deathGrip"))) {
     P.dmg = fl((P.dmg | 0) / 2);
     P.label += " (Broken Arm: half damage)";
   }
@@ -1627,7 +1627,7 @@ function buildPayload(info, type, t, multi, tC) {
   if (R.trick && regRule(ST, "trickShot") && trickAmmo(ST)) {
     P.under = 1;
     // Dedicated Warrior (~Survival~): −10 to the attacker's roll (user ruling 2026-11-21)
-    if (regRule(ST, "dwUpgrades")) {
+    if (dwFor(ST, "trickShot")) {
       P.total = (P.total | 0) - 10;
       P.label += " (Trick Shot −10)";
     }
@@ -2973,7 +2973,7 @@ const ENC_ACT = {
       k === "EVA" &&
       !win &&
       regRule(ST, "swagger") &&
-      (R.lastC.top || (regRule(ST, "dwUpgrades") && R.lastC.raw > fl(computeFor(ST).dice.EVA * 0.6)))
+      (R.lastC.top || (dwFor(ST, "swagger") && R.lastC.raw > fl(computeFor(ST).dice.EVA * 0.6)))
     ) {
       win = true;
       log("Swagger", "Top 20% Evasion: automatic success");
@@ -2983,7 +2983,7 @@ const ENC_ACT = {
       k === "EVA" &&
       p.type === "GRA" &&
       /Arm|Leg/.test(p.part) &&
-      (R.lastC.bot || (regRule(ST, "dwUpgrades") && R.lastC.raw <= fl(computeFor(ST).dice.EVA * 0.4))) &&
+      (R.lastC.bot || (dwFor(ST, "squeezingHug") && R.lastC.raw <= fl(computeFor(ST).dice.EVA * 0.4))) &&
       regRule(ST, "squeezingHug")
     ) {
       const A = tabOf(p.fromId);

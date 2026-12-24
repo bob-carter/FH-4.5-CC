@@ -816,7 +816,8 @@ const CX_KEYS = [
   "tossInto",
   "tossAir",
   "cboDmg",
-  "cboCast"
+  "cboCast",
+  "dcx"
 ];
 const cxCarry = p => Object.fromEntries(CX_KEYS.filter(k => p[k] !== undefined).map(k => [k, p[k]]));
 function cxCarried(p, s) {
@@ -1165,8 +1166,8 @@ const cxLentUI = (st, tab) => {
   const kind = tab === "Magic" ? "spell" : tab === "Physical" ? "phys" : "",
     soul = cxSoul(kind);
   return kind && hasName(st, soul) && !st.chars.some(o => BYKEY[o.key] && BYKEY[o.key].n === soul)
-    ? `<div class="bbopt bbreg">${cxEditor(st, kind)}</div>`
-    : "";
+    ? `<div class="bbopt bbreg">${cxEditor(st, kind)}</div>` + dcLentUI(st, tab)
+    : dcLentUI(st, tab);
 };
 Object.assign(ENC_ACT, {
   cxNew(el) {

@@ -1979,7 +1979,7 @@ REG("Unseen Hand", {
     whirlOK: () => true,
     dmg: x => {
       const apb =
-        regRule(ST, "armorPiercing") && (x.top || (regRule(ST, "dwUpgrades") && x.raw > x.dice - fl(x.dice * 0.6)));
+        regRule(ST, "armorPiercing") && (x.top || (dwFor(ST, "armorPiercing") && x.raw > x.dice - fl(x.dice * 0.6)));
       const rv = ST.cur.xDmg && ST.cur.xDmg.src === "Reversal" ? ST.cur.xDmg.v | 0 : 0;
       return (fl((PK_BASE(x.tier) + C.stats.SD) * uhFactor(C)) + rv) * (apb ? 2 : 1);
     },
@@ -2271,7 +2271,7 @@ function wallFor(st) {
 function wallBreak(O, extra) {
   const W = O.cur.wall;
   O.cur.wall = null;
-  const cd = (wallSpec(O, "Energy Efficient Barrier") ? 1 : 2) + (extra | 0);
+  const cd = Math.max(0, (wallSpec(O, "Energy Efficient Barrier") ? 1 : 2) + (extra | 0) - dcCD(O, "Wall"));
   O.cur.wallCD = O.cur.turn + cd;
   let t = "Wall destroyed (" + cd + "-turn cooldown)";
   if (W && W.mana && wallSpec(O, "Barrier Refund")) {

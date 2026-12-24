@@ -1,7 +1,23 @@
-Full check: current v0.7.287.0 against HEAD (bcb25af)
+Full check: current v0.7.288.0 against HEAD (8aa5d65)
 Goldens: 2444 / 2444 match
 Interactions: 26 / 26 match
-Tables: identical (507 entries)
-Rules: 3353 / 3353 pass
+Tables: 16 differences (507 entries)
+  ABIL : key order differs
+  ABIL Pin Down: differs
+  ABIL Vacuum Jump!: differs
+  ABIL Brown Bagger: differs
+  ABIL Explosive Cook: differs
+  ABIL Prepared Aid: differs
+  ABIL Ammo Run: differs
+  ABIL Full Nelson / Mating Press: differs
+  ABIL Carry!: differs
+  ABIL Energy Conserver: differs
+  ABIL Dramatic Call: added
+  SR Waist Grab: differs
+  SR Think Fast: differs
+  SR Unseen Hand: differs
+  RX Hold Back The Moan: differs
+  RX Brace Yourself: differs
+Rules: 3383 / 3383 pass
 Files: 71 / 71 pass
-PASSED in 117 s
+FAILED in 118 s

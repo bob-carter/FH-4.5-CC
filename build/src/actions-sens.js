@@ -843,7 +843,7 @@ const PROMPT_FN = {
       return;
     }
     // Alert: a Struggle Roll of 50+ ignores the Consequence (Dedicated Warrior ~Survival~: no roll needed)
-    const alertDW = regRule(ST, "alert") && regRule(ST, "dwUpgrades");
+    const alertDW = regRule(ST, "alert") && dwFor(ST, "alert");
     if (n !== 4 && r > 4 && regRule(ST, "alert") && (alertDW || rollCheck(ST, "STR", 50, "Alert"))) {
       log(
         "Alert",
@@ -918,8 +918,8 @@ function rest(f, label) {
   });
   ST.cur.mm = Math.min(C.stats.MM, ST.cur.mm + fl(C.stats.MM * ff * mf));
   // Cool Down: −250 PP (Dedicated Warrior: −500); Power Rest with Dedicated Warrior also restores SP to Full
-  const dwR = regRule(ST, "dwUpgrades"),
-    cool = dwR ? 500 : 250;
+  const dwR = dwFor(ST, "powerRest"),
+    cool = dwFor(ST, "coolDown") ? 500 : 250;
   if (regRule(ST, "coolDown")) ST.cur.pp = Math.max(0, ST.cur.pp - cool);
   if (pr && dwR) ST.cur.sp = C.stats.SP;
   log(

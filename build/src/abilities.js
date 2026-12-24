@@ -239,7 +239,7 @@ const altPay = () => payWith() !== "MM";
 // an item's ID now: o.od once it has been damaged or repaired, else its full ID (Cast By Material)
 const itemIdNow = o => (o.od != null ? o.od | 0 : BYKEY[o.key] ? itemProps(BYKEY[o.key], o).od | 0 : 0);
 // Cast By Style with Dedicated Warrior (~Style~): the SP Cost is Halved (Rounded Down)
-const spCostOf = c => (regRule(ST, "dwUpgrades") ? fl(c / 2) : c);
+const spCostOf = c => (dwFor(ST, PAY_SRC.SP) ? fl(c / 2) : c);
 function canPay(c) {
   const p = payWith();
   if (p === "EROS") return ST.cur.pp + c <= C.ppMax;
@@ -401,7 +401,7 @@ const ABIL = {
           return false;
         }
         const all = regRule(ST, "properCleaning") && !!rep._long && x[0] !== "b:" + TAB_ID(ST),
-          two = !all && x[0][0] === "c" && regRule(ST, "blacksmithX") && regRule(ST, "dwUpgrades"), // Double HP / CD earned for Roll. Can exceed Max
+          two = !all && x[0][0] === "c" && regRule(ST, "blacksmithX") && dwFor(ST, "blacksmithX"), // Double HP / CD earned for Roll. Can exceed Max
           n = all ? x[2] : rnd(x[3]) * (two ? 2 : 1);
         x[4](n, two);
         rep[i.w] = 1;
@@ -424,7 +424,7 @@ const ABIL = {
       const full = regRule(ST, "properCleaning") && !!rep._long, // Proper Cleaning: Fully Restore whenever they have a Long Rest
         top = full && cleanTool(ST, BYKEY[o.key]) ? mx * 2 : mx; // up to Double with the corresponding Handyman's Friend Item
       // Blacksmith with Dedicated Warrior (~Item Mastery~): Double HP / CD earned for Roll. Can exceed Max
-      const bs = !full && regRule(ST, "blacksmithX") && regRule(ST, "dwUpgrades");
+      const bs = !full && regRule(ST, "blacksmithX") && dwFor(ST, "blacksmithX");
       const r = full ? Math.max(0, top - cur) : rnd(mx) * (bs ? 2 : 1);
       o.od = bs ? cur + r : Math.min(top, cur + r);
       rep[o.id] = 1;
@@ -528,6 +528,7 @@ function abilCost(e, A) {
     if (ap) c.AP = +ap[1];
   }
   // Objectification Stage 3 (effect flag tcTraitAP): "Must Spend 1 AP to use a Trait"
+  if (e && c.MM > 0) c.MM = dcManaCut(ST, e, c.MM); // Dramatic Call: Reduced Mana Cost
   if (e && fxFlag(ST, "tcTraitAP") && ["Physical", "Magic", "BCTrait"].includes(e.b)) c.AP = Math.max(c.AP | 0, 1);
   return c;
 }
@@ -540,9 +541,11 @@ function abilUsed(e, A) {
   // an ability Dedicated Warrior lets them use again (A.dwAgain(): true while a re-use is allowed)
   if (A && A.dwAgain && dwFor(ST, e.n) && A.dwAgain()) return false;
   // an ability Dedicated Warrior lets them use twice a turn (A.dwTwice): used up after the second
-  if (A && A.dwTwice && o === "turn" && regRule(ST, "dwUpgrades"))
+  if (A && A.dwTwice && o === "turn" && dwFor(ST, e.n))
     return u === ST.cur.turn && ((ST.cur.abilTwice || {})[e.n] | 0) >= 2;
   // A.more(): that many extra uses a Turn (Multi-Headed's Extra Spell Casts), counted in cur.abilN
+  // Dramatic Call · Once More: a second time in the Same Turn
+  if (o && u === ST.cur.turn && dcAgain(ST, e)) return abilNow(e) >= 2 + ((A && A.more && A.more()) | 0);
   if (A && A.more && o === "turn" && u === ST.cur.turn) return abilNow(e) >= 1 + (A.more() | 0);
   return !!u && (o === "battle" || (o === "turn" && u === ST.cur.turn));
 }
@@ -670,7 +673,7 @@ function useAbilityNow(n, inputs) {
   }
   if (abilOnce(e, A)) {
     const U = (ST.cur.abilUsed = ST.cur.abilUsed || {});
-    if (A && A.more) (ST.cur.abilN = ST.cur.abilN || {})[e.n] = [ST.cur.turn, abilNow(e) + 1];
+    if ((A && A.more) || dcAgain(ST, e)) (ST.cur.abilN = ST.cur.abilN || {})[e.n] = [ST.cur.turn, abilNow(e) + 1];
     if (A && A.dwTwice) {
       const N = (ST.cur.abilTwice = ST.cur.abilTwice || {});
       N[e.n] = U[e.n] === ST.cur.turn ? (N[e.n] | 0) + 1 : 1;
@@ -748,7 +751,7 @@ const ABIL_ACT = {
     const i = +el.dataset.i,
       s = ST.status[i];
     if (!s) return;
-    const ap = regRule(ST, "dwUpgrades") ? 1 : 2; // Dedicated Warrior (~Defense~): Cost 1 Action
+    const ap = dwFor(ST, "shakeOff") ? 1 : 2; // Dedicated Warrior (~Defense~): Cost 1 Action
     if (auto("abilityCost")) {
       if (ST.cur.ap < ap) {
         note("Shake It Off needs " + ap + " AP.");

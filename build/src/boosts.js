@@ -180,5 +180,5 @@ function tsMana(ts) {
   if (free) return cx ? cxMotoCost(ts) : 0;
   let c = pkCost(PK_NAMES[i], tsType(ts), "Normal", 0) + (cx ? cxMotoCost(ts) : 0);
   if ((n === "Armory Creation" || n === "Phantom Armor") && boosted(ST, n)) c = fl(c / 2);
-  return boostAOE(c, tsType(ts));
+  return dcManaCut(ST, ts.e, boostAOE(c, tsType(ts))); // Dramatic Call: Reduced Mana Cost
 }

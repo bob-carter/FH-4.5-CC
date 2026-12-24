@@ -102,7 +102,9 @@ const housedKeys = c =>
 // Form Fitting: "Can use the Upgraded Version from Dedicated Warrior without the need to possess that Soul": the Traits housed in
 // the Form Fitting pieces worn now. dwFor(st, n): the Upgraded Version of one Trait (its name, or a rule or flag it gives)
 const formTraits = st =>
-  styleWorn(st, "Form Fitting").flatMap(c => (clothSpent(c) ? [] : housedKeys(c).map(k => BYKEY[k])));
+  styleWorn(st, "Form Fitting")
+    .flatMap(c => (clothSpent(c) ? [] : housedKeys(c).map(k => BYKEY[k])))
+    .concat(dcDed(st)); // Dramatic Call · Dedicated
 const dwFor = (st, n) =>
   regRule(st, "dwUpgrades") ||
   (!!st &&

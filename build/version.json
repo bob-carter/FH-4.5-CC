@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.287.0",
+  "version": "0.7.288.0",
   "changelog": [
+    {
+      "v": "0.7.288.0",
+      "date": "2026-12-24",
+      "notes": [
+        "Dramatic Call works: build Energized Actions (rolls or one Trait, up to 100 Points of Extra Effects, a Technique Name) in its row on the Build page, and pick the Call List between Battles, after a Rest.",
+        "Energized Rolls are picked beside the roll or on the incoming roll and cost 1 Extra AP; an Energized Trait is always used in its Energized version. Passive ones sleep until announced (1 AP, 3 Turns).",
+        "Shouting ends Stealth and Invisibility, and needs a free Mouth and no Silence.",
+        "Clothing with the Form Fitting Style gives the Dedicated Warrior version of more of its Traits."
+      ]
+    },
     {
       "v": "0.7.287.0",
       "date": "2026-12-24",

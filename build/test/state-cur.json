@@ -1872,6 +1872,21 @@
    "cleared": [
     "sensLand"
    ]
+  },
+  "dc": {
+   "lifetime": "saved",
+   "note": "Dramatic Call: the Energized Actions [{id, name, on, rolls, trait, …}] (reg/dramatic-call.js)",
+   "cleared": []
+  },
+  "dcOn": {
+   "lifetime": "battle",
+   "note": "Dramatic Call: the announced Passive Trait {id, until}",
+   "cleared": []
+  },
+  "dcLock": {
+   "lifetime": "rest",
+   "note": "Dramatic Call: a Battle was fought since the last Rest (the Call List is fixed)",
+   "cleared": []
   }
  }
 }

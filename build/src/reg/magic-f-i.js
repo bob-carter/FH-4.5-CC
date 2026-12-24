@@ -440,11 +440,11 @@ REG("Fling", {
       rvO = recOf(ST, "Reversal"),
       rv =
         rvO && (rvO.c || {})[condLabel(rvO, "Unleash")]
-          ? regRule(ST, "dwUpgrades")
+          ? dwFor(ST, "Reversal")
             ? ST.cur.revLost | 0
             : fl((ST.cur.revLost | 0) / 2)
           : 0,
-      apb = regRule(ST, "armorPiercing") && a.raw > a.dice - fl(a.dice * (regRule(ST, "dwUpgrades") ? 0.6 : 0.2));
+      apb = regRule(ST, "armorPiercing") && a.raw > a.dice - fl(a.dice * (dwFor(ST, "armorPiercing") ? 0.6 : 0.2));
     if (rv) {
       ST.cur.revLost = 0; // "will reset even if they miss"
       setCond(rvO, "Unleash", false);

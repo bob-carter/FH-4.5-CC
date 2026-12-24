@@ -15466,11 +15466,6 @@
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
    "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
-  "Items|Mastery|Dramatic Call | +1 to Call List.": {
-   "s": "text",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
-   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
-  },
   "Items|Endow|Endow grants knowledge to those who are ignorant when they have the Item Equipped, allowing them to ": {
    "s": "built",
    "where": "modification record (reg/mods.js): Tsukumogami"
@@ -15485,11 +15480,6 @@
    "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
   "Items|Endow|The Art of War | Physical Traits created do not count towards their Trait Total, but can only be use": {
-   "s": "text",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
-   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
-  },
-  "Items|Endow|Dramatic Call | No Call List limit, but Upgraded Traits can only be used while Item is Equipped.": {
    "s": "text",
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
    "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
@@ -29387,170 +29377,6 @@
    "s": "built",
    "where": "entry Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation (its data / registry record)"
   },
-  "Soul|Dramatic Call|Add more oomph to spice up Actions or Traits you perform with a powerful Shout! Increase their poten": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Chosen Action!|Pick what Action or Trait you wish to Energize! Your choices are the following! Multiple can be chos": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Curse|Energized Rolls Cost an Extra 1 AP! An Energized Trait that requires AP to use will not Cost Extra A": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Curse|Energized Traits are limited to One Specific Trait and said Trait must be used in place of its Non-E": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Curse|Of course, if your Mouth is currently occupied with something Penetrating it or under the influence ": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Curse|Heroines, Villains and Distinguished can create as many Energized Actions as they want, but only up ": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Curse|The Max for the Call List will be raised by +1 every Three Levels!": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Curse|Enemies can also create Energized Actions as well! The Max for their Call List is Determined by thei": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Curse|Lowly | 3": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Curse|Monstrous | 4": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Curse|Devil | 5": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Curse|Fiend | 6": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Curse|Lord | 7": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Extra Effect!|Choose what Extra Effects an Energized Action will have! Each Effect will earn Points! The Max Numbe": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Extra Effect!|Universal (Only Affects The Character Being Targeted)": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Main Stats (Multiple Can Be Chosen)|Damage | 1 HP & CD. | 5": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Main Stats (Multiple Can Be Chosen)|Mana Damage | 10 Mana. | 5": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Main Stats (Multiple Can Be Chosen)|PP | +/- 10 | 5": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Main Stats (Multiple Can Be Chosen)|AP (Lasts 1 Turn) | +/- 1 | 75": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Offensive Roll (Multiple Can Be Chosen)|Attack | +/- 1 | 10": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Offensive Roll (Multiple Can Be Chosen)|Lewd | +/- 1 | 10": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Offensive Roll (Multiple Can Be Chosen)|Curse | +/- 1 | 10": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Offensive Roll (Multiple Can Be Chosen)|Grapple | +/- 1 | 10": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Offensive Roll (Multiple Can Be Chosen)|Violate | +/- 1 | 10": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Reactionary Rolls (Multiple Can Be Chosen)|Evasion | +/- 1 | 10": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Reactionary Rolls (Multiple Can Be Chosen)|Barrier | +/- 1 | 10": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Reactionary Rolls (Multiple Can Be Chosen)|Escape | +/- 1 | 10": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Reactionary Rolls (Multiple Can Be Chosen)|Struggle | +/- 1 | 10": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Reactionary Rolls (Multiple Can Be Chosen)|Resistance | +/- 1 | 10": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Reactionary Rolls (Multiple Can Be Chosen)|Sensitivity | +/- 1 | 10": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Unique Rolls (Multiple Can Be Chosen)|Chastity Barrier | +/- 1 | 5": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Unique Rolls (Multiple Can Be Chosen)|Shield | +/- 1 | 5": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Unique Rolls (Multiple Can Be Chosen)|Damage Negation | +/- 5 | 5": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Unique Rolls (Multiple Can Be Chosen)|Note: The Turn Duration for Rolls is 1 Turn! Can be Stacked!": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Magic (Multiple Can Be Chosen)|Reduced Mana Cost | -20% | 20": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Magic (Multiple Can Be Chosen)|Sunstained Cooldown Reduced | -1 Turn | 40": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Physical (Effect Can Only Be Chosen Once)|Pose | Spend an Extra AP to strike an awesome pose, Doubling Universal Effects for Trait. | 20": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Physical (Effect Can Only Be Chosen Once)|Dedicated | Allow Character to use the upgraded Dedicated Warrior Version of Trait without the need ": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Curse (Effect Can Only Be Chosen Once)|No Backlash | Effects of the Curse connected to the Trait is Disabled for the Duration its Trait is ": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Curse (Effect Can Only Be Chosen Once)|Once More | Can be used twice in a row in the Same Turn. | 40": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
-  "Soul|Technique Name!|Now is time for the most important part; giving it a kickass name! Make sure to fill your yell full ": {
-   "s": "gap",
-   "why": "Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps)"
-  },
   "Soul|Idios Kosmos|- Utility Mage": {
    "s": "skip",
    "why": "contents list"
@@ -39651,10 +39477,6 @@
   "Curses|Koinos Kosmos|S.P.E.L.L Creation | The Tier of All Spells created are lowered by One Tier. Minor Spells can be Cas": {
    "s": "gap",
    "why": "S.P.E.L.L Creation's created Spells aren't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0)"
-  },
-  "Curses|Koinos Kosmos|Dramatic Call | +1 to Call List.": {
-   "s": "gap",
-   "why": "Dramatic Call's Call List isn't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0)"
   },
   "Curses|Adrenaline Rush|Active | Faith | Neutral Action | Cost: 0 AP": {
    "s": "built",

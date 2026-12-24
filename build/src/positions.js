@@ -365,7 +365,7 @@ async function moveTo(st, tg, to) {
         !isAlly(t, st) &&
         regRule(t, "pheromoneAttraction") &&
         // Dedicated Warrior (~Perversion~): Affects Both Near and Far Opponents
-        (rangeBetween(st, t) === "Near" || (rangeBetween(st, t) === "Far" && regRule(t, "dwUpgrades")))
+        (rangeBetween(st, t) === "Near" || (rangeBetween(st, t) === "Far" && dwFor(t, "pheromoneAttraction")))
     );
     if (ph && !resCheck(st, typeof noseyOn === "function" && noseyOn(st) ? 70 : 50, "Pheromone Attraction")) {
       specialChance(st, "Vulnerable", "Pheromone Attraction");

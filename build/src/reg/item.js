@@ -71,7 +71,7 @@ function shieldDie(o) {
 }
 // Shield Mastery: the attacker's roll in the bottom 20% (Dedicated Warrior ~Defense~: 40%) does no damage
 const smBot = (st, p) =>
-  hasName(st, "Shield Mastery") && (p.bot || pctOf(p) <= (regRule(st, "dwUpgrades") ? 0.4 : 0.2));
+  hasName(st, "Shield Mastery") && (p.bot || pctOf(p) <= (dwFor(st, "Shield Mastery") ? 0.4 : 0.2));
 // dub: a Dubious Shield (Scavenger): "incapable of Negating Damage like a real Shield", its OD the rolled one, and Fulgur's Full
 // Damage to both it and its Limb unless it is Imbued with Fulgur (o.fulgImb)
 function shieldTake(o, p, res, dub) {
