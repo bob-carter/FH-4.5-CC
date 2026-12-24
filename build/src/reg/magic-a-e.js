@@ -382,7 +382,7 @@ const armKinds = () =>
     ["S", "Shield"],
     ["A", "Ammo (6)"]
   ].concat(
-    STAGE_ORDER.indexOf(C.stage) >= STAGE_ORDER.indexOf("Sinful") || ST.id.type === "Enemy"
+    STAGE_ORDER.indexOf(C.stage) >= STAGE_ORDER.indexOf("Sinful") || ST.id.type === "Enemy" || ST.cur.compOf
       ? [["P", "Pacification Equipment"]]
       : []
   ); // "Corruption Stage: Sinful Or Higher"
@@ -1326,6 +1326,7 @@ REG("Disenchant", {
         x.disabled = 1;
     });
     shiftRevert(o);
+    goldOff(o); // Berith: All That Glitters
     if (o.styleWas) {
       o.style = o.styleWas;
       delete o.styleWas;

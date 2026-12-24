@@ -1,9 +1,9 @@
-Full check: current v0.7.289.0 against HEAD (3b777ee)
+Full check: current v0.7.290.0 against HEAD (5fd6702)
 Goldens: 2444 / 2444 match
 Interactions: 26 / 26 match
-Tables: 2 differences (508 entries)
-  ABIL : key order differs
-  ABIL Cryptoid Symbiont: added
-Rules: 3437 / 3437 pass
+Tables: 2 differences (509 entries)
+  TRAIT_BOOSTS : key order differs
+  TRAIT_BOOSTS Faithful Companion: added
+Rules: 3469 / 3469 pass
 Files: 71 / 71 pass
-FAILED in 121 s
+FAILED in 122 s

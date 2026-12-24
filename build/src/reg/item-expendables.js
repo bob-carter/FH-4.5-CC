@@ -348,7 +348,9 @@ REG("Consumable Connoisseur", {
     const f = p.feed || {},
       by = A || ST;
     if (f.k === "cons")
-      return "force-fed: " + consApply(by, f.o, ST) + (f.two ? " · " + consApply(by, consSecond(f.o), ST) : "");
+      return (
+        "force-fed: " + consApply(by, f.o, ST, f.lt) + (f.two ? " · " + consApply(by, consSecond(f.o), ST, f.lt) : "")
+      );
     if (f.k === "pill") return pillDose(by, f.o, ST, f.inj);
     if (f.k === "apo") return "a Concoction forced down: " + apoDrink(by, f, ST);
     if (f.k === "dub") return "force-fed: " + dubApply(ST, f.D);
@@ -2575,3 +2577,144 @@ REG("Voodoo Onahole", {
     }
   }
 });
+// ---- Thermos: "Filling a Thermos Costs 1 AP. It can hold only One of the following inside at a time": a Liquid Consumable (Turn Duration
+// Doubled), an Apothecary Concoction (One-Time and Lingering Effects Doubled) or Milk, up to 100 MJ, from anyone who Lactated in the past
+// 2 Turns. o.th {k: "cons", o: the Consumable} | {k: "apo", o: the Vial's Item} | {k: "milk"} (o.mj, a part of the MJ held, as the Tank's)
+//   cur.lactN {t, n}: the MJ they last sprayed that nothing gathered, and on which Turn (more.js lactSpray)
+const THERM_MJ = 100;
+const lactoAny = st =>
+  (st.traits || []).some(
+    o =>
+      o.on !== false &&
+      BYKEY[o.key] &&
+      (BYKEY[o.key].g === "Lactokinesis" || (BYKEY[o.key].cdef || {}).cat === "Lactokinesis")
+  );
+const thermMilk = st =>
+  TABS.filter(t => {
+    const q = t.cur.lactN;
+    return (
+      q && q.n > 0 && (t.cur.turn | 0) - (q.t | 0) <= 2 && (t === st || rangeBetween(st, t) === "Near" || lactoAny(st))
+    );
+  });
+const thermLiq = st =>
+  (st.items || []).filter(
+    x =>
+      !x.dropped &&
+      !x.stored &&
+      !x.gold &&
+      (x.vial || (BYKEY[x.key] && BYKEY[x.key].n === "Consumable Connoisseur" && !consTier(x).solid))
+  );
+const thermMj = (st, o) => (o.th && o.th.k === "milk" ? tankMj(st, o) : 0);
+const thermFull = (st, o) => !!o.th && (o.th.k !== "milk" || thermMj(st, o) > 0);
+const thermTxt = (st, o) =>
+  !thermFull(st, o)
+    ? "empty"
+    : o.th.k === "milk"
+      ? "Milk, " + thermMj(st, o) + " / " + THERM_MJ + " MJ"
+      : itemName(o.th.o) + (o.th.k === "apo" ? " (Effects Doubled)" : " (Turn Duration Doubled)");
+const thermOpts = (st, o) =>
+  (thermFull(st, o) ? [] : thermLiq(st).map(x => [x.id, itemName(x)])).concat(
+    !thermFull(st, o) || (o.th.k === "milk" && thermMj(st, o) < THERM_MJ)
+      ? thermMilk(st).map(t => [
+          "m" + TAB_ID(t),
+          (t === st ? "their own" : tabName(t) + "'s") + " Milk (" + t.cur.lactN.n + " MJ)"
+        ])
+      : []
+  );
+const thermDrink = (st, o) => thermFull(st, o) && o.th.k !== "milk";
+REG("Thermos", {
+  order: 5,
+  itemUI: (st, o, i) => {
+    const L = thermOpts(st, o);
+    return (
+      `<span class="muted">${esc(thermTxt(st, o))}</span>` +
+      (thermDrink(st, o)
+        ? targetPick(st, o, i, "Drink / feed", "Violate")
+        : L.length
+          ? `<label class="inline">Fill with ${sel(`items.${i}.fill`, L, L.some(x => x[0] === o.fill) ? o.fill : L[0][0], 'style="width:auto"')}</label>`
+          : "")
+    );
+  },
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      if (thermDrink(st, o)) return thermPour(st, o);
+      const L = thermOpts(st, o),
+        k = (L.find(x => x[0] === o.fill) || L[0] || [])[0];
+      if (!k) {
+        note("Nothing to fill the Thermos with.");
+        return false;
+      }
+      if (k[0] === "m" && tabOf(k.slice(1))) {
+        const t = tabOf(k.slice(1)),
+          have = thermMj(st, o),
+          n = Math.min(THERM_MJ - have, t.cur.lactN.n);
+        o.th = { k: "milk" };
+        o.mj = have + n;
+        mjGain(st, n, k.slice(1));
+        t.cur.lactN.n -= n;
+        return (
+          "filled with " +
+          n +
+          " MJ of " +
+          (t === st ? "their own" : tabName(t) + "'s") +
+          " Milk (" +
+          o.mj +
+          " / " +
+          THERM_MJ +
+          ")"
+        );
+      }
+      const x = st.items.find(q => q.id === k);
+      st.items.splice(st.items.indexOf(x), 1);
+      o.th = { k: x.vial ? "apo" : "cons", o: x };
+      o.mj = 0;
+      return "filled with " + itemName(x);
+    }
+  },
+  turnStart(st, o) {
+    if (o.mj) o.mj = tankMj(st, o);
+  },
+  // OD 0: what is inside is lost
+  destroyed(st, o) {
+    const n = thermMj(st, o),
+      w = thermFull(st, o) && thermTxt(st, o);
+    if (n) mjSpend(st, n);
+    o.mj = 0;
+    delete o.th;
+    if (w) return "what the Thermos held is lost: " + w;
+  }
+});
+function thermPour(st, o) {
+  const x = o.th.o,
+    t = useTarget(st, o);
+  if (o.th.k === "apo") {
+    const r = vialUse(st, { vial: Object.assign({}, x.vial, { x: (x.vial.x || 1) * 2 }), to: o.to });
+    if (r === false) return false;
+    delete o.th;
+    return r + " (Thermos: ×2)";
+  }
+  const T = consTier(x),
+    lt = 2 * (T.turns * (x.chefHat ? 2 : 1) + consChefDW(st, x)),
+    two = consTwo(st, x);
+  usesOf(x, T.uses);
+  let r;
+  if (isFoe(st, t)) {
+    r = forceSend(st, t, { k: "cons", o: itemSnap(x), two, lt }, "Force-feed " + itemName(x), true);
+    if (r === false) return false;
+  } else {
+    const g = wornRule(t, "noConsumables");
+    if (g) {
+      note(tabName(t) + " can't drink it (" + g + ").");
+      return false;
+    }
+    r =
+      (t !== st ? "fed to " + tabName(t) + ": " : "") +
+      consApply(st, x, t, lt) +
+      (two ? " · " + consApply(st, consSecond(x), t, lt) : "");
+  }
+  if (spendUse(x)) delete o.th;
+  return r + " (Thermos: Turn Duration Doubled)";
+}
+// anyone in play carrying a Thermos: only then is the Milk nothing else gathered noted (more.js lactSpray)
+const thermHere = () => TABS.concat(ST).some(t => t && (t.items || []).some(o => (BYKEY[o.key] || {}).n === "Thermos"));

@@ -900,6 +900,11 @@ function itemProps(e, o) {
   if (o && o.shiftOD != null) od = o.shiftOD; // Item Shift: always the OD of its Original Form
   if (o && o.vanish) w = 0; // materialized: Feathery
   if (o && o.wPlus) w += o.wPlus; // what it carries inside (Extra Storage)
+  if (o && o.gold) {
+    // Berith: Quadruple Weight, Quarter ID (Rounded Down, at least 1)
+    w *= 4;
+    if (od > 0) od = Math.max(1, fl(od / 4));
+  }
   return { w, od, dn, held, ins, wear };
 }
 
@@ -1223,7 +1228,11 @@ function compute(st) {
     }
     for (let L = 2; L <= st.lvl.level; L++) {
       const u = (isMG(st) && !isTransformed(st)) || artifactLost(st) ? null : st.lvl.ups[L]; // Artifact of Power lost: no Level Up bonuses
-      if (u) {
+      if (st.cur.compOf) {
+        // a Faithful Companion: Two of its own Permanent Upgrades every Level Up (lvl.ups, lvl.ups2; reg/soul-e-h.js FC_UP)
+        for (const q of [u, (st.lvl.ups2 || {})[L]])
+          if (FC_UP[q]) add(q, FC_UP[q], "Level " + L + " upgrade", { lvl: 1 });
+      } else if (u) {
         const map = {
           HP: ["HP", 20],
           MM: ["MM", 50],
@@ -1292,6 +1301,7 @@ function compute(st) {
         next += interval;
       }
     }
+    if (st.cur.compOf) earned = 0; // a Faithful Companion's Traits are among its Upgrades
     if (earned && !semConv) add("TP", earned, "Traits from levels");
     C.levelTraits = earned;
   }

@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.289.0",
+  "version": "0.7.290.0",
   "changelog": [
+    {
+      "v": "0.7.290.0",
+      "date": "2026-12-24",
+      "notes": [
+        "Three more Seals work. Ronove: Dictate (on the Trackers card of anyone Near Ronove), Sabnock: Strange Illness (5 True Damage to every Body Part per AP used) and Berith: All That Glitters (turn a character's Items into Gold; Disenchant undoes it).",
+        "The Thermos holds a Liquid Consumable (Turn Duration doubled), a Concoction (effects doubled) or up to 100 MJ of Milk.",
+        "Faithful Companion can make its own sheet with the Companions' default stats, take EP from its owner and choose two upgrades per Level Up; the Improved version doubles its Main Stats."
+      ]
+    },
     {
       "v": "0.7.289.0",
       "date": "2026-12-24",

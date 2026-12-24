@@ -62,7 +62,7 @@ function wcRun(f) {
 }
 const tpNames = L => L.map(id => tabName(tabOf(id) || { id: { name: "?" } })).join(", ") || "no one";
 const tpInRange = (L, a) => L.freq >= a[1] && L.freq <= a[2];
-const stageAtLeast = (st, s) => STAGE_ORDER.indexOf(computeFor(st).stage) >= STAGE_ORDER.indexOf(s);
+const stageAtLeast = (st, s) => !!st.cur.compOf || STAGE_ORDER.indexOf(computeFor(st).stage) >= STAGE_ORDER.indexOf(s);
 // the ability can be on: the caster has it, the Frequency Strength is in range, the Corruption Stage is reached
 function tpAbilWhy(L, a) {
   const by = tabOf(L.by);

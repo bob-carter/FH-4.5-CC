@@ -1,26 +1,25 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.289.0 (2026-12-24): 261 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.290.0 (2026-12-24): 255 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
-| Base | 1115 | 0 | 134 |
-| Items | 2646 | 0 | 27 |
+| Base | 1116 | 0 | 133 |
+| Items | 2674 | 0 | 27 |
 | Body | 1917 | 0 | 16 |
-| Soul | 1641 | 0 | 11 |
-| Magic | 1809 | 0 | 42 |
-| Physical | 802 | 0 | 17 |
-| Curses | 670 | 0 | 14 |
+| Soul | 1680 | 0 | 11 |
+| Magic | 1812 | 0 | 39 |
+| Physical | 803 | 0 | 16 |
+| Curses | 671 | 0 | 13 |
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
 
-## Base (134 claims)
+## Base (133 claims)
 
 - 129 · Terrain (optional GM rules: water, land, vegetation, artificial flooring and their Elemental and Characteristic interactions) isn't in the sheet (lines 3168, 3170, 3171, 3172 …)
 - 1 · Swap (two Allies switching an Equipped Item) isn't built (claim check v49) (lines 980)
 - 1 · Give puts the Item into the Ally's Inventory only; it can't be given Equipped (claim check v49) (lines 984)
 - 1 · Swap: two Allies switching an Equipped Item, both spending AP, isn't built (the partial table: General Item Mechanics) (lines 988)
-- 1 · Lactation: the Thermos has no record: it doesn't gather Milk (claim check v45) (lines 1625)
 - 1 · Harm (Holy Version) inflicting Physical Status Effects (claim check v49) (lines 2261)
 
 ## Items (27 claims)
@@ -56,7 +55,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · hand sample 2026-10-29: Tsukumogami Ideal: Resilience (Physical: +1 Physical Damage Negation, −1 Max Total ID) isn't built (the ledger filed it under Fundamental Force Imbalance) (lines 532)
 - 1 · Explosive Crash: Item Proficiency (unaffected by their own Explosives; a Skill Issue's Explosive goes off after 1 Turn) is only text (the partial table) (lines 2715)
 
-## Magic (42 claims)
+## Magic (39 claims)
 
 - 9 · Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30) (lines 1192, 1194, 1196, 1197 …)
 - 6 · Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33) (lines 1063, 1064, 1065, 1066 …)
@@ -70,13 +69,10 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Weightless / Target Must Have Feather Weight (lines 2203)
 - 1 · hand sample 2026-10-29: Ethereal on someone under Weightless adds to it instead of overriding it (Evasion +100 over Feather Weight, not +75) (lines 2213)
 - 1 · Reverse Shadow Puppetry: main effect missing (lines 2417)
-- 1 · Projection: Ronove: Dictate reaching Far and Distant Characters isn't built (the Seal of Ars Goetia's Ronove isn't built) (v0.7.208.0) (lines 3157)
-- 1 · Stillness: preventing Sabnock: Strange Illness isn't built (claim check v35) (lines 3603)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Any Vitakinesis (lines 3690)
 - 1 · Anima Imbued into Shields and Mana Barriers (and their rolls replaced with Resistance Rolls) (claim check v49) (lines 3730)
-- 1 · Disenchant: undoing Berith: All That Glitters (Seal: Berith's gold transmutation isn't built) (claim check v52) (lines 4200)
 
-## Physical (17 claims)
+## Physical (16 claims)
 
 - 6 · Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31) (lines 377, 378, 379, 380 …)
 - 3 · Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30) (lines 1779, 1783, 1787)
@@ -86,15 +82,13 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (60: Weakness) isn't looked up (lines 1565)
 - 1 · short-line sample 2026-10-29: Scavenger: the Pacification Equipment roll is shown as a number (d72); the table's item (72: Leather Bullwhip) isn't looked up (lines 1715)
 - 1 · Combo Craft: the category chart isn't enforced; any two items can be combined (random sample of built claims, 2026-10-29) (lines 1821)
-- 1 · Mouthful: Ronove: Dictate has no record (the Seal isn't built) (claim check v32) (lines 1856)
 - 1 · Handyman: limited to Apparel, Ordinary, Pacification Equipment and Something (the Repair ability takes any damaged item) (claim check v52) (lines 1889)
 
-## Curses (14 claims)
+## Curses (13 claims)
 
 - 5 · Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29) (lines 1122, 1124, 1126, 1128 …)
 - 3 · Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29) (lines 1114, 1116, 1118)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Character To Be At 0 PP (lines 469)
-- 1 · Faithful Companion's Companion sheet isn't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0) (lines 647)
 - 1 · hand sample 2026-10-29: Animalistic Animal Babble at 300–599 PP: the +2 AP for voice actions isn't applied (lines 1142)
 - 1 · Animalistic: the +1 / +2 AP on voice actions at 100 / 300 PP isn't applied, and Triggered isn't affected at all (random sample of built claims, 2026-10-29) (lines 1167)
 - 1 · short-line sample 2026-10-29: Inferiority: the sheet lowers the dice one tier; the rulebook's table sets the die by PP (0–49 d75, 50–99 d50, 100–299 d25, 300–599 d10) (lines 1281)

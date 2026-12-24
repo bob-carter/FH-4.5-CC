@@ -702,6 +702,7 @@ function itemActive(o) {
     !o.stored &&
     !o.paStop &&
     o.empOff == null &&
+    !o.gold && // turned into Gold (Berith: All That Glitters, reg/item-seals.js)
     !o.pulseOff && // shut down by a Pulse Grenade until Restarted (reg/soul-s.js)
     !(o.broken && !(o.od > 0)) &&
     BYKEY[o.key]

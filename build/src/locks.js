@@ -122,7 +122,7 @@ function minionLock(st, e) {
 }
 function lockReason(st, e, unlock) {
   if (e.b !== "Body" && e.b !== "Soul") return "";
-  const g = genLock(st, e) || minionLock(st, e);
+  const g = genLock(st, e) || minionLock(st, e) || compLock(st, e);
   if (g) return g;
   if (e.s !== "Main" && reqUnmet(st, e, unlock)) return reqText(e);
   return "";

@@ -82,7 +82,10 @@ function bbIdentity() {
 
 // ---- Level & EP: the level, EP and what the next level needs; with enough EP, pick the upgrade (and an optional Sacrifice
 // Exchange) and confirm, previewed in Live stats first; earlier levels' choices stay editable
-const BB_UPS = () =>
+// a Faithful Companion picks Two Upgrades of its own each level (P.up, P.up2)
+const BB_FC = () => Object.keys(FC_UP).map(k => [k, (k === "TP" ? "Trait" : k) + " +" + FC_UP[k]]);
+const BB_UPS = () => (ST.cur.compOf ? BB_FC() : bbUps());
+const bbUps = () =>
   [
     ["HP", "HP +20"],
     ["MM", "MM +50"],
@@ -103,21 +106,26 @@ function bbLevel() {
     L = ST.lvl.level,
     P = ST.ui.lvPick || {},
     ready = ST.lvl.ep >= need,
-    noSac = regRule(ST, "doubleEPNeed");
+    comp = !!ST.cur.compOf,
+    noSac = comp || regRule(ST, "doubleEPNeed");
   const pick = (k, v, lab, on) =>
     `<button class="bbch ${on ? "on" : ""}" data-a="bbLv" data-k="${k}" data-v="${esc(v)}"><b>${esc(lab)}</b></button>`;
   let h = `<div class="bblv"><div class="bblvn"><span class="muted small">Level</span><b class="num">${L}</b></div><div class="bblvep"><div class="small">EP <b>${ST.lvl.ep}</b> / ${need} · next level at ${need} <span class="muted" style="cursor:help" data-tip="${esc("Requirement = 100 + 20 × (Level − 1) + self-given Blessings + EP from blessing others (Blessings received from others add nothing)" + (noSac ? " · ×2 (Immortal)" : ""))}">how ?</span></div>${bar(ST.lvl.ep, need)}</div></div>`;
   if (ready) {
-    h += `<div class="bbcall"><b>Enough EP for Level ${L + 1}.</b> Pick one upgrade${noSac ? "" : "; you can also make one Sacrifice Exchange"}. Both show in Live stats before you confirm.
-     <div class="bblbl">Level ${L + 1} upgrade · pick one</div><div class="bbchips">${BB_UPS()
+    h += `<div class="bbcall"><b>Enough EP for Level ${L + 1}.</b> Pick ${comp ? "two upgrades" : "one upgrade"}${noSac ? "" : "; you can also make one Sacrifice Exchange"}. Both show in Live stats before you confirm.
+     <div class="bblbl">Level ${L + 1} ${comp ? "first upgrade" : "upgrade · pick one"}</div><div class="bbchips">${BB_UPS()
        .map(([v, l]) => pick("up", v, l, P.up === v))
        .join("")}</div>
      ${
-       noSac
-         ? `<div class="small muted">Immortal: no Sacrifice Exchange.</div>`
-         : `<div class="bblbl">Sacrifice Exchange · optional, 1 Trait Point each way</div><div class="bbchips">${pick("dir", "toTrait", "Stat → Trait", (P.dir || "toTrait") === "toTrait")}${pick("dir", "toStat", "Trait → Stat", P.dir === "toStat")}</div><div class="bbchips">${pick("stat", "", "No exchange", !P.stat)}${BB_SAC.map(([v, l]) => pick("stat", v, l, P.stat === v)).join("")}</div>`
+       comp
+         ? `<div class="bblbl">Level ${L + 1} second upgrade · it can be the same one</div><div class="bbchips">${BB_UPS()
+             .map(([v, l]) => pick("up2", v, l, P.up2 === v))
+             .join("")}</div>`
+         : noSac
+           ? `<div class="small muted">Immortal: no Sacrifice Exchange.</div>`
+           : `<div class="bblbl">Sacrifice Exchange · optional, 1 Trait Point each way</div><div class="bbchips">${pick("dir", "toTrait", "Stat → Trait", (P.dir || "toTrait") === "toTrait")}${pick("dir", "toStat", "Trait → Stat", P.dir === "toStat")}</div><div class="bbchips">${pick("stat", "", "No exchange", !P.stat)}${BB_SAC.map(([v, l]) => pick("stat", v, l, P.stat === v)).join("")}</div>`
      }
-     <button class="primary bbgo" data-a="bbLvGo" ${P.up ? "" : 'disabled title="Pick the upgrade first"'}>Confirm Level ${L + 1}</button></div>`;
+     <button class="primary bbgo" data-a="bbLvGo" ${P.up && (!comp || P.up2) ? "" : 'disabled title="Pick the upgrade first"'}>Confirm Level ${L + 1}</button></div>`;
   }
   h += `<div class="bbfields bbf3"><label>Level ${num("lvl.level", L, "", "min=1")}</label><label>EP ${num("lvl.ep", ST.lvl.ep)}</label><label>EP from blessing others ${num("lvl.surcharge", ST.lvl.surcharge, "", 'title="Tally by hand: each Blessing this character gives another character adds its Strength (Reverence: half). Blessings received from others add nothing."')}</label></div>
    <div class="small muted">Self-given Blessings add ${blessEP(ST)} to the requirement. Traits earned from levels: <b>${C.levelTraits || 0}</b> (every ${2 / (C.flags.tpRate || 1)} levels; the interval doubles after every 5 traits).</div>${gemLvlHTML()}
@@ -159,7 +167,15 @@ function bbLevel() {
             ),
             ST.lvl.ups[k] || "",
             'aria-label="Upgrade"'
-          )
+          ) +
+          (comp
+            ? sel(
+                `lvl.ups2.${k}`,
+                [["", "No upgrade"]].concat(BB_UPS()),
+                (ST.lvl.ups2 || {})[k] || "",
+                'aria-label="Second upgrade"'
+              )
+            : "")
     }${
       noSac
         ? ""
@@ -469,6 +485,7 @@ function bbPreview() {
       L +
       ": " +
       (BB_UPS().find(([v]) => v === lv.up) || ["", lv.up])[1] +
+      (ST.cur.compOf && lv.up2 ? ", " + (BB_UPS().find(([v]) => v === lv.up2) || ["", lv.up2])[1] : "") +
       (lv.stat
         ? " · exchange " +
           (BB_SAC.find(([v]) => v === lv.stat) || ["", lv.stat])[1] +
@@ -478,6 +495,7 @@ function bbPreview() {
       x.lvl.ep -= C.epNeed;
       x.lvl.level = L;
       x.lvl.ups[L] = lv.up;
+      if (x.cur.compOf && lv.up2) (x.lvl.ups2 = x.lvl.ups2 || {})[L] = lv.up2;
       if (lv.stat) x.lvl.sac[L] = { dir: lv.dir || "toTrait", stat: lv.stat };
     };
   } else if (ST.ui.bbPrev) {
@@ -552,10 +570,14 @@ const BB_ACT = {
   },
   bbLvGo() {
     const P = ST.ui.lvPick || {};
-    if (!P.up || ST.lvl.ep < C.epNeed) return;
+    if (!P.up || (ST.cur.compOf && !P.up2) || ST.lvl.ep < C.epNeed) return;
     ACT.levelUp();
     const L = ST.lvl.level;
     ST.lvl.ups[L] = P.up;
+    if (ST.cur.compOf) {
+      (ST.lvl.ups2 = ST.lvl.ups2 || {})[L] = P.up2;
+      compFull(ST);
+    }
     lvlSPMark(ST, L);
     if (P.stat && !regRule(ST, "doubleEPNeed")) ST.lvl.sac[L] = { dir: P.dir || "toTrait", stat: P.stat };
     ST.ui.lvPick = {};

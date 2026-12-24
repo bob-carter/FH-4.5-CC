@@ -1358,6 +1358,7 @@ function lactSpray(st, c) {
   if (auto("sensMana")) st.cur.mm -= mana;
   symMilk(st, mj); // a Symbiont drinking it
   const kept = milkKeep(st, mj, TAB_ID(st));
+  if (thermHere()) st.cur.lactN = { t: st.cur.turn, n: kept ? 0 : mj }; // what a Thermos can still collect
   return (
     "Lactation: " +
     mj +

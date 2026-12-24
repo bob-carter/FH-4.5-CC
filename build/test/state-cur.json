@@ -1922,6 +1922,31 @@
    "lifetime": "saved",
    "note": "Symbiont Larvae in them [{id, by, hole, stage, hit}]",
    "cleared": []
+  },
+  "compOf": {
+   "lifetime": "saved",
+   "note": "a Faithful Companion: its owner's tab",
+   "cleared": []
+  },
+  "dictate": {
+   "lifetime": "turn",
+   "note": "Ronove, what they Dictated: {k, of: the Summoner's tab}",
+   "cleared": []
+  },
+  "dictT": {
+   "lifetime": "battle",
+   "note": "Ronove: the Turn they last used Dictate",
+   "cleared": []
+  },
+  "lactN": {
+   "lifetime": "turn",
+   "note": "the Milk they last sprayed that nothing gathered (a Thermos can collect it for 2 Turns): {t, n}",
+   "cleared": []
+  },
+  "sabAP": {
+   "lifetime": "battle",
+   "note": "Sabnock, Strange Illness: the AP they had at the last commit of Turn t: {ap, t}",
+   "cleared": []
   }
  }
 }

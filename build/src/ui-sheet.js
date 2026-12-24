@@ -480,7 +480,7 @@ function reqCheck(e, o) {
         ? [, "Blemished", "Higher"]
         : null);
   const sf = regRule(ST, "stageFree"); // Yin Yang Mastery: Sacratus and Sanitization Traits at any Corruption Stage
-  if (m && ST.id.type !== "Enemy" && !(typeof sf === "function" && sf(e))) {
+  if (m && ST.id.type !== "Enemy" && !ST.cur.compOf && !(typeof sf === "function" && sf(e))) {
     const need = STAGE_ORDER.indexOf(m[1]);
     const have = STAGE_ORDER.indexOf(C.stage);
     if (need >= 0) {

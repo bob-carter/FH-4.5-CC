@@ -145,6 +145,7 @@ const imbueComboOk = L => L.length <= 1 || !!regReduce("imbueCombo", ST, false, 
 const imbueFit = L => L.reduce((a, n) => (imbueComboOk(a.concat(n)) ? a.concat(n) : a), []);
 const imbueStageOk = I => {
   if (ST.id.type === "Enemy") return true;
+  if (ST.cur.compOf) return true; // a Faithful Companion: "All Traits that require a Specific Stage of Corruption can be used"
   const i = STAGE_ORDER.indexOf(C.stage),
     lo = I.minStage || (I.corrupt ? "Sinful" : "");
   return !(lo && i < STAGE_ORDER.indexOf(lo)) && !(I.maxStage && i > STAGE_ORDER.indexOf(I.maxStage));

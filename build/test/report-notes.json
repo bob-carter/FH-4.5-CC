@@ -1354,50 +1354,7 @@
    "eff": "—"
   }
  ],
- "partial": [
-  [
-   "Refined Gold",
-   "Every Improved Soul Characteristic that matches a Tsukumogami Resonate (Idios Kosmos: Utility Mage, Mana Barrier, Chastity Barrier, Power Inverter, Miasma Immunity, Perfect Miasma Control, the three Transformations, Sexual Learning, Draconic Spirit, Holy, Demonic, Silver / Tarnished Heart, Inner Confidence, Idol Love, Reserved Spirit, Reckless Drive) or Mastery (the Koinos Kosmos table), while Deliberation is active; and Energy Blast, Magic Resistant, Master Of None, Extra Extraordinary, Prodigious Spellslinger, Special, Mana Powered, Apparition, Immortal, Mundane, S.P.E.L.L Creation, The Art of War, Dramatic Call and Tool Conversion (Any Tool Form regardless of the Method).",
-   "The Improved Faithful Companion (the Characteristic isn't built itself).",
-   "S",
-   "Faithful Companion"
-  ],
-  [
-   "Mouthful",
-   "Held Items and Held Wearables Equipped to the Mouth (a held slot); Oral Penetration and the listed voice actions blocked while one is there; not with a Mask.",
-   "Ronove: Dictate (no Seal record).",
-   "S",
-   "Seal Ronove"
-  ],
-  [
-   "Projection",
-   "High-Pitched Shriek, Ventriloquist, Draconic Spirit: Debilitating Roar, Hypnotic Suggestion, Hypnagogic Tone, Help Me, Command, Task and Triggered reaching Far and Distant Characters.",
-   "Ronove: Dictate (the Seal of Ars Goetia's Ronove isn't built).",
-   "S",
-   "Seal Ronove"
-  ],
-  [
-   "Stillness",
-   "Elemental and Special Status Effects, Toxicology, Apothecary's Negative Effects, Effects From Semen, Enthrallment, Ointments and new roll penalties prevented; penalties caused by Curses or Characteristics still apply; Immune to the Effects of Profane Items.",
-   "Sabnock: Strange Illness (Seal: Sabnock's Authority, not built).",
-   "S",
-   "Seal Sabnock"
-  ],
-  [
-   "Lactation and Milk",
-   "Impregnation, the Lactation Curse, White Fountain, Dribble and D.R.A.I.N cause it; Milk Jugs and Mana lost; Dribble and S.P.L.U.R.T gather Milk; Lactokinesis Spells and the Milk Rifle spend it.",
-   "The Thermos (no record).",
-   "S",
-   "the Thermos"
-  ],
-  [
-   "Disenchant",
-   "Disabling Enchanted Items' effects; undoing Fashionista and Item Shift; Enhanced Armory removed at a Rest.",
-   "Undoing Berith: All That Glitters (Seal: Berith isn't built).",
-   "S",
-   "Seal Berith"
-  ]
- ],
+ "partial": [],
  "boosts": [
   {
    "s": "Holy",

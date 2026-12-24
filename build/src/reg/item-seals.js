@@ -785,3 +785,240 @@ REG("Seal: Shan (No Evil)", {
     }
   }
 });
+// Ronove, Dictate: "Allows Any Character to speak to Magic as long as they are Near Ronove … invoke a Number of Different Effects for
+// 0 AP. These Effects last 1 Turn and can be used Once per Turn. Only Spells Cast or present Near the Summoner are Affected"
+//   cur.dictate {k, of: the Summoner's tab}: what this character dictated, until their next Turn · cur.dictT the Turn they last did
+const DICTATE = [
+  ["Cease", "All Sustained Spells are Canceled"],
+  ["Aim True", "Spells using Offensive Rolls gain +100"],
+  ["Falter", "Spells using Offensive Rolls gain −100"],
+  ["Do No Harm", "Damaging Spells inflict Zero Damage"],
+  ["Boast", "Spell Damage is Doubled"],
+  ["Protect", "Mana Barrier Spells Automatically Succeed"],
+  ["To Me", "Spells Targeting Characters Near the Summoner Target you instead"]
+];
+// the Authority reaches st: its own Summoner, or a character Near them without the same Seal or a Cross
+const ronReach = (S, st) => {
+  const n = sealFull("Ronove");
+  return S === st || (rangeBetween(S, st) === "Near" && !hasItem(st, n) && !immuneTo(st, n) && !cySealBlock(st, n));
+};
+const dictated = (k, ...L) =>
+  TABS.some(u => {
+    const d = u.cur.dictate,
+      S = d && d.k === k && tabOf(d.of);
+    return !!S && L.some(t => t && ronReach(S, t));
+  });
+// why st can't Dictate now ("" = they can). S: Ronove's Summoner
+function dictateNo(st, S) {
+  const e = S && entOf(S);
+  if (!e) return "Ronove isn't summoned";
+  if (rangeBetween(st, e) !== "Near" && !voiceFar(st)) return "they must be Near Ronove";
+  if (st.cur.inBattle && st.cur.dictT === st.cur.turn) return "once per Turn";
+  const v = silenceBlock(st, "Ronove: Dictate");
+  if (v) return v;
+  return (st.pen.Oral | 0) > 0 || mouthItem(st) ? "not with the Mouth penetrated or an Item held in it" : "";
+}
+function dictate(st, k) {
+  const S = anySeal("Ronove"),
+    no = dictateNo(st, S);
+  if (no) return (note("Dictate: " + no + "."), "");
+  st.cur.dictT = st.cur.turn;
+  if (k === "Cease") {
+    const out = TABS.filter(t => ronReach(S, t) && (t.cur.sustain || []).length).map(t => {
+      const n = t.cur.sustain.map(s => s.name).join(", ");
+      sustainCancel(t, null, "Ronove: Cease");
+      return tabName(t) + "'s " + n;
+    });
+    return "Cease: " + (out.length ? out.join(" · ") + " Canceled" : "no Sustained Spell Near the Summoner");
+  }
+  st.cur.dictate = { k, of: TAB_ID(S) };
+  return k + ": " + (DICTATE.find(x => x[0] === k) || [])[1] + " (1 Turn)";
+}
+ENC_ACT.dictate = function () {
+  const w = ((ST.ui || {}).dict || {}).k || "Cease",
+    t = dictate(ST, w);
+  if (t) log("Ronove: Dictate", t);
+  commit();
+};
+REG("Seal: Ronove (Dictate)", {
+  order: 5,
+  orders: { "always.send": 45, "always.targets": 60, "always.barrierResult": 60 },
+  always: {
+    trackerUI(st) {
+      const S = anySeal("Ronove");
+      if (!S) return "";
+      const no = dictateNo(st, S),
+        d = st.cur.dictate;
+      return `<div class="flex" style="flex-wrap:wrap;gap:6px"><b>Ronove: Dictate</b>${sel(
+        "ui.dict.k",
+        DICTATE.map(([k, t]) => [k, k + ": " + t]),
+        ((st.ui || {}).dict || {}).k || "Cease",
+        'style="width:auto"'
+      )}<button class="sm primary" data-a="dictate" ${no ? "disabled" : ""}>Dictate (0 AP)</button><span class="tiny muted">${esc(
+        no || (d ? d.k + " is in effect" : "")
+      )}</span></div>`;
+    },
+    turnStart(st) {
+      delete st.cur.dictate;
+    },
+    battleEnd(st) {
+      delete st.cur.dictate;
+      delete st.cur.dictT;
+    },
+    send(st, P, t) {
+      if (!(P.type === "SPELL" || P.textSpell || P.magic)) return;
+      const on = k => dictated(k, st, t),
+        n = (on("Aim True") ? 100 : 0) - (on("Falter") ? 100 : 0);
+      if (n) {
+        P.total = Math.max(1, (P.total | 0) + n);
+        P.label += " (Ronove: " + (n > 0 ? "Aim True +100)" : "Falter −100)");
+      }
+      if ((P.dmg | 0) > 0 && on("Do No Harm")) {
+        P.dmg = 0;
+        P.label += " (Ronove: Do No Harm)";
+      } else if ((P.dmg | 0) > 0 && on("Boast")) {
+        P.dmg *= 2;
+        P.label += " (Ronove: Boast ×2)";
+      }
+    },
+    targets(st, L) {
+      if (!isSpellRoll()) return;
+      const u = TABS.find(x => {
+        const d = x.cur.dictate,
+          S = d && d.k === "To Me" && tabOf(d.of);
+        return !!S && L.some(t => t !== x && ronReach(S, t));
+      });
+      if (!u) return;
+      const S = tabOf(u.cur.dictate.of);
+      return [...new Set(L.map(t => (ronReach(S, t) ? u : t)))];
+    },
+    barrierResult(st, res) {
+      if (!res.win && dictated("Protect", st))
+        return { win: true, txt: (res.txt || "") + " · Ronove, Protect: the Mana Barrier Automatically Succeeds" };
+    }
+  }
+});
+
+// Sabnock, Strange Illness: "5 True Damage to All Body Parts for Every 1 AP they use", until the End of Battle, the Summoner's Defeat,
+// or the Seal Destroyed or taken. cur.sabAP {ap, t}: the AP they had at the last commit of Turn t
+const SAB_ILL = "Sabnock: Strange Illness",
+  SAB_IMM = [
+    "Undead",
+    "Avatar",
+    "Metallic Frame",
+    "Refined Automatonic Pacification Equipment (R.A.P.E)",
+    "Apparition"
+  ];
+const sabIll = st => fxList(st).find(e => e.name === SAB_ILL);
+REG("Seal: Sabnock (Strange Illness)", {
+  order: 5,
+  summoned(st, o) {
+    const out = TABS.filter(t => foeOf(t, st)).flatMap(t => sealTo(st, t, o));
+    return [...new Set(out)]
+      .map(y => {
+        const im = SAB_IMM.find(n => hasName(y, n)) || (stillOn(y) && "Stillness");
+        if (im) return tabName(y) + " is Immune (" + im + ")";
+        if (sabIll(y)) return "";
+        addEffect(y, {
+          name: SAB_ILL,
+          src: tabName(st),
+          flags: { sabBy: TAB_ID(st) },
+          note: "5 True Damage to All Body Parts for Every 1 AP they use"
+        });
+        y.cur.sabAP = { ap: y.cur.ap | 0, t: y.cur.turn };
+        return tabName(y) + " is infected";
+      })
+      .filter(Boolean)
+      .join(" · ");
+  },
+  always: {
+    sync(st) {
+      const e = sabIll(st);
+      if (!e) {
+        delete st.cur.sabAP;
+        return;
+      }
+      const S = tabOf((e.flags || {}).sabBy),
+        n = sealFull("Sabnock");
+      if (!S || defeatedNow(S) || !hasItem(S, n) || hasItem(st, n)) {
+        removeEffect(st, e.id);
+        delete st.cur.sabAP;
+        bcLog(st, SAB_ILL, "Canceled");
+        return;
+      }
+      const w = st.cur.sabAP,
+        ap = st.cur.ap | 0,
+        used = w && w.t === st.cur.turn ? w.ap - ap : 0;
+      st.cur.sabAP = { ap, t: st.cur.turn };
+      if (!(used > 0)) return;
+      const c = symC(st);
+      c.parts.forEach(p => (st.hp[p.n] = Math.max(0, c.hpOf(p.n) - 5 * used)));
+      bcLog(st, SAB_ILL, used + " AP used: " + 5 * used + " True Damage to All Body Parts");
+    },
+    battleEnd(st) {
+      const e = sabIll(st);
+      if (e) removeEffect(st, e.id);
+      delete st.cur.sabAP;
+    }
+  }
+});
+
+// Berith, All That Glitters: a character's Items turned into Gold (o.gold: the OD it had, {od, now}) until the End of Battle: Quadruple Weight and
+// Quarter OD (at least 1; engine.js itemProps), All Item Abilities Disabled (itemActive). Disenchant undoes it (goldOff)
+function goldOn(o) {
+  if (o.gold) return false;
+  const od = o.od ?? itemProps(BYKEY[o.key], o).od,
+    now = od > 0 ? Math.max(1, fl(od / 4)) : od;
+  o.gold = { od, now };
+  if (od != null) o.od = now;
+  return true;
+}
+// back to what it was, less the OD it lost as Gold
+function goldOff(o) {
+  if (!o || !o.gold) return false;
+  const g = o.gold;
+  delete o.gold;
+  if (g.od != null && !((o.od ?? g.now) <= 0 && g.now > 0))
+    o.od = Math.max(1, g.od - Math.max(0, g.now - (o.od ?? g.now)));
+  if (g.od === 0) o.od = 0;
+  return true;
+}
+REG("Seal: Berith (All That Glitters)", {
+  order: 5,
+  itemUI: (st, o, i) =>
+    `<label class="inline">Turn to Gold: ${sel(
+      `items.${i}.to`,
+      TABS.map(t => [TAB_ID(t), tabName(t) + "'s Items"]),
+      o.to || TAB_ID(TABS.find(t => foeOf(t, st)) || st),
+      'style="width:auto"'
+    )}</label>`,
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      if (!sealOn(st, o)) {
+        note("Berith isn't summoned.");
+        return false;
+      }
+      const t = tabOf(o.to) || TABS.find(x => foeOf(x, st)) || st,
+        T = t === st ? [st] : sealTo(st, t, o);
+      const out = T.map(y => {
+        const ids = itemAimList(y)
+          .filter(q => !q.dropped)
+          .map(q => q.id);
+        const n = (y.items || []).filter(x => ids.includes(x.id) && goldOn(x)).length;
+        return n ? n + " of " + tabName(y) + "'s Items turned into Gold" : "";
+      }).filter(Boolean);
+      if (!out.length) {
+        note("All That Glitters: no Item of theirs can be Targeted.");
+        return false;
+      }
+      return "All That Glitters: " + sealToTxt(T, t) + out.join(" · ");
+    }
+  },
+  always: {
+    battleEnd(st) {
+      const L = (st.items || []).filter(goldOff);
+      if (L.length) bcLog(st, "Berith: All That Glitters", L.map(itemName).join(", ") + ": no longer Gold");
+    }
+  }
+});

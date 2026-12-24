@@ -576,3 +576,119 @@ REG("Holy", {
     banUnless: "Tarnished Heart"
   }
 });
+// Faithful Companion: an Ally with its own Character Sheet (o.comp: its tab; the Companion: cur.compOf, its owner's). Made here with the
+// Companions' Default Stats, or an Ally's sheet picked. "Main Stats are Doubled" when Improved (Mastery, Refined Gold)
+const FC = "Faithful Companion";
+const FC_UP = { HP: 25, MM: 250, MR: 5, BPD: 2, AP: 1, TP: 1 }; // each Permanent Upgrade
+// a Level Up "will Restore their Mana and HP to Full"
+const compFull = t => {
+  const c = symC(t);
+  c.parts.forEach(p => (t.hp[p.n] = c.maxOf(p.n)));
+  t.cur.mm = c.stats.MM;
+};
+// "All EP must be split between the Character and their Companion"
+ENC_ACT.compEP = function () {
+  const o = recOf(ST, FC),
+    t = compTab(o),
+    n = Math.min(Math.max(0, (o || {}).epTo | 0), ST.lvl.ep | 0);
+  if (!t || !n) return;
+  ST.lvl.ep -= n;
+  t.lvl.ep = (t.lvl.ep | 0) + n;
+  o.epTo = 0;
+  log(FC, n + " EP to " + tabName(t) + " (" + t.lvl.ep + ")");
+  commit();
+};
+const FC_BASE = { HP: 25, MM: 250, MR: 5, BPD: 2, AP: 1, TP: 1, SP: 0 };
+const FC_SOUL_NO = new Set([
+  "Prodigious Spellslinger",
+  "Miasma Immunity",
+  "Perfect Miasma Control",
+  "Magical Girl Transformation",
+  "Silver Heart",
+  "Tarnished Heart",
+  "Special",
+  "Early Sacrifice Exchange",
+  "Inked",
+  "Tainted",
+  "Tool Conversion",
+  "Minion Recruitment",
+  "Otherworldly Entity",
+  FC,
+  "Hard Worker"
+]);
+const compTab = o => (o && o.comp && tabOf(o.comp)) || null;
+const compLock = (st, e) =>
+  !(st.cur && st.cur.compOf)
+    ? ""
+    : e.b === "Soul" && FC_SOUL_NO.has(e.n)
+      ? "A Companion cannot be given " + e.n
+      : e.b === "Body" && e.g !== "Non-Human"
+        ? "Non-Human is the only Body Characteristic a Companion can be given"
+        : "";
+ENC_ACT.compNew = function () {
+  const o = recOf(ST, FC);
+  if (!o || compTab(o)) return;
+  const m = newState();
+  m.id.name = "Companion of " + tabName(ST);
+  m.id.type = ST.id.type === "Enemy" ? "Distinguished" : ST.id.type;
+  Object.assign(m.base, FC_BASE);
+  // 25 HP over the Body Parts in the usual proportions (a Heroine's 200: 100 and five of 20); it can be moved around on the Build page
+  m.hpMax = { "Main Body": 10, "Head": 3, "Left Arm": 3, "Right Arm": 3, "Left Leg": 3, "Right Leg": 3 };
+  m.cur.compOf = TAB_ID(ST);
+  Object.assign(m.cur, { mm: FC_BASE.MM, sp: 0, ap: FC_BASE.AP, turn: ST.cur.turn });
+  const t = spawnTab(m, ST, sideOf(ST));
+  o.comp = TAB_ID(t);
+  log(FC, tabName(t) + " stands beside " + tabName(ST));
+  commit();
+};
+REG("Faithful Companion", {
+  order: 20,
+  entryUI(st, o, list, i) {
+    const L = TABS.filter(t => t !== st && isAlly(t, st));
+    return `<div class="flex"><label class="inline">Companion ${sel(
+      `${list}.${i}.comp`,
+      [["", "— pick their sheet —"]].concat(L.map(t => [TAB_ID(t), tabName(t)])),
+      compTab(o) ? o.comp : "",
+      'style="width:auto"'
+    )}</label>${
+      compTab(o)
+        ? `<label class="inline">EP to them ${num(`${list}.${i}.epTo`, o.epTo | 0, "xs", 'min="0" max="' + (st.lvl.ep | 0) + '"')}</label><button class="sm" data-a="compEP">Give EP</button>`
+        : '<button class="sm" data-a="compNew">Create their sheet</button>'
+    }</div>`;
+  },
+  sync(st, o) {
+    const t = compTab(o);
+    if (t && !t.cur.compOf) t.cur.compOf = TAB_ID(st);
+  },
+  aura: {
+    mods(owner, o, st) {
+      if (o.comp && o.comp === TAB_ID(st) && masteryOn(owner, "Faithful Companion"))
+        return ["HP", "MM", "MR", "SP", "AP", "TP", "BPD"].map(k => [k + "*", 2, "Faithful Companion (Improved)"]);
+    }
+  },
+  // "All Traits that require a Specific Stage of Corruption can be used": cur.compOf in the Traits' Corruption Stage checks (ui-sheet.js,
+  // specials.js, Trait records)
+  always: {
+    noSacrifice: st => !!st.cur.compOf || undefined,
+    // "All Offensive, Evasion, Escape, Struggle, and Resistance Rolls are done with a 100 Sided Dice"
+    dice(st, D) {
+      if (st.cur && st.cur.compOf)
+        ["ATT", "GRA", "LEW", "VIO", "CUR", "EVA", "ESC", "STR", "RES"].forEach(k => D[k] && (D[k] = 100));
+    },
+    // "Their HP will be Fully Restored after the Battle has Ended"
+    battleEnd(st) {
+      if (!st.cur.compOf) return;
+      const c = computeFor(st);
+      c.parts.forEach(p => (st.hp[p.n] = c.maxOf(p.n)));
+    }
+  },
+  // "They are Incompatible with the following Traits: All Sensitivity Traits, All Style Traits, All Curse Traits"
+  boosts: {
+    on: st => !!(st.cur && st.cur.compOf),
+    traits: {},
+    ban: [
+      ["Sensitivity or Style Traits as a Companion", e => e.b === "Physical" && ["Sensitivity", "Style"].includes(e.g)],
+      ["Curse Traits as a Companion", e => e.b === "BCTrait" && e.g === "Curse Traits"]
+    ]
+  }
+});

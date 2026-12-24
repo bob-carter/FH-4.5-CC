@@ -2381,10 +2381,6 @@
    "s": "built",
    "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
   },
-  "Base|Lactation|- Thermos": {
-   "s": "gap",
-   "why": "Lactation: the Thermos has no record: it doesn't gather Milk (claim check v45)"
-  },
   "Base|Lactation|- Dribble #2": {
    "s": "built",
    "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
@@ -11015,10 +11011,6 @@
    "s": "built",
    "where": "Thermos: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Thermos|Good for the environment! Filling a Thermos Costs 1 AP. It can hold only One of the following inside": {
-   "s": "text",
-   "why": "Thermos: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
   "Items|Liquid Consumable|Keeps the Liquid inside at the perfect temperature to enjoy. Doubles their Turn Duration. Multiple L": {
    "s": "text",
    "why": "Thermos: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
@@ -11028,10 +11020,6 @@
    "why": "Thermos: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Milk|Allows it to be stored for later use. Milk can be collected from either Themselves or Near Character": {
-   "s": "text",
-   "why": "Thermos: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Milk|The Max Amount of MJ a Thermos can hold is 100.": {
    "s": "text",
    "why": "Thermos: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
@@ -11062,10 +11050,6 @@
   "Items|Megaphone|Active | Weight: Medium | Held | OD: 5/5 | Cost: 0 AP": {
    "s": "built",
    "where": "Megaphone: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
-  "Items|Megaphone|- Ronove: Dictate": {
-   "s": "text",
-   "why": "Ronove: Dictate is a non-combat Authority that stays rule text (user decision 2026-10-23), so the range of its use is too"
   },
   "Items|Banner|Passive | Weight: Medium | Held | OD: 1/1": {
    "s": "built",
@@ -12503,55 +12487,7 @@
    "s": "text",
    "why": "Seal Ronove: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Dictate|Allows Any Character to speak to Magic as long as they are Near Ronove. They can Dictate the behavio": {
-   "s": "text",
-   "why": "Seal Ronove: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Choose Only One Per Use Of Dictate|Cease | All Sustained Spells are Canceled.": {
-   "s": "text",
-   "why": "Seal Ronove: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Choose Only One Per Use Of Dictate|Aim True | All Spells using Offensive Rolls gain +100 to their Roll.": {
-   "s": "text",
-   "why": "Seal Ronove: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Choose Only One Per Use Of Dictate|Falter | All Spells using Offensive Rolls gain -100 to their Roll.": {
-   "s": "text",
-   "why": "Seal Ronove: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Choose Only One Per Use Of Dictate|Do No Harm | Damaging Spells will inflict Zero Damage.": {
-   "s": "text",
-   "why": "Seal Ronove: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Choose Only One Per Use Of Dictate|Boast | Spell Damage is Doubled.": {
-   "s": "text",
-   "why": "Seal Ronove: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Choose Only One Per Use Of Dictate|Protect | Mana Barrier Spells will Automatically Succeed.": {
-   "s": "text",
-   "why": "Seal Ronove: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Choose Only One Per Use Of Dictate|To Me | Spells Targeting Characters Near Summoner will Target them instead.": {
-   "s": "text",
-   "why": "Seal Ronove: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A Red-Clad Soldier riding a Red Horse. Wears a gold crown upon his head.": {
-   "s": "text",
-   "why": "Seal Berith: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: All That Glitters|Can Transmute All Items on a Character into Gold for 1 AP. This Effect will persist even after Berit": {
-   "s": "text",
-   "why": "Seal Berith: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Gold|- Quadruple Weight.": {
-   "s": "text",
-   "why": "Seal Berith: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Gold|- Quarter ID (Rounded Down). Cannot go below 1.": {
-   "s": "text",
-   "why": "Seal Berith: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Gold|- All Item Abilities are Disabled.": {
    "s": "text",
    "why": "Seal Berith: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -12872,38 +12808,6 @@
    "where": "Seal record: Seal: Vepar (Bell Toll)"
   },
   "Items|Most Common Appearance|A Warrior riding a sickly Horse.": {
-   "s": "text",
-   "why": "Seal Sabnock: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Strange Illness|Upon being Summoned, All Opponents are infected with a Strange Illness. 5 True Damage to All Body Pa": {
-   "s": "text",
-   "why": "Seal Sabnock: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Strange Illness|Characters with the following are Immune:": {
-   "s": "text",
-   "why": "Seal Sabnock: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Strange Illness|- Undead": {
-   "s": "text",
-   "why": "Seal Sabnock: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Strange Illness|- Avatar": {
-   "s": "text",
-   "why": "Seal Sabnock: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Strange Illness|- Metallic Frame": {
-   "s": "text",
-   "why": "Seal Sabnock: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Strange Illness|- R.A.P.E": {
-   "s": "text",
-   "why": "Seal Sabnock: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Strange Illness|- Apparition": {
-   "s": "text",
-   "why": "Seal Sabnock: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Strange Illness|Lasts until the End of Battle. Defeating the Summoner, Destroying the Seal, or getting a hold of the": {
    "s": "text",
    "why": "Seal Sabnock: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -13470,10 +13374,6 @@
   "Items|Photoacoustic Microphone|- High-Pitched Shriek": {
    "s": "built",
    "where": "entry Photoacoustic Microphone (its registry record, 2026-11-23)"
-  },
-  "Items|Photoacoustic Microphone|- Ronove: Dictate": {
-   "s": "text",
-   "why": "Ronove: Dictate is a non-combat Authority that stays rule text (user decision 2026-10-23), so the range of its use is too"
   },
   "Items|Hyperspace Cube|Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP": {
    "s": "built",
@@ -15452,11 +15352,6 @@
    "where": "modification record (reg/mods.js): Tsukumogami"
   },
   "Items|Mastery|Tool Conversion | Can choose Any Tool Form regardless of the Method.": {
-   "s": "text",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
-   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
-  },
-  "Items|Mastery|Faithful Companion | Main Stats are Doubled.": {
    "s": "text",
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
    "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
@@ -28743,195 +28638,39 @@
   },
   "Soul|Heroine, Villain, & Distinguished Only|The Character isn't alone! Accompanying them is a loyal Ally that will stay by their side through th": {
    "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
+   "why": "Faithful Companion: the blank Character Sheet template / its description (no rule for the sheet to apply)"
   },
   "Soul|Lv: 1|EP:": {
    "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
+   "why": "Faithful Companion: the blank Character Sheet template / its description (no rule for the sheet to apply)"
   },
   "Soul|Mana Recover : +5 per Post|WC:": {
    "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
+   "why": "Faithful Companion: the blank Character Sheet template / its description (no rule for the sheet to apply)"
   },
   "Soul|Damage Modifiers|Spell :": {
    "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
+   "why": "Faithful Companion: the blank Character Sheet template / its description (no rule for the sheet to apply)"
   },
   "Soul|Damage Modifiers|Physical :": {
    "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
+   "why": "Faithful Companion: the blank Character Sheet template / its description (no rule for the sheet to apply)"
   },
   "Soul|==[ PASSIVE BONUSES/PENALTIES ]==|List all Bonuses / Penalties gained from Characteristics and Traits.": {
    "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
+   "why": "Faithful Companion: the blank Character Sheet template / its description (no rule for the sheet to apply)"
   },
   "Soul|==[ TEMPORARY BONUSES/PENALTIES ]==|List all Bonuses / Penalties gained during Battle.": {
    "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
+   "why": "Faithful Companion: the blank Character Sheet template / its description (no rule for the sheet to apply)"
   },
   "Soul|==[ CHARACTERISTICS ]==|List and number each Characteristic.": {
    "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
+   "why": "Faithful Companion: the blank Character Sheet template / its description (no rule for the sheet to apply)"
   },
   "Soul|==[ TRAITS ]==|List and number each Trait.": {
    "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|All Offensive, Evasion, Escape, Struggle, and Resistance Rolls are done with a 100 Sided Dice. All C": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- 25 HP": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- 250 MP": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- 5 MR": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- 2 Base Physical Damage": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- 1 AP": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- 1 Trait": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|Companions can be Leveled up with EP in the same way as a Heroine or Villain. All EP must be split b": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|HP | +25 Max Health": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|MM | +250 Max Mana Meter": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|MR | +5 Mana Every Turn": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|Base Physical Damage | +2": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|AP | +1": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|Trait | +1": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|They are Incompatible with the following Traits:": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- All Sensitivity Traits": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- All Style Traits": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- All Curse Traits": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|All Traits that require a Specific Stage of Corruption can be used.": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|Their Companion will be Defeated and unable to participate in the Battle if their Main Body HP is De": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|Non-Human is the only Body Characteristics that can be given.": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|Most Soul Characteristics can be given. The exceptions are the following:": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Idios Kosmos": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Prodigious Spellslinger": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Miasma Immunity": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Perfect Miasma Control": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Magical Girl Transformation": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Silver Heart": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Tarnished Heart": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Special": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Early Sacrifice Exchange": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Koinos Kosmos": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Inked": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Tainted": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Tool Conversion": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Minion Recruitment": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Otherworldly Entity": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Faithful Companion": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
-  },
-  "Soul|==[ OTHER ]==|- Hard Worker": {
-   "s": "text",
-   "why": "Faithful Companion: a GM / narrative entry (no rule for the sheet to apply)"
+   "why": "Faithful Companion: the blank Character Sheet template / its description (no rule for the sheet to apply)"
   },
   "Soul|Hard Worker|The Character is naturally less talented and skilled than their peers.": {
    "s": "built",
@@ -33346,10 +33085,6 @@
    "s": "gap",
    "why": "Projection: Ronove: Dictate reaching Far and Distant Characters isn't built (the Seal of Ars Goetia's Ronove isn't built) (v0.7.208.0)"
   },
-  "Magic|Passive|- Ronove: Dictate": {
-   "s": "gap",
-   "why": "Projection: Ronove: Dictate reaching Far and Distant Characters isn't built (the Seal of Ars Goetia's Ronove isn't built) (v0.7.208.0)"
-  },
   "Magic|Passive|- Hypnotic Suggestion": {
    "s": "built",
    "where": "entry Projection (its data / registry record)"
@@ -34006,10 +33741,6 @@
    "s": "built",
    "where": "entry Stillness (its data / registry record)"
   },
-  "Magic|Corruption Stage: Blessed|- Sabnock: Strange Illness #3": {
-   "s": "gap",
-   "why": "Stillness: preventing Sabnock: Strange Illness isn't built (claim check v35)"
-  },
   "Magic|Corruption Stage: Blessed|- Temporary Roll Penalties Earned During Battle #3": {
    "s": "built",
    "where": "entry Stillness (its data / registry record)"
@@ -34609,10 +34340,6 @@
   "Magic|Disenchant|Additionally, it can be used to undo the Effects imposed by the following:": {
    "s": "built",
    "where": "entry Disenchant (its data / registry record)"
-  },
-  "Magic|Disenchant|- Berith: All That Glitters": {
-   "s": "gap",
-   "why": "Disenchant: undoing Berith: All That Glitters (Seal: Berith's gold transmutation isn't built) (claim check v52)"
   },
   "Magic|Disenchant|- Fashionista": {
    "s": "built",
@@ -37802,10 +37529,6 @@
    "s": "built",
    "where": "entry Mouthful (its data / registry record)"
   },
-  "Physical|Passive|- Ronove: Dictate": {
-   "s": "gap",
-   "why": "Mouthful: Ronove: Dictate has no record (the Seal isn't built) (claim check v32)"
-  },
   "Physical|Passive|- Hypnotic Suggestion": {
    "s": "built",
    "where": "entry Mouthful (its data / registry record)"
@@ -39081,10 +38804,6 @@
   "Curses|Koinos Kosmos|Otherworldly Entity | Roll Penalties from Soul are Removed.": {
    "s": "built",
    "where": "Refined Gold (refinedHas, reg/mods-tsuku.js; resOn / masteryOn and the Improved-only hooks; checks pbF5.*)"
-  },
-  "Curses|Koinos Kosmos|Faithful Companion | Main Stats are Doubled.": {
-   "s": "gap",
-   "why": "Faithful Companion's Companion sheet isn't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0)"
   },
   "Curses|Koinos Kosmos|Hard Worker | EP Gain is Doubled.": {
    "s": "built",

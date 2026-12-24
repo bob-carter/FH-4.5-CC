@@ -49498,5 +49498,305 @@
    "b": "Body",
    "q": "- Regardless of how closely attached they are to the Host, they are still their own separate entity with their own HP and AP. All Characteristics, Passive Traits, Status Effects, and Roll Modifiers that affect the Host will not affect the Symbiont. Likewise, anything that affects the Symbiont will not affect the Host. The exception is anything that can Change the Position of the Symbiont or Host. Moving one will affect the other one as they cannot be separated."
   }
+ ],
+ "v290.dictWho": [
+  {
+   "b": "Items",
+   "q": "Allows Any Character to speak to Magic as long as they are Near Ronove. They can Dictate the behavior of Spells to invoke a Number of Different Effects for 0 AP. These Effects last 1 Turn and can be used Once per Turn. Only Spells Cast or present Near the Summoner are Affected."
+  },
+  {
+   "b": "Items",
+   "q": "Choose Only One Per Use Of Dictate  | Effects  Cease | All Sustained Spells are Canceled."
+  }
+ ],
+ "v290.dictCease": [
+  {
+   "b": "Items",
+   "q": "Cease | All Sustained Spells are Canceled."
+  }
+ ],
+ "v290.dictRoll": [
+  {
+   "b": "Items",
+   "q": "Aim True | All Spells using Offensive Rolls gain +100 to their Roll."
+  },
+  {
+   "b": "Items",
+   "q": "Falter | All Spells using Offensive Rolls gain -100 to their Roll."
+  }
+ ],
+ "v290.dictDmg": [
+  {
+   "b": "Items",
+   "q": "Do No Harm | Damaging Spells will inflict Zero Damage."
+  },
+  {
+   "b": "Items",
+   "q": "Boast | Spell Damage is Doubled."
+  }
+ ],
+ "v290.dictMe": [
+  {
+   "b": "Items",
+   "q": "To Me | Spells Targeting Characters Near Summoner will Target them instead."
+  }
+ ],
+ "v290.dictProt": [
+  {
+   "b": "Items",
+   "q": "Protect | Mana Barrier Spells will Automatically Succeed."
+  }
+ ],
+ "v290.dictCross": [
+  {
+   "b": "Items",
+   "q": "Allows Any Character to speak to Magic as long as they are Near Ronove. They can Dictate the behavior of Spells to invoke a Number of Different Effects for 0 AP. These Effects last 1 Turn and can be used Once per Turn. Only Spells Cast or present Near the Summoner are Affected."
+  }
+ ],
+ "v290.dictMouth": [
+  {
+   "b": "Physical",
+   "q": "- Ronove: Dictate"
+  }
+ ],
+ "v290.dictSilence": [
+  {
+   "b": "Magic",
+   "q": "- Ronove: Dictate"
+  }
+ ],
+ "v290.dictFar": [
+  {
+   "b": "Magic",
+   "q": "- Ventriloquist - Draconic Spirit: Debilitating Roar - Ronove: Dictate"
+  },
+  {
+   "b": "Items",
+   "q": "- Draconic Spirit: Debilitating Roar - Ronove: Dictate"
+  },
+  {
+   "b": "Items",
+   "q": "- Purson: Enochian - Ronove: Dictate"
+  }
+ ],
+ "v290.dictUI": [
+  {
+   "b": "Items",
+   "q": "Allows Any Character to speak to Magic as long as they are Near Ronove. They can Dictate the behavior of Spells to invoke a Number of Different Effects for 0 AP. These Effects last 1 Turn and can be used Once per Turn. Only Spells Cast or present Near the Summoner are Affected."
+  }
+ ],
+ "v290.sab": [
+  {
+   "b": "Items",
+   "q": "Upon being Summoned, All Opponents are infected with a Strange Illness. 5 True Damage to All Body Parts for Every 1 AP they use. This Strange Illness will persist even after Sabnock is no longer present."
+  }
+ ],
+ "v290.sabImm": [
+  {
+   "b": "Items",
+   "q": "Characters with the following are Immune:  - Undead - Avatar - Metallic Frame - R.A.P.E - Apparition"
+  }
+ ],
+ "v290.sabEnd": [
+  {
+   "b": "Items",
+   "q": "Lasts until the End of Battle. Defeating the Summoner, Destroying the Seal, or getting a hold of the Seal will Cancel Strange Illness."
+  }
+ ],
+ "v290.sabStill": [
+  {
+   "b": "Magic",
+   "q": "- Negative Effects from Apothecary - Sabnock: Strange Illness"
+  }
+ ],
+ "v290.gold": [
+  {
+   "b": "Items",
+   "q": "Can Transmute All Items on a Character into Gold for 1 AP. This Effect will persist even after Berith has Disappeared. Lasts until the End of Battle. Only Items that can be Targeted can be transmuted into Gold."
+  },
+  {
+   "b": "Items",
+   "q": "- Quadruple Weight."
+  },
+  {
+   "b": "Items",
+   "q": "- Quarter ID (Rounded Down). Cannot go below 1."
+  },
+  {
+   "b": "Items",
+   "q": "- All Item Abilities are Disabled."
+  }
+ ],
+ "v290.goldEnd": [
+  {
+   "b": "Items",
+   "q": "Can Transmute All Items on a Character into Gold for 1 AP. This Effect will persist even after Berith has Disappeared. Lasts until the End of Battle. Only Items that can be Targeted can be transmuted into Gold."
+  }
+ ],
+ "v290.goldDis": [
+  {
+   "b": "Magic",
+   "q": "- Berith: All That Glitters"
+  }
+ ],
+ "v290.thFill": [
+  {
+   "b": "Items",
+   "q": "Good for the environment! Filling a Thermos Costs 1 AP. It can hold only One of the following inside at a time:"
+  },
+  {
+   "b": "Items",
+   "q": "Keeps the Liquid inside at the perfect temperature to enjoy. Doubles their Turn Duration. Multiple Liquid Consumables cannot be mixed together in the Same Thermos."
+  }
+ ],
+ "v290.thLiq": [
+  {
+   "b": "Items",
+   "q": "Keeps the Liquid inside at the perfect temperature to enjoy. Doubles their Turn Duration. Multiple Liquid Consumables cannot be mixed together in the Same Thermos."
+  }
+ ],
+ "v290.thForce": [
+  {
+   "b": "Items",
+   "q": "Keeps the Liquid inside at the perfect temperature to enjoy. Doubles their Turn Duration. Multiple Liquid Consumables cannot be mixed together in the Same Thermos."
+  }
+ ],
+ "v290.thApo": [
+  {
+   "b": "Items",
+   "q": "Great for securing volatile substances. Doubles both One-Time and Lingering Effects. Multiple Concoctions cannot be mixed together in the Same Thermos."
+  }
+ ],
+ "v290.thMilk": [
+  {
+   "b": "Items",
+   "q": "Allows it to be stored for later use. Milk can be collected from either Themselves or Near Characters who have Lactated within the past 2 Turns. If the Character has Any Lactokinesis Spells, they can collect from Distant and Far Characters as well."
+  },
+  {
+   "b": "Items",
+   "q": "The Max Amount of MJ a Thermos can hold is 100."
+  },
+  {
+   "b": "Base",
+   "q": "- Thermos"
+  }
+ ],
+ "v290.thLacto": [
+  {
+   "b": "Items",
+   "q": "Allows it to be stored for later use. Milk can be collected from either Themselves or Near Characters who have Lactated within the past 2 Turns. If the Character has Any Lactokinesis Spells, they can collect from Distant and Far Characters as well."
+  }
+ ],
+ "v290.thLost": [
+  {
+   "b": "Items",
+   "q": "Good for the environment! Filling a Thermos Costs 1 AP. It can hold only One of the following inside at a time:"
+  }
+ ],
+ "v290.comp": [
+  {
+   "b": "Soul",
+   "q": "All Offensive, Evasion, Escape, Struggle, and Resistance Rolls are done with a 100 Sided Dice. All Companions have the following Default Stats:"
+  },
+  {
+   "b": "Soul",
+   "q": "- 25 HP"
+  },
+  {
+   "b": "Soul",
+   "q": "- 250 MP"
+  },
+  {
+   "b": "Soul",
+   "q": "- 5 MR"
+  },
+  {
+   "b": "Soul",
+   "q": "- 2 Base Physical Damage"
+  },
+  {
+   "b": "Soul",
+   "q": "- 1 AP"
+  },
+  {
+   "b": "Soul",
+   "q": "- 1 Trait"
+  }
+ ],
+ "v290.compUp": [
+  {
+   "b": "Curses",
+   "q": "Faithful Companion | Main Stats are Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Faithful Companion | Main Stats are Doubled."
+  }
+ ],
+ "v290.compNo": [
+  {
+   "b": "Soul",
+   "q": "They are Incompatible with the following Traits:  - All Sensitivity Traits - All Style Traits - All Curse Traits"
+  },
+  {
+   "b": "Soul",
+   "q": "Non-Human is the only Body Characteristics that can be given."
+  },
+  {
+   "b": "Soul",
+   "q": "Most Soul Characteristics can be given. The exceptions are the following:  - Idios Kosmos  - Prodigious Spellslinger - Miasma Immunity - Perfect Miasma Control - Magical Girl Transformation - Silver Heart - Tarnished Heart - Special - Early Sacrifice Exchange"
+  },
+  {
+   "b": "Soul",
+   "q": "- Koinos Kosmos  - Inked - Tainted - Tool Conversion - Minion Recruitment - Otherworldly Entity - Faithful Companion - Hard Worker"
+  }
+ ],
+ "v290.compHeal": [
+  {
+   "b": "Soul",
+   "q": "Their Companion will be Defeated and unable to participate in the Battle if their Main Body HP is Depleted. Their HP will be Fully Restored after the Battle has Ended."
+  }
+ ],
+ "v290.compLv": [
+  {
+   "b": "Soul",
+   "q": "Companions can be Leveled up with EP in the same way as a Heroine or Villain. All EP must be split between the Character and their Companion. This will Restore their Mana and HP to Full. Every Level Up will grant them the option to choose Two of Five Permanent Upgrades; Health Points (HP), Mana Meter (MM), Mana Recovery (MR), Base Physical Damage, Action Point (AP), and Trait. Two of the Same Upgrade can be chosen."
+  },
+  {
+   "b": "Soul",
+   "q": "| Upgrade  HP | +25 Max Health"
+  },
+  {
+   "b": "Soul",
+   "q": "MM | +250 Max Mana Meter"
+  },
+  {
+   "b": "Soul",
+   "q": "MR | +5 Mana Every Turn"
+  },
+  {
+   "b": "Soul",
+   "q": "Base Physical Damage | +2"
+  },
+  {
+   "b": "Soul",
+   "q": "AP | +1"
+  },
+  {
+   "b": "Soul",
+   "q": "Trait | +1"
+  }
+ ],
+ "v290.compEP": [
+  {
+   "b": "Soul",
+   "q": "Companions can be Leveled up with EP in the same way as a Heroine or Villain. All EP must be split between the Character and their Companion. This will Restore their Mana and HP to Full. Every Level Up will grant them the option to choose Two of Five Permanent Upgrades; Health Points (HP), Mana Meter (MM), Mana Recovery (MR), Base Physical Damage, Action Point (AP), and Trait. Two of the Same Upgrade can be chosen."
+  }
+ ],
+ "v290.compStage": [
+  {
+   "b": "Soul",
+   "q": "All Traits that require a Specific Stage of Corruption can be used."
+  }
  ]
 }

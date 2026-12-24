@@ -3017,7 +3017,9 @@ const mtPE = st => {
   return (
     !!o &&
     peRolls(BYKEY[o.key]).includes("LEW") &&
-    (st.id.type === "Enemy" || STAGE_ORDER.indexOf(computeFor(st).stage) >= STAGE_ORDER.indexOf("Blemished"))
+    (st.id.type === "Enemy" ||
+      !!st.cur.compOf ||
+      STAGE_ORDER.indexOf(computeFor(st).stage) >= STAGE_ORDER.indexOf("Blemished"))
   );
 };
 const mtLeft = st => {
