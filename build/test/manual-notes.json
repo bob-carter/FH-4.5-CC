@@ -48,11 +48,6 @@
  "Prehensile Tail": null,
  "Animalistic": null,
  "Shan": null,
- "Cryptoid Symbiont": {
-  "s": "open",
-  "w": "",
-  "m": "Run the Symbiont on its own tab, with its own HP and AP; it pays its Spells from the Host."
- },
  "Unconditional Love": {
   "s": "narrative",
   "w": "",

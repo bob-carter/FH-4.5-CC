@@ -49068,5 +49068,435 @@
    "b": "Soul",
    "q": "Energized Rolls Cost an Extra 1 AP! An Energized Trait that requires AP to use will not Cost Extra AP! Passive Traits that do not Cost AP, however, will remain dormant until the Character announces them to the world for 1 AP! Once they do, they will bestow their powers to the Character for 3 Turns before needing to be renewed! Only One Energized Passive Trait can be active at a time!"
   }
+ ],
+ "v289.sheet": [
+  {
+   "b": "Body",
+   "q": "- A strange, almost formless creature has taken a liking to your Character and has permanently attached itself to their Body. There are many different kinds of Symbionts, each categorized depending on their Type, Food Source, and Behavior."
+  },
+  {
+   "b": "Body",
+   "q": "- Regardless of how closely attached they are to the Host, they are still their own separate entity with their own HP and AP. All Characteristics, Passive Traits, Status Effects, and Roll Modifiers that affect the Host will not affect the Symbiont. Likewise, anything that affects the Symbiont will not affect the Host. The exception is anything that can Change the Position of the Symbiont or Host. Moving one will affect the other one as they cannot be separated."
+  },
+  {
+   "b": "Body",
+   "q": "- There are Two Different Types of Symbionts; Internal and External. Which Type they are will Determine their Max HP and what Actions they are capable of making."
+  }
+ ],
+ "v289.move": [
+  {
+   "b": "Body",
+   "q": "- Regardless of how closely attached they are to the Host, they are still their own separate entity with their own HP and AP. All Characteristics, Passive Traits, Status Effects, and Roll Modifiers that affect the Host will not affect the Symbiont. Likewise, anything that affects the Symbiont will not affect the Host. The exception is anything that can Change the Position of the Symbiont or Host. Moving one will affect the other one as they cannot be separated."
+  }
+ ],
+ "v289.spell": [
+  {
+   "b": "Body",
+   "q": "- All Symbionts are capable of Casting Spells, but must draw the Cost from their Host and can only use Spells that the Host has in their possession."
+  }
+ ],
+ "v289.hpI": [
+  {
+   "b": "Body",
+   "q": "Internal Symbionts are frail creatures, their Max HP a measly fraction of the Host Max HP. The Formula for their HP is the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Host Max HP ÷ 20 = Symbiont Max HP (Rounded Up)"
+  }
+ ],
+ "v289.hpE": [
+  {
+   "b": "Body",
+   "q": "External Symbionts are quite hardy, their Max HP based on the Host Max SP. The Formula for their HP is the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Host Max SP x 2 = Symbiont Max HP (Rounded Up)"
+  }
+ ],
+ "v289.emerge": [
+  {
+   "b": "Body",
+   "q": "Symbionts of this Type primarily live inside the Host, either inhabiting their Womb, Lower Intestines, or Stomach. When they need to interact with the environment outside of their Host, they will extend a part of themselves out of the Orifice of the Host in the form of a Tentacle. This would be the Pussy, Ass, or Mouth respectively. To emerge from an Orifice, it must be Exposed."
+  }
+ ],
+ "v289.block": [
+  {
+   "b": "Body",
+   "q": "It cannot emerge from an Orifice that is being Penetrated nor can anything Penetrate an Orifice while they are emerged from it."
+  }
+ ],
+ "v289.hidden": [
+  {
+   "b": "Body",
+   "q": "Because they mostly spend their time Hidden inside their Host, they can only be Targeted during the brief periods they emerge from an Orifice. They can return back inside for 0 AP as long as they haven’t performed Any Actions on that Same Turn."
+  }
+ ],
+ "v289.act": [
+  {
+   "b": "Body",
+   "q": "All Rolls will be done with a 100 Sided Dice. They must emerge from an Orifice if they wish to perform Any Actions."
+  }
+ ],
+ "v289.tent": [
+  {
+   "b": "Body",
+   "q": "Their Symbiont Tentacle will have the Same Basic Properties as a Normal Tentacle. This includes the Offensive Penalty when Targeted, allowing Evasion for the Host when Binding, and its ability to Penetrate. They can be very aggressive, capable of using Offensive Rolls to defend their Host. Although All Internal Symbionts can use Violate Rolls, only those with the Infector Behavior can Ejaculate."
+  }
+ ],
+ "v289.bind": [
+  {
+   "b": "Body",
+   "q": "Their Symbiont Tentacle will have the Same Basic Properties as a Normal Tentacle. This includes the Offensive Penalty when Targeted, allowing Evasion for the Host when Binding, and its ability to Penetrate. They can be very aggressive, capable of using Offensive Rolls to defend their Host. Although All Internal Symbionts can use Violate Rolls, only those with the Infector Behavior can Ejaculate."
+  }
+ ],
+ "v289.dmg": [
+  {
+   "b": "Body",
+   "q": "The Amount of Physical Damage it can inflict is Equal to their Max HP. Spell Damage is, however, the same as their Host."
+  },
+  {
+   "b": "Body",
+   "q": "All Rolls will be done with a 100 Sided Dice. They must emerge from an Orifice if they wish to perform Any Actions."
+  }
+ ],
+ "v289.cloth": [
+  {
+   "b": "Body",
+   "q": "- External"
+  },
+  {
+   "b": "Body",
+   "q": "- Main Attribute - - Symbionts of this Type live outside the Host, forming a Second Skin over their Body. Curiously, they hate Clothing and will prevent the Host from wearing any. Instead, using their malleable form, they will metamorphose themselves into something that resembles Clothing. The Symbiont can freely shift itself to Cover or Expose any of the Host’s Body Parts for 1 AP."
+  }
+ ],
+ "v289.shift": [
+  {
+   "b": "Body",
+   "q": "- Symbionts of this Type live outside the Host, forming a Second Skin over their Body. Curiously, they hate Clothing and will prevent the Host from wearing any. Instead, using their malleable form, they will metamorphose themselves into something that resembles Clothing. The Symbiont can freely shift itself to Cover or Expose any of the Host’s Body Parts for 1 AP."
+  }
+ ],
+ "v289.areas": [
+  {
+   "b": "Body",
+   "q": "- The below Tracking Table can be used to note what Body Parts are Covered. Any Body Part that is meant to be Exposed can be left blank. Extra Body Parts can be added as needed for Characters with Bestial and Fantastical Characteristics."
+  },
+  {
+   "b": "Body",
+   "q": "- A Covered Chest protects both Breasts and Nipples. The Main Body is not considered Covered unless Both Chest and Stomach are Covered. Likewise, Arms and Legs are not considered Covered unless Both Upper and Lower parts are Covered."
+  },
+  {
+   "b": "Body",
+   "q": "Head | Oral | Shoulders | Right Upper Arm | Right Lower Arm | Left Upper Arm | Left Lower Arm | Chest | Stomach | Genitalia | Ass | Hips | Right Upper Leg | Right Lower Leg | Left Upper Leg | Left Lower Leg |"
+  }
+ ],
+ "v289.immune": [
+  {
+   "b": "Body",
+   "q": "Covered Body Parts are Immune to Lewd, Violate, and Curse. All Direct Damage to a Covered Body Part will only harm the Symbiont. Once its HP has been Reduced to Zero, everything will be left Exposed."
+  },
+  {
+   "b": "Body",
+   "q": "- A Covered Chest protects both Breasts and Nipples. The Main Body is not considered Covered unless Both Chest and Stomach are Covered. Likewise, Arms and Legs are not considered Covered unless Both Upper and Lower parts are Covered."
+  }
+ ],
+ "v289.skin": [
+  {
+   "b": "Body",
+   "q": "Covered Body Parts are Immune to Lewd, Violate, and Curse. All Direct Damage to a Covered Body Part will only harm the Symbiont. Once its HP has been Reduced to Zero, everything will be left Exposed."
+  }
+ ],
+ "v289.notcloth": [
+  {
+   "b": "Body",
+   "q": "Keep in mind that just because it looks like Clothing that doesn’t mean it is. Everything that affects Clothing will not affect it. This includes the protection afforded by SP."
+  }
+ ],
+ "v289.assist": [
+  {
+   "b": "Body",
+   "q": "Fitting their more defensive nature, they have more of a focus on keeping their Host safe from outside harm. When Targeted with Offensive Rolls, they can assist their Host by making a Reactionary Roll with a 100 Sided Dice for 1 AP and adding the Result to what the Host has Rolled. They can also make Reactionary Rolls without needing the Host to Roll as long as the Roll hasn’t been Disabled for the Host."
+  }
+ ],
+ "v289.solo": [
+  {
+   "b": "Body",
+   "q": "- Regardless of how closely attached they are to the Host, they are still their own separate entity with their own HP and AP. All Characteristics, Passive Traits, Status Effects, and Roll Modifiers that affect the Host will not affect the Symbiont. Likewise, anything that affects the Symbiont will not affect the Host. The exception is anything that can Change the Position of the Symbiont or Host. Moving one will affect the other one as they cannot be separated."
+  }
+ ],
+ "v289.castE": [
+  {
+   "b": "Body",
+   "q": "They can also assist by Casting Spells. Unfortunately, they can only Cast on Themselves or their Host."
+  }
+ ],
+ "v289.ap": [
+  {
+   "b": "Body",
+   "q": "- There are Five Different Food Sources a Symbiont will exclusively Feed on; Mana, Pussy Juices, Breast Milk, Cum, and Blood. For Symbionts, AP is a finite resource that is not renewed unless they Feed. Additionally, Feeding will Restore HP to them, giving them 20% (Rounded Down) of their Max HP."
+  },
+  {
+   "b": "Body",
+   "q": "- A Symbiont can hold a Max of 4 AP. The AP Cost for Feeding is Zero, but it can only Feed Once per Turn. How they Feed depends on whether they Feed from a Host, Ally, or Opponent. Feeding on an Ally or Opponent requires them to be Near."
+  }
+ ],
+ "v289.feed": [
+  {
+   "b": "Body",
+   "q": "- A Symbiont can hold a Max of 4 AP. The AP Cost for Feeding is Zero, but it can only Feed Once per Turn. How they Feed depends on whether they Feed from a Host, Ally, or Opponent. Feeding on an Ally or Opponent requires them to be Near."
+  },
+  {
+   "b": "Body",
+   "q": "- There are Five Different Food Sources a Symbiont will exclusively Feed on; Mana, Pussy Juices, Breast Milk, Cum, and Blood. For Symbionts, AP is a finite resource that is not renewed unless they Feed. Additionally, Feeding will Restore HP to them, giving them 20% (Rounded Down) of their Max HP."
+  }
+ ],
+ "v289.who": [
+  {
+   "b": "Body",
+   "q": "| Condition Host | Can be used freely. Ally | Ally must be willing. Opponent | Needs to be used together with an Offensive Roll from either the Symbiont or Host. Roll must be Successful to Feed."
+  }
+ ],
+ "v289.opp": [
+  {
+   "b": "Body",
+   "q": "| Condition Host | Can be used freely. Ally | Ally must be willing. Opponent | Needs to be used together with an Offensive Roll from either the Symbiont or Host. Roll must be Successful to Feed."
+  }
+ ],
+ "v289.foods": [
+  {
+   "b": "Body",
+   "q": "The easiest to obtain. Each Feed will absorb 100 Mana in exchange for 1 AP. Against an Opponent, Any Successful Physical Offensive Roll will allow it to Feed."
+  },
+  {
+   "b": "Body",
+   "q": "Against an Opponent, Any Successful Physical Lewd or Violate Roll will allow it to Feed."
+  },
+  {
+   "b": "Body",
+   "q": "- White gold. Each Feed will grant 1 AP per 40 MJ drunk. Feeding directly from the source will cause the Target to make a Nipple Sensitivity Roll. Against an Opponent, Only a Successful Physical Lewd Roll will allow it to Feed."
+  },
+  {
+   "b": "Body",
+   "q": "- It loves the bitter taste. Each Feed will cause the Target to make a Cock Sensitivity Roll and earn them 4 AP per Ejaculation. Against an Opponent, Any Successful Physical Lewd or Violate Roll will allow it to Feed."
+  },
+  {
+   "b": "Body",
+   "q": "- A drink to die for. Each Feed will grant 1 AP per 20 HP lost from the Target’s Max HP. Against an Opponent, Any Successful Physical Attack, Lewd, or Violate Roll while the Opponent is Bleeding will allow it to Feed."
+  }
+ ],
+ "v289.mana": [
+  {
+   "b": "Body",
+   "q": "The easiest to obtain. Each Feed will absorb 100 Mana in exchange for 1 AP. Against an Opponent, Any Successful Physical Offensive Roll will allow it to Feed."
+  }
+ ],
+ "v289.pj": [
+  {
+   "b": "Body",
+   "q": "A tasty nectar found flowing from succulent lips. Each Feed will cause the Target to make a Pussy Sensitivity Roll and earn them AP based on the Result."
+  },
+  {
+   "b": "Body",
+   "q": "1 ~ 25 | 1 26 ~ 50 | 2 51 ~ 75 | 3 76 ~ 100 | 4"
+  },
+  {
+   "b": "Body",
+   "q": "Against an Opponent, Any Successful Physical Lewd or Violate Roll will allow it to Feed."
+  }
+ ],
+ "v289.milk": [
+  {
+   "b": "Body",
+   "q": "- Breast Milk - - White gold. Each Feed will grant 1 AP per 40 MJ drunk. Feeding directly from the source will cause the Target to make a Nipple Sensitivity Roll. Against an Opponent, Only a Successful Physical Lewd Roll will allow it to Feed."
+  }
+ ],
+ "v289.cum": [
+  {
+   "b": "Body",
+   "q": "- Cum - - It loves the bitter taste. Each Feed will cause the Target to make a Cock Sensitivity Roll and earn them 4 AP per Ejaculation. Against an Opponent, Any Successful Physical Lewd or Violate Roll will allow it to Feed."
+  }
+ ],
+ "v289.blood": [
+  {
+   "b": "Body",
+   "q": "- Blood - - A drink to die for. Each Feed will grant 1 AP per 20 HP lost from the Target’s Max HP. Against an Opponent, Any Successful Physical Attack, Lewd, or Violate Roll while the Opponent is Bleeding will allow it to Feed."
+  }
+ ],
+ "v289.mutual": [
+  {
+   "b": "Body",
+   "q": "The Symbiont forms a relationship that is mutually beneficial for itself and the Host. Any AP it gains through Feeding can be passed to Host for 0 AP. This AP must be used on the Same Turn it was granted to the Host."
+  }
+ ],
+ "v289.para": [
+  {
+   "b": "Body",
+   "q": "The Symbiont forms a relationship that mostly benefits itself at the expense of the Host. Not only will it refuse to Feed on anyone except the Host, but its Feeding will be more taxing. This results in an increase to their Max AP from 4 to 8 and HP Restored being upped to 40% (Rounded Down) of their Max HP."
+  },
+  {
+   "b": "Body",
+   "q": "| Condition Mana | Will absorb 150 Mana in exchange for 2 AP. Pussy Juices | AP gained is Doubled in exchange for Doubling the Damage and Mana Loss from Sensitivity Rolls. Breast Milk Cum Blood | 2 AP per 30 HP lost from the Target’s Max HP."
+  }
+ ],
+ "v289.para2": [
+  {
+   "b": "Body",
+   "q": "| Condition Mana | Will absorb 150 Mana in exchange for 2 AP. Pussy Juices | AP gained is Doubled in exchange for Doubling the Damage and Mana Loss from Sensitivity Rolls. Breast Milk Cum Blood | 2 AP per 30 HP lost from the Target’s Max HP."
+  }
+ ],
+ "v289.behs": [
+  {
+   "b": "Body",
+   "q": "- Food Source - - There are Five Different Food Sources a Symbiont will exclusively Feed on; Mana, Pussy Juices, Breast Milk, Cum, and Blood. For Symbionts, AP is a finite resource that is not renewed unless they Feed. Additionally, Feeding will Restore HP to them, giving them 20% (Rounded Down) of their Max HP."
+  },
+  {
+   "b": "Body",
+   "q": "- Behavior - - There are Four Behaviors a Symbiont could exhibit; Mutualism, Parasitic, Infector, and Sapient."
+  }
+ ],
+ "v289.larvaI": [
+  {
+   "b": "Body",
+   "q": "Infector"
+  },
+  {
+   "b": "Body",
+   "q": "The Symbiont uses the Host as a vector to implant others with its offspring. It will create Symbiont Larvae, a Unique Item, and compel the Host to seek out suitable incubators by rewarding them with transforming those implanted into their thrall. Although it is considered an Item, it is a living being. As such, it has HP instead of OD."
+  },
+  {
+   "b": "Body",
+   "q": "The method to implant a Symbiont Larvae depends on the Symbiont Type."
+  },
+  {
+   "b": "Body",
+   "q": "Internal The Symbiont can release a Larvae while at Any Stage of Penetration for 1 AP."
+  }
+ ],
+ "v289.larvaE": [
+  {
+   "b": "Body",
+   "q": "External One Larvae will mysteriously appear in their Inventory every time they have a Successful Short Rest or Long Rest. It can be Placed at the entrance of an Exposed Pussy, Ass, or Mouth with a Successful Violate Roll. This will put it at Stage 1 Penetration."
+  }
+ ],
+ "v289.larvaT": [
+  {
+   "b": "Body",
+   "q": "This cute worm-like creature doesn’t move much and will remain mostly content wiggling about unless placed inside somewhere suitable for it to grow. When stuck at the entrance or inside a Pussy, Ass, or Mouth of a Suitable Incubator, it will attempt to bury itself deep inside the Character. Once per Turn, it will make a Violate Roll with a 100 Sized Dice with No Modifiers."
+  },
+  {
+   "b": "Body",
+   "q": "Symbiont Larvae Weight: Feather | Held | HP: 1/1"
+  }
+ ],
+ "v289.pull": [
+  {
+   "b": "Body",
+   "q": "Symbiont Larvae are very weak and can be easily Removed for 1 AP before Stage 5 Penetration. At Stage 5 and 6, Characters will need to spend 2 AP and make an Escape Roll Equal or Greater than 50 to Remove it. Allies can Remove the Symbiont Larvae as well."
+  }
+ ],
+ "v289.slave": [
+  {
+   "b": "Body",
+   "q": "If it reaches Stage 6 Penetration, it will begin secreting an incredibly powerful mix of brainwashing fluids and aphrodisiac in an attempt to make the Character Surrender. As long as the Symbiont Larvae is inside them, they will need to make a Resistance Roll Equal or Greater than 80 at the Beginning of Every Turn to be able to make Any Actions. A Failed Roll will have them become an Obedient Slave towards whoever is the ‘parent’ of the Larvae."
+  }
+ ],
+ "v289.taken": [
+  {
+   "b": "Body",
+   "q": "Anybody trying to attempt to Remove the Symbiont Larvae once it has taken over will need to make a Successful Attack Roll first against the now brainwashed Character."
+  }
+ ],
+ "v289.adult": [
+  {
+   "b": "Body",
+   "q": "The Larvae will grow quickly into an adult after a Long Rest, releasing the Character from their brainwashing and giving them the Cryptoid Symbiont Characteristic."
+  }
+ ],
+ "v289.reward": [
+  {
+   "b": "Body",
+   "q": "The Symbiont seems to have its own agenda and will mentally influence the Host to encourage Feeding on others by rewarding the Host with dopamine hits."
+  },
+  {
+   "b": "Body",
+   "q": "| Reward | Override Roll Strength 0 AP | +4 EP | 80 1 AP | +3 EP | 60 2 AP | +2 EP | 40 3 AP | +1 EP | 20 4 AP | +0 EP | N/A"
+  }
+ ],
+ "v289.over": [
+  {
+   "b": "Body",
+   "q": "It will try to Override the Host in Battle Every Three Turns. This is reset upon Feeding and the threat of being Overtaken is removed when the Symbiont is at Max 4 AP. When it tries to Override, the Host can prevent it with a Resistance Roll Equal or Greater than the Override Roll Strength."
+  },
+  {
+   "b": "Body",
+   "q": "| Reward | Override Roll Strength 0 AP | +4 EP | 80 1 AP | +3 EP | 60 2 AP | +2 EP | 40 3 AP | +1 EP | 20 4 AP | +0 EP | N/A"
+  }
+ ],
+ "v289.six": [
+  {
+   "b": "Body",
+   "q": "If it manages to Override the Host, it will perform one of Five Different Actions. Which Actions are performed is decided with a 6 Sided Dice Roll. This Roll is done Every Two Turns while they have control."
+  },
+  {
+   "b": "Body",
+   "q": "| Actions 1 | Feeding or Actions that will give it the opportunity to Feed. 2 | Only use Lewd or Violate Rolls. 3 | Only use Physical Attacks or Grapples. 4 | Only use Spells or Neutral Actions. 5 | Prioritize Distancing from Opponents, Healing, and Defensive Actions 6 | Return control to the Host."
+  }
+ ],
+ "v289.gate": [
+  {
+   "b": "Body",
+   "q": "Changing Position and Reactionary Rolls can be used regardless of what is Rolled. Because of its less than fine control over the Body of the Host, All Offensive and Reactionary Rolls have a -10 Penalty."
+  },
+  {
+   "b": "Body",
+   "q": "| Actions 1 | Feeding or Actions that will give it the opportunity to Feed. 2 | Only use Lewd or Violate Rolls. 3 | Only use Physical Attacks or Grapples. 4 | Only use Spells or Neutral Actions. 5 | Prioritize Distancing from Opponents, Healing, and Defensive Actions 6 | Return control to the Host."
+  }
+ ],
+ "v289.reroll": [
+  {
+   "b": "Body",
+   "q": "If it cannot perform the chosen Actions, Reroll."
+  }
+ ],
+ "v289.dead": [
+  {
+   "b": "Body",
+   "q": "If the Host is Defeated or placed under the control of another, the Symbiont can assume control as well. Any 6 Rolled will be Rerolled."
+  },
+  {
+   "b": "Body",
+   "q": "When controlling a Defeated Host, they will have 4 Turns until they exhaust themselves and become unable to continue the Battle. This can be reset by Feeding."
+  }
+ ],
+ "v289.ctl": [
+  {
+   "b": "Body",
+   "q": "If the Host is Defeated or placed under the control of another, the Symbiont can assume control as well. Any 6 Rolled will be Rerolled."
+  }
+ ],
+ "v289.incomp": [
+  {
+   "b": "Body",
+   "q": "When controlling a Defeated Host, they will have 4 Turns until they exhaust themselves and become unable to continue the Battle. This can be reset by Feeding. Incompatible with Metallic Frame and Refined Automatonic Pacification Equipment (R.A.P.E)."
+  }
+ ],
+ "v289.keep": [
+  {
+   "b": "Body",
+   "q": "- Regardless of how closely attached they are to the Host, they are still their own separate entity with their own HP and AP. All Characteristics, Passive Traits, Status Effects, and Roll Modifiers that affect the Host will not affect the Symbiont. Likewise, anything that affects the Symbiont will not affect the Host. The exception is anything that can Change the Position of the Symbiont or Host. Moving one will affect the other one as they cannot be separated."
+  }
+ ],
+ "v289.group": [
+  {
+   "b": "Body",
+   "q": "- Regardless of how closely attached they are to the Host, they are still their own separate entity with their own HP and AP. All Characteristics, Passive Traits, Status Effects, and Roll Modifiers that affect the Host will not affect the Symbiont. Likewise, anything that affects the Symbiont will not affect the Host. The exception is anything that can Change the Position of the Symbiont or Host. Moving one will affect the other one as they cannot be separated."
+  }
+ ],
+ "v289.switch": [
+  {
+   "b": "Body",
+   "q": "- Regardless of how closely attached they are to the Host, they are still their own separate entity with their own HP and AP. All Characteristics, Passive Traits, Status Effects, and Roll Modifiers that affect the Host will not affect the Symbiont. Likewise, anything that affects the Symbiont will not affect the Host. The exception is anything that can Change the Position of the Symbiont or Host. Moving one will affect the other one as they cannot be separated."
+  }
  ]
 }

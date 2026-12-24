@@ -1,12 +1,12 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.288.0 (2026-12-24): 355 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.289.0 (2026-12-24): 261 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 1115 | 0 | 134 |
 | Items | 2646 | 0 | 27 |
-| Body | 1823 | 0 | 110 |
+| Body | 1917 | 0 | 16 |
 | Soul | 1641 | 0 | 11 |
 | Magic | 1809 | 0 | 42 |
 | Physical | 802 | 0 | 17 |
@@ -41,9 +41,8 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Ass Onahole: no behaviour (lines 7311)
 - 1 · Power Armor: an Integrated Magic Trait's Mana Recovery going to the Special Gemstone (Gemstone Host) isn't built (lines 8765)
 
-## Body (110 claims)
+## Body (16 claims)
 
-- 94 · Cryptoid Symbiont: main effect missing (lines 4889, 4891, 4893, 4900 …)
 - 9 · Vore-ior: the stages, their Pleasure, Attack Disabled and the Stage 6 Defeat are applied (v0.7.187.0); the Escape Roll challenge, the full-stomach penalties and the release are not (lines 4862, 4868, 4870, 4872 …)
 - 3 · Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34) (lines 2941, 2953, 2955)
 - 1 · Hyper Sensitive Body: the Upper Portion's places (claim check v50) (lines 97)

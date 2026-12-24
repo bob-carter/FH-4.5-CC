@@ -191,6 +191,8 @@ const clothOwner = c => TABS.find(t => (t.clothes || []).includes(c)) || ST;
 // Serpentine Creature can't wear Pants or Shorts, nor Underwear on the Genitalia (but Strapless or Custom Panties): the reason, or ""
 const SERP_UNDER = [...CLOTH_R.values()].map(r => r.serpUnder).find(Boolean) || [];
 function clothDeny(st, c) {
+  if (c && !st.simpleCloth && symExt(st) && symOK(st))
+    return "An External Symbiont hates Clothing: the Host can't wear any";
   if (c && !st.simpleCloth && c.layer === "Armor" && c.parts && c.parts.Head) {
     const n = ["Whole Body Length", "Rapunzel"].find(x => hasName(st, x));
     if (n) return n + " Hair: no Armor Piece can be Equipped to the Head";

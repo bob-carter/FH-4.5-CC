@@ -1887,6 +1887,41 @@
    "lifetime": "rest",
    "note": "Dramatic Call: a Battle was fought since the last Rest (the Call List is fixed)",
    "cleared": []
+  },
+  "sym": {
+   "lifetime": "saved",
+   "note": "Cryptoid Symbiont: the Host's choices and the Symbiont's state (reg/symbiont.js)",
+   "cleared": []
+  },
+  "symOf": {
+   "lifetime": "saved",
+   "note": "a Symbiont's own sheet: its Host's tab",
+   "cleared": []
+  },
+  "symT": {
+   "lifetime": "saved",
+   "note": "a Symbiont's own sheet: its Type (0 Internal, 1 External)",
+   "cleared": []
+  },
+  "symMM": {
+   "lifetime": "saved",
+   "note": "a Symbiont's own sheet: the Host's Mana it last saw",
+   "cleared": []
+  },
+  "symKeep": {
+   "lifetime": "turn",
+   "note": "a Symbiont's AP over the end of its turn",
+   "cleared": []
+  },
+  "symCum": {
+   "lifetime": "turn",
+   "note": "fed on by a Cum Symbiont this turn: {h, turn, fed}",
+   "cleared": []
+  },
+  "larva": {
+   "lifetime": "saved",
+   "note": "Symbiont Larvae in them [{id, by, hole, stage, hit}]",
+   "cleared": []
   }
  }
 }

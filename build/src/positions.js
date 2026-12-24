@@ -136,7 +136,9 @@ const hordeW = s => (isHorde(s) ? Math.max(1, s.enemy.members | 0) : 1);
 function groupDyn(st) {
   const g = groupOf(st);
   if (!g) return { dyn: "Solo", allies: 0, opps: 0 };
-  const mem = g.members.map(tabOf).filter(s => s && s !== st);
+  // a Symbiont is part of its Host: it doesn't count in the group, and the Group Modifiers don't reach it
+  if (st.cur.symOf) return { dyn: "Solo", allies: 0, opps: 0 };
+  const mem = g.members.map(tabOf).filter(s => s && s !== st && !s.cur.symOf);
   const allies = mem.filter(s => isAlly(s, st)).length,
     opps = mem.length - allies;
   const aw = mem.filter(s => isAlly(s, st)).reduce((a, s) => a + hordeW(s), 0) + hordeW(st),

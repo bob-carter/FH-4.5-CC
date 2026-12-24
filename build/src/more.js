@@ -311,6 +311,7 @@ let placeInRaw = null;
   placeInRaw = pi;
   placeIn = function (st, gid) {
     const r = pi(st, gid);
+    symMoved(st); // a Symbiont and its Host can't be separated
     if (BC_VOLUNTARY === 1 && !st._moving) {
       st._moving = 1;
       try {
@@ -1355,6 +1356,7 @@ function lactSpray(st, c) {
     if (!regFirst("lactManaFree", st)) mana = Math.min(st.cur.mm, fl(b * x));
   } else mj = (fl((c.stats.HP | 0) / 5) * n + tap) * mx; // Total Max HP = the HP stat (user ruling 2026-11-26)
   if (auto("sensMana")) st.cur.mm -= mana;
+  symMilk(st, mj); // a Symbiont drinking it
   const kept = milkKeep(st, mj, TAB_ID(st));
   return (
     "Lactation: " +

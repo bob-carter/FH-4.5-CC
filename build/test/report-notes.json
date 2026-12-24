@@ -97,14 +97,6 @@
    "p": "Each 1000 EP earned: offer a free Chaste Blessing at 50 Strength without the EP surcharge.",
    "kind": "none"
   },
-  "Cryptoid Symbiont": {
-   "x": "A strange, almost formless creature has taken a liking to your Character and has permanently attached itself to their Body. There are many different kinds of Symbionts, each categorized depending on their Type, Food Source, and Behavior. R egardless of how closely attached they are to the Host, they are still their own separate entity with their own HP and AP. All Characteristics, Passive Traits, Status Effects, and ",
-   "blk": "MINION",
-   "kind": "main effect missing",
-   "now": "Internal / External can be picked.",
-   "p": "Open the Symbiont as its own tab with its own HP and AP (spawnTab), kept separate from the host's modifiers.",
-   "missed": 1
-  },
   "Adhesive Bandages": {
    "x": "Perfect for types of small boo-boos. Temporarily Negates Bleed on a\nBody Part as long as the Damage from Bleed is Equal or Less than 10.\nCannot prevent future afflictions of Bleed.",
    "blk": "IEXP",

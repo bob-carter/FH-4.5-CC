@@ -847,6 +847,10 @@ function lewdPart(tC, z) {
 function zoneBlock(t, type, z) {
   if (type !== "LEW" && type !== "VIO") return "";
   {
+    const sy = symZone(t, type, z); // Cryptoid Symbiont
+    if (sy) return sy;
+  }
+  {
     const sb = surfBlock(t, null, z); // Surfaced: only the top half
     if (sb) return sb;
   }
@@ -1755,13 +1759,20 @@ function sendIncoming(info) {
       return;
     }
     {
+      const sy = symNoTarget(t, ST, type); // a Symbiont inside its Host, or a Second Skin
+      if (sy) {
+        immune.push(tabName(t) + " (" + sy + ")");
+        return;
+      }
+    }
+    {
       const zb = !multi && !(rod && rod.rods.includes(t)) && zoneBlock(t, type, R.vsZone || "P");
       if (zb) {
         immune.push(tabName(t) + " (" + zb + ")");
         return;
       }
     }
-    if (type === "CUR" && curseImmune(t)) {
+    if (type === "CUR" && (curseImmune(t) || symCurse(t, R.vsPart))) {
       immune.push(tabName(t));
       return;
     }
@@ -1928,7 +1939,8 @@ function tellAttacker(p, msg) {
 }
 // the Sensitivity Roll a landed Lewd / Violate brings (Accept, or later from its React card: sensReact): its modifiers and the
 // payload's effects on it; returns the log text
-function sensLand(p) {
+const sensLand = p => (p.symFeed ? symSens(p, () => sensLand0(p)) : sensLand0(p)); // a Symbiont's Feed (reg/symbiont.js)
+function sensLand0(p) {
   const R = ST.roll;
   let msg = "";
   const kc = R.cloth;
@@ -2429,6 +2441,11 @@ const ENC_ACT = {
       }
       // armor Damage Negation and the Damage Negation stat (Natural Armor, Scaly Defense): Physical Attacks only; not Armor Piercing / Fulgur
       let armored = !!(shielded && shielded.armored);
+      const sy = symTakes(ST, part, d); // Covered by an External Symbiont: only it is harmed
+      if (sy) {
+        d = 0;
+        msg += sy;
+      }
       const dPre = d; // the damage before armor: each other body part of a Dense hit meets its own armor (multiParts below)
       let comb = false;
       if (
@@ -2466,7 +2483,7 @@ const ENC_ACT = {
         msg += n.txt;
       }
       // nothing reached the limb past a Shield: no Damage Received to add
-      const rd = shielded && !d ? { d: 0, txt: "" } : recvFor(p, d);
+      const rd = (shielded || sy) && !d ? { d: 0, txt: "" } : recvFor(p, d);
       d = rd.d;
       const fh = fxOnHit(part, d, p);
       d = fh[0];

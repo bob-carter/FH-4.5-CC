@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.288.0",
+  "version": "0.7.289.0",
   "changelog": [
+    {
+      "v": "0.7.289.0",
+      "date": "2026-12-24",
+      "notes": [
+        "Cryptoid Symbiont works: pick its Type, Food Source and Behavior in its row on the Build page. It opens as its own sheet beside its Host, with its own HP and AP, and casts the Host's Spells with the Host's Mana.",
+        "Internal ones emerge from an Orifice and roll with a d100. External ones Cover Body Parts (no Clothing), take the damage aimed at them, and help with Reactionary Rolls.",
+        "Feeding, Mutualism, Parasitic, Infector (Symbiont Larvae) and Sapient (the Override) are played by the sheet."
+      ]
+    },
     {
       "v": "0.7.288.0",
       "date": "2026-12-24",

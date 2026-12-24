@@ -1045,7 +1045,7 @@ function compute(st) {
   }
   // Shadow Puppetry: "they possess the Same Number of Body Parts as them": the Shadow's parts are its Caster's
   {
-    const sp = typeof shadowParts === "function" ? shadowParts(st) : null;
+    const sp = (typeof shadowParts === "function" && shadowParts(st)) || symParts(st); // or a Symbiont's body (reg/symbiont.js)
     if (sp) parts.splice(0, parts.length, ...sp.map(p => Object.assign({}, p)));
   }
   // the Extra Parts (Default HP, Doc of 2026-11-21: extra Heads, Arms and Legs, Horns, Tongue, Tails, Snake Body, Tentacles) start at
@@ -1635,7 +1635,7 @@ function compute(st) {
     if (armsBound > 0 && !regRule(st, "multiArmed")) ap = fl(ap / 2);
     if (regRule(st, "multiArmed")) ap -= armsBound;
     R.AP = Math.max(0, ap);
-    let bpdBase = st.cur && st.cur.minionDice ? st.base.BPD | 0 : st.base.BPD || 2; // a Minion: only what its Creator spent
+    let bpdBase = st.cur && (st.cur.minionDice || st.cur.symOf) ? st.base.BPD | 0 : st.base.BPD || 2; // a Minion: only what its Creator spent
     // Professional Warrior: the Default of 2 becomes 10 (Dedicated Warrior: 20); with Stout Strength it is +10 (+20) instead
     if (F.bpdBase) bpdBase = regRule(st, "keepBaseBPD") ? bpdBase + F.bpdBase : F.bpdBase;
     if (F.bpdFromHP) bpdBase = fl(totalHPmax / 10) + (F.bpdBase ? F.bpdBase : 0);
@@ -1808,7 +1808,8 @@ function compute(st) {
     const io = abom && (abom[0].tier | 0) === 2 ? fl(maxOf("Main Body") / 10) : 0;
     const multi = owned.find(([o, e]) => e && e.n === "Multi-Tentacled" && o.on !== false);
     const mv = multi ? vOf(multi[0]) : 0;
-    if ((tP.length || io) && !(abom && (abom[0].tier | 0) < 2)) {
+    // (a Symbiont's Tentacle is all of it: its AP is its own)
+    if ((tP.length || io) && !st.cur.symOf && !(abom && (abom[0].tier | 0) < 2)) {
       const have = tentMains + mv + io, // what the Mains, Multi-Tentacled and Internal Organ Type already added
         want = tP.length + io;
       if (want !== have)
