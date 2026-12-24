@@ -199,6 +199,14 @@ function cxpPart(D) {
   if (L.includes(ST.roll.part)) return ST.roll.part;
   return L.find(n => !ST.bound[n] && C.hpOf(n) > 0) || L[0] || "";
 }
+// the Play page's Using list: only the Method's own parts (U: [part, label])
+function cxpUsing(U) {
+  const s = curSR(),
+    D = s && s.cxp;
+  if (!D || !CXP_METH[D.meth]) return U;
+  if (!CXP_PART[D.meth]) return [[cxpPart(D), D.meth]];
+  return U.filter(u => CXP_PART[D.meth].test(u[0]));
+}
 // Tech Savvy: "Can only affect Cybernetic Body Parts, Metallic Frame, R.A.P.E, Transformative Mech Suit, and Power Armor"
 const cxpTech = (t, part) =>
   computeFor(t).cyber.parts.has(part) ||
@@ -591,14 +599,9 @@ function cxpForm(st, x, D) {
     num1 = (f, k, lab, sub, lo, hi) => cxNum("ui.cx." + f + "." + k, D[f][k], lab, sub, lo, hi),
     groups = [...new Set(CXP_ITEM.map(i => i[1]))];
   return `<div class="cxgrid">
-      <label class="bxtile"><span class="bprtk">Who can be Targeted</span>${sel(
-        "ui.cx.who",
-        CX_WHO.map(w => [w[0], w[0] + " (" + w[1] + ")"]),
-        D.who
-      )}</label>
       ${
         fr
-          ? '<div class="bxtile"><span class="bprtk">Roll</span><span class="small">No Roll needed</span></div>'
+          ? '<div class="bxtile cxwide"><span class="bprtk">Roll</span><span class="small">No Roll needed</span></div>'
           : `<label class="bxtile"><span class="bprtk">Offensive Roll</span>${sel(
               "ui.cx.off",
               ["ATT", "LEW", "CUR", "GRA", "VIO"].map(k => [k, RNAME[k]]),
@@ -609,6 +612,11 @@ function cxpForm(st, x, D) {
               D.def
             )}</label>`
       }
+      <label class="bxtile"><span class="bprtk">Who can be Targeted</span>${sel(
+        "ui.cx.who",
+        CX_WHO.map(w => [w[0], w[0] + " (" + w[1] + ")"]),
+        D.who
+      )}</label>
       <label class="bxtile"><span class="bprtk">Method</span>${sel(
         "ui.cx.meth",
         Object.keys(CXP_METH).map(k => [k, k + " (" + CXP_METH[k][0] + ")"]),

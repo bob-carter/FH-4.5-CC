@@ -306,8 +306,8 @@ body.split .posbar details.sec{margin-bottom:0}
 .panehead .ph2{font-size:12px}
 .panehead .ph2 .bar{flex:1;min-width:60px;max-width:220px;height:7px}
 .panehead .chip{margin:0}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-left:auto}
-.seg button{border:0;border-radius:0;padding:1px 8px;font-size:11px;background:var(--chip)}
+.seg{margin-left:auto}
+.seg button{border:0;border-radius:6px;padding:1px 8px;font-size:11px;background:transparent}
 .seg button.on{background:var(--accent);color:var(--accentText)}
 .jump{display:flex;gap:2px;flex-wrap:wrap}
 .jump a{font-size:12px;color:var(--accent);cursor:pointer;padding:0 6px;border-radius:4px;user-select:none}
@@ -530,8 +530,16 @@ body.beta main{max-width:none;padding:12px}
 body.beta header.top,body.beta.dense header.top{display:block;padding:0}
 .btop1{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:8px 14px}
 .bbrand{font-weight:700;font-size:16px;letter-spacing:.02em}
-.bseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--chip);max-width:100%;flex-wrap:wrap}
-.bseg button,body.dense .bseg button{border:0;border-radius:0;background:transparent;padding:4px 12px;font-size:13px}
+/* v0.7.293 · segmented choices: a tray with the choice raised in it; a row is always filled edge to edge (.kw: beta.js segFit) */
+.bseg,.seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border:0;border-radius:9px;background:var(--chip);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 60%,transparent);max-width:100%}
+.bseg button,body.dense .bseg button{flex:1 1 auto;border:0;border-radius:6px;background:transparent;color:var(--text);padding:3px 11px;font-size:13px;text-align:center;justify-content:center;box-shadow:none}
+.bseg button:hover:not(.on):not(:disabled){background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.bseg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bseg.kw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));min-width:0}
+.bseg.kw>button{grid-column:span 2;white-space:normal;overflow-wrap:anywhere;min-width:0;padding-left:3px;padding-right:3px}
+.bseg.kw>:first-child:nth-last-child(4),.bseg.kw>:first-child:nth-last-child(4)~button,.bseg.kw>:first-child:nth-last-child(5)~button:nth-child(n+4){grid-column:span 3}
+.bseg.kw>:first-child:nth-last-child(-n+3),.bseg.kw>:first-child:nth-last-child(-n+3)~button{grid-column:1/-1}
+.bseg.kw:has(>:nth-child(7)){display:flex}
 .bseg button.on,body.dense .bseg button.on{background:var(--accent);color:var(--accentText);font-weight:700}
 .bmode,body.dense .bmode{border-radius:999px;border-color:var(--accent);color:var(--accent);background:var(--hl);font-weight:600}
 .bsync{display:inline-flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap}
@@ -1022,7 +1030,8 @@ button.bpill{cursor:pointer}
 [data-theme="vivid"] .bpbar .pips i.on{background:var(--apc)}
 /* selected things: a filled accent, not only an outline */
 [data-theme="vivid"] .bpchip.on,[data-theme="vivid"] .bpopt.on,[data-theme="vivid"] .bppart.on,[data-theme="vivid"] .bpfp.on,[data-theme="vivid"] .bbch.on,[data-theme="vivid"] .ch.on{background:color-mix(in srgb,var(--accent) 22%,var(--chip));border-color:var(--accent)}
-[data-theme="vivid"] .bseg button.on{background:var(--accent);color:#fff}
+[data-theme="vivid"] .bseg button.on,[data-theme="vivid"] body.dense .bseg button.on{background:color-mix(in srgb,var(--accent) 72%,#000);color:#fff}
+[data-theme="solar"] .bseg button.on,[data-theme="solar"] body.dense .bseg button.on{background:color-mix(in srgb,var(--accent) 80%,#000);color:#fff}
 /* columns: a 4px side band, the header tinted toward the side, a glow when something waits on them */
 [data-theme="vivid"] .bcol{border-top-width:4px;box-shadow:var(--shadow)}
 [data-theme="vivid"] .bhead{background:linear-gradient(color-mix(in srgb,var(--side) 9%,var(--panel2)),color-mix(in srgb,var(--side) 9%,var(--panel2)))}
@@ -1460,8 +1469,9 @@ section.bbsec{position:relative;overflow:hidden}
 .kstb,body.dense .kstb{border:0;border-radius:0;min-height:0;min-width:24px;padding:0 6px;background:color-mix(in srgb,var(--line) 45%,transparent);color:var(--muted);font-size:14px;line-height:1;cursor:pointer}
 .kstb:hover{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text)}
 .kstb:active{background:color-mix(in srgb,var(--accent) 40%,transparent)}
-.kseg{display:inline-flex;flex-wrap:wrap;vertical-align:middle;max-width:100%}
-.kseg button,body.dense .kseg button{padding:3px 10px;font-size:12px;min-height:0}
+.kseg:not(.kw){display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;vertical-align:middle}
+.kseg button{white-space:nowrap}
+.kseg button,body.dense .kseg button{padding:3px 8px;font-size:12px;min-height:0}
 label>.kseg,label>.kstep{margin-top:2px}
 .bbfields label>.kseg,.bbfields label>.kstep{align-self:flex-start}
 /* tick boxes as switches */
@@ -1513,10 +1523,9 @@ body.beta #app select option,body.beta #app select optgroup{background:var(--pan
 .bxmeter{display:inline-flex;gap:3px}
 .bxmeter i{width:18px;height:8px;border-radius:3px;background:color-mix(in srgb,var(--line) 80%,transparent)}
 .bxmeter i.on{background:var(--accent)}
-.bxpgs{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
-.bxpgs button{border:0;border-radius:0;background:var(--panel2);color:var(--muted);padding:6px 11px;font-size:12.5px;min-width:36px;box-shadow:none}
-.bxpgs button+button{border-left:1px solid var(--line)}
-.bxpgs button.past{background:color-mix(in srgb,var(--accent) 14%,var(--panel2));color:var(--text)}
+.bxpgs{display:flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:9px;background:var(--chip);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 60%,transparent);width:max-content;max-width:100%}
+.bxpgs button{flex:1 1 auto;border:0;border-radius:6px;background:transparent;color:var(--text);padding:4px 11px;font-size:12.5px;min-width:36px;box-shadow:none}
+.bxpgs button.past{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text)}
 .bxpgs button.on{background:var(--accent);color:#fff;font-weight:700}
 .bxfxr>.bxbar{flex:none;width:100%}
 /* v0.7.25 · Sheet › Rolls & log in the new layout */
@@ -1940,7 +1949,8 @@ body.beta #app .bpsel.bptgt.none select{border-style:dashed;font-weight:500;back
 .cxtop>label{flex:1 1 220px}
 .cxsum{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
 .cxsum .num{font-size:22px}
-.cxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;align-items:start}
+.cxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(260px,calc(50% - 4px)),1fr));gap:8px;align-items:stretch}
+.cxgrid>.cxwide{grid-column:1/-1}
 .cxgrid select,.cxed textarea{width:100%;min-width:0}
 .cxrg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .cxf>summary{cursor:pointer;font-weight:600;padding:4px 0}
@@ -1950,3 +1960,4 @@ body.beta #app .bpsel.bptgt.none select{border-style:dashed;font-weight:500;back
 .cxn.on{border-color:var(--accent)}
 .cxn>span{display:flex;flex-direction:column;min-width:0}
 .cxbtn{display:flex;gap:8px;flex-wrap:wrap}
+[data-theme="contrast"] .bseg,[data-theme="contrast"] .seg,[data-theme="contrast"] .bxpgs{box-shadow:inset 0 0 0 1px var(--line)}

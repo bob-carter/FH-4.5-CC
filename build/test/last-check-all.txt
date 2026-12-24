@@ -1,9 +1,7 @@
-Full check: current v0.7.292.0 against HEAD (8127356)
+Full check: current v0.7.293.0 against HEAD (6f45a18)
 Goldens: 2444 / 2444 match
 Interactions: 26 / 26 match
-Tables: 2 differences (510 entries)
-  AP_ONLY Prehensile Ponytail: differs
-  AP_ONLY Prehensile Twintail: differs
-Rules: 3520 / 3520 pass
+Tables: identical (510 entries)
+Rules: 3521 / 3521 pass
 Files: 71 / 71 pass
-FAILED in 153 s
+PASSED in 152 s

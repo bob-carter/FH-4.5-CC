@@ -303,6 +303,25 @@ function kitEnhance(root) {
     s.tabIndex = -1;
     s.after(g);
   });
+  segFit(root);
+}
+// a segmented choice whose buttons don't fit on one line gets even rows (style.css .kw: 2 and 3 stacked, 4 as 2 + 2, 5 as 3 + 2, 6 as 3 + 3)
+const SEG_RO = new ResizeObserver(L =>
+  segMeasure([...new Set(L.map(e => e.target))].flatMap(p => [...p.children].filter(segHas)))
+);
+const segHas = g => g.classList.contains("bseg") && !g.classList.contains("bxstages");
+function segMeasure(L) {
+  L.forEach(g => g.classList.remove("kw"));
+  L.filter(g => {
+    if (!g.offsetWidth) return false; // not shown yet: measured when its section opens
+    return g.scrollWidth > g.clientWidth + 1 || g.lastElementChild.offsetTop > g.firstElementChild.offsetTop + 4;
+  }).forEach(g => g.classList.add("kw"));
+}
+function segFit(root) {
+  const L = [...root.querySelectorAll(".bseg")].filter(segHas);
+  segMeasure(L);
+  SEG_RO.disconnect();
+  new Set(L.map(g => g.parentElement)).forEach(p => SEG_RO.observe(p));
 }
 // the kit's buttons: set the real control, then fire its change event (the shared handler saves it)
 document.addEventListener(

@@ -441,7 +441,7 @@ function bpCompose(s, open, spells, specials, reac) {
       );
   }
   if (OFFR.includes(cxpRollAs()) || R.type.startsWith("SPELL:")) {
-    const U = (S2_PARTS.using || []).map(([v, l]) => [v, l]);
+    const U = cxpUsing((S2_PARTS.using || []).map(([v, l]) => [v, l]));
     if (U.length) wth += bpSelRow("Using", "part", U, R.part, "The part you act with");
   }
   if (wth) h += step(++n, "With", wth);
@@ -649,7 +649,7 @@ function bpDefaults(s) {
   const W = s.items.filter(i => i.eq && !i.dropped && itemIs(i, "weapon") && heldReady(i));
   const Wok = W.filter(i => okPart(i.slot));
   if (cxpRollAs() === "ATT" && !R.weaponPick && Wok.length && !Wok.some(i => i.id === R.weapon)) R.weapon = Wok[0].id;
-  const U = (S2_PARTS.using || []).map(([v]) => v);
+  const U = cxpUsing((S2_PARTS.using || []).map(([v, l]) => [v, l])).map(([v]) => v);
   if (!U.length) return;
   const bad = !U.includes(R.part) || !okPart(R.part);
   if (R.partPick && !bad) return;

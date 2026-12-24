@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.292.0",
+  "version": "0.7.293.0",
   "changelog": [
+    {
+      "v": "0.7.293.0",
+      "date": "2026-12-24",
+      "notes": [
+        "Every multi-button pill on the sheet (Play / Sheet, Act / React, the log filters, the Sheet page tabs, short choices in every form) is now a tray with small corners and the choice raised in it: readable text, equal widths, and even rows when the buttons do not fit on one line.",
+        "The custom Spell and custom Physical editors use two columns, with the Offensive and Reactionary Rolls side by side at the top.",
+        "Fixed: the Play page showed an Arm under Using for a custom Physical made with another Method (the roll itself used the right part)."
+      ]
+    },
     {
       "v": "0.7.292.0",
       "date": "2026-12-24",

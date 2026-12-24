@@ -1114,14 +1114,9 @@ function cxEditor(st, kind) {
       .join(" · ")}</span></div></div>
     <label class="bxtile"><span class="bprtk">Description</span><textarea data-bind="ui.cx.desc" rows="2" aria-label="Description">${esc(x.desc || "")}</textarea></label>
     <div class="cxgrid">
-      <label class="bxtile"><span class="bprtk">Who can be Targeted</span>${sel(
-        "ui.cx.who",
-        CX_WHO.map(w => [w[0], w[0] + " (" + w[1] + ")"]),
-        D.who
-      )}</label>
       ${
         fr
-          ? '<div class="bxtile"><span class="bprtk">Roll</span><span class="small">No Roll needed</span></div>'
+          ? '<div class="bxtile cxwide"><span class="bprtk">Roll</span><span class="small">No Roll needed</span></div>'
           : `<label class="bxtile"><span class="bprtk">Offensive Roll</span>${sel(
               "ui.cx.off",
               ["ATT", "LEW", "CUR", "GRA", "VIO"].map(k => [k, RNAME[k]]),
@@ -1132,6 +1127,11 @@ function cxEditor(st, kind) {
               D.def
             )}</label>`
       }
+      <label class="bxtile"><span class="bprtk">Who can be Targeted</span>${sel(
+        "ui.cx.who",
+        CX_WHO.map(w => [w[0], w[0] + " (" + w[1] + ")"]),
+        D.who
+      )}</label>
       <label class="bxtile"><span class="bprtk">Duration</span>${sel(
         "ui.cx.dur",
         [
