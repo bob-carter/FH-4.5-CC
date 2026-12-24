@@ -1982,6 +1982,26 @@
    "lifetime": "turn",
    "note": "Alloces / Vapula / Seere: the last Item used: [its id, the Turn, uses in a row]",
    "cleared": []
+  },
+  "vale": {
+   "lifetime": "battle",
+   "note": "Valefor, Phantom Thief: what was Stolen until the End of Battle: {MM, MR, PP: change of the Max, hp: {part: change}, cd: [[piece id, part, change]]}",
+   "cleared": []
+  },
+  "hurtT": {
+   "lifetime": "battle",
+   "note": "Haures, Vengeance: {hp, cd: at the last commit, n: HP and CD Damage suffered this Battle}, kept while anyone has the Seal",
+   "cleared": []
+  },
+  "hauPool": {
+   "lifetime": "battle",
+   "note": "Haures, Vengeance: the Damage left to spread among the Opponents",
+   "cleared": []
+  },
+  "vineHp": {
+   "lifetime": "battle",
+   "note": "Vine, Mobile Castle: {t: Turn, hp: the Body Parts' HP then}",
+   "cleared": []
   }
  }
 }

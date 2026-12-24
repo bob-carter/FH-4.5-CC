@@ -1243,6 +1243,7 @@ function dnButton(p) {
 }
 function armorHit(p, cp, d) {
   const c = armorAt(ST, cp);
+  if (c && malphasOn(ST)) return { txt: c.name + ": can't be Bypassed or Damaged (Malphas)", body: 0, comb: true };
   if (!c || (p.apb && !mechComb(ST, cp))) return null;
   if (p.shatter) return { txt: shatterArmor(c, [cp]), body: fl(d / 4) }; // Defense Shatter: the piece to 0 CD, regardless of SP
   let n = 0,
@@ -2152,6 +2153,7 @@ function defKinds(p) {
   const L = [];
   if (p.type === "CUR") L.push("CUR");
   if (p.type === "VIO") L.push("VIO");
+  if (p.type === "SPELL" || p.textSpell) L.push("SPELL"); // Crocell
   const e = E.find(x => x.n === (p.textSpell || p.sr) && x.b !== "Item");
   if (e && e.g === "Enthrallment") L.push("ENTH");
   if (/^Tentacle( \d+)?$/.test(p.part || "")) L.push("TENT", "PART:" + p.part);
@@ -2455,7 +2457,7 @@ const ENC_ACT = {
       if (
         (p.type === "ATT" || p.type === "SPELL") &&
         !p.textSpell &&
-        (!p.apb || mechComb(ST)) &&
+        (!p.apb || mechComb(ST) || malphasOn(ST)) &&
         !p.noArmor &&
         !shielded &&
         d > 0
@@ -2476,9 +2478,13 @@ const ENC_ACT = {
             h.txt +
             " · " +
             part +
-            (p.armorFull ? " takes the full damage as well (Fulgur)" : " takes ¼ through the armor") +
+            (malphasOn(ST)
+              ? " takes nothing"
+              : p.armorFull
+                ? " takes the full damage as well (Fulgur)"
+                : " takes ¼ through the armor") +
             " · ";
-          if (!p.armorFull) d = h.body;
+          if (!p.armorFull || malphasOn(ST)) d = h.body;
         }
       }
       if (!comb) {
@@ -2569,7 +2575,7 @@ const ENC_ACT = {
           const cpx =
             (p.type === "ATT" || p.type === "SPELL") &&
             !p.textSpell &&
-            (!p.apb || mechComb(ST)) &&
+            (!p.apb || mechComb(ST) || malphasOn(ST)) &&
             !p.noArmor &&
             dPre > 0
               ? armorSpreadPick(ST, x, p)
@@ -2585,7 +2591,7 @@ const ENC_ACT = {
                   " · " +
                   x +
                   (p.armorFull ? " takes the full damage as well (Fulgur)" : " takes ¼ through the armor");
-                if (!p.armorFull) dx = h.body;
+                if (!p.armorFull || malphasOn(ST)) dx = h.body;
               }
             } finally {
               HIT_FROM = null;

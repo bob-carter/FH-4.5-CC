@@ -832,7 +832,7 @@ REG("Chastity Barrier", {
     when: p =>
       (["VIO", "CUR"].includes(p.type) ||
         (p.type === "LEW" && p.zone === "CT" && cyMod(ST, "Clit", "Mini Barrier") > 0)) &&
-      !p.magNull && // Magic Null ignores it
+      (!p.magNull || malphasOn(ST)) && // Magic Null ignores it
       chaDice() > 0,
     label: "Chastity Barrier",
     run: p => {
@@ -855,6 +855,8 @@ REG("Chastity Barrier", {
         }
         return { negate: 1, txt: "d" + d + " = " + r + " ≥ " + p.total + ": repelled" + x };
       }
+      if (malphasOn(ST))
+        return { negate: 1, txt: "d" + d + " = " + r + " < " + p.total + ": repelled (Malphas: it can't be Damaged)" };
       if (resOn(ST, "Chastity Barrier"))
         return {
           negate: 1,

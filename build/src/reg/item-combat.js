@@ -4,6 +4,7 @@ const firstCopy = (st, o) => itemsNamed(st, BYKEY[o.key].n)[0] === o; // "Does n
 const wears = (t, n) => wornList(t).some(([r]) => BYKEY[r.key] && BYKEY[r.key].n === n);
 const allyOf = (a, b) => a !== b && isAlly(a, b);
 const trueAll = (t, d) => {
+  if (vineOn(t)) return;
   const c = computeFor(t);
   c.parts.forEach(p => {
     t.hp[p.n] = Math.max(0, c.hpOf(p.n) - d);

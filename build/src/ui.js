@@ -823,5 +823,6 @@ function holeFor(z) {
 function chaDice() {
   const o = ST.chars.find(o => BYKEY[o.key] && BYKEY[o.key].n === "Chastity Barrier");
   const f = o ? o.fails | 0 : 0;
+  if (o && malphasOn(ST)) return 100; // Impregnable
   return [100, 75, 50, 25, 10][f] || 0;
 }

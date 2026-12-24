@@ -47,6 +47,7 @@ function trueApply(p, part) {
   return t;
 }
 function trueHit(st, part, n, label) {
+  if (vineOn(st)) return;
   const sC = computeFor(st);
   if (!sC.parts.some(x => x.n === part)) part = "Main Body";
   n = fl(n * blessedF(st, "Pained Existence")); // Profane: All HP Damage is Doubled

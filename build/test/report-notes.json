@@ -793,22 +793,10 @@
    "p": "Plan phase 6: its Authority, if it matters in a fight.",
    "kind": "none"
   },
-  "Seal: Samigina (Spirit Whisper)": {
-   "x": "Most Common Appearance\n\nA Diminutive Horse or Donkey.\n\nAuthority: Spirit Whisper\nThe Summoner is given the Traits of One Character who they have Killed\nduring the course of the Game.",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
   "Seal: Marbas (Reconstruction)": {
    "x": "Most Common Appearance\n\nA Great Lion.\n\nAuthority: Reconstruction\n\nUpon being Summoned, the Summoner will have their HP, CD, and Items all\nFully Restored. PP is either Reduced to Zero or Completely Filled depending\non the preference of the Player or GM playing the Character. This bypasses Any\nCharact",
    "blk": "ISEAL",
    "p": "Plan phase 6: its Authority, if it matters in a fight.",
-   "kind": "none"
-  },
-  "Seal: Valefor (Phantom Thief)": {
-   "x": "Most Common Appearance\n\nA Lion with the head of a Donkey.\n\nAuthority: Phantom Thief\n\nSteal even the intangible. HP, MM, MR, CD, and PP can be Stolen from Any\nNear Character for 1 AP. Stealing from Any Stat will Reduce the Max Amount\nfrom the unfortunate victim and add it to the Summoner. The Amount ",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
   },
   "Seal: Amon (Dream Team)": {
@@ -867,12 +855,6 @@
   },
   "Seal: Zepar (Reproductive Cycle)": {
    "x": "Most Common Appearance\n\nA passionate Soldier dressed in crimson armor.\n\nAuthority: Reproductive Cycle\n\nDomination over fertility. Upon being Summoned, the Summoner can choose to\neither heighten or lower the fertility of All Characters.\n\nHeightened Fertility will ensure Impregnation will always Succe",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
-  "Seal: Botis (Anew)": {
-   "x": "Most Common Appearance\nA massive horned Snake.\nAuthority: Anew\n\nUpon being Summoned, the Summoner can swap out Any Traits they possess\nwith Different Traits. Traits are reverted back to normal once Botis is no longer\npresent.",
    "blk": "ISEAL",
    "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
@@ -991,18 +973,6 @@
    "p": "Plan phase 6: its Authority, if it matters in a fight.",
    "kind": "none"
   },
-  "Seal: Halphas (Men of War)": {
-   "x": "Most Common Appearance\n\nA Tall, Dark Stork capable of towering over most people.\nAuthority: Men of War\n\nCan provide an infinite number of Weapons, Shields, Ammo, and Explosions\nas needed. Both the Summoner and their Allies can have them placed in their\nInventory for 0 AP. All Extra Items Disappear o",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
-  "Seal: Malphas (Impregnable)": {
-   "x": "Most Common Appearance\n\nAn Anthropomorphic Raven with sharp eyes.\n\nAuthority: Impregnable\n\nThe defensive capabilities of the Summoner for the following have been\nincreased to their Max, making it Impossible for anything to Bypass or Damage\nthem.\n\n- Mana Barrier (Roll Still Required)\n- Chastity Barri",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
   "Seal: Raum (Empty Room)": {
    "x": "Most Common Appearance\n\nA Crow covered in black feathers darker than the pitch black of night.\n\nAuthority: Empty Room\nIf the Opponent Fails a Resistance Roll against the Summoner, the Opponent\nwill have their mental defenses shattered, Disabling their ability to make future\nResistance Rolls.\n\nLasts ",
    "blk": "ISEAL",
@@ -1033,12 +1003,6 @@
    "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
   },
-  "Seal: Vine (Mobile Castle)": {
-   "x": "Most Common Appearance\n\nA Mighty Lion riding a Black Horse.\n\nAuthority: Mobile Castle\n\nThe Body of the Summoner has been massively fortified, making it Impossible\nfor anything to Bypass or Damage them if they have the following\nCharacteristics:\n\n- Metallic Frame\n- Cybernetics\n- Shiny Scales\n- Dracon",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
   "Seal: Bifrons (Graverobber)": {
    "x": "Most Common Appearance\n\nA monstrous figure in an advanced state of decay.\n\nAuthority: Graverobber\n\nUpon being Summoned, One Undead Opponent is brought under the control of\nthe Summoner. They can make them perform Any Action they desire while\npreventing the Undead Opponent from making Any Physical Of",
    "blk": "ISEAL",
@@ -1053,12 +1017,6 @@
   },
   "Seal: Haagenti (Epiphany)": {
    "x": "Most Common Appearance\nA Mighty Winged Bull.\nAuthority: Epiphany\n\nHeroines, Villains, & Distinguished Only\nEarn EP for Every Successful Roll. The Amount of EP Earned is Five Percent\nof the Current Max Amount needed to Level Up. If they manage to gain enough\nto Level Up, they can receive it immediate",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
-  "Seal: Crocell (Flow)": {
-   "x": "Most Common Appearance\nAn Angelic Being with an unmoving expression.\nAuthority: Flow\nThe Voice of Magic can be understood. Evasion Rolls against Spells are\nDoubled and All Manakinesis Traits possessed by the Summoner are\nupgraded to their Prodigious Spellslinger counterpart.",
    "blk": "ISEAL",
    "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
@@ -1127,12 +1085,6 @@
    "x": "Most Common Appearance\n\nA foreboding figure with the body of an Angel and the head of an Owl riding a\nBlack Wolf.\n\nAuthority: Crippling Fear\n\nAll Characters Near the Summoner will be inflicted with All Four Special Status\nEffects at Once; Heartache, Stunted, Vulnerable, and Weakness. Removing\nthem i",
    "blk": "ISEAL",
    "p": "Plan phase 6: its Authority, if it matters in a fight.",
-   "kind": "none"
-  },
-  "Seal: Haures (Vengeance)": {
-   "x": "Most Common Appearance\n\nA Panther engulfed in dancing flames.\n\nAuthority: Vengeance\n\nUpon being Summoned, All HP and CD Damage the Summoner’s Allies have\nsuffered during their Current Battle is inflicted on All Opponents. The Total\nDamage can be spread however the Summoner likes. This Damage can be\n",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
   },
   "Seal: Andrealphus (Distorted Rainbow)": {

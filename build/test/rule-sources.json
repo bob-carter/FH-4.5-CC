@@ -50464,5 +50464,151 @@
    "b": "Items",
    "q": "Beast Tongue | Double Damage for Spells."
   }
+ ],
+ "v300.valefor": [
+  {
+   "b": "Items",
+   "q": "Steal even the intangible. HP, MM, MR, CD, and PP can be Stolen from Any Near Character for 1 AP. Stealing from Any Stat will Reduce the Max Amount from the unfortunate victim and add it to the Summoner. The Amount Stolen will always be Twenty Percent (Rounded Down) of the Original Max of that Particular Stat."
+  }
+ ],
+ "v300.valeforEx": [
+  {
+   "b": "Items",
+   "q": "Stealing Restores that Stat for the Same Amount it was stolen. The Effects of the Stolen Stats will persist even after the Demon Disappears, lasting for the Remainder of the Battle. All Stats are returned to normal at the End of Battle."
+  },
+  {
+   "b": "Items",
+   "q": "For HP and CD, both the Summoner and Victim can choose how to redistribute their Stats. Ex: - Summoner Steals HP from Opponent A. Opponent A has 100/100 HP in Total. They are reduced to 80/80 HP. Summoner decides to use it to increase their Main Body HP, changing it from 80/100 HP to 100/120 HP."
+  }
+ ],
+ "v300.valeforEnd": [
+  {
+   "b": "Items",
+   "q": "Steal even the intangible. HP, MM, MR, CD, and PP can be Stolen from Any Near Character for 1 AP. Stealing from Any Stat will Reduce the Max Amount from the unfortunate victim and add it to the Summoner. The Amount Stolen will always be Twenty Percent (Rounded Down) of the Original Max of that Particular Stat."
+  },
+  {
+   "b": "Items",
+   "q": "Stealing Restores that Stat for the Same Amount it was stolen. The Effects of the Stolen Stats will persist even after the Demon Disappears, lasting for the Remainder of the Battle. All Stats are returned to normal at the End of Battle."
+  }
+ ],
+ "v300.valeforCd": [
+  {
+   "b": "Items",
+   "q": "For HP and CD, both the Summoner and Victim can choose how to redistribute their Stats."
+  }
+ ],
+ "v300.botis": [
+  {
+   "b": "Items",
+   "q": "Upon being Summoned, the Summoner can swap out Any Traits they possess with Different Traits. Traits are reverted back to normal once Botis is no longer present."
+  }
+ ],
+ "v300.samigina": [
+  {
+   "b": "Items",
+   "q": "The Summoner is given the Traits of One Character who they have Killed during the course of the Game."
+  }
+ ],
+ "v300.halphas": [
+  {
+   "b": "Items",
+   "q": "Can provide an infinite number of Weapons, Shields, Ammo, and Explosions as needed. Both the Summoner and their Allies can have them placed in their Inventory for 0 AP. All Extra Items Disappear once Halphas is no longer present."
+  }
+ ],
+ "v300.haures": [
+  {
+   "b": "Items",
+   "q": "Upon being Summoned, All HP and CD Damage the Summoner’s Allies have suffered during their Current Battle is inflicted on All Opponents. The Total Damage can be spread however the Summoner likes. This Damage can be inflicted on both HP and CD."
+  }
+ ],
+ "v300.malphasArmor": [
+  {
+   "b": "Items",
+   "q": "The defensive capabilities of the Summoner for the following have been increased to their Max, making it Impossible for anything to Bypass or Damage them. - Mana Barrier (Roll Still Required) - Chastity Barrier - Armor Piece - Shields - Wall"
+  },
+  {
+   "b": "Items",
+   "q": "Not even the following will be able Bypass the protection of Malphas: - Furfur: Tempest - Stolas: Starlight - Fulgur: Pure - Fulgur: Corrupted - Sacratus - Armor Piercing Blow"
+  }
+ ],
+ "v300.malphasBar": [
+  {
+   "b": "Items",
+   "q": "The defensive capabilities of the Summoner for the following have been increased to their Max, making it Impossible for anything to Bypass or Damage them."
+  },
+  {
+   "b": "Items",
+   "q": "- Mana Barrier (Roll Still Required)"
+  },
+  {
+   "b": "Items",
+   "q": "Not even the following will be able Bypass the protection of Malphas:"
+  },
+  {
+   "b": "Items",
+   "q": "- Stolas: Starlight"
+  },
+  {
+   "b": "Items",
+   "q": "- Sacratus"
+  }
+ ],
+ "v300.malphasShield": [
+  {
+   "b": "Items",
+   "q": "The defensive capabilities of the Summoner for the following have been increased to their Max, making it Impossible for anything to Bypass or Damage them."
+  },
+  {
+   "b": "Items",
+   "q": "- Shields"
+  }
+ ],
+ "v300.malphasWall": [
+  {
+   "b": "Items",
+   "q": "The defensive capabilities of the Summoner for the following have been increased to their Max, making it Impossible for anything to Bypass or Damage them."
+  },
+  {
+   "b": "Items",
+   "q": "- Wall"
+  },
+  {
+   "b": "Items",
+   "q": "- Sacratus"
+  }
+ ],
+ "v300.malphasCha": [
+  {
+   "b": "Items",
+   "q": "The defensive capabilities of the Summoner for the following have been increased to their Max, making it Impossible for anything to Bypass or Damage them."
+  },
+  {
+   "b": "Items",
+   "q": "- Chastity Barrier"
+  }
+ ],
+ "v300.vine": [
+  {
+   "b": "Items",
+   "q": "The Body of the Summoner has been massively fortified, making it Impossible for anything to Bypass or Damage them if they have the following Characteristics: - Metallic Frame - Cybernetics - Shiny Scales - Draconic Spirit"
+  }
+ ],
+ "v300.vineBypass": [
+  {
+   "b": "Items",
+   "q": "Not even the following will be able Bypass the protection of Vine: - True Damage - Furfur: Tempest - Stolas: Starlight - Fulgur: Pure - Harm - Armor Piercing Blow"
+  }
+ ],
+ "v300.crocell": [
+  {
+   "b": "Items",
+   "q": "The Voice of Magic can be understood. Evasion Rolls against Spells are Doubled and All Manakinesis Traits possessed by the Summoner are upgraded to their Prodigious Spellslinger counterpart."
+  }
+ ],
+ "v300.crocellTraits": [
+  {
+   "b": "Items",
+   "q": "The Voice of Magic can be understood. Evasion Rolls against Spells are Doubled and All Manakinesis Traits possessed by the Summoner are upgraded to their Prodigious Spellslinger counterpart."
+  }
  ]
 }

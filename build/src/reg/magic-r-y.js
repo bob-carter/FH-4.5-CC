@@ -2308,7 +2308,8 @@ REG("Wall", {
       const O = wallFor(ST),
         W = O.cur.wall,
         by = O === ST ? "" : " (" + tabName(O) + "'s, Barrier Guardian)";
-      if ((p.imbue && p.imbue.some(n => /Sacratus/.test(n))) || /Rune Trap/.test(p.label))
+      const malph = malphasOn(O); // Malphas: nothing Bypasses or Damages it
+      if (!malph && ((p.imbue && p.imbue.some(n => /Sacratus/.test(n))) || /Rune Trap/.test(p.label)))
         return { txt: "bypasses Wall" };
       const A = tabOf(p.fromId),
         hurts = p.type === "ATT" || p.type === "SPELL",
@@ -2321,6 +2322,10 @@ REG("Wall", {
       if (d && p.xrayX) {
         d *= p.xrayX;
         x.push("X-Ray: ×2 to the Wall");
+      }
+      if (d && malph) {
+        d = 0;
+        x.push("Malphas: it can't be Damaged");
       }
       W.hp -= d;
       if (W.hp <= 0 && wallSpec(O, "Shatter Resistant") && !W.held) {

@@ -1686,6 +1686,11 @@ function hitCloth(c, part, amt, more) {
     log("Clothing hit", ST.ui.lastHit);
     return;
   }
+  if (c.layer === "Armor" && malphasOn(ST)) {
+    ST.ui.lastHit = c.name + " (" + part + "): can't be Damaged (Malphas)";
+    log("Clothing hit", ST.ui.lastHit);
+    return;
+  }
   const sty = styleOf(c);
   let msg;
   const ip = ipState(ST);

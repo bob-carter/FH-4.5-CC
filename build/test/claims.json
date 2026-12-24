@@ -12055,10 +12055,6 @@
    "s": "text",
    "why": "Seal Samigina: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Spirit Whisper|The Summoner is given the Traits of One Character who they have Killed during the course of the Game": {
-   "s": "text",
-   "why": "Seal Samigina: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A Great Lion.": {
    "s": "flavour",
    "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
@@ -12072,26 +12068,6 @@
    "where": "Seal record: Seal: Marbas (Reconstruction)"
   },
   "Items|Most Common Appearance|A Lion with the head of a Donkey.": {
-   "s": "text",
-   "why": "Seal Valefor: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Phantom Thief|Steal even the intangible. HP, MM, MR, CD, and PP can be Stolen from Any Near Character for 1 AP. St": {
-   "s": "text",
-   "why": "Seal Valefor: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Phantom Thief|Stealing Restores that Stat for the Same Amount it was stolen. The Effects of the Stolen Stats will ": {
-   "s": "text",
-   "why": "Seal Valefor: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Phantom Thief|For HP and CD, both the Summoner and Victim can choose how to redistribute their Stats.": {
-   "s": "text",
-   "why": "Seal Valefor: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Phantom Thief|Ex:": {
-   "s": "text",
-   "why": "Seal Valefor: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Phantom Thief|- Summoner Steals HP from Opponent A. Opponent A has 100/100 HP in Total. They are reduced to 80/80 ": {
    "s": "text",
    "why": "Seal Valefor: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -12220,10 +12196,6 @@
    "why": "Seal Zepar: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A massive horned Snake.": {
-   "s": "text",
-   "why": "Seal Botis: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Anew|Upon being Summoned, the Summoner can swap out Any Traits they possess with Different Traits. Traits": {
    "s": "text",
    "why": "Seal Botis: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -12443,63 +12415,7 @@
    "s": "text",
    "why": "Seal Halphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Men of War|Can provide an infinite number of Weapons, Shields, Ammo, and Explosions as needed. Both the Summone": {
-   "s": "text",
-   "why": "Seal Halphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|An Anthropomorphic Raven with sharp eyes.": {
-   "s": "text",
-   "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Impregnable|The defensive capabilities of the Summoner for the following have been increased to their Max, makin": {
-   "s": "text",
-   "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Impregnable|- Mana Barrier (Roll Still Required)": {
-   "s": "text",
-   "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Impregnable|- Chastity Barrier": {
-   "s": "text",
-   "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Impregnable|- Armor Piece": {
-   "s": "text",
-   "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Impregnable|- Shields": {
-   "s": "text",
-   "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Impregnable|- Wall": {
-   "s": "text",
-   "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Impregnable|Not even the following will be able Bypass the protection of Malphas:": {
-   "s": "text",
-   "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Impregnable|- Furfur: Tempest": {
-   "s": "text",
-   "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Impregnable|- Stolas: Starlight": {
-   "s": "text",
-   "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Impregnable|- Fulgur: Pure": {
-   "s": "text",
-   "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Impregnable|- Fulgur: Corrupted": {
-   "s": "text",
-   "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Impregnable|- Sacratus": {
-   "s": "text",
-   "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Impregnable|- Armor Piercing Blow": {
    "s": "text",
    "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -12639,54 +12555,6 @@
    "s": "text",
    "why": "Seal Vine: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Mobile Castle|The Body of the Summoner has been massively fortified, making it Impossible for anything to Bypass o": {
-   "s": "text",
-   "why": "Seal Vine: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Mobile Castle|- Metallic Frame": {
-   "s": "text",
-   "why": "Seal Vine: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Mobile Castle|- Cybernetics": {
-   "s": "text",
-   "why": "Seal Vine: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Mobile Castle|- Shiny Scales": {
-   "s": "text",
-   "why": "Seal Vine: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Mobile Castle|- Draconic Spirit": {
-   "s": "text",
-   "why": "Seal Vine: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Mobile Castle|Not even the following will be able Bypass the protection of Vine:": {
-   "s": "text",
-   "why": "Seal Vine: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Mobile Castle|- True Damage": {
-   "s": "text",
-   "why": "Seal Vine: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Mobile Castle|- Furfur: Tempest": {
-   "s": "text",
-   "why": "Seal Vine: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Mobile Castle|- Stolas: Starlight": {
-   "s": "text",
-   "why": "Seal Vine: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Mobile Castle|- Fulgur: Pure": {
-   "s": "text",
-   "why": "Seal Vine: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Mobile Castle|- Harm": {
-   "s": "text",
-   "why": "Seal Vine: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Mobile Castle|- Armor Piercing Blow": {
-   "s": "text",
-   "why": "Seal Vine: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A monstrous figure in an advanced state of decay.": {
    "s": "text",
    "why": "Seal Bifrons: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
@@ -12716,10 +12584,6 @@
    "why": "Seal Haagenti: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|An Angelic Being with an unmoving expression.": {
-   "s": "text",
-   "why": "Seal Crocell: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Flow|The Voice of Magic can be understood. Evasion Rolls against Spells are Doubled and All Manakinesis T": {
    "s": "text",
    "why": "Seal Crocell: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -12868,10 +12732,6 @@
    "where": "Seal record: Seal: Andras (Crippling Fear)"
   },
   "Items|Most Common Appearance|A Panther engulfed in dancing flames.": {
-   "s": "text",
-   "why": "Seal Haures: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Vengeance|Upon being Summoned, All HP and CD Damage the Summoner's Allies have suffered during their Current B": {
    "s": "text",
    "why": "Seal Haures: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },

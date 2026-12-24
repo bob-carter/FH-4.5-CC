@@ -1365,8 +1365,9 @@ function brandSync(st, o, b) {
   o.v = o._via ? 0 : k; // lent by an item: Righteous' Doubled Penalty comes from mods-koinos.js, Tainted has "No Bonuses"
 }
 REG("Prodigious Spellslinger", {
-  // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
+  // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here), or while Crocell is summoned
   boosts: {
+    on: st => charOn(st, "Prodigious Spellslinger") || crocellOn(st),
     traits: {
       "Overcharged": "Extra Damage if the number rolled is within the top 40%.",
       "Lock On": "AOE Spells can be made guaranteed for double the Mana.",

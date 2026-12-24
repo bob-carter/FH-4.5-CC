@@ -392,6 +392,7 @@ const activeImbues = key => {
 // ---- reactions on incoming rolls (shown beside Accept / Negate / Contest)
 const penetrator = p => (p.using === "Cock" || !p.using ? "Main Body" : p.using);
 function hitTab(t, part, d) {
+  if (vineOn(t)) return tabName(t) + ": Impossible to Damage (Vine)";
   const tC = computeFor(t);
   const P = tC.parts.some(x => x.n === part) ? part : "Main Body";
   t.hp[P] = Math.max(0, tC.hpOf(P) - d);

@@ -436,7 +436,7 @@ REG("Armory Creation", {
   },
   spell: (t, tier) => {
     const i = Math.max(0, ARM_T.indexOf(tier)),
-      x = hasName(ST, "Prodigious Spellslinger") ? 2 : 1,
+      x = slinger(ST) ? 2 : 1,
       k = ST.roll.armKind || "W1",
       ex = { vanish: 1 };
     if (k === "W1" || k === "W2") {

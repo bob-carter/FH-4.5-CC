@@ -1,7 +1,22 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.299.0",
+  "version": "0.7.300.0",
   "changelog": [
+    {
+      "v": "0.7.300.0",
+      "date": "2026-12-24",
+      "notes": [
+        "Eight more Seals work by themselves: Valefor, Botis, Samigina, Halphas, Haures, Malphas, Vine and Crocell.",
+        "Valefor: 1 AP Steals 20% of a Near character's Max HP, MM, MR, CD or PP until the End of Battle; pick where it is taken from and added.",
+        "Botis: on the Turn he is Summoned, any of the Summoner's Traits can be swapped for others; they go back once he is gone.",
+        "Samigina: the Seal records Killed characters, and gives the Traits of the one picked while she is present.",
+        "Halphas: Weapons, Shields, Ammo and Explosions for the Summoner and their Allies for 0 AP; they vanish with him.",
+        "Haures: the HP and CD Damage Allies suffered this Battle is spread among the Opponents as the Summoner likes.",
+        "Malphas: Mana Barrier, Chastity Barrier, Armor, Shields and Wall can't be Bypassed or Damaged.",
+        "Vine: with Metallic Frame, Cybernetics, Shiny Scales or Draconic Spirit, the Summoner's Body can't be Damaged.",
+        "Crocell: Evasion Rolls against Spells are Doubled, and Manakinesis Traits work as with Prodigious Spellslinger."
+      ]
+    },
     {
       "v": "0.7.299.0",
       "date": "2026-12-24",

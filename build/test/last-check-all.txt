@@ -1,15 +1,12 @@
-Full check: current v0.7.299.0 against HEAD (bebcd45)
-Goldens: 2444 / 2444 match
+Full check: current v0.7.300.0 against HEAD (e3443cb)
+Goldens: 2442 / 2444 match; 2 differ: Item:Seal: Haures (Vengeance)|E (battle start: state), Item:Seal: Haures (Vengeance)|H (battle start: state)
 Interactions: 26 / 26 match
-Tables: 8 differences (510 entries)
-  SR Sticks & Stones: differs
-  SR High-Pitched Shriek: differs
-  SR Fabricated Threat: differs
-  SR Phantom Pain: differs
-  FX_DEFS Black Box: differs
-  FX_DEFS Marked: differs
-  FX_DEFS Doppelganger: differs
-  AP_ONLY Beast Tongue: differs
-Rules: 3562 / 3562 pass
+Tables: 5 differences (510 entries)
+  RX Wall: differs
+  RX Chastity Barrier: differs
+  RX Shield Bearer: differs
+  RX Something of Note: differs
+  TRAIT_BOOSTS Prodigious Spellslinger: differs
+Rules: 3579 / 3579 pass
 Files: 71 / 71 pass
-FAILED in 155 s
+FAILED in 247 s

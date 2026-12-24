@@ -1084,6 +1084,11 @@ function doCombatRoll() {
           use(z.list);
         }
       });
+    if (sk === "EVA" && (R.vsKind || []).includes("SPELL") && crocellOn(ST)) {
+      mul += 2;
+      lines.push("×2 against Spells (Crocell)");
+      mulL.push({ src: "Crocell: Flow", op: "*", v: 2 });
+    }
     if (R.part) {
       const z = C.g(sk, "PART:" + R.part);
       if (z.list.length) {

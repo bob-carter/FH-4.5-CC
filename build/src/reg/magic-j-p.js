@@ -1596,7 +1596,7 @@ REG("Phantom Armor", {
   },
   // CD 16 / 24 / 32 / 40 / 48 by tier (×2 with Prodigious Spellslinger); Damage Negation dice = CD ÷ 4
   spell: (t, tier) => {
-    const cd = [16, 24, 32, 40, 48][tierIx(tier)] * (hasName(ST, "Prodigious Spellslinger") ? 2 : 1),
+    const cd = [16, 24, 32, 40, 48][tierIx(tier)] * (slinger(ST) ? 2 : 1),
       P = paPicked(ST),
       n = P.length;
     for (const part of P) {

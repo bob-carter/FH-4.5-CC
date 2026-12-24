@@ -352,6 +352,7 @@ const tempestFree = st =>
 // "the same properties as Fulgur: Pure": an Immunity or resistance to Fulgur counts, no Damage Reduction does
 const boltHit = (st, y) =>
   asTab(y, () => {
+    if (malphasOn(y) && armorCovers(y, "Main Body")) return tabName(y) + "'s Armor takes it all (Malphas)";
     const q = { type: "ATT", imbue: ["Fulgur: Pure"], dmg: 200, label: "", from: tabName(st), fromId: TAB_ID(st) };
     elemTakenApply(q);
     return q.dmg > 0 ? hitTab(y, "Main Body", q.dmg) + q.label : tabName(y) + " takes nothing" + q.label;
@@ -1874,3 +1875,539 @@ const OSE_TIER = ["Highlight", "Invisibility", "Unseen Danger"]; // Spell Tier l
 const oseTier = (st, ts) =>
   ts && OSE_TIER.includes(ts.name) && oseOn(st) ? Object.assign(ts, { tiers: ["Moderate"] }) : ts;
 REG("Seal: Ose (Master Illusionist)", { order: 5 });
+// ---- the Seals that change what a character has (v0.7.300.0)
+// Valefor, Phantom Thief: 1 AP: 20% (Rounded Down) of the Original Max of HP, MM, MR, CD or PP, from a Near Character, until the End of
+// Battle. cur.vale {MM, MR, PP: the change of the Max, hp: {part: change}, cd: [[piece id, part, change]]}
+const VALE = [
+  ["HP", "HP"],
+  ["MM", "MM"],
+  ["MR", "MR"],
+  ["CD", "CD"],
+  ["PP", "PP"]
+];
+const valeOf = st => (st.cur.vale = st.cur.vale || { hp: {}, cd: [] });
+const valeSum = L => L.reduce((a, b) => a + b, 0);
+const valePieces = st =>
+  st.simpleCloth
+    ? []
+    : (st.clothes || []).filter(c => c.eq !== false).flatMap(c => Object.keys(c.parts || {}).map(p => [c, p]));
+function valeMax(st, k) {
+  const v = st.cur.vale || { hp: {}, cd: [] },
+    c = computeFor(st);
+  if (k === "HP") return valeSum(c.parts.map(p => c.maxOf(p.n) | 0)) - valeSum(Object.values(v.hp));
+  if (k === "CD") return valeSum(valePieces(st).map(([x, p]) => effMax(x, p))) - valeSum(v.cd.map(x => x[2]));
+  if (k === "PP") return (c.ppMax | 0) - (v.PP | 0);
+  return (c.stats[k] | 0) - (v[k] | 0);
+}
+// the Max HP of a Body Part changed by n (its current HP with it, when gained)
+function valeHP(st, part, n) {
+  const c = computeFor(st),
+    P = c.parts.find(p => p.n === part),
+    was = c.hpOf(part),
+    mx = c.maxOf(part); // read first: both follow st.hpMax
+  st.hpMax[part] = (st.hpMax[part] ?? P.def) + n;
+  st.hp[part] = n > 0 ? was + n : Math.min(was, mx + n);
+}
+// n taken from (or given to) the picked place first, then the biggest of the others: [[place, amount]]
+function valeSpread(L, pick, n) {
+  const out = [];
+  L.slice()
+    .sort((a, b) => (b[0] === pick) - (a[0] === pick) || b[1] - a[1])
+    .forEach(([x, room]) => {
+      const d = Math.min(n, room);
+      if (d > 0) out.push([x, d]);
+      n -= Math.max(0, d);
+    });
+  return out;
+}
+const valeCd = ([c, p]) => c.id + "|" + p;
+function valeTake(st, k, n, pick) {
+  const v = valeOf(st);
+  if (k === "HP") {
+    const c = computeFor(st);
+    valeSpread(
+      c.parts.map(p => [p.n, (c.maxOf(p.n) | 0) - 1]),
+      pick || "Main Body",
+      n
+    ).forEach(([p, d]) => {
+      valeHP(st, p, -d);
+      v.hp[p] = (v.hp[p] | 0) - d;
+    });
+  } else if (k === "CD") {
+    const L = valePieces(st);
+    valeSpread(
+      L.map(x => [valeCd(x), effMax(x[0], x[1])]),
+      pick,
+      n
+    ).forEach(([id, d]) => {
+      const [c, p] = L.find(x => valeCd(x) === id);
+      c.parts[p].max -= d;
+      c.parts[p].cd = Math.min(c.parts[p].cd, c.parts[p].max);
+      v.cd.push([c.id, p, -d]);
+    });
+  } else {
+    v[k] = (v[k] | 0) - n;
+    const c = computeFor(st);
+    if (k === "MM") st.cur.mm = Math.min(st.cur.mm | 0, c.stats.MM | 0);
+    if (k === "PP") st.cur.pp = Math.min(st.cur.pp | 0, c.ppMax);
+  }
+}
+function valeGive(st, k, n, pick) {
+  const v = valeOf(st);
+  if (k === "HP") {
+    const c = computeFor(st),
+      p = c.parts.some(x => x.n === pick) ? pick : "Main Body";
+    valeHP(st, p, n);
+    v.hp[p] = (v.hp[p] | 0) + n;
+    return " to their " + p;
+  }
+  if (k === "CD") {
+    const L = valePieces(st),
+      x = L.find(y => valeCd(y) === pick) || L[0];
+    if (!x) return " (they wear nothing to add it to)";
+    x[0].parts[x[1]].max += n;
+    x[0].parts[x[1]].cd += n;
+    v.cd.push([x[0].id, x[1], n]);
+    return " to " + x[0].name + " (" + x[1] + ")";
+  }
+  v[k] = (v[k] | 0) + n;
+  if (k === "MM") st.cur.mm = (st.cur.mm | 0) + n;
+  if (k === "PP") st.cur.pp = (st.cur.pp | 0) + n;
+  return "";
+}
+function valeBack(st) {
+  const v = st.cur.vale;
+  if (!v) return;
+  delete st.cur.vale;
+  Object.entries(v.hp).forEach(([p, n]) => {
+    const c = computeFor(st);
+    if (!n || !c.parts.some(x => x.n === p)) return;
+    valeHP(st, p, 0);
+    const was = c.hpOf(p),
+      mx = c.maxOf(p) - n;
+    st.hpMax[p] -= n;
+    st.hp[p] = Math.min(was, mx);
+  });
+  v.cd.forEach(([id, p, n]) => {
+    const c = (st.clothes || []).find(x => x.id === id);
+    if (!c || !c.parts[p]) return;
+    c.parts[p].max -= n;
+    c.parts[p].cd = Math.min(c.parts[p].cd, c.parts[p].max);
+  });
+  const c = computeFor(st);
+  st.cur.mm = Math.min(st.cur.mm | 0, c.stats.MM | 0);
+  st.cur.pp = Math.min(st.cur.pp | 0, c.ppMax);
+}
+const valePlaces = (t, k) =>
+  k === "HP"
+    ? computeFor(t).parts.map(p => [p.n, p.n])
+    : k === "CD"
+      ? valePieces(t).map(x => [valeCd(x), x[0].name + " (" + x[1] + ")"])
+      : [];
+REG("Seal: Valefor (Phantom Thief)", {
+  order: 5,
+  orders: { "always.caps": 90 },
+  itemUI(st, o, i) {
+    if (!sealOn(st, o)) return "";
+    const L = TABS.filter(t => t !== st && t !== entOf(st) && rangeBetween(st, t) === "Near"),
+      t = tabOf(o.to),
+      k = o.vStat || "HP",
+      F = t ? valePlaces(t, k) : [],
+      G = valePlaces(st, k);
+    return [
+      sealPickSel(
+        i,
+        "to",
+        "Steal from",
+        L.map(x => [TAB_ID(x), tabName(x)]),
+        o.to
+      ),
+      sel(`items.${i}.vStat`, VALE, k, 'style="width:auto"'),
+      F.length ? sealPickSel(i, "vFrom", "taken from their", F, o.vFrom) : "",
+      G.length ? sealPickSel(i, "vTo", "added to your", G, o.vTo) : ""
+    ].join(" ");
+  },
+  use: {
+    avail: o => sealOn(ST, o),
+    cost: { AP: 1 },
+    run(st, o) {
+      const t = tabOf(o.to),
+        k = o.vStat || "HP",
+        T = sealAim(st, o);
+      if (!T.length) return false;
+      if (t === st || rangeBetween(st, t) !== "Near") {
+        note("Phantom Thief: a Near Character only.");
+        return false;
+      }
+      const out = T.filter(y => y !== st).map(y => {
+        const n = fl(valeMax(y, k) * 0.2);
+        if (n <= 0) return tabName(y) + " has no " + k + " to Steal";
+        valeTake(y, k, n, o.vFrom);
+        const w = T.includes(t) ? valeGive(st, k, n, o.vTo) : "";
+        return n + " Max " + k + " Stolen from " + tabName(y) + w;
+      });
+      return "Phantom Thief: " + sealToTxt(T, t) + out.join(" · ");
+    }
+  },
+  always: {
+    caps(st, C) {
+      const v = st.cur && st.cur.vale;
+      if (!v) return;
+      ["MM", "MR"].forEach(k => {
+        if (v[k]) C.stats[k] = Math.max(0, (C.stats[k] | 0) + v[k]);
+      });
+      if (v.PP) C.ppMax = Math.max(1, C.ppMax + v.PP);
+    },
+    battleEnd: valeBack
+  }
+});
+// Botis, Anew: "Upon being Summoned, the Summoner can swap out Any Traits they possess with Different Traits": on the Turn he is
+// Summoned (o.botT), each for 0 AP. The new Trait takes the old one's place in the list (o.botWas: the old one), and gives it back
+// once Botis is no longer present
+const botisOwn = st => (st.traits || []).filter(x => x.on !== false && BYKEY[x.key] && !x.botWas && !x.reqBy);
+const botisNew = st =>
+  E.filter(e => (e.b === "Magic" || e.b === "Physical") && !st.traits.some(x => x.key === e.key)).map(e => [
+    e.key,
+    e.n + " (" + e.g + ")"
+  ]);
+REG("Seal: Botis (Anew)", {
+  order: 5,
+  summoned(st, o) {
+    o.botT = st.cur.turn | 0;
+    return "the Traits can be swapped on the Seal this Turn";
+  },
+  itemUI: (st, o, i) =>
+    sealOn(st, o) && o.botT === (st.cur.turn | 0)
+      ? sealPickSel(
+          i,
+          "botA",
+          "Swap out",
+          botisOwn(st).map(x => [x.id, BYKEY[x.key].n]),
+          o.botA
+        ) +
+        " " +
+        sealPickSel(i, "botB", "for", botisNew(st), o.botB)
+      : "",
+  use: {
+    avail: o => sealOn(ST, o) && o.botT === (ST.cur.turn | 0),
+    cost: {},
+    run(st, o) {
+      const i = st.traits.findIndex(x => x.id === o.botA && !x.botWas),
+        e = BYKEY[o.botB];
+      if (i < 0 || !e || st.traits.some(x => x.key === e.key)) {
+        note("Pick one of your Traits and the Trait to swap it for: tap the Seal to open its choices.");
+        return false;
+      }
+      const w = st.traits[i];
+      st.traits[i] = { id: uid(), key: e.key, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true, by: "Botis", botWas: w };
+      if (w.free) st.traits[i].free = w.free;
+      o.botA = o.botB = "";
+      return "Anew: " + BYKEY[w.key].n + " swapped for " + e.n;
+    }
+  },
+  always: {
+    sync(st) {
+      if (!(st.traits || []).some(x => x.botWas) || demonOf(st) === sealFull("Botis")) return;
+      const L = [];
+      st.traits = st.traits.map(x => {
+        if (!x.botWas) return x;
+        L.push(BYKEY[x.botWas.key].n);
+        return x.botWas;
+      });
+      bcLog(st, "Botis: Anew", L.join(", ") + " back to normal");
+    }
+  }
+});
+// Samigina, Spirit Whisper: "given the Traits of One Character who they have Killed during the course of the Game". The Seal keeps those
+// Characters (o.souls [{id, n, traits}]); the one picked (o.soul) gives their Traits for free while she is present (x.sami)
+const samiOff = st => {
+  const n = st.traits.length;
+  st.traits = st.traits.filter(x => !x.sami);
+  return n - st.traits.length;
+};
+function samiTake(st, o) {
+  const s = (o.souls || []).find(x => x.id === o.soul);
+  if (!s) return "";
+  const L = s.traits.filter(x => BYKEY[x.key] && !st.traits.some(y => y.key === x.key));
+  L.forEach(x =>
+    st.traits.push(Object.assign(JSON.parse(JSON.stringify(x)), { id: uid(), free: true, sami: s.id, by: "Samigina" }))
+  );
+  return "the Traits of " + s.n + ": " + (L.map(x => BYKEY[x.key].n).join(", ") || "none they don't have already");
+}
+REG("Seal: Samigina (Spirit Whisper)", {
+  order: 5,
+  summoned: (st, o) => samiTake(st, o),
+  itemUI(st, o, i) {
+    const L = TABS.filter(
+      t => t !== st && !entityOf(t) && defeatedNow(t) && !(o.souls || []).some(s => s.id === TAB_ID(t))
+    );
+    return (
+      ((o.souls || []).length
+        ? sealPickSel(
+            i,
+            "soul",
+            "Traits of",
+            o.souls.map(s => [s.id, s.n + " (" + s.traits.length + ")"]),
+            o.soul
+          )
+        : '<span class="tiny muted">No Killed Character recorded yet</span>') +
+      L.map(
+        t =>
+          ` <button class="sm" data-a="samiKill" data-i="${i}" data-t="${esc(TAB_ID(t))}" title="Their Traits can be given by Samigina">${esc(tabName(t))} was Killed</button>`
+      ).join("")
+    );
+  },
+  actions: {
+    samiKill(el) {
+      const o = ST.items[+el.dataset.i],
+        t = tabOf(el.dataset.t);
+      if (!o || !t) return;
+      o.souls = (o.souls || []).concat({
+        id: TAB_ID(t),
+        n: tabName(t),
+        traits: JSON.parse(JSON.stringify(t.traits.filter(x => x.on !== false && !x.sami && !x.botWas && BYKEY[x.key])))
+      });
+      o.soul = o.soul || TAB_ID(t);
+      log("Samigina: Spirit Whisper", tabName(t) + " was Killed: their Traits are kept with the Seal");
+      commit();
+    }
+  },
+  use: {
+    avail: o => sealOn(ST, o) && !ST.traits.some(x => x.sami),
+    cost: {},
+    run(st, o) {
+      const t = samiTake(st, o);
+      if (t) return "Spirit Whisper: " + t;
+      note("Pick a Character they have Killed: tap the Seal to open its choices.");
+      return false;
+    }
+  },
+  always: {
+    sync(st) {
+      if (!(st.traits || []).some(x => x.sami) || demonOf(st) === sealFull("Samigina")) return;
+      bcLog(st, "Samigina: Spirit Whisper", samiOff(st) + " Trait(s) gone");
+    }
+  }
+});
+// Halphas, Men of War: Weapons, Shields, Ammo and Explosions in the Inventory of the Summoner or an Ally for 0 AP (o.halp: the
+// Summoner); gone once Halphas is no longer present
+const HALPHAS = {
+  Weapon: "Weapon User",
+  Shield: "Shield Bearer",
+  Ammo: "Special Ammo",
+  Explosion: "Explosive Crash"
+};
+const halEntry = k => E.find(e => e.b === "Item" && e.n === HALPHAS[k]);
+REG("Seal: Halphas (Men of War)", {
+  order: 5,
+  itemUI(st, o, i) {
+    if (!sealOn(st, o)) return "";
+    const k = HALPHAS[o.halK] ? o.halK : "Weapon",
+      e = halEntry(k),
+      T = (L, f, v) =>
+        L && L.length
+          ? sel(
+              `items.${i}.${f}`,
+              L.map((x, j) => [String(j), x[0]]),
+              String(v | 0),
+              'style="width:auto"'
+            )
+          : "";
+    return [
+      sel(`items.${i}.halK`, Object.keys(HALPHAS), k, 'style="width:auto"'),
+      T(e.t, "halA", o.halA),
+      T(e.t2, "halB", o.halB),
+      `<label class="inline">×${num(`items.${i}.halN`, Math.max(1, o.halN | 0), "s", 'min="1"')}</label>`,
+      `<label class="inline">for ${sel(
+        `items.${i}.to`,
+        TABS.filter(t => t === st || (isAlly(t, st) && !entityOf(t))).map(t => [TAB_ID(t), tabName(t)]),
+        o.to || TAB_ID(st),
+        'style="width:auto"'
+      )}</label>`
+    ].join(" ");
+  },
+  use: {
+    avail: o => sealOn(ST, o),
+    cost: {},
+    run(st, o) {
+      const t = tabOf(o.to) || st,
+        k = HALPHAS[o.halK] ? o.halK : "Weapon",
+        e = halEntry(k),
+        ix = (L, v) => Math.min(Math.max(0, v | 0), Math.max(0, (L || []).length - 1)),
+        a = ix(e.t, o.halA),
+        b = ix(e.t2, o.halB),
+        n = Math.max(1, o.halN | 0);
+      if (t !== st && !isAlly(t, st)) {
+        note("Men of War: the Summoner and their Allies only.");
+        return false;
+      }
+      if (t !== st && !sealHits(t, o)) {
+        note(tabName(t) + " isn't Affected by the Seal.");
+        return false;
+      }
+      const nm = [e.t && e.t[a] && e.t[a][0], e.t2 && e.t2[b] && e.t2[b][0]].filter(Boolean).join(", ") || k;
+      giveItem(t, e.n, "", { tier: a, tier2: b, eq: false, qty: n, noCost: true, halp: TAB_ID(st), unique: undefined });
+      return "Men of War: " + k + " (" + nm + ")" + (n > 1 ? " ×" + n : "") + " for " + tabName(t);
+    }
+  },
+  always: {
+    sync(st) {
+      const gone = x => x.halp && !(tabOf(x.halp) && demonOf(tabOf(x.halp)) === sealFull("Halphas"));
+      if (!(st.items || []).some(gone)) return;
+      const L = st.items.filter(gone);
+      st.items = st.items.filter(x => !L.includes(x));
+      bcLog(st, "Halphas: Men of War", L.map(itemName).join(", ") + " gone");
+    }
+  }
+});
+// Haures, Vengeance: "All HP and CD Damage the Summoner's Allies have suffered during their Current Battle is inflicted on All
+// Opponents. The Total Damage can be spread however the Summoner likes. This Damage can be inflicted on both HP and CD".
+// cur.hurtT {hp, cd: as of the last commit, n: suffered so far this Battle}, kept while anyone has the Seal; cur.hauPool: what is left to inflict
+const hauSnap = st => ({
+  hp: Object.fromEntries(computeFor(st).parts.map(p => [p.n, computeFor(st).hpOf(p.n)])),
+  cd: Object.fromEntries(
+    (st.simpleCloth ? [] : st.clothes || []).flatMap(c =>
+      Object.keys(c.parts || {}).map(p => [c.id + "|" + p, effCd(c, p)])
+    )
+  )
+});
+const hauPlaces = t =>
+  computeFor(t)
+    .parts.map(p => [p.n, p.n + " (" + computeFor(t).hpOf(p.n) + " HP)"])
+    .concat(
+      valePieces(t)
+        .filter(([c, p]) => effCd(c, p) > 0)
+        .map(x => [valeCd(x), x[0].name + ", " + x[1] + " (" + effCd(x[0], x[1]) + " CD)"])
+    );
+REG("Seal: Haures (Vengeance)", {
+  order: 5,
+  orders: { "always.sync": 90 },
+  summoned(st) {
+    const L = TABS.filter(t => t !== st && isAlly(t, st) && !entityOf(t) && ((t.cur.hurtT || {}).n | 0) > 0);
+    st.cur.hauPool = valeSum(L.map(t => t.cur.hurtT.n | 0));
+    return st.cur.hauPool + " Damage suffered by Allies to spread among the Opponents, on the Seal";
+  },
+  itemUI(st, o, i) {
+    const n = st.cur.hauPool | 0;
+    if (!sealOn(st, o) || !n) return "";
+    const L = TABS.filter(t => foeOf(t, st)),
+      t = L.find(x => TAB_ID(x) === o.to);
+    return [
+      `<b>${n} Damage left</b>`,
+      sealPickSel(
+        i,
+        "to",
+        "On",
+        L.map(x => [TAB_ID(x), tabName(x)]),
+        o.to
+      ),
+      t ? sealPickSel(i, "hauP", "their", hauPlaces(t), o.hauP) : "",
+      `<label class="inline">Damage ${num(`items.${i}.hauN`, Math.min(n, o.hauN | 0 || n), "s", `min="1" max="${n}"`)}</label>`
+    ].join(" ");
+  },
+  use: {
+    avail: o => sealOn(ST, o) && (ST.cur.hauPool | 0) > 0,
+    cost: {},
+    run(st, o) {
+      const t = tabOf(o.to),
+        left = st.cur.hauPool | 0,
+        n = Math.max(1, Math.min(left, o.hauN | 0 || left));
+      if (!t || !foeOf(t, st)) {
+        note("Pick an Opponent: tap the Seal to open its choices.");
+        return false;
+      }
+      const T = sealAim(st, o);
+      if (!T.length) return false;
+      st.cur.hauPool = left - n;
+      return (
+        "Vengeance: " +
+        sealToTxt(T, t) +
+        T.map(y => {
+          const x = valePieces(y).find(z => valeCd(z) === o.hauP);
+          return asTab(y, () => {
+            if (!x) return hitTab(y, o.hauP || "Main Body", n);
+            hitCloth(x[0], x[1], n);
+            return tabName(y) + "'s " + ST.ui.lastHit;
+          });
+        }).join(" · ") +
+        " · " +
+        st.cur.hauPool +
+        " left"
+      );
+    }
+  },
+  always: {
+    sync(st) {
+      if (
+        !st.cur.inBattle ||
+        !TABS.some(t => (t.items || []).some(x => BYKEY[x.key] && BYKEY[x.key].n === sealFull("Haures")))
+      ) {
+        if (st.cur.hurtT) delete st.cur.hurtT;
+        return;
+      }
+      const w = st.cur.hurtT,
+        s = hauSnap(st),
+        lost = (a, b) => valeSum(Object.keys(a).map(k => Math.max(0, a[k] - (b[k] ?? a[k]))));
+      st.cur.hurtT = Object.assign(s, { n: w ? (w.n | 0) + lost(w.hp, s.hp) + lost(w.cd, s.cd) : 0 });
+    },
+    battleStart(st) {
+      delete st.cur.hurtT;
+    },
+    battleEnd(st) {
+      delete st.cur.hurtT;
+      delete st.cur.hauPool;
+    }
+  }
+});
+// Malphas, Impregnable: the Summoner's Mana Barrier (Roll Still Required), Chastity Barrier, Armor Pieces, Shields and Wall can't be
+// Bypassed or Damaged. A roll that skips them is met by them as any other (targeted); each then takes nothing (armorHit, hitCloth,
+// shieldTake, the Wall, the Chastity Barrier's d100)
+const malphasOn = st => !!st && demonOf(st) === sealFull("Malphas");
+const MALPHAS = /^(Mana Barrier|Chastity Barrier|Shield|Shield Bearer|Wall|Block|Brace Yourself)$/;
+REG("Seal: Malphas (Impregnable)", {
+  order: 5,
+  orders: { targeted: 95 },
+  targeted(st, o, P) {
+    if (!sealOn(st, o)) return;
+    const was = !!(P.noBar || P.noShield || P.noArmor || (P.bypass || []).some(n => MALPHAS.test(n)));
+    delete P.noBar;
+    delete P.noShield;
+    delete P.noArmor;
+    if (P.bypass) P.bypass = P.bypass.filter(n => !MALPHAS.test(n));
+    if (was) P.label += " (Malphas: no Bypass)";
+  }
+});
+// Vine, Mobile Castle: with one of these Characteristics, the Summoner's Body can't be Bypassed or Damaged, True Damage included
+const VINE = ["Metallic Frame", "Cybernetics", "Shiny Scales", "Draconic Spirit"];
+const vineOn = st => !!st && demonOf(st) === sealFull("Vine") && VINE.some(n => hasName(st, n));
+REG("Seal: Vine (Mobile Castle)", {
+  order: 5,
+  orders: { damaged: 99, sync: 80 },
+  damaged(st, o, r) {
+    if (sealOn(st, o) && vineOn(st) && r.d > 0) {
+      r.d = 0;
+      r.txt += "Vine: Impossible to Damage · ";
+    }
+    return r;
+  },
+  trueImmune: (st, o) => (sealOn(st, o) && vineOn(st) ? " · no True Damage (Vine)" : ""),
+  // what a new Turn did to the Body (cur.vineHp {t, hp}: the last Turn's) is undone
+  sync(st, o) {
+    if (!sealOn(st, o) || !vineOn(st)) {
+      delete st.cur.vineHp;
+      return;
+    }
+    const c = computeFor(st),
+      w = st.cur.vineHp;
+    if (w && w.t !== st.cur.turn)
+      c.parts.forEach(p => {
+        if (w.hp[p.n] > c.hpOf(p.n)) st.hp[p.n] = Math.min(w.hp[p.n], c.maxOf(p.n));
+      });
+    st.cur.vineHp = { t: st.cur.turn, hp: Object.fromEntries(c.parts.map(p => [p.n, st.hp[p.n] ?? c.hpOf(p.n)])) };
+  }
+});
+// Crocell, Flow: Evasion Rolls against Spells Doubled; the Summoner's Manakinesis Traits work as with Prodigious Spellslinger (its Trait
+// boosts are exactly that category)
+const crocellOn = st => !!st && demonOf(st) === sealFull("Crocell");
+const slinger = st => hasName(st, "Prodigious Spellslinger") || crocellOn(st);
+REG("Seal: Crocell (Flow)", { order: 5 });

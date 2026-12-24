@@ -77,6 +77,7 @@ const smBot = (st, p) =>
 function shieldTake(o, p, res, dub) {
   const ip = itemProps(BYKEY[o.key], o);
   if (p) p.shieldNeg = 1; // its Status Effects the Shield Negates (statusNeg, reg/shared.js)
+  if (malphasOn(ST)) return "blocked with " + itemName(o) + " (Malphas: it can't be Bypassed or Damaged)";
   const dnD0 = dub ? 0 : shieldDie(o),
     dnD = dsNoDN(p) ? 0 : dnD0; // Deadly Shape (reg/mods-items.js)
   // Shield Mastery: an attacker's roll in the bottom 20% does no damage to the Shield
@@ -170,7 +171,7 @@ REG("Shield Bearer", {
       (OFFR.includes(p.type) || p.type === "SPELL") &&
       p.type !== "CUR" && // Roll Order: Curse | Resistance (Doc of 2026-11-21)
       !["Rune Trap", "Devious Trap"].includes(p.sr) &&
-      !(p.pierce && p.pierce.length) &&
+      (!(p.pierce && p.pierce.length) || malphasOn(ST)) &&
       !p.noShield && // held by Stop: no Shield against it when released
       !(p.tried || []).some(x => /^Shield/.test(x)),
     roll: "SHD",
@@ -514,7 +515,7 @@ REG("Something of Note", {
       (OFFR.includes(p.type) || p.type === "SPELL") &&
       p.type !== "CUR" &&
       !["Rune Trap", "Devious Trap"].includes(p.sr) &&
-      !(p.pierce && p.pierce.length) &&
+      (!(p.pierce && p.pierce.length) || malphasOn(ST)) &&
       !p.noShield &&
       !(p.tried || []).some(x => /^Something of Note/.test(x)),
     roll: "SHD",
