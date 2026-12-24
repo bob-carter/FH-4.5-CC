@@ -10571,10 +10571,6 @@
    "s": "built",
    "where": "entry Earwear (its data / registry record)"
   },
-  "Items|Earplugs|- All Custom Acoustikinesis: Audible Spells": {
-   "s": "gap",
-   "why": "Earwear: Earplugs don't negate Custom Acoustikinesis Audible Spells (claim check v31)"
-  },
   "Items|Earplugs|- Hypnotic Suggestion": {
    "s": "built",
    "where": "entry Earwear (its data / registry record)"
@@ -11256,10 +11252,6 @@
    "why": "Musical Instrument: the Pitch improvements aren't built"
   },
   "Items|Affected Characteristics and Traits|Sonic Boom | 16 Or Higher | Double Damage.": {
-   "s": "gap",
-   "why": "Musical Instrument: the Pitch improvements aren't built"
-  },
-  "Items|Affected Characteristics and Traits|All Custom Acoustikinesis Spells | Any | Main Stats are Doubled.": {
    "s": "gap",
    "why": "Musical Instrument: the Pitch improvements aren't built"
   },
@@ -15537,11 +15529,6 @@
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
    "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
-  "Items|Mastery|S.P.E.L.L Creation | The Tier of All Spells created are lowered by One Tier. Minor Spells can be Cas": {
-   "s": "text",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
-   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
-  },
   "Items|Mastery|The Art of War | AP Cost for Custom Physical Traits are Halved (Rounded Up).": {
    "s": "text",
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
@@ -15561,11 +15548,6 @@
    "why": "list heading (Tsukumogami: the Koinos Kosmos Characteristics capable of Endowing) (claim check v53 sample)"
   },
   "Items|Endow|Tool Conversion | Wearable Items will inflict One Tool Form of choice by the Character Equipping the": {
-   "s": "text",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
-   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
-  },
-  "Items|Endow|S.P.E.L.L Creation | Spells created do not count towards their Trait Total, but can only be used whi": {
    "s": "text",
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
    "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
@@ -17285,10 +17267,6 @@
   "Items|Gags|- Draconic Spirit: Debilitating Roar": {
    "s": "built",
    "where": "Gags prevent the listed voice actions (reg/item.js)"
-  },
-  "Items|Gags|- All Custom Acoustikinesis Spells": {
-   "s": "gap",
-   "why": "Gags preventing Custom Acoustikinesis Spells (Custom Spells are by hand) (claim check v49)"
   },
   "Items|Gags|- Hypnotic Suggestion": {
    "s": "built",
@@ -29477,418 +29455,6 @@
    "s": "text",
    "why": "the entry's name repeated under its requirement heading (claim check v53)"
   },
-  "Soul|Heroine, Villain, & Distinguished Only|Through experimentation and gathering esoteric knowledge, they can craft their very own unique Custo": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Identity|Give the Custom Spell a Name and Description.": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Tier|What Spell Tier any Custom Spell is categorized as is Determined by how many Points are gained when ": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Tier|Minor | 40 | 120 | 200 | 0 ~ 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Tier|Moderate | 80 | 240 | 400 | 21 ~ 40": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Tier|Major | 120 | 360 | 600 | 41 ~ 60": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Tier|Monumental | 160 | 480 | 800 | 61 ~ 80": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Tier|Magnificent | 200 | 600 | 1000 | 81 ~ 100": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Roll Type|Choose Two Roll Types; One Offensive Roll to initiate the Spell and One Reactionary Roll that Oppone": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Roll Type|The Chosen Offensive Roll will follow the standard rules for said Roll with a few differences.": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Character Offensive Roll|Attack | No Damage based on Tier.": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Character Offensive Roll|Lewd | No changes.": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Character Offensive Roll|Curse | No changes.": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Character Offensive Roll|Grapple | Must be a Sustained Spell. Opponents can free themselves by Rolling against the Original S": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Character Offensive Roll|Violate | Caster can still make Evasion Rolls.": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Effect|Choose what Effects the Spell will have. Each Effect will earn Points, raising the Spell Tier and Ma": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Origin (Choose Only One)|Original | N/A | 0": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Origin (Choose Only One)|Modified : Minor | Use the effect of an existing Minor Spell. | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Origin (Choose Only One)|Modified : Moderate | Use the effect of an existing Moderate Spell. | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Origin (Choose Only One)|Modified : Major | Use the effect of an existing Major Spell. | 30": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Origin (Choose Only One)|Modified : Monumental | Use the effect of an existing Monumental Spell. | 40": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Origin (Choose Only One)|Modified: Magnificent | Use the effect of an existing Magnificent Spell. | 50": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Origin (Choose Only One)|Modified : Variable | Use the effect of an existing Variable Spell. | x2 To All Points Earned": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Origin (Choose Only One)|Spell Type: Target Range (Multiple Can Be Chosen)": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Origin (Choose Only One)|Modified Spells can only choose the Target Ranges they originally had.": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Origin (Choose Only One)|Single-Target | 0": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Origin (Choose Only One)|AOE | 5": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Origin (Choose Only One)|Omni | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Who Can Be Targeted (Choose Only One)|Yourself | 0": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Who Can Be Targeted (Choose Only One)|Allies | 5": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Who Can Be Targeted (Choose Only One)|Yourself & Allies | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Who Can Be Targeted (Choose Only One)|Opponents | 15": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Who Can Be Targeted (Choose Only One)|Anyone | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Who Can Be Targeted (Choose Only One)|Note: Spells that Target yourself or Allies do not require Rolls.": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Type: Duration (Choose Only One)|Modified Spells can only choose the Duration they originally had.": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Type: Duration (Choose Only One)|Immediate | 0": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Spell Type: Duration (Choose Only One)|Sustained | 5": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Manakinesis | N/A | 0": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Telepathy | Ignore Offensive Penalty for Targeting the Head. | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Telekinesis | Spell is defined as Physical. | 5": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Magnokinesis | Main Stat and Roll Effects are Doubled on Characters with a Charge. | 5": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Chronokinesis | Delay Spell Effect on Target for Any Amount of Turns. | 5": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Spatiokinesis | Bypass Armor, Shields, Barrier, and Wall. | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Tychokinesis | Can Reroll Once if Spell Fails Roll. | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Gyrokinesis | The Effects of Lead and Feather Weight are ignored. | 5": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Motokinesis | Can be combined with Any Motokinesis Trait. | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Hallucikinesis | Combat Spell Damage can be set to Zero. | 5": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Enthrallment | Can only be Rolled with Curse, but Mana Cost is Zero. | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Erokinesis | PP Effect is Quadrupled. | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Acoustikinesis: Audible | Is affected by Seductive Whisper, Disorientation, Silence, and Amplify. | ": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Acoustikinesis: Force | Is affected by Defense Shatter, Silence, and Amplify. | 5": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Hemokinesis | Main Stat and Roll Effects are Doubled if Target has Bleed. | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Vitakinesis | Positive Effects from Main Stats and Roll Modifiers become Negative and vice versa for": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Sanitization | Positive Effects from Main Stats and Roll Modifiers become Negative and vice versa fo": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Animakinesis | Can only be Cast with Anima, but Max HP Cost is Halved (Rounded Down). | 5": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Transmutation | Can inflict Status Effects on Cybernetic, Metallic Frame, Avatar, and R.A.P.E Target": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Polymorphism | Change, Remove, or Give One Humanoid / Non-Human Characteristic. Lasts the Remainder ": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Category (Choose Only One)|Lactokinesis | Instead of using Mana, the Caster can substitute the Cost with MJ. | 5": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Main Stats (Multiple Can Be Chosen)|Combat Spell Damage | +1 Direct Damage. | 1": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Main Stats (Multiple Can Be Chosen)|Restore | 20% of Max Total HP. | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Main Stats (Multiple Can Be Chosen)|Repair | 20% of Max Total CD. | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Main Stats (Multiple Can Be Chosen)|Mana Damage | 10 Mana. | 1": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Main Stats (Multiple Can Be Chosen)|PP | +/- 10 | 1": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Main Stats (Multiple Can Be Chosen)|AP (Sustained Only) | +/- 1 | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Main Stats (Multiple Can Be Chosen)|WC (Sustained Only) | +/- 2 | 5": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Main Stats (Multiple Can Be Chosen)|Corruption (Sustained Only) | +/- 1 | 1": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|General|Immunity (Sustained Only) | Prevent +1 Chosen Status Effect. | 5": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|General|Cure | Remove +1 Chosen Status Effect. | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|General|Strip Protection (Sustained Only) | Remove Immunity of +1 Chosen Elemental or Special Status Effect.": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|General|Long Lasting | Status Effect lasts until Successful Opponent Roll. | Double Points of All Elemental ": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Pure|Mana Burn | +20% of Top Dice Roll | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Pure|Paralyzed | +20% of Top Dice Roll | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Pure|Frigid | +20% of Top Dice Roll | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Pure|Brittle | +20% of Top Dice Roll | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Pure|Lightheaded | +20% of Top Dice Roll | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Pure|Wet | +20% of Top Dice Roll | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Pure|Dazzled | +20% of Top Dice Roll | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Corruption|Flushed | +20% of Top Dice Roll | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Corruption|Ahegao | +20% of Top Dice Roll | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Corruption|Chilled | +20% of Top Dice Roll | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Corruption|Petrified | +20% of Top Dice Roll | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Corruption|Airhead | +20% of Top Dice Roll | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Corruption|Thirsty | +20% of Top Dice Roll | 10": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Elemental: Corruption|Mindbreak | +20% of Top Dice Roll | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Special|Heartache | +20% of Bottom Dice Roll of Opponent | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Special|Stunted | +20% of Bottom Dice Roll of Opponent | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Special|Vulnerable | +20% of Bottom Dice Roll of Opponent | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Special|Weakness | +20% of Bottom Dice Roll of Opponent | 20": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Roll Modifiers (Multiple Can Be Chosen)|Note: The Turn Duration for Immediate Spells is 1 Turn. Can be Stacked.": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Offensive Roll|Attack | +/- 1 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Offensive Roll|Lewd | +/- 1 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Offensive Roll|Curse | +/- 1 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Offensive Roll|Grapple | +/- 1 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Offensive Roll|Violate | +/- 1 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Reactionary Rolls|Evasion | +/- 1 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Reactionary Rolls|Barrier | +/- 1 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Reactionary Rolls|Escape | +/- 1 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Reactionary Rolls|Struggle | +/- 1 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Reactionary Rolls|Resistance | +/- 1 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Reactionary Rolls|Sensitivity | +/- 1 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Unique Rolls|Chastity Barrier | +/- 1 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Unique Rolls|Shield | +/- 1 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Unique Rolls|Damage Negation | +/- 5 | 2": {
-   "s": "gap",
-   "why": "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29)"
-  },
   "Soul|Unique Rolls|Incompatible with Magic Null.": {
    "s": "built",
    "where": "entry Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation (its data / registry record)"
@@ -35591,10 +35157,6 @@
    "where": "entry Divine Healer (its data / registry record)"
   },
   "Magic|Vitakinesis|Overflowing Vitality | Can Restore HP up to over Triple of Max HP.": {
-   "s": "gap",
-   "why": "Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35)"
-  },
-  "Magic|Vitakinesis|Custom Spell | Points gained from picking Vitakinesis is Reduced to Zero.": {
    "s": "gap",
    "why": "Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35)"
   },

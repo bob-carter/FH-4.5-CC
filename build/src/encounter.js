@@ -287,6 +287,10 @@ function rollTargets() {
   return a.L;
 }
 function rollTargetsRaw() {
+  const cx = isSpellRoll() && curTraitSpell();
+  return cx && cx.e.cdef ? cxTargets(cx.e.cdef, rollTargetsAll()) : rollTargetsAll();
+}
+function rollTargetsAll() {
   if (isSpellRoll()) {
     const ts = curTraitSpell();
     if (ts && (REGS[ts.name] || {}).selfOnly) return [ST]; // a Spell that only changes its caster
@@ -917,6 +921,8 @@ function vsPenalty0() {
   if (!T.length) return null;
   const sr = curSR();
   if (sr && sr.noPartPen) return 0;
+  if (sr && sr.noPenAt && !multiTarget() && R.vsAim !== "cloth" && R.vsAim !== "item" && sr.noPenAt(R.vsPart || ""))
+    return 0;
   if (sr && sr.fixedPen != null) return sr.fixedPen;
   const cp = clothAimPenalty();
   if (cp !== null && !multiTarget()) return cp;
@@ -1801,7 +1807,7 @@ function sendIncoming(info) {
       return;
     }
     {
-      const cv = !info.spell && !info.ts && coveredTarget(t, type);
+      const cv = !info.spell && !info.ts && !(info.sr && info.sr.cx && info.magic) && coveredTarget(t, type);
       if (cv) {
         immune.push(tabName(t) + " (" + cv + " Covered)");
         return;
@@ -2038,7 +2044,9 @@ function rollImportCode() {
   if (!SENT_LAST.length) return "";
   const strip = p => {
     const q = Object.assign({}, p);
-    ["id", "done", "tried", "skipped", "t", "evaBot", "defBot", "barFail", "_dealt"].forEach(k => delete q[k]);
+    ["id", "done", "tried", "skipped", "t", "evaBot", "defBot", "defPct", "barFail", "_dealt"].forEach(
+      k => delete q[k]
+    );
     return q;
   };
   const d = {
@@ -2219,6 +2227,7 @@ const ENC_ACT = {
   incLand(el) {
     const p = takeIncoming(el.dataset.id);
     if (!p) return;
+    if (p.cdef) cxIncoming(p); // a Custom Spell from another sheet is known here (reg/custom.js)
     // Living Armor: a roll at the Main Body hits it instead (reg/toolconv.js)
     {
       const la = tcPPArmor(ST, p);
@@ -2414,7 +2423,14 @@ const ENC_ACT = {
       let armored = !!(shielded && shielded.armored);
       const dPre = d; // the damage before armor: each other body part of a Dense hit meets its own armor (multiParts below)
       let comb = false;
-      if ((p.type === "ATT" || p.type === "SPELL") && !p.textSpell && (!p.apb || mechComb(ST)) && !shielded && d > 0) {
+      if (
+        (p.type === "ATT" || p.type === "SPELL") &&
+        !p.textSpell &&
+        (!p.apb || mechComb(ST)) &&
+        !p.noArmor &&
+        !shielded &&
+        d > 0
+      ) {
         const cp = p.armorAt || armorTarget(ST, part, p.armorPart);
         HIT_FROM = p;
         let h;
@@ -2522,7 +2538,11 @@ const ENC_ACT = {
         .forEach(x => {
           let dx = armored ? dPre : d;
           const cpx =
-            (p.type === "ATT" || p.type === "SPELL") && !p.textSpell && (!p.apb || mechComb(ST)) && dPre > 0
+            (p.type === "ATT" || p.type === "SPELL") &&
+            !p.textSpell &&
+            (!p.apb || mechComb(ST)) &&
+            !p.noArmor &&
+            dPre > 0
               ? armorSpreadPick(ST, x, p)
               : null;
           if (cpx) {
@@ -3043,6 +3063,7 @@ const ENC_ACT = {
     } else {
       p.tried.push(RNAME[k] + " " + t);
       (p.done = p.done || []).push(k);
+      p.defPct = R.lastC.raw / (C.dice[k] || 100); // the last failed one's place on its dice (Custom Spells: Bottom 20% per pick)
       p.defBot = !!R.lastC.bot; // the last failed Reactionary Roll was in the bottom 20% of its dice (Special Status Effects)
       log(
         "Failed to contest " + p.from + "'s " + p.label,

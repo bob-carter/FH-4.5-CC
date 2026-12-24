@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.284.0",
+  "version": "0.7.285.0",
   "changelog": [
+    {
+      "v": "0.7.285.0",
+      "date": "2026-12-24",
+      "notes": [
+        "S.P.E.L.L Creation works: a Custom Spell builder in the Soul's row on the Build page (Points, Spell Tier, Mana Cost and what isn't allowed shown as you choose).",
+        "Custom Spells are Magic Traits: they take a Trait Point, are cast from the Spell action, and are kept in saves, character files, text sheets and roll summaries.",
+        "Every Category, Main Stat, Status Effect and Roll Modifier applies by itself; Modified Spells use the effect of the Spell they come from.",
+        "Sustained Custom Spells offer the Opponent one Roll per Turn against the Original Roll Strength.",
+        "Mastery and Endow (Tsukumogami) for S.P.E.L.L Creation work.",
+        "Earplugs, Gags, Silence, Musical Instrument and Divine Healer now affect Custom Spells."
+      ]
+    },
     {
       "v": "0.7.284.0",
       "date": "2026-12-24",

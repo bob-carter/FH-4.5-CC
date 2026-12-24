@@ -93,6 +93,9 @@ function fxTargets(ts) {
   return a.L;
 }
 function fxTargetsRaw(ts) {
+  return ts.e && ts.e.cdef ? cxTargets(ts.e.cdef, fxTargetsAll(ts)) : fxTargetsAll(ts);
+}
+function fxTargetsAll(ts) {
   const R = ST.roll,
     tp = tsType(ts);
   if ((REGS[ts.name] || {}).selfOnly) return [ST]; // a Spell that only changes its caster
@@ -128,6 +131,8 @@ function castFx(ts, cost) {
     def = FX_DEFS[ts.name],
     sus = isSustained(ts);
   if (!def && !sus) return "";
+  if (ts.e.cdef) cost = cxCastStart(ts, cost);
+  if (ts.e.cdef && ts.key) return ""; // a Custom Spell that is rolled: its effects come when it lands (reg/custom.js cxLand)
   // cast at triple cost (Motionless Casting): the upkeep from the next turn is the original cost
   if (ST.cur.motionless || ST.cur.motionlessLast === ST.cur.turn) {
     cost = fl(cost / 3);
@@ -184,11 +189,12 @@ function castFx(ts, cost) {
         },
         f,
         { sustained: undefined, cancels: undefined },
+        f.did !== undefined ? { did: undefined } : {},
         isSus ? { sus: { link, by: TAB_ID(ST), byName: tabName(ST), spell: ts.name, tier, cost } } : {}
       )
     );
     if (e && e.flags && e.flags.hibernate) hibernateApply(e);
-    if (e) out.push(tabName(t));
+    if (e) out.push(tabName(t) + (f.did ? " (" + f.did + ")" : ""));
     else out.push(tabName(t) + " (blocked by Stillness)");
   });
   if (anySus)
@@ -598,7 +604,8 @@ function fxOnHit(part, d, p) {
       if (e.flags.dmgTakenX != null) L.push([e.flags.dmgTakenX, e.name]);
       if (e.flags.dmgTakenHalf) L.push([0.5, e.name]);
     });
-    if (!repl) {
+    // a Gyrokinesis Custom Spell ignores Lead and Feather Weight (p.cxGyro)
+    if (!repl && !cxNoWeight(ST, p)) {
       if (C.flags.dmgTakenX) L.push([C.flags.dmgTakenX, "Direct Damage taken"]);
       if (C.flags.dmgTakenHalf && !(p && p.harm)) L.push([0.5, "Direct Damage taken"]); // Harm bypasses Lead Weight
     }

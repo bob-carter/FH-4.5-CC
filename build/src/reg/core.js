@@ -1048,6 +1048,9 @@ function magicImmune(st, spell, attack) {
 }
 function immuneTo(st, n) {
   if (!st || !n || !REG_N) return "";
+  // Custom Spells: Strip Protection on them, and a sound they can't hear (reg/custom.js)
+  if (STATUS[n] && fxList(st).some(e => e.flags && e.flags.cxStrip && e.flags.cxStrip.includes(n))) return "";
+  if (cxOf(n)) return cxImmune(st, cxOf(n));
   // a Sanctified item's Status Effect pick (reg/mods-blessed.js)
   if (STATUS[n]) {
     const s = blessedPrevents(st, n);
@@ -1134,6 +1137,8 @@ const IMMUNE_FX = [
 // Perverse Sacrifice: a roll sent with evaHalf has its Evasion contest halved (encounter.js incDefend)
 function evaHalfOf(p, k, t) {
   if (k === "STR") return sizeStruggle(ST, p, t); // Super Giant / Super Mini (reg/body-s-w.js)
+  // a Gyrokinesis Custom Spell ignores what Lead and Feather Weight give Evasion (reg/custom.js)
+  if (p && p.cxGyro && k === "EVA") t += hasName(ST, "Feather Weight") ? -25 : hasName(ST, "Lead Weight") ? 25 : 0;
   return p && p.evaHalf && k === "EVA" ? fl(t / 2) : t;
 }
 

@@ -567,6 +567,7 @@ function persist() {
   saveAll(all);
 }
 function migrate(s) {
+  if (typeof cxRegAll === "function") cxRegAll(s); // Custom Spells and Physicals (reg/custom.js)
   // an entry renamed in the Doc of 2026-12-07
   (s.items || []).forEach(o => {
     if (o.key === "Item|S.P.L.U.R (Super Pressurized Lactation Udder Rifle)")

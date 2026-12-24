@@ -406,7 +406,7 @@ function bbTraits() {
     .map(t => `<button class="bbch ${t === tab ? "on" : ""}" data-a="traitTab" data-k="${t}"><b>${esc(t)}</b></button>`)
     .join(
       ""
-    )}</div>${bbPicker("traits_" + tab.replace(/\W/g, ""), TB[tab], "Add a " + tab.replace(/s$/, "").replace(" Traits", " Trait") + (tab === "Blessing & Curse Traits" ? "" : " Trait"))}${bbOwned("traits", ST.traits)}${bbGranted()}${bbItemGranted()}${regRule(ST, "dwUpgrades") ? `<div class="small muted">Dedicated Warrior upgrades active.</div>` : ""}`;
+    )}</div>${bbPicker("traits_" + tab.replace(/\W/g, ""), TB[tab], "Add a " + tab.replace(/s$/, "").replace(" Traits", " Trait") + (tab === "Blessing & Curse Traits" ? "" : " Trait"))}${cxLentUI(ST, tab)}${bbOwned("traits", ST.traits)}${bbGranted()}${bbItemGranted()}${regRule(ST, "dwUpgrades") ? `<div class="small muted">Dedicated Warrior upgrades active.</div>` : ""}`;
   return bbCard("traits", "Traits", `<span class="${over ? "badline" : ""}">${tp}</span>`, h);
 }
 function bbNotes() {

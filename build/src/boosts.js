@@ -151,6 +151,12 @@ function tsMana(ts) {
   const n = ts.name;
   let i = PK_NAMES.indexOf(tsTier(ts)),
     free = n === "Cleanse" && !!regBoost(ST, "freeCleanse");
+  const cx = ts.e.cdef; // a Custom Spell (reg/custom.js)
+  if (cx && cxNoMana(cx)) return 0;
+  if (cx && cxLower()) {
+    if (i === 0) free = true;
+    else i--;
+  }
   if (BOOST_TIER[n] && boosted(ST, n)) i = Math.min(i, PK_NAMES.indexOf(BOOST_TIER[n]));
   if (
     (ts.e.g === "Vitakinesis" && regBoost(ST, "vitaTierDown")) ||
@@ -170,8 +176,8 @@ function tsMana(ts) {
   if (ts.o && ts.o.item && (idealOn(ts.o.item, "One Spell Pony") || ospGoldFree(ST, ts.o.item))) free = true; // One Spell Pony · Ideal (reg/mods-tsuku.js), or improved by Refined Gold (reg/soul-i-r.js)
   // Hat (Clergy): All Vitakinesis Spells are Zero Mana when used with Incantation (reg/item-apparel.js)
   if (ts.e.g === "Vitakinesis" && ST.cur.incant && typeof hatOn === "function" && hatOn(ST, "Clergy")) free = true;
-  if (free) return 0;
-  let c = pkCost(PK_NAMES[i], tsType(ts), "Normal", 0);
+  if (free) return cx ? cxMotoCost(ts) : 0;
+  let c = pkCost(PK_NAMES[i], tsType(ts), "Normal", 0) + (cx ? cxMotoCost(ts) : 0);
   if ((n === "Armory Creation" || n === "Phantom Armor") && boosted(ST, n)) c = fl(c / 2);
   return boostAOE(c, tsType(ts));
 }

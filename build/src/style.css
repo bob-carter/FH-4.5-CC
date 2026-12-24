@@ -1930,3 +1930,22 @@ body.beta #app .bpsel.bptgt.none select{border-style:dashed;font-weight:500;back
 .bpz,body.dense .bpz,.bpz b{font-size:13.33px}
 .bpzt{font-size:11.33px;line-height:15px}
 .bpz.bpzs,body.dense .bpz.bpzs,.bpzs b{font-size:12.83px}
+/* the Custom Spell / Physical builder (reg/custom.js) */
+.cx{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:0}
+.cx>.sm.primary{align-self:flex-start}
+.cxrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--panel)}
+.cxrow>span:last-child{display:flex;gap:6px}
+.cxed{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel)}
+.cxtop{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.cxtop>label{flex:1 1 220px}
+.cxsum{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.cxsum .num{font-size:22px}
+.cxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;align-items:start}
+.cxgrid select,.cxed textarea{width:100%;min-width:0}
+.cxrg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.cxf>summary{cursor:pointer;font-weight:600;padding:4px 0}
+.cxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;padding:4px 0}
+.cxn{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.cxn.on{border-color:var(--accent)}
+.cxn>span{display:flex;flex-direction:column;min-width:0}
+.cxbtn{display:flex;gap:8px;flex-wrap:wrap}

@@ -1,14 +1,14 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.284.0 (2026-12-24): 622 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.285.0 (2026-12-24): 510 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 1115 | 0 | 134 |
-| Items | 2624 | 0 | 43 |
+| Items | 2633 | 0 | 36 |
 | Body | 1823 | 0 | 110 |
-| Soul | 1414 | 0 | 238 |
-| Magic | 1787 | 0 | 63 |
+| Soul | 1516 | 0 | 136 |
+| Magic | 1791 | 0 | 60 |
 | Physical | 802 | 0 | 17 |
 | Curses | 667 | 0 | 17 |
 
@@ -23,25 +23,21 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Lactation: the Thermos has no record: it doesn't gather Milk (claim check v45) (lines 1625)
 - 1 · Harm (Holy Version) inflicting Physical Status Effects (claim check v49) (lines 2261)
 
-## Items (43 claims)
+## Items (36 claims)
 
 - 8 · Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table) (lines 649, 655, 657, 658 …)
 - 6 · Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47) (lines 1861, 2260, 2696, 3062 …)
 - 6 · Musical Instrument: the Pitch (combined Instrument weight) and its improved versions aren't built; playing it improves the four dancer entries (lines 4436, 4438, 4440, 4442 …)
-- 3 · Gags: Autosuggestion, Command and Task aren't stopped when the one using them is gagged (claim check v45) (lines 7053, 7054, 7055)
 - 2 · Earwear: Headphones keep Sensational Dancer's rhythm; Battle Dancer's +3 Leg AP, The Art of War's Dance Traits and Whirlwind Dance's all body parts aren't applied (voice system, v0.5.9.0) (lines 3878, 3890)
-- 2 · Musical Instrument: the Pitch improvements aren't built (lines 4460, 4466)
 - 1 · Explosive Crash set off early by damage to its carrier: the carrier takes it; the blast on the other characters in its radius is by hand (a thrown one reaches them all) (lines 439)
 - 1 · Rolled Gauze: HP recovered doubled on its body part (the partial table) (lines 554)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): A Ranged Weapon To Use (lines 613)
 - 1 · Only the Amount of EPD is chosen (the Power tiers); the Era and the Trait aren't (the Special Ammo row) (lines 615)
 - 1 · Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46) (lines 2819)
-- 1 · Earwear: Earplugs don't negate Custom Acoustikinesis Audible Spells (claim check v31) (lines 3855)
 - 1 · Enchanted Jewelry: the Mana in its own section below the Main Mana Meter, one line per Accessory (text sheet) (claim check v49) (lines 4157)
+- 1 · Musical Instrument: the Pitch improvements aren't built (lines 4460)
 - 1 · Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; the Teleportation / Toss! / Jump! / Vacuum Jump! turn limits aren't built (lines 4543)
 - 1 · Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0) (lines 6354)
-- 1 · Gags preventing Custom Acoustikinesis Spells (Custom Spells are by hand) (claim check v49) (lines 7048)
-- 1 · short-line sample 2026-10-29: Gags don't prevent Triggered (only Metaphysical: Voice actions are blocked while gagged; Triggered is a Curse) (lines 7056)
 - 1 · Max Penetration: Stage 5 belongs to Violate Rolls against the Strap-On Gag, which aren't built (the Strap-On Gag row); blocking Oral Penetration and Consumables is (lines 7089)
 - 1 · Strap-On Dildo: no behaviour (lines 7218)
 - 1 · Exotic Dildo: no behaviour (lines 7238)
@@ -58,9 +54,8 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · White Projectile: on Wings, the extra Wing Evasion Roll and the Near limit aren't removed (note only) (note-only scan, 2026-10-29) (lines 2667)
 - 1 · Modification Tentacle: the tier drop every second change (and losing Secondaries that need the old Main) is only noted (Body read claim by claim, 2026-10-29) (lines 5324)
 
-## Soul (238 claims)
+## Soul (136 claims)
 
-- 102 · Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29) (lines 3812, 3816, 3820, 3824 …)
 - 83 · The Art of War: there is no custom Physical Trait builder on the sheet (points, AP cost, Roll Types, Effects) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4099, 4103, 4107, 4111 …)
 - 41 · Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4354, 4358, 4396, 4398 …)
 - 9 · Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0) (lines 2956, 3025, 3029, 3030 …)
@@ -68,14 +63,13 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · hand sample 2026-10-29: Tsukumogami Ideal: Resilience (Physical: +1 Physical Damage Negation, −1 Max Total ID) isn't built (the ledger filed it under Fundamental Force Imbalance) (lines 532)
 - 1 · Explosive Crash: Item Proficiency (unaffected by their own Explosives; a Skill Issue's Explosive goes off after 1 Turn) is only text (the partial table) (lines 2715)
 
-## Magic (63 claims)
+## Magic (60 claims)
 
 - 18 · Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 598, 600, 602, 604 …)
 - 9 · Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30) (lines 1192, 1194, 1196, 1197 …)
 - 6 · Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33) (lines 1063, 1064, 1065, 1066 …)
 - 5 · Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34) (lines 1614, 1615, 1616, 1617 …)
 - 5 · Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33) (lines 4032, 4034, 4036, 4038 …)
-- 3 · Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35) (lines 3694, 3708, 3718)
 - 3 · False Shapeshifter: the General, Upper and Lower Main Characteristics other than Form and Breast aren't offered (only their Secondaries) (claim check v33) (lines 4454, 4455, 4456)
 - 3 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk (lines 4593, 4618, 4636)
 - 1 · Unseen Hand: the Sinful Lewd & Violate use (Far / Distant, Evasion allowed, Penetration Stage kept) isn't built (claim check v33) (lines 1088)

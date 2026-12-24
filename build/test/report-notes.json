@@ -1395,17 +1395,17 @@
  "partial": [
   [
    "Earwear",
-   "Earplugs negate voice effects and come out on a Grapple; Earmuffs prevent Frigid / Chilled; Headphones keep Sensational Dancer's rhythm.",
-   "Headphones' The Art of War boost (Custom Traits aren't built); Earplugs don't negate Custom Acoustikinesis Audible Spells.",
+   "Earplugs negate voice effects and come out on a Grapple; Earmuffs prevent Frigid / Chilled; Headphones keep Sensational Dancer's rhythm; Earplugs negate Custom Acoustikinesis: Audible Spells.",
+   "Headphones' The Art of War boost (Custom Traits aren't built).",
    "S",
-   "The Art of War and Custom Spells"
+   "The Art of War"
   ],
   [
    "Musical Instrument",
-   "Played (1 AP) until the player's next turn: them and every Near / Far character get Sensational Dancer's, Battle Dancer's (+3 AP) and Whirlwind Dance's (every body part) improvements; the Pitch (the player’s combined Equipped Instrument weight): Hypnagogic Tone −10 at 0, Honeyed Words’ AP doubled at 0 ~ 2, Incantation 0 Mana at 4 ~ 8, Hypnotic Suggestion’s Resistance Halved at 2 ~ 4, Attack Order’s Ally bonuses Doubled at 8 ~ 16, Sonic Boom Double Damage at 16+.",
-   "The other Pitch improvements (Come Get Some, Custom Acoustikinesis Spells); The Art of War.",
+   "Played (1 AP) until the player's next turn: them and every Near / Far character get Sensational Dancer's, Battle Dancer's (+3 AP) and Whirlwind Dance's (every body part) improvements; the Pitch (the player’s combined Equipped Instrument weight): Hypnagogic Tone −10 at 0, Honeyed Words’ AP doubled at 0 ~ 2, Incantation 0 Mana at 4 ~ 8, Hypnotic Suggestion’s Resistance Halved at 2 ~ 4, Attack Order’s Ally bonuses Doubled at 8 ~ 16, Sonic Boom Double Damage at 16+; Custom Acoustikinesis Spells' Main Stats doubled.",
+   "The other Pitch improvements (Come Get Some); The Art of War.",
    "S",
-   "The Art of War and Custom Spells"
+   "The Art of War"
   ],
   [
    "Refined Gold",
@@ -1436,25 +1436,11 @@
    "Seal Sabnock"
   ],
   [
-   "Divine Healer",
-   "Auto-Revive at Max HP; Aggressive Care's bottom roll sparing Allies; Heal +20%, Slow Heal +5%, Revive at Half of Max HP; Overflowing Vitality up to Triple; Necromancy giving Undead and Avatar; Harm inflicting one Physical Status Effect; Soothing Aura on any chosen Group.",
-   "Custom Spell Points from picking Vitakinesis being Zero (Custom Spells are by hand).",
-   "S",
-   "Custom Spells"
-  ],
-  [
    "Lactation and Milk",
    "Impregnation, the Lactation Curse, White Fountain, Dribble and D.R.A.I.N cause it; Milk Jugs and Mana lost; Dribble and S.P.L.U.R.T gather Milk; Lactokinesis Spells and the Milk Rifle spend it.",
    "The Thermos (no record).",
    "S",
    "the Thermos"
-  ],
-  [
-   "Gags (Items)",
-   "Blocking Oral Penetration and Consumables; the Voice actions, Bite Down, Autosuggestion, Command, Task and the listed Specials while gagged, by every Gag.",
-   "Custom Acoustikinesis Spells while gagged (Custom Spells are by hand).",
-   "S",
-   "Custom Spells"
   ],
   [
    "Disenchant",
@@ -1524,8 +1510,7 @@
  "listedOnly": {
   "Heal": "Undead's record lists it among the healing Spells Holy makes them immune to; the Spell itself has no behaviour.",
   "Lovely Teat": "Multi-Breasted's record lists it in its MR table (+8); the Main Nipple itself has no bonuses.",
-  "The Art of War": "Soul Rend lists what losing it stops; there is no Custom Physical editor.",
-  "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation": "Other records only name it (Soul Rend among them); there is no Custom Spell editor."
+  "The Art of War": "Soul Rend lists what losing it stops; there is no Custom Physical editor."
  },
  "labelOnly": {
   "Passed": "advanced2.js uses \"Passed\" as a button label (Gemstone lust check), not this entry.",
@@ -1755,6 +1740,10 @@
   "Power Armor Upgrade": [
    1,
    "the battery's Mana Recovery into the Special Gemstone, reg/tech.js"
+  ],
+  "Divine Healer": [
+   1,
+   "v215.dhHeal, v215.dhRevive, v216.dhOverflow, v216.dhNecro, v285.healer, v285.dhAura"
   ]
  }
 }

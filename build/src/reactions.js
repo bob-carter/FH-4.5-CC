@@ -41,7 +41,7 @@ function traitSpell(o) {
   let tiers = tm ? (/Any/.test(tm[1]) ? PK_NAMES : PK_NAMES.filter(n => tm[1].includes(n))) : PK_NAMES;
   if (!tiers.length) tiers = PK_NAMES;
   const types = ["Single", "AOE", "Omni"].filter(t => m.includes(t === "Single" ? "Single-Target" : t));
-  return { o, e, name: e.n, key, tiers, types: types.length ? types : ["Single"] };
+  return { o, e, name: e.n, key: e.cdef ? cxKey(e.cdef, key) : key, tiers, types: types.length ? types : ["Single"] };
 }
 // Combat Spell forms (record slot spellForm): a Magic Trait that is cast as a Polemokinesis Combat Spell with its own dice / damage rules
 function spellForms(st) {
@@ -81,6 +81,7 @@ const curTraitSpell = () => {
   );
 };
 function tsTier(ts) {
+  if (CX_TIER) return CX_TIER; // a Modified Spell: the Tier of the Spell it uses (reg/custom.js)
   const R = ST.roll;
   return ts.tiers.includes(R.spTier) ? R.spTier : ts.tiers[0];
 }

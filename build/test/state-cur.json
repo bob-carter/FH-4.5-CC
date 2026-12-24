@@ -1842,6 +1842,13 @@
   "minionDice": {
    "lifetime": "saved",
    "cleared": []
+  },
+  "cxWait": {
+   "lifetime": "battle",
+   "note": "Custom Spell effects waiting on this character (Chronokinesis): [{n: Turns left, by, p | cast, cdef}]",
+   "cleared": [
+    "battleEnd"
+   ]
   }
  }
 }

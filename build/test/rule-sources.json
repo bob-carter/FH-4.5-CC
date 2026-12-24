@@ -44544,7 +44544,7 @@
  "v255.gags": [
   {
    "b": "Items",
-   "q": "All Gags prevent the following:"
+   "q": "All Gags prevent the following: … - Autosuggestion - Command - Task"
   }
  ],
  "v255.jewelry": [
@@ -47889,6 +47889,364 @@
   {
    "b": "Soul",
    "q": "Although they are enhanced substantially in this Mode, All Traits they possess are Disabled. Traits from Enhanced Items can still be used."
+  }
+ ],
+ "v285.make": [
+  {
+   "b": "Soul",
+   "q": "Through experimentation and gathering esoteric knowledge, they can craft their very own unique Custom Spells. These can be Original Spells or Modified Existing Spells from Traits. Creation is divided into Four Parts; Identity, Spell Tier, Roll Type, and Effect. Each Custom Spell will be considered a Magic Trait and thus will be treated as such. Crafting a Custom Spell is the same as selecting a Trait."
+  },
+  {
+   "b": "Soul",
+   "q": "Give the Custom Spell a Name and Description."
+  }
+ ],
+ "v285.tiers": [
+  {
+   "b": "Soul",
+   "q": "What Spell Tier any Custom Spell is categorized as is Determined by how many Points are gained when choosing Effects. The more Points are gained, the higher the Tier and thus the Mana Cost."
+  },
+  {
+   "b": "Soul",
+   "q": "Minor | 40 | 120 | 200 | 0 ~ 20 Moderate | 80 | 240 | 400 | 21 ~ 40 Major | 120 | 360 | 600 | 41 ~ 60 Monumental | 160 | 480 | 800 | 61 ~ 80 Magnificent | 200 | 600 | 1000 | 81 ~ 100"
+  }
+ ],
+ "v285.pay": [
+  {
+   "b": "Soul",
+   "q": "What Spell Tier any Custom Spell is categorized as is Determined by how many Points are gained when choosing Effects. The more Points are gained, the higher the Tier and thus the Mana Cost."
+  }
+ ],
+ "v285.rolls": [
+  {
+   "b": "Soul",
+   "q": "Choose Two Roll Types; One Offensive Roll to initiate the Spell and One Reactionary Roll that Opponents will use to Challenge the Spell. For Sustained Spells, the Opponent will Roll against the Original Roll Strength of the Spell Once per Turn. The Chosen Offensive Roll will follow the standard rules for said Roll with a few differences."
+  }
+ ],
+ "v285.sus": [
+  {
+   "b": "Soul",
+   "q": "Choose Two Roll Types; One Offensive Roll to initiate the Spell and One Reactionary Roll that Opponents will use to Challenge the Spell. For Sustained Spells, the Opponent will Roll against the Original Roll Strength of the Spell Once per Turn."
+  }
+ ],
+ "v285.noTierDmg": [
+  {
+   "b": "Soul",
+   "q": "Attack | No Damage based on Tier. Lewd | No changes. Curse | No changes."
+  }
+ ],
+ "v285.grapple": [
+  {
+   "b": "Soul",
+   "q": "Grapple | Must be a Sustained Spell. Opponents can free themselves by Rolling against the Original Spell Roll. Caster can still make Evasion Rolls."
+  }
+ ],
+ "v285.violate": [
+  {
+   "b": "Soul",
+   "q": "Violate | Caster can still make Evasion Rolls."
+  }
+ ],
+ "v285.origin": [
+  {
+   "b": "Soul",
+   "q": "Choose what Effects the Spell will have. Each Effect will earn Points, raising the Spell Tier and Mana Cost. The Max Number Points is 100."
+  },
+  {
+   "b": "Soul",
+   "q": "Original | N/A | 0 Modified : Minor | Use the effect of an existing Minor Spell. | 10 Modified : Moderate | Use the effect of an existing Moderate Spell. | 20 Modified : Major | Use the effect of an existing Major Spell. | 30 Modified : Monumental | Use the effect of an existing Monumental Spell. | 40 Modified: Magnificent | Use the effect of an existing Magnificent Spell. | 50 Modified : Variable | Use the effect of an existing Variable Spell. | x2 To All Points Earned"
+  }
+ ],
+ "v285.modified": [
+  {
+   "b": "Soul",
+   "q": "Modified Spells can only choose the Target Ranges they originally had."
+  },
+  {
+   "b": "Soul",
+   "q": "Modified Spells can only choose the Duration they originally had."
+  }
+ ],
+ "v285.range": [
+  {
+   "b": "Soul",
+   "q": "Spell Type: Target Range (Multiple Can Be Chosen)"
+  },
+  {
+   "b": "Soul",
+   "q": "Single-Target | 0 AOE | 5 Omni | 10"
+  }
+ ],
+ "v285.who": [
+  {
+   "b": "Soul",
+   "q": "Yourself | 0 Allies | 5 Yourself & Allies | 10 Opponents | 15 Anyone | 20"
+  }
+ ],
+ "v285.noRoll": [
+  {
+   "b": "Soul",
+   "q": "Note: Spells that Target yourself or Allies do not require Rolls."
+  }
+ ],
+ "v285.whoOk": [
+  {
+   "b": "Soul",
+   "q": "Allies | 5"
+  }
+ ],
+ "v285.dur": [
+  {
+   "b": "Soul",
+   "q": "Immediate | 0 Sustained | 5"
+  }
+ ],
+ "v285.catPts": [
+  {
+   "b": "Soul",
+   "q": "Manakinesis | N/A | 0 Telepathy | Ignore Offensive Penalty for Targeting the Head. | 10 Telekinesis | Spell is defined as Physical. | 5 Magnokinesis | Main Stat and Roll Effects are Doubled on Characters with a Charge. | 5 Chronokinesis | Delay Spell Effect on Target for Any Amount of Turns. | 5 Spatiokinesis | Bypass Armor, Shields, Barrier, and Wall. | 10 Tychokinesis | Can Reroll Once if Spell Fails Roll. | 20 Gyrokinesis | The Effects of Lead and Feather Weight are ignored. | 5 Motokinesis | Can be combined with Any Motokinesis Trait. | 20 Hallucikinesis | Combat Spell Damage can be set to Zero. | 5 Enthrallment | Can only be Rolled with Curse, but Mana Cost is Zero. | 20 Erokinesis | PP Effect is Quadrupled. | 10 Acoustikinesis: Audible | Is affected by Seductive Whisper, Disorientation, Silence, and Amplify. | 5 Acoustikinesis: Force | Is affected by Defense Shatter, Silence, and Amplify. | 5 Hemokinesis | Main Stat and Roll Effects are Doubled if Target has Bleed. | 10 Vitakinesis | Positive Effects from Main Stats and Roll Modifiers become Negative and vice versa for Undead Targets. | 10 Sanitization | Positive Effects from Main Stats and Roll Modifiers become Negative and vice versa for Demonic Targets. | 10 Animakinesis | Can only be Cast with Anima, but Max HP Cost is Halved (Rounded Down). | 5 Transmutation | Can inflict Status Effects on Cybernetic, Metallic Frame, Avatar, and R.A.P.E Targets. | 5 Polymorphism | Change, Remove, or Give One Humanoid / Non-Human Characteristic. Lasts the Remainder of Battle. | 20 Lactokinesis | Instead of using Mana, the Caster can substitute the Cost with MJ. | 5"
+  }
+ ],
+ "v285.telepathy": [
+  {
+   "b": "Soul",
+   "q": "Telepathy | Ignore Offensive Penalty for Targeting the Head. | 10"
+  }
+ ],
+ "v285.telekinesis": [
+  {
+   "b": "Soul",
+   "q": "Telekinesis | Spell is defined as Physical. | 5"
+  }
+ ],
+ "v285.magno": [
+  {
+   "b": "Soul",
+   "q": "Magnokinesis | Main Stat and Roll Effects are Doubled on Characters with a Charge. | 5"
+  },
+  {
+   "b": "Soul",
+   "q": "Hemokinesis | Main Stat and Roll Effects are Doubled if Target has Bleed. | 10"
+  }
+ ],
+ "v285.chrono": [
+  {
+   "b": "Soul",
+   "q": "Chronokinesis | Delay Spell Effect on Target for Any Amount of Turns. | 5"
+  }
+ ],
+ "v285.spatio": [
+  {
+   "b": "Soul",
+   "q": "Spatiokinesis | Bypass Armor, Shields, Barrier, and Wall. | 10"
+  }
+ ],
+ "v285.tycho": [
+  {
+   "b": "Soul",
+   "q": "Tychokinesis | Can Reroll Once if Spell Fails Roll. | 20"
+  }
+ ],
+ "v285.gyro": [
+  {
+   "b": "Soul",
+   "q": "Gyrokinesis | The Effects of Lead and Feather Weight are ignored. | 5"
+  }
+ ],
+ "v285.moto": [
+  {
+   "b": "Soul",
+   "q": "Motokinesis | Can be combined with Any Motokinesis Trait. | 20"
+  }
+ ],
+ "v285.hallu": [
+  {
+   "b": "Soul",
+   "q": "Hallucikinesis | Combat Spell Damage can be set to Zero. | 5"
+  }
+ ],
+ "v285.enthrall": [
+  {
+   "b": "Soul",
+   "q": "Enthrallment | Can only be Rolled with Curse, but Mana Cost is Zero. | 20"
+  }
+ ],
+ "v285.ero": [
+  {
+   "b": "Soul",
+   "q": "Erokinesis | PP Effect is Quadrupled. | 10"
+  }
+ ],
+ "v285.audible": [
+  {
+   "b": "Soul",
+   "q": "Acoustikinesis: Audible | Is affected by Seductive Whisper, Disorientation, Silence, and Amplify. | 5 Acoustikinesis: Force | Is affected by Defense Shatter, Silence, and Amplify. | 5"
+  }
+ ],
+ "v285.vita": [
+  {
+   "b": "Soul",
+   "q": "Vitakinesis | Positive Effects from Main Stats and Roll Modifiers become Negative and vice versa for Undead Targets. | 10 Sanitization | Positive Effects from Main Stats and Roll Modifiers become Negative and vice versa for Demonic Targets. | 10"
+  }
+ ],
+ "v285.anima": [
+  {
+   "b": "Soul",
+   "q": "Animakinesis | Can only be Cast with Anima, but Max HP Cost is Halved (Rounded Down). | 5"
+  }
+ ],
+ "v285.transm": [
+  {
+   "b": "Soul",
+   "q": "Transmutation | Can inflict Status Effects on Cybernetic, Metallic Frame, Avatar, and R.A.P.E Targets. | 5"
+  }
+ ],
+ "v285.poly": [
+  {
+   "b": "Soul",
+   "q": "Polymorphism | Change, Remove, or Give One Humanoid / Non-Human Characteristic. Lasts the Remainder of Battle. | 20"
+  }
+ ],
+ "v285.lacto": [
+  {
+   "b": "Soul",
+   "q": "Lactokinesis | Instead of using Mana, the Caster can substitute the Cost with MJ. | 5"
+  }
+ ],
+ "v285.mainPts": [
+  {
+   "b": "Soul",
+   "q": "Combat Spell Damage | +1 Direct Damage. | 1 Restore | 20% of Max Total HP. | 20 Repair | 20% of Max Total CD. | 20 Mana Damage | 10 Mana. | 1 PP | +/- 10 | 1 AP (Sustained Only) | +/- 1 | 20 WC (Sustained Only) | +/- 2 | 5 Corruption (Sustained Only) | +/- 1 | 1"
+  }
+ ],
+ "v285.main": [
+  {
+   "b": "Soul",
+   "q": "Restore | 20% of Max Total HP. | 20"
+  },
+  {
+   "b": "Soul",
+   "q": "Mana Damage | 10 Mana. | 1 PP | +/- 10 | 1 AP (Sustained Only) | +/- 1 | 20 WC (Sustained Only) | +/- 2 | 5 Corruption (Sustained Only) | +/- 1 | 1"
+  }
+ ],
+ "v285.repair": [
+  {
+   "b": "Soul",
+   "q": "Repair | 20% of Max Total CD. | 20"
+  }
+ ],
+ "v285.general": [
+  {
+   "b": "Soul",
+   "q": "Immunity (Sustained Only) | Prevent +1 Chosen Status Effect. | 5 Cure | Remove +1 Chosen Status Effect. | 10 Strip Protection (Sustained Only) | Remove Immunity of +1 Chosen Elemental or Special Status Effect. | 10"
+  }
+ ],
+ "v285.long": [
+  {
+   "b": "Soul",
+   "q": "Long Lasting | Status Effect lasts until Successful Opponent Roll. | Double Points of All Elemental and Special Status Effects Selected."
+  }
+ ],
+ "v285.pure": [
+  {
+   "b": "Soul",
+   "q": "Mana Burn | +20% of Top Dice Roll | 10 Paralyzed | +20% of Top Dice Roll | 20 Frigid | +20% of Top Dice Roll | 10 Brittle | +20% of Top Dice Roll | 10 Lightheaded | +20% of Top Dice Roll | 10 Wet | +20% of Top Dice Roll | 10 Dazzled | +20% of Top Dice Roll | 10"
+  },
+  {
+   "b": "Soul",
+   "q": "Flushed | +20% of Top Dice Roll | 10 Ahegao | +20% of Top Dice Roll | 20 Chilled | +20% of Top Dice Roll | 10 Petrified | +20% of Top Dice Roll | 20 Airhead | +20% of Top Dice Roll | 10 Thirsty | +20% of Top Dice Roll | 10 Mindbreak | +20% of Top Dice Roll | 20"
+  }
+ ],
+ "v285.special": [
+  {
+   "b": "Soul",
+   "q": "Heartache | +20% of Bottom Dice Roll of Opponent | 20 Stunted | +20% of Bottom Dice Roll of Opponent | 20 Vulnerable | +20% of Bottom Dice Roll of Opponent | 20 Weakness | +20% of Bottom Dice Roll of Opponent | 20"
+  }
+ ],
+ "v285.mods": [
+  {
+   "b": "Soul",
+   "q": "Note: The Turn Duration for Immediate Spells is 1 Turn. Can be Stacked."
+  },
+  {
+   "b": "Soul",
+   "q": "Attack | +/- 1 | 2 Lewd | +/- 1 | 2 Curse | +/- 1 | 2 Grapple | +/- 1 | 2 Violate | +/- 1 | 2"
+  },
+  {
+   "b": "Soul",
+   "q": "Evasion | +/- 1 | 2 Barrier | +/- 1 | 2 Escape | +/- 1 | 2 Struggle | +/- 1 | 2 Resistance | +/- 1 | 2 Sensitivity | +/- 1 | 2"
+  },
+  {
+   "b": "Soul",
+   "q": "Chastity Barrier | +/- 1 | 2 Shield | +/- 1 | 2 Damage Negation | +/- 5 | 2"
+  }
+ ],
+ "v285.null": [
+  {
+   "b": "Soul",
+   "q": "Incompatible with Magic Null."
+  }
+ ],
+ "v285.file": [
+  {
+   "b": "Soul",
+   "q": "Through experimentation and gathering esoteric knowledge, they can craft their very own unique Custom Spells. These can be Original Spells or Modified Existing Spells from Traits. Creation is divided into Four Parts; Identity, Spell Tier, Roll Type, and Effect. Each Custom Spell will be considered a Magic Trait and thus will be treated as such. Crafting a Custom Spell is the same as selecting a Trait."
+  }
+ ],
+ "v285.mastery": [
+  {
+   "b": "Items",
+   "q": "S.P.E.L.L Creation | The Tier of All Spells created are lowered by One Tier. Minor Spells can be Cast for Zero Mana."
+  }
+ ],
+ "v285.endow": [
+  {
+   "b": "Items",
+   "q": "S.P.E.L.L Creation | Spells created do not count towards their Trait Total, but can only be used while Item is Equipped."
+  }
+ ],
+ "v285.gag": [
+  {
+   "b": "Items",
+   "q": "All Gags prevent the following: … - All Custom Acoustikinesis Spells"
+  },
+  {
+   "b": "Magic",
+   "q": "- All Custom Acoustikinesis Spells"
+  }
+ ],
+ "v285.earplugs": [
+  {
+   "b": "Items",
+   "q": "- All Custom Acoustikinesis: Audible Spells"
+  }
+ ],
+ "v285.music": [
+  {
+   "b": "Items",
+   "q": "All Custom Acoustikinesis Spells | Any | Main Stats are Doubled."
+  }
+ ],
+ "v285.healer": [
+  {
+   "b": "Magic",
+   "q": "Custom Spell | Points gained from picking Vitakinesis is Reduced to Zero."
+  }
+ ],
+ "v285.dhAura": [
+  {
+   "b": "Magic",
+   "q": "Healing so amazing it almost feels like divine intervention. All Vitakinesis Traits have been Improved."
+  },
+  {
+   "b": "Magic",
+   "q": "Soothing Aura | Can be used on Far Characters."
+  }
+ ],
+ "v285.gagTrig": [
+  {
+   "b": "Items",
+   "q": "All Gags prevent the following: … - Triggered"
   }
  ]
 }

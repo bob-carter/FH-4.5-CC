@@ -330,7 +330,7 @@ function tsEntryParse(list, line) {
       s = s.slice(0, m.index);
     }
   }
-  const e = tsFind(list, s.trim());
+  const e = (list === "traits" && raw && raw.cdef && cxReg(raw)) || tsFind(list, s.trim());
   if (!e) return { err: "name", name: s.trim(), tier };
   const o = tsNewEntry(list, e);
   const bad = [];

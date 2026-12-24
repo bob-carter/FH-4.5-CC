@@ -1595,7 +1595,7 @@ REG("Triggered", {
       if (!o) return false;
       const j = (i && i.w) === "1" ? 1 : 0,
         B = i && i.t ? tabOf(i.t) : null,
-        far = B ? voiceShort(B, ST) : "";
+        far = B ? voiceShort(B, ST) || (gagged(B) ? tabName(B) + " is gagged" : "") : ""; // "All Gags prevent the following: Triggered"
       if (far) {
         note(far + ".");
         return false;

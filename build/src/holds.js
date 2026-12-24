@@ -66,7 +66,7 @@ const holdsAny = st => {
   return h.pen.length + h.bind.length > 0;
 };
 function cockPenetrating(st) {
-  return holdsOf(st).pen.filter(x => !/Tentacle|Arm|Hand|Tongue|Tail/i.test(x.with || "Cock"));
+  return holdsOf(st).pen.filter(x => !/Tentacle|Arm|Hand|Tongue|Tail|^Spell/i.test(x.with || "Cock"));
 }
 function endPen(t, h, why) {
   if (!t || !(h in t.pen)) return;

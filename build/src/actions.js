@@ -726,7 +726,8 @@ function doCombatRoll() {
             0,
             fl(
               (spell ? fociCost(ST, spell.tier, R.spType || "Single", "Normal", spell.pens) : tsMana(ts)) /
-                (regRule(ST, "animaHalf") ? 2 : 1)
+                (regRule(ST, "animaHalf") ? 2 : 1) /
+                cxAnimaX(ts)
             )
           )
         : 10;
@@ -1851,7 +1852,13 @@ function doCombatRoll() {
           dmg: outDmg,
           foc,
           ts: ts && !(sr && (sr.dmg || sr.land || sr.def)) ? ts.name : null,
-          magic: ts ? ts.name : sr && sr.spell && type.startsWith("SR:") ? type.slice(3) : null,
+          magic: ts
+            ? sr && sr.cx && !sr.ghost
+              ? null
+              : ts.name
+            : sr && sr.spell && type.startsWith("SR:")
+              ? type.slice(3)
+              : null,
           counter: counter && R.counter.kind !== "parry",
           parry: counter && R.counter.kind === "parry",
           sr,
@@ -1896,7 +1903,7 @@ function doCombatRoll() {
     if (at) dmgTxt += " · " + at;
   }
   dmgTxt += implLog(sr ? sr.name : ts ? ts.name : null); // a marked entry: what is still by hand
-  if (sent && sr && WHISPER.includes(sr.name)) dmgTxt += whisperAt(rollTargets());
+  if (sent && sr && (WHISPER.includes(sr.name) || sr.audible)) dmgTxt += whisperAt(rollTargets());
   if (
     sent &&
     top &&

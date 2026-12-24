@@ -268,6 +268,7 @@ function rollText(r, d) {
   if (p.dnPierce) L.push("Damage Negation pierced: " + p.dnPierce);
   if (p.ds) L.push("Deadly Shape: " + p.ds + (p.dsPD ? " (PD " + p.dsPD + ")" : ""));
   if (p.apbCloth) L.push("Clothing share: " + p.apbCloth + (p.apbPart ? " (" + p.apbPart + ")" : ""));
+  if (p.cdef) L.push("Custom Spell: " + JSON.stringify(cxCarry(p)));
   if (p.bareSkin) L.push("Ignores clothing: yes");
   if (p.noNegSens) L.push("Ignores negative Sensitivity modifiers: yes");
   if (p.pierce && p.pierce.length) L.push("Pierces: " + txtVal(p.pierce));
@@ -515,6 +516,7 @@ function parseText(txt) {
         if (q[2]) p.apbPart = q[2];
       }
     }
+    if (g("custom spell")) cxCarried(p, g("custom spell"));
     if (yes(g("ignores clothing"))) p.bareSkin = 1;
     if (yes(g("ignores negative sensitivity modifiers"))) p.noNegSens = 1;
     if (g("pierces")) p.pierce = list(g("pierces"));
@@ -586,7 +588,7 @@ rollImportCode = function () {
   if (!SENT_LAST.length) return "";
   const strip = p => {
     const q = Object.assign({}, p);
-    ["id", "done", "tried", "skipped", "t", "evaBot", "defBot", "barFail", "_dealt", "imported"].forEach(
+    ["id", "done", "tried", "skipped", "t", "evaBot", "defBot", "defPct", "barFail", "_dealt", "imported"].forEach(
       k => delete q[k]
     );
     return q;
