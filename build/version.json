@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.297.0",
+  "version": "0.7.298.0",
   "changelog": [
+    {
+      "v": "0.7.298.0",
+      "date": "2026-12-24",
+      "notes": [
+        "Abilities: each box folds to one line with its cost, state, the choices it will use and its Use button. Three or fewer start open, more start folded; what you open or close is remembered for each character.",
+        "Abilities: States and Automatic fold too and name the ones that are on. Automatic starts folded.",
+        "Abilities: the choices inside a box (target, amount and so on) are kept when the sheet redraws or reloads. Before, they went back to the first choice."
+      ]
+    },
     {
       "v": "0.7.297.0",
       "date": "2026-12-24",

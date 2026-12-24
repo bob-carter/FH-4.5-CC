@@ -258,9 +258,44 @@ function abilLabels(root) {
     w.append(t, el);
   });
 }
+// an ability's own choices are only read when it is used: what was picked is kept per character (ui.abIn), put back after a redraw,
+// and told on a folded box
+const abilOwn = x => x.matches(".abil-in") && !x.dataset.bind && !x.dataset.a;
+function abilPicks(root) {
+  root.querySelectorAll(".bpab .bpabil").forEach(row => {
+    const P = (ST.ui.abIn || {})[row.dataset.n] || {},
+      say = [];
+    row.querySelectorAll(".bpabilui select, .bpabilui input").forEach(x => {
+      const v = P[x.dataset.in];
+      if (v !== undefined && abilOwn(x) && (x.tagName !== "SELECT" || [...x.options].some(o => o.value === v)))
+        x.value = v;
+      const t =
+        x.tagName === "SELECT"
+          ? (x.selectedOptions[0] || {}).textContent
+          : x.type === "checkbox" || x.value === "0"
+            ? ""
+            : x.value;
+      if (t && !/^\s*—/.test(t)) say.push(t.trim());
+    });
+    const el = row.querySelector(".abpick");
+    if (!el) return;
+    if (el.dataset.told) say.push(el.dataset.told);
+    if (say.length) el.textContent = (el.parentElement.textContent ? " · " : "") + say.join(" · ");
+    el.closest("button").title = el.parentElement.textContent;
+  });
+}
+document.addEventListener("change", ev => {
+  const x = ev.target,
+    row = x.closest && x.closest(".bpab .bpabil");
+  if (!row || !x.dataset.in || !abilOwn(x)) return;
+  const A = (ST.ui.abIn = ST.ui.abIn || {});
+  (A[row.dataset.n] = A[row.dataset.n] || {})[x.dataset.in] = x.value;
+  persist();
+});
 function kitEnhance(root) {
   if (!root || !betaOn()) return;
   abilLabels(root);
+  abilPicks(root);
   root.querySelectorAll('input[type="number"]').forEach(inp => {
     if (inp.disabled || inp.closest(KIT_SKIP) || inp.parentElement.classList.contains("kstep")) return;
     if (!inp.dataset.bind && !(inp.dataset.a && inp.dataset.ev === "change")) return; // a bare field read by a button: left as it is

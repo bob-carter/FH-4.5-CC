@@ -1194,7 +1194,7 @@ const bpAbilList = () => abilEntries().filter(([e]) => !OPT_ONLY.includes(e.n));
 function bpAbil(s) {
   const L = bpAbilList(),
     togs = bpStates(s),
-    G = { tile: "", box: "", restTile: "", restBox: "" };
+    G = { tile: "", box: [], restTile: "", restBox: [] };
   let nRest = 0;
   L.forEach(([e, A, o]) => {
     const c = abilCost(e, A),
@@ -1210,7 +1210,7 @@ function bpAbil(s) {
         .filter(([, v]) => v)
         .map(([k, v]) => v + " " + (k === "MM" ? "Mana" : k))
         .join(" + "),
-      info = [cost, once ? "once per " + once : "", !A ? "apply by hand" : "", on ? "on" : ""]
+      info = [cost, once ? "once per " + once : "", !A ? "apply by hand" : "", on && !mine.length ? "on" : ""]
         .filter(Boolean)
         .join(" · "),
       sub = why || (used ? "Used this " + (once || "turn") : info),
@@ -1220,25 +1220,43 @@ function bpAbil(s) {
       // an ability that is switched on and off by its own button (cost, uses): its states are told, not switched
       lines = A && A.toggle ? mine : [],
       tilesOf = A && A.toggle ? [] : mine,
-      h = box
-        ? `<div class="abil bpabil obox" data-n="${esc(e.n)}"><div class="ogl"><b>${name}</b><span>${esc(sub)}</span></div>${ui ? `<div class="bpabilui">${ui}</div>` : ""}<div class="abuse">${tilesOf.length ? `<div class="osw">${tilesOf.map(t => bpStateTile(t, 1)).join("")}</div>` : ""}${bpStateLines(lines, 1)}<button class="sm primary ${on ? "on" : ""}" ${btn}>${A && A.toggle ? (on ? "Switch off" : "Switch on") : "Use"}</button></div></div>`
-        : `<div class="abil" data-n="${esc(e.n)}"><button class="otile ${on ? "on" : ""}" ${btn}><b>${name}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</button></div>`;
+      act = `<button class="sm primary ${on ? "on" : ""}" ${btn}>${A && A.toggle ? (on ? "Switch off" : "Switch on") : "Use"}</button>`,
+      stOn = mine.filter(t => t.on),
+      told = !mine.length
+        ? ""
+        : mine.length > 1 && !stOn.length
+          ? "Off"
+          : (stOn.length ? stOn : mine).map(t => opSplit(t.label)[0] + ": " + (t.on ? "On" : "Off")).join(" · "),
+      // folded: one line with the cost, the states and the choices Use will take (abilPicks fills those in); the choices stay in the page
+      h = !box
+        ? ""
+        : open =>
+            `<div class="abil bpabil obox${open ? "" : " shut"}" data-n="${esc(e.n)}"><div class="abhd"><button class="abfold" data-a="bpFold" data-k="ab:${esc(e.n)}" data-was="${open ? 1 : 0}" aria-expanded="${open}"><i aria-hidden="true">${open ? "▾" : "▸"}</i><b>${name}</b><span>${esc(sub)}${open ? "" : `<em class="abpick" data-told="${esc(told)}"></em>`}</span></button>${open ? "" : act}</div>${ui ? `<div class="bpabilui">${ui}</div>` : ""}${open ? `<div class="abuse">${tilesOf.length ? `<div class="osw">${tilesOf.map(t => bpStateTile(t, 1)).join("")}</div>` : ""}${bpStateLines(lines, 1)}${act}</div>` : ""}</div>`,
+      tile = `<div class="abil" data-n="${esc(e.n)}"><button class="otile ${on ? "on" : ""}" ${btn}><b>${name}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</button></div>`;
     if (rest) nRest++;
-    G[(rest ? "rest" : "") + (rest ? (box ? "Box" : "Tile") : box ? "box" : "tile")] += h;
+    if (box) G[rest ? "restBox" : "box"].push([e.n, h]);
+    else G[rest ? "restTile" : "tile"] += tile;
   });
+  // what they opened or closed is kept (ui.bpFold); else three or fewer are open
+  const F = s.ui.bpFold || {},
+    isOpen = (k, n) => (F[k] !== undefined ? F[k] : n <= 3),
+    boxes = L => L.map(([n, h]) => h(isOpen("ab:" + n, L.length))).join(""),
+    bar = (k, open, t, sum) =>
+      `<button class="ofold" data-a="bpFold" data-k="${k}" data-was="${open ? 1 : 0}" aria-expanded="${open}"><b>${t}</b><span>${open ? "Close ▴" : esc(sum) + " ▾"}</span></button>`,
+    onNames = L => [...new Set(L.filter(t => t.on).map(t => t.e.n))].join(", "),
+    fold = (k, open, t, L, h) =>
+      L.length
+        ? bar(k, open, `${t} (${L.length})`, onNames(L) ? onNames(L) + " on" : "None on") + (open ? h() : "")
+        : "";
   const grid = h => (h ? `<div class="osw">${h}</div>` : ""),
-    sec = (t, h) => (h ? `<div class="bplbl ablbl">${t}</div>${h}` : ""),
     states = togs.filter(t => !t.status && !t.shown),
     auto_ = togs.filter(t => t.status),
-    open = (s.ui.bpFold || {}).rest !== undefined ? s.ui.bpFold.rest : !s.cur.inBattle;
-  const main = grid(G.tile) + G.box,
+    open = F.rest !== undefined ? F.rest : !s.cur.inBattle;
+  const main = grid(G.tile) + boxes(G.box),
     rest = nRest
-      ? `<button class="ofold" data-a="bpFold" data-k="rest" data-was="${open ? 1 : 0}" aria-expanded="${open}"><b>Between battles (${nRest})</b><span>${open ? "Close ▴" : "Open ▾"}</span></button>${open ? grid(G.restTile) + G.restBox : ""}`
+      ? bar("rest", open, `Between battles (${nRest})`, "Open") + (open ? grid(G.restTile) + boxes(G.restBox) : "")
       : "";
-  return `<div class="bpcomp bpo bpab">${main || (states.length || auto_.length || rest ? "" : '<div class="small muted">No abilities.</div>')}${sec("States", grid(states.map(t => bpStateTile(t)).join("")))}${sec(
-    "Automatic",
-    auto_.length ? bpStateLines(auto_) : ""
-  )}${rest}</div>`;
+  return `<div class="bpcomp bpo bpab">${main || (states.length || auto_.length || rest ? "" : '<div class="small muted">No abilities.</div>')}${fold("states", isOpen("states", states.length), "States", states, () => grid(states.map(t => bpStateTile(t)).join("")))}${fold("auto", !!F.auto, "Automatic", auto_, () => bpStateLines(auto_))}${rest}</div>`;
 }
 // the lasting switches of everything they have: {e, o, list, i, label, on, status, mods}
 function bpStates(s) {

@@ -2072,3 +2072,21 @@ body.beta #app button.otile.on{border-color:var(--accent);box-shadow:inset 0 0 0
 .otile>span.dl::first-letter{text-transform:none}
 @media (max-width:500px){body.beta #app .bpab .abuse button{min-height:34px}}
 .bpab .abuse .astat{flex:1;margin:0;min-width:0}
+/* v0.7.298 · Abilities: boxes fold to one line */
+.abhd{display:flex;align-items:center;gap:8px}
+body.beta #app .abfold{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;padding:2px 0;border:0;background:none;color:var(--text);text-align:left;font-size:12.5px;font-weight:400;box-shadow:none}
+.abfold i{font-style:normal;color:var(--muted);flex:none;width:10px}
+.abfold b{font-weight:600;flex:none;max-width:60%}
+.abfold>span{flex:1;min-width:0;color:var(--muted);font-size:12px}
+.abfold em{font-style:normal}
+.bpab .bpabil:not(.shut) .abfold>span{text-align:right}
+.bpab .bpabil:not(.shut) .abhd{margin-bottom:5px}
+.bpab .bpabil.shut{padding:4px 6px 4px 9px;margin-bottom:5px}
+.bpab .shut .bpabilui{display:none}
+.bpab .shut .abfold>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpab .shut .abhd>.primary{flex:none;min-width:78px}
+.bpab .ofold span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bpab .osw+.ofold,.bpab .bpabil+.ofold,.bpab .astat+.ofold{margin-top:8px}
+@media (max-width:500px){.bpab .shut .abfold{display:grid!important;grid-template-columns:10px minmax(0,1fr);gap:1px 6px!important}
+.bpab .shut .abfold b{max-width:none}.bpab .shut .abfold>span{grid-column:2}
+body.beta #app .bpab .shut .abhd>.primary{min-height:36px}}
