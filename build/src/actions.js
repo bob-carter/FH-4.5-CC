@@ -1326,6 +1326,7 @@ function doCombatRoll() {
       total = fl(total / 2);
       sn("Vacuum Sealed ½");
     }
+    if (ST.cur.reuse && ST.cur.reuse.turn != null && ST.cur.reuse.turn !== ST.cur.turn) delete ST.cur.reuse; // only from their Current Turn
     if (key && ST.cur.reuse && (ST.cur.reuse.any || ST.cur.reuse.type === key)) {
       total = ST.cur.reuse.total;
       sn("Mother of Learning: reused " + total);
@@ -2186,12 +2187,6 @@ function offRollChip() {
   const n = offRollsNow(ST),
     lim = auto("rollLimit");
   return `<span class="chip ${lim && n >= OFF_ROLL_MAX ? "bad" : ""}" title="Offensive Roll Limit: ${OFF_ROLL_MAX} Offensive Rolls a turn (not a limit on AP)${lim ? "" : "; not enforced (Automation)"}. Free rolls from Traits and rolls in place of a reaction don't count.">Rolls ${n} / ${OFF_ROLL_MAX}</span>`;
-}
-// Condense Actions: a stepper row (Play view's Options)
-function cmbRow() {
-  if (!cmbOK(ST)) return "";
-  const c = cmbN(ST);
-  return `<div class="bprow2 bpacts" title="Condense several of the same Action (same target, body part and zone) into one roll: AP × Actions; Mana, SP, uses and extras (Quick Strike, Lock On) once; one roll towards the limit"><span class="bplbl">Condense Actions</span><span class="bpstepper"><button class="sm" data-a="bpActs" data-v="-1" aria-label="Fewer Actions" ${c > 1 ? "" : "disabled"}>−</button>${num("roll.acts", c, "xs", 'min="1" max="20" aria-label="Actions in this roll"')}<button class="sm" data-a="bpActs" data-v="1" aria-label="More Actions" ${c < 20 ? "" : "disabled"}>+</button></span><span class="tiny muted">${c > 1 ? esc(cmbText(cmbKey(ST), c)) : "one Action"}</span></div>`;
 }
 // the Reroll button (Play view: on the last roll's card; the classic panel: beside the cost)
 function rerollBtn(st, cls) {

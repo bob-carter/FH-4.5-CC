@@ -1031,8 +1031,7 @@ REG("Lead Weight", {
   },
   // a Spell doubling its bonuses (Overwhelming Force: leadX2) doubles the Violate bonus during Penetration too
   mods(st, o) {
-    const l = condLabel(o, "During Penetration");
-    if (l && (o.c || {})[l] && fxFlag(st, "leadX2")) return [["VIO", 25, fxFlag(st, "leadX2").name]];
+    if (holdsOf(st).pen.length && fxFlag(st, "leadX2")) return [["VIO", 25, fxFlag(st, "leadX2").name]];
   }
 });
 REG("Lean", {

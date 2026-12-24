@@ -275,7 +275,7 @@ function bpReact(s, T) {
      <div class="bptot"><span class="num">${p.total}</span><span><b>${esc(p.label)}</b>${p.top ? " · top 20%" : ""}<br><span class="muted small">at ${esc(bpWhere(p))}</span></span></div>
      ${bpRxOrder(p, dnL.length, dnNow)}
      <div class="small">${contests.length ? "To avoid it: " + need + "." + (dnL.length ? ` <span class="muted">If every reaction fails: Damage Negation (${esc(dnTxt)}).</span>` : "") : dnNow ? "Every reaction failed: Damage Negation reduces the damage." : "No reaction left to contest with."} <span class="muted">If it lands: ${esc(land)}.</span>${p.tried && p.tried.length ? ` <span class="muted">Already failed: ${p.tried.map(esc).join(", ")}.</span>` : ""}${p.sent ? ` <span class="muted">Sent in state ${p.sent | 0}.</span>` : ""}</div>
-     <div class="bpbtns">${big}${contests.length ? `<button class="sm" data-a="incSkip" data-id="${p.id}" data-k="${next.join(" ")}" title="Don&#39;t roll this one: go straight to the next reaction">Skip ${esc([...new Set(contests.map(([, r]) => RNAME[r]))].join(" or "))}</button>` : ""}<button class="sm ${contests.length || dnNow ? "" : "primary"}" data-a="incAccept" data-id="${p.id}"${dnNow ? ` title="Take the hit without rolling Damage Negation"` : ""}>${dnNow ? "Accept without it" : "Accept"}</button><button class="sm" data-a="incNegate" data-id="${p.id}" title="The table agrees it doesn't happen">Negate</button></div>
+     ${contests.length ? bpRxOpts(s, contests) : ""}<div class="bpbtns">${big}${contests.length ? `<button class="sm" data-a="incSkip" data-id="${p.id}" data-k="${next.join(" ")}" title="Don&#39;t roll this one: go straight to the next reaction">Skip ${esc([...new Set(contests.map(([, r]) => RNAME[r]))].join(" or "))}</button>` : ""}<button class="sm ${contests.length || dnNow ? "" : "primary"}" data-a="incAccept" data-id="${p.id}"${dnNow ? ` title="Take the hit without rolling Damage Negation"` : ""}>${dnNow ? "Accept without it" : "Accept"}</button><button class="sm" data-a="incNegate" data-id="${p.id}" title="The table agrees it doesn't happen">Negate</button></div>
      ${others || holds ? `<div class="bpother"><span class="muted tiny">Other answers</span>${others}${holds}</div>` : ""}</div>`;
   }).join("");
   const sens =
@@ -364,7 +364,7 @@ function bpAct(s) {
       )}</div><div class="tiny muted" style="margin-top:4px">Rolls made against you are answered in the React cards above.</div>`;
     if (open === "defend") h += bpCompose(s, open, spells, specials, reac);
   } else {
-    const ab = abilEntries();
+    const ab = bpAbilList();
     h = `<div class="bpchips">${BP_ACTS.filter(([k]) => offs.some(([v]) => v === k))
       .map(([k, l]) => chip(k, l, dis.has(k) ? l + " is disabled by a status effect" : "", dz(k)))
       .join(
@@ -456,7 +456,7 @@ function bpCompose(s, open, spells, specials, reac) {
   if (wth) h += step("With", wth);
   // 4 · Options: the roll's own controls and the rarely used ones, in one fold that names what is switched on
   const extra = S2_PARTS.extra && S2_PARTS.extra.replace(/\s/g, "") ? S2_PARTS.extra : "";
-  h += step("Options", bpOptions(s, extra));
+  h += `<div class="bpstep bpo"><div class="bpsth ohd"><span>Options</span>${bpDiceLink(s)}</div>${bpOptions(s, extra)}</div>`;
   // Roll
   const key = ROLLS.includes(R.type) ? R.type : R.type.startsWith("SPELL:") ? "ATT" : null;
   const srD = (curSR() || {}).dice, // a special roll with dice of its own
@@ -480,13 +480,12 @@ function bpCompose(s, open, spells, specials, reac) {
       : T.length > 1
         ? T.length + " targets"
         : "";
-  const blk = offensive && T.length ? rangeBlock(key || "ATT", R.type.startsWith("SPELL:")) : "";
+  const blk = offensive && T.length ? rangeBlock(key || "ATT", /^T?SPELL:/.test(R.type)) : "";
   const lab = (rollTypeOptions().find(([v]) => v === R.type) || [, RNAME[R.type] || "Roll"])[1];
   const ovr = R.override && R.ovr ? "d" + R.ovr : dice;
   const roll = `${S2_PARTS.notes ? `<div class="bpnotes">${S2_PARTS.notes}</div>` : ""}
-   <div class="bpledger small">${rollCostPreview()}${offRollChip()}<label class="inline">Situational ± ${num("roll.sit", R.sit, "s")}</label></div>
-   ${bpCorrRow(s)}${offensive && T.length && rollImmuneTxt(curSR(), curTraitSpell()) ? `<div class="badline small">✕ ${esc(rollImmuneTxt(curSR(), curTraitSpell()))}</div>` : ""}${blk ? `<div class="badline small">✕ ${esc(blk)}</div>` : ""}${S2_PARTS.warn ? `<div class="bpwarn small">${S2_PARTS.warn}</div>` : ""}
-   <div class="bpbar2">${S2_PARTS.noRoll ? "" : bpSummary(s, offensive, T)}${
+   ${offensive && T.length && rollImmuneTxt(curSR(), curTraitSpell()) ? `<div class="badline small">✕ ${esc(rollImmuneTxt(curSR(), curTraitSpell()))}</div>` : ""}${blk ? `<div class="badline small">✕ ${esc(blk)}</div>` : ""}${S2_PARTS.warn ? `<div class="bpwarn small">${S2_PARTS.warn}</div>` : ""}
+   <div class="bpbar2"><div class="obar">${S2_PARTS.noRoll ? '<span class="small muted">No roll needed</span>' : optPeek(s, () => bpSummary(s, offensive, T))}<span class="r">${optPeek(s, rollCostPreview)}${offRollChip()}</span></div>${
      S2_PARTS.noRoll
        ? `<button class="bpfire" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast ${esc(lab.replace(/ \(.*\)$/, ""))}${tName ? " → " + esc(tName) : ""}</button>`
        : `<button class="bpfire" data-a="rollCombat"${offLimitHit() ? ' disabled title="The Offensive Roll Limit: six Offensive Rolls already made this turn"' : ""}>Roll ${esc(lab.replace(/ \(.*\)$/, ""))}${ovr ? " " + ovr : ""}${tName ? " → " + esc(tName) : ""}</button>`
@@ -502,48 +501,224 @@ function bpRkVar(t) {
     (t.startsWith("SPELL") || t.startsWith("TSPELL") ? "spl" : t.startsWith("SR:") ? "sr" : t === "SEN" ? "sen" : "");
   return k ? "var(--rk-" + k + ")" : "var(--line)";
 }
-// Options: the roll's own switches as chips (always in view, coloured when on), Corruption as a stepper, and the dice override and
-// zone mods behind one link (what is set shows as a removable tag)
+// Options: the roll's own choices and its other controls, laid out the same way whatever they come from (bpOptLayout): switches as
+// tiles, several switches of one thing as small buttons, lists and numbers as labelled rows, then Actions / Situational / Corruption
 const BP_DICE = [4, 6, 8, 10, 12, 20, 25, 30, 50, 100];
 function bpOptions(s, extra) {
-  const R = s.roll;
-  let h = "";
-  if (extra) h += `<div class="bpopts">${extra}</div>`;
+  return (
+    bpOptLayout(optOwn(s) + (extra || ""), s) +
+    bpNums(s) +
+    bpDiceBox(s) +
+    (S2_PARTS.manual ? `<div class="bpx">${S2_PARTS.manual}</div>` : "")
+  );
+}
+// a control's own label, "" for a blank one
+const opHead = el => {
+  const l = [...el.children].find(x => x.tagName === "LABEL" && !x.querySelector("input,select"));
+  return l ? l.textContent.replace(/\u00a0/g, " ").trim() : "";
+};
+// "Quick Strike (Undodgeable, damage ½)" → its name and what it does
+const opSplit = t => {
+  const m = /^(.+?)\s*\((.+)\)$/.exec(t) || /^([^:]{3,28}):\s+(.+)$/.exec(t);
+  return m ? [m[1], m[2]] : [t, ""];
+};
+function opTileHTML(lab, head) {
+  const inp = lab.querySelector("input");
+  inp.classList.add("kitno");
+  const t = lab.textContent.replace(/\s+/g, " ").trim(),
+    [n, sub] = head ? [head, t] : opSplit(t);
+  return `<label class="otile"${lab.title ? ` title="${esc(lab.title)}"` : ""}>${inp.outerHTML}<b>${esc(n)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</label>`;
+}
+// several switches under one heading: small buttons; more than six fold behind the heading, which names the ones that are on
+function opChips(head, labs, s, why) {
+  const limb = l => /^[LR] (Upper|Lower) (Arm|Leg)/.test(l.textContent.trim()),
+    chip = l => {
+      l.querySelector("input").classList.add("kitno");
+      return `<label class="ochip"${l.title ? ` title="${esc(l.title)}"` : ""}>${l.querySelector("input").outerHTML}<span>${esc(l.textContent.replace(/\s+/g, " ").trim())}</span></label>`;
+    },
+    on = labs.filter(l => l.querySelector("input").hasAttribute("checked")).map(l => l.textContent.trim()),
+    A = labs.filter(l => !limb(l)),
+    B = labs.filter(limb),
+    body = `<div class="och">${A.map(chip).join("")}</div>${B.length ? `<div class="och limbs">${B.map(chip).join("")}</div>` : ""}`,
+    name = head.replace(/\s*\(\d+(\/\d+)?\).*$/, ""),
+    n = /\((\d+)\/(\d+)\)(.*)$/.exec(head);
+  if (labs.length <= 6)
+    return `<div class="og">${name ? `<div class="ogl"><b>${esc(name)}</b><span>${esc(n ? n[1] + " of " + n[2] + n[3] : why || "")}</span></div>` : ""}${body}</div>`;
+  const open = !!(s.ui.bpFold || {})[name];
+  return `<div class="og"><button class="ofold" data-a="bpFold" data-k="${esc(name)}" aria-expanded="${open}"><b>${esc(name || "Choose")} (${on.length})</b><span>${esc(open ? "Close" : on.length ? on.join(", ") : "none")} ${open ? "▴" : "▾"}</span></button>${open ? body : ""}</div>`;
+}
+const opRow = (lab, html) => `<div class="orow"><span>${esc(lab)}</span><span class="orc">${html}</span></div>`;
+function bpOptLayout(html, s) {
+  const t = document.createElement("template");
+  t.innerHTML = html;
+  const fixed = [],
+    spell = [],
+    tiles = [],
+    groups = [],
+    rows = [],
+    boxes = [],
+    warn = [],
+    rule = [];
+  const val = c =>
+    c.tagName === "SELECT"
+      ? ((c.querySelector("option[selected]") || c.options[0] || {}).textContent || "").trim()
+      : c.value;
+  [...t.content.childNodes].forEach(el => {
+    if (el.nodeType !== 1) {
+      if (el.textContent.trim()) boxes.push(`<div class="oraw">${esc(el.textContent.trim())}</div>`);
+      return;
+    }
+    if (el.matches(".obox,.og")) return void boxes.push(el.outerHTML);
+    if (el.matches(".orow"))
+      return void rows.push(opRow(el.firstElementChild.textContent, el.lastElementChild.outerHTML));
+    const ctl = [...el.querySelectorAll("input,select,textarea,button")],
+      head = el.tagName === "LABEL" ? "" : opHead(el),
+      labs = [...el.querySelectorAll("label")]
+        .concat(el.tagName === "LABEL" ? [el] : [])
+        .filter(l => l.querySelector(":scope>input[type=checkbox]")),
+      rest = ctl.filter(c => !(c.type === "checkbox" && c.closest("label")));
+    if (!ctl.length) {
+      if (/badline|warnline/.test(el.className)) warn.push(el.outerHTML);
+      else if (head)
+        rows.push(
+          opRow(
+            head,
+            [...el.children]
+              .filter(x => x.tagName !== "LABEL")
+              .map(x => x.outerHTML)
+              .join("")
+          )
+        );
+      else rule.push(el.innerHTML);
+      return;
+    }
+    // what can't be changed: words, not a greyed-out box (the Mana is in the cost beside Roll)
+    if (ctl.length === 1 && ctl[0].disabled && ctl[0].type !== "checkbox") {
+      if (head && head !== "Mana") {
+        if (/^Spell (Tier|type)$/.test(head)) fixed.push(val(ctl[0]));
+        else rows.push(opRow(head, `<span class="muted">${esc(val(ctl[0]))}</span>`));
+      }
+      return;
+    }
+    if (labs.length === 1 && !rest.length) return void tiles.push(opTileHTML(labs[0], head));
+    if (labs.length > 1 && !rest.length) return void groups.push(opChips(head, labs, s));
+    if (labs.length && rest.length && rest.every(c => c.tagName === "SELECT" || c.type === "number")) {
+      groups.push(labs.length > 1 ? opChips(head, labs, s) : `<div class="osw">${opTileHTML(labs[0], "")}</div>`);
+      rest.forEach(c =>
+        rows.push(opRow(c.getAttribute("aria-label") || c.closest("label")?.textContent.trim() || "", c.outerHTML))
+      );
+      return;
+    }
+    if (rest.length === 1 && rest[0].tagName !== "BUTTON") {
+      const c = rest[0],
+        l =
+          head ||
+          (c.closest("label")
+            ? [...c.closest("label").childNodes]
+                .filter(n => n !== c && n.nodeType === 3)
+                .map(n => n.textContent)
+                .join(" ")
+                .trim()
+            : "") ||
+          c.getAttribute("aria-label") ||
+          "";
+      const more = [...el.children].filter(
+        x => x.tagName !== "LABEL" && x !== c && !x.contains(c) && x.textContent.trim()
+      );
+      // a Spell's Tier and type: the whole width, first
+      if (/^Spell (Tier|type)$/.test(l)) {
+        c.setAttribute("aria-label", l);
+        return void spell.push(`<div class="ospell">${c.outerHTML}</div>`);
+      }
+      return void rows.push(opRow(l, c.outerHTML + more.map(x => x.outerHTML).join("")));
+    }
+    boxes.push(`<div class="oraw${head ? " obox" : ""}">${el.innerHTML}</div>`);
+  });
+  return (
+    (fixed.length ? `<div class="ofix">${esc(fixed.join(" · "))} <span class="muted">(fixed)</span></div>` : "") +
+    spell.join("") +
+    (tiles.length ? `<div class="osw">${tiles.join("")}</div>` : "") +
+    groups.join("") +
+    rows.join("") +
+    boxes.join("") +
+    warn.join("") +
+    (rule.length
+      ? `<details class="orule"><summary>How it works</summary><div class="small muted">${rule.join("<br>")}</div></details>`
+      : "")
+  );
+}
+// Actions, Situational and Corruption side by side
+function bpNums(s) {
+  const R = s.roll,
+    L = [],
+    box = (lab, a, bind, v, lo, hi, tipTxt, foot) =>
+      `<div${tipTxt ? ` title="${esc(tipTxt)}"` : ""}><span class="k">${lab}</span><span class="bpstepper"><button class="sm" data-a="${a}" data-v="-1" aria-label="Less" ${v > lo ? "" : "disabled"}>−</button>${num(bind, v, "xs", `aria-label="${esc(lab)}"${lo > -Infinity ? ` min="${lo}"` : ""}`)}<button class="sm" data-a="${a}" data-v="1" aria-label="More" ${v < hi ? "" : "disabled"}>+</button></span>${foot ? `<span class="tiny muted">${foot}</span>` : ""}</div>`;
+  if (cmbOK(s)) {
+    const c = cmbN(s);
+    L.push(
+      box(
+        "Actions",
+        "bpActs",
+        "roll.acts",
+        c,
+        1,
+        20,
+        "Condense several of the same Action (same target, body part and zone) into one roll: AP × Actions; Mana, SP, uses and extras once; one roll towards the limit",
+        c > 1 ? esc(cmbText(cmbKey(s), c)) : ""
+      )
+    );
+  }
+  if (!S2_PARTS.noRoll) L.push(box("Situational ±", "bpSit", "roll.sit", +R.sit || 0, -Infinity, Infinity, "", ""));
   const cmax = Math.abs(C.corr | 0),
     left = Math.max(0, cmax - (s.cur.corrSpent | 0));
-  h += cmbRow();
-  return h + bpOptions2(s, R);
+  if (s.id.type !== "Enemy" && cmax && !S2_PARTS.noRoll)
+    L.push(
+      box(
+        `Corruption (${left})`,
+        "bpCorr",
+        "roll.corr",
+        +R.corr | 0,
+        0,
+        left,
+        "Spend Corruption: " + left + " of " + cmax + " left" + (C.corr < 0 ? " (negative: lowers the roll)" : ""),
+        +R.corr ? (C.corr < 0 ? "−" : "+") + Math.abs(+R.corr) + " to the roll" : ""
+      )
+    );
+  return L.length ? `<div class="onum" style="--n:${L.length}">${L.join("")}</div>` : "";
 }
-// Spend Corruption (the Roll section, beside the cost)
-function bpCorrRow(s) {
+// the dice override and zone mods: a link in the heading (what is set shows as a removable tag), the box under the options
+function bpDiceLink(s) {
   const R = s.roll,
-    cmax = Math.abs(C.corr | 0),
-    left = Math.max(0, cmax - (s.cur.corrSpent | 0));
-  if (s.id.type === "Enemy" || !cmax) return "";
-  return `<div class="bprow2 bpcorr"><span class="bplbl">Spend Corruption</span><span class="bpstepper"><button class="sm" data-a="bpCorr" data-v="-1" aria-label="Less" ${+R.corr > 0 ? "" : "disabled"}>−</button>${num("roll.corr", R.corr || 0, "xs", 'min="0" aria-label="Corruption to spend"')}<button class="sm" data-a="bpCorr" data-v="1" aria-label="More" ${(+R.corr | 0) < left ? "" : "disabled"}>+</button></span><span class="tiny muted">${+R.corr ? `<b class="mod ${C.corr < 0 ? "neg" : "pos"}">${C.corr < 0 ? "−" : "+"}${Math.abs(+R.corr)} to the roll</b> · ` : C.corr < 0 ? "negative: lowers the roll · " : ""}${left} of ${cmax} left</span></div>`;
-}
-function bpOptions2(s, R) {
-  let h = "";
-  const zl = ZONES.find(([v]) => v === R.zone2);
-  const tags = [
+    zl = ZONES.find(([v]) => v === R.zone2),
+    op = !!s.ui.bpDice;
+  if (S2_PARTS.noRoll) return "";
+  return `<span class="olinks">${
     R.override && R.ovr
-      ? `<span class="bptagx">Dice d${esc(R.ovr)} · overridden<button class="x" data-a="bpDie" data-v="0" title="Back to the automatic dice" aria-label="Clear the dice override">✕</button></span>`
-      : "",
+      ? `<span class="bptagx">Dice d${esc(R.ovr)}<button class="x" data-a="bpDie" data-v="0" title="Back to the automatic dice" aria-label="Clear the dice override">✕</button></span>`
+      : ""
+  }${
     R.zone2 && zl
       ? `<span class="bptagx">Zone mods: ${esc(zl[1])}<button class="x" data-a="bpSet" data-k="zone2" data-v="" title="No zone mods" aria-label="Clear zone mods">✕</button></span>`
       : ""
-  ].join("");
-  const op = !!s.ui.bpDice;
-  h += `<div class="bpbtns bpoptl">${tags}<button class="bplink" data-a="bpDiceOpen" aria-expanded="${op}">${op ? "Hide dice and zone mods ▴" : "Change dice, zone mods… ▾"}</button></div>`;
-  if (op)
-    h += `<div class="bpdice"><div class="bprow2"><span class="bplbl">Dice</span><span class="bpdies"><button class="bpopt ${R.override && R.ovr ? "" : "on"}" data-a="bpDie" data-v="0">Auto</button>${BP_DICE.map(n => `<button class="bpopt ${R.override && +R.ovr === n ? "on" : ""}" data-a="bpDie" data-v="${n}">d${n}</button>`).join("")}<label class="tiny muted">other d<input type="number" class="n xs" min="2" data-a="bpDieOther" data-ev="change" aria-label="Other die size" value="${R.override && R.ovr && !BP_DICE.includes(+R.ovr) ? esc(R.ovr) : ""}"></label></span></div>
+  }<button class="bplink" data-a="bpDiceOpen" aria-expanded="${op}">Dice and zone mods ${op ? "▴" : "▾"}</button></span>`;
+}
+function bpDiceBox(s) {
+  const R = s.roll;
+  if (!s.ui.bpDice || S2_PARTS.noRoll) return "";
+  return `<div class="bpdice"><div class="bprow2"><span class="bplbl">Dice</span><span class="bpdies"><button class="bpopt ${R.override && R.ovr ? "" : "on"}" data-a="bpDie" data-v="0">Auto</button>${BP_DICE.map(n => `<button class="bpopt ${R.override && +R.ovr === n ? "on" : ""}" data-a="bpDie" data-v="${n}">d${n}</button>`).join("")}<label class="tiny muted">other d<input type="number" class="n xs" min="2" data-a="bpDieOther" data-ev="change" aria-label="Other die size" value="${R.override && R.ovr && !BP_DICE.includes(+R.ovr) ? esc(R.ovr) : ""}"></label></span></div>
      <div class="bprow2"><span class="bplbl">Zone mods</span>${sel(
        "roll.zone2",
        ZONES.map(([v, l]) => [v, v ? l : "None"]),
        R.zone2 || ""
      )}<span class="tiny muted">the modifiers you set for one zone (Details › Dice &amp; modifiers)</span></div></div>`;
-  if (S2_PARTS.manual) h += `<div class="bpx">${S2_PARTS.manual}</div>`;
-  return h;
+}
+// the choices for the rolls that answer an incoming roll
+function bpRxOpts(s, contests) {
+  const h = optReact(
+    s,
+    contests.map(([, r]) => r)
+  );
+  return h ? `<div class="bpo">${bpOptLayout(h, s)}</div>` : "";
 }
 // the options switched on for this roll, in a few words (the Options fold's heading)
 function bpOptsOn(extra, s) {
@@ -1012,8 +1187,10 @@ function bpSens(s) {
   return `<div class="bpcomp">${h}</div>`;
 }
 // Abilities: one row each, with the entry's own inputs; situational toggles under them
+// what Abilities lists: the entries that aren't a choice for one roll (those are in its Options)
+const bpAbilList = () => abilEntries().filter(([e]) => !OPT_ONLY.includes(e.n));
 function bpAbil(s) {
-  const L = abilEntries(),
+  const L = bpAbilList(),
     T = activeToggleRows();
   const rows = L.map(([e, A, o]) => {
     const c = abilCost(e, A),
@@ -1605,6 +1782,36 @@ const BP_ACT = {
     if (n < 2) return;
     ST.roll.override = true;
     ST.roll.ovr = n;
+    commit();
+  },
+  bpSit(el) {
+    ST.roll.sit = (+ST.roll.sit || 0) + (+el.dataset.v | 0);
+    commit();
+  },
+  bpFold(el) {
+    const F = (ST.ui.bpFold = ST.ui.bpFold || {});
+    F[el.dataset.k] = !F[el.dataset.k];
+    commit();
+  },
+  // a next-roll action picked in Options (reg/toggles.js OPT_NEXT): used when Roll is pressed
+  optPick(el) {
+    const n = el.dataset.n,
+      P = (ST.roll.pr = ST.roll.pr || {});
+    if (P[n]) delete P[n];
+    else {
+      P[n] = true;
+      if (OPT_NEXT[n] && OPT_NEXT[n].off) delete P[OPT_NEXT[n].off];
+    }
+    commit();
+  },
+  optAud(el) {
+    if (el.value) ST.cur.audacious = el.value;
+    else delete ST.cur.audacious;
+    commit();
+  },
+  optReuse(el) {
+    delete ST.cur.reuse;
+    if (el.value !== "") REGS["Mother of Learning"].ability.use({ k: el.value });
     commit();
   },
   bpDiceOpen() {

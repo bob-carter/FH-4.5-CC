@@ -434,7 +434,8 @@ function peTape(st) {
 function peUseCtl() {
   const R = ST.roll,
     k = cxpRollAs();
-  if (!["GRA", "LEW", "VIO"].includes(k) && !(k === "ATT" && cxpItem("restraints"))) return "";
+  if (!["GRA", "LEW", "VIO"].includes(k) && !(k === "ATT" && (cxpItem("restraints") || peUsable(ST, "ATT").length)))
+    return "";
   const tape = k === "GRA" ? peTape(ST) : null,
     L = peUsable(ST, k)
       .map(o => [o.id, itemName(o)])
@@ -502,7 +503,16 @@ const peUsing = () => {
 // the sent roll carries the piece: {id, name, key, tape}
 function pePayload(P, type) {
   const R = ST.roll;
-  if (!R.peUse || !(["GRA", "LEW", "VIO"].includes(type) || (type === "ATT" && cxpItem("restraints")))) return;
+  // Breathless Succession: every held tool this roll can be made with
+  if (R.breathless && ["ATT", "LEW"].includes(type)) P.tools = peUsable(ST, type).map(o => o.id);
+  if (
+    !R.peUse ||
+    !(
+      ["GRA", "LEW", "VIO"].includes(type) ||
+      (type === "ATT" && (cxpItem("restraints") || peUsable(ST, "ATT").some(o => o.id === R.peUse)))
+    )
+  )
+    return;
   const tape = /^tape:/.test(R.peUse),
     id = R.peUse.replace(/^tape:/, ""),
     o = ST.items.find(x => x.id === id && itemActive(x) && heldReady(x));

@@ -201,6 +201,7 @@ function combatCalc() {
   const extra = [
     ["Corruption spent", corr],
     ["Situational", sit],
+    ["Focused Release", ST.cur.focus ? 5 * (dwFocus(ST) ? 2 : 1) * (ST.cur.focus | 0) : 0],
     [tgtLabel(), tgt],
     ["Distant target", rp],
     ["Combined ×" + cmbN(ST), (key === "GRA" || key === "CUR") && !spell ? 4 * (cmbN(ST) - 1) : 0]

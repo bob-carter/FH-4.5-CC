@@ -1482,7 +1482,9 @@ function compute(st) {
     entryConds(e, o, hasDW || formUp.includes(e)).forEach(c => {
       const [label, mods, def, cond, forms] = c;
       const user = (o.c || {})[label];
-      const on = cond ? evalCond(cond, S) && user !== false : user === undefined ? !!def : !!user;
+      const now = togNow(st, e, o, label, user, def); // a roll's own toggle (reg/toggles.js)
+      const on =
+        now !== undefined ? now : cond ? evalCond(cond, S) && user !== false : user === undefined ? !!def : !!user;
       if (!on) return;
       addMods(mods || {}, src + ": " + label, { scale, extra: { cond: 1 } });
       if (forms) for (const k in forms) fpend.push([k, forms[k], src + ": " + label, o, scale]);

@@ -1,7 +1,21 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.295.0",
+  "version": "0.7.296.0",
   "changelog": [
+    {
+      "v": "0.7.296.0",
+      "date": "2026-12-24",
+      "notes": [
+        "Options: every roll's choices share one layout. Switches are tiles that name the Trait and say what it does, several switches of one thing are small buttons (more than six fold away and name the ones that are on), lists are labelled rows, and Actions, Situational and Corruption sit side by side. The cost and how many of the six Offensive Rolls are used are beside the Roll button.",
+        "Options: toggles that are a choice for one roll moved here from Abilities, only on the rolls they affect: Flex, Reversal, Dangerous Claws, Surgical Precision, Gloves, Lube and the Cowboy Hat. Gritted Defiance and Slippery Slime are on the React card when they matter.",
+        "Options: actions that only change the next roll are picked here and paid for when you press Roll: Motionless Casting, Incantation, Focused Release, Disposable Weapon and Body Sacrifice. A roll that is refused gives the cost back. Audacious, Mother of Learning and Breathless Succession are here too.",
+        "Flex: now costs its 1 AP with the Attack it is used on. Its button and Quick Strike's under Abilities did nothing and are gone; both are in Options.",
+        "Dangerous Claws: the claw bonus no longer counts on an Attack made with a weapon, and the held item penalty switches itself on when one is used.",
+        "Paddle, Cane, the Floggers and the Leather Bullwhip: they only affect a roll they are picked for in its Use list (or all together with Breathless Succession). Holding one used to change every Lewd Roll.",
+        "Lead Weight: +25 Violate applies by itself while they are the one penetrating.",
+        "Play page: a Trait's Spell aimed at a Far character no longer shows the \"Physical Attack can't reach\" warning."
+      ]
+    },
     {
       "v": "0.7.295.0",
       "date": "2026-12-24",

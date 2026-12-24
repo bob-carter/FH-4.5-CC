@@ -1948,7 +1948,6 @@ button.bmodecard.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent
 .bpabf select,.bpabf input{max-width:100%}
 .bpabil{flex-wrap:wrap;align-items:flex-start;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .bpabil>.bpopt{flex:none}
-.bpopts .shrink>label:not(:has(input)){display:none}
 body.beta #app .bpopts label:has(>input[type=checkbox]) input[type=checkbox]{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;margin:0!important;pointer-events:none}
 .bpopts label:has(>input[type=checkbox])::before{flex:none;margin-right:2px}
 body.beta #app .bpopts label.inline:has(>input[type=checkbox]){display:inline-flex!important;gap:6px!important;padding-left:9px}
@@ -1989,3 +1988,54 @@ body.beta #app .bpopts label.inline:has(>input[type=checkbox]){display:inline-fl
 .cxn>span{display:flex;flex-direction:column;min-width:0}
 .cxbtn{display:flex;gap:8px;flex-wrap:wrap}
 [data-theme="contrast"] .bseg,[data-theme="contrast"] .seg,[data-theme="contrast"] .bxpgs{box-shadow:inset 0 0 0 1px var(--line)}
+/* v0.7.296 · the Options section: tiles, small buttons, labelled rows, one numbers row */
+.bpo .ohd{justify-content:space-between;margin-bottom:7px;gap:6px 10px}
+.bpo .olinks{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-weight:400}
+.osw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0 0 9px}
+.og{margin:0 0 9px}
+.ogl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;font-size:12px;color:var(--muted);margin:0 0 4px}
+.ogl b{color:var(--text);font-weight:600}
+body.beta #app .otile,body.beta #app .ochip{position:relative;display:flex;margin:0;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;user-select:none;min-width:0;transition:border-color .12s,background .12s}
+body.beta #app .otile{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:5px 9px;border-radius:8px;min-height:38px}
+.otile b{font-size:13px;font-weight:600;line-height:1.25}
+.otile span{font-size:11px;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
+body.beta #app .ochip{align-items:center;justify-content:center;padding:4px 5px;min-height:30px;border-radius:7px;font-size:12.5px;text-align:center;line-height:1.15}
+.otile input,.ochip input,body.beta #app .otile input[type=checkbox],body.beta #app .ochip input[type=checkbox]{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;margin:0!important;pointer-events:none}
+@media (hover:hover){body.beta #app .otile:hover:not(:has(input:disabled)),body.beta #app .ochip:hover:not(:has(input:disabled)){border-color:color-mix(in srgb,var(--rkc,var(--accent)) 60%,var(--line))}}
+body.beta #app .otile:has(input:checked),body.beta #app .ochip:has(input:checked){border-color:var(--rkc,var(--accent));box-shadow:inset 0 0 0 1px var(--rkc,var(--accent));background:color-mix(in srgb,var(--rkc,var(--accent)) 18%,var(--panel2))}
+body.beta #app .ochip:has(input:checked){font-weight:600}
+body.beta #app .otile:has(input:focus-visible),body.beta #app .ochip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:1px}
+body.beta #app .otile:has(input:disabled),body.beta #app .ochip:has(input:disabled){opacity:.55;cursor:not-allowed}
+.och{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:5px}
+.och.limbs{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:5px}
+.orow{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:center;margin:0 0 7px;font-size:12px;color:var(--muted)}
+.orow select{width:100%;max-width:none}
+.orow .orc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;color:var(--text)}
+.orow .orc>select{flex:1;min-width:0}
+.orow .kseg:not(.kw){display:grid;width:100%}
+.obox{border:1px solid var(--line);border-radius:9px;padding:7px 9px 1px;margin:0 0 9px;background:color-mix(in srgb,var(--panel2) 45%,transparent)}
+.obox>.ogl{margin-bottom:6px}
+.oraw{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 9px;font-size:12px}
+.oraw.obox{padding-bottom:7px}
+body.beta #app .ofold{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);font-size:12.5px;text-align:left;color:var(--text);margin:0 0 5px;white-space:normal}
+.ofold b{white-space:nowrap}
+.ofold span{color:var(--muted);text-align:right}
+.ofix{font-size:12px;color:var(--text);margin:0 0 8px}
+.orule{margin:0 0 9px;font-size:12px}
+.orule summary{cursor:pointer;color:var(--muted);width:max-content}
+.onum{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;align-items:start;margin-bottom:4px}
+.onum>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.onum .k{font-size:12px;color:var(--muted);line-height:1.2}
+.onum .bpstepper{display:flex;width:100%}
+.onum .bpstepper input,body.dense .onum .bpstepper input{flex:1;min-width:0;width:auto}
+.obar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin-bottom:5px}
+.obar .bpsum{flex:1 1 auto;margin:0}
+.obar .r{display:flex;flex-wrap:wrap;gap:5px;font-size:12px}
+.bpreact .bpo{margin:6px 0 2px}
+.ospell{margin:0 0 7px}
+.ospell select{width:100%}
+.ospell .kseg:not(.kw){display:grid;width:100%}
+.orow .kstep{flex:none;justify-self:start}
+.otile span::first-letter{text-transform:uppercase}
+.orow .kstep input[type=number],body.dense .orow .kstep input[type=number]{width:4.2em}
+@media (max-width:500px){.orow{grid-template-columns:88px minmax(0,1fr)}.ospell .kseg button,body.dense .ospell .kseg button,.orow .kseg button,body.dense .orow .kseg button{padding-left:3px;padding-right:3px}}

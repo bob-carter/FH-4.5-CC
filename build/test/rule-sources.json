@@ -50146,5 +50146,79 @@
    "b": "Items",
    "q": "Combs are so great at giving Hair such extra bounce that it can Temporarily Remove the Evasion Penalty from Hair. Lasts 10 Turns and can be done outside Battle."
   }
+ ],
+ "v296.flexAP": [
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 1 AP"
+  },
+  {
+   "b": "Physical",
+   "q": "Temporarily Triple the Damage of One Physical Attack on their Current Turn."
+  },
+  {
+   "b": "Physical",
+   "q": "Can only be Activated Once per Turn."
+  }
+ ],
+ "v296.claws": [
+  {
+   "b": "Body",
+   "q": "Short | +10 Attack. Physical Only."
+  },
+  {
+   "b": "Body",
+   "q": "Short | -5"
+  }
+ ],
+ "v296.tools": [
+  {
+   "b": "Items",
+   "q": "A small handheld tool with an elongated handle and a flat, widened distal end. Typically composed of either wood or plastic and can come in a variety of shapes. +5 Lewd and the Character hit will be forced to make a Sensitivity Roll with a +10 Modifier."
+  },
+  {
+   "b": "Items",
+   "q": "A simple long rod. +10 Lewd and the Character hit will be forced to make a Sensitivity Roll with a +5 Modifier."
+  }
+ ],
+ "v296.whip": [
+  {
+   "b": "Items",
+   "q": "Can Damage Clothing and force the Opponent to make a Sensitivity Roll with a -20 Modifier. Sensitivity Roll is ignored if Attack is against an Armor Piece."
+  }
+ ],
+ "v296.lead": [
+  {
+   "b": "Body",
+   "q": "- +25 Violate during Penetration Stage 1 Or Higher."
+  }
+ ],
+ "v296.focus": [
+  {
+   "b": "Physical",
+   "q": "Pour everything into a Single Action. All AP is Spent to amplify One Offensive Roll or Neutral Action, giving it a Bonus to its Roll and Damage. The Roll Bonus is also added to Any Sensitivity Roll triggered by them.  1 AP = +5 To Roll & +10 Damage"
+  }
+ ],
+ "v296.sacrifice": [
+  {
+   "b": "Magic",
+   "q": "The Character can strengthen themselves with their own Life Force, increasing the Damage of One Attack in exchange for Damaging Themselves. The HP spent can be taken from Any Body Part. This is the formula: +1 Damage = -1 HP"
+  }
+ ],
+ "v296.motionless": [
+  {
+   "b": "Body",
+   "q": "Thanks to their mental training, they can Cast Spells without the need of their Limbs. Using their Mind, the Character can Cast a Spell Once per Turn for Triple the Cost for 0 AP. Sustained Spells Cast with this method will revert to their Original Cost on their Next Turn."
+  }
+ ],
+ "v296.focusFlex": [
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 1 AP"
+  },
+  {
+   "b": "Physical",
+   "q": "Pour everything into a Single Action. All AP is Spent to amplify One Offensive Roll or Neutral Action, giving it a Bonus to its Roll and Damage. The Roll Bonus is also added to Any Sensitivity Roll triggered by them."
+  }
  ]
 }

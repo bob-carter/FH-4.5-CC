@@ -217,6 +217,7 @@ blocks using an Active.
 | `item-pacification.js`, `item-expendables.js`, `item-apparel.js`, `item-combat.js`, `item-seals.js`, `item-followups.js` | Items, one file per section |
 | `styles.js` | clothing styles |
 | `mods.js`, `mods-blessed.js`, `mods-items.js`, `mods-tsuku.js`, `mods-koinos.js` | item and clothing modifications |
+| `toggles.js` | what belongs in a roll's Options: which toggles (`TOG_AT`), which next-roll actions (`OPT_NEXT`: picked in Options, paid when Roll is pressed, `optRun`) and the choices shown on the React cards |
 | `views.js` | fills the per-entry tables (ABIL, SR, SPELL_FX, RX, IMBUE …) from the records |
 
 Some records sit outside their letter range on purpose, because their order matters.

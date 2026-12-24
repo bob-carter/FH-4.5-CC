@@ -217,15 +217,18 @@ REG("Armor Piercing Blow", {
   },
   rollUI(st, o, rtype) {
     if (rtype !== "ATT") return "";
-    return `<div class="shrink"><label>To clothing</label>${num("roll.apbCloth", st.roll.apbCloth | 0, "s", "min=0")}${sel(
-      "roll.apbPart",
-      [
-        ["", "(Chest / Upper)"],
-        ["Stomach", "Stomach"],
-        ["Lower", "Lower"]
-      ],
-      st.roll.apbPart || ""
-    )}</div>`;
+    return `<div class="obox"><div class="ogl"><b>Armor Piercing Blow</b><span>part of the damage can go to clothing</span></div>
+     <div class="orow"><span>To clothing</span>${num("roll.apbCloth", st.roll.apbCloth | 0, "s", 'min="0" aria-label="Damage to clothing"')}</div>
+     <div class="orow"><span>Area</span>${sel(
+       "roll.apbPart",
+       [
+         ["", "Chest / Upper"],
+         ["Stomach", "Stomach"],
+         ["Lower", "Lower"]
+       ],
+       st.roll.apbPart || "",
+       'aria-label="Area"'
+     )}</div></div>`;
   }
 });
 REG("Assassin", {
@@ -2014,27 +2017,36 @@ REG("Feint", {
 REG("Fist Deep", {
   rules: { fistDeep: 1 }
 });
-// Flex: the toggle ends with the Physical Attack it was on; once per turn
+// Flex: the toggle ends with the Physical Attack it was on; 1 AP, once per turn
+const flexPays = st => auto("actAP") && auto("abilityCost") && st.roll.autoAP !== false;
 const flexOn = o => Object.keys(o.c || {}).filter(k => /^Flexing/.test(k) && o.c[k]);
 REG("Flex", {
   order: 20,
   block(st, o) {
-    if ((st.roll.type || "") === "ATT" && flexOn(o).length && st.cur.flexTurn === st.cur.turn)
-      return ["Flex", "Already used this turn"];
+    if (!revAttack() || !flexOn(o).length) return;
+    if (st.cur.flexTurn === st.cur.turn) return ["Flex", "Already used this turn"];
+    if (flexPays(st) && (st.cur.ap | 0) < (st.cur.focus ? 0 : rollAPBase(curSR(), null, null) * cmbN(st)) + 1)
+      return ["Flex", "Needs 1 AP more than the Attack"];
   },
   afterRoll(st, o, res, sent) {
-    if ((st.roll.type || "") !== "ATT" || !flexOn(o).length || !(sent && sent.length)) return;
+    if (!revAttack() || !flexOn(o).length || !(sent && sent.length)) return;
+    if (flexPays(st)) {
+      st.cur.ap = Math.max(0, (st.cur.ap | 0) - 1);
+      log("Flex", "−1 AP");
+    }
     flexOn(o).forEach(k => (o.c[k] = false));
     st.cur.flexTurn = st.cur.turn;
   }
 });
+// Focused Release takes All AP; a Flex or an imbuing on the same roll keeps the AP it costs
+const focusAP = st => Math.max(0, (st.cur.ap | 0) - optXAP(st));
 const dwFocus = st => dwFor(st, "Focused Release");
 REG("Focused Release", {
   ability: {
     ok: () => (ST.cur.ap > 0 ? "" : "No AP left"),
     use: () => {
-      const n = ST.cur.ap;
-      if (auto("abilityCost")) ST.cur.ap = 0;
+      const n = focusAP(ST);
+      if (auto("abilityCost")) ST.cur.ap -= n;
       ST.cur.focus = n;
       return "All " + n + " AP: next roll +" + 5 * n + ", damage +" + 10 * n;
     }

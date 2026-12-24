@@ -1778,7 +1778,13 @@ REG("Mother of Learning", {
     use: i => {
       const x = (ST.cur.rollHist || { L: [] }).L[+i.k];
       if (!x) return false;
-      ST.cur.reuse = { type: x.type, total: x.total, any: !!boosted(ST, "Mother of Learning") };
+      ST.cur.reuse = {
+        type: x.type,
+        total: x.total,
+        any: !!boosted(ST, "Mother of Learning"),
+        j: +i.k,
+        turn: ST.cur.turn
+      };
       return "Next " + (ST.cur.reuse.any ? "roll" : RNAME[x.type] + " Roll") + " uses the result " + x.total;
     }
   }

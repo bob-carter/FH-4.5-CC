@@ -337,6 +337,7 @@ function entryControls(list, i, o, e) {
 function condToggles(list, i, o, e) {
   const conds = entryConds(e, o, dwFor(ST, e.n));
   return conds
+    .filter(c => !togAt(e, c[0])) // a roll's own toggles are in its Options (reg/toggles.js)
     .map(c => {
       const auto = !!c[3];
       const user = (o.c || {})[c[0]];

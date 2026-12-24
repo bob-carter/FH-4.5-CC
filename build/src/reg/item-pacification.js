@@ -25,7 +25,9 @@ function sensBest(st, zone, extra, label) {
   return t + " (higher of two)";
 }
 const rollFx = (st, name, mods, turns) => addEffect(st, { name, src: name, mods, turns });
-// a held tool counts as used when its "Using …" toggle is on (or it has none)
+// a held impact tool landed with this roll: the one picked in Use, or any with Breathless Succession (advanced2.js pePayload)
+const toolUsed = (o, p) => (!!p.pe && p.pe.id === o.id) || (p.tools || []).includes(o.id);
+// Lube counts as used when its "Using …" toggle is on
 function usingIt(o) {
   const e = BYKEY[o.key];
   const c = entryConds(e, o, false).find(c => /^Using/.test(c[0]));
@@ -787,7 +789,7 @@ REG("Zip Tie", {
 // ---- Impact toys (held): on a landed Lewd Roll while used
 const impactLand = f =>
   function (A, o, T, p) {
-    if (T && p.type === "LEW" && usingIt(o)) return f(A, o, T, p);
+    if (T && p.type === "LEW" && toolUsed(o, p)) return f(A, o, T, p);
   };
 REG("Paddle", { order: 5, landed: impactLand((A, o, T, p) => "Paddle: " + sensAs(T, p.zone || "NE", 10, "Paddle")) });
 REG("Cane", { order: 5, landed: impactLand((A, o, T, p) => "Cane: " + sensAs(T, p.zone || "NE", 5, "Cane")) });
@@ -829,8 +831,8 @@ REG("Leather Bullwhip", {
   // Lewd: three Sensitivity Rolls and −10 Offensive / Reactionary for 1 turn; Attack: a Sensitivity Roll at −20. Grapple
   // (bind and pull) is rule text.
   landed(A, o, T, p) {
-    if (!T) return;
-    if (p.type === "LEW" && usingIt(o)) {
+    if (!T || !toolUsed(o, p)) return;
+    if (p.type === "LEW") {
       rollFx(T, "Leather Bullwhip", { OFF: -10, REACT: -10 }, 1);
       return (
         "Leather Bullwhip: −10 Offensive and Reactionary for 1 turn · " +

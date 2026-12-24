@@ -72,7 +72,7 @@ const ACT = {
     const sr = curSR(),
       L0 = (ST.log || [])[0];
     if (!(await coveredOffer(sr))) return;
-    doCombatRoll();
+    optRun(ST, doCombatRoll); // next-roll actions picked in Options are used and paid for now (reg/toggles.js)
     commit();
     const L1 = (ST.log || [])[0];
     if (sr && L1 && L1 !== L0) showConfirm(sr.name, L1.body);

@@ -373,7 +373,8 @@ function rollCostPreview() {
     else if (sr && sr.cost && sr.cost.AP != null) ap = sr.cost.AP;
     else if (OFFR.includes(key) || spell || ts) ap = apCostOf(spell, ts);
     if (cmbN(ST) > 1) ap *= cmbN(ST);
-    ap += dcExtra(ST); // Dramatic Call
+    ap += dcExtra(ST) + optXAP(ST); // Dramatic Call, Flex, imbuing
+    if (ST.cur.focus) ap = Math.max(ap, (ST.cur.focus | 0) + optXAP(ST)); // Focused Release: All AP
     if (spell || ts) mana = rollManaNow();
     else if (t === "BAR") note = "Mana = the number rolled";
     if (sr && sr.cost)

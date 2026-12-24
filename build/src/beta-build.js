@@ -242,7 +242,7 @@ function bbKList(kind, i, o, e) {
 }
 // conditions and boosts as labelled switches with what they change written out
 function bbConds(kind, i, o, e) {
-  const conds = entryConds(e, o, dwFor(ST, e.n));
+  const conds = entryConds(e, o, dwFor(ST, e.n)).filter(c => !togAt(e, c[0]));
   if (!conds.length) return "";
   return `<div class="bbopt"><span class="bbol">When it applies</span><div class="bbsws">${conds
     .map(c => {
