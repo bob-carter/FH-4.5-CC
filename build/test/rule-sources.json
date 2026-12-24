@@ -48684,5 +48684,165 @@
    "b": "Soul",
    "q": "Physical Damage | 1 HP & ID. | 1"
   }
+ ],
+ "v287.make": [
+  {
+   "b": "Magic",
+   "q": "With some magical knowhow, a Character can take Two Spells and combine them together either during a Successful Short Rest or Long Rest to create an Unique Combo Spell that has the properties of both. Combing will prevent them from using the Spells used separately until they are split back up."
+  }
+ ],
+ "v287.combat": [
+  {
+   "b": "Magic",
+   "q": "Every Spell Tier Combat Spell a Character has from Polemokinesis is considered its Own Individual Spell which can be used to create a Combo Spell. Elementals can be Imbued to them preemptively before they are Combined."
+  }
+ ],
+ "v287.lockCombat": [
+  {
+   "b": "Magic",
+   "q": "With some magical knowhow, a Character can take Two Spells and combine them together either during a Successful Short Rest or Long Rest to create an Unique Combo Spell that has the properties of both. Combing will prevent them from using the Spells used separately until they are split back up."
+  },
+  {
+   "b": "Magic",
+   "q": "Every Spell Tier Combat Spell a Character has from Polemokinesis is considered its Own Individual Spell which can be used to create a Combo Spell. Elementals can be Imbued to them preemptively before they are Combined."
+  }
+ ],
+ "v287.nest": [
+  {
+   "b": "Magic",
+   "q": "A Combo Spell cannot be used in the creation of another Combo Spell."
+  }
+ ],
+ "v287.mana": [
+  {
+   "b": "Magic",
+   "q": "The Mana needed to Cast the Combo Spell is a combination of both the Base and Craft Spell. When creating a Combo Spell, the Spell Tier of the Base Spell must be Equal or Greater than the Craft Spell."
+  }
+ ],
+ "v287.tier": [
+  {
+   "b": "Magic",
+   "q": "The Mana needed to Cast the Combo Spell is a combination of both the Base and Craft Spell. When creating a Combo Spell, the Spell Tier of the Base Spell must be Equal or Greater than the Craft Spell."
+  }
+ ],
+ "v287.effects": [
+  {
+   "b": "Magic",
+   "q": "The Effects from Both Spells are inherited by the Combo Spell."
+  }
+ ],
+ "v287.harm": [
+  {
+   "b": "Magic",
+   "q": "The Effects from Both Spells are inherited by the Combo Spell."
+  }
+ ],
+ "v287.range": [
+  {
+   "b": "Magic",
+   "q": "The Target Range Capability of a Combo Spell is solely Determined by the Base Spell. Its Turn Duration, however, is instead Determined by both the Base and Craft Spell."
+  }
+ ],
+ "v287.both": [
+  {
+   "b": "Magic",
+   "q": "Both Immediate Or Sustained Will behave as normal."
+  }
+ ],
+ "v287.upkeep": [
+  {
+   "b": "Magic",
+   "q": "Both Immediate Or Sustained Will behave as normal."
+  }
+ ],
+ "v287.is": [
+  {
+   "b": "Magic",
+   "q": "Spending the initial Cost of the Combo Spell will have it behave as an Immediate Spell. The Effects of the Spell can be extended beyond its 1 Turn by spending Additional Mana upon its Initial Casting. The Max Number of Turns a Combo Spell can last is 5."
+  },
+  {
+   "b": "Magic",
+   "q": "Combo Spell Cost x Number of Turns Wanted = New Mana Cost"
+  }
+ ],
+ "v287.isMeta": [
+  {
+   "b": "Magic",
+   "q": "When combining, one Spell must be designated as the Base Spell and the other as the Craft Spell. This will Determine the Mana Cost, Effects, Method of Use, and Stability of the newly created Combo Spell."
+  },
+  {
+   "b": "Magic",
+   "q": "The Target Range Capability of a Combo Spell is solely Determined by the Base Spell. Its Turn Duration, however, is instead Determined by both the Base and Craft Spell."
+  }
+ ],
+ "v287.first": [
+  {
+   "b": "Magic",
+   "q": "The Effect of the Base Spell will only Trigger on the First Turn."
+  }
+ ],
+ "v287.si": [
+  {
+   "b": "Magic",
+   "q": "It will behave as a Sustained Spell. The Effect of the Base Spell will Trigger Once Per Turn."
+  }
+ ],
+ "v287.uses": [
+  {
+   "b": "Magic",
+   "q": "Because the Spells being used were not meant to be woven together, a Combo Spell can only be Cast so many times before they unravel and separate. The Amount of Casts they can last depends on the Spell Tier of Both Spells used for the Combo."
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | +2 Moderate | +4 Major | +6 Monumental | +8 Magnificent | +10"
+  }
+ ],
+ "v287.perm": [
+  {
+   "b": "Soul",
+   "q": "Combo Spell | Spend 1 TP to make a Combo Spell into a Magic Trait, allowing it to be permanently usable and regain the ability to Cast the Spells that made the Combo Spell."
+  }
+ ],
+ "v287.tp": [
+  {
+   "b": "Magic",
+   "q": "With some magical knowhow, a Character can take Two Spells and combine them together either during a Successful Short Rest or Long Rest to create an Unique Combo Spell that has the properties of both. Combing will prevent them from using the Spells used separately until they are split back up."
+  }
+ ],
+ "v287.block": [
+  {
+   "b": "Magic",
+   "q": "The Effects from Both Spells are inherited by the Combo Spell."
+  }
+ ],
+ "v287.trap": [
+  {
+   "b": "Magic",
+   "q": "The Effects from Both Spells are inherited by the Combo Spell."
+  }
+ ],
+ "v287.keep": [
+  {
+   "b": "Magic",
+   "q": "With some magical knowhow, a Character can take Two Spells and combine them together either during a Successful Short Rest or Long Rest to create an Unique Combo Spell that has the properties of both. Combing will prevent them from using the Spells used separately until they are split back up."
+  }
+ ],
+ "v287.gone": [
+  {
+   "b": "Magic",
+   "q": "With some magical knowhow, a Character can take Two Spells and combine them together either during a Successful Short Rest or Long Rest to create an Unique Combo Spell that has the properties of both. Combing will prevent them from using the Spells used separately until they are split back up."
+  }
+ ],
+ "v287.form": [
+  {
+   "b": "Magic",
+   "q": "When combining, one Spell must be designated as the Base Spell and the other as the Craft Spell. This will Determine the Mana Cost, Effects, Method of Use, and Stability of the newly created Combo Spell."
+  }
+ ],
+ "v287.choices": [
+  {
+   "b": "Magic",
+   "q": "Spending the initial Cost of the Combo Spell will have it behave as an Immediate Spell. The Effects of the Spell can be extended beyond its 1 Turn by spending Additional Mana upon its Initial Casting. The Max Number of Turns a Combo Spell can last is 5."
+  }
  ]
 }

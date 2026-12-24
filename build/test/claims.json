@@ -24733,10 +24733,6 @@
    "s": "built",
    "where": "entry Prodigious Spellslinger (its data / registry record)"
   },
-  "Soul|Manakinesis: Spell Manipulation|Combo Spell | Spend 1 TP to make a Combo Spell into a Magic Trait, allowing it to be permanently usa": {
-   "s": "gap",
-   "why": "Prodigious Spellslinger: the Combo Spell boost isn't built (the report's boost list) (Soul read claim by claim, 2026-10-29)"
-  },
   "Soul|Manakinesis: Mana Manipulation|Mana Drip | Increased to +1/2 (Rounded Down) of MR for Every Successful Offensive Roll.": {
    "s": "built",
    "where": "entry Prodigious Spellslinger (its data / registry record)"
@@ -30611,78 +30607,6 @@
   "Magic|Dense Mix|Combine the effects of Rapid or Power with Dense.": {
    "s": "built",
    "where": "entry Dense Mix (its data / registry record)"
-  },
-  "Magic|Active|With some magical knowhow, a Character can take Two Spells and combine them together either during a": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Active|Every Spell Tier Combat Spell a Character has from Polemokinesis is considered its Own Individual Sp": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Active|When combining, one Spell must be designated as the Base Spell and the other as the Craft Spell. Thi": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Active|A Combo Spell cannot be used in the creation of another Combo Spell.": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Mana Cost|The Mana needed to Cast the Combo Spell is a combination of both the Base and Craft Spell. When crea": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Effects|The Effects from Both Spells are inherited by the Combo Spell.": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Method of Use|The Target Range Capability of a Combo Spell is solely Determined by the Base Spell. Its Turn Durati": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Both Immediate Or Sustained|Will behave as normal.": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Base: Immediate / Craft: Sustained|Spending the initial Cost of the Combo Spell will have it behave as an Immediate Spell. The Effects ": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Base: Immediate / Craft: Sustained|Combo Spell Cost x Number of Turns Wanted = New Mana Cost": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Base: Immediate / Craft: Sustained|The Effect of the Base Spell will only Trigger on the First Turn.": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Base: Sustained / Craft: Immediate|It will behave as a Sustained Spell. The Effect of the Base Spell will Trigger Once Per Turn.": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Stability|Because the Spells being used were not meant to be woven together, a Combo Spell can only be Cast so": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Stability|Minor | +2": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Stability|Moderate | +4": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Stability|Major | +6": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Stability|Monumental | +8": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
-  "Magic|Stability|Magnificent | +10": {
-   "s": "gap",
-   "why": "Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
   },
   "Magic|Passive|Every Successful Offensive Roll will reward the Character with +¼ (Rounded Down) of their MR.": {
    "s": "built",

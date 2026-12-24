@@ -1,14 +1,14 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.286.0 (2026-12-24): 417 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.287.0 (2026-12-24): 398 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 1115 | 0 | 134 |
 | Items | 2644 | 0 | 27 |
 | Body | 1823 | 0 | 110 |
-| Soul | 1599 | 0 | 53 |
-| Magic | 1791 | 0 | 60 |
+| Soul | 1600 | 0 | 52 |
+| Magic | 1809 | 0 | 42 |
 | Physical | 802 | 0 | 17 |
 | Curses | 668 | 0 | 16 |
 
@@ -51,17 +51,15 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · White Projectile: on Wings, the extra Wing Evasion Roll and the Near limit aren't removed (note only) (note-only scan, 2026-10-29) (lines 2667)
 - 1 · Modification Tentacle: the tier drop every second change (and losing Secondaries that need the old Main) is only noted (Body read claim by claim, 2026-10-29) (lines 5324)
 
-## Soul (53 claims)
+## Soul (52 claims)
 
 - 41 · Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4354, 4358, 4396, 4398 …)
 - 9 · Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0) (lines 2956, 3025, 3029, 3030 …)
-- 1 · Prodigious Spellslinger: the Combo Spell boost isn't built (the report's boost list) (Soul read claim by claim, 2026-10-29) (lines 331)
 - 1 · hand sample 2026-10-29: Tsukumogami Ideal: Resilience (Physical: +1 Physical Damage Negation, −1 Max Total ID) isn't built (the ledger filed it under Fundamental Force Imbalance) (lines 532)
 - 1 · Explosive Crash: Item Proficiency (unaffected by their own Explosives; a Skill Issue's Explosive goes off after 1 Turn) is only text (the partial table) (lines 2715)
 
-## Magic (60 claims)
+## Magic (42 claims)
 
-- 18 · Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 598, 600, 602, 604 …)
 - 9 · Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30) (lines 1192, 1194, 1196, 1197 …)
 - 6 · Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33) (lines 1063, 1064, 1065, 1066 …)
 - 5 · Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34) (lines 1614, 1615, 1616, 1617 …)

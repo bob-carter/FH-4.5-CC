@@ -202,6 +202,7 @@ blocks using an Active.
 | `cymods.js` | Cybernetics Mods with an effect of their own: `cyMod` (how many work now), the Mind Mods' Blocks, `cyActs` (the moves) |
 | `custom.js` | Custom Spells (S.P.E.L.L Creation): the definition on the Trait record (`o.cdef`), `cxReg` (its entry in `BYKEY`, `SR`, `FX_DEFS`), Points and Tier, `cxLand` / `cxCastFx` (its effects), and the builder form `cxEditor` |
 | `custom-phys.js` | Custom Physicals (The Art of War): the same frame (`cdef.kind` "phys"), Methods, Categories, Item Use (`CXP_…`), AP Cost (`cxpAP`), `cxpSR` (rolled) / `cxpABIL` (used on themself or an Ally), `cxpRollAs` (the roll type its standard rules follow), `cxpLand` and the form's part `cxpForm` |
+| `custom-combo.js` | Combo Spell: the same frame (`cdef.kind` "combo", its Base and Craft Spells), casting (`cboCast`, `cboMana`), landing (`cboLand` runs each Spell's own record, `cboSettle` its Turn Duration), the lock on the Spells used (`cboLockT` / `cboLockC`) and the builder in the Trait's row |
 | `toolconv.js` | Tool Conversion (Soul): an Opponent's Conversion (`cur.conv`: Method, Stage, Tool Forms), the Stage Penalties as one effect (`tcSync`), the cures under Abilities (`tcActs`), Rests |
 | `elevation.js` | Elevation Levels: `elevOf`, `elevSet`, `elevForce`, `elevWays` (the buttons), `elevMeans`, Subsurface, `elevTurnStart` |
 | `body-a-e.js`, `body-f-l.js`, `body-m-r.js`, `body-s-w.js` | Body Characteristics, alphabetical |

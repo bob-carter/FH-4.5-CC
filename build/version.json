@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.286.0",
+  "version": "0.7.287.0",
   "changelog": [
+    {
+      "v": "0.7.287.0",
+      "date": "2026-12-24",
+      "notes": [
+        "Combo Spell works: after a Successful Short or Long Rest, combine two of your Spells in the Trait's row on the Build page.",
+        "The Combo is cast like any Spell: both effects, both Mana costs, and the Base Spell's Target Range. The Spells used are locked until you split it or its uses run out.",
+        "A Sustained Craft Spell on an Immediate Base lasts up to 5 Turns, paid for at its Casting.",
+        "Prodigious Spellslinger can keep a Combo Spell for 1 Trait Point."
+      ]
+    },
     {
       "v": "0.7.286.0",
       "date": "2026-12-24",

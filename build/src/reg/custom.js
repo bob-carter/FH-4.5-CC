@@ -113,6 +113,7 @@ function cxFromList() {
 }
 // ---- Points, Tier, and what is wrong with a definition
 function cxPoints(D) {
+  if (cboIs(D)) return 0;
   if (cxpIs(D)) return cxpPoints(D);
   const n = o => Object.values(o || {}).filter(Boolean).length;
   let p = 0;
@@ -130,7 +131,11 @@ function cxPoints(D) {
   return v ? p * 2 : p;
 }
 const cxTier = D =>
-  cxpIs(D) ? cxpBaseAP(D) + " AP" : PK_NAMES[Math.max(0, Math.min(4, Math.ceil(cxPoints(D) / 20) - 1))];
+  cboIs(D)
+    ? cboTierOf(D.base)
+    : cxpIs(D)
+      ? cxpBaseAP(D) + " AP"
+      : PK_NAMES[Math.max(0, Math.min(4, Math.ceil(cxPoints(D) / 20) - 1))];
 function cxErrors(D, st) {
   if (cxpIs(D)) return cxpErrors(D, st);
   const L = [],
@@ -185,6 +190,7 @@ function cxClean(x) {
     nums = (o, L, lo, hi) => Object.fromEntries(L.map(k => [k, int((o || {})[k], lo, hi)]).filter(z => z[1]));
   x = x && typeof x === "object" ? x : {};
   if (x.kind === "phys") return cxpClean(x);
+  if (x.kind === "combo") return cboClean(x);
   const D = {
     kind: "spell",
     name: cxNameOf(x.name),
@@ -219,7 +225,7 @@ function cxClean(x) {
   return D;
 }
 // ---- registration: BYKEY / SR / FX_DEFS. Two different Spells of one name: the second is "<name> (2)"
-const cxEffTxt = D => (cxpIs(D) ? cxpEffTxt(D) : cxSpellTxt(D));
+const cxEffTxt = D => (cboIs(D) ? cboTxt(D) : cxpIs(D) ? cxpEffTxt(D) : cxSpellTxt(D));
 const cxSpellTxt = D =>
   [
     D.from ? "the effect of " + BYKEY[D.from].n : "",
@@ -247,7 +253,7 @@ const cxSpellTxt = D =>
     ),
     ...CX_MODS.filter(m => (D.mods || {})[m[0]]).map(m => sgn(D.mods[m[0]] * (m[0] === "DNEG" ? 5 : 1)) + " " + m[1])
   ].filter(Boolean);
-const cxMeta = D => (cxpIs(D) ? cxpMeta(D) : cxSpellMeta(D));
+const cxMeta = D => (cboIs(D) ? cboMeta(D) : cxpIs(D) ? cxpMeta(D) : cxSpellMeta(D));
 const cxSpellMeta = D =>
   [
     "Custom",
@@ -259,11 +265,12 @@ const cxSpellMeta = D =>
     "Tier: " + cxTier(D)
   ].join(" | ");
 // does an open character (or a roll waiting on one) still use this registration? except: the record being registered
+const cxHolds = (D, key) => cboIs(D) && cboParts(D).some(q => q.key === key); // a Combo made from it (reg/custom-combo.js)
 const cxUsed = (key, except) =>
   TABS.some(
     t =>
-      (t.traits || []).some(x => x !== except && x.cdef && x.key === key) ||
-      (t.incoming || []).some(p => p.cdef && cxKind(p.cdef) + "|" + p.cdef.name === key)
+      (t.traits || []).some(x => x !== except && x.cdef && (x.key === key || cxHolds(x.cdef, key))) ||
+      (t.incoming || []).some(p => p.cdef && (cxKind(p.cdef) + "|" + p.cdef.name === key || cxHolds(p.cdef, key)))
   );
 const cxKind = D => (cxpIs(D) ? "Physical" : "Magic"); // the book its entry belongs to
 function cxDrop(key) {
@@ -314,7 +321,10 @@ function cxReg(o) {
           .join("\n")
     };
     const D1 = BYKEY[key].cdef;
-    if (!cxFriendly(D)) SR[n] = cxpIs(D) ? cxpSR(D1) : cxSR(D1);
+    if (cboIs(D)) {
+      if (cboRoller(D1)) SR[n] = cboSR(D1);
+    } else if (!cxFriendly(D)) SR[n] = cxpIs(D) ? cxpSR(D1) : cxSR(D1);
+    if (cboIs(D)) return BYKEY[key];
     if (!cxpIs(D)) FX_DEFS[n] = (tier, x) => cxCastFx(D1, tier, x);
     else if (D.who !== "Opponents") ABIL[n] = cxpABIL(D1);
   }
@@ -343,9 +353,13 @@ const cxMayHit = (D, a, t) =>
       ? !["Yourself", "Opponents"].includes(D.who)
       : !cxFriendly(D);
 // the characters a cast reaches: only those it can Target (Yourself: always the caster)
-const cxTargets = (D, L) => (D.who === "Yourself" ? [ST] : L.filter(t => cxMayHit(D, ST, t)));
+const cxTargets = (D, L) => (cboIs(D) ? L : D.who === "Yourself" ? [ST] : L.filter(t => cxMayHit(D, ST, t)));
 // Anyone: no Roll while the one picked is the caster or an Ally
 function cxKey(D, key) {
+  if (cboIs(D)) {
+    const r = cboRoller(D);
+    return r ? cboKeyQ(r) : null;
+  }
   if (D.who !== "Anyone" || !ST || !ST.roll || (ST.roll.spType || "Single") !== "Single") return key;
   const t = ST.roll.vs && tabOf(ST.roll.vs);
   return t && (t === ST || isAlly(t, ST)) ? null : key;
@@ -800,7 +814,9 @@ const CX_KEYS = [
   "cxWith",
   "doubleSens",
   "tossInto",
-  "tossAir"
+  "tossAir",
+  "cboDmg",
+  "cboCast"
 ];
 const cxCarry = p => Object.fromEntries(CX_KEYS.filter(k => p[k] !== undefined).map(k => [k, p[k]]));
 function cxCarried(p, s) {
@@ -918,7 +934,13 @@ REG(CX_SOUL, {
     },
     missed(st, p, k, T) {
       const D = cxOfP(p);
-      if (!D || D.cat !== "Tychokinesis" || p.cxRe || !T) return;
+      if (
+        !D ||
+        !(D.cat === "Tychokinesis" || (cboIs(D) && cboParts(D).some(q => (q.cdef || {}).cat === "Tychokinesis"))) ||
+        p.cxRe ||
+        !T
+      )
+        return;
       st.prompts.push({
         id: uid(),
         title: p.label + " failed",
@@ -1014,7 +1036,7 @@ REG(CX_SOUL, {
       const L = fxList(st);
       for (const q in st.boundBy || {}) {
         const b = st.boundBy[q];
-        if (b && b.cx && !L.some(e => e.sus && e.sus.link === b.cx))
+        if (b && b.cx && !L.some(e => (e.sus && e.sus.link === b.cx) || e.cxl === b.cx))
           cxLetGo(st, { flags: { cxBind: q }, sus: { link: b.cx } });
       }
     },

@@ -873,7 +873,7 @@ const HARM_BYPASS = [
   "Mana Barrier",
   "Block"
 ];
-const harmRoll = () => (ST.roll.type || "").startsWith("TSPELL:") && (curTraitSpell() || {}).name === "Harm";
+const harmRoll = () => (ST.roll.type || "").startsWith("TSPELL:") && castsNow("Harm");
 // the Damage Negation stat Harm meets: without what the bypassed entries give (Hardened Body, Scaly Defense)
 function harmDN(st) {
   const keep = st.temps;

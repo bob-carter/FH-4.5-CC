@@ -278,7 +278,7 @@ function rollTypeOptions(kind) {
   if (regRule(ST, "chastityBarrier")) o.push(["CHA", "Chastity Barrier"]);
   if (ST.items.some(i => i.eq && itemIs(i, "shield")) || morphOf(ST, "S").length) o.push(["SHD", "Shield (d100)"]);
   C.spell
-    .filter(s => s.wtBy || !regRule(ST, "noCombatSpells"))
+    .filter(s => (s.wtBy || !regRule(ST, "noCombatSpells")) && (s.wtBy || !cboLockC(ST, s.tier)))
     .forEach(s =>
       o.push([
         "SPELL:" + s.tier,
@@ -286,7 +286,7 @@ function rollTypeOptions(kind) {
       ])
     );
   ownedTraitSpells(ST)
-    .filter(t => !spellForms(ST).includes(t.name))
+    .filter(t => !spellForms(ST).includes(t.name) && !cboLockT(ST, t.o))
     .forEach(t =>
       o.push([
         "TSPELL:" + t.o.id,
@@ -553,6 +553,19 @@ function renderS2() {
         R.spType || "Single"
       )}</div>${tcWTPick(ST)}`
     : "";
+  // the Spell's own choices: which roll Empower raises, a Combo Spell's Turns, a Custom Spell's
+  const fxPick =
+    ts && cboIs(ts.e.cdef)
+      ? cboUI(ts.e.cdef)
+      : ts && ts.e.cdef && !curSR()
+        ? cxUI(ts.e.cdef) // a Custom Spell that isn't rolled
+        : ts && (ts.name === "Empower" || ts.name === "Depower")
+          ? `<div><label>${esc(ts.name)} roll</label>${sel(
+              "roll.fxRoll",
+              OFFR.map(r => [r, RNAME[r]]),
+              R.fxRoll || "ATT"
+            )}</div>${regRule(ST, "secondFxRoll") ? `<div><label>Second roll</label>${sel("roll.fxRoll2", [["", "—"]].concat(OFFR.map(r => [r, RNAME[r]])), R.fxRoll2 || "")}</div>` : ""}`
+          : "";
   // the roll's own extra controls (casting mode, Trait Spell and item controls, toggles, Pay Mana with…): the beta composer shows these
   const spellExtra = `${
     rtype.startsWith("SPELL:")
@@ -562,7 +575,7 @@ function renderS2() {
           R.spMode || "Normal"
         )}</div>${spellForms(ST).length ? `<div><label>Cast as</label>${sel("roll.spForm", [["", "Combat Spell"]].concat(spellForms(ST).map(n => [n, n])), spellFormOn(ST) ? R.spForm : "")}</div>` : ""}`
       : ""
-  }${ts ? tsControls(ts) : ""}${peUseCtl()}${(() => {
+  }${ts ? tsControls(ts) + fxPick : ""}${peUseCtl()}${(() => {
     const w = swiftWhyNot();
     if (w === "n/a") return "";
     return w
@@ -637,16 +650,8 @@ function renderS2() {
     (cxpRollAs() === "ATT"
       ? `<div><label>Weapon</label>${sel("roll.weapon", [["", "Unarmed / all EPD"]].concat(weapons), R.weapon)}</div>`
       : "");
-  const fxPick =
-    ts && (ts.name === "Empower" || ts.name === "Depower")
-      ? `<div><label>${esc(ts.name)} roll</label>${sel(
-          "roll.fxRoll",
-          OFFR.map(r => [r, RNAME[r]]),
-          R.fxRoll || "ATT"
-        )}</div>${regRule(ST, "secondFxRoll") ? `<div><label>Second roll</label>${sel("roll.fxRoll2", [["", "—"]].concat(OFFR.map(r => [r, RNAME[r]])), R.fxRoll2 || "")}</div>` : ""}`
-      : "";
   const fxBlk = ts ? fxCastBlock(ts) : "";
-  const notes = `${fxPick ? `<div class="row" style="margin-top:6px">${fxPick}</div>` : ""}${fxBlk ? `<div class="small badline" style="margin-top:6px">✕ ${esc(fxBlk)}</div>` : ""}${fxFlag(ST, "noSpells") && (ts || rtype.startsWith("SPELL")) ? `<div class="small badline">✕ Anti-Magic: no Spells</div>` : ""}${R.counter && R.vs === R.counter.vs ? `<div class="small warnline" style="margin-top:6px">${R.counter.kind === "parry" ? `Parry counter vs ${esc(tabName(tabOf(R.vs) || { id: {} }))}: no AP; they can defend against it.` : `Counter Dodge vs ${esc(tabName(tabOf(R.vs) || { id: {} }))}: no AP, undodgeable, hits automatically unless they have ${esc(DTF)}.`} <button class="sm" data-a="counterCancel">Cancel counter</button></div>` : ""}${ts ? `<div class="small muted" style="margin-top:4px">${esc(ts.e.meta || "")} · effect from the rule text (no automatic damage)</div>` : ""}`;
+  const notes = `${fxBlk ? `<div class="small badline" style="margin-top:6px">✕ ${esc(fxBlk)}</div>` : ""}${fxFlag(ST, "noSpells") && (ts || rtype.startsWith("SPELL")) ? `<div class="small badline">✕ Anti-Magic: no Spells</div>` : ""}${R.counter && R.vs === R.counter.vs ? `<div class="small warnline" style="margin-top:6px">${R.counter.kind === "parry" ? `Parry counter vs ${esc(tabName(tabOf(R.vs) || { id: {} }))}: no AP; they can defend against it.` : `Counter Dodge vs ${esc(tabName(tabOf(R.vs) || { id: {} }))}: no AP, undodgeable, hits automatically unless they have ${esc(DTF)}.`} <button class="sm" data-a="counterCancel">Cancel counter</button></div>` : ""}${ts ? `<div class="small muted" style="margin-top:4px">${esc(ts.e.meta || "")} · effect from the rule text (no automatic damage)</div>` : ""}`;
   const diceOvr = `<div><label>${chk("roll.override", R.override, "Override dice")}</label>${num("roll.ovr", R.ovr)}</div>
    ${ST.id.type !== "Enemy" ? `<div><label>Corruption to spend (${ST.cur.corrSpent}/${Math.abs(C.corr)} used)</label>${num("roll.corr", R.corr)}</div>` : ""}`;
   const diceRow = `<div><label>Dice (auto)</label><input value="${autoD ? "d" + autoD : "disabled"}" disabled></div>

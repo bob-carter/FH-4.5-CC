@@ -152,6 +152,7 @@ function tsMana(ts) {
   let i = PK_NAMES.indexOf(tsTier(ts)),
     free = n === "Cleanse" && !!regBoost(ST, "freeCleanse");
   const cx = ts.e.cdef; // a Custom Spell (reg/custom.js)
+  if (cboIs(cx)) return cboMana(ts);
   if (cx && cxNoMana(cx)) return 0;
   if (cx && cxLower()) {
     if (i === 0) free = true;

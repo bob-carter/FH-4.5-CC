@@ -1788,7 +1788,8 @@ function doCombatRoll() {
     (cmb > 1 ? " ×" + cmb + " (combined)" : "") +
     (R._reroll ? " (reroll)" : "");
   if (sr && sr.trap) {
-    placeTrap(sr.name, {
+    placeTrap(sr.trapName || sr.name, {
+      ...(sr.cbo ? { cdef: sr.cbo, cboCast: CBO_CAST } : {}),
       tier: ts ? tsTier(ts) : "",
       dmg: ts ? PK_BASE(tsTier(ts)) + (C.stats.SD | 0) : 0,
       total,

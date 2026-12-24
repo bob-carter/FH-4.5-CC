@@ -1434,22 +1434,9 @@
    "Undoing Berith: All That Glitters (Seal: Berith isn't built).",
    "S",
    "Seal Berith"
-  ],
-  [
-   "Prodigious Spellslinger",
-   "",
-   "making a Combo Spell permanent for 1 TP.",
-   "S",
-   "Combo Spell"
   ]
  ],
  "boosts": [
-  {
-   "s": "Prodigious Spellslinger",
-   "n": "Combo Spell",
-   "t": "Spend 1 TP to make a Combo Spell into a Magic Trait, permanently usable, regaining the Spells that made it.",
-   "base": "not yet"
-  },
   {
    "s": "Holy",
    "n": "Forbearance",

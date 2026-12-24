@@ -413,6 +413,7 @@ function trapCheck(st, fromG, toG) {
       tried: [],
       textSpell: tr.kind === "Devious Trap" ? "Devious Trap" : null
     };
+    if (tr.cdef) Object.assign(P, { cdef: tr.cdef, sr: tr.cdef.name, cboCast: tr.cboCast }); // a Combo Spell's trap: its other Spell lands too
     if (tr.imbue && tr.imbue.length) {
       P.imbue = tr.imbue.slice();
       P.dmgPot = P.dmgPotBase = tr.dmg | 0;

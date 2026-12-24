@@ -95,7 +95,7 @@ function tsControls(ts) {
     ts.types.map(t => [t, t === "Single" ? "Single-Target" : t]),
     tsType(ts),
     ts.types.length < 2 ? "disabled" : ""
-  )}</div><div class="shrink"><label>Mana</label><input class="n s" value="${pkCost(tsTier(ts), tsType(ts), "Normal", 0)}" disabled></div>`;
+  )}</div><div class="shrink"><label>Mana</label><input class="n s" value="${ts.e.cdef ? tsMana(ts) : pkCost(tsTier(ts), tsType(ts), "Normal", 0)}" disabled></div>`;
 }
 
 // ---- incoming-roll reaction buttons (rendered beside Accept / Negate / Contest)

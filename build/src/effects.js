@@ -78,6 +78,7 @@ const FX_DEFS = {};
 // who a Neutral Spell lands on: Single → the chosen character (or the caster); AOE → the chosen Group; Omni → everyone
 let FX_CONC = 1;
 function fxTargets(ts) {
+  if (CBO_T) return ((FX_CONC = 1), [CBO_T]); // a landed Combo's Spell reaches the one it hit
   const L = fxTargetsRaw(ts);
   FX_CONC = 1;
   if (typeof spellAttract !== "function") return L;
@@ -115,6 +116,10 @@ function fxCooldown(st, name) {
 }
 // can this Spell be cast now? (cooldown after a cancel, one instance per caster)
 function fxCastBlock(ts) {
+  if (cboIs(ts.e.cdef)) {
+    const w = cboOk(ts.e.cdef);
+    if (w) return w;
+  }
   if (!FX_DEFS[ts.name] && !isSustained(ts)) return "";
   const cd = fxCooldown(ST, ts.name);
   if (cd) return ts.name + " was cancelled: it can be cast again in " + cd + " turn" + (cd > 1 ? "s" : "");
@@ -127,6 +132,7 @@ function fxCastBlock(ts) {
   return "";
 }
 function castFx(ts, cost) {
+  if (cboIs(ts.e.cdef)) return cboCast(ts, cost); // a Combo Spell: both its Spells (reg/custom-combo.js)
   const tier = tsTier(ts),
     def = FX_DEFS[ts.name],
     sus = isSustained(ts);

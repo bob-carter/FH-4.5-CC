@@ -709,11 +709,11 @@ function spellFx(ts) {
     const mi = magicImmune(t, ts.name, false);
     return mi ? tabName(t) + ": no effect (" + mi + ")" : f(t, tsTier(ts));
   };
-  if (R && R.spellMulti && tsType(ts) !== "Single") {
+  if (R && R.spellMulti && tsType(ts) !== "Single" && !CBO_T) {
     const T = fxTargets(ts).filter(t => t !== ST);
     return T.length ? " · " + T.map(fx1).join(" · ") : " · no one to target";
   }
-  const t = (ST.roll.vs && tabOf(ST.roll.vs)) || ST;
+  const t = CBO_T || (ST.roll.vs && tabOf(ST.roll.vs)) || ST;
   return " · " + fx1(t);
 }
 

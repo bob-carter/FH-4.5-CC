@@ -549,6 +549,8 @@ const traitBlock = (st, e) => {
   return T && T.all && !lent ? e.n + " can't be used: all Traits are Disabled" : knowOff(st, e);
 };
 function metaBlock(st, e) {
+  const cb = cboLockE(st, e); // inside a Combo Spell
+  if (cb) return cb;
   const kn = traitBlock(st, e);
   if (kn) return kn;
   if (mustGround(e) && elevOf(st) !== "Grounded") return e.n + " Must Be Grounded (" + elevOf(st) + ")";
