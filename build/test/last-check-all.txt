@@ -1,12 +1,7 @@
-Full check: current v0.7.300.0 against HEAD (e3443cb)
-Goldens: 2442 / 2444 match; 2 differ: Item:Seal: Haures (Vengeance)|E (battle start: state), Item:Seal: Haures (Vengeance)|H (battle start: state)
+Full check: current v0.7.301.0 against HEAD (86019ee)
+Goldens: 2444 / 2444 match
 Interactions: 26 / 26 match
-Tables: 5 differences (510 entries)
-  RX Wall: differs
-  RX Chastity Barrier: differs
-  RX Shield Bearer: differs
-  RX Something of Note: differs
-  TRAIT_BOOSTS Prodigious Spellslinger: differs
-Rules: 3579 / 3579 pass
+Tables: identical (510 entries)
+Rules: 3601 / 3601 pass
 Files: 71 / 71 pass
-FAILED in 247 s
+PASSED in 254 s

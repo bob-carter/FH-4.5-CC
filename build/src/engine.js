@@ -311,6 +311,13 @@ const STATUS = {
     turns: 2,
     d: "A d5 picks the Offensive Roll used (wasted AP if it can't be used) and the Reactionary Roll (an automatic fail if it isn't possible)."
   },
+  // Zagan: Miracle Liquid (reg/item-seals.js)
+  "Drunk": {
+    t: "Pure Elemental",
+    turns: null,
+    d: "+10 to Offensive Rolls, Double Damage, −20 Evasion and Resistance; a d6 at the start of each Turn sets that Turn's focus.",
+    m: { OFF: 10, EVA: -20, RES: -20 }
+  },
   "Flushed": { t: "Corrupted Elemental", turns: 1, d: "All Pleasure doubled.", m: { "PP*": 2 } },
   "Ahegao": { t: "Corrupted Elemental", turns: 1, d: "Cannot make Resistance Rolls.", dis: ["RES"] },
   "Chilled": { t: "Corrupted Elemental", turns: 3, d: "Halve one Reactionary roll of choice per affected body part." },

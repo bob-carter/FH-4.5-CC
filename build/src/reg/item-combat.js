@@ -939,8 +939,8 @@ REG("Unrefined Gemstone", {
         Object.keys(GEMS_ELEM).map(g => [g, g + " (" + GEMS_ELEM[g] + ")"]),
         o.gem || "Sunstone",
         'style="width:auto"'
-      )}</label>${o.charged ? '<span class="chip">charged</span>' : ""}` +
-      (o.abs && L.length
+      )}</label>${o.charged ? '<span class="chip">charged</span>' : starGem(st, o) ? '<span class="chip">Starlight</span>' : ""}` +
+      ((o.abs || starGem(st, o)) && L.length
         ? `<label class="inline">Release at ${sel(
             `items.${i}.to`,
             L.map(t => [TAB_ID(t), tabName(t)]),
@@ -952,10 +952,14 @@ REG("Unrefined Gemstone", {
   },
   use: {
     cost: { AP: 1 },
-    avail: o => !!o.abs,
+    avail: o => !!o.abs || starGem(ST, o),
     run(st, o) {
       const L = TABS.filter(t => t !== st && !isAlly(t, st)),
         t = tabOf(o.to) && L.includes(tabOf(o.to)) ? tabOf(o.to) : L[0];
+      if (t && starGem(st, o)) {
+        starRay(st, t);
+        return "released the Otherworldly Energy at " + tabName(t) + ": 60 Damage, Roll Strength 80";
+      }
       if (!t || !o.abs) {
         note("No Target to release the absorbed Elemental at.");
         return false;
@@ -992,7 +996,20 @@ REG("Unrefined Gemstone", {
       return { negate: 1, txt: "absorbed " + o.charged + " · −1 AP" };
     }
   },
+  // Stolas: one empty Gemstone halves Pure Elementals' Damage and Corrupted ones' Damage Potential
+  targeted(st, o, P) {
+    if (P.dmgPot && !P.starHalf && starGem(st, o) && (P.imbue || []).some(n => IMBUE[n] && IMBUE[n].corrupt)) {
+      P.starHalf = 1;
+      P.dmgPot = fl(P.dmgPot / 2);
+      P.label += " (Stolas: Damage Potential halved)";
+    }
+  },
   damaged(st, o, r, p) {
+    if (r.d > 0 && !p.starDone && starGem(st, o) && (p.imbue || []).some(n => IMBUE[n] && !IMBUE[n].corrupt)) {
+      p.starDone = 1;
+      r.d = fl(r.d / 2);
+      r.txt = (r.txt || "") + "Stolas: Pure Elementals halved · ";
+    }
     if (o.charged && (p.imbue || []).includes(o.charged + ": Pure")) {
       r.d = fl(r.d / 2);
       r.txt = (r.txt || "") + "Unrefined Gemstone halves " + o.charged + " · ";

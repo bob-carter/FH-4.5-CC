@@ -853,12 +853,6 @@
    "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
   },
-  "Seal: Zepar (Reproductive Cycle)": {
-   "x": "Most Common Appearance\n\nA passionate Soldier dressed in crimson armor.\n\nAuthority: Reproductive Cycle\n\nDomination over fertility. Upon being Summoned, the Summoner can choose to\neither heighten or lower the fertility of All Characters.\n\nHeightened Fertility will ensure Impregnation will always Succe",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
   "Seal: Bathin (Soul Cradle)": {
    "x": "Most Common Appearance\nA Muscular Man with the tail of a Serpent.\nAuthority: Soul Cradle\nAnima can be wielded without the need to shorten their Max HP and All\nAnimakinesis Traits used against them by Opponents will not Affect them.\nAdditionally, their Body will be Invulnerable to All Actions when us",
    "blk": "ISEAL",
@@ -889,20 +883,8 @@
    "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
   },
-  "Seal: Aim (Unwarranted Destruction)": {
-   "x": "Most Common Appearance\n\nA Man with a body that entices, but has in possession three heads; one of a\nSerpent, one of a Human with stars upon their forehead, and one like that of a\nCalf.\n\nAuthority: Unwarranted Destruction\n\nAll Characters, including the Summoner themselves, will be assaulted by a Rain",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
   "Seal: Naberius (Preserved Honour)": {
    "x": "Most Common Appearance\nA Black Crane.\nAuthority: Preserved Honour\nThe Summoner will have their Clothing Fully Restored upon Naberius being\nSummoned and will become Immune to Damage or anything that can tamper\nwith it.",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
-  "Seal: Glasya-Labolas (Mutiny)": {
-   "x": "Most Common Appearance\nA large Winged Dog with the head of a Raven.\nAuthority: Mutiny\nOpponents can be influenced to Target only each other with Attacks, completely\nignoring the Summoner and their Allies. Every Action made by an Opponent\nunder the influence of Glasya-Labolas must be an Attack.\nOppon",
    "blk": "ISEAL",
    "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
@@ -943,12 +925,6 @@
    "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
   },
-  "Seal: Gaap (Chasm)": {
-   "x": "Most Common Appearance\n\nA truly demonic looking figure, with massive horns and bat-like wings.\n\nAuthority: Chasm\n\nThe Summoner can freely Change to Any Position, regardless of if they are\nBound or being Penetrated, for 0 AP. This can be done as many times as they\nplease.\n\nThis can be used to Evade A",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
   "Seal: Furfur (Tempest)": {
    "x": "Most Common Appearance\n\nA Winged Hart with a fiery tail.\nAuthority: Tempest\n\nAll Far or Distant Characters will be buffered by powerful winds, reducing\nEvasion by Half (Rounded Down). While the storm is raging, the Summoner can\ncall upon a Lightning Bolt to strike down Opponents for 1 AP. Each Light",
    "blk": "ISEAL",
@@ -959,12 +935,6 @@
    "x": "Most Common Appearance\n\nAn Ox with the wings of a Gryphon and tail of a Serpent.\n\nAuthority: Loyalty of the Fallen\n\nWhen called upon with a Complete Summon, All Damage Dealt by Marchosias\nis Doubled. During a Partial Summon they are still able to act, albeit with\nreduced capabilities. Their Damage, ",
    "blk": "ISEAL",
    "p": "Plan phase 6: its Authority, if it matters in a fight.",
-   "kind": "none"
-  },
-  "Seal: Stolas (Starlight)": {
-   "x": "Most Common Appearance\nA Large Owl, its unblinking eyes always looking out into the distance.\n\nAuthority: Starlight\n\nThe Gemstone Accessories possessed by the Summoner and their Allies will\nbe filled to the Max with Mana. Any use of this Mana will not deplete any of it so\nlong as Stolas is present.\n",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
   },
   "Seal: Phenex (Once More)": {
@@ -1003,26 +973,8 @@
    "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
   },
-  "Seal: Bifrons (Graverobber)": {
-   "x": "Most Common Appearance\n\nA monstrous figure in an advanced state of decay.\n\nAuthority: Graverobber\n\nUpon being Summoned, One Undead Opponent is brought under the control of\nthe Summoner. They can make them perform Any Action they desire while\npreventing the Undead Opponent from making Any Physical Of",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
-  "Seal: Vual (Gift of Love)": {
-   "x": "Most Common Appearance\n\nA Great Dromedary covered in a drab cloak.\n\nAuthority: Gift of Love\n\nItems given to or by Allies who they had Consensual Sex with will have their\nExtra Physical Damage Doubled, Spells Cast using Mana from its Gemstone\nAccessory Halved (Rounded Down), and Rolls made with the I",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
   "Seal: Haagenti (Epiphany)": {
    "x": "Most Common Appearance\nA Mighty Winged Bull.\nAuthority: Epiphany\n\nHeroines, Villains, & Distinguished Only\nEarn EP for Every Successful Roll. The Amount of EP Earned is Five Percent\nof the Current Max Amount needed to Level Up. If they manage to gain enough\nto Level Up, they can receive it immediate",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
-  "Seal: Furcas (Fate In Hand)": {
-   "x": "Most Common Appearance\nAn Elderly Man with a long white beard carrying a scythe.\nAuthority: Fate In Hand\nBy reading the palms of an Opponent, the Summoner can perfectly predict Every\nAction they make for the Next 2 Turns. This will allow them to Perfectly Evade\nanything as long as their Evasion isn’",
    "blk": "ISEAL",
    "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
@@ -1065,12 +1017,6 @@
   },
   "Seal: Vapula (Engineer)": {
    "x": "Most Common Appearance\nA mythical creature with a Lion’s Body and an Eagle's Head and Wings.\nAuthority: Engineer\nThe Same High Tech Item can be used Twice in a Row for No Extra AP Cost.",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
-  "Seal: Zagan (Miracle Liquid)": {
-   "x": "Most Common Appearance\nA Griffin-Winged Man with the head of a Bull with a cup in his hand.\nAuthority: Miracle Liquid\nAll Successful Nympha: Pure or Corrupted Actions will make the Target Drunk.\nThis strange Elemental Status Effect will give a Bonus of +10 to Offensive\nRolls and Double Damage while ",
    "blk": "ISEAL",
    "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"

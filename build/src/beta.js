@@ -1256,6 +1256,7 @@ function encDropLabel(D, t) {
   if (encFree()) return tg === mine && to === "Near" ? "already here" : "place · free";
   const r = relOf(mine, tg);
   if (r === to || (tg === mine && to === "Near")) return "already " + to;
+  if (gaapOn(s)) return to + " · 0 AP (Chasm)";
   const cost = MOVE_COST[r + ">" + to] || 1,
     why = moveHeld(s).concat(noMoveFx(s) ? [noMoveFx(s).name] : []);
   return `${to} · ${cost} AP${s.cur.ap < cost ? " (has " + s.cur.ap + ")" : ""}${why.length ? " · ⚠ " + why[0].replace(/^it is /, "") : ""}`;

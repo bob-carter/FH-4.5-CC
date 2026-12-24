@@ -193,8 +193,10 @@ let CUM_X = 1;
 // Penalty"): set by cumHook, read by Purifying / Corrupting / Invigorating Cum, Extra Thick Load's Sticky Legs and refractoryTurns,
 // back to 1 once the Refractory Period is set; the Outside and Funnel Gag prompts carry it
 let OVF = 1;
-const ovfX = v => Math.floor(v * OVF);
-const cumX = v => Math.floor(v * CUM_X);
+// FERT_T: whoever the Semen reaches now (Zepar: its Mana Loss and the Balls' Bonuses and Penalties ×2 or ×½, not the Refractory Period)
+let FERT_T = null;
+const ovfX = v => Math.floor(v * OVF * fertX(FERT_T));
+const cumX = v => Math.floor(v * CUM_X * fertX(FERT_T));
 function cumHook(st, willing, cause) {
   const out = [];
   let inside = 0;
@@ -209,6 +211,7 @@ function cumHook(st, willing, cause) {
     const gxx = gx && gx.t === TAB_ID(t) ? gx.x : 1,
       deep = voo || (t.pen[hole] | 0) > 0;
     CUM_X = gxx * ov;
+    FERT_T = t;
     try {
       if (stillOn(t)) out.push(tabName(t) + ": Stillness (no Effects From Semen)");
       else out.push(...regFire("cumInto", st, t, hole).filter(x => typeof x === "string"));
@@ -230,6 +233,7 @@ function cumHook(st, willing, cause) {
     }
     if (hole === "Pussy" && deep && !stillOn(t) && !regFirst("semenGuard", t, hole, st)) out.push(impregCheck(t, st)); // Impregnation (actions-sens.js)
     CUM_X = 1;
+    FERT_T = null;
   };
   TABS.forEach(t => {
     if (t === st) return;
@@ -283,9 +287,11 @@ function cumHook(st, willing, cause) {
 function ejacFunnel(st, t, ov) {
   OVF = ov > 1 ? ov : 1;
   CUM_X = OVF;
+  FERT_T = t;
   try {
     return ejacFunnelIn(st, t);
   } finally {
+    FERT_T = null;
     OVF = CUM_X = 1;
   }
 }
@@ -308,9 +314,11 @@ function ejacFunnelIn(st, t) {
 function ejacOutsideOn(st, t, cause, legs, ov) {
   OVF = ov > 1 ? ov : 1;
   CUM_X = OVF;
+  FERT_T = t;
   try {
     return ejacOutsideIn(st, t, cause, legs);
   } finally {
+    FERT_T = null;
     OVF = CUM_X = 1;
   }
 }

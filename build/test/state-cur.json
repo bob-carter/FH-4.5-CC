@@ -2002,6 +2002,34 @@
    "lifetime": "battle",
    "note": "Vine, Mobile Castle: {t: Turn, hp: the Body Parts' HP then}",
    "cleared": []
+  },
+  "drunk": {
+   "lifetime": "battle",
+   "note": "Zagan, Miracle Liquid: this Turn's d6",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "gaapOut": {
+   "lifetime": "battle",
+   "note": "Gaap, Chasm: the Turn a Top 20% Roll got through",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "mutOk": {
+   "lifetime": "battle",
+   "note": "Glasya-Labolas, Mutiny: the Turn it is ignored",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "rain": {
+   "lifetime": "battle",
+   "note": "Aim: the Turn the Rain of Hellfire last fell on them",
+   "cleared": [
+    "battleEnd"
+   ]
   }
  }
 }

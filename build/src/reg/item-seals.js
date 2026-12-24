@@ -2411,3 +2411,647 @@ REG("Seal: Vine (Mobile Castle)", {
 const crocellOn = st => !!st && demonOf(st) === sealFull("Crocell");
 const slinger = st => hasName(st, "Prodigious Spellslinger") || crocellOn(st);
 REG("Seal: Crocell (Flow)", { order: 5 });
+// ---- the Seals that move, hunt and turn characters (v0.7.301.0)
+// whose Authority n reaches st: the Summoner it belongs to, or anyone not immune to it
+const sealFrom = (n, st) => {
+  const f = sealFull(n);
+  return TABS.find(
+    t =>
+      demonOf(t) === f &&
+      (t === st || !(hasItem(st, f) || immuneTo(st, f) || (typeof cySealBlock === "function" && cySealBlock(st, f))))
+  );
+};
+const sealNow = (n, st) => demonOf(st) === sealFull(n);
+// Furcas, Fate In Hand: 2 AP, Near: an Opponent's palm is read. For the Next 2 Turns the reader Perfectly Evades anything of theirs
+// while Evasion isn't Disabled, and the reader's Rolls against them Always Succeed (effect flag fate: whose palm)
+const LOWER_ARM = /Lower Arm/;
+const freeArm = t => {
+  const arms = computeFor(t)
+    .parts.map(p => p.n)
+    .filter(n => /Arm/.test(n));
+  if (!arms.length) return tabName(t) + " has no Arms";
+  if (itemsNamed(t, "Gloves").length) return tabName(t) + " wears Gloves";
+  const armored = p =>
+    !t.simpleCloth &&
+    (t.clothes || []).some(
+      c =>
+        c.eq !== false &&
+        c.layer === "Armor" &&
+        Object.keys(c.parts || {}).some(k => LOWER_ARM.test(k) && k[0] === p[0] && effCd(c, k) > 0)
+    );
+  const held = p => (t.items || []).some(o => o.eq && !o.dropped && (o.slot === p || o.slot2 === p));
+  return arms.some(p => !held(p) && !armored(p))
+    ? ""
+    : tabName(t) + " has no Arm free of a Held Item or Lower Arm Armor";
+};
+const fateOn = (st, id) => fxList(st).some(e => e.flags && e.flags.fate && e.flags.fate === id);
+const canEvade = st => {
+  const D = computeFor(st).dice;
+  return !!D.EVA && !D.disabled.has("EVA");
+};
+const fateRead = (st, t) => {
+  fxList(st)
+    .filter(e => e.flags && e.flags.fate === TAB_ID(t))
+    .forEach(e => removeEffect(st, e.id));
+  addEffect(st, {
+    name: "Furcas: Fate In Hand (" + tabName(t) + ")",
+    src: "Furcas",
+    turns: 2,
+    flags: { fate: TAB_ID(t), battleOnly: 1 },
+    note:
+      "Perfectly Evades anything from " +
+      tabName(t) +
+      " while Evasion isn't Disabled; every Roll against them Always Succeeds"
+  });
+};
+REG("Seal: Furcas (Fate In Hand)", {
+  order: 5,
+  orders: { "always.send": 90 },
+  itemUI: (st, o, i) => (sealOn(st, o) ? sealTabSel(st, o, i, "Read the palm of") : ""),
+  use: {
+    avail: o => sealOn(ST, o),
+    cost: { AP: 2 },
+    run(st, o) {
+      const t = tabOf(o.to),
+        T = sealAim(st, o);
+      if (!T.length) return false;
+      const why = !foeOf(t, st) ? "an Opponent only" : rangeBetween(st, t) !== "Near" ? "only Near them" : freeArm(t);
+      if (why) {
+        note("Fate In Hand: " + why + ".");
+        return false;
+      }
+      if (T[0] === t) fateRead(st, t);
+      else T.forEach(y => fateRead(t, y));
+      return (
+        "Fate In Hand: " +
+        sealToTxt(T, t) +
+        (T[0] === t ? tabName(t) : T.map(tabName).join(" and ")) +
+        "'s palm read for 2 Turns"
+      );
+    }
+  },
+  always: {
+    autoReact(st, p) {
+      if (fateOn(st, p.fromId) && canEvade(st)) return { negate: 1, name: "Fate In Hand", txt: "Perfectly Evaded" };
+    },
+    send(st, P, t) {
+      if (!t || !fateOn(st, TAB_ID(t))) return;
+      P.def = [];
+      P.undodge = 1;
+      P.noBar = 1;
+      P.bypass = [...new Set((P.bypass || []).concat(["Mana Barrier", "Talisman User", "Portal Creation"]))];
+      P.noShield = 1;
+      P.label += " (Fate In Hand: Always Succeeds)";
+    }
+  }
+});
+// Gaap, Chasm: any Position for 0 AP, Bound or Penetrated or not, as often as they please (positions.js moveTo); and every Offensive
+// Roll an Evasion Roll can challenge is Evaded, but for the Top 20%: failing against one stops that for the rest of the Turn
+// (cur.gaapOut)
+const gaapOn = st => sealNow("Gaap", st);
+function gaapMove(st, tg, to) {
+  const g = groupOf(st),
+    from = relOf(g, tg);
+  if (from === to || (from === "Near" && to === "Near")) return;
+  moveApply(st, g, tg, to);
+  let n = 0;
+  const far = id => tabOf(id) && rangeBetween(st, tabOf(id)) !== "Near";
+  Object.entries(st.boundBy || {}).forEach(([l, b]) => {
+    if (b && st.bound[l] && far(b.by)) {
+      freeLimb(st, l);
+      n++;
+    }
+  });
+  Object.entries(st.penBy || {}).forEach(([h, b]) => {
+    if (b && (st.pen[h] | 0) > 0 && far(b.by)) {
+      endPen(st, h, "gone through a Chasm");
+      n++;
+    }
+  });
+  TABS.forEach(t => {
+    if (t !== st && rangeBetween(st, t) !== "Near") releaseAll(st, t);
+  });
+  bcLog(
+    st,
+    "Chasm",
+    "Moved " +
+      to +
+      " relative to " +
+      (tg === g ? "their old group" : groupLabel(tg)) +
+      " · 0 AP" +
+      (n ? " · out of " + n + " hold" + (n > 1 ? "s" : "") : "")
+  );
+  commit();
+}
+const gaapCan = (st, p) => {
+  if (p.undodge || (p.noDef || []).includes("EVA")) return false;
+  if (p.def) return p.def.some(g => String(g).split("|").includes("EVA"));
+  return ["ATT", "SPELL", "LEW", "GRA"].includes(p.type) || (p.type === "VIO" && !((st.pen[holeFor(p.zone)] | 0) > 0));
+};
+REG("Seal: Gaap (Chasm)", {
+  order: 5,
+  always: {
+    autoReact(st, p) {
+      if (gaapOn(st) && !p.top && st.cur.gaapOut !== st.cur.turn && gaapCan(st, p))
+        return { negate: 1, name: "Chasm", txt: "Evaded through a Chasm" };
+    },
+    accepted(st, p) {
+      if (!gaapOn(st) || !p.top || st.cur.gaapOut === st.cur.turn || !gaapCan(st, p)) return;
+      st.cur.gaapOut = st.cur.turn;
+      bcLog(st, "Chasm", "Failed against a Top Twenty Percent Roll: no more Evading with Chasm this Turn");
+    },
+    battleEnd(st) {
+      delete st.cur.gaapOut;
+      delete st.cur.rain;
+      delete st.cur.mutOk;
+    }
+  }
+});
+// Aim, Unwarranted Destruction: the Rain of Hellfire on every Character once per Turn, at the start of their own: 100 True Damage to
+// every Body Part, 500 MM, 100 to every Item; Evaded or Defended with 80 or more (Evasion, then Shield or Mana Barrier)
+const RAIN = "Rain of Hellfire";
+const rainHit = st => {
+  trueAll(st, 100);
+  st.cur.mm = Math.max(0, (st.cur.mm | 0) - 500);
+  let n = 0;
+  (st.items || []).forEach(x => {
+    const mx = !x.dropped && BYKEY[x.key] && itemProps(BYKEY[x.key], x).od;
+    if (!mx || (malphasOn(st) && BYKEY[x.key].n === "Shield Bearer")) return;
+    x.od = Math.max(0, (x.od ?? mx) - 100);
+    n++;
+  });
+  return (
+    "100 True Damage to every Body Part, −500 MM" + (n ? ", 100 to each of " + n + " Item" + (n > 1 ? "s" : "") : "")
+  );
+};
+function rainAsk(st, done) {
+  const c = computeFor(st),
+    has = k => (c.dice[k] | 0) > 0 && !c.dice.disabled.has(k) && !done.includes(k);
+  const L = [];
+  if (!done.length && has("EVA")) L.push(["EVA", "Evasion Roll"]);
+  if (has("SHD") && itemsNamed(st, "Shield Bearer").some(itemActive)) L.push(["SHD", "Shield Roll"]);
+  if (has("BAR") && !(st.cur.wall || fxFlag(st, "noSpells"))) L.push(["BAR", "Mana Barrier"]);
+  (st.prompts = st.prompts || []).push({
+    id: uid(),
+    title: RAIN,
+    text:
+      "Aim: 100 True Damage to every Body Part and Item and 500 to MM. " +
+      (L.length ? "A Roll of 80 or more avoids it." : "Nothing left to meet it with."),
+    btns: L.map(([k, n], i) => ({
+      label: n,
+      fn: "aimRain",
+      arg: done.concat(k).join("|"),
+      cls: i ? "" : "primary"
+    })).concat([{ label: "Take it", fn: "aimRain", arg: done.concat("no").join("|") }])
+  });
+}
+REG("Seal: Aim (Unwarranted Destruction)", {
+  order: 5,
+  prompts: {
+    aimRain(a) {
+      const done = String(a).split("|"),
+        k = done[done.length - 1];
+      if (k !== "no") {
+        if (k === "BAR") {
+          const c = computeFor(ST),
+            raw = rnd(c.dice.BAR || 100),
+            tot = fl(raw * ((c.rolls.BAR || {}).factor || 1)) + ((c.rolls.BAR || {}).add | 0),
+            m = auto("barrierMana") ? manaAdj(raw, false) : 0;
+          if (m) payMana(m);
+          log(RAIN, "Mana Barrier " + tot + " vs 80 (−" + m + " Mana): " + (tot >= 80 ? "Defended" : "failed"));
+          if (tot >= 80) return;
+        } else if (rollCheck(ST, k, 80, RAIN)) return;
+        return rainAsk(ST, done);
+      }
+      log(RAIN, rainHit(ST));
+    }
+  },
+  always: {
+    turnStart(st, notes) {
+      const O = sealFrom("Aim", st);
+      if (!O || st === entOf(O) || st.cur.rain === st.cur.turn) return;
+      st.cur.rain = st.cur.turn;
+      rainAsk(st, []);
+      notes.push(RAIN + " (Aim): a Roll of 80 or more avoids it");
+    }
+  }
+});
+// Zepar, Reproductive Cycle: Heightened or Lowered Fertility for All Characters, picked as he is Summoned (the Demon's
+// entity.fert), switched for 1 AP of the Summoner's or of Zepar's. fertX: ×2, ×½ or 1 on what reaches st
+const FERT = [
+  ["hi", "Heightened Fertility"],
+  ["lo", "Lowered Fertility"]
+];
+const fertX = st => {
+  const O = st && sealFrom("Zepar", st),
+    d = O && entOf(O);
+  return d ? (d.cur.entity.fert === "lo" ? 0.5 : 2) : 1;
+};
+REG("Seal: Zepar (Reproductive Cycle)", {
+  order: 5,
+  summoned(st, o, e) {
+    e.cur.entity.fert = o.fert || "hi";
+    return FERT.find(x => x[0] === e.cur.entity.fert)[1] + " for All Characters";
+  },
+  itemUI: (st, o, i) => {
+    if (!sealOn(st, o))
+      return `<label class="inline">On Summoning ${sel(`items.${i}.fert`, FERT, o.fert || "hi", 'style="width:auto"')}</label>`;
+    const d = entOf(st);
+    return (
+      `<span class="chip">${FERT.find(x => x[0] === (d.cur.entity.fert || "hi"))[1]}</span> ` +
+      sealPickSel(i, "fertBy", "Changed by", [["z", tabName(d)]], o.fertBy).replace(">—<", ">the Summoner<")
+    );
+  },
+  use: {
+    avail: o => sealOn(ST, o),
+    cost: o => (o.fertBy === "z" ? {} : { AP: 1 }),
+    run(st, o) {
+      const d = entOf(st);
+      if (o.fertBy === "z") {
+        if ((d.cur.ap | 0) < 1) {
+          note(tabName(d) + " needs 1 AP.");
+          return false;
+        }
+        d.cur.ap--;
+      }
+      const n = (d.cur.entity.fert = d.cur.entity.fert === "lo" ? "hi" : "lo");
+      return (
+        "Reproductive Cycle: " +
+        FERT.find(x => x[0] === n)[1] +
+        (o.fertBy === "z" ? " (−1 AP: " + tabName(d) + ")" : "")
+      );
+    }
+  }
+});
+// Glasya-Labolas, Mutiny: Opponents with an Ally still standing can only Attack each other. A Resistance Roll of 50 or more at the
+// Beginning of their Turn ignores it for that Turn (cur.mutOk)
+const mutineer = st => {
+  const f = sealFull("Glasya-Labolas");
+  const O = TABS.find(
+    t =>
+      demonOf(t) === f &&
+      ((foeOf(t, st) && sealFrom("Glasya-Labolas", st) === t) || (sealBack(t, st) && !immuneTo(st, f)))
+  );
+  return O && st.cur.inBattle && TABS.some(t => t !== st && isAlly(t, st) && !defeatedNow(t)) ? O : null;
+};
+REG("Seal: Glasya-Labolas (Mutiny)", {
+  order: 5,
+  always: {
+    turnStart(st, notes) {
+      if (!mutineer(st)) return;
+      const off = computeFor(st).dice.disabled.has("RES"),
+        n = off ? 0 : rollTotal(st, "RES").total;
+      if (n >= 50) st.cur.mutOk = st.cur.turn;
+      notes.push(
+        "Mutiny: " +
+          (off ? "Resistance is Disabled" : "Resistance " + n) +
+          (n >= 50 ? " ≥ 50: ignored this Turn" : " < 50: only Attacks, only at their own Allies")
+      );
+    },
+    block(st) {
+      const R = st.roll;
+      if (R._rx || st.cur.mutOk === st.cur.turn || !mutineer(st)) return;
+      const act = OFFR.includes(R.type) || /^SPELL|^SR:/.test(R.type);
+      if (!act) return;
+      const k = R.type.startsWith("SR:")
+        ? R.srRoll || (SR[R.type.slice(3)] || {}).roll
+        : R.type.startsWith("SPELL")
+          ? "ATT"
+          : R.type;
+      if (k !== "ATT") return ["Mutiny", "Every Action must be an Attack (Glasya-Labolas)"];
+      const T = rollTargets().filter(t => t === st || !isAlly(t, st));
+      if (T.length)
+        return [
+          "Mutiny",
+          "Attacks can Target only their own Allies (Glasya-Labolas), not " + T.map(tabName).join(", ")
+        ];
+    }
+  }
+});
+// Bifrons, Graverobber: One Undead Opponent under the Summoner's control (effect flag grave: whose). No Physical Offensive Rolls,
+// Evasion or Position changes unless the Summoner wills it (grave.will); Resistance 80 at the start of each Turn frees them for it
+const GRAVE = "Bifrons: Graverobber";
+const graveSet = (e, on) => {
+  e.dis = on ? RED_DIS.slice() : [];
+  e.flags.noMove = on ? 1 : 0;
+};
+const graveOf = st => TABS.map(t => [t, fxList(t).find(e => e.flags && e.flags.grave === TAB_ID(st))]).find(x => x[1]);
+const undeadFoes = st => TABS.filter(t => foeOf(t, st) && hasName(t, "Undead"));
+REG("Seal: Bifrons (Graverobber)", {
+  order: 5,
+  summoned(st, o) {
+    const L = undeadFoes(st),
+      t = L.find(x => TAB_ID(x) === o.to) || L[0],
+      T = t ? sealTo(st, t, o).filter(y => hasName(y, "Undead")) : [];
+    if (!T.length) return "no Undead Opponent to control";
+    T.forEach(y => {
+      const e = addEffect(y, {
+        name: GRAVE,
+        src: tabName(st),
+        unique: 1,
+        flags: { grave: TAB_ID(st), battleOnly: 1 },
+        note:
+          tabName(st) +
+          " decides their Actions; no Physical Offensive Rolls, Evasion, Spells with their Limbs or Position changes unless willed. Resistance 80 at the Beginning of each Turn: in control for that Turn"
+      });
+      if (e) graveSet(e, true);
+    });
+    return sealToTxt(T, t) + T.map(tabName).join(" and ") + " is under their control";
+  },
+  itemUI: (st, o, i) => {
+    if (!sealOn(st, o))
+      return undeadFoes(st).length
+        ? sealPickSel(
+            i,
+            "to",
+            "Undead Opponent",
+            undeadFoes(st).map(t => [TAB_ID(t), tabName(t)]),
+            o.to
+          )
+        : "";
+    const g = graveOf(st);
+    return g
+      ? `<span class="chip">${esc(tabName(g[0]))}: ${g[1].flags.free ? "in control this Turn" : g[1].flags.will ? "acts as willed" : "held still"}</span>`
+      : "";
+  },
+  use: {
+    avail: o => sealOn(ST, o) && !!graveOf(ST),
+    cost: {},
+    run(st) {
+      const [t, e] = graveOf(st);
+      e.flags.will = e.flags.will ? 0 : 1;
+      if (!e.flags.free) graveSet(e, !e.flags.will);
+      return (
+        "Graverobber: " + tabName(t) + (e.flags.will ? " can Act, as the Summoner wills" : " can't Act unless willed")
+      );
+    }
+  },
+  always: {
+    turnStart(st, notes) {
+      fxList(st)
+        .filter(e => e.flags && e.flags.grave)
+        .forEach(e => {
+          const off = computeFor(st).dice.disabled.has("RES"),
+            n = off ? 0 : rollTotal(st, "RES").total;
+          e.flags.free = n >= 80 ? 1 : 0;
+          graveSet(e, !(e.flags.free || e.flags.will));
+          notes.push(
+            GRAVE +
+              ": Resistance " +
+              n +
+              (n >= 80 ? " ≥ 80: in control of their Body this Turn" : " < 80: under " + e.src + "'s control")
+          );
+        });
+    },
+    sync(st) {
+      const L = (st.temps || []).filter(
+        e => e.flags && e.flags.grave && !(tabOf(e.flags.grave) && sealNow("Bifrons", tabOf(e.flags.grave)))
+      );
+      if (L.length) st.temps = st.temps.filter(e => !L.includes(e));
+    }
+  }
+});
+// Stolas, Starlight (only at Night: ticked on the Seal): the Gemstone Accessories of the Summoner and their Allies are kept full, and an
+// Unrefined Gemstone empty of Elementals holds an Otherworldly Energy: 1 AP to release, as often as they please; carried, it halves
+// Pure Elementals' Damage and the Damage Potential of Corrupted ones (its record: reg/item-combat.js)
+const STAR = "Seal: Stolas (Starlight)";
+const starOn = st =>
+  TABS.some(
+    t =>
+      demonOf(t) === STAR &&
+      (t === st || (isAlly(t, st) && !hasItem(st, STAR) && !immuneTo(st, STAR))) &&
+      (t.items || []).some(o => BYKEY[o.key] && BYKEY[o.key].n === STAR && o.night)
+  );
+const starGem = (st, o) => !o.charged && !o.abs && starOn(st);
+const STAR_ELEMS = ["Incendium", "Glacialis", "Fulgur", "Terra", "Ventus", "Nympha"].map(n => n + ": Pure");
+// 60 Damage at a Roll Strength of 80, as an Action Imbued with Arc-en-Ciel; neither Physical nor Magical (neither: no Damage Negation)
+const starRay = (st, t) =>
+  pushIncoming(t, st, {
+    type: "ATT",
+    label: "Starlight (Unrefined Gemstone)",
+    total: 80,
+    dmg: 60,
+    dmgPot: 60,
+    dmgPotBase: 60,
+    part: "Main Body",
+    imbue: STAR_ELEMS.slice(),
+    ignoreDN: 1,
+    armorFull: 1
+  });
+REG(STAR, {
+  order: 5,
+  itemUI: (st, o, i) => chk(`items.${i}.night`, o.night, "It is Night"),
+  always: {
+    sync(st) {
+      if (!starOn(st)) return;
+      (st.items || []).forEach(o => {
+        if (!(o.mods || []).some(m => m && m.n === "Gemstone Accessory" && !m.disabled)) return;
+        const n = gemCap(st, o);
+        if (n > 0 && (o.gemMM | 0) !== n) o.gemMM = n;
+      });
+    }
+  }
+});
+// Vual, Gift of Love: Items given to or by Allies they had Consensual Sex with (o.gift: who gave it, set as it is given or on the Seal;
+// Sallos' count, or ticked on the Seal: o.loved): their Extra Physical Damage Doubled, Spells on their Gemstone's Mana at half, Rolls
+// made with them Doubled, until the End of Battle (o.vual)
+const VUAL = "Seal: Vual (Gift of Love)";
+const vualLoved = (O, t) =>
+  t !== O &&
+  isAlly(O, t) &&
+  (((t.cur.loveN || {})[TAB_ID(O)] | 0) > 0 ||
+    (O.items || []).some(o => BYKEY[o.key] && BYKEY[o.key].n === VUAL && (o.loved || []).includes(TAB_ID(t))));
+const vualPair = (O, st, o) => {
+  const g = o.gift && tabOf(o.gift);
+  return !!g && ((st === O && vualLoved(O, g)) || (g === O && vualLoved(O, st)));
+};
+// every Item that could be marked as a gift between them: [[tab|item, label]]
+const vualList = O =>
+  [O]
+    .concat(TABS.filter(t => vualLoved(O, t)))
+    .flatMap((t, i, L) =>
+      L.length < 2
+        ? []
+        : (t.items || [])
+            .filter(o => !o.gift && !/^Seal: /.test(BYKEY[o.key].n))
+            .map(o => [TAB_ID(t) + "|" + o.id, tabName(t) + ": " + itemName(o)])
+    );
+const vualWeapons = st => {
+  const L = (st.items || []).filter(o => o.vual && o.eq && !o.dropped);
+  return st.roll.weapon ? L.filter(o => o.id === st.roll.weapon) : L.filter(o => itemIs(o, "weapon"));
+};
+REG(VUAL, {
+  order: 5,
+  orders: { "always.manaCost": 90 },
+  itemUI(st, o, i) {
+    const L = TABS.filter(t => t !== st && isAlly(t, st) && !entityOf(t));
+    if (!L.length) return "";
+    return (
+      '<span class="small">Consensual Sex with ' +
+      L.map(
+        t =>
+          `<label class="inline"><input type="checkbox" data-a="vualLove" data-i="${i}" data-t="${TAB_ID(t)}" ${vualLoved(st, t) ? "checked" : ""}>${esc(tabName(t))}</label>`
+      ).join(" ") +
+      "</span> " +
+      (vualList(st).length ? sealPickSel(i, "giftIt", "A gift between them", vualList(st), o.giftIt) : "")
+    );
+  },
+  actions: {
+    vualLove(el) {
+      const o = ST.items[+el.dataset.i],
+        id = el.dataset.t,
+        t = tabOf(id);
+      if (!o || !t) return;
+      const on = vualLoved(ST, t);
+      o.loved = (o.loved || []).filter(x => x !== id).concat(on ? [] : [id]);
+      if (on && t.cur.loveN) delete t.cur.loveN[TAB_ID(ST)];
+      commit();
+    }
+  },
+  use: {
+    avail: o => vualList(ST).length > 0,
+    cost: {},
+    run(st, o) {
+      const [a, b] = String(o.giftIt || "").split("|"),
+        t = tabOf(a),
+        x = t && t.items.find(y => y.id === b);
+      if (!x) {
+        note("Pick the Item that was given: tap the Seal to open its choices.");
+        return false;
+      }
+      const L = TABS.filter(y => vualLoved(st, y));
+      x.gift = TAB_ID(t === st ? L[0] : st);
+      o.giftIt = "";
+      return "Gift of Love: " + itemName(x) + " (" + tabName(t) + ") was a gift from " + tabName(tabOf(x.gift));
+    }
+  },
+  always: {
+    sync(st) {
+      if (!st.cur.inBattle) return;
+      const O = TABS.filter(t => demonOf(t) === VUAL);
+      if (O.length) (st.items || []).forEach(o => !o.vual && O.some(t => vualPair(t, st, o)) && (o.vual = 1));
+    },
+    mods(st) {
+      const L = (st.items || []).some(o => o.vual) ? vualWeapons(st) : [];
+      const out = L.filter(o => itemIs(o, "weapon") && itemEPD(o) > 0).map(o => [
+        "EPD",
+        itemEPD(o),
+        "Vual: " + itemName(o)
+      ]);
+      if (st.roll.weapon && L.length && OFFR.includes(st.roll.type))
+        out.push([st.roll.type + "*", 2, "Vual: " + itemName(L[0])]);
+      if ((st.items || []).some(o => o.vual && itemActive(o) && BYKEY[o.key].n === "Shield Bearer"))
+        out.push(["SHD*", 2, "Vual"]);
+      return out.length ? out : undefined;
+    },
+    manaCost(st, v, c, spell) {
+      const s = drawSrc(st);
+      if (
+        spell &&
+        v > 0 &&
+        s &&
+        s.kind === "item" &&
+        s.o.vual &&
+        (s.o.mods || []).some(m => m && m.n === "Gemstone Accessory") &&
+        srcMM(s) >= fl(v / 2)
+      )
+        return fl(v / 2);
+    },
+    battleEnd(st) {
+      (st.items || []).forEach(o => delete o.vual);
+    }
+  }
+});
+// Zagan, Miracle Liquid: every Successful Nympha Action makes its Target Drunk (STATUS): +10 Offensive Rolls, Double Damage, −20
+// Evasion and Resistance, and a d6 at the start of their Turn for that Turn's focus (cur.drunk)
+const DRUNK = [
+  "State of Mind remains Normal",
+  "Target Allies with Lewd or Violate Rolls",
+  "Target Allies with Attack Rolls",
+  "Damage themselves with One Physical Attack",
+  "Damage themselves with One Combat Spell, the strongest available",
+  "Masturbate"
+];
+const isDrunk = st => (st.status || []).some(s => s.name === "Drunk");
+const drunkMates = st => TABS.filter(t => t !== st && isAlly(t, st) && !defeatedNow(t));
+const drunkSpell = st =>
+  PK_TIERS.slice()
+    .reverse()
+    .find(T => !infTierOver(st, T[0]) && manaHave(st) >= pkCost(T[0], "Single", "Normal", 0));
+const drunkWaste = (st, why) => {
+  st.cur.ap = 0;
+  st.cur.drunk = 0;
+  return "Drunk: " + why + ": the Turn is Wasted";
+};
+REG("Seal: Zagan (Miracle Liquid)", {
+  order: 5,
+  orders: { "always.send": 60 },
+  prompts: {
+    drunkDo(n) {
+      if (n === "no") return log("Drunk", drunkWaste(ST, "incapable"));
+      const c = computeFor(ST);
+      if (+n === 6) return ACT.masturbate();
+      if ((ST.cur.ap | 0) < 1) return log("Drunk", drunkWaste(ST, "no AP"));
+      ST.cur.ap--;
+      let d;
+      if (+n === 4) d = fl((c.stats.BPD + c.stats.EPD) * c.pdFactor);
+      else {
+        const T = drunkSpell(ST);
+        if (!T) return log("Drunk", drunkWaste(ST, "no Mana for a Combat Spell"));
+        payMana(pkCost(T[0], "Single", "Normal", 0));
+        d = (c.spell.find(s => s.tier === T[0]) || { dmg: T[1] + (c.stats.SD | 0) }).dmg;
+      }
+      log("Drunk", DRUNK[n - 1] + ": " + hitTab(ST, "Main Body", 2 * d) + " · −1 AP");
+    }
+  },
+  always: {
+    struck(T, A, p) {
+      if (!(p.imbue || []).some(n => /^Nympha: /.test(n)) || isDrunk(T) || !sealFrom("Zagan", T)) return;
+      if (immuneTo(T, "Drunk") || (p.imbue || []).every(n => /^Nympha: /.test(n) && immuneTo(T, n))) return;
+      if (T === ST) addStatus("Drunk");
+      else T.status.push({ name: "Drunk", turns: null });
+      return "Drunk (Zagan)";
+    },
+    send(st, P) {
+      if (!isDrunk(st) || !P.dmg) return;
+      P.dmg *= 2;
+      if (P.dmgPot) P.dmgPot *= 2;
+      P.label += " (Drunk: Damage ×2)";
+    },
+    turnStart(st, notes) {
+      delete st.cur.drunk;
+      if (!isDrunk(st)) return;
+      const n = rnd(6);
+      st.cur.drunk = n;
+      notes.push("Drunk: d6 = " + n + ": " + DRUNK[n - 1]);
+      if ((n === 2 || n === 3) && !drunkMates(st).length) notes.push(drunkWaste(st, "no Allies to Target"));
+      if (n > 3)
+        (st.prompts = st.prompts || []).push({
+          id: uid(),
+          title: "Drunk",
+          text: "d6 = " + n + ": " + DRUNK[n - 1] + ".",
+          btns: [
+            {
+              label: n === 6 ? "Masturbate" : n === 5 ? "Cast it" : "Attack",
+              fn: "drunkDo",
+              arg: String(n),
+              cls: "primary"
+            },
+            { label: "Incapable: Waste the Turn", fn: "drunkDo", arg: "no" }
+          ]
+        });
+    },
+    block(st) {
+      const n = st.cur.drunk | 0,
+        R = st.roll;
+      if (n < 2 || R._rx || !isDrunk(st) || !(OFFR.includes(R.type) || /^SPELL|^SR:/.test(R.type))) return;
+      if (n > 3) return ["Drunk", DRUNK[n - 1] + " (d6 = " + n + ")"];
+      if (!(n === 2 ? ["LEW", "VIO"] : ["ATT"]).includes(R.type)) return ["Drunk", DRUNK[n - 1] + " (d6 = " + n + ")"];
+      if (rollTargets().some(t => t === st || !isAlly(t, st))) return ["Drunk", DRUNK[n - 1] + " (d6 = " + n + ")"];
+    },
+    battleEnd(st) {
+      delete st.cur.drunk;
+      if (isDrunk(st)) st.status = st.status.filter(s => s.name !== "Drunk");
+    }
+  }
+});

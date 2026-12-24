@@ -347,6 +347,7 @@ async function moveTo(st, tg, to) {
     note(defeatGate(st) + ".");
     return;
   }
+  if (gaapOn(st)) return gaapMove(st, tg, to); // Gaap, Chasm: 0 AP, whatever holds them
   if (st.cur.inBattle && neutralOff(st)) {
     note(tabName(st) + ": " + neutralOff(st) + ".");
     return;

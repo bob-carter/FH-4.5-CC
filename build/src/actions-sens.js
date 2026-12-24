@@ -173,6 +173,7 @@ function sensRollRaw(extra, label) {
   // Reckless Desire (Pussy) / Drill Bit (Cock): Damage and Mana Loss from that zone's Sensitivity Rolls doubled
   const zoneX = (zone === "P" && C.flags.pussyDmgX) || (zone === "CK" && C.flags.cockDmgX) ? 2 : 1;
   let manaLoss = fl(mana * pm * sexX * zoneX);
+  if (zone === "P") manaLoss = fl(manaLoss * fertX(ST)); // Zepar
   let dmg = SEXDMG[b] * pm * sexX;
   if (C.flags.sensDmgHalf) dmg = fl(dmg / 2);
   if (C.flags.dmgTakenHalf) dmg = fl(dmg / 2);
@@ -1155,6 +1156,7 @@ function impregCheck(t, A) {
   if (tcForm(t, "Seedbed")) {
     const w = impregWhy(t, A);
     if (w && !(w === "already Pregnant" && t.preg.stage !== "B")) return tabName(t) + ": no Impregnation (" + w + ")";
+    if (fertX(t) < 1) return tabName(t) + ": no Impregnation (Zepar: Lowered Fertility)";
     const c = contraStop(t, A);
     return c ? tabName(t) + ": Impregnation " + c : tcSeedbed(t, A);
   }
@@ -1172,6 +1174,8 @@ function impregCheck(t, A) {
       " · the Mark is used up"
     );
   }
+  if (fertX(t) < 1) return tabName(t) + ": no Impregnation (Zepar: Lowered Fertility)";
+  if (fertX(t) > 1) return tabName(t) + ": " + impregnate(t, "Zepar: Heightened Fertility", A);
   // Deep Focus (Forced Activation): theirs and that of whoever they Ejaculate into is Disabled for 1 Turn
   if (fxFlag(t, "impNoRes") || (A && fxFlag(A, "impNoRes")))
     return tabName(t) + ": " + impregnate(t, "Deep Focus: Resistance against Impregnation disabled", A);

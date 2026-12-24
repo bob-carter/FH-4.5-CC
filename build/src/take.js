@@ -34,6 +34,9 @@ function takeItem(from, to, o, why) {
   artifactLeaves(from, o);
   from.items.splice(i, 1);
   if (!o.owner) o.owner = TAB_ID(from);
+  if (isAlly(from, to))
+    o.gift = TAB_ID(from); // Vual
+  else delete o.gift;
   to.items.push(o);
   along.forEach(x => takeItem(from, to, x, why));
   const n = itemName(o);

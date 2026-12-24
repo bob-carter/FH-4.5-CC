@@ -50610,5 +50610,181 @@
    "b": "Items",
    "q": "The Voice of Magic can be understood. Evasion Rolls against Spells are Doubled and All Manakinesis Traits possessed by the Summoner are upgraded to their Prodigious Spellslinger counterpart."
   }
+ ],
+ "v301.furcas": [
+  {
+   "b": "Items",
+   "q": "By reading the palms of an Opponent, the Summoner can perfectly predict Every Action they make for the Next 2 Turns. This will allow them to Perfectly Evade anything as long as their Evasion isn’t Disabled and have all their Rolls against them Always Succeed."
+  }
+ ],
+ "v301.furcasRolls": [
+  {
+   "b": "Items",
+   "q": "By reading the palms of an Opponent, the Summoner can perfectly predict Every Action they make for the Next 2 Turns. This will allow them to Perfectly Evade anything as long as their Evasion isn’t Disabled and have all their Rolls against them Always Succeed."
+  }
+ ],
+ "v301.furcasPalm": [
+  {
+   "b": "Items",
+   "q": "In order to read their palms, the Summoner must get Near them and spend 2 AP. Requires Opponent to have One Arm free of Any Held Item, Gloves, or Lower Arm Armor Pieces Equipped. Cannot be used on Opponents who lack Arms."
+  }
+ ],
+ "v301.gaapMove": [
+  {
+   "b": "Items",
+   "q": "The Summoner can freely Change to Any Position, regardless of if they are Bound or being Penetrated, for 0 AP. This can be done as many times as they please."
+  }
+ ],
+ "v301.gaapEvade": [
+  {
+   "b": "Items",
+   "q": "This can be used to Evade All Offensive Rolls Targeting them that can be challenged with an Evasion Roll. Offensive Rolls within the Top Twenty Percent will still require them to Roll against them. Failing against these Rolls will prevent the Character from using Chasm to Evade Any Remaining Offensive Rolls Targeting them."
+  }
+ ],
+ "v301.aim": [
+  {
+   "b": "Items",
+   "q": "All Characters, including the Summoner themselves, will be assaulted by a Rain of Hellfire from the sky above Once per Turn. Inflicts 100 True Damage and 500 Damage to MM. Anything that can be Targeted will be Targeted. This includes All Body Parts and Items."
+  }
+ ],
+ "v301.aimDef": [
+  {
+   "b": "Items",
+   "q": "The Rain of Hellfire can be Evaded or Defended against. Challenging Rolls require a Roll Strength of 80 or Greater. Damage is considered neither Physical or Magical. As such, they do not benefit or suffer from Any Characteristics or Traits that affect either."
+  }
+ ],
+ "v301.zeparPreg": [
+  {
+   "b": "Items",
+   "q": "Heightened Fertility will ensure Impregnation will always Succeed, Double Mana Loss from Pussy Sensitivity Rolls, Double Semen Mana Loss, and Double the Effects of Certain Balls Secondary Characteristics."
+  },
+  {
+   "b": "Items",
+   "q": "Lowered Fertility will ensure Impregnation will always Fail, Halve (Rounded Down) Mana Loss from Pussy Sensitivity Rolls, Halve (Rounded Down) Semen Mana Loss, and Halve (Rounded Down) the Effects of Certain Balls Secondary Characteristics."
+  },
+  {
+   "b": "Items",
+   "q": "Cannot bypass Conception Magic or Fertilization Mark."
+  }
+ ],
+ "v301.zeparMana": [
+  {
+   "b": "Items",
+   "q": "Heightened Fertility will ensure Impregnation will always Succeed, Double Mana Loss from Pussy Sensitivity Rolls, Double Semen Mana Loss, and Double the Effects of Certain Balls Secondary Characteristics."
+  },
+  {
+   "b": "Items",
+   "q": "Lowered Fertility will ensure Impregnation will always Fail, Halve (Rounded Down) Mana Loss from Pussy Sensitivity Rolls, Halve (Rounded Down) Semen Mana Loss, and Halve (Rounded Down) the Effects of Certain Balls Secondary Characteristics."
+  }
+ ],
+ "v301.zeparBalls": [
+  {
+   "b": "Items",
+   "q": "Heightened Fertility will ensure Impregnation will always Succeed, Double Mana Loss from Pussy Sensitivity Rolls, Double Semen Mana Loss, and Double the Effects of Certain Balls Secondary Characteristics."
+  },
+  {
+   "b": "Items",
+   "q": "Lowered Fertility will ensure Impregnation will always Fail, Halve (Rounded Down) Mana Loss from Pussy Sensitivity Rolls, Halve (Rounded Down) Semen Mana Loss, and Halve (Rounded Down) the Effects of Certain Balls Secondary Characteristics."
+  },
+  {
+   "b": "Items",
+   "q": "The Following Balls Secondary Characteristics will have their Bonuses and Penalties Changed depending on either Heightened or Lowered Fertility. This does not include the Refractory Period Penalty: - Extra Thick Load - Aphrodisiac Cum - Brainwashing Cum - Invigorating Cum - Purifying Cum - Corrupting Cum"
+  }
+ ],
+ "v301.zeparPick": [
+  {
+   "b": "Items",
+   "q": "Domination over fertility. Upon being Summoned, the Summoner can choose to either heighten or lower the fertility of All Characters."
+  },
+  {
+   "b": "Items",
+   "q": "The Summoner or Zepar can change between Heightened or Lowered Fertility for 1 AP."
+  }
+ ],
+ "v301.glasya": [
+  {
+   "b": "Items",
+   "q": "Opponents can be influenced to Target only each other with Attacks, completely ignoring the Summoner and their Allies. Every Action made by an Opponent under the influence of Glasya-Labolas must be an Attack."
+  }
+ ],
+ "v301.glasyaRes": [
+  {
+   "b": "Items",
+   "q": "Opponents can ignore this insidious influence by making a Resistance Roll. This can be done at the Once per Turn at the Beginning of their Turn and Requires a Resistance Roll of 50 Or Greater."
+  },
+  {
+   "b": "Items",
+   "q": "Automatically Fails if the Opponent does not have Any Allies or they have all been Defeated."
+  }
+ ],
+ "v301.bifrons": [
+  {
+   "b": "Items",
+   "q": "Upon being Summoned, One Undead Opponent is brought under the control of the Summoner. They can make them perform Any Action they desire while preventing the Undead Opponent from making Any Physical Offensive Rolls, Evasion, Spells with their Limbs, or Position changes without Spells themselves unless willed by the Summoner."
+  },
+  {
+   "b": "Items",
+   "q": "The Opponent can fight against it by making a Resistance Roll at the Beginning of Their Every Turn. Roll must be Equal or Higher Than 80 to temporarily gain control of their Body for that Turn. They will need to make this Roll Every Turn until Bifrons is no longer Active."
+  }
+ ],
+ "v301.stolas": [
+  {
+   "b": "Items",
+   "q": "The Gemstone Accessories possessed by the Summoner and their Allies will be filled to the Max with Mana. Any use of this Mana will not deplete any of it so long as Stolas is present."
+  },
+  {
+   "b": "Items",
+   "q": "Starlight will only Activate at Night."
+  }
+ ],
+ "v301.stolasRay": [
+  {
+   "b": "Items",
+   "q": "Unrefined Gemstone empty of Elementals will be filled with an Otherworldly Energy. They can release this Otherworldly Energy within the Gemstone for 1 AP at a Target, spending a ray of rainbow light that can inflict 60 Damage with a Roll Strength of 80. Mysteriously, it has the same properties as an Action Imbued with Arc-en-Ciel. This Otherworldly Energy is considered neither Physical or Magical. As such, they do not benefit or suffer from Any Characteristics or Traits that affect either."
+  },
+  {
+   "b": "Items",
+   "q": "The Otherworldly Energy will remain within the Gemstone and can be used repeatedly so long as Stolas is present."
+  }
+ ],
+ "v301.stolasHalf": [
+  {
+   "b": "Items",
+   "q": "The Gemstone will, as long as it remains on their person, Reduce the Damage of All Pure Elementals and the Damage Potential used for the Effects of Corrupted Elementals by Half (Round Down)."
+  }
+ ],
+ "v301.vual": [
+  {
+   "b": "Items",
+   "q": "Items given to or by Allies who they had Consensual Sex with will have their Extra Physical Damage Doubled, Spells Cast using Mana from its Gemstone Accessory Halved (Rounded Down), and Rolls made with the Item Doubled. Lasts until the End of Battle."
+  }
+ ],
+ "v301.vualMana": [
+  {
+   "b": "Items",
+   "q": "Items given to or by Allies who they had Consensual Sex with will have their Extra Physical Damage Doubled, Spells Cast using Mana from its Gemstone Accessory Halved (Rounded Down), and Rolls made with the Item Doubled. Lasts until the End of Battle."
+  }
+ ],
+ "v301.zagan": [
+  {
+   "b": "Items",
+   "q": "All Successful Nympha: Pure or Corrupted Actions will make the Target Drunk. This strange Elemental Status Effect will give a Bonus of +10 to Offensive Rolls and Double Damage while Lowering both Evasion and Resistance by -20."
+  }
+ ],
+ "v301.zaganD6": [
+  {
+   "b": "Items",
+   "q": "Due to their imparted judgement, Drunk Characters will no longer be able to tell friends from foes. They must Roll a 6 Sided Dice at the Beginning of their Turn to Determine their State of Mind and their focus for that Turn. If they are incapable of performing the Effect, they will instead simply Waste 1 Turn in their drunken stupor. | State of Mind Effect 1 | State of Mind remains Normal. 2 | Target Allies with Lewd or Violate Rolls. 3 | Target Allies with Attack Rolls."
+  }
+ ],
+ "v301.zaganSelf": [
+  {
+   "b": "Items",
+   "q": "Due to their imparted judgement, Drunk Characters will no longer be able to tell friends from foes. They must Roll a 6 Sided Dice at the Beginning of their Turn to Determine their State of Mind and their focus for that Turn. If they are incapable of performing the Effect, they will instead simply Waste 1 Turn in their drunken stupor."
+  },
+  {
+   "b": "Items",
+   "q": "4 | Damage themselves with One Physical Attack. 5 | Damage themselves with One Combat Spell. Must use the strongest Spell available. 6 | Masturbate."
+  }
  ]
 }

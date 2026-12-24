@@ -1,7 +1,22 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.300.0",
+  "version": "0.7.301.0",
   "changelog": [
+    {
+      "v": "0.7.301.0",
+      "date": "2026-12-24",
+      "notes": [
+        "Nine more Seals work by themselves: Furcas, Gaap, Aim, Zepar, Glasya-Labolas, Bifrons, Stolas, Vual and Zagan. Only Decarabia is left to do by hand.",
+        "Furcas: 2 AP to read a Near Opponent's palm: for 2 Turns everything of theirs is Evaded, and Rolls against them can't be Challenged.",
+        "Gaap: moves cost 0 AP and nothing holds the Summoner; Offensive Rolls are Evaded, but for the Top 20%.",
+        "Aim: a prompt at the start of everyone's Turn to meet the Rain of Hellfire with a Roll of 80 or more, or take it.",
+        "Zepar: Heightened or Lowered Fertility, picked on the Seal, switched for 1 AP.",
+        "Glasya-Labolas: Opponents can only Attack each other unless they Resist; Bifrons: one Undead Opponent is controlled.",
+        "Stolas: tick 'It is Night' on the Seal: Gemstone Accessories stay full and empty Unrefined Gemstones fire Starlight.",
+        "Vual: tick who the Summoner had Consensual Sex with; Items given between them are boosted until the End of Battle.",
+        "Zagan: Nympha Actions make their Target Drunk, with the d6 rolled at the start of each Turn."
+      ]
+    },
     {
       "v": "0.7.300.0",
       "date": "2026-12-24",

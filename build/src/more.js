@@ -1598,7 +1598,7 @@ Object.assign(RX, {
 {
   const mv3 = moveTo;
   moveTo = async function (st, tg, to) {
-    const b = REG_N && regFirst("moveStop", st, tg, to);
+    const b = REG_N && !gaapOn(st) && regFirst("moveStop", st, tg, to);
     if (b) {
       note(b);
       return;
