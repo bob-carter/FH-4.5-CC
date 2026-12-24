@@ -67,6 +67,9 @@ const srKey = sr => (sr.rolls ? (sr.rolls.includes(ST.roll.srRoll) ? ST.roll.srR
 const srUseKey = sr => (sr.once === "target" ? sr.name + "@" + (ST.roll.vs || "") : sr.name);
 const srUsed = sr => {
   const u = (ST.cur.srUsed || {})[srUseKey(sr)];
+  // Ipos: twice the uses a Turn
+  if (sr.once && sr.once !== "battle" && u === ST.cur.turn && iposX(ST, sr.name))
+    return Math.max(1, (ST.cur.srTwice || {})[srUseKey(sr)] | 0) >= (dcAgainN(ST, sr.name) ? 3 : 2);
   // a special that Dedicated Warrior lets them use twice a turn (sr.dwTwice): used up after the second
   if (
     (sr.dwTwice && sr.once === "turn" && dwFor(ST, sr.name)) ||

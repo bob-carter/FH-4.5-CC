@@ -65,11 +65,15 @@ function curseResist(st, o, mod) {
   // Possessive: a Near Ally with it rolls first; failing, they still roll their own
   const pg = typeof possessRes === "function" ? possessRes(st, o.str | 0) : null;
   if (pg && pg.ok) return { ok: true, total: pg.total, txt: pg.txt };
+  {
+    const sf = sealFail(st, "RES"); // Raum
+    if (sf) return { ok: false, total: 0, txt: sf };
+  }
   const sC = computeFor(st);
   const z = sC.g("RES", "CUR");
   // "either make a Single Resistance Roll to collectively challenge Every Activated Curse" (cur.curseOne) or one for each
   const one = st.cur.curseOne && CURSE_ONE.get(st);
-  const r = one || rnd(sC.dice.RES || 100);
+  const r = one || eliBest(st, rnd(sC.dice.RES || 100), sC.dice.RES || 100);
   if (st.cur.curseOne) CURSE_ONE.set(st, r);
   const tot = clamp(
     fl(r * sC.rolls.RES.factor) + sC.rolls.RES.add + z.add + bcLocMod(o) + (mod | 0),
@@ -77,6 +81,7 @@ function curseResist(st, o, mod) {
     sC.dice.cap || 100
   );
   const ok = tot >= o.str;
+  if (ok) epiphany(st);
   return {
     ok,
     total: tot,
@@ -124,7 +129,12 @@ function curseAct(st, n, ctx, mode) {
   // Gags: no Command or Task from a gagged Character (but in a Magical Bond, where the words go mind to mind)
   if (mode === "on" && ctx.by && D.spoken) {
     const by1 = tabOf(ctx.by),
-      gg = by1 && by1 !== st && !telepathic(by1) && gagged(by1);
+      gg = by1 && by1 !== st && !telepathic(by1) && gagged(by1),
+      sm = by1 && by1 !== st && sealMute(by1, n); // Agares
+    if (sm) {
+      bcLog(st, "Curse: " + n, sm);
+      return sm;
+    }
     if (gg) {
       const t = n + ": " + tabName(by1) + " is gagged (" + gg + ")";
       bcLog(st, "Curse: " + n, t);
@@ -139,8 +149,10 @@ function curseAct(st, n, ctx, mode) {
       return n + ": " + en;
     }
   }
-  const r =
-    D.noRoll && mode === "on"
+  const cf = ctx.by ? caimFail(st, n, tabOf(ctx.by)) : ""; // Caim: Automatically Fails
+  const r = cf
+    ? { ok: false, txt: cf }
+    : D.noRoll && mode === "on"
       ? { ok: false, txt: "cannot be resisted" }
       : ctx.rolled != null // the Resistance Roll was already made (Pestilence)
         ? { ok: false, txt: "Resistance " + ctx.rolled + " vs " + (o.str | 0) + ": failed" }
@@ -148,6 +160,7 @@ function curseAct(st, n, ctx, mode) {
   let t;
   if (r.ok) t = D.resisted ? D.resisted(st, o, ctx) || "" : "";
   else {
+    if (!cf && !D.noRoll) raumHit(st, ctx.by ? tabOf(ctx.by) : HIT_FROM ? tabOf(HIT_FROM.fromId) : null);
     t = ((mode === "forced" ? D.forced || D.on : D.on) || (() => ""))(st, o, ctx) || "";
     // whoever set it off (ctx.by, or the hit being accepted): their curseOn calls (Sin Embodiment: Envy)
     const by = ctx.by ? tabOf(ctx.by) : HIT_FROM ? tabOf(HIT_FROM.fromId) : null;
@@ -161,7 +174,7 @@ function curseAct(st, n, ctx, mode) {
 const curseForced = (st, n, ctx) => curseAct(st, n, ctx, "forced");
 // helpers used by several entries
 function sensAs(st, zone, extra, label, times) {
-  const anima = !!ST.cur.sensAnima; // every one of these rolls comes from an Anima Imbued action
+  const anima = ST.cur.sensAnima; // every one of these rolls comes from an Anima Imbued action
   delete ST.cur.sensAnima;
   if (st !== ST) {
     st.prompts.push({
@@ -186,7 +199,7 @@ function sensAs(st, zone, extra, label, times) {
   R.cloth = zone === "NE" ? "0" : "auto";
   const out = [];
   for (let i = 0; i < (times || 1); i++) {
-    if (anima) ST.cur.sensAnima = 1;
+    if (anima) ST.cur.sensAnima = anima;
     doSensRoll(extra || 0, label);
     out.push(R.lastS ? R.lastS.total : "?");
   }

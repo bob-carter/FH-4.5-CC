@@ -1606,10 +1606,10 @@ function doCombatRoll() {
   if (sr && sr.once) {
     const k = srUseKey(sr),
       U = (ST.cur.srUsed = ST.cur.srUsed || {});
-    if (sr.dwTwice || dcAgainN(ST, sr.name)) {
+    if (sr.dwTwice || dcAgainN(ST, sr.name) || iposX(ST, sr.name)) {
       const N = (ST.cur.srTwice = ST.cur.srTwice || {});
-      N[k] = U[k] === ST.cur.turn ? (N[k] | 0) + 1 : 1;
-    }
+      N[k] = U[k] === ST.cur.turn ? Math.max(1, N[k] | 0) + 1 : 1;
+    } else if (ST.cur.srTwice) delete ST.cur.srTwice[k];
     U[k] = ST.cur.turn;
   }
   if (type === "BAR" && auto("barrierMana")) {
@@ -1711,6 +1711,7 @@ function doCombatRoll() {
     // Tight Hold: one more successful Escape (Dedicated Warrior ~Restrain~: Three in all)
     const thN = TH && regRule(TH, "tightHold") ? (dwFor(TH, "tightHold") ? 2 : 1) : 0,
       four = simEscFour(ST, R.part, total, bs);
+    if (total >= bs) dmgTxt += epiphany(ST); // Haagenti
     if (four) dmgTxt += four;
     else if (total >= bs && tb && tb.need > 1 && (tb.hits | 0) + 1 < tb.need) {
       tb.hits = (tb.hits | 0) + 1;

@@ -703,13 +703,13 @@ const TAL_CB = [20, 40, 60, 80, 100];
 // (cur.talSpecs {turn, list})
 function talSpecOK(st, n) {
   const T = st.cur.talSpecs && st.cur.talSpecs.turn === st.cur.turn ? st.cur.talSpecs.list : [];
-  return wallSpec(st, n) && (T.includes(n) || T.length < 2);
+  return wallSpec(st, n) && (T.includes(n) || T.length < 2 || forneusOn(st));
 }
 function talSpec(st, n) {
   if (!wallSpec(st, n)) return false;
   const T = st.cur.talSpecs && st.cur.talSpecs.turn === st.cur.turn ? st.cur.talSpecs : { turn: st.cur.turn, list: [] };
   if (!T.list.includes(n)) {
-    if (T.list.length >= 2) return false;
+    if (T.list.length >= 2 && !forneusOn(st)) return false; // Forneus: no limit
     T.list.push(n);
   }
   st.cur.talSpecs = T;

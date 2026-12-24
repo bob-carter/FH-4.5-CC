@@ -1527,11 +1527,16 @@ REG("Task", {
 });
 const TRIG_NONE = "Incomplete State (no Phrases chosen)";
 // Phrase j (0 Horny, 1 Submissive) said within st's presence
-function phraseHeard(st, o, j) {
+function phraseHeard(st, o, j, by) {
   const s = o.s || (o.s = {}),
     u = s.phraseTurn || (s.phraseTurn = {});
-  if (u[j] === st.cur.turn) return "That Phrase was already effective this turn (Once per Turn)";
+  const N = s.phraseN || (s.phraseN = {});
+  if (u[j] !== st.cur.turn) N[j] = 0;
+  // Ipos: whoever says it can do so twice a Turn
+  if (u[j] === st.cur.turn && Math.max(1, N[j] | 0) >= (by && iposX(by, "Triggered") ? 2 : 1))
+    return "That Phrase was already effective this turn (Once per Turn)";
   u[j] = st.cur.turn;
+  N[j] = (N[j] | 0) + 1;
   (o.k = o.k || {})[j] = ((o.k || {})[j] | 0) + 1;
   // Spiral Pupils (someone looking into their eyes with it on): each Successful Activation −1 Resistance, until Triggered is Removed
   const sp = TABS.find(t => t !== st && spiralOn(t, st));
@@ -1595,18 +1600,20 @@ REG("Triggered", {
       if (!o) return false;
       const j = (i && i.w) === "1" ? 1 : 0,
         B = i && i.t ? tabOf(i.t) : null,
-        far = B ? voiceShort(B, ST) || (gagged(B) ? tabName(B) + " is gagged" : "") : ""; // "All Gags prevent the following: Triggered"
+        far = B
+          ? voiceShort(B, ST) || (gagged(B) ? tabName(B) + " is gagged" : "") || (B !== ST && sealMute(B, "Triggered"))
+          : ""; // "All Gags prevent the following: Triggered"
       if (far) {
         note(far + ".");
         return false;
       }
-      const r = phraseHeard(ST, o, j);
+      const r = phraseHeard(ST, o, j, B);
       // Megaphone: everyone else Triggered hears it too
       const also =
         B && megaphoneOn(B)
           ? TABS.filter(
               t => t !== ST && t !== B && bcRec(t, "Triggered") && !(bcRec(t, "Triggered").c || {})[TRIG_NONE]
-            ).map(t => tabName(t) + ": " + phraseHeard(t, bcRec(t, "Triggered"), j))
+            ).map(t => tabName(t) + ": " + phraseHeard(t, bcRec(t, "Triggered"), j, B))
           : [];
       return [r].concat(also).join(" · ");
     }

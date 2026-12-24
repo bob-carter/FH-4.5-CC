@@ -12003,62 +12003,6 @@
    "s": "text",
    "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Tower of Babylon|Opponents will be unable to communicate with one another, their words foreign to their Allies. All B": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Tower of Babylon|Certain Characteristics are Affected as well, preventing Opponents from using the following due to t": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Tower of Babylon|- Sticks & Stones": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Tower of Babylon|- Come Get Some": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Tower of Babylon|- Incantation": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Tower of Babylon|- Ventriloquist": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Tower of Babylon|- Attack Order": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Tower of Babylon|- Hypnotic Suggestion": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Tower of Babylon|- Honeyed Words": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Tower of Babylon|- Hypnagogic Tone": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Tower of Babylon|- Help Me": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Tower of Babylon|- Command": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Tower of Babylon|- Task": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Tower of Babylon|- Triggered": {
-   "s": "text",
-   "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A noble or regal Man with a gentle presence.": {
    "s": "flavour",
    "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
@@ -12167,14 +12111,6 @@
    "s": "text",
    "why": "Seal Amon: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Dream Team|The Summoner and their Allies will have their bond strengthened, increasing their teamwork. All Bonu": {
-   "s": "text",
-   "why": "Seal Amon: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Dream Team|Will cancel out the Authority of Agares, preventing it from Affecting those under the influence of A": {
-   "s": "text",
-   "why": "Seal Amon: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A Bearded Hunter wearing simple robes.": {
    "s": "flavour",
    "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
@@ -12240,10 +12176,6 @@
    "where": "Seal record: Seal: Leraje (Absolute Precision)"
   },
   "Items|Most Common Appearance|A handsome Knight on the back of a winged horse. Often seen carrying a lance, banner, or sceptre.": {
-   "s": "text",
-   "why": "Seal Eligos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Persistence|All Allies can make an Additional Roll for Any Roll and choose the one they want.": {
    "s": "text",
    "why": "Seal Eligos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -12323,14 +12255,6 @@
    "s": "text",
    "why": "Seal Sallos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Love Bond|Allies who had Consensual Sex with the Summoner will be gifted with Roll Bonuses. +2 to Offensive, E": {
-   "s": "text",
-   "why": "Seal Sallos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Love Bond|This Bonus is Cumulative.": {
-   "s": "text",
-   "why": "Seal Sallos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A Man with the head of a Lion riding a Bear.": {
    "s": "flavour",
    "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
@@ -12375,59 +12299,7 @@
    "s": "text",
    "why": "Seal Marax: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Polished Gemstone|All Spells Cast using the Mana of a Gemstone Accessory cannot be Challenged with a Roll from the Opp": {
-   "s": "text",
-   "why": "Seal Marax: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|An Angel-Like Being with a body composed of a mismatch of animal parts. Their head is that of a Lion": {
-   "s": "text",
-   "why": "Seal Ipos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Silver Tongue|Double the use of the following per Turn.": {
-   "s": "text",
-   "why": "Seal Ipos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Silver Tongue|- Incantation": {
-   "s": "text",
-   "why": "Seal Ipos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Silver Tongue|- Beast Tongue": {
-   "s": "text",
-   "why": "Seal Ipos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Silver Tongue|- Ventriloquist": {
-   "s": "text",
-   "why": "Seal Ipos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Silver Tongue|- Attack Order": {
-   "s": "text",
-   "why": "Seal Ipos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Silver Tongue|- Hypnotic Suggestion": {
-   "s": "text",
-   "why": "Seal Ipos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Silver Tongue|- Honeyed Words": {
-   "s": "text",
-   "why": "Seal Ipos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Silver Tongue|- Hypnagogic Tone": {
-   "s": "text",
-   "why": "Seal Ipos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Silver Tongue|- Help Me": {
-   "s": "text",
-   "why": "Seal Ipos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Silver Tongue|- Command": {
-   "s": "text",
-   "why": "Seal Ipos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Silver Tongue|- Task": {
-   "s": "text",
-   "why": "Seal Ipos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Silver Tongue|- Triggered": {
    "s": "text",
    "why": "Seal Ipos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -12500,10 +12372,6 @@
    "where": "Seal record: Seal: Astaroth (Lethargy)"
   },
   "Items|Most Common Appearance|A Grand Sea Monster, its body covered with tentacles and seaweed.": {
-   "s": "text",
-   "why": "Seal Forneus: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Fluid Defense|The Summoner can use Every Speciality of Mana Barrier. For those who are Talisman Users, they can us": {
    "s": "text",
    "why": "Seal Forneus: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -12676,14 +12544,6 @@
    "why": "Seal Malphas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Crow covered in black feathers darker than the pitch black of night.": {
-   "s": "text",
-   "why": "Seal Raum: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Empty Room|If the Opponent Fails a Resistance Roll against the Summoner, the Opponent will have their mental de": {
-   "s": "text",
-   "why": "Seal Raum: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Empty Room|Lasts until Raum is no longer present.": {
    "s": "text",
    "why": "Seal Raum: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -12939,63 +12799,7 @@
    "s": "text",
    "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Zoolingualism|Opponents with Bestial Characterstics will Automatically Fail against the following.": {
-   "s": "text",
-   "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Zoolingualism|- Sticks & Stones": {
-   "s": "text",
-   "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Zoolingualism|- Come Get Some": {
-   "s": "text",
-   "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Zoolingualism|- High-Pitched Shriek": {
-   "s": "text",
-   "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Zoolingualism|- Ventriloquist": {
-   "s": "text",
-   "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Zoolingualism|- Draconic Spirit: Debilitating Roar": {
-   "s": "text",
-   "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Zoolingualism|- Hypnotic Suggestion": {
-   "s": "text",
-   "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Zoolingualism|- Honeyed Words": {
-   "s": "text",
-   "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Zoolingualism|- Hypnagogic Tone": {
-   "s": "text",
-   "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Zoolingualism|- Help Me": {
-   "s": "text",
-   "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Zoolingualism|- Command": {
-   "s": "text",
-   "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Zoolingualism|- Task": {
-   "s": "text",
-   "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Zoolingualism|- Triggered": {
-   "s": "text",
-   "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A Warrior adorned with a ducal crown riding a Vulture.": {
-   "s": "text",
-   "why": "Seal Murmur: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Blazing Soul|The Damage for Anima Imbued Actions are Tripled.": {
    "s": "text",
    "why": "Seal Murmur: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },

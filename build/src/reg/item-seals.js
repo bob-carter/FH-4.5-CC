@@ -1022,3 +1022,294 @@ REG("Seal: Berith (All That Glitters)", {
     }
   }
 });
+// ======================= THE SMALL AUTHORITIES (v0.7.291.0) =======================
+// sealOver: the Summoner whose Demon n reaches st as an Opponent (Balam's reflection included); sealWith: whose Demon n is on st's side
+// (st itself, or an Ally the Authority reaches)
+const sealKey = n => {
+  const e = E.find(x => x.n === sealFull(n));
+  return e ? { key: e.key } : null;
+};
+const sealOver = (n, st) => {
+  if (!anySeal(n)) return null;
+  const k = sealKey(n);
+  return TABS.find(w => demonOf(w) === sealFull(n) && ((foeOf(st, w) && sealHits(st, k)) || sealBack(w, st))) || null;
+};
+const sealWith = (n, st) => {
+  if (!anySeal(n)) return null;
+  const k = sealKey(n);
+  return TABS.find(w => demonOf(w) === sealFull(n) && (w === st || (isAlly(w, st) && sealHits(st, k)))) || null;
+};
+// Agares, Tower of Babylon: Opponents' Harmonized and Outnumber Bonuses become Penalties, and these can't be used. Amon, Dream Team:
+// those Bonuses are Doubled for the Summoner and their Allies, and Agares doesn't reach them
+const BABYLON = [
+  "Sticks & Stones",
+  "Come Get Some",
+  "Incantation",
+  "Ventriloquist",
+  "Attack Order",
+  "Hypnotic Suggestion",
+  "Honeyed Words",
+  "Hypnagogic Tone",
+  "Help Me",
+  "Command",
+  "Task",
+  "Triggered"
+];
+const babylon = st => (sealWith("Amon", st) ? null : sealOver("Agares", st));
+const sealMute = (st, n) => (BABYLON.includes(n) && babylon(st) ? n + " can't be used (Agares: Tower of Babylon)" : "");
+const dynX = st => (sealWith("Amon", st) ? 2 : babylon(st) ? -1 : 1);
+const DYN_SRC =
+  /^(Harmonized|Outnumber) group|^Horde (Harmonized|Outnumber)|^The Power of Friendship \(doubled|^Lost In The Crowd: no Out/;
+// the Group Modifiers with those Bonuses Doubled or flipped (positions.js encMods)
+function dynMods(st, L) {
+  const x = dynX(st);
+  if (x === 1) return L;
+  const n = L.filter(m => m[0] === "OFF" && DYN_SRC.test(m[2])).reduce((a, m) => a + m[1], 0);
+  return n > 0
+    ? L.concat([
+        ["OFF", (x - 1) * n, x > 1 ? "Amon: Dream Team (doubled)" : "Agares: Tower of Babylon (Bonus flipped)"]
+      ])
+    : L;
+}
+REG("Seal: Agares (Tower of Babylon)", { order: 5 });
+REG("Seal: Amon (Dream Team)", { order: 5 });
+// Caim, Zoolingualism: an Opponent with a Bestial Characteristic Automatically Fails against these (used by the Summoner or their Allies)
+const CAIM = [
+  "Sticks & Stones",
+  "Come Get Some",
+  "High-Pitched Shriek",
+  "Ventriloquist",
+  "Debilitating Roar",
+  "Hypnotic Suggestion",
+  "Honeyed Words",
+  "Hypnagogic Tone",
+  "Help Me",
+  "Command",
+  "Task",
+  "Triggered"
+];
+const bestialOn = t => t.chars.some(x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].s === "Bestial");
+function caimFail(t, n, by) {
+  if (!by || !anySeal("Caim")) return "";
+  const b = String(n || "").replace("Draconic Spirit: ", "");
+  const w = sealWith("Caim", by);
+  return w && CAIM.includes(b) && foeOf(t, w) && bestialOn(t) && sealHits(t, sealKey("Caim"))
+    ? "Caim: Zoolingualism, Automatically Fails"
+    : "";
+}
+REG("Seal: Caim (Zoolingualism)", {
+  order: 5,
+  always: {
+    send(st, P, t) {
+      if (t && caimFail(t, P.sr || P.textSpell, st)) {
+        P.def = [];
+        P.undodge = 1;
+        P.label += " (Caim: Automatically Fails)";
+      }
+    },
+    // the Resistance Rolls against a standing Order
+    resistCurse(st, row) {
+      const n = BYKEY[row.key].n,
+        by = ((row.s || {}).cmd || {}).by;
+      const f = by ? caimFail(st, n, tabOf(by)) : "";
+      if (f) return { ok: false, total: 0, txt: f };
+    }
+  }
+});
+// Ipos, Silver Tongue: the Summoner can use each of these twice as often per Turn
+const IPOS = [
+  "Incantation",
+  "Beast Tongue",
+  "Ventriloquist",
+  "Attack Order",
+  "Hypnotic Suggestion",
+  "Honeyed Words",
+  "Hypnagogic Tone",
+  "Help Me",
+  "Command",
+  "Task",
+  "Triggered"
+];
+const iposX = (st, n) => (IPOS.includes(n) && demonOf(st) === sealFull("Ipos") ? 1 : 0);
+REG("Seal: Ipos (Silver Tongue)", { order: 5 });
+// Gusion, Rising Star: an Opponent Defeated while it is present gives Double EP (cur.epX2, read by awardEP)
+REG("Seal: Gusion (Rising Star)", {
+  order: 5,
+  always: {
+    sync(st) {
+      if (!st.cur.inBattle || !anySeal("Gusion")) return;
+      const w = sealOver("Gusion", st);
+      if (!w || w.id.type === "Enemy" || entityOf(st)) return;
+      if (defeatedNow(st)) st.cur.epX2 = 1;
+      else delete st.cur.epX2;
+    },
+    battleStart(st) {
+      delete st.cur.epX2;
+    }
+  }
+});
+// Haagenti, Epiphany: EP for Every Successful Roll, 5% of what the next Level needs (a roll at several Targets counts once)
+function epiphany(st, rid) {
+  if (!st || demonOf(st) !== sealFull("Haagenti") || st.id.type === "Enemy") return "";
+  if (rid) {
+    const L = st.cur.epiR || [];
+    if (L.includes(rid)) return "";
+    st.cur.epiR = L.concat(rid).slice(-12);
+  }
+  const g = regReduce("epGain", st, fl((computeFor(st).epNeed * 5) / 100));
+  st.lvl.ep = (st.lvl.ep | 0) + g;
+  return " · Haagenti: +" + g + " EP";
+}
+let EPI_ROLL = 0;
+REG("Seal: Haagenti (Epiphany)", {
+  order: 5,
+  preRoll() {
+    EPI_ROLL++;
+  },
+  send(st, o, P) {
+    if (sealOn(st, o)) P.epiR = TAB_ID(st) + ":" + st.cur.turn + ":" + EPI_ROLL;
+  },
+  landed(A, o, T, p) {
+    if (p && ["ATT", "GRA", "LEW", "VIO", "CUR", "SPELL"].includes(p.type)) return epiphany(A, p.epiR || uid());
+  },
+  defended(st) {
+    return epiphany(st);
+  }
+});
+// Marax, Polished Gemstone: a Spell whose whole Mana cost came from a Gemstone Accessory can't be Challenged with a Roll
+let GEM_PAID = null;
+const gemPaid = (st, o, all) => {
+  GEM_PAID = all && (o.mods || []).some(m => m && m.n === "Gemstone Accessory") ? TAB_ID(st) : null;
+};
+REG("Seal: Marax (Polished Gemstone)", {
+  order: 5,
+  orders: { send: 90 },
+  always: {
+    preRoll() {
+      GEM_PAID = null;
+    }
+  },
+  send(st, o, P, t) {
+    if (!sealOn(st, o) || GEM_PAID !== TAB_ID(st) || !(P.type === "SPELL" || P.textSpell) || (t && !sealHits(t, o)))
+      return;
+    P.def = [];
+    P.undodge = 1;
+    P.noBar = 1;
+    P.bypass = [...new Set((P.bypass || []).concat(["Mana Barrier", "Talisman User", "Portal Creation"]))];
+    P.noShield = 1;
+    P.label += " (Marax: can't be Challenged)";
+  }
+});
+// Murmur, Blazing Soul: the Damage of Anima Imbued Actions Tripled, "both directly from Attacks and Sensitivity Rolls" (Anima)
+REG("Seal: Murmur (Blazing Soul)", {
+  order: 5,
+  orders: { send: 90 },
+  send(st, o, P, t) {
+    if (!sealOn(st, o) || !P.anima || (t && !sealHits(t, o))) return;
+    if (P.dmg) P.dmg *= 3;
+    if (P.trueDmg) P.trueDmg *= 3;
+    P.animaX = 3;
+    P.label += " (Murmur: Damage ×3)";
+  }
+});
+// Raum, Empty Room: an Opponent who Fails a Resistance Roll against the Summoner can't make any more while Raum is present: their
+// Resistance dice are Disabled and every Resistance check fails (sealFail)
+const RAUM = "Raum: Empty Room";
+function raumHit(st, by) {
+  if (!by || by === st || demonOf(by) !== sealFull("Raum") || !foeOf(st, by)) return "";
+  const T = sealTo(by, st, sealKey("Raum")).filter(y => !fxNamed(y, RAUM));
+  T.forEach(y =>
+    addEffect(y, {
+      name: RAUM,
+      src: tabName(by),
+      dis: ["RES"],
+      flags: { resShut: TAB_ID(by) },
+      note: "Failed a Resistance Roll against " + tabName(by) + ": no more Resistance Rolls until Raum is gone"
+    })
+  );
+  return T.length ? " · Raum: " + T.map(tabName).join(" and ") + " can't make Resistance Rolls any more" : "";
+}
+// who a Resistance Roll outside the roll chain is against: whoever is acting, else whoever's roll is being accepted
+const resBy = st => (ST !== st ? ST : HIT_FROM ? tabOf(HIT_FROM.fromId) : null);
+// a Resistance (or other) check that fails without a roll
+const sealFail = (st, k, label, by) =>
+  (k === "RES" && fxNamed(st, RAUM) ? RAUM + ", no Resistance Roll" : "") || caimFail(st, label, by || resBy(st));
+REG("Seal: Raum (Empty Room)", {
+  order: 5,
+  always: {
+    defendLost(st, p, k) {
+      if (k === "RES") return raumHit(st, tabOf(p.fromId));
+    },
+    sync(st) {
+      const e = fxNamed(st, RAUM);
+      if (!e) return;
+      const w = tabOf(e.flags.resShut);
+      if (!w || demonOf(w) !== sealFull("Raum")) removeEffect(st, e.id);
+    }
+  }
+});
+// Eligos, Persistence: the Summoner's Allies roll everything twice and keep the better one (a Sensitivity Roll: the lower)
+const eliFor = st => {
+  const w = anySeal("Eligos") && sealWith("Eligos", st);
+  return w && w !== st ? w : null;
+};
+function eliBest(st, r, d, low) {
+  if (!eliFor(st)) return r;
+  const b = rnd(d);
+  return low ? Math.min(r, b) : Math.max(r, b);
+}
+REG("Seal: Eligos (Persistence)", {
+  order: 5,
+  aura: {
+    raw(w, o, st, r, d) {
+      if (!sealOn(w, o) || eliFor(st) !== w) return;
+      const b = eliBest(st, r, d);
+      return [b, "Eligos: an Additional Roll" + (b > r ? ", " + b + " kept over " + r : ", " + r + " kept")];
+    }
+  }
+});
+// Forneus, Fluid Defense: Every Specialty of Mana Barrier (wallSpec), and no limit of Two per Turn for Barrier Talismans
+const forneusOn = st => demonOf(st) === sealFull("Forneus") && hasName(st, "Mana Barrier");
+REG("Seal: Forneus (Fluid Defense)", { order: 5 });
+// Sallos, Love Bond: +2 per time an Ally had Consensual Sex with the Summoner outside of Battle, counted once between Battles
+// (cur.loveN on the Ally: {the Summoner's id: times}; cur.loveB: who already counted since the last Battle)
+REG("Seal: Sallos (Love Bond)", {
+  order: 5,
+  itemUI(st) {
+    const L = TABS.filter(t => t !== st && isAlly(t, st) && !entityOf(t));
+    return L.length
+      ? '<span class="small">Consensual Sex with ' +
+          L.map(t => {
+            const n = (t.cur.loveN || {})[TAB_ID(st)] | 0,
+              no = st.cur.inBattle || (t.cur.loveB || []).includes(TAB_ID(st));
+            return `${esc(tabName(t))}: ${n} <button class="sm" data-a="sallosSex" data-t="${TAB_ID(t)}" ${no ? "disabled" : ""} title="${st.cur.inBattle ? "Only outside of Battle" : no ? "Already counted: once per Completed Battle" : "They had Consensual Sex outside of Battle"}">+1</button>`;
+          }).join(" · ") +
+          "</span>"
+      : "";
+  },
+  actions: {
+    sallosSex(el) {
+      const t = tabOf(el.dataset.t),
+        me = TAB_ID(ST);
+      if (!t || ST.cur.inBattle || (t.cur.loveB || []).includes(me)) return;
+      (t.cur.loveN = t.cur.loveN || {})[me] = (t.cur.loveN[me] | 0) + 1;
+      t.cur.loveB = (t.cur.loveB || []).concat(me);
+      log(
+        "Sallos: Love Bond",
+        tabName(t) + ": " + t.cur.loveN[me] + " in all, +" + 2 * t.cur.loveN[me] + " while Sallos is present"
+      );
+      commit();
+    }
+  },
+  aura: {
+    mods(w, o, st) {
+      const n = sealOn(w, o) && isAlly(w, st) && sealHits(st, o) ? (st.cur.loveN || {})[TAB_ID(w)] | 0 : 0;
+      if (n) return ["OFF", "EVA", "ESC", "STR", "PDN", "SDN"].map(k => [k, 2 * n, "Sallos: Love Bond"]);
+    }
+  },
+  always: {
+    battleEnd(st) {
+      delete st.cur.loveB;
+    }
+  }
+});

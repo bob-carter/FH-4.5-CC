@@ -1947,6 +1947,26 @@
    "lifetime": "battle",
    "note": "Sabnock, Strange Illness: the AP they had at the last commit of Turn t: {ap, t}",
    "cleared": []
+  },
+  "epX2": {
+   "lifetime": "battle",
+   "note": "Defeated while Gusion (Rising Star) was present: gives Double EP",
+   "cleared": []
+  },
+  "epiR": {
+   "lifetime": "battle",
+   "note": "Haagenti, Epiphany: the last rolls that already gave EP",
+   "cleared": []
+  },
+  "loveN": {
+   "lifetime": "saved",
+   "note": "Sallos, Love Bond: {Summoner id: times they had Consensual Sex outside of Battle}",
+   "cleared": []
+  },
+  "loveB": {
+   "lifetime": "saved",
+   "note": "Sallos, Love Bond: the Summoners already counted since the last Battle",
+   "cleared": []
   }
  }
 }

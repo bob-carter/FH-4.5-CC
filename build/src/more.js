@@ -13,7 +13,7 @@ const pctMult = (p, arr) => (p > 0.8 ? arr[0] : p > 0.6 ? arr[1] : p > 0.4 ? arr
 function rollTotal(st, k) {
   const sC = computeFor(st);
   const d = sC.dice[k] || 100,
-    r = rnd(d);
+    r = eliBest(st, rnd(d), d);
   return { raw: r, dice: d, total: fl(r * ((sC.rolls[k] || {}).factor || 1)) + ((sC.rolls[k] || {}).add | 0) };
 }
 // a new character tab beside `near` (minions, duplicates, bodies)
@@ -1790,7 +1790,10 @@ function manaSpend(st, n) {
     else if (s.kind === "bb") {
       s.b.cur.mm = srcMM(s) - t;
       tcBBDrain(s.b, st);
-    } else s.o.gemMM = srcMM(s) - t;
+    } else {
+      gemPaid(s.st, s.o, t >= n); // Marax
+      s.o.gemMM = srcMM(s) - t;
+    }
     left -= t;
   }
   st.cur.mm = Math.max(0, st.cur.mm - left);

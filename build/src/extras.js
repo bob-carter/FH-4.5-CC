@@ -4,14 +4,19 @@
 
 // ---- rolls against a fixed number (Earthquake: Struggle; Resistance checks use resCheck in hooks.js)
 function rollCheck(st, k, need, label) {
+  const sf = sealFail(st, k, label); // Raum, Caim
+  if (sf) {
+    st.log.unshift({ title: label + ": " + RNAME[k] + " failed", body: sf, turn: st.cur.turn, t: Date.now() });
+    return false;
+  }
   const sC = computeFor(st);
   const d = sC.dice[k] || 100,
-    r = rnd(d);
+    r = eliBest(st, rnd(d), d);
   const t = fl(r * ((sC.rolls[k] || {}).factor || 1)) + ((sC.rolls[k] || {}).add | 0);
   const ok = t >= need;
   st.log.unshift({
     title: label + ": " + RNAME[k] + " " + t + " vs " + need,
-    body: ok ? "succeeded" : "failed",
+    body: ok ? "succeeded" + epiphany(st) : "failed" + (k === "RES" ? raumHit(st, resBy(st)) : ""),
     turn: st.cur.turn,
     t: Date.now()
   });

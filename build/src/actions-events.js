@@ -1056,7 +1056,10 @@ const ACT = {
       log("EP", tabName(w) + " is " + no + ": no EP");
       return commit();
     }
-    const n = (+$("#epPick").value || 0) * ($("#epX2") && $("#epX2").checked ? 2 : 1),
+    // Gusion: Defeated while it was present
+    const gu = w && w.cur.epX2 && ST.id.type !== "Enemy";
+    if (gu) log("EP", tabName(w) + ": Double EP (Gusion: Rising Star)");
+    const n = (+$("#epPick").value || 0) * ($("#epX2") && $("#epX2").checked ? 2 : 1) * (gu ? 2 : 1),
       g = n > 0 ? regReduce("epGain", ST, n) : n;
     ST.lvl.ep = (ST.lvl.ep | 0) + g;
     if (g !== n) log("EP", "+" + g + " (of " + n + ")");

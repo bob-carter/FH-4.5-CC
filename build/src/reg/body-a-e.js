@@ -723,7 +723,11 @@ REG("Beast Tongue", {
   apOnly: {
     label: "Tongue",
     re: /^Tongue/,
-    extra: (o, st, h) => mhMore(st, "Beast Tongue", h), // Multi-Headed: +1 AP for Tongue per Extra Head
+    // Multi-Headed: +1 AP for Tongue per Extra Head; Ipos: twice the use
+    extra: (o, st, h) => {
+      const m = mhMore(st, "Beast Tongue", h) | 0;
+      return iposX(st, "Beast Tongue") ? 2 * m + 1 : m;
+    },
     lost: (st, P, h) =>
       maskOn(st)
         ? "Mask equipped"
@@ -1086,8 +1090,9 @@ REG("Come Get Some", {
         t => t !== ST && !isAlly(t, ST) && !L.includes(t) && hasName(t, "Codependency") && L.some(u => isAlly(u, t))
       ).forEach(t => L.push(t));
       // a Musical Instrument at a Pitch of 8 Or Higher: "Requires 2 AP to ignore"
-      const ig = pitchIn(ST, 8, Infinity) ? 2 : 1;
+      const ig0 = pitchIn(ST, 8, Infinity) ? 2 : 1;
       L.forEach(t => {
+        const ig = caimFail(t, "Come Get Some", ST) ? 99 : ig0; // Caim: it can't be ignored
         const o = fxNamed(t, "Come Get Some");
         if (o) {
           o.mods.OFF = (o.mods.OFF | 0) + 5;

@@ -49798,5 +49798,195 @@
    "b": "Soul",
    "q": "All Traits that require a Specific Stage of Corruption can be used."
   }
+ ],
+ "v291.babDyn": [
+  {
+   "b": "Items",
+   "q": "Opponents will be unable to communicate with one another, their words foreign to their Allies. All Bonuses earned from Harmonized and Outnumber Group Dynamics are flipped into Penalties for All Opponents."
+  }
+ ],
+ "v291.babUse": [
+  {
+   "b": "Items",
+   "q": "Certain Characteristics are Affected as well, preventing Opponents from using the following due to their ever shifting words:  - Sticks & Stones - Come Get Some - Incantation - Ventriloquist - Attack Order - Hypnotic Suggestion - Honeyed Words - Hypnagogic Tone - Help Me - Command - Task - Triggered"
+  }
+ ],
+ "v291.babCurse": [
+  {
+   "b": "Items",
+   "q": "Certain Characteristics are Affected as well, preventing Opponents from using the following due to their ever shifting words:  - Sticks & Stones - Come Get Some - Incantation - Ventriloquist - Attack Order - Hypnotic Suggestion - Honeyed Words - Hypnagogic Tone - Help Me - Command - Task - Triggered"
+  }
+ ],
+ "v291.amon": [
+  {
+   "b": "Items",
+   "q": "The Summoner and their Allies will have their bond strengthened, increasing their teamwork. All Bonuses earned from Harmonized and Outnumber Group Dynamics are Doubled."
+  }
+ ],
+ "v291.amonAg": [
+  {
+   "b": "Items",
+   "q": "Will cancel out the Authority of Agares, preventing it from Affecting those under the influence of Amon."
+  }
+ ],
+ "v291.caim": [
+  {
+   "b": "Items",
+   "q": "Opponents with Bestial Characterstics will Automatically Fail against the following.  - Sticks & Stones - Come Get Some - High-Pitched Shriek - Ventriloquist - Draconic Spirit: Debilitating Roar - Hypnotic Suggestion - Honeyed Words - Hypnagogic Tone - Help Me - Command - Task - Triggered"
+  }
+ ],
+ "v291.caimRes": [
+  {
+   "b": "Items",
+   "q": "Opponents with Bestial Characterstics will Automatically Fail against the following.  - Sticks & Stones - Come Get Some - High-Pitched Shriek - Ventriloquist - Draconic Spirit: Debilitating Roar - Hypnotic Suggestion - Honeyed Words - Hypnagogic Tone - Help Me - Command - Task - Triggered"
+  }
+ ],
+ "v291.ipos": [
+  {
+   "b": "Items",
+   "q": "Double the use of the following per Turn.  - Incantation - Beast Tongue - Ventriloquist - Attack Order - Hypnotic Suggestion - Honeyed Words - Hypnagogic Tone - Help Me - Command - Task - Triggered"
+  }
+ ],
+ "v291.iposUse": [
+  {
+   "b": "Items",
+   "q": "Double the use of the following per Turn.  - Incantation - Beast Tongue - Ventriloquist - Attack Order - Hypnotic Suggestion - Honeyed Words - Hypnagogic Tone - Help Me - Command - Task - Triggered"
+  }
+ ],
+ "v291.iposRoll": [
+  {
+   "b": "Items",
+   "q": "Double the use of the following per Turn.  - Incantation - Beast Tongue - Ventriloquist - Attack Order - Hypnotic Suggestion - Honeyed Words - Hypnagogic Tone - Help Me - Command - Task - Triggered"
+  }
+ ],
+ "v291.iposTongue": [
+  {
+   "b": "Items",
+   "q": "Double the use of the following per Turn.  - Incantation - Beast Tongue - Ventriloquist - Attack Order - Hypnotic Suggestion - Honeyed Words - Hypnagogic Tone - Help Me - Command - Task - Triggered"
+  }
+ ],
+ "v291.iposOrder": [
+  {
+   "b": "Items",
+   "q": "Double the use of the following per Turn.  - Incantation - Beast Tongue - Ventriloquist - Attack Order - Hypnotic Suggestion - Honeyed Words - Hypnagogic Tone - Help Me - Command - Task - Triggered"
+  }
+ ],
+ "v291.gusion": [
+  {
+   "b": "Items",
+   "q": "Heroines, Villains, & Distinguished Only"
+  },
+  {
+   "b": "Items",
+   "q": "Defeated Opponents give Double EP."
+  }
+ ],
+ "v291.gusionEP": [
+  {
+   "b": "Items",
+   "q": "Defeated Opponents give Double EP."
+  }
+ ],
+ "v291.haag": [
+  {
+   "b": "Items",
+   "q": "Heroines, Villains, & Distinguished Only"
+  },
+  {
+   "b": "Items",
+   "q": "Earn EP for Every Successful Roll. The Amount of EP Earned is Five Percent of the Current Max Amount needed to Level Up. If they manage to gain enough to Level Up, they can receive it immediately."
+  }
+ ],
+ "v291.haagOnce": [
+  {
+   "b": "Items",
+   "q": "Heroines, Villains, & Distinguished Only"
+  },
+  {
+   "b": "Items",
+   "q": "Earn EP for Every Successful Roll. The Amount of EP Earned is Five Percent of the Current Max Amount needed to Level Up. If they manage to gain enough to Level Up, they can receive it immediately."
+  }
+ ],
+ "v291.haagUp": [
+  {
+   "b": "Items",
+   "q": "Earn EP for Every Successful Roll. The Amount of EP Earned is Five Percent of the Current Max Amount needed to Level Up. If they manage to gain enough to Level Up, they can receive it immediately."
+  }
+ ],
+ "v291.marax": [
+  {
+   "b": "Items",
+   "q": "All Spells Cast using the Mana of a Gemstone Accessory cannot be Challenged with a Roll from the Opponent."
+  }
+ ],
+ "v291.murmur": [
+  {
+   "b": "Items",
+   "q": "The Damage for Anima Imbued Actions are Tripled."
+  }
+ ],
+ "v291.murmurSen": [
+  {
+   "b": "Items",
+   "q": "The Damage for Anima Imbued Actions are Tripled."
+  }
+ ],
+ "v291.raum": [
+  {
+   "b": "Items",
+   "q": "If the Opponent Fails a Resistance Roll against the Summoner, the Opponent will have their mental defenses shattered, Disabling their ability to make future Resistance Rolls."
+  }
+ ],
+ "v291.raumRoll": [
+  {
+   "b": "Items",
+   "q": "If the Opponent Fails a Resistance Roll against the Summoner, the Opponent will have their mental defenses shattered, Disabling their ability to make future Resistance Rolls."
+  }
+ ],
+ "v291.raumEnd": [
+  {
+   "b": "Items",
+   "q": "Lasts until Raum is no longer present."
+  }
+ ],
+ "v291.eligos": [
+  {
+   "b": "Items",
+   "q": "All Allies can make an Additional Roll for Any Roll and choose the one they want."
+  }
+ ],
+ "v291.eligosAny": [
+  {
+   "b": "Items",
+   "q": "All Allies can make an Additional Roll for Any Roll and choose the one they want."
+  }
+ ],
+ "v291.forneus": [
+  {
+   "b": "Items",
+   "q": "The Summoner can use Every Speciality of Mana Barrier. For those who are Talisman Users, they can use Every Speciality without being limited to choosing Two per Turn."
+  }
+ ],
+ "v291.forneusTal": [
+  {
+   "b": "Items",
+   "q": "The Summoner can use Every Speciality of Mana Barrier. For those who are Talisman Users, they can use Every Speciality without being limited to choosing Two per Turn."
+  }
+ ],
+ "v291.sallos": [
+  {
+   "b": "Items",
+   "q": "Allies who had Consensual Sex with the Summoner will be gifted with Roll Bonuses. +2 to Offensive, Evasion, Escape, Struggle, and Damage Negation per time they engaged in Sex outside of Battle. The Bonus is only granted Once per Sexual Encounter after a Completed Battle."
+  },
+  {
+   "b": "Items",
+   "q": "This Bonus is Cumulative."
+  }
+ ],
+ "v291.sallosOnce": [
+  {
+   "b": "Items",
+   "q": "Allies who had Consensual Sex with the Summoner will be gifted with Roll Bonuses. +2 to Offensive, Evasion, Escape, Struggle, and Damage Negation per time they engaged in Sex outside of Battle. The Bonus is only granted Once per Sexual Encounter after a Completed Battle."
+  }
  ]
 }

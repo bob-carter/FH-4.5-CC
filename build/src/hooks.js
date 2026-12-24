@@ -68,16 +68,22 @@ function resCheck(st, need, label) {
     st.log.unshift({ title: label + ": resisted", body: pre, turn: st.cur.turn, t: Date.now() });
     return true;
   }
+  const sf = sealFail(st, "RES", label); // Raum, Caim
+  if (sf) {
+    RES_LAST = { st, ok: false, bot: false };
+    st.log.unshift({ title: label + ": Resistance failed", body: sf, turn: st.cur.turn, t: Date.now() });
+    return false;
+  }
   const sC = computeFor(st);
   const d = sC.dice.RES || 100,
-    r = rnd(d);
+    r = eliBest(st, rnd(d), d);
   const t = fl(r * (sC.rolls.RES.factor || 1)) + (sC.rolls.RES.add | 0);
   const ok = t >= need;
   RES_LAST = { st, ok, bot: r <= fl(d * 0.2) };
   if (REG_N) regFire("resDone", st, need, label, ok);
   st.log.unshift({
     title: label + ": Resistance " + t + " vs " + need,
-    body: ok ? "resisted" : "failed",
+    body: ok ? "resisted" + epiphany(st) : "failed" + raumHit(st, resBy(st)),
     turn: st.cur.turn,
     t: Date.now()
   });

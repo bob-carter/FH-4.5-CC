@@ -543,6 +543,9 @@ function abilUsed(e, A) {
   // an ability Dedicated Warrior lets them use twice a turn (A.dwTwice): used up after the second
   if (A && A.dwTwice && o === "turn" && dwFor(ST, e.n))
     return u === ST.cur.turn && ((ST.cur.abilTwice || {})[e.n] | 0) >= 2;
+  // Ipos: twice the uses a Turn (reg/item-seals.js)
+  if (o === "turn" && u === ST.cur.turn && iposX(ST, e.n))
+    return Math.max(1, abilNow(e)) >= 2 * (1 + ((A && A.more && A.more()) | 0)) + (dcAgain(ST, e) ? 1 : 0);
   // A.more(): that many extra uses a Turn (Multi-Headed's Extra Spell Casts), counted in cur.abilN
   // Dramatic Call · Once More: a second time in the Same Turn
   if (o && u === ST.cur.turn && dcAgain(ST, e)) return abilNow(e) >= 2 + ((A && A.more && A.more()) | 0);
@@ -673,7 +676,11 @@ function useAbilityNow(n, inputs) {
   }
   if (abilOnce(e, A)) {
     const U = (ST.cur.abilUsed = ST.cur.abilUsed || {});
-    if ((A && A.more) || dcAgain(ST, e)) (ST.cur.abilN = ST.cur.abilN || {})[e.n] = [ST.cur.turn, abilNow(e) + 1];
+    if ((A && A.more) || dcAgain(ST, e) || iposX(ST, e.n))
+      (ST.cur.abilN = ST.cur.abilN || {})[e.n] = [
+        ST.cur.turn,
+        Math.max(abilNow(e), U[e.n] === ST.cur.turn ? 1 : 0) + 1 // an earlier use this Turn that wasn't counted
+      ];
     if (A && A.dwTwice) {
       const N = (ST.cur.abilTwice = ST.cur.abilTwice || {});
       N[e.n] = U[e.n] === ST.cur.turn ? (N[e.n] | 0) + 1 : 1;

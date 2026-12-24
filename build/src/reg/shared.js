@@ -514,6 +514,7 @@ const SHAN_HEAR = SILENCE_LIST.filter(n => !["Animal Ears", "Audio Recorder", "S
 const SHAN_OWN = ["Incantation", "Purson: Enochian", "Ronove: Dictate"];
 const noEvil = (st, k) => fxList(st).find(e => e.flags && e.flags.noEvil === k);
 const silenceBlock = (st, n) => {
+  if (sealMute(st, n)) return sealMute(st, n); // Agares
   if (st === ST && BABBLE_VOICE.includes(n) && typeof animalBabble === "function" && animalBabble())
     return animalBabble();
   const sil = fxFlag(st, "silenced") && (SILENCE_LIST.includes(n) || SILENCE_OWN.includes(n));

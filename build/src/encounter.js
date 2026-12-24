@@ -1157,7 +1157,7 @@ function dnRoll(k, n) {
     const v = DN_VALS && DN_VALS[k];
     return v != null ? Math.min(n, Math.max(1, +v | 0)) : 0;
   }
-  return rnd(n);
+  return eliBest(ST, rnd(n), n);
 }
 const dnTag = k => (DN_MODE === "rolled" && DN_VALS && DN_VALS[k] != null ? " (rolled before Accept)" : "");
 const dnNote = (label, n) => {
@@ -1976,7 +1976,7 @@ function sensLand0(p) {
     } else if (lac) msg += "Milker Tentacle: Lactation Mana loss ×3 · ";
   }
   ST.cur.sensFrom = p.fromId; // who forced it (Corruption tracking, Healslut, War Trophy)
-  if (p.anima) ST.cur.sensAnima = 1;
+  if (p.anima) ST.cur.sensAnima = p.animaX || 1;
   if (p.penAt != null) R.penAt = p.penAt;
   if (p.cxSen100) {
     ST.cur.cxSen100 = 1; // Sensitivity (Custom Physical): made with a d100
@@ -1995,7 +1995,7 @@ function sensLand0(p) {
   }
   /* the sprayed Milk touches whoever stimulated them */ for (let k = p.doubleSens | 0; k > 0; k--) {
     if (p.ppX) ST.cur.ppX = p.ppX;
-    if (p.anima) ST.cur.sensAnima = 1;
+    if (p.anima) ST.cur.sensAnima = p.animaX || 1;
     if (top != null) ST.cur.sensTop = top;
     if (p.rawDice && p.rawRoll != null) ST.cur.sensPct = p.rawRoll / p.rawDice;
     if (p.nePl) ST.cur.sensNe = p.nePl;

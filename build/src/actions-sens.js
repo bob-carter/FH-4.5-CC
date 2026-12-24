@@ -58,6 +58,7 @@ function sensRollRaw(extra, label) {
   delete ST.cur.sensTop;
   const trigPct = ST.cur.sensPct; // its raw roll ÷ its dice (unset: not known): Forced Direct's Top 20 ~ 100 %
   delete ST.cur.sensPct;
+  const animaX = ST.cur.sensAnima | 0; // 3: Murmur's Tripled Damage
   const anima = !!ST.cur.sensAnima; // set by an Anima Imbued action (encounter.js): its Sexual Damage cuts Max HP
   delete ST.cur.sensAnima;
   const ct = auto("corrTrack");
@@ -71,7 +72,7 @@ function sensRollRaw(extra, label) {
     }
   }
   const dice = R.sovr ? +R.sovrD || 1 : C.dice.SEN;
-  const raw = R.best2 ? Math.max(rnd(dice), rnd(dice)) : rnd(dice),
+  const raw = eliBest(ST, R.best2 ? Math.max(rnd(dice), rnd(dice)) : rnd(dice), dice, 1), // Eligos: the lower of two
     nat = raw === 100 && dice >= 100;
   delete R.best2;
   const sa = C.sen.SEN,
@@ -259,6 +260,10 @@ function sensRollRaw(extra, label) {
   } else {
     delete ST.cur.lactX;
     delete ST.cur.mjX;
+  }
+  if (animaX > 1 && dmg) {
+    dmg *= animaX;
+    applied.push("Murmur: Damage ×" + animaX);
   }
   const gab = auto("sensDmg") && dmg ? gemAbsorb(dmg, zone) : null;
   if (gab) {

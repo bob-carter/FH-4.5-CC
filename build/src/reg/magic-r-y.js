@@ -2152,7 +2152,7 @@ REG("Ventus: Corrupted", {
       const n = fl((p.dmgPot | 0) / 10);
       if (n < 1) return "Ventus: no extra Sensitivity Rolls (damage potential " + (p.dmgPot | 0) + ")";
       ST.cur.sensNoPP = 1;
-      if (p.anima) ST.cur.sensAnima = 1;
+      if (p.anima) ST.cur.sensAnima = p.animaX || 1;
       const t = sensAs(ST, p.zone || "P", 0, "Ventus: Corrupted", n);
       delete ST.cur.sensNoPP;
       return "Ventus: " + n + " Sensitivity Roll" + (n > 1 ? "s" : "") + " without PP (" + t + ")";
@@ -2257,7 +2257,7 @@ REG("Void", {
 });
 // Wall: a Barrier Roll (Mana Barrier dice and modifiers) sets its HP; it takes Offensive Rolls in the character's stead, and only
 // Physical / Combat Spell damage wears it down. Mana Barrier Specialties work the Wall way (Elemental Absorption = Elemental Protection)
-const wallSpec = (st, n) => advHas(st, "Mana Barrier", A => (A.spec || []).includes(n));
+const wallSpec = (st, n) => forneusOn(st) || advHas(st, "Mana Barrier", A => (A.spec || []).includes(n));
 // the Wall protecting st: their own, or a Near ally's with Barrier Guardian
 function wallFor(st) {
   const up = x => x.cur.wall && x.cur.wall.hp > 0;

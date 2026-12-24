@@ -156,7 +156,7 @@ function groupDyn(st) {
 }
 // Group Modifiers: Harmonized / Outnumber +1 Offensive per ally; Surrounded −1 Evasion & Barrier per opponent
 function encMods(st) {
-  return encModsBase(st).concat(TABS.includes(st) && TABS.length > 1 ? auraMods(st) : []);
+  return dynMods(st, encModsBase(st).concat(TABS.includes(st) && TABS.length > 1 ? auraMods(st) : [])); // Agares, Amon (reg/item-seals.js)
 }
 function encModsBase(st) {
   if (!TABS.includes(st) || TABS.length < 2) return [];
@@ -276,7 +276,7 @@ function movedTogether(st, g, tg, to) {
   MOVE_LOG.push({ who: me, from, dest });
   if (isHorde(st) && !mates.length) {
     const u = computeFor(st).horde || hordeUnit(st.enemy.members),
-      v = 2 * (u.idx | 0);
+      v = 2 * (u.idx | 0) * dynX(st);
     const e = fxNamed(st, "Moved together");
     if (e) removeEffect(st, e.id);
     if (v)
@@ -285,9 +285,9 @@ function movedTogether(st, g, tg, to) {
         src: "Group movement",
         mods: { ATT: v },
         flags: { nextAttack: 1 },
-        note: "+" + v + " to the next Attack (Harmonized Movement: " + u.name + ")"
+        note: sgn(v) + " to the next Attack (Harmonized Movement: " + u.name + ")"
       });
-    return v ? " · Harmonized Movement (" + u.name + "): +" + v + " to the next Attack" : "";
+    return v ? " · Harmonized Movement (" + u.name + "): " + sgn(v) + " to the next Attack" : "";
   }
   if (!mates.length) return "";
   const k = mates.length;
@@ -297,12 +297,18 @@ function movedTogether(st, g, tg, to) {
     addEffect(t, {
       name: "Moved together",
       src: "Group movement",
-      mods: { ATT: 2 * k },
+      mods: { ATT: 2 * k * dynX(t) }, // Agares flips it, Amon doubles it
       flags: { nextAttack: 1 },
-      note: "+" + 2 * k + " to the next Attack (moved together with " + k + (k > 1 ? " allies" : " ally") + ")"
+      note: sgn(2 * k * dynX(t)) + " to the next Attack (moved together with " + k + (k > 1 ? " allies" : " ally") + ")"
     });
   });
-  return " · moved together with " + mates.map(tabName).join(", ") + ": +" + 2 * k + " to each one's next Attack";
+  return (
+    " · moved together with " +
+    mates.map(tabName).join(", ") +
+    ": " +
+    sgn(2 * k * dynX(st)) +
+    " to each one's next Attack"
+  );
 }
 // moving away while Near an Enemy Horde (Base Mechanics): an Escape Roll against 2 / 4 / 6 Offensive Rolls by its Unit Size; 0 when none
 function hordeEscapes(st) {

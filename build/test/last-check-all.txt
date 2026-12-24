@@ -1,9 +1,9 @@
-Full check: current v0.7.290.0 against HEAD (5fd6702)
+Full check: current v0.7.291.0 against HEAD (062334f)
 Goldens: 2444 / 2444 match
 Interactions: 26 / 26 match
-Tables: 2 differences (509 entries)
-  TRAIT_BOOSTS : key order differs
-  TRAIT_BOOSTS Faithful Companion: added
-Rules: 3469 / 3469 pass
+Tables: 2 differences (510 entries)
+  IMBUE Ventus: Corrupted: differs
+  AP_ONLY Beast Tongue: differs
+Rules: 3498 / 3498 pass
 Files: 71 / 71 pass
-FAILED in 122 s
+FAILED in 138 s
