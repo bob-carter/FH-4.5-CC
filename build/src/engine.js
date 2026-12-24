@@ -1074,7 +1074,8 @@ function compute(st) {
   // Body's; dupSync (reg/body-a-e.js) gathers what each part took
   // An Apparition: "All Body Parts share the Same HP": one pool of what its Body Parts' Max HP add up to (appHP)
   const appHP = !st.cur.dupOf && F.apparition ? parts.reduce((a, p) => a + (st.hpMax[p.n] ?? p.def), 0) : 0;
-  const pool = (!!st.cur.dupOf && st.hpMax["Main Body"] != null) || appHP > 0;
+  const blurHP = (st.cur.blur && st.cur.blur.hpMax) | 0; // another Main Stat with the Mechanics of HP: one pool (Blurred Horizon)
+  const pool = (!!st.cur.dupOf && st.hpMax["Main Body"] != null) || appHP > 0 || blurHP > 0;
   C.hpPool = pool;
   // Tentacle Abomination, Internal Organ Type: "each Tentacle it possesses has only 1 HP"
   const ioTent = owned.some(([o, e]) => e && e.n === "Tentacle Abomination" && o.on !== false && (o.tier | 0) === 2);
@@ -1082,6 +1083,7 @@ function compute(st) {
     const p = parts.find(x => x.n === n);
     if (!p) return 0;
     if (pool) n = "Main Body";
+    if (blurHP) return blurHP;
     // Baleful Transformation: every part's Max HP set to 1 or doubled while its Special Effect lasts
     const bal = typeof fxFlag === "function" ? (fxFlag(st, "hpSet1") ? 1 : fxFlag(st, "hpX2") ? 2 : 0) : 0;
     if (bal === 1) return 1;
@@ -1093,8 +1095,8 @@ function compute(st) {
   // Permanent HP caps, before any total is counted: Extra Extraordinary fixes every body part at 1 and overrides Ethereal
   // Beauty (Soul Characteristics, 2026-11-12 text; Immortal no longer overrides it); Ethereal Beauty sets the character's total
   // HP (user ruling 2026-11-08), shared out in proportion to each part's own Max HP, at least 1 each, the remainder on the Main Body
-  const xxHP = !!F.extraX && !(typeof refinedHas === "function" && refinedHas(st, "Extra Extraordinary"));
-  const ethCap = !xxHP && typeof etherealCap === "function" ? etherealCap(st) : 0;
+  const xxHP = !blurHP && !!F.extraX && !(typeof refinedHas === "function" && refinedHas(st, "Extra Extraordinary"));
+  const ethCap = !xxHP && !blurHP && typeof etherealCap === "function" ? etherealCap(st) : 0;
   let capMax = null;
   if (xxHP) capMax = Object.fromEntries(parts.map(p => [p.n, 1]));
   else if (ethCap) {
@@ -1114,7 +1116,7 @@ function compute(st) {
   const hpOf = n => {
     const p = parts.find(x => x.n === n);
     if (!p) return 0;
-    const mx = (appHP || (st.hpMax[pool ? "Main Body" : n] ?? p.def)) * hordeN;
+    const mx = blurHP || (appHP || (st.hpMax[pool ? "Main Body" : n] ?? p.def)) * hordeN;
     const v = st.hp[n] ?? (pool ? (st.cur._dupHp ?? st.hp["Main Body"]) : null) ?? mx;
     if (ioTent && /^Tentacle( \d+)?$/.test(n)) return Math.min(v, 1);
     return capMax ? Math.min(v, capMax[n]) : v;

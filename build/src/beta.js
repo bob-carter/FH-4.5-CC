@@ -438,7 +438,7 @@ function betaBars(s, sC) {
   const hp = mb ? [sC.hpOf(mb.n), sC.maxOf(mb.n)] : [0, 0];
   const row = (k, cu, mx, cls) =>
     `<div class="bbar ${cls}"><span class="k">${esc(k)}</span><span class="track"><i style="width:${mx > 0 ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><b class="v">${cu}<span class="sub">/${mx}</span></b></div>`;
-  return `<div class="bbars">${row(mb ? mb.n : "HP", hp[0], hp[1], "hp" + (hp[1] && hp[0] / hp[1] <= 0.25 ? " low" : ""))}${row("Mana", s.cur.mm, sC.stats.MM, "mm")}${row("PP", s.cur.pp, sC.ppMax, "pp")}</div>
+  return `<div class="bbars">${row((mb ? mb.n : "HP") + blurTag(s, "HP"), hp[0], hp[1], "hp" + (hp[1] && hp[0] / hp[1] <= 0.25 ? " low" : ""))}${row("Mana" + blurTag(s, "MM"), s.cur.mm, sC.stats.MM, "mm")}${row("PP" + blurTag(s, "PP"), s.cur.pp, sC.ppMax, "pp")}</div>
    <div class="bpills"><span>AP <b>${s.cur.ap}/${sC.stats.AP}</b></span><span title="Mana Recovery">MR <b>${sgn(sC.stats.MR)}</b></span><span>SP <b>${s.cur.sp}/${sC.stats.SP}</b></span>${s.id.type !== "Enemy" ? `<span>Corruption <b>${sC.corr}</b></span>` : ""}<span>Turn <b>${s.cur.turn}</b></span></div>`;
 }
 // the Combat Log beside the columns: everyone's log lines in the order they happened, newest on top

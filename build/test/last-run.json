@@ -1,1 +1,1 @@
-{"total":2444,"match":2442,"bad":[{"id":"Item:Tria Prima|H","step":"setup","i":0,"what":["state"],"err":"","was":""},{"id":"Item:Tria Prima|E","step":"setup","i":0,"what":["state"],"err":"","was":""}],"fresh":[],"gone":[]}
+{"total":2444,"match":2442,"bad":[{"id":"Body:Intimidation|E","step":"battle end","i":17,"what":["state"],"err":"","was":""},{"id":"Body:Intimidation|H","step":"battle end","i":17,"what":["state"],"err":"","was":""}],"fresh":[],"gone":[]}

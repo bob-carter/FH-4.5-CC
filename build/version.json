@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.303.0",
+  "version": "0.7.304.0",
   "changelog": [
+    {
+      "v": "0.7.304.0",
+      "date": "2026-12-24",
+      "notes": [
+        "The Seal of Decarabia works by itself, the last of the Seals: for 1 AP, any two of HP, MM, MR, SP and PP change places on a character: Damage, Mana costs, Mana Recovery, dice and Defeat all follow the stat that took over.",
+        "The bars say which stat is doing the work, such as Mana (PP). The same two again switch back; it ends with the Battle or when Decarabia leaves.",
+        "Fixed: about 20 entries never cleaned up at the End of Battle (Valefor, Ronove, Haures, Zagan, Tria Prima and others), and a few low-order effects never ran: Weapon Mastery on a miss, Hardening Glue, Haagenti, the Yoni Egg dropping and the Ceremonial Hat's calm."
+      ]
+    },
     {
       "v": "0.7.303.0",
       "date": "2026-12-24",

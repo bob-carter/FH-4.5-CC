@@ -1027,12 +1027,6 @@
    "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
   },
-  "Seal: Decarabia (Blurred Horizon)": {
-   "x": "Most Common Appearance\n\nA Shining Star surrounded by Birds.\n\nAuthority: Blurred Horizon\n\nThe Summoner can Switch the Effects and Mechanics of Any Two of the\nfollowing Main Stats on a Character for 1 AP; HP, MM, MR, SP, and PP.\n\nAnything with the Mechanics of HP will, once Reduced to Zero, will have ",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
   "Seal: Seere (Practical Solution)": {
    "x": "Most Common Appearance\nA Noble Man riding a Winged Horse.\nAuthority: Practical Solution\nThe Same Ordinary Item can be used Twice in a Row for No Extra AP Cost.",
    "blk": "ISEAL",

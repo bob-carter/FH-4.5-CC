@@ -51100,5 +51100,71 @@
    "b": "Items",
    "q": "Cure All Status Effects, Toxicology, and Roll Penalties gained during Battle on One Character. Does not remove Curses nor Roll Penalties caused by Curses or Characteristics."
   }
+ ],
+ "v304.decaHP": [
+  {
+   "b": "Items",
+   "q": "The Summoner can Switch the Effects and Mechanics of Any Two of the following Main Stats on a Character for 1 AP; HP, MM, MR, SP, and PP."
+  },
+  {
+   "b": "Items",
+   "q": "Anything with the Mechanics of HP will, once Reduced to Zero, will have the Same Penalty as their Main Body being Reduced to Zero."
+  },
+  {
+   "b": "Items",
+   "q": "Ex: - Summoner Switches the Effects of HP and MM on Enemy A. Any Damage Enemy A takes will instead be subtracted from their MM. Upon having their MM Reduced to Zero, the Enemy is Defeated."
+  }
+ ],
+ "v304.decaMana": [
+  {
+   "b": "Items",
+   "q": "Anything with the Mechanics of MM will be Replenished by anything that recovers Mana."
+  },
+  {
+   "b": "Items",
+   "q": "Ex: - Summoner Switches the Effects of PP and MM on Character A. Their MR, instead of Replenishing their MM, will increase their PP."
+  },
+  {
+   "b": "Items",
+   "q": "Anything with a Cost that uses a Certain Stat will take from the Stat that had its Mechanics Switched with."
+  },
+  {
+   "b": "Items",
+   "q": "Ex: - Summoner Switches the Effects of PP and MM on Character A. Character A Casts a Spell, its Cost is then taken from their PP instead of their MM."
+  }
+ ],
+ "v304.decaDice": [
+  {
+   "b": "Items",
+   "q": "Dice Size based on HP, MM, or PP will Switch to the Stat had it had its Mechanics Switched with."
+  },
+  {
+   "b": "Items",
+   "q": "Ex: - Summoner Switches the Effects of MR and MM on Character A with Mana Powered. Their Dice Size will be now based on their MR, not their MM."
+  }
+ ],
+ "v304.decaEnd": [
+  {
+   "b": "Items",
+   "q": "The Summoner can Switch the Effects and Mechanics of Any Two of the following Main Stats on a Character for 1 AP; HP, MM, MR, SP, and PP."
+  }
+ ],
+ "v304.decaZero": [
+  {
+   "b": "Items",
+   "q": "Anything with the Mechanics of HP will, once Reduced to Zero, will have the Same Penalty as their Main Body being Reduced to Zero."
+  }
+ ],
+ "v304.phases": [
+  {
+   "b": "Base",
+   "q": "Automatically Removed at the End of Battle."
+  }
+ ],
+ "v304.endClean": [
+  {
+   "b": "Base",
+   "q": "Automatically Removed at the End of Battle."
+  }
  ]
 }

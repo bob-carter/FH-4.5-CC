@@ -3041,3 +3041,157 @@ REG("Seal: Zagan (Miracle Liquid)", {
     }
   }
 });
+// ---- Decarabia, Blurred Horizon (v0.7.304.0): 1 AP: Any Two of HP, MM, MR, SP and PP Switch their Effects and Mechanics on a Character.
+// Every part of the sheet reads a stat for what it does (Damage: HP, a Spell's cost: Mana …), so the two stats change places: what does
+// the work of the one then holds the current and Max value of the other. cur.blur {by, who: {the mechanics: the stat that has them},
+// d: {MM, MR, SP, PP: what is added to that Max}, hpMax: the Max of the stat with HP's mechanics (one pool: every Body Part's Damage comes
+// off it, engine.js), limb: the Body Parts' own HP meanwhile, mrCur: the current value of the stat used as MR, z: it had 0 already when
+// it got HP's mechanics, so it wasn't "Reduced to Zero"}. The same two again switch back; it ends with the Battle or with Decarabia gone
+const BLUR = ["HP", "MM", "MR", "SP", "PP"];
+const blurTag = (st, k) => {
+  const w = st.cur.blur && st.cur.blur.who[k];
+  return w && w !== k ? " (" + w + ")" : "";
+};
+const blurGet = (st, k) => {
+  const c = computeFor(st),
+    b = st.cur.blur;
+  if (k === "HP") return { cur: c.hpOf("Main Body"), max: c.maxOf("Main Body") };
+  if (k === "MR") return { cur: b.mrCur ?? c.stats.MR, max: c.stats.MR };
+  return { cur: st.cur[k.toLowerCase()] | 0, max: k === "PP" ? c.ppMax : c.stats[k] | 0 };
+};
+function blurSet(st, k, v, was) {
+  const b = st.cur.blur,
+    home = b.who[k] === k;
+  if (k === "HP") {
+    if (home) {
+      delete b.hpMax;
+      delete b.z;
+      st.hp = Object.assign({}, b.limb, { "Main Body": v.cur });
+      delete b.limb;
+      delete st.cur._dupHp;
+      return;
+    }
+    b.limb = b.limb || Object.assign({}, st.hp);
+    b.hpMax = Math.max(1, v.max);
+    st.hp = { "Main Body": Math.max(0, v.cur) };
+    st.cur._dupHp = st.hp["Main Body"];
+    if (v.cur > 0) delete b.z;
+    else b.z = 1;
+    return;
+  }
+  b.d[k] = home ? 0 : (b.d[k] | 0) + v.max - was.max;
+  if (k !== "MR") st.cur[k.toLowerCase()] = v.cur;
+  else if (home) delete b.mrCur;
+  else b.mrCur = v.cur;
+}
+function blurSwap(st, x, y) {
+  const b = st.cur.blur,
+    X = blurGet(st, x),
+    Y = blurGet(st, y);
+  [b.who[x], b.who[y]] = [b.who[y], b.who[x]];
+  blurSet(st, x, Y, X);
+  blurSet(st, y, X, Y);
+  if (BLUR.every(k => b.who[k] === k)) delete st.cur.blur;
+}
+// every stat back to its own Mechanics, with what is left of it
+function blurEnd(st) {
+  for (let i = 0; i < 5 && st.cur.blur; i++) {
+    const w = st.cur.blur.who,
+      k = BLUR.find(x => w[x] !== x);
+    if (!k) delete st.cur.blur;
+    else
+      blurSwap(
+        st,
+        k,
+        BLUR.find(x => w[x] === k)
+      );
+  }
+}
+REG("Seal: Decarabia (Blurred Horizon)", {
+  order: 5,
+  orders: { "always.caps": 95, "always.sync": 1, "always.battleEnd": 10, "always.defeatAt": 1 },
+  itemUI(st, o, i) {
+    if (!sealOn(st, o)) return "";
+    const L = TABS.filter(t => !entityOf(t));
+    return (
+      sealPickSel(
+        i,
+        "to",
+        "On",
+        L.map(t => [TAB_ID(t), tabName(t)]),
+        o.to
+      ) +
+      " Switch " +
+      sel(`items.${i}.bA`, BLUR, o.bA || "HP", 'style="width:auto"') +
+      " and " +
+      sel(`items.${i}.bB`, BLUR, o.bB || "MM", 'style="width:auto"')
+    );
+  },
+  use: {
+    avail: o => sealOn(ST, o),
+    cost: { AP: 1 },
+    run(st, o) {
+      const x = o.bA || "HP",
+        y = o.bB || "MM",
+        T = sealAim(st, o).filter(t => !entityOf(t));
+      if (!T.length) return false;
+      if (x === y) {
+        note("Blurred Horizon: Two different Main Stats.");
+        return false;
+      }
+      const t0 = tabOf(o.to);
+      T.forEach(t => {
+        const b = (t.cur.blur = t.cur.blur || { who: Object.fromEntries(BLUR.map(k => [k, k])), d: {} }),
+          at = k => BLUR.find(m => b.who[m] === k); // the stats are named by what they are: find what each does now
+        b.by = TAB_ID(st);
+        blurSwap(t, at(x), at(y));
+      });
+      const b = T[0].cur.blur;
+      return (
+        "Blurred Horizon: " +
+        sealToTxt(T, t0) +
+        x +
+        " and " +
+        y +
+        " of " +
+        T.map(tabName).join(", ") +
+        " Switched" +
+        (b
+          ? " (" +
+            BLUR.filter(k => b.who[k] !== k)
+              .map(k => b.who[k] + " works as " + k)
+              .join(", ") +
+            ")"
+          : " back")
+      );
+    }
+  },
+  always: {
+    caps(st, C) {
+      const b = st.cur && st.cur.blur;
+      if (!b) return;
+      ["MM", "MR", "SP"].forEach(k => {
+        if (b.d[k]) C.stats[k] = (C.stats[k] | 0) + b.d[k];
+      });
+      if (b.d.PP) C.ppMax = Math.max(1, C.ppMax + b.d.PP);
+    },
+    sync(st) {
+      const b = st.cur.blur;
+      if (!b) return;
+      if (b.hpMax) {
+        dupPoolSync(st, 1);
+        if (st.hp["Main Body"] > 0) delete b.z;
+      }
+      const A = tabOf(b.by);
+      if (!A || !sealNow("Decarabia", A)) {
+        blurEnd(st);
+        bcLog(st, "Blurred Horizon", "Decarabia is gone: every Main Stat has its own Mechanics again");
+      }
+    },
+    hurt(st, p, part, d) {
+      if (d > 0 && st.cur.blur) delete st.cur.blur.z;
+    },
+    defeatAt: (st, sC) => (st.cur.blur && st.cur.blur.z && sC.hpOf("Main Body") <= 0 ? "no" : undefined),
+    battleEnd: blurEnd
+  }
+});

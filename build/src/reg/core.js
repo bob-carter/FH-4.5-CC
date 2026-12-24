@@ -710,7 +710,8 @@ function itemActive(o) {
 }
 REG_LIVE = true;
 const regOrd = (R, key) => (R.orders && R.orders[key] != null ? R.orders[key] : +R.order || 0);
-const REG_INNER = 20; // "slot@in" = the Blessing & Curse band (10 to 20), "slot@out" = 20 and up
+const REG_INNER = 20; // "slot@in" = the Blessing & Curse band (10 to 20), "slot@out" = 20 and up.
+// A split slot's first phase starts below 10 ("slot@-20"): an entry with a low order runs too (v0.7.304.0)
 const regBand = lv => {
   if (!lv) return [-Infinity, Infinity];
   if (lv === "in") return [10, REG_INNER];
@@ -1018,7 +1019,7 @@ function bcSemen(t, hole, A) {
   if (stillOn(t)) return "Stillness: no Effects From Semen";
   const guard = !!regFirst("semenGuard", t, hole, A),
     out = [];
-  ["@in", "@out"].forEach(lv => {
+  ["@-20", "@out"].forEach(lv => {
     out.push(...regFire("semen" + lv, t, hole, A, guard));
     if (A) out.push(...regFire("cum" + lv, A, hole, t));
   });

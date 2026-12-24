@@ -2051,6 +2051,13 @@
    "cleared": [
     "battleEnd"
    ]
+  },
+  "blur": {
+   "lifetime": "battle",
+   "note": "Decarabia, Blurred Horizon: which Main Stat has the Mechanics of which",
+   "cleared": [
+    "battleEnd"
+   ]
   }
  }
 }

@@ -12255,58 +12255,6 @@
    "s": "text",
    "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Blurred Horizon|The Summoner can Switch the Effects and Mechanics of Any Two of the following Main Stats on a Charac": {
-   "s": "text",
-   "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Blurred Horizon|Anything with the Mechanics of HP will, once Reduced to Zero, will have the Same Penalty as their Ma": {
-   "s": "text",
-   "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Blurred Horizon|Ex:": {
-   "s": "text",
-   "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Blurred Horizon|- Summoner Switches the Effects of HP and MM on Enemy A. Any Damage Enemy A takes will instead be su": {
-   "s": "text",
-   "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Blurred Horizon|Anything with the Mechanics of MM will be Replenished by anything that recovers Mana.": {
-   "s": "text",
-   "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Blurred Horizon|Ex: #2": {
-   "s": "text",
-   "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Blurred Horizon|- Summoner Switches the Effects of PP and MM on Character A. Their MR, instead of Replenishing their": {
-   "s": "text",
-   "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Blurred Horizon|Dice Size based on HP, MM, or PP will Switch to the Stat had it had its Mechanics Switched with.": {
-   "s": "text",
-   "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Blurred Horizon|Ex: #3": {
-   "s": "text",
-   "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Blurred Horizon|- Summoner Switches the Effects of MR and MM on Character A with Mana Powered. Their Dice Size will ": {
-   "s": "text",
-   "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Blurred Horizon|Anything with a Cost that uses a Certain Stat will take from the Stat that had its Mechanics Switche": {
-   "s": "text",
-   "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Blurred Horizon|Ex: #4": {
-   "s": "text",
-   "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Blurred Horizon|- Summoner Switches the Effects of PP and MM on Character A. Character A Casts a Spell, its Cost is ": {
-   "s": "text",
-   "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A Noble Man riding a Winged Horse.": {
    "s": "text",
    "why": "Seal Seere: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"

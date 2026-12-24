@@ -1227,7 +1227,7 @@ function moreDamage(p, part, d0) {
     r.d *= 2;
     r.txt += "Shadowless ×2 · ";
   }
-  band("20-20.04");
+  band("-20.04");
   let d = r.d,
     txt = r.txt;
   // Block with an Item other than a Shield (item.blockTake: handled in incAccept): its OD takes it,
@@ -1282,7 +1282,7 @@ function moreAfterHit(p) {
 function moreDefended(p, k) {
   const A = tabOf(p.fromId);
   let t = regText(regFire("defended@20-30", ST, p, k, A));
-  if (A) t += regText(regFire("missed@20-30", A, p, k, ST));
+  if (A) t += regText(regFire("missed@-30", A, p, k, ST));
   t += regText(regFire("defended@30-", ST, p, k, A));
   if (A) t += regText(regFire("missed@30-", A, p, k, ST));
   return t;

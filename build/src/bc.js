@@ -282,7 +282,7 @@ function bcLewd(p) {
 }
 // a defence succeeded (k = the roll used)
 function bcDefended(p, k) {
-  return regText(regFire("defended@in", ST, p, k, tabOf(p.fromId)));
+  return regText(regFire("defended@-20", ST, p, k, tabOf(p.fromId)));
 }
 // Sensitivity Roll start, caused by another character (return text to skip the roll)
 function bcSensSkip(label) {
@@ -320,7 +320,7 @@ function bcPenalty(mods, total) {
 function bcSensPost(total, chart, label) {
   delete ST.cur.lajja;
   delete ST.cur.sensIgnore;
-  return regJoin("", regFire("sensResult@in", ST, total, chart, label));
+  return regJoin("", regFire("sensResult@-20", ST, total, chart, label));
 }
 // this character's own Forced Ejaculation: returns the Mana loss to apply
 function bcEjacMana(st, mana) {
@@ -342,7 +342,7 @@ function bcBattleStart(st) {
   return regFire("battleStart", st).filter(x => typeof x === "string");
 }
 function bcBattleEnd(st) {
-  regFire("battleEnd@in", st);
+  regFire("battleEnd@-20", st);
 }
 // start of a turn (End Turn): rows All-Mother disabled come back, then the records; Glow keeps them from hiding
 function bcTurnStart(st, notes) {
