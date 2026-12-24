@@ -5,7 +5,7 @@
 // item has OD (o.paStop marks one that can't now; itemActive reads it, as for Power Armor's o.paIn in reg/tech.js). Enhanced / Malice
 // Infused Traits work On or Off; a Tsukumogami Soul has its own 1 AP switch (m.paSoulOff). Metallic Frame: any part, no limit;
 // Cybernetics: the cybernetic parts, as many as its Mods
-const isInteg = o => !!o && !!(o.paIn || o.bpIn);
+const isInteg = o => !!o && !!(o.paIn || o.bpIn || o.adPart); // adPart: a limb with Armed & Dangerous (reg/soul-a-d.js)
 const integChar = st =>
   (st.chars || []).find(o => o.on !== false && BYKEY[o.key] && (REGS[BYKEY[o.key].n] || {}).integrates) || null;
 const integRec = st => {

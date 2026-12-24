@@ -571,7 +571,10 @@ REG("Something of Note", {
 // and against Distant unless the Character has Sharpshooter, which instead gives +10 against Far and Distant. A copy counts
 // when it is the Attack's weapon, or for "Unarmed / all EPD" (every equipped weapon adds its EPD then).
 const wpnOn = (st, o, key) =>
-  key === "ATT" && !st.roll.type.startsWith("SPELL:") && (!st.roll.weapon || st.roll.weapon === o.id);
+  key === "ATT" &&
+  !st.roll.type.startsWith("SPELL:") &&
+  (!st.roll.weapon || st.roll.weapon === o.id) &&
+  !adUnwilling(st); // Armed & Dangerous: never uses a Weapon
 const wpnEra = o => ["Antiquated", "Modern", "Energy"][(o.tier2 | 0) % 3],
   wpnRanged = o => (o.tier2 | 0) >= 3;
 // a Weapon's chosen Physical Status Effect (Knock Down needs a Two-Handed one); proficient: any; skill issue: none

@@ -54,6 +54,7 @@ X("Toxicology",{},{t:[["Toxic Trip",{}],["Mana Madness",{}],["Primrose Path",{}]
 X("Shinobi No Jutsu",{ATT:-20,GRA:-20},{_from:"Physical Roll it’s being applied to."});   // its own heading, not the Toxicology table row
 X("Talisman User",{},{inc:"Magic Null,One Spell Pony"});
 X("Item Proficiency",{},{inc:"Refined Automatonic Pacification Equipment (R.A.P.E)",k:["Weapon User","Shield Bearer","Consumable Connoisseur","Explosive Crash","Medical Mending","Special Ammo","Clothing","Accessory","Ordinary","Supernatural","High Tech","Pacification Equipment","Something","Unique"].flatMap(c=>[["Proficient: "+c,{},1],["Skill Issue: "+c,{},1]]),note:"Up to three proficiencies, each paired with a Skill Issue."});
+X("Armed & Dangerous",{});
 X("Sharpshooter",{},{inc:"Vacuum Blast"});
 X("Popularity Contest",{},{fl:{dice:"SP"}});
 X("Style Is Substance",{},{c:[["Aesthetic Weight bonus (Max SP ×2)",{"SP*":2}],["Aesthetic Weight penalty (Max SP ½)",{"SP/":2}]]});

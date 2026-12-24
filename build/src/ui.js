@@ -509,7 +509,7 @@ function renderS2() {
       hasHair(ST) && (hairActs(ST) || ST.bound.Hair) ? [["Hair", "Hair" + (ST.bound.Hair ? " (bound)" : "")]] : []
     );
   const weapons = ST.items
-    .filter(i => i.eq && !i.dropped && itemIs(i, "weapon") && heldReady(i))
+    .filter(i => i.eq && !i.dropped && itemIs(i, "weapon") && heldReady(i) && !adUnwilling(ST))
     .map(i => [i.id, (i.label || "Weapon") + " · " + (tierOf(BYKEY[i.key], i, 1) || ["?"])[0]]);
   const rtype = R.type;
   const isRoll = ROLLS.includes(rtype);

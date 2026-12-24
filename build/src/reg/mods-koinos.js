@@ -8,13 +8,17 @@ const koinosWorn = st =>
 function masteryItem(st, n) {
   if (!st || !st.chars) return null;
   return (
-    koinosWorn(st).find(o => tsukuHas(o, n, "Mastery") && (recOf(st, n) || blessedHas(o, "Divine Knowledge"))) || null
+    koinosWorn(st).find(
+      o =>
+        tsukuHas(o, n, "Mastery") && (n !== AD || adWearable(o)) && (recOf(st, n) || blessedHas(o, "Divine Knowledge"))
+    ) || null
   );
 }
 // Refined Gold improves every Soul Characteristic the character has: the Koinos Kosmos half of its table is the Mastery table
 const masteryOn = (st, n) => !!masteryItem(st, n) || refinedHas(st, n);
 // Endow Battle Dancer: the item must be equipped to the Legs to lend it
-const koinosGrantOK = (o, n, mode) => !(mode === "Endow" && n === "Battle Dancer" && !/Leg/.test(o.slot || ""));
+const koinosGrantOK = (o, n, mode) =>
+  !(mode === "Endow" && n === "Battle Dancer" && !/Leg/.test(o.slot || "")) && !(n === AD && !adWearable(o));
 function endowItem(st, n) {
   if (!st || !st.chars || recOf(st, n)) return null;
   return koinosWorn(st).find(o => tsukuHas(o, n, "Endow") && koinosGrantOK(o, n, "Endow")) || null;

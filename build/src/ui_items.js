@@ -160,20 +160,21 @@ function modPanel(list, i, o, isCloth) {
   const avail = ITEMMODS.filter(
     m =>
       modEligible(m.n, it) &&
+      !o.adPart && // Armed & Dangerous: chosen on the Characteristic
       (!o.prosOf || PROS_MODS.includes(m.n)) &&
       !o.mods.some(x => x.n === m.n || modExcl(m.n, x.n)) &&
       !modCreationBlock(ST, o, m.n)
   );
-  return `<div class="card" style="margin-top:8px;background:var(--panel)"><h4>Modifications <span class="r small muted">${modCost(o)} pts</span></h4>
+  return `<div class="card" style="margin-top:8px;background:var(--panel)"><h4>Modifications <span class="r small muted">${o.adPart ? "paid by Sacrifice" : modCost(o) + " pts"}</span></h4>
    ${
      o.mods
        .map((m, j) => {
          const def = ITEMMODS.find(x => x.n === m.n);
-         return `<div style="border-top:1px solid var(--line);padding:8px 0"><div class="flex"><b>${esc(m.n)}</b>${implChip({ n: m.n })}<span class="tiny muted">${def ? def.cost + " pts" : ""}</span><button class="sm danger" style="margin-left:auto" data-a="rmMod" data-list="${list}" data-i="${i}" data-j="${j}">Remove</button></div>${modOptionsHTML(list, i, j, m, isCloth, o)}${def ? `<details class="more"><summary>Rules ▾</summary><div class="entry-text">${esc(def.t)}</div></details>` : ""}</div>`;
+         return `<div style="border-top:1px solid var(--line);padding:8px 0"><div class="flex"><b>${esc(m.n)}</b>${implChip({ n: m.n })}${o.adPart ? "" : `<span class="tiny muted">${def ? def.cost + " pts" : ""}</span><button class="sm danger" style="margin-left:auto" data-a="rmMod" data-list="${list}" data-i="${i}" data-j="${j}">Remove</button>`}</div>${modOptionsHTML(list, i, j, m, isCloth, o)}${def ? `<details class="more"><summary>Rules ▾</summary><div class="entry-text">${esc(def.t)}</div></details>` : ""}</div>`;
        })
        .join("") || `<div class="small muted">No modifications.</div>`
    }${o.formWas || o.mods.some(m => m && m.form) ? `<div class="small" style="margin-top:4px">${chk(`${list}.${i}.keepForm`, !!o.keepForm, "Keep the Changed Form after the Battle (the Owner's choice)")}</div>` : ""}
-   <div class="row" style="margin-top:6px"><div>${sel("", [["", "+ Add modification…"]].concat(avail.map(m => [m.n, m.n + " (" + m.cost + " pts)"])), "", `id="addMod-${list}-${i}"`)}</div><div class="shrink"><button class="sm" data-a="addMod" data-list="${list}" data-i="${i}">Add</button></div></div></div>`;
+   ${o.adPart ? "" : `<div class="row" style="margin-top:6px"><div>${sel("", [["", "+ Add modification…"]].concat(avail.map(m => [m.n, m.n + " (" + m.cost + " pts)"])), "", `id="addMod-${list}-${i}"`)}</div><div class="shrink"><button class="sm" data-a="addMod" data-list="${list}" data-i="${i}">Add</button></div></div>`}</div>`;
 }
 function clothPresetSelect() {
   const groups = {};
@@ -271,6 +272,7 @@ function itemCardHTML(o, i) {
   const e = BYKEY[o.key];
   if (!e) return "";
   normMods(o);
+  if (o.adPart) return `<div class="card"><b>${esc(itemName(o))}</b>${adCard(o, i)}</div>`;
   const ip = itemProps(e, o);
   return `<div class="card ${o.dropped ? "muted" : ""}"><div class="flex"><b>${esc(e.n)}</b>${implChip(e)}<span class="tiny muted">${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}</span>${o.dropped || (o.eq && e.g === "Apparel") ? "" : `<button class="sm" data-a="dropOwn" data-i="${i}" style="margin-left:auto" data-tip="Put it on the ground at your Position (0 AP). Anyone there can pick it up.">Drop</button>`}<button class="sm danger" data-a="rmEntry" data-k="items" data-i="${i}" style="${o.dropped || (o.eq && e.g === "Apparel") ? "margin-left:auto" : ""}">Remove</button></div>
      ${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}
@@ -579,6 +581,16 @@ function useItemNow(i) {
       commit();
       return;
     }
+  }
+  const dny = denyNow(ST, "Neutral"); // Denied (reg/physical.js): the use is stopped, its cost spent, the Item kept
+  if (dny) {
+    if (auto("abilityCost")) {
+      if (c.AP) ST.cur.ap -= c.AP;
+      if (c.MM) manaSpend(ST, c.MM);
+    }
+    log(itemName(o), dny);
+    commit();
+    return;
   }
   let res = o.manual
     ? "used (by hand: apply its effect from the rule text)"

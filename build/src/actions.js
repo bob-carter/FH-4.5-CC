@@ -201,6 +201,13 @@ function afterBind(path, val) {
       note(neutralOff(ST) + ".");
       return;
     }
+    const dny = m && o && ST.cur.inBattle ? denyNow(ST, "Neutral") : ""; // Denied (reg/physical.js)
+    if (dny) {
+      o.eq = !val;
+      if (auto("equipAP")) ST.cur.ap = Math.max(0, ST.cur.ap - neutralAP(ST, 1)[0]);
+      log((val ? "Equip " : "Unequip ") + (m[1] === "items" ? itemName(o) : o.name), dny);
+      return;
+    }
   }
   {
     const m = path.match(/^clothes\.(\d+)\.(eq|layer)$/);
@@ -250,9 +257,11 @@ function afterBind(path, val) {
     if (lp) ST.roll.part = lp;
   }
   if (path === "roll.part" && val) {
-    const w = heldNow(ST)
-      .concat(integOn(ST, val).filter(itemActive))
-      .find(o => itemIs(o, "weapon") && slotParts(o.slot).includes(val));
+    const w =
+      !adUnwilling(ST) &&
+      heldNow(ST)
+        .concat(integOn(ST, val).filter(itemActive))
+        .find(o => itemIs(o, "weapon") && slotParts(o.slot).includes(val));
     if (w) ST.roll.weapon = w.id;
   }
   {
@@ -831,11 +840,15 @@ function doCombatRoll() {
           incD ? { incant: 1 } : {}
         )
       );
-    const fx = incD
-      ? " · Incantation: its effects come on their Next Turn (Damage or an Oral Lewd interrupts it)"
-      : sgD
-        ? " · Singularity: its effects are delayed " + sgD + " Turns (to Turn " + (ST.cur.turn + sgD) + ")"
-        : spellFx(ts) + castFx(ts, c);
+    const dny = denyNow(ST, "Neutral"); // Denied (reg/physical.js)
+    if (dny && sgD) ST.cur.singQ.pop();
+    const fx = dny
+      ? " · " + dny
+      : incD
+        ? " · Incantation: its effects come on their Next Turn (Damage or an Oral Lewd interrupts it)"
+        : sgD
+          ? " · Singularity: its effects are delayed " + sgD + " Turns (to Turn " + (ST.cur.turn + sgD) + ")"
+          : spellFx(ts) + castFx(ts, c);
     cyAbsorb(ST, c, fxTargets(ts));
     CY_JUST = null;
     talismanUse(tsTier(ts));
@@ -1629,6 +1642,7 @@ function doCombatRoll() {
       N[k] = U[k] === ST.cur.turn ? Math.max(1, N[k] | 0) + 1 : 1;
     } else if (ST.cur.srTwice) delete ST.cur.srTwice[k];
     U[k] = ST.cur.turn;
+    againSpend(ST, "s:" + k);
   }
   if (type === "BAR" && auto("barrierMana")) {
     const bc = manaAdj(raw, false);

@@ -428,7 +428,7 @@ function bpCompose(s, open, spells, specials, reac) {
   bpDefaults(s);
   let wth = "";
   if (cxpRollAs() === "ATT") {
-    const W = s.items.filter(i => i.eq && !i.dropped && itemIs(i, "weapon") && heldReady(i));
+    const W = s.items.filter(i => i.eq && !i.dropped && itemIs(i, "weapon") && heldReady(i) && !adUnwilling(s));
     if (W.length)
       wth += bpSelRow(
         "Weapon",
@@ -832,7 +832,7 @@ const bpRow = (lab, inner) => `<div class="bplbl">${esc(lab)}</div><div class="b
 function bpDefaults(s) {
   const R = s.roll;
   const okPart = p => !!p && !s.bound[p] && (!C.parts.some(x => x.n === p) || C.hpOf(p) > 0);
-  const W = s.items.filter(i => i.eq && !i.dropped && itemIs(i, "weapon") && heldReady(i));
+  const W = s.items.filter(i => i.eq && !i.dropped && itemIs(i, "weapon") && heldReady(i) && !adUnwilling(s));
   const Wok = W.filter(i => okPart(i.slot));
   if (cxpRollAs() === "ATT" && !R.weaponPick && Wok.length && !Wok.some(i => i.id === R.weapon)) R.weapon = Wok[0].id;
   const U = cxpUsing((S2_PARTS.using || []).map(([v, l]) => [v, l])).map(([v]) => v);

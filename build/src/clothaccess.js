@@ -395,7 +395,9 @@ function itemAimList(t) {
     seer = t !== ST && regRule(ST, "truthSeer"); // Truth Seeker: Hidden Compartment and the storages are ignored
   const L = (t.items || [])
     .concat(G)
-    .filter(o => BYKEY[o.key] && (seer || (!o.hidden && !o.stored)) && !itemNoAim(t, o) && !wearHidden(t, o))
+    .filter(
+      o => BYKEY[o.key] && !o.adPart && (seer || (!o.hidden && !o.stored)) && !itemNoAim(t, o) && !wearHidden(t, o)
+    )
     .map(o => {
       const ip = itemProps(BYKEY[o.key], o),
         od = o.od ?? ip.od,

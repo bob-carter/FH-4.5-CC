@@ -461,6 +461,14 @@ async function moveTo(st, tg, to) {
   )
     return;
   st.cur.ap = Math.max(0, st.cur.ap - neutralAP(st, cost)[0]); // Neutral Action: Strenuous / Worthwhile Effort
+  {
+    const dny = denyNow(st, "Neutral"); // Denied (reg/physical.js)
+    if (dny) {
+      st.log.unshift({ title: "Move " + to, body: dny + " · −" + cost + " AP", turn: st.cur.turn, t: Date.now() });
+      commit();
+      return;
+    }
+  }
   if ((challenged || hz) && st.cur.inBattle && moveChalStart(st, g, tg, to, d, hz)) {
     commit();
     return;

@@ -1182,30 +1182,6 @@
    "L"
   ],
   [
-   "Armed & Dangerous",
-   "Nothing yet: new in the rulebook of 2026-12-24.",
-   "The whole Characteristic, with its Boosts.",
-   "M"
-  ],
-  [
-   "Burrow!",
-   "Nothing yet: new in the rulebook of 2026-12-24.",
-   "The whole Trait, with its Boost.",
-   "M"
-  ],
-  [
-   "Another One",
-   "Nothing yet: new in the rulebook of 2026-12-24.",
-   "The whole Trait, with its Boost.",
-   "S"
-  ],
-  [
-   "Denied",
-   "Nothing yet: new in the rulebook of 2026-12-24.",
-   "The whole Trait, with its Boost.",
-   "S"
-  ],
-  [
    "Pyrokinesis",
    "Nothing yet: new in the rulebook of 2026-12-24.",
    "All 8 of its Traits.",
@@ -1315,10 +1291,6 @@
   "Armless": "Divine Right Hand",
   "Battle Dancer": "Fresh Flora",
   "O.R.A.L. (Oxygen Recycler Artificial Lung)": "Funny Funga",
-  "Tsukumogami": "Armed & Dangerous",
-  "Dedicated Warrior": "Burrow!",
-  "Soul Rend": "Armed & Dangerous",
-  "Refined Gold": "Armed & Dangerous",
   "Magic: Advanced Techniques": "Pyrokinesis",
   "Base: Non-Human Parts": "Fresh Flora",
   "Base: Escape Roll": "Fresh Flora",
@@ -1339,7 +1311,6 @@
   "Body: Preventing & Removing Mushroom Host": "Funny Funga",
   "Body: Edible Cap": "Funny Funga",
   "Body: Mushroom Piece": "Funny Funga",
-  "Soul: Armed & Dangerous": "Armed & Dangerous",
   "Magic: Heat Wave": "Pyrokinesis",
   "Magic: Microwave": "Pyrokinesis",
   "Magic: Sun Spot": "Pyrokinesis",
@@ -1384,10 +1355,7 @@
   "Magic: Temperature Dial": "Hydrokinesis",
   "Magic: Water Abstraction": "Hydrokinesis",
   "Magic: Dense Pressure": "Hydrokinesis",
-  "Magic: Harmless Splash": "Hydrokinesis",
-  "Physical: Burrow!": "Burrow!",
-  "Physical: Another One": "Another One",
-  "Physical: Denied": "Denied"
+  "Magic: Harmless Splash": "Hydrokinesis"
  },
  "leftover": {},
  "nothing": {

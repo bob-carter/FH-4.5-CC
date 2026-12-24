@@ -27,8 +27,8 @@ function bgMeter(lab, v, max, sub, cls) {
 function bgPage() {
   const spent = gearSpent(),
     mana = gemItems(ST).reduce((a, o) => a + (o.gemMM | 0), 0),
-    eqN = ST.items.filter(o => o.eq && !o.dropped).length + ST.clothes.filter(c => c.eq !== false).length,
-    all = ST.items.length + ST.clothes.length;
+    eqN = ST.items.filter(o => o.eq && !o.dropped && !o.adPart).length + ST.clothes.filter(c => c.eq !== false).length,
+    all = ST.items.filter(o => !o.adPart).length + ST.clothes.length;
   const bud = gearBudget();
   const meters = `<div class="bgms">${bgMeter("Creation budget", spent, bud, spent < bud ? `${bud - spent} points left (convertible to EP)${gearEPBtn(bud - spent)}` : spent > bud ? '<span class="badline">Over budget</span>' : "all spent", spent > bud ? "bad" : "")}${bgMeter("Weight", C.weight, C.stats.WC, C.over ? `<span class="badline">Encumbered: −${2 * C.over} to rolls</span>` : "Over Weight Capacity gives penalties", C.over ? "bad" : "")}${bgMeter("Item Mana", mana, C.stats.ACCMM | 0, "Stored in Gemstones, jewelry, piercings, batteries")}${bgMeter("Equipped", eqN, all, all - eqN ? all - eqN + " not equipped" : "")}</div>`;
   const add = ST.ui.bgAdd || "";
@@ -59,22 +59,24 @@ function bgItemRow(o, i) {
   const e = BYKEY[o.key],
     ip = itemProps(e, o),
     open = !!(ST.ui.bgOpen || {})["i:" + (o.id || i)];
-  const where = isInteg(o)
-    ? "Integrated" + (o.bpIn ? " · " + o.bpIn : "") + (o.eq ? " · On" : " · Off")
-    : o.dropped
-      ? "on the ground"
-      : o.stored
-        ? "stored"
-        : o.eq
-          ? ip.held
-            ? "held · " + (o.slot || "no free limb")
-            : ip.ins
-              ? "inserted · " + (o.slot || "Pussy")
-              : "worn"
-          : "carried";
+  const where = o.adPart
+    ? "their " + o.adPart + (o.paStop ? " · not working now" : "")
+    : isInteg(o)
+      ? "Integrated" + (o.bpIn ? " · " + o.bpIn : "") + (o.eq ? " · On" : " · Off")
+      : o.dropped
+        ? "on the ground"
+        : o.stored
+          ? "stored"
+          : o.eq
+            ? ip.held
+              ? "held · " + (o.slot || "no free limb")
+              : ip.ins
+                ? "inserted · " + (o.slot || "Pussy")
+                : "worn"
+            : "carried";
   const q = o.qty || 1;
   const quick = [
-    !o.dropped && !o.stored
+    !o.dropped && !o.stored && !o.adPart
       ? o.paIn
         ? `<button class="sm" data-a="paItemTog" data-id="${o.id}">${o.eq ? "Toggle Off" : "Toggle On"}</button>`
         : `<button class="sm" data-a="bgEq" data-i="${i}">${o.bpIn ? (o.eq ? "Toggle Off" : "Toggle On") : o.eq ? "Unequip" : "Equip"}</button>`
@@ -84,9 +86,11 @@ function bgItemRow(o, i) {
     !o.dropped && !isInteg(o) && !(o.eq && e.g === "Apparel")
       ? `<button class="sm" data-a="dropOwn" data-i="${i}" title="Put it on the ground at your Position (0 AP)">Drop</button>`
       : "",
-    `<button class="sm danger" data-a="rmEntry" data-k="items" data-i="${i}" aria-label="Remove ${esc(itemName(o))}">✕</button>`
+    o.adPart
+      ? ""
+      : `<button class="sm danger" data-a="rmEntry" data-k="items" data-i="${i}" aria-label="Remove ${esc(itemName(o))}">✕</button>`
   ].join("");
-  return `<details class="bgrow ig-${bgSlug(e.g)} ${o.dropped ? "off" : ""}" data-a="bgOpen" data-k="i:${esc(o.id || i)}" ${open ? "open" : ""}><summary><span class="bgnw"><span class="bgic" aria-hidden="true" title="${esc(e.g)}">${BG_IC[e.g] || "•"}</span><span class="bgn"><b>${esc(itemName(o))}</b>${implChip(e, 1)}<span class="tiny muted">${itemName(o) !== e.n ? esc(e.n) + " · " : ""}${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}</span></span></span><span class="bgtags"><span class="bptag ${o.eq && !o.dropped ? "on" : ""}">${esc(where)}</span>${q > 1 ? `<span class="bptag">×${q}</span>` : ""}<span class="bptag">W ${ip.w * q}</span>${ip.od ? `<span class="bptag">OD ${o.od ?? ip.od}/${ip.od}</span>` : ""}${ip.dn ? `<span class="bptag">DN d${ip.dn}</span>` : ""}${o.gold ? `<span class="bptag" title="Berith, All That Glitters: Quadruple Weight, Quarter OD, its Abilities are Disabled">Gold</span>` : ""}</span><span class="bgq">${quick}</span></summary><div class="bgbody">${bgItemDetail(o, i)}</div></details>`;
+  return `<details class="bgrow ig-${bgSlug(e.g)} ${o.dropped ? "off" : ""}" data-a="bgOpen" data-k="i:${esc(o.id || i)}" ${open ? "open" : ""}><summary><span class="bgnw"><span class="bgic" aria-hidden="true" title="${esc(e.g)}">${BG_IC[e.g] || "•"}</span><span class="bgn"><b>${esc(itemName(o))}</b>${implChip(e, 1)}<span class="tiny muted">${o.adPart ? "Soul · Koinos Kosmos" : `${itemName(o) !== e.n ? esc(e.n) + " · " : ""}${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}`}</span></span></span><span class="bgtags"><span class="bptag ${o.eq && !o.dropped ? "on" : ""}">${esc(where)}</span>${q > 1 ? `<span class="bptag">×${q}</span>` : ""}<span class="bptag">W ${ip.w * q}</span>${ip.od && !o.adPart ? `<span class="bptag">OD ${o.od ?? ip.od}/${ip.od}</span>` : ""}${ip.dn ? `<span class="bptag">DN d${ip.dn}</span>` : ""}${o.gold ? `<span class="bptag" title="Berith, All That Glitters: Quadruple Weight, Quarter OD, its Abilities are Disabled">Gold</span>` : ""}</span><span class="bgq">${quick}</span></summary><div class="bgbody">${bgItemDetail(o, i)}</div></details>`;
 }
 
 // ---- Clothing & Armor: what covers each body part, then each piece
@@ -259,6 +263,7 @@ document.addEventListener(
 const bgSw = (bind, on, lab, title) =>
   `<label class="bbswl" ${title ? `title="${esc(title)}"` : ""}><span class="bpsw"><input type="checkbox" data-bind="${bind}" ${on ? "checked" : ""}><span></span></span>${esc(lab)}</label>`;
 function bgItemDetail(o, i) {
+  if (o.adPart) return adCard(o, i);
   const e = BYKEY[o.key];
   if (!e) return "";
   normMods(o);

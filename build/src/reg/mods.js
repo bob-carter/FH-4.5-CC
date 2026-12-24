@@ -327,6 +327,8 @@ MOD("Tsukumogami", {
         h += `<div style="margin-top:4px"><button class="sm" data-a="giftToggle" data-b="${b}" data-k="${gk}">${m[gk] ? "Gift is On: turn Off" : "Gift is Off: turn On"}${inBattle() ? " (1 AP)" : ""}</button> <span class="tiny muted">works from anywhere in the inventory</span></div>`;
       if (soul && m[mk] === "Endow" && soul.n === "Battle Dancer" && !/Leg/.test(x.o.slot || ""))
         h += `<div class="warnline">Endowed Battle Dancer only works with the item equipped to the Legs.</div>`;
+      if (soul && soul.n === AD)
+        h += m[mk] === "Mastery" ? (adWearable(x.o) ? "" : adLentUI(ST, x.o, m, b)) : adLentUI(ST, x.o, m, b);
       if (soul && m[mk] === "Endow" && soul.n === "Hard Worker") {
         const w = hwEndowWarn(ST);
         if (w) h += `<div class="warnline">${esc(w)}</div>`;
@@ -403,7 +405,7 @@ MOD("Deadly Shape", {
       x.m.shape || ""
     ) +
     (x.m.shape && !dsShape(ST, x.o)
-      ? `<div class="warnline small">⚠ ${x.m.shape} requires a Melee Weapon capable of ${DS_NEEDS[x.m.shape].join(", ").replace(/, ([^,]*)$/, " or $1")}: pick that Status Effect on the Weapon</div>`
+      ? `<div class="warnline small">⚠ ${x.m.shape} requires ${x.o.adPart ? "a limb" : "a Melee Weapon"} capable of ${DS_NEEDS[x.m.shape].join(", ").replace(/, ([^,]*)$/, " or $1")}: pick that Status Effect on the Weapon</div>`
       : "") +
     x.desc(
       {
@@ -520,7 +522,7 @@ const MOD_ONE = {
   "Sentimental Memento": "a Sentimental Memento",
   "Artifact of Power": "given Artifact of Power"
 };
-const gearAll = st => (st.items || []).concat(st.clothes || []);
+const gearAll = st => (st.items || []).filter(o => !o.adPart).concat(st.clothes || []); // not Armed & Dangerous's limbs
 // a Curse Roll that lands on an Item (Phase 3, C1; user 2026-11-28): a Curse picked as for a character (the owner's Favored list,
 // else every Curse) at the roll's Strength, ± Fundamental Force Imbalance's Vehement rows on the item, kept in o.curses
 // [{key, str, by}] (a stronger roll raises it). A Miracle Item's Blessing in the way (the Blessing that counters the Curse) is

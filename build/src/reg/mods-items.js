@@ -189,6 +189,7 @@ const DS_NEEDS = {
 };
 // the Physical Status Effects a Weapon is capable of (Weapon User: its chosen one; Item Proficiency: any)
 function dsStats(st, o) {
+  if (o.adPart) return [adStat(st, o.adPart)].filter(Boolean); // Armed & Dangerous: the limb's own
   if ((BYKEY[o.key] || {}).n !== "Weapon User") return [];
   const pf = ipState(st, o);
   if (pf.bad.has("Weapon User")) return [];
@@ -212,6 +213,12 @@ function dsWear(p, d, why) {
   const A = tabOf(p.fromId),
     o = A && (A.items || []).find(x => x.id === p.dsW);
   if (!o || idealOn(o, "Immortal")) return;
+  if (o.adPart) {
+    const t = why + ": " + adWear(A, o.adPart, d);
+    A.log.unshift({ title: "Deadly Shape: " + p.ds, body: t, turn: A.cur.turn, t: Date.now() });
+    p._dsTxt = (p._dsTxt ? p._dsTxt + " · " : "") + t;
+    return;
+  }
   const mx = itemProps(BYKEY[o.key], o).od | 0,
     was = o.od ?? mx;
   if (was <= 0) return;
@@ -265,7 +272,11 @@ REG("Deadly Shape", {
     send(st, P) {
       if (P.type !== "ATT" || P.textSpell) return;
       const w = (st.items || []).find(
-        o => itemActive(o) && modOn(o, "Deadly Shape") && wpnOn(st, o, "ATT") && dsShape(st, o)
+        o =>
+          itemActive(o) &&
+          modOn(o, "Deadly Shape") &&
+          (o.adPart ? adAtk(st, "ATT") === o.adPart : wpnOn(st, o, "ATT")) &&
+          dsShape(st, o)
       );
       if (!w) return;
       P.ds = dsShape(st, w);

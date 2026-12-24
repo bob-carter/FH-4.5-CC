@@ -1,9 +1,16 @@
-Full check: current v0.7.305.0 against HEAD (2220975)
-Goldens: 2438 / 2460 match; 22 new; 6 gone
+Full check: current v0.7.306.0 against HEAD (4adecfe)
+Goldens: 2468 / 2468 match
 Interactions: 26 / 26 match
-Tables: 2 differences (510 entries)
-  SR : key order differs
-  SR F.L.A.S.H (Focused Lust Activator and Sensitivity Heightener): added
-Rules: 3651 / 3651 pass
+Tables: 9 differences (511 entries)
+  ABIL : key order differs
+  ABIL Burrow!: added
+  ABIL Another One: added
+  ABIL Denied: added
+  RX : key order differs
+  RX Burrow!: added
+  RX Denied: added
+  AP_ONLY : key order differs
+  AP_ONLY Armed & Dangerous: added
+Rules: 3667 / 3667 pass
 Files: 71 / 71 pass
-FAILED in 260 s
+FAILED in 278 s

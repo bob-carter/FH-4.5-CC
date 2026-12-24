@@ -1439,6 +1439,12 @@ function compute(st) {
     }
     const gated = e.gate && !entryConds(e, o, false).some((c, i) => i === 0 && (o.c || {})[c[0]]);
     let base = (hasDW || formUp.includes(e)) && e.dw && e.dw.m ? e.dw.m : e.m || {};
+    // Armed & Dangerous: a Weapon they are Equipped with is never used, so no Extra Physical Damage from it
+    const noWpn = kind === "item" && itemRec(e).weapon && adUnwilling(st);
+    if (noWpn) {
+      const prev = scale;
+      scale = (k, v) => (k === "EPD" ? 0 : prev ? prev(k, v) : v);
+    }
     const heldPE = kind === "item" && e.g === "Pacification Equipment"; // its effects are for whoever it is applied to
     if (!gated) {
       if (!heldPE) addMods(base, src, { scale });
@@ -1504,7 +1510,17 @@ function compute(st) {
       addMods(mods || {}, src + ": " + label, { scale, extra: { cond: 1 } });
       if (forms) for (const k in forms) fpend.push([k, forms[k], src + ": " + label, o, scale]);
     });
-    if (kind === "item" && o.mods) modEffects(o, src, false, add, addMods, {});
+    if (kind === "item" && o.mods)
+      modEffects(
+        o,
+        src,
+        false,
+        noWpn ? (k, ...a) => (k === "EPD" ? undefined : add(k, ...a)) : add,
+        noWpn
+          ? (m, ...a) => addMods(Object.fromEntries(Object.entries(m).filter(([k]) => k !== "EPD")), ...a)
+          : addMods,
+        {}
+      );
   }
   curIt = null;
   curTent = null;

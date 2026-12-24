@@ -2058,6 +2058,34 @@
    "cleared": [
     "battleEnd"
    ]
+  },
+  "burT": {
+   "lifetime": "battle",
+   "note": "Burrow!: the turn they burrowed away from a Roll",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "burOut": {
+   "lifetime": "battle",
+   "note": "Burrow!: the turn a Top 20% Roll beat them (no more Burrowing away)",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "again": {
+   "lifetime": "battle",
+   "note": "Another One: uses Reactivated {name: {t: turn, n}}",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "againOK": {
+   "lifetime": "battle",
+   "note": "Another One: one more use let through {key: turn or battle}",
+   "cleared": [
+    "battleEnd"
+   ]
   }
  }
 }

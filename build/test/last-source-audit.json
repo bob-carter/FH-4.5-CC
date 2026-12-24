@@ -744,19 +744,6 @@
   },
   {
    "file": "SoulCharacteristics",
-   "kind": "unread",
-   "line": 2753,
-   "text": "Armed & Dangerous",
-   "n": 14,
-   "next": [
-    "After years of training, you have crafted your very own Body into a Weapon. Because of their dedicat",
-    "Only the following Item Modifications can be Chosen:",
-    "- Gemstone Accessory"
-   ],
-   "key": "SoulCharacteristics|unread|Armed & Dangerous"
-  },
-  {
-   "file": "SoulCharacteristics",
    "kind": "heading",
    "line": 2067,
    "text": "What Makes Up A Concoction",
@@ -1020,19 +1007,6 @@
   {
    "file": "PhysicalTraits",
    "kind": "unread",
-   "line": 330,
-   "text": "Burrow!",
-   "n": 5,
-   "next": [
-    "Active | Cost: 2 AP | Neutral Action | Must Be Grounded",
-    "Time to dig! They can tunnel straight down into the Earth, changing their Evaluation Level to Subsur",
-    "It can be used defensively, allowing them to Burrow underneath to avoid Offensive Actions instead of"
-   ],
-   "key": "PhysicalTraits|unread|Burrow!"
-  },
-  {
-   "file": "PhysicalTraits",
-   "kind": "unread",
    "line": 461,
    "text": "Deception",
    "n": 1,
@@ -1068,32 +1042,6 @@
     "What an impressive display! Each Pose made will Gain them +2 SP as long there is someone around to l"
    ],
    "key": "PhysicalTraits|unread|Style"
-  },
-  {
-   "file": "PhysicalTraits",
-   "kind": "unread",
-   "line": 861,
-   "text": "Another One",
-   "n": 4,
-   "next": [
-    "Active | Cost: 0 AP | Neutral Action",
-    "Wasn’t that awesome! Want to see me do it again? Spend 20 SP to reuse Any Characteristic or Trait st",
-    "Turn Limited Characteristics and Traits can only be Reactivated Once More within that Same Turn. Lik"
-   ],
-   "key": "PhysicalTraits|unread|Another One"
-  },
-  {
-   "file": "PhysicalTraits",
-   "kind": "unread",
-   "line": 870,
-   "text": "Denied",
-   "n": 3,
-   "next": [
-    "Active | Cost: 0 AP | Reactionary Or Neutral Action",
-    "Sorry, I can’t let you do that. Spend 20 SP to prevent One Neutral or Offensive Action from Any Near",
-    "Stylish Finisher"
-   ],
-   "key": "PhysicalTraits|unread|Denied"
   },
   {
    "file": "PhysicalTraits",

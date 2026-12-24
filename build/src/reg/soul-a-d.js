@@ -1337,3 +1337,226 @@ REG("Draconic Spirit", {
     }
   }
 });
+// ---- Armed & Dangerous (Doc of 2026-12-24): each Arm (with Battle Dancer each Leg) can have One Physical Status Effect and its own
+// Gemstone Accessory, Enhanced Armory and Deadly Shape, each for a Sacrifice of Max MM or Max SP. The record keeps the choices
+// (o.ad = {limb: {s: the Status Effect, sp: "MM" or "SP", m: {Modification: "MM" or "SP"}}}); a limb with a Modification has an Item
+// that is the limb itself (adPart = the limb), so the Modifications work as they do on any Item. It counts as Integrated (never
+// Dropped, Taken or Targeted), and stops while the limb is at 0 HP or the Soul is torn out (Soul Rend: the Sacrifices stay). What
+// wears down a Weapon (Deadly Shape) wears down the limb's HP. Weapons are never used: not in the Weapon pickers, no Extra Damage
+const AD = "Armed & Dangerous";
+const AD_COST = {
+  "Deadly Shape": [200, 4],
+  "Gemstone Accessory": [400, 8],
+  "Enhanced Armory": [800, 16]
+};
+const AD_STAT = [100, 2];
+const adUnwilling = st => hasName(st, AD);
+const adOwn = st => (st.chars || []).find(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === AD) || null;
+const adLimbOK = (st, n) => /Arm/.test(n) || (/Leg/.test(n) && hasName(st, "Battle Dancer"));
+const adLimbs = st =>
+  computeFor(st)
+    .parts.map(p => p.n)
+    .filter(n => adLimbOK(st, n));
+// "Only Wearable Items can be given a Tsukumogami Modification with Armed & Dangerous"
+const adWearable = it => {
+  const e = it && BYKEY[it.key];
+  if (!e) return !!(it && it.parts); // Clothing
+  const p = itemProps(e, it);
+  return !p.held && !p.ins;
+};
+// the limbs an Item lending the Soul is on: where it goes by itself, or the one picked on it (m.adL)
+function adLentLimbs(st, it, m) {
+  const all = computeFor(st).parts.map(p => p.n),
+    spot = it.key ? itemSpot(it) : "";
+  if (/^(Arms|Shoulders)$/.test(spot)) return all.filter(n => /Arm/.test(n));
+  if (/^(Legs|Hips)$/.test(spot)) return all.filter(n => /Leg/.test(n));
+  return m.adL && all.includes(m.adL) ? [m.adL] : [];
+}
+const adLent = st =>
+  adOwn(st)
+    ? []
+    : koinosWorn(st)
+        .concat((st.items || []).filter(o => !o.dropped && !itemActive(o)))
+        .filter(adWearable)
+        .flatMap(o =>
+          tsukuSouls(o)
+            .filter(s => s.n === AD && (s.mode === "Gift" ? (s.second ? s.m.giftOn2 : s.m.giftOn) : s.mode === "Endow"))
+            .filter(s => s.mode === "Gift" || !o.key || itemActive(o))
+            .map(s => ({ o, m: s.m }))
+        );
+// the Physical Status Effect of a limb ("" for none)
+function adStat(st, limb) {
+  const o = adOwn(st);
+  if (o) return o.rentK || !adLimbOK(st, limb) ? "" : ((o.ad || {})[limb] || {}).s || "";
+  const x = adLent(st).find(y => y.m.adS && adLentLimbs(st, y.o, y.m).includes(limb));
+  return x ? x.m.adS : "";
+}
+// the limb this Attack is made with (never a Spell, a held Weapon or another part)
+const adAtk = (st, key) =>
+  key === "ATT" && !String(st.roll.type || "").startsWith("SPELL:") && !st.roll.weapon && !curTraitSpell()
+    ? st.roll.part || ""
+    : "";
+const adItems = st => (st.items || []).filter(x => x.adPart);
+// Deadly Shape: the wear a Weapon would take, on the limb's HP (d: null = to Zero)
+function adWear(A, limb, d) {
+  const was = computeFor(A).hpOf(limb);
+  A.hp[limb] = d == null ? 0 : Math.max(0, was - d);
+  return limb + " HP " + was + " → " + A.hp[limb];
+}
+function adSync(st) {
+  const o = adOwn(st),
+    had = adItems(st);
+  if (!o) {
+    if (had.length) st.items = st.items.filter(x => !x.adPart);
+    return;
+  }
+  const L = adLimbs(st),
+    c = computeFor(st);
+  o.ad = o.ad || {};
+  L.forEach(n => {
+    const a = (o.ad[n] = o.ad[n] || {});
+    a.m = a.m || {};
+    if (a.s && !a.sp) a.sp = "MM";
+  });
+  new Set(L.concat(had.map(x => x.adPart))).forEach(n => {
+    const picks = Object.keys(AD_COST).filter(k => ((o.ad[n] || {}).m || {})[k]);
+    let x = had.find(y => y.adPart === n);
+    if (!picks.length) {
+      if (x) st.items = st.items.filter(y => y !== x);
+      return;
+    }
+    if (!x) {
+      giveItem(st, "Something of Note", n + " (" + AD + ")", {
+        adPart: n,
+        mode: "Wearable",
+        wtype: "Body Adornment",
+        wSet: "Feathery",
+        noCost: 1,
+        unique: 0,
+        slot: n
+      });
+      x = adItems(st).find(y => y.adPart === n);
+      if (!x) return;
+    }
+    x.eq = true;
+    delete x.dropped;
+    delete x.stored;
+    x.mods = (x.mods || []).filter(m => m && picks.includes(m.n));
+    picks.forEach(k => {
+      if (!x.mods.some(m => m.n === k)) x.mods.push(Object.assign({ n: k }, (MODS[k] || {}).defaults || {}));
+    });
+    const stop = !!o.rentK || !L.includes(n) || c.hpOf(n) <= 0;
+    if (stop) x.paStop = 1;
+    else delete x.paStop;
+    if (stop && !o.rentK && L.includes(n)) delete x.gemMM; // at 0 HP: "Any Mana stored inside the Gemstone will be lost"
+    x.mods.forEach(m => {
+      if (stop && !m.disabled) m.disabled = m.adStop = 1;
+      if (!stop && m.adStop) {
+        delete m.adStop;
+        delete m.disabled;
+      }
+    });
+  });
+  // "completely unwilling to ever use Weapons even if Equipped with one"
+  adNoWeapon(st);
+}
+function adNoWeapon(st) {
+  const w = st.roll && st.roll.weapon && (st.items || []).find(x => x.id === st.roll.weapon);
+  if (w && itemIs(w, "weapon") && adUnwilling(st)) st.roll.weapon = "";
+}
+const adBusy = (st, n, h) => !!st.bound[n] || h(n) <= 0 || heldOn(st, n).length > 0;
+REG(AD, {
+  order: 20,
+  mods(st, o) {
+    const L = [];
+    Object.entries(o.ad || {}).forEach(([n, a]) => {
+      if (!adLimbOK(st, n)) return;
+      const pay = (how, c, what) =>
+        how && L.push([how === "SP" ? "SP" : "MM", -c[how === "SP" ? 1 : 0], AD + ": " + what + " (" + n + ")"]);
+      if (a.s) pay(a.sp || "MM", AD_STAT, a.s);
+      Object.entries(a.m || {}).forEach(([k, how]) => AD_COST[k] && pay(how, AD_COST[k], k));
+    });
+    return L;
+  },
+  // Mastery: "+1 AP. Limited to Actions made with Unequipped Arms or Legs"
+  apOnly: {
+    label: "Unequipped Arms or Legs",
+    re: /Arm|Leg/,
+    extra: (o, st) => (masteryOn(st, AD) ? 1 : 0),
+    lost: (st, P, h) => (P.some(p => !adBusy(st, p.n, h)) ? "" : "every Arm and Leg Bound, at 0 HP or holding an Item")
+  },
+  physStatus(st, o, L, key) {
+    const s = adStat(st, adAtk(st, key));
+    return s ? L.concat([{ n: s, src: AD }]) : L;
+  },
+  entryUI(st, o, list, i) {
+    if (o !== adOwn(st) || !o.ad) return "";
+    const c = computeFor(st).stats,
+      b = list + "." + i + ".ad.",
+      pay = (p, v, k) =>
+        sel(
+          b + p,
+          [
+            ["", "None"],
+            ["MM", "−" + k[0] + " MM"],
+            ["SP", "−" + k[1] + " SP"]
+          ],
+          v || ""
+        );
+    const rows = adLimbs(st).map(n => {
+      const a = o.ad[n] || { m: {} };
+      return `<div class="adlimb" style="margin-top:12px"><b>${esc(n)}</b><div class="row" style="margin-top:4px"><div><label>Status Effect</label>${sel(b + n + ".s", [["", "— none —"]].concat(PHYS_ST.map(s => [s, s])), a.s || "")}</div>${
+        a.s
+          ? `<div><label>Sacrifice</label>${sel(
+              b + n + ".sp",
+              [
+                ["MM", "−100 MM"],
+                ["SP", "−2 SP"]
+              ],
+              a.sp || "MM"
+            )}</div>`
+          : ""
+      }</div><div style="display:grid;gap:8px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))">${Object.entries(
+        AD_COST
+      )
+        .map(([k, v]) => `<div><label>${esc(k)}</label>${pay(n + ".m." + k, (a.m || {})[k], v)}</div>`)
+        .join("")}</div></div>`;
+    });
+    const short = [c.MM <= 0 ? "Max MM" : "", c.SP <= 0 ? "Max SP" : ""].filter(Boolean);
+    return `<div class="small" style="margin-top:4px">${o.rentK ? '<div class="warnline">Soul Rend: the Sacrifices stay, the Status Effects and Modifications are Disabled.</div>' : ""}${rows.join("")}${
+      adItems(st).length
+        ? '<div class="tiny muted" style="margin-top:6px">Choose the Shape, the Gemstone and the Trait on each limb\'s own card under Gear.</div>'
+        : ""
+    }${short.length ? `<div class="warnline">The Sacrifices take all of their ${short.join(" and ")}.</div>` : ""}</div>`;
+  },
+  always: {
+    mods(st) {
+      return masteryOn(st, AD) && adOwn(st) ? [["AP", 1, AD + " (Mastery): Unequipped Arms or Legs only"]] : [];
+    },
+    sync(st) {
+      if (adOwn(st) || (st.items || []).some(x => x.adPart)) adSync(st);
+      else if (st.roll && st.roll.weapon) adNoWeapon(st);
+    }
+  }
+});
+// the picks on an Item lending the Soul (Endow, Gift): One Status Effect, and the limb when the Item could be on any
+function adLentUI(st, it, m, b) {
+  if (!adWearable(it)) return '<div class="warnline">Only Wearable Items can hold Armed & Dangerous.</div>';
+  const spot = it.key ? itemSpot(it) : "";
+  return `<div class="row" style="margin-top:4px"><div><label>Physical Status Effect</label>${sel(b + ".adS", [["", "— none —"]].concat(PHYS_ST.map(s => [s, s])), m.adS || "")}</div>${
+    /^(Arms|Shoulders|Legs|Hips)$/.test(spot)
+      ? ""
+      : `<div><label>Equipped to</label>${sel(
+          b + ".adL",
+          [["", "— Arm or Leg —"]].concat(
+            computeFor(st)
+              .parts.filter(p => /Arm|Leg/.test(p.n))
+              .map(p => [p.n, p.n])
+          ),
+          m.adL || ""
+        )}</div>`
+  }</div>`;
+}
+// a limb's own card under Gear: only what its Modifications ask for
+const adCard = (o, i) =>
+  `<div class="small muted" style="margin:4px 0">${o.paStop ? "Not working now (0 HP, or the Soul is torn out). " : ""}Chosen and paid for on ${esc(AD)}, under Build.</div>${gemCtl(o) || ""}${modPanel("items", i, o, false)}`;

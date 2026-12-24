@@ -5139,3 +5139,310 @@ REG("Wrongful Insertion", {
 REG("Zoom!", {
   rules: { freeMove: "legs" }
 });
+// ---- Burrow! (Doc of 2026-12-24): Grounded to Subsurface (Submerged at once) for 2 AP, 1 less with Dangerous Claws and 1 less with
+// Dedicated Warrior; also one of the Elevation buttons (reg/elevation.js elevWays). Against an Offensive Roll it stands in for the
+// Evasion Roll: the dive is paid once (cur.burT = its turn), and every waiting Roll outside the Top 20% goes over their head. A Top
+// 20% Roll has to be Rolled against; failing (cur.burOut = the turn) ends it for the rest of the Turn
+const burrowCost = st => Math.max(0, 2 - (hasName(st, "Dangerous Claws") ? 1 : 0) - (dwFor(st, "Burrow!") ? 1 : 0));
+const burrowUnder = st => st.cur.burT === st.cur.turn && elevOf(st) === "Subsurface";
+const burrowWhy = st =>
+  elevOf(st) !== "Grounded"
+    ? "Must Be Grounded"
+    : elevPinned(st)
+      ? "Forcibly Grounded"
+      : elevOk("Subsurface")
+        ? ""
+        : "Subsurface is Unavailable here";
+const burrowMay = (st, p) => st.cur.burOut !== st.cur.turn && gaapCan(st, p) && (burrowUnder(st) || !burrowWhy(st));
+REG("Burrow!", {
+  order: 20,
+  ability: {
+    cost: () => ({ AP: burrowCost(ST) }),
+    ok: () => burrowWhy(ST),
+    use: () => {
+      elevSet(ST, "Subsurface", "Burrow!");
+      return "dug down: Subsurface, Submerged";
+    }
+  },
+  reaction: {
+    when: p => !p.top && burrowMay(ST, p) && (burrowUnder(ST) || !inBattle() || (ST.cur.ap | 0) >= burrowCost(ST)),
+    label: "Burrow! (instead of Evasion)",
+    run: () => {
+      if (burrowUnder(ST)) return { negate: 1, txt: "already underground: it passes over them" };
+      const c = inBattle() && auto("abilityCost") ? burrowCost(ST) : 0;
+      ST.cur.ap -= c;
+      elevSet(ST, "Subsurface", "Burrow!");
+      ST.cur.burT = ST.cur.turn;
+      return { negate: 1, txt: "burrowed underneath (Subsurface, −" + c + " AP)" };
+    }
+  },
+  accepted(st, o, p) {
+    if (!p.top || !burrowMay(st, p)) return;
+    st.cur.burOut = st.cur.turn;
+    bcLog(st, "Burrow!", "Failed against a Top Twenty Percent Roll: no more Burrowing away from Rolls this Turn");
+  },
+  always: {
+    battleEnd(st) {
+      delete st.cur.burT;
+      delete st.cur.burOut;
+    }
+  }
+});
+// ---- Another One: 20 SP for one more use of a Characteristic or Trait limited to Once per Turn or Battle (cur.again = {name: {t: the
+// turn, n: times}}; Dedicated Warrior: twice). An Ability's or Special Roll's use is let through once more (cur.againOK = {key: the
+// turn, or "battle"}, spent where the use is marked: abilities.js, actions.js); the others clear their own mark
+const againOk = (st, k) => {
+  const v = (st.cur.againOK || {})[k];
+  return v != null && (v === "battle" || v === st.cur.turn);
+};
+const againSpend = (st, k) => {
+  if (againOk(st, k)) delete st.cur.againOK[k];
+};
+// the marks kept on the character: [name, "turn" or "battle", is it used up, clear it]
+const againTurn = (n, f) => [n, "turn", st => st.cur[f] != null && st.cur[f] === st.cur.turn, st => delete st.cur[f]];
+const againOpp = (n, k) => [
+  n,
+  "turn",
+  st => ((st.cur.oppOnce || {})[k] || {}).turn === st.cur.turn,
+  st => delete st.cur.oppOnce[k]
+];
+const againWake = (n, z) => [
+  n,
+  "battle",
+  st => (st.cur.awaken || {})[z] != null && st.cur.turn >= st.cur.awaken[z] + 6, // Awakened 3 turns and its Backlash 3: over
+  st => {
+    delete st.cur.awaken[z];
+    awakenStart(st, z);
+  }
+];
+const AGAIN = [
+  againTurn("Flex", "flexTurn"),
+  againTurn("Lock On", "lockOnTurn"),
+  againTurn("Portal Slice", "sliceTurn"),
+  againTurn("Shift Phase", "phaseTurn"),
+  againTurn("Teleportation", "tpOther"),
+  againTurn("Escape Artist", "escArtist"),
+  againTurn("Exotic Meat", "wormTurn"),
+  againTurn("Amorphous Blob", "blobRx"),
+  againTurn("Prodigious Spellslinger", "shatterTurn"),
+  againTurn("Quick Retrieval", "qrTurn"),
+  againTurn("Swift Withdraw", "swTurn"),
+  againTurn("Prepared", "prepFrom"),
+  againOpp("Ambush", "ambush"),
+  againOpp("Assassin", "assassin"),
+  [
+    "Quick Strike",
+    "turn",
+    st => qsUsedUp(st),
+    st => {
+      if (dwFor(st, "Quick Strike")) st.cur.srTwice["Quick Strike"] = 1;
+      else delete st.cur.srUsed["Quick Strike"];
+    }
+  ],
+  ["Blinding Draw", "turn", st => (st.cur.bdraw || {}).turn === st.cur.turn, st => delete st.cur.bdraw],
+  [
+    "Draconic Spirit",
+    "turn",
+    st => st.cur.breathTurn === st.cur.turn || Object.values(st.cur.breathHeads || {}).includes(st.cur.turn),
+    st => {
+      delete st.cur.breathTurn;
+      Object.keys(st.cur.breathHeads || {}).forEach(
+        h => st.cur.breathHeads[h] === st.cur.turn && delete st.cur.breathHeads[h]
+      );
+    }
+  ],
+  [
+    "Determined",
+    "battle",
+    st => (st.cur.determined | 0) >= (dwFor(st, "Determined") ? 2 : 1),
+    st => st.cur.determined--
+  ],
+  againWake("Awakened Power: Nipples", "N"),
+  againWake("Awakened Power: Clit", "CT"),
+  ["Henshin A Go Go Baby!", "battle", st => !!st.cur.henshinUsed && !isMG(st), st => (st.cur.henshinUsed = false)],
+  [
+    "Carnal Mode Transformation",
+    "battle",
+    st => !!st.cur.carnalUsed && !carnalOn(recOf(st, "Carnal Mode Transformation")),
+    st => {
+      delete st.cur.carnalUsed;
+      const n = "Carnal Mode Transformation";
+      if ((st.cur.pp | 0) >= 1000) REGS[n].ppChange(st, recOf(st, n), 0, st.cur.pp);
+    }
+  ]
+];
+const againMax = st => (dwFor(st, "Another One") ? 2 : 1);
+// what can be Reactivated now: [{n, once, free}]
+function againList(st) {
+  const L = [],
+    add = (n, once, free) => {
+      const r = (st.cur.again || {})[n];
+      if (r && (once === "battle" || r.t === st.cur.turn) && r.n >= againMax(st)) return;
+      if (!L.some(x => x.n === n)) L.push({ n, once, free });
+    },
+    let1 = (k, once) => () => ((st.cur.againOK = st.cur.againOK || {})[k] = once === "battle" ? "battle" : st.cur.turn),
+    fits = e => !e || !["Item", "Curse", "Blessing"].includes(e.b);
+  abilEntries().forEach(([e, X]) => {
+    const once = abilOnce(e, X);
+    if (once && fits(e) && abilUsed(e, X)) add(e.n, once === "battle" ? "battle" : "turn", let1("a:" + e.n, once));
+  });
+  Object.keys(st.cur.srUsed || {}).forEach(k => {
+    const [n, vs] = k.split("@"),
+      sr = SR[n];
+    if (!sr || !sr.once || !fits(E.find(e => e.n === n)) || againOk(st, "s:" + k)) return;
+    const u = st.cur.srUsed[k];
+    if (sr.once !== "battle" && u !== st.cur.turn) return;
+    if (sr.dwTwice && dwFor(st, n) && ((st.cur.srTwice || {})[k] | 0) < 2) return;
+    const t = vs && tabOf(vs);
+    add(n + (t ? " (" + tabName(t) + ")" : ""), sr.once === "battle" ? "battle" : "turn", let1("s:" + k, sr.once));
+  });
+  AGAIN.forEach(([n, once, used, free]) => {
+    if (hasName(st, n) && used(st)) add(n, once, () => free(st));
+  });
+  // Comfy: each Enhanced or Integrated Spell once per battle for no Mana (reg/styles.js)
+  Object.keys(st.cur.comfyUsed || {}).forEach(k => {
+    if (BYKEY[k]) add("Comfy: " + BYKEY[k].n, "battle", () => delete st.cur.comfyUsed[k]);
+  });
+  // Cybernetics, Auto-Stimulate: once per turn (reg/cymods.js)
+  [
+    ["stimN", "Nipple"],
+    ["stimCT", "Clit"]
+  ].forEach(([k, g]) => {
+    if (cyUsed(st, k)) add("Auto-Stimulate (" + g + ")", "turn", () => delete st.cur.cyUse[k]);
+  });
+  return L;
+}
+REG("Another One", {
+  order: 20,
+  ability: {
+    cost: { SP: 20 },
+    ok: () => (againList(ST).length ? "" : "Nothing limited to Once per Turn or Battle has been used up"),
+    ui: () =>
+      sel(
+        "",
+        againList(ST).map(x => [x.n, x.n + " (once per " + x.once + ")"]),
+        "",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ),
+    use: i => {
+      const L = againList(ST),
+        x = L.find(q => q.n === (i || {}).k) || L[0];
+      if (!x) return false;
+      const G = (ST.cur.again = ST.cur.again || {}),
+        r = G[x.n];
+      G[x.n] = { t: ST.cur.turn, n: r && (x.once === "battle" || r.t === ST.cur.turn) ? r.n + 1 : 1 };
+      x.free();
+      return x.n + " can be used once more this " + (x.once === "battle" ? "Battle" : "Turn");
+    }
+  },
+  always: {
+    battleEnd(st) {
+      delete st.cur.again;
+      delete st.cur.againOK;
+    }
+  }
+});
+// ---- Denied: 20 SP prevents One Neutral or Offensive Action from a Near Opponent (Dedicated Warrior: one from each of them). An
+// Offensive Action they have made is stopped while its Roll waits (every copy of it, whoever it is against); otherwise their next
+// one of the kind picked is (the effect's flag denied: "Offensive", "Neutral" or "any", for their next Turn). What it cost stays spent
+const denyOpp = (st, t) => !!t && t !== st && !isAlly(t, st) && rangeBetween(st, t) === "Near";
+const denyRoll = p => OFFR.includes(p.type) || p.type === "SPELL";
+// two waiting Rolls of the one Action: the copies of an AOE / Omni Roll (P.grp), or one Action's several Rolls ("(roll 1 of 3)")
+const denyBase = p => (/ \(roll \d+ of \d+\)$/.test(p.label || "") ? p.label.replace(/ \(roll \d+ of \d+\)$/, "") : "");
+const denySame = (p, q) =>
+  q.fromId === p.fromId &&
+  (q.id === p.id ||
+    (!!p.grp && q.grp === p.grp) ||
+    (!!denyBase(p) && denyBase(q) === denyBase(p) && Math.abs(q.t - p.t) < 50));
+function denyStop(st, p) {
+  let n = 0;
+  TABS.forEach(t => {
+    const L = t.incoming || [],
+      k = L.filter(q => !denySame(p, q));
+    n += L.length - k.length;
+    if (k.length < L.length) t.incoming = k;
+  });
+  if (n) tellAttacker(p, "Denied by " + tabName(st) + ": prevented");
+  return n;
+}
+// the last Offensive Action t has waiting on anyone
+const denyLast = t =>
+  TABS.flatMap(x => (x.incoming || []).filter(p => p.fromId === TAB_ID(t) && denyRoll(p)))
+    .sort((a, b) => a.t - b.t)
+    .pop();
+function denyNext(st, t, kind) {
+  fxList(t)
+    .filter(e => e.flags && e.flags.denied)
+    .forEach(e => removeEffect(t, e.id));
+  addEffect(t, {
+    name: "Denied",
+    src: tabName(st),
+    turns: 1,
+    flags: { denied: kind },
+    note: "Their next " + (kind === "any" ? "Neutral or Offensive" : kind) + " Action is prevented"
+  });
+}
+// st takes an Action of this kind: "" or why it is prevented (which uses the denial up)
+function denyNow(st, kind) {
+  const e = fxList(st).find(x => x.flags && x.flags.denied && (x.flags.denied === "any" || x.flags.denied === kind));
+  if (!e) return "";
+  removeEffect(st, e.id);
+  return "Denied by " + e.src + ": the " + kind + " Action is prevented";
+}
+REG("Denied", {
+  order: 20,
+  reaction: {
+    when: p => denyRoll(p) && (ST.cur.sp | 0) >= 20 && denyOpp(ST, tabOf(p.fromId)),
+    label: "Denied (20 SP)",
+    run: p => {
+      if (auto("abilityCost")) ST.cur.sp -= 20;
+      const more = dwFor(ST, "Denied") ? nearOpps().filter(t => TAB_ID(t) !== p.fromId) : [],
+        L = more.map(denyLast).filter(Boolean);
+      denyStop(ST, p);
+      L.forEach(q => denyStop(ST, q));
+      return {
+        negate: 1,
+        txt: "prevented (−20 SP)" + (L.length ? " · also " + L.map(q => q.from + "'s " + q.label).join(", ") : "")
+      };
+    }
+  },
+  ability: {
+    cost: { SP: 20 },
+    ok: () => (nearOpps().length ? "" : "No Opponent is Near"),
+    ui: () =>
+      (dwFor(ST, "Denied") ? "" : pickTab(nearOpps(), "the opponent")) +
+      sel(
+        "",
+        (nearOpps().some(denyLast) ? [["now", "the Offensive Action they just made"]] : []).concat([
+          ["any", "their next Action"],
+          ["Offensive", "their next Offensive Action"],
+          ["Neutral", "their next Neutral Action"]
+        ]),
+        "",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ),
+    use: i => {
+      const all = nearOpps(),
+        k = (i || {}).k || "any",
+        T = dwFor(ST, "Denied") ? all : [all.find(t => TAB_ID(t) === (i || {}).t) || all[0]];
+      if (k !== "now") {
+        T.forEach(t => denyNext(ST, t, k));
+        return T.map(tabName).join(", ") + ": next " + (k === "any" ? "" : k + " ") + "Action prevented";
+      }
+      const L = T.map(denyLast).filter(Boolean);
+      if (!L.length) {
+        note("They have no Offensive Action waiting.");
+        return false;
+      }
+      L.forEach(p => denyStop(ST, p));
+      return "prevented " + L.map(p => p.from + "'s " + p.label).join(", ");
+    }
+  },
+  always: {
+    battleEnd(st) {
+      fxList(st)
+        .filter(e => e.flags && e.flags.denied)
+        .forEach(e => removeEffect(st, e.id));
+    }
+  }
+});

@@ -51834,5 +51834,169 @@
    "b": "Items",
    "q": "Mana Recovery for Mana Batteries is added. +5 per Integrated Trait. This is Multiplied by the Number of Equipped Mana Batteries. Using Battery Bitch will instead grant it as a MR Bonus for the Character with it without the Multiplier. Likewise, for those with Gemstone Host, it can be added to their Special Gemstone instead without the Multiplier."
   }
+ ],
+ "v306.burrow": [
+  {
+   "b": "Physical",
+   "q": "Burrow! Active | Cost: 2 AP | Neutral Action | Must Be Grounded"
+  },
+  {
+   "b": "Physical",
+   "q": "Time to dig! They can tunnel straight down into the Earth, changing their Evaluation Level to Subsurface."
+  },
+  {
+   "b": "Physical",
+   "q": "-1 AP Cost if the Character possesses Dangerous Claws."
+  },
+  {
+   "b": "Soul",
+   "q": "Burrow! | -1 AP Cost."
+  }
+ ],
+ "v306.burrowDef": [
+  {
+   "b": "Physical",
+   "q": "It can be used defensively, allowing them to Burrow underneath to avoid Offensive Actions instead of making an Evasion Roll. However, if Any of the Offensive Rolls are within the Top Twenty Percent, the Character will still be required to Roll against it. Failing against these Rolls will prevent the Character from Borrowing away from Any Remaining Offensive Rolls Targeting them for the Reminder of their Turn."
+  }
+ ],
+ "v306.burrowTop": [
+  {
+   "b": "Physical",
+   "q": "It can be used defensively, allowing them to Burrow underneath to avoid Offensive Actions instead of making an Evasion Roll. However, if Any of the Offensive Rolls are within the Top Twenty Percent, the Character will still be required to Roll against it. Failing against these Rolls will prevent the Character from Borrowing away from Any Remaining Offensive Rolls Targeting them for the Reminder of their Turn."
+  }
+ ],
+ "v306.again": [
+  {
+   "b": "Physical",
+   "q": "Another One Active | Cost: 0 AP | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Wasn’t that awesome! Want to see me do it again? Spend 20 SP to reuse Any Characteristic or Trait stated to be limited to Once per Turn or Battle."
+  },
+  {
+   "b": "Physical",
+   "q": "Turn Limited Characteristics and Traits can only be Reactivated Once More within that Same Turn. Likewise, those that are Battle Limited can only be Reactivated Once More within that Same Battle."
+  },
+  {
+   "b": "Soul",
+   "q": "Another One | Can Reactive Twice within the Same Turn or Battle."
+  }
+ ],
+ "v306.againBattle": [
+  {
+   "b": "Physical",
+   "q": "Turn Limited Characteristics and Traits can only be Reactivated Once More within that Same Turn. Likewise, those that are Battle Limited can only be Reactivated Once More within that Same Battle."
+  }
+ ],
+ "v306.againRoll": [
+  {
+   "b": "Physical",
+   "q": "Wasn’t that awesome! Want to see me do it again? Spend 20 SP to reuse Any Characteristic or Trait stated to be limited to Once per Turn or Battle."
+  }
+ ],
+ "v306.denied": [
+  {
+   "b": "Physical",
+   "q": "Denied Active | Cost: 0 AP | Reactionary Or Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Sorry, I can’t let you do that. Spend 20 SP to prevent One Neutral or Offensive Action from Any Near Opponent."
+  }
+ ],
+ "v306.deniedNext": [
+  {
+   "b": "Physical",
+   "q": "Sorry, I can’t let you do that. Spend 20 SP to prevent One Neutral or Offensive Action from Any Near Opponent."
+  },
+  {
+   "b": "Soul",
+   "q": "Denied | Can prevent One Neutral or Offensive Action from All Near Opponents."
+  }
+ ],
+ "v306.adCost": [
+  {
+   "b": "Soul",
+   "q": "Each Status Effect and Item Modification Requires them to Sacrifice either their MM or SP. Adding Item Modifications to a Body Part will not count towards the Creation Item Limit."
+  },
+  {
+   "b": "Soul",
+   "q": "Each Status Effect and Item Modification Requires them to Sacrifice either their MM or SP. Adding Item Modifications to a Body Part will not count towards the Creation Item Limit. | MM | SP Physical Status Effect | -100 | -2"
+  },
+  {
+   "b": "Soul",
+   "q": "Each Status Effect and Item Modification Requires them to Sacrifice either their MM or SP. Adding Item Modifications to a Body Part will not count towards the Creation Item Limit. | MM | SP Physical Status Effect | -100 | -2 Deadly Shape | -200 | -4"
+  },
+  {
+   "b": "Soul",
+   "q": "Each Status Effect and Item Modification Requires them to Sacrifice either their MM or SP. Adding Item Modifications to a Body Part will not count towards the Creation Item Limit. | MM | SP Physical Status Effect | -100 | -2 Deadly Shape | -200 | -4 Gemstone Accessory | -400 | -8"
+  },
+  {
+   "b": "Soul",
+   "q": "Each Status Effect and Item Modification Requires them to Sacrifice either their MM or SP. Adding Item Modifications to a Body Part will not count towards the Creation Item Limit. | MM | SP Physical Status Effect | -100 | -2 Deadly Shape | -200 | -4 Gemstone Accessory | -400 | -8 Enhanced Armory | -800 | -16"
+  }
+ ],
+ "v306.adStatus": [
+  {
+   "b": "Soul",
+   "q": "After years of training, you have crafted your very own Body into a Weapon. Because of their dedication, their very Arms can inflict Physical Status Effects and be given Item Modifications. Each Arm can be given One Physical Status Effect of Choice and its own set of Item Modifications. For those with Battle Dancer, this includes their Legs as well."
+  }
+ ],
+ "v306.adMods": [
+  {
+   "b": "Soul",
+   "q": "After years of training, you have crafted your very own Body into a Weapon. Because of their dedication, their very Arms can inflict Physical Status Effects and be given Item Modifications. Each Arm can be given One Physical Status Effect of Choice and its own set of Item Modifications. For those with Battle Dancer, this includes their Legs as well."
+  },
+  {
+   "b": "Soul",
+   "q": "Only the following Item Modifications can be Chosen:"
+  },
+  {
+   "b": "Soul",
+   "q": "Only the following Item Modifications can be Chosen: - Gemstone Accessory - Enhanced Armory - Deadly Shape"
+  },
+  {
+   "b": "Soul",
+   "q": "Each Status Effect and Item Modification Requires them to Sacrifice either their MM or SP. Adding Item Modifications to a Body Part will not count towards the Creation Item Limit."
+  }
+ ],
+ "v306.adShape": [
+  {
+   "b": "Soul",
+   "q": "After years of training, you have crafted your very own Body into a Weapon. Because of their dedication, their very Arms can inflict Physical Status Effects and be given Item Modifications. Each Arm can be given One Physical Status Effect of Choice and its own set of Item Modifications. For those with Battle Dancer, this includes their Legs as well."
+  }
+ ],
+ "v306.adWeapon": [
+  {
+   "b": "Soul",
+   "q": "Since you are the perfect Weapon, there is no need to use an actual Weapon. They will be completely unwilling to ever use Weapons even if Equipped with one."
+  }
+ ],
+ "v306.adMastery": [
+  {
+   "b": "Items",
+   "q": "Armed & Dangerous | +1 AP. Limited to Actions made with Unequipped Arms or Legs."
+  },
+  {
+   "b": "Curses",
+   "q": "Armed & Dangerous | +1 AP. Limited to Actions made with Unequipped Arms or Legs."
+  }
+ ],
+ "v306.adEndow": [
+  {
+   "b": "Items",
+   "q": "Armed & Dangerous | No Sacrifice is needed, but only One Status Effect can be chosen. Will only take effect for Attacks made with the Arm or Leg it is Equipped to."
+  },
+  {
+   "b": "Soul",
+   "q": "Only Wearable Items can be given a Tsukumogami Modification with Armed & Dangerous."
+  }
+ ],
+ "v306.adRend": [
+  {
+   "b": "Magic",
+   "q": "Armed & Dangerous | MM and SP Sacrifices remain intact, but the Status Effects and Item Modifications are Disabled."
+  }
  ]
 }

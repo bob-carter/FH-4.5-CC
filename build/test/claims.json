@@ -40241,14 +40241,6 @@
    "s": "built",
    "where": "checks v305.* (reg/item-followups.js, reg/item-pacification.js, reg/item-expendables.js PILLS)"
   },
-  "Items|Mastery|Armed & Dangerous | +1 AP. Limited to Actions made with Unequipped Arms or Legs.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Items|Endow|Armed & Dangerous | No Sacrifice is needed, but only One Status Effect can be chosen. Will only take": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
   "Body|Missing Arm|- Divine Right Hand": {
    "s": "gap",
    "why": "new in the Doc of 2026-12-24, not built yet"
@@ -40657,67 +40649,7 @@
    "s": "skip",
    "why": "contents list"
   },
-  "Soul|~Movement~|Burrow! | -1 AP Cost.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|~Style~|Another One | Can Reactive Twice within the Same Turn or Battle.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|~Style~|Denied | Can prevent One Neutral or Offensive Action from All Near Opponents.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
   "Soul|Battle Dancer|- Fresh Flora": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|Armed & Dangerous|After years of training, you have crafted your very own Body into a Weapon. Because of their dedicat": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|Armed & Dangerous|Only the following Item Modifications can be Chosen:": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|Armed & Dangerous|- Gemstone Accessory": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|Armed & Dangerous|- Enhanced Armory": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|Armed & Dangerous|- Deadly Shape": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|Armed & Dangerous|Each Status Effect and Item Modification Requires them to Sacrifice either their MM or SP. Adding It": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|Armed & Dangerous|Physical Status Effect | -100 | -2": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|Armed & Dangerous|Deadly Shape | -200 | -4": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|Armed & Dangerous|Gemstone Accessory | -400 | -8": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|Armed & Dangerous|Enhanced Armory | -800 | -16": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|Armed & Dangerous|Since you are the perfect Weapon, there is no need to use an actual Weapon. They will be completely ": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Soul|Armed & Dangerous|Only Wearable Items can be given a Tsukumogami Modification with Armed & Dangerous.": {
    "s": "gap",
    "why": "new in the Doc of 2026-12-24, not built yet"
   },
@@ -41454,46 +41386,6 @@
    "why": "new in the Doc of 2026-12-24, not built yet"
   },
   "Magic|Passive|Fromless and transcendent. The Weight of ☿ is Reduced to Zero and can be used infinitely.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Magic|Soul Rend|Armed & Dangerous | MM and SP Sacrifices remain intact, but the Status Effects and Item Modification": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Physical|Burrow!|Time to dig! They can tunnel straight down into the Earth, changing their Evaluation Level to Subsur": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Physical|Burrow!|It can be used defensively, allowing them to Burrow underneath to avoid Offensive Actions instead of": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Physical|Burrow!|-1 AP Cost if the Character possesses Dangerous Claws.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Physical|Another One|Active | Cost: 0 AP | Neutral Action": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Physical|Another One|Wasn't that awesome! Want to see me do it again? Spend 20 SP to reuse Any Characteristic or Trait st": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Physical|Another One|Turn Limited Characteristics and Traits can only be Reactivated Once More within that Same Turn. Lik": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Physical|Denied|Active | Cost: 0 AP | Reactionary Or Neutral Action": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Physical|Denied|Sorry, I can't let you do that. Spend 20 SP to prevent One Neutral or Offensive Action from Any Near": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-12-24, not built yet"
-  },
-  "Curses|Koinos Kosmos|Armed & Dangerous | +1 AP. Limited to Actions made with Unequipped Arms or Legs.": {
    "s": "gap",
    "why": "new in the Doc of 2026-12-24, not built yet"
   },

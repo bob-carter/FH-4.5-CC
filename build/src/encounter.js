@@ -1720,6 +1720,10 @@ function sendIncoming(info) {
     } catch (e) {}
     return "";
   }
+  {
+    const dny = info.counter || info.parry ? "" : denyNow(ST, "Offensive"); // Denied (reg/physical.js)
+    if (dny) return " · " + dny;
+  }
   const conc = isSpellRoll() ? SPELL_CONC : 1; // pulled onto one character (Spell Magnet, Spellbound): SD × the targets
   const multi = multiTarget(),
     grp = multi ? uid() : null; // one id shared by every copy of an AOE / Omni roll (Protector with Dedicated Warrior takes them all)

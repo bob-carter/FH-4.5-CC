@@ -24,7 +24,7 @@ X("Stance Change",{},{t:[["Balanced",{}],["Power (−X ATT/EVA → +X EPD/RES)",
 X("Adoptive Muscle Memory",{});
 X("Focused Release",{});
 G("Movement","",0);
-X("Charge!",{}); X("Jump!",{}); X("Vacuum Jump!",{}); X("Follow!",{}); X("Carry!",{});
+X("Charge!",{}); X("Jump!",{}); X("Vacuum Jump!",{}); X("Burrow!",{}); X("Follow!",{}); X("Carry!",{});
 X("Trick Riding",{},{c:[["Riding a Carry!/Bridled ally (+10 LEW/GRA)",{LEW:10,GRA:10}]],dw:{c:[["Riding a Carry!/Bridled ally (+10 LEW/GRA)",{LEW:20,GRA:20}]]}});
 X("Shove!",{}); X("Toss!",{},{req:"Shove!"}); X("Slam!",{}); X("Drag!",{});
 X("Zoom!",{},{c:[["On the ground, no leg Bound/0 HP (AP ×2)",{"AP*":2},1,"!S.legBound&&!S.legDown&&S.grounded"]],dw:{c:[["On the ground, no leg Bound/0 HP (AP ×2)",{"AP*":3},1,"!S.legBound&&!S.legDown&&S.grounded"]]}});
@@ -39,7 +39,7 @@ X("Determined",{}); X("Brace Yourself",{},{inc:"Indomitable"}); X("Deflect",{});
 X("Observant",{}); X("Hostage",{}); X("Block",{}); X("Shield Mastery",{}); X("Swagger",{});
 G("Style","",0);
 X("Striking Pose",{}); X("Centerpiece",{}); X("Too Cool For You",{}); X("Outshine",{}); X("Flourish",{}); X("Showboasting",{});
-X("My Turn Loser",{}); X("Sick Maneuvering",{}); X("Stylish Finisher",{}); X("How Dare You",{});
+X("My Turn Loser",{}); X("Sick Maneuvering",{}); X("Another One",{}); X("Denied",{}); X("Stylish Finisher",{}); X("How Dare You",{});
 X("Fashion Coordinator",{},{t:[["Practical",{}],["Skimpy (+1 EVA)",{EVA:1}],["Comfy",{}],["Form Fitting (+1 ATT)",{ATT:1}],["Classy",{}],["Plain",{}],["Cute (+8 Max SP)",{SP:8}],["Well-Worn",{}],["Fortified",{}],["Super (+6 BPD)",{BPD:6}],["Sexy (+2 LEW/VIO)",{LEW:2,VIO:2}],["Ugly",{}],["Cool",{}],["Passé",{}],["Slutty",{}],["Conservative (+2 STR/RES)",{STR:2,RES:2}]],note:"Bonus applies only while all equipped clothing shares the chosen Style."});
 X("Quick Change",{}); X("Unburdened",{},{f:{EVA:"floor(CDLOST/30)"},dw:{f:{EVA:"floor(CDLOST/20)"}}}); X("Dressed For The Occasion",{}); X("Cast By Style",{});
 G("Restrain","",0);

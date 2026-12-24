@@ -1072,7 +1072,8 @@ const REND_KEEP = {
   "Vitality Powered": "Dice Size Reduced to 10",
   "Clothing Powered": "Dice Size Reduced to 10",
   "Transformative Mech Suit": "Full Mech Mode Disabled",
-  "Hard Worker": "Roll Bonus Disabled"
+  "Hard Worker": "Roll Bonus Disabled",
+  "Armed & Dangerous": "the MM and SP Sacrifices remain, the Status Effects and Item Modifications are Disabled"
 };
 const REND_OFF = {
   "Apothecary": "Concoctions made before remain, no new ones",

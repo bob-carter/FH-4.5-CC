@@ -538,6 +538,7 @@ const abilOnce = (e, A) =>
 function abilUsed(e, A) {
   const u = (ST.cur.abilUsed || {})[e.n],
     o = abilOnce(e, A);
+  if (againOk(ST, "a:" + e.n)) return false; // Another One (reg/physical.js)
   // an ability Dedicated Warrior lets them use again (A.dwAgain(): true while a re-use is allowed)
   if (A && A.dwAgain && dwFor(ST, e.n) && A.dwAgain()) return false;
   // an ability Dedicated Warrior lets them use twice a turn (A.dwTwice): used up after the second
@@ -654,13 +655,16 @@ function useAbilityNow(n, inputs) {
   // an Enthrallment or Telepathy Trait on an Opponent with a Mod that Blocks it (reg/cymods.js)
   const cgA = !sgA && inputs && inputs.t && cyGuardTrait(tabOf(inputs.t), e.n, ST);
   CY_JUST = null;
-  const res = cgA
-    ? tabName(tabOf(inputs.t)) + ": " + cgA
-    : sgA
-      ? singHold(e.n, inputs, sgA)
-      : A && A.use
-        ? A.use(inputs || {})
-        : "used (apply the effect from its rule text)";
+  const dny = denyNow(ST, "Neutral"); // Denied (reg/physical.js)
+  const res = dny
+    ? dny
+    : cgA
+      ? tabName(tabOf(inputs.t)) + ": " + cgA
+      : sgA
+        ? singHold(e.n, inputs, sgA)
+        : A && A.use
+          ? A.use(inputs || {})
+          : "used (apply the effect from its rule text)";
   if (res === false) return;
   metaUsed(ST, e);
   {
@@ -686,6 +690,7 @@ function useAbilityNow(n, inputs) {
       N[e.n] = U[e.n] === ST.cur.turn ? (N[e.n] | 0) + 1 : 1;
     }
     U[e.n] = ST.cur.turn;
+    againSpend(ST, "a:" + e.n);
   }
   {
     const au = regText(regFire("abilityUsed", ST, e, res, inputs));

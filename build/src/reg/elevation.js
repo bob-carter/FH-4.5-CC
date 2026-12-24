@@ -275,6 +275,8 @@ function elevWays(st) {
   // Incorporeal: "granting them the ability to sink into the ground below. Can change their Elevation Level to Subsurface for 1 AP"
   if (fxLive(st).some(e => e.name === "Incorporeal")) add("Subsurface", 1, "Incorporeal");
   if ((st.items || []).some(o => itemActive(o) && drillOn(o))) add("Subsurface", 1, "S.C.R.E.W");
+  if (hasName(st, "Burrow!") && elevOf(st) === "Grounded" && !neutralOff(st))
+    add("Subsurface", burrowCost(st), "Burrow!");
   if (wingsWork(st)) ["Grounded", "Floating", "Airborne"].forEach(l => add(l, 0, "Wondrous Wings"));
   if (liftOn(st)) ["Grounded", "Floating", "Airborne"].forEach(l => add(l, 1, "Artificial Lift"));
   const fl = fxLive(st).find(e => e.name === "Flight"),
@@ -307,8 +309,8 @@ function elevChange(st, lvl) {
     }
   }
   elevSet(st, lvl, w.src);
-  // the S.C.R.E.W carves its way down: Submerged at once. Others come up Surfaced; Submerging is its own 1 AP
-  if (lvl === "Subsurface" && w.src !== "S.C.R.E.W") {
+  // the S.C.R.E.W and Burrow! carve their way down: Submerged at once. Others come up Surfaced; Submerging is its own 1 AP
+  if (lvl === "Subsurface" && w.src !== "S.C.R.E.W" && w.src !== "Burrow!") {
     st.status = st.status.filter(s => !(s.name === "Hidden" && s.src === "Subsurface"));
     st.cur.surfT = st.cur.turn;
   }
