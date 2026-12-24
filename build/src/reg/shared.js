@@ -539,8 +539,17 @@ const knowOff = (st, e) =>
   activated(e) && (st.temps || []).some(t => t.flags && t.flags.noEvil === "Understanding")
     ? e.n + " can't be used without Understanding (Shan: No Evil)"
     : "";
+// a Trait that can't be used now: all Traits Disabled (EMP, Airhead, Henshin untransformed …: regOffTest; user ruling 2026-12-23: that
+// stops their use, not just their bonuses), or an activated one without Understanding
+const traitBlock = (st, e) => {
+  if (!e || !["Physical", "Magic", "BCTrait"].includes(e.b)) return "";
+  const T = regOffTest(st);
+  // "Traits from Enhanced Items can still be used" (Transformative Mech Suit): a Trait an Item lends isn't the Character's own
+  const lent = [itemTraitRecs, tcWTRecs, rapeSpellRecs].some(f => f(st).some(o => o.key === e.key));
+  return T && T.all && !lent ? e.n + " can't be used: all Traits are Disabled" : knowOff(st, e);
+};
 function metaBlock(st, e) {
-  const kn = knowOff(st, e);
+  const kn = traitBlock(st, e);
   if (kn) return kn;
   if (mustGround(e) && elevOf(st) !== "Grounded") return e.n + " Must Be Grounded (" + elevOf(st) + ")";
   const sb = (e && silenceBlock(st, e.n)) || soulReqBlock(st, e);

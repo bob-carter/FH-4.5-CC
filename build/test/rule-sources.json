@@ -47872,5 +47872,23 @@
    "b": "Items",
    "q": "Knowledge they once know lost, they are unable to use Items or Traits."
   }
+ ],
+ "v284.emp": [
+  {
+   "b": "Items",
+   "q": "Metallic Frame | Disables Traits. Lasts 1 Turn."
+  }
+ ],
+ "v284.airhead": [
+  {
+   "b": "Base",
+   "q": "A dizzying breeze to the Head from Ventus that leaves Opponents silly and dumb. All Traits are Disabled."
+  }
+ ],
+ "v284.mech": [
+  {
+   "b": "Soul",
+   "q": "Although they are enhanced substantially in this Mode, All Traits they possess are Disabled. Traits from Enhanced Items can still be used."
+  }
  ]
 }

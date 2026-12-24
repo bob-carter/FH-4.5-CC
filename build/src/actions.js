@@ -705,7 +705,7 @@ function doCombatRoll() {
   if (spell || ts) {
     const tb = talismanBlock(spell ? spell.tier : tsTier(ts));
     if (tb) {
-      log("✕ Talisman User", tb);
+      log("✕ " + (ts ? ts.name : spell.tier + " Spell"), tb);
       commit();
       return;
     }

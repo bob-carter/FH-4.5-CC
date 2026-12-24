@@ -658,7 +658,7 @@ function regOffTest(st) {
       if (cv && e.b === "Soul" && e.g === "Idios Kosmos" && artLost) return "Artifact of Power lost";
       return "";
     };
-    return { sig: fl.map(b => (b ? 1 : 0)).join(""), on: fl.some(Boolean), why };
+    return { sig: fl.map(b => (b ? 1 : 0)).join(""), on: fl.some(Boolean), all: !!allOff, why };
   } finally {
     REG_OFF_IN = false;
   }

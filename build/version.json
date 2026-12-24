@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.283.0",
+  "version": "0.7.284.0",
   "changelog": [
+    {
+      "v": "0.7.284.0",
+      "date": "2026-12-24",
+      "notes": [
+        "When all of a Character's Traits are Disabled (EMP Ray, Airhead, Henshin before transforming and the like), those Traits can no longer be used: their abilities, Spells, special Rolls and reactions are refused, not just their bonuses removed.",
+        "A Spell that is refused is logged under its own name (every such refusal said \"Talisman User\")."
+      ]
+    },
     {
       "v": "0.7.283.0",
       "date": "2026-12-23",

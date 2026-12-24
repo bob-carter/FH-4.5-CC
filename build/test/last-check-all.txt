@@ -1,7 +1,7 @@
-Full check: current v0.7.283.0 against HEAD (ade312f)
-Goldens: 2442 / 2444 match; 2 differ: Item:Voodoo Onahole|E (use it: state), Item:Voodoo Onahole|H (use it: state)
+Full check: current v0.7.284.0 against HEAD (c87a869)
+Goldens: 2444 / 2444 match
 Interactions: 26 / 26 match
 Tables: identical (507 entries)
-Rules: 3209 / 3209 pass
+Rules: 3212 / 3212 pass
 Files: 71 / 71 pass
-FAILED in 116 s
+PASSED in 116 s

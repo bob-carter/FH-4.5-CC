@@ -621,7 +621,7 @@ function useAbilityNow(n, inputs) {
   if (abilUsed(e, A)) return;
   const why =
     (A && A.ok ? A.ok() : "") ||
-    (A && A.noCast ? knowOff(ST, e) : metaBlock(ST, e)) ||
+    (A && A.noCast ? traitBlock(ST, e) : metaBlock(ST, e)) ||
     (ST.cur.inBattle ? neutralOff(ST) : "");
   if (why) {
     note(why);

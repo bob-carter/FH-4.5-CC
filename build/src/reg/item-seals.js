@@ -748,13 +748,13 @@ REG("Seal: Shan (No Evil)", {
     // a Trait's own Spell (abilities and specials: metaBlock)
     castBlock(st) {
       const ts = curTraitSpell();
-      return ts ? knowOff(st, BYKEY[ts.o.key]) : "";
+      return ts ? traitBlock(st, BYKEY[ts.o.key]) : "";
     },
     // nor a reaction made with an activated Trait or an Item
     rxBlock(st, n) {
-      if (!noEvil(st, "Understanding")) return;
       const L = E.filter(e => e.n === n);
-      return L.some(e => e.b === "Item") || L.some(activated) ? "no Understanding" : "";
+      if (noEvil(st, "Understanding") && L.some(e => e.b === "Item")) return "no Understanding";
+      return L.map(e => traitBlock(st, e)).find(Boolean) || "";
     },
     dice(st, D) {
       if (!noEvil(st, "Sight")) return;
