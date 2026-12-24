@@ -1213,8 +1213,42 @@ REG("Mana Loan", {
     }
   }
 });
+// the Items of the chosen character that can be Marked while Ose is Active (roll.markItem)
+const markItems = st => {
+  const t = tabOf(st.roll.vs);
+  return oseOn(st) && t && st.roll.spType !== "AOE" && st.roll.spType !== "Omni" ? itemAimList(t) : [];
+};
+const markPick = st => markItems(st).find(x => x.id === st.roll.markItem);
+// the roll in hand is made at someone Marked, or at an Item that is (followed by its id, whoever holds it now)
+const markAim = t =>
+  !!fxFlag(t, "marked") ||
+  (!!ST.roll.vsItem &&
+    itemAimList(t).some(x => x.id === ST.roll.vsItem) &&
+    TABS.some(q => fxList(q).some(e => e.flags && e.flags.markedItem === ST.roll.vsItem)));
 REG("Marked", {
-  spellFx: () => ({ flags: { marked: 1 }, note: "Offensive Rolls against them use d100 and ignore negative modifiers" })
+  order: 10,
+  rollUI(st, o, rtype, ts) {
+    if (!ts || ts.name !== "Marked") return;
+    const L = markItems(st);
+    return L.length
+      ? `<div><label>Mark (Ose)</label>${sel(
+          "roll.markItem",
+          [["", "The character"]].concat(L.map(x => [x.id, "Item: " + x.label])),
+          (markPick(st) || {}).id || ""
+        )}</div>`
+      : "";
+  },
+  spellFx: (tier, x) => {
+    const it = x && x.apply && markPick(x.caster),
+      n = it && it.label.replace(/ \(\d+\/\d+ OD\).*$/, "");
+    return it
+      ? {
+          did: n,
+          flags: { markedItem: it.id },
+          note: n + " is Marked (Ose): Offensive Rolls Targeting it use d100 and ignore negative modifiers"
+        }
+      : { flags: { marked: 1 }, note: "Offensive Rolls against them use d100 and ignore negative modifiers" };
+  }
 });
 const alterable = o => /^(Weapons|Shields|Something)$/.test((BYKEY[o.key] || {}).s || "");
 REG("Material Alteration", {
@@ -1608,7 +1642,7 @@ REG("Phantom Pain", {
             removeEffect(st, x.id);
             notes.push(x.name + ": shaken off (Resistance " + tot + ")");
           } else {
-            x.fails = (x.fails | 0) + 1;
+            if (!x.flags.phantomOse) x.fails = (x.fails | 0) + 1; // Ose: no Bonus Resistance
             notes.push(x.name + ": Resistance " + tot + " < " + x.flags.phantomStr);
           }
         });
@@ -1620,15 +1654,21 @@ REG("Phantom Pain", {
     dice: 100, // "a Special 100 Sided Dice"
     def: ["RES"],
     replace: 1,
+    info: () => (oseOn(ST) ? { oseFx: 1 } : {}),
     land: p => {
       const part = p.part === "Main Body" ? "Head" : p.part;
       addEffect(ST, {
         name: "Phantom Pain: " + part,
         src: p.from,
         unique: 1,
-        flags: { phantom: part, phantomStr: p.total },
+        flags: Object.assign({ phantom: part, phantomStr: p.total }, p.oseFx ? { phantomOse: 1 } : {}),
         note:
-          part + " acts as if at 0 HP. Resistance Roll once per turn against " + p.total + " to undo (+5 per failure)."
+          part +
+          " acts as if at 0 HP. Resistance Roll once per turn against " +
+          p.total +
+          " to undo (" +
+          (p.oseFx ? "Ose: no bonus per failure" : "+5 per failure") +
+          ")."
       });
       return part + " feels destroyed (Phantom Pain)";
     }

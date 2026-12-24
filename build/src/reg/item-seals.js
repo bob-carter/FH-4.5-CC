@@ -1575,3 +1575,302 @@ const twiceUsed = (st, o) => {
 REG("Seal: Alloces (Scholarly Warrior)", { order: 5 });
 REG("Seal: Vapula (Engineer)", { order: 5 });
 REG("Seal: Seere (Practical Solution)", { order: 5 });
+// ---- the Seals that change a character, a roll or a Spell (v0.7.299.0)
+// who an Authority for 1 AP reaches: the Summoner themself always, the rest as sealTo
+const sealReach = (st, t, o) => (t === st ? [st] : sealTo(st, t, o));
+const sealTabSel = (st, o, i, label) =>
+  `<label class="inline">${label} ${sel(`items.${i}.to`, [["", "—"]].concat(TABS.map(t => [TAB_ID(t), tabName(t)])), o.to || "", 'style="width:auto"')}</label>`;
+const sealPickSel = (i, k, label, L, v) =>
+  `<label class="inline">${label} ${sel(`items.${i}.${k}`, [["", "—"]].concat(L), v || "", 'style="width:auto"')}</label>`;
+// the target of such an Authority, or a note why there is none
+const sealAim = (st, o) => {
+  const t = tabOf(o.to),
+    T = t ? sealReach(st, t, o) : [];
+  if (!t) note("Pick a Character: tap the Seal to open its choices.");
+  else if (!T.length) note(tabName(t) + " isn't Affected by the Seal.");
+  return T;
+};
+// Amy, Divine Prank: 1 AP: Holy or Demonic until the End of Battle (effect grant). What the one given can't be used with (its
+// incompatible list: the other one, its Elemental and its Trait groups) is Disabled meanwhile
+const AMY = ["Holy", "Demonic"],
+  AMY_FX = "Amy: Divine Prank";
+const amyOff = n => {
+  const L = ((E.find(e => e.n === n && e.b === "Soul") || {}).inc || "").split(",").map(s => s.trim());
+  return E.filter(e => L.includes(e.n) || (e.g && L.includes("group:" + e.g))).map(e => e.n);
+};
+REG("Seal: Amy (Divine Prank)", {
+  order: 5,
+  itemUI: (st, o, i) =>
+    sealOn(st, o)
+      ? sealTabSel(st, o, i, "Character") +
+        " " +
+        sealPickSel(
+          i,
+          "amy",
+          "becomes",
+          AMY.map(n => [n, n]),
+          o.amy
+        )
+      : "",
+  use: {
+    avail: o => sealOn(ST, o),
+    cost: { AP: 1 },
+    run(st, o) {
+      const T = sealAim(st, o),
+        n = o.amy;
+      if (!T.length) return false;
+      if (!AMY.includes(n)) {
+        note("Pick Holy or Demonic.");
+        return false;
+      }
+      if (T.every(t => hasName(t, n))) {
+        note(T.map(tabName).join(" and ") + (T.length > 1 ? " are" : " is") + " already " + n + ".");
+        return false;
+      }
+      T.forEach(t =>
+        addEffect(t, {
+          name: AMY_FX,
+          src: tabName(st),
+          unique: 1,
+          grant: [n],
+          flags: { battleOnly: 1, offNames: amyOff(n) },
+          note:
+            n +
+            " until the End of Battle, " +
+            (n === "Holy" ? "Sacratus" : "Malignus") +
+            " with it. Disabled meanwhile: " +
+            (n === "Holy" ? "Demonic, Malignus and Curse Traits" : "Holy, Sacratus, Sanitization and Blessing Traits")
+        })
+      );
+      return "Divine Prank: " + sealToTxt(T, tabOf(o.to)) + T.map(tabName).join(" and ") + " → " + n;
+    }
+  }
+});
+// Foras, To Live Is To Eat: a Consumable or Concoction held by the Summoner or an Ally: ×2 (its Effects and Turn Duration)
+const forasX = st => (sealWith("Foras", st) ? 2 : 1);
+const foraTurns = (n, F) => {
+  const t = (STATUS[n] || {}).turns ?? null;
+  return t == null ? null : t * (F || 1);
+};
+REG("Seal: Foras (To Live Is To Eat)", { order: 5 });
+// Orias, Favorable Circumstances: 1 AP: the Strength of a character's next Roll of one kind (effect flags.orias {k, v}, used up by it)
+const ORIAS_K = () => Object.keys(RNAME).concat("SEN");
+const oriasCap = t => {
+  const D = computeFor(t).dice;
+  return D.cap || 100;
+};
+function oriasTake(st, k) {
+  if (!k) return 0;
+  const e = fxList(st).find(x => x.flags && x.flags.orias && x.flags.orias.k === k);
+  if (!e) return 0;
+  removeEffect(st, e.id);
+  bcLog(st, "Favorable Circumstances", (RNAME[k] || "Sensitivity") + " Roll: " + e.flags.orias.v + " (Orias)");
+  return e.flags.orias.v;
+}
+REG("Seal: Orias (Favorable Circumstances)", {
+  order: 5,
+  itemUI(st, o, i) {
+    if (!sealOn(st, o)) return "";
+    const t = tabOf(o.to),
+      cap = t ? oriasCap(t) : 100;
+    return (
+      sealTabSel(st, o, i, "Character") +
+      " " +
+      sealPickSel(
+        i,
+        "orK",
+        "next Roll",
+        ORIAS_K().map(k => [k, RNAME[k] ? RNAME[k] + (k === "ATT" ? " (or Combat Spell)" : "") : "Sensitivity"]),
+        o.orK
+      ) +
+      ` <label class="inline">Strength <input class="n s" type="number" min="1" max="${cap}" data-bind="items.${i}.orV" value="${esc(o.orV ?? cap)}"> / ${cap}</label>`
+    );
+  },
+  use: {
+    avail: o => sealOn(ST, o),
+    cost: { AP: 1 },
+    run(st, o) {
+      const T = sealAim(st, o),
+        k = o.orK;
+      if (!T.length) return false;
+      if (!ORIAS_K().includes(k)) {
+        note("Pick a Roll.");
+        return false;
+      }
+      const n = RNAME[k] || "Sensitivity";
+      return (
+        "Favorable Circumstances: " +
+        sealToTxt(T, tabOf(o.to)) +
+        T.map(t => {
+          const cap = oriasCap(t),
+            v = clamp(o.orV === "" || o.orV == null ? cap : +o.orV | 0, 1, cap);
+          addEffect(t, {
+            name: "Orias: " + n,
+            src: tabName(st),
+            unique: 1,
+            flags: { battleOnly: 1, orias: { k, v } },
+            note: "Their next " + n + " Roll has a Strength of " + v
+          });
+          return tabName(t) + "'s next " + n + " Roll is " + v;
+        }).join(" and ")
+      );
+    }
+  }
+});
+// Dantalion, Pathokinesis: 1 AP: one Emotion on a character (effect flags.emo), replacing the one before, while he is present
+const EMO_FX = "Dantalion: Pathokinesis";
+const EMOS = {
+  Gleeful: { note: "Every AP used Recovers 5% of their Max Total HP, for Any Body Part" },
+  Depressed: { flags: { dmgTakenX: 0.5, dmgDealtX: 0.5 }, note: "Damage dealt and taken Halved" },
+  Pissed: { flags: { dmgTakenX: 2, dmgDealtX: 2 }, note: "Damage dealt and taken Doubled" },
+  Lustful: { note: "Every AP used: +50 PP" },
+  Terrified: {
+    mods: { "EVA*": 2, "SHD*": 2, "BAR*": 2 },
+    dis: OFFR.slice(),
+    note: "Evasion, Shield and Barrier Doubled; Offensive Rolls and Actions that can cause Damage Disabled"
+  },
+  Maleficent: { mods: { "CUR*": 2 }, note: "Curse Rolls Doubled, and Opponents' against them" },
+  Disgusted: { note: "Changes Position whenever Near Any Character, if possible" }
+};
+const emoFx = st => fxList(st).find(e => e.flags && e.flags.emo);
+const emoIs = (st, n) => (emoFx(st) || { flags: {} }).flags.emo === n;
+// Gleeful: which Body Part gets it (asked when more than one is hurt)
+const gleeParts = st => {
+  const c = symC(st);
+  return c.parts.filter(p => c.hpOf(p.n) < c.maxOf(p.n) && !cyPart(st, p.n)).map(p => p.n);
+};
+function gleeHeal(st, ap) {
+  const c = symC(st),
+    n = ap * Math.ceil((c.totalHPmax || c.stats.HP) * 0.05),
+    L = gleeParts(st);
+  if (!L.length) return "";
+  if (L.length === 1) return healPart(st, L[0], n);
+  (st.prompts = st.prompts || []).push({
+    id: uid(),
+    title: "Gleeful",
+    text: ap + " AP used: recover " + n + " HP. Which Body Part?",
+    btns: L.map(p => ({ label: p, fn: "gleePart", arg: n + "|" + p }))
+  });
+  return "";
+}
+// Disgusted: away from everyone Near, for the usual AP; Threatened or Surrounded: Challenged as any move is
+function emoFlee(st) {
+  const g = groupOf(st);
+  if (!st.cur.inBattle || st.moveChal || !g || g.members.length < 2) return;
+  if (defeatGate(st) || neutralOff(st) || noMoveFx(st) || moveHeld(st).length || detStuck(st)) return;
+  if (st.status.some(s => s.name === "Knock Down" || s.name === "Paralyzed")) return;
+  const cost = regReduce("moveCost", st, MOVE_COST["Near>Far"] || 1, "Near", "Far");
+  if ((st.cur.ap | 0) < cost) return;
+  const d = groupDyn(st),
+    hz = hordeEscapes(st),
+    free = !!fxFlag(st, "freeMove") || elevFreeMove(st) || !!regRule(st, "freeMove");
+  st.cur.ap = Math.max(0, st.cur.ap - neutralAP(st, cost)[0]);
+  if (((!free && (d.dyn === "Threatened" || d.dyn === "Surrounded")) || hz) && moveChalStart(st, g, g, "Far", d, hz))
+    return;
+  moveApply(st, g, g, "Far");
+  bcLog(st, "Disgusted", "Moved Far from everyone Near (−" + cost + " AP)");
+}
+REG("Seal: Dantalion (Pathokinesis)", {
+  order: 5,
+  itemUI: (st, o, i) =>
+    sealOn(st, o)
+      ? sealTabSel(st, o, i, "Character") +
+        " " +
+        sealPickSel(
+          i,
+          "emo",
+          "Emotion",
+          Object.keys(EMOS).map(n => [n, n]),
+          o.emo
+        ) +
+        (EMOS[o.emo] ? ` <span class="tiny muted">${esc(EMOS[o.emo].note)}</span>` : "")
+      : "",
+  use: {
+    avail: o => sealOn(ST, o),
+    cost: { AP: 1 },
+    run(st, o) {
+      const T = sealAim(st, o),
+        M = EMOS[o.emo];
+      if (!T.length) return false;
+      if (!M) {
+        note("Pick an Emotion.");
+        return false;
+      }
+      T.forEach(t => {
+        const old = emoFx(t);
+        if (old) removeEffect(t, old.id);
+        addEffect(t, {
+          name: "Dantalion: " + o.emo,
+          src: tabName(st),
+          mods: Object.assign({}, M.mods),
+          dis: (M.dis || []).slice(),
+          flags: Object.assign({ battleOnly: 1, emo: o.emo, emoBy: TAB_ID(st) }, M.flags),
+          note: M.note
+        });
+        delete t.cur.emoAP;
+      });
+      return "Pathokinesis: " + sealToTxt(T, tabOf(o.to)) + T.map(tabName).join(" and ") + " → " + o.emo;
+    }
+  },
+  prompts: {
+    gleePart(a) {
+      const [n, p] = String(a).split("|");
+      log("Gleeful", healPart(ST, p, +n));
+    }
+  },
+  always: {
+    // Terrified: "Actions that can cause Damage Disabled": Combat Spells and the Traits rolled as an Offensive Roll too
+    block(st) {
+      if (!emoIs(st, "Terrified")) return;
+      const k = st.roll.type || "",
+        ts = curTraitSpell(),
+        sr = curSR(),
+        x = ts ? ts.key : sr ? srKey(sr) : k;
+      if (/^SPELL/.test(k) || OFFR.includes(x))
+        return ["Terrified", "Offensive Rolls and damaging Actions are Disabled"];
+    },
+    targeted(st, P, A) {
+      if (P.type !== "CUR" || !A || !emoIs(st, "Maleficent") || !foeOf(A, st)) return;
+      P.total = (P.total | 0) * 2;
+      P.label += " (×2: Maleficent)";
+    },
+    sync(st) {
+      const e = emoFx(st);
+      if (!e) {
+        delete st.cur.emoAP;
+        return;
+      }
+      const w = tabOf(e.flags.emoBy);
+      if (!w || demonOf(w) !== sealFull("Dantalion")) {
+        removeEffect(st, e.id);
+        delete st.cur.emoAP;
+        bcLog(st, e.name, "ends: he is gone");
+        return;
+      }
+      if (e.flags.emo === "Disgusted") return emoFlee(st);
+      if (e.flags.emo !== "Gleeful" && e.flags.emo !== "Lustful") return;
+      const a = st.cur.emoAP,
+        ap = st.cur.ap | 0,
+        used = a && a.t === st.cur.turn ? a.ap - ap : 0;
+      st.cur.emoAP = { ap, t: st.cur.turn };
+      if (!(used > 0)) return;
+      if (e.flags.emo === "Gleeful") {
+        const t = gleeHeal(st, used);
+        if (t) bcLog(st, "Gleeful", used + " AP used: " + t);
+      } else if (!fxFlag(st, "noPPGain")) {
+        st.cur.pp = Math.min(symC(st).ppMax, (st.cur.pp | 0) + 50 * used);
+        bcLog(st, "Lustful", used + " AP used: +" + 50 * used + " PP");
+      }
+    }
+  }
+});
+// Amdusias, Musical Discord: Sticks & Stones ×2, Incantation without its delay, High-Pitched Shriek Disables Evasion, Beast Tongue
+// Spells ×2, Debilitating Roar only at Opponents (each read where that entry works)
+const amdusiasOn = st => demonOf(st) === sealFull("Amdusias");
+REG("Seal: Amdusias (Musical Discord)", { order: 5 });
+// Ose, Master Illusionist: the Summoner's Hallucikinesis Spells (each read where that Spell is cast; what it gave stays on the effect)
+const oseOn = st => !!st && demonOf(st) === sealFull("Ose");
+const OSE_TIER = ["Highlight", "Invisibility", "Unseen Danger"]; // Spell Tier lowered to Moderate
+const oseTier = (st, ts) =>
+  ts && OSE_TIER.includes(ts.name) && oseOn(st) ? Object.assign(ts, { tiers: ["Moderate"] }) : ts;
+REG("Seal: Ose (Master Illusionist)", { order: 5 });

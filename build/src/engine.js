@@ -717,7 +717,7 @@ function ownedEntries(st) {
   for (const fx of st.chars ? st.temps || [] : [])
     for (const n of fx.grant || []) {
       if (st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n)) continue;
-      const e = E.find(x => x.n === n && x.b === "Body");
+      const e = E.find(x => x.n === n && x.b === "Body") || E.find(x => x.n === n && x.b === "Soul"); // Soul: Amy (Holy, Demonic)
       if (e && !sizeOff(st, e)) out.push([{ key: e.key, on: true, _via: fx.name }, e, "virt"]);
     }
   for (const s of st.chars ? tentSlots(st).slice(1) : [])

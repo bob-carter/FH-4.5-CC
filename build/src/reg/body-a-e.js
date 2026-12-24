@@ -700,7 +700,37 @@ REG("Beaming Gaze", {
 });
 // an equipped Mask keeps the Mouth closed: Beast Tongue and Mouthful can't be used
 const maskOn = st => (st.items || []).some(o => itemActive(o) && BYKEY[o.key].n === "Mask");
+// why the Mouth keeps a Beast Tongue from being used ("" when it doesn't)
+const tongueShut = st =>
+  maskOn(st)
+    ? "Mask equipped"
+    : headEnclosed(st)
+      ? "Enclosed Helmet"
+      : ((st.pen || {}).Oral | 0) > 0
+        ? "Oral Penetration"
+        : "";
+// the Combat Spell in hand is cast with the Tongue: made with that Body Part (Extremely Long), or ticked (roll.tongue: any other
+// Tongue isn't a Body Part of its own)
+const castTongue = st =>
+  /Tongue/.test(st.roll.part || "") || (!!st.roll.tongue && hasName(st, "Beast Tongue") && !tongueShut(st));
 REG("Beast Tongue", {
+  order: 10,
+  // the tick, where it changes the damage (Draconic Spirit, Amdusias)
+  rollUI(st, o, rtype, ts, R) {
+    if (!/^SPELL/.test(rtype) || /Tongue/.test(R.part || "") || computeFor(st).parts.some(p => /^Tongue/.test(p.n)))
+      return;
+    if (!amdusiasOn(st) && !regBoost(st, "tongueDouble")) return;
+    const w = tongueShut(st);
+    return `<div class="shrink"><label>&nbsp;</label>${
+      w
+        ? `<label class="inline muted" title="${esc(w)}"><input type="checkbox" disabled>Cast with the Tongue (${esc(w)})</label>`
+        : chk(
+            "roll.tongue",
+            R.tongue,
+            "Cast with the Tongue (" + (amdusiasOn(st) ? "damage ×2" : "Elemental Spells: damage ×2") + ")"
+          )
+    }</div>`;
+  },
   boostRules: { tongueDouble: 1 },
   rules: { ejacHole: { hole: "Oral", stage: 1, pct: 20, why: "Beast Tongue" } },
   // the Additional Action is temporarily lost during Any Oral Stage of Penetration
@@ -712,16 +742,7 @@ REG("Beast Tongue", {
       const m = mhMore(st, "Beast Tongue", h) | 0;
       return iposX(st, "Beast Tongue") ? 2 * m + 1 : m;
     },
-    lost: (st, P, h) =>
-      maskOn(st)
-        ? "Mask equipped"
-        : headEnclosed(st)
-          ? "Enclosed Helmet"
-          : ((st.pen || {}).Oral | 0) > 0
-            ? "Oral Penetration"
-            : tongueBinding(st)
-              ? "the Tongue is Binding a Target"
-              : apPartLost(st, P, h)
+    lost: (st, P, h) => tongueShut(st) || (tongueBinding(st) ? "the Tongue is Binding a Target" : apPartLost(st, P, h))
   }
 });
 // Extremely Long: "their Tongue cannot be used to Cast Spells while Binding a Target or being Bound" (a Grapple made with it holds)

@@ -130,15 +130,15 @@ const APO_STATUS = {
   Frigid: { "ATT/": 2, "GRA/": 2, "LEW/": 2, "CUR/": 2, "VIO/": 2 },
   Chilled: { "EVA/": 2, "ESC/": 2, "STR/": 2, "RES/": 2, "BAR/": 2 }
 };
-function apoStatus(t, n) {
+function apoStatus(t, n, F) {
   const c = computeFor(t),
-    turns = (STATUS[n] || {}).turns ?? null;
+    turns = foraTurns(n, F);
   if (APO_STATUS[n]) {
     addEffect(t, {
       name: n + " (consumed)",
       src: "Apothecary",
       mods: APO_STATUS[n],
-      turns: turns || 3,
+      turns: turns || 3 * (F || 1),
       note: n === "Frigid" ? "All Offensive Rolls halved" : "All Reactionary Rolls halved"
     });
     return n + " (consumed): all " + (n === "Frigid" ? "Offensive" : "Reactionary") + " Rolls halved";
@@ -165,11 +165,13 @@ function apoStatus(t, n) {
 // "Toxicology is required to apply this Effect. Only Toxins possessed by the Character or their Allies can be used"
 const toxShared = (st, t, n) =>
   [st, t].concat(TABS.filter(x => isAlly(x, t) || isAlly(x, st))).some(x => TOX[toxOf(x)] === n);
+// o.foras: Foras's Doubling (a Concoction's, set by apoDrink, its Turns already Doubled); a Consumable's is its holder's (st)
 function consApply(st, o, t, lt) {
   const fx = o.fx || "HP",
+    F = o.foras || (o.apo ? 1 : forasX(st)),
     up = (o.sign || "+") === "+",
     c = computeFor(t),
-    s = (up ? 1 : -1) * (o.x || 1);
+    s = (up ? 1 : -1) * (o.x || 1) * F;
   if (fxFlag(t, "noConsume")) return "it does nothing (" + fxFlag(t, "noConsume").name + ")";
   if (fx === "HP") {
     const a = fl(((c.totalHPmax || c.stats.HP) / (isHordeT(t) ? Math.max(1, t.enemy.members | 0) : 1)) * 0.2);
@@ -188,11 +190,11 @@ function consApply(st, o, t, lt) {
   if (fx === "status") {
     const n = o.fxArg || "Bleed";
     if (up && o.apo && !immuneTo(t, n)) {
-      const r = apoStatus(t, n);
+      const r = apoStatus(t, n, F);
       if (r) return r;
     }
     if (up) {
-      if (!t.status.some(x => x.name === n)) t.status.push({ name: n, turns: (STATUS[n] || {}).turns ?? null });
+      if (!t.status.some(x => x.name === n)) t.status.push({ name: n, turns: foraTurns(n, F) });
       return n + " inflicted";
     }
     return dropStatus(t, [n]).length ? n + " removed" : "no " + n + " to remove";
@@ -208,7 +210,7 @@ function consApply(st, o, t, lt) {
   }
   if (fx === "other") return "apply its effect from the rule text";
   const k = fx === "roll" ? o.fxArg || "ATT" : fx,
-    turns = lt || consTier(o).turns * (o.chefHat ? 2 : 1) + consChefDW(st, o); // Chef Hat: made during a Rest with Brown Bagger, Turn Duration doubled
+    turns = (lt || consTier(o).turns * (o.chefHat ? 2 : 1) + consChefDW(st, o)) * (o.foras ? 1 : F); // Chef Hat: made during a Rest with Brown Bagger, Turn Duration doubled
   // The Turn Duration of the last Consumable will always replace the previous one (all Lingering Effect Consumables)
   if (fx !== "char")
     fxList(t)
@@ -353,7 +355,7 @@ REG("Consumable Connoisseur", {
       );
     if (f.k === "pill") return pillDose(by, f.o, ST, f.inj);
     if (f.k === "apo") return "a Concoction forced down: " + apoDrink(by, f, ST);
-    if (f.k === "dub") return "force-fed: " + dubApply(ST, f.D);
+    if (f.k === "dub") return "force-fed: " + dubApply(ST, f.D, by);
     return "";
   },
   use: {

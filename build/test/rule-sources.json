@@ -50258,5 +50258,211 @@
    "b": "Body",
    "q": "Although their binding techniques are top notch, their knowledge and skill in fighting is lacking. All Physical Attack Rolls are Halved (Rounded Down)."
   }
+ ],
+ "v299.amy": [
+  {
+   "b": "Items",
+   "q": "Characters can be granted either Demonic or Holy for 1 AP. Lasts until the End of Battle."
+  }
+ ],
+ "v299.amyOff": [
+  {
+   "b": "Items",
+   "q": "Characters can be granted either Demonic or Holy for 1 AP. Lasts until the End of Battle."
+  }
+ ],
+ "v299.amyCurse": [
+  {
+   "b": "Items",
+   "q": "Characters can be granted either Demonic or Holy for 1 AP. Lasts until the End of Battle."
+  }
+ ],
+ "v299.foras": [
+  {
+   "b": "Items",
+   "q": "All Consumables and Concoctions held by the Summoner and their Allies will have their potency boosted when taken, Doubling their Effects and Turn Duration."
+  }
+ ],
+ "v299.forasVial": [
+  {
+   "b": "Items",
+   "q": "All Consumables and Concoctions held by the Summoner and their Allies will have their potency boosted when taken, Doubling their Effects and Turn Duration."
+  }
+ ],
+ "v299.forasStatus": [
+  {
+   "b": "Items",
+   "q": "All Consumables and Concoctions held by the Summoner and their Allies will have their potency boosted when taken, Doubling their Effects and Turn Duration."
+  }
+ ],
+ "v299.orias": [
+  {
+   "b": "Items",
+   "q": "The Summoner can choose the Strength of Any Roll up to its Cap for Any Character for 1 AP."
+  }
+ ],
+ "v299.oriasAll": [
+  {
+   "b": "Items",
+   "q": "The Summoner can choose the Strength of Any Roll up to its Cap for Any Character for 1 AP."
+  }
+ ],
+ "v299.emotion": [
+  {
+   "b": "Items",
+   "q": "The Emotions of One Character can be manipulated for 1 AP. Each Emotion has a Different Effect."
+  }
+ ],
+ "v299.gleeful": [
+  {
+   "b": "Items",
+   "q": "Gleeful | Every AP used Recovers HP by 5% (Rounded Up) of their Max Total HP. Recovered HP can be given to Any Body Part."
+  }
+ ],
+ "v299.lustful": [
+  {
+   "b": "Items",
+   "q": "Lustful | Every AP used increases PP by 50."
+  }
+ ],
+ "v299.damage": [
+  {
+   "b": "Items",
+   "q": "Depressed | Both Damage dealt and taken is Halved (Rounded Down)."
+  },
+  {
+   "b": "Items",
+   "q": "Pissed | Both Damage dealt and taken is Doubled."
+  }
+ ],
+ "v299.terrified": [
+  {
+   "b": "Items",
+   "q": "Terrified | Evasion, Shield, and Barrier Rolls Doubled. Offensive Rolls and Actions that can cause Damage Disabled."
+  }
+ ],
+ "v299.maleficent": [
+  {
+   "b": "Items",
+   "q": "Maleficent | Curse Rolls are Doubled for both themselves and Opponents using them against them."
+  }
+ ],
+ "v299.disgusted": [
+  {
+   "b": "Items",
+   "q": "Disgusted | Will always Change Position when Near Any Character if possible."
+  }
+ ],
+ "v299.sticks": [
+  {
+   "b": "Items",
+   "q": "Certain Voice Abilities are improved thanks to their supernaturally enchanted vocals:"
+  },
+  {
+   "b": "Items",
+   "q": "Sticks & Stones | True Damage is Doubled."
+  }
+ ],
+ "v299.incant": [
+  {
+   "b": "Items",
+   "q": "Incantation | Spells are no longer Delayed to their Next Turn."
+  }
+ ],
+ "v299.incantCast": [
+  {
+   "b": "Items",
+   "q": "Incantation | Spells are no longer Delayed to their Next Turn."
+  }
+ ],
+ "v299.shriek": [
+  {
+   "b": "Items",
+   "q": "High-Pitched Shriek | Disable Evasion for 1 Turn if Successful."
+  }
+ ],
+ "v299.tongue": [
+  {
+   "b": "Items",
+   "q": "Beast Tongue | Double Damage for Spells."
+  }
+ ],
+ "v299.roar": [
+  {
+   "b": "Items",
+   "q": "Draconic Spirit: Debilitating Roar | Only Opponents are Targeted."
+  }
+ ],
+ "v299.doll": [
+  {
+   "b": "Items",
+   "q": "Hallucikinesis Spells Cast by the Summoner have been Improved. Spells Cast while Ose was Active will retain their Improved Effect even after Ose is no longer present."
+  },
+  {
+   "b": "Items",
+   "q": "False Doll | +2 Dolls."
+  }
+ ],
+ "v299.threat": [
+  {
+   "b": "Items",
+   "q": "Fabricated Threat | Extra +20%."
+  }
+ ],
+ "v299.box": [
+  {
+   "b": "Items",
+   "q": "Hallucikinesis Spells Cast by the Summoner have been Improved. Spells Cast while Ose was Active will retain their Improved Effect even after Ose is no longer present."
+  },
+  {
+   "b": "Items",
+   "q": "Black Box | Resistance Roll for Opponents must be Equal or Higher than 90 to free themselves from the illusion."
+  }
+ ],
+ "v299.tiers": [
+  {
+   "b": "Items",
+   "q": "Hallucikinesis Spells Cast by the Summoner have been Improved. Spells Cast while Ose was Active will retain their Improved Effect even after Ose is no longer present."
+  },
+  {
+   "b": "Items",
+   "q": "Highlight | Spell Tier lowered to Moderate."
+  },
+  {
+   "b": "Items",
+   "q": "Invisibility | Spell Tier lowered to Moderate."
+  },
+  {
+   "b": "Items",
+   "q": "Unseen Danger | Spell Tier lowered to Moderate."
+  }
+ ],
+ "v299.phantom": [
+  {
+   "b": "Items",
+   "q": "Phantom Pain | Failed Rolls will not earn the Opponent Bonus Resistance for future Resistance Rolls."
+  }
+ ],
+ "v299.marked": [
+  {
+   "b": "Items",
+   "q": "Marked | Items can be Marked."
+  }
+ ],
+ "v299.doppel": [
+  {
+   "b": "Items",
+   "q": "Hallucikinesis Spells Cast by the Summoner have been Improved. Spells Cast while Ose was Active will retain their Improved Effect even after Ose is no longer present."
+  },
+  {
+   "b": "Items",
+   "q": "Doppelganger | Opponents will never become Certain."
+  }
+ ],
+ "v299.tongueAny": [
+  {
+   "b": "Items",
+   "q": "Beast Tongue | Double Damage for Spells."
+  }
  ]
 }

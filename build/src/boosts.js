@@ -10,7 +10,11 @@ const TB_KEY = n => {
   );
   return e ? e.key : null;
 };
-const charOn = (st, n) => st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n);
+// (an effect can give one, grant, or Disable one, flags.offNames: Amy)
+const charOn = (st, n) =>
+  !(st.temps || []).some(x => x.flags && (x.flags.offNames || []).includes(n)) &&
+  (st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n) ||
+    (st.temps || []).some(x => (x.grant || []).includes(n)));
 function boostSources(st) {
   return Object.keys(TRAIT_BOOSTS).filter(n => (TRAIT_BOOSTS[n].on ? TRAIT_BOOSTS[n].on(st) : charOn(st, n)));
 }

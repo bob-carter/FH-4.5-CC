@@ -814,7 +814,7 @@ function doCombatRoll() {
     // Singularity: a Chronokinesis / Spatiokinesis Spell's effects are delayed (paid now; singRun applies them on that Turn)
     // Incantation: the effects are delayed to their Next Turn (the same queue)
     const sgS = !ST.cur.singRun && typeof singDelay === "function" ? singDelay(ST, ts.name) : 0,
-      incD = !sgS && !ST.cur.singRun && ST.cur.incant ? 1 : 0,
+      incD = !sgS && !ST.cur.singRun && ST.cur.incant && !amdusiasOn(ST) ? 1 : 0, // Amdusias: no delay
       sgD = sgS || incD;
     if (sgD)
       (ST.cur.singQ = ST.cur.singQ || []).push(
@@ -1256,7 +1256,7 @@ function doCombatRoll() {
       (OFFR.includes(key) &&
         (() => {
           const T0 = rollTargets();
-          return T0.length === 1 && !!fxFlag(T0[0], "marked");
+          return T0.length === 1 && markAim(T0[0]);
         })()),
     pos = v => (mk ? Math.max(0, v) : v);
   if (mk) {
@@ -1362,6 +1362,13 @@ function doCombatRoll() {
       (x ? ": ×2" : ": 0") +
       (onDmg ? " (Damage)" : " (Roll)");
     delete ST.cur.audacious;
+  }
+  {
+    const ow = oriasTake(ST, key || (spell || ts ? "ATT" : ""));
+    if (ow) {
+      total = ow;
+      staticNote = (staticNote ? staticNote + "; " : "") + "Orias, chosen: static " + ow;
+    }
   }
   // Disoriented: the total the higher of the two rolls would have made (both failing: 5 True Damage to one of their own parts)
   const disoHi = diso
@@ -1490,9 +1497,13 @@ function doCombatRoll() {
         extra.push("Claws ×2 (Draconic Spirit)");
       }
     }
-    if (auto("dmgRules") && spell && imb.length && /Tongue/.test(R.part || "") && regBoost(ST, "tongueDouble")) {
+    if (auto("dmgRules") && spell && imb.length && castTongue(ST) && regBoost(ST, "tongueDouble")) {
       dmg *= 2;
       extra.push("Tongue ×2 (Draconic Spirit)");
+    }
+    if (auto("dmgRules") && spell && castTongue(ST) && amdusiasOn(ST)) {
+      dmg *= 2;
+      extra.push("Tongue ×2 (Amdusias)");
     }
     if (sr && sr.halfDmg) {
       dmg = fl(dmg / 2);

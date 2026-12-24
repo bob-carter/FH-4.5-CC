@@ -787,12 +787,26 @@ REG("High-Pitched Shriek", {
     def: ["STR"],
     noDmg: 1,
     replace: 1,
-    land: () => {
+    info: () => (amdusiasOn(ST) ? { amd: 1 } : {}),
+    land: p => {
+      let t = "";
+      if (p && p.amd) {
+        // Amdusias: "Disable Evasion for 1 Turn if Successful"
+        addEffect(ST, {
+          name: "High-Pitched Shriek",
+          src: "Amdusias",
+          unique: 1,
+          turns: 1,
+          dis: ["EVA"],
+          note: "Evasion Disabled for 1 Turn (Amdusias)"
+        });
+        t = " · Evasion Disabled for 1 Turn (Amdusias)";
+      }
       if (C.parts.some(x => x.n === "Head")) {
         ST.hp.Head = 0;
-        return "Head HP → 0";
+        return "Head HP → 0" + t;
       }
-      return "no Head";
+      return "no Head" + t;
     }
   }
 });
@@ -854,7 +868,9 @@ REG("Horny", {
 });
 // Incantation: the Spell spoken this Turn (cur.incantCast) takes effect on their Next Turn (singQ / heldIn entries marked incant);
 // Taking Damage or a Successful Lewd Roll that Targets Oral interrupts it: the Spell is lost
-const incantDelay = st => (st.cur.incantCast === st.cur.turn && !st.cur.singRun ? 1 : 0);
+const incantNow = st => (st.cur.incantCast === st.cur.turn && !st.cur.singRun ? 1 : 0);
+// Amdusias, Musical Discord: "Spells are no longer Delayed to their Next Turn"
+const incantDelay = st => (amdusiasOn(st) ? 0 : incantNow(st));
 function incantBreak(st, why) {
   let n = (st.cur.singQ || []).filter(q => q.incant).length;
   if (st.cur.singQ) st.cur.singQ = st.cur.singQ.filter(q => !q.incant);

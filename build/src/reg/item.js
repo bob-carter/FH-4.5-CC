@@ -270,22 +270,28 @@ const DUB_MOD = {
   22: ["SHD", 4],
   23: [["PDN", "SDN"], 4] // Damage Negation, Physical and Spell
 };
-function dubApply(st, D) {
-  const n = DUB_FX[D.e - 1] || "?",
+// by: who held it (Foras: Doubled for the Summoner and their Allies)
+function dubApply(st, D, by) {
+  const F = forasX(by || st),
+    n = DUB_FX[D.e - 1] || "?",
     m = D.e <= 23 ? D.m || 1 : 1,
     s = D.pos ? 1 : -1;
   if (D.e <= 3)
-    return consApply(st, { fx: ["HP", "MM", "PP"][D.e - 1], sign: (D.e === 3 ? -s : s) > 0 ? "+" : "-", x: m }, st);
+    return consApply(
+      by || st,
+      { fx: ["HP", "MM", "PP"][D.e - 1], sign: (D.e === 3 ? -s : s) > 0 ? "+" : "-", x: m },
+      st
+    );
   const M = DUB_MOD[D.e];
   if (M) {
-    const v = s * (M[2] || 1) * M[1] * m;
+    const v = s * (M[2] || 1) * M[1] * m * F;
     addEffect(st, {
       name: "Dubious Consumable: " + n,
       src: "Scavenger",
-      turns: D.d,
+      turns: D.d * F,
       mods: Object.fromEntries([].concat(M[0]).map(k => [k, v]))
     });
-    return n + " " + (v > 0 ? "+" : "−") + Math.abs(v) + " for " + D.d + " turns";
+    return n + " " + (v > 0 ? "+" : "−") + Math.abs(v) + " for " + D.d * F + " turns";
   }
   // 24 ~ 37: "Gives or Removes 1 Pure or Corrupted Elemental" for its d5 Turns (the Consumables' Lingering Elemental, apoApply)
   if (D.e >= 24 && D.e <= 37)
@@ -298,14 +304,14 @@ function dubApply(st, D) {
         src: "Consumable"
       },
       st,
-      D.d | 0 || 1
+      (D.d | 0 || 1) * F
     );
   if (D.pos) return dropStatus(st, [n]).length ? n + " removed" : "no " + n + " to remove";
   if (immuneTo(st, n)) return "immune to " + n;
   // Consumed Status Effects behave differently (Frigid / Chilled halve all, Bleed / Brittle all parts …): as Apothecary's
-  const r = apoStatus(st, n);
+  const r = apoStatus(st, n, F);
   if (r) return r;
-  if (!st.status.some(x => x.name === n)) st.status.push({ name: n, turns: (STATUS[n] || {}).turns ?? null });
+  if (!st.status.some(x => x.name === n)) st.status.push({ name: n, turns: foraTurns(n, F) });
   statusHook(st, n);
   return n + " inflicted";
 }
@@ -325,13 +331,14 @@ function vialUse(st, o) {
     out = itemName(c) + " coated with the Concoction (" + c.coat.left + " Turn" + (c.coat.left > 1 ? "s" : "") + ")";
   } else {
     const t = useTarget(st, o);
-    if (isFoe(st, t)) out = forceSend(st, t, Object.assign({ k: "apo" }, f), "Force-feed a Concoction", true);
+    const fh = Object.assign({}, f, { foras: forasX(st) }); // Foras: held by the Summoner or an Ally
+    if (isFoe(st, t)) out = forceSend(st, t, Object.assign({ k: "apo" }, fh), "Force-feed a Concoction", true);
     else
       out =
         (t === st ? "drunk" : "fed to " + tabName(t)) +
         (f.milk ? " (with Milk: ×2)" : "") +
         ": " +
-        apoDrink(by, f, t) +
+        apoDrink(by, fh, t) +
         tribute(t, st);
     if (out === false) return false;
   }

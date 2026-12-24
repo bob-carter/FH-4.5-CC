@@ -12347,10 +12347,6 @@
    "s": "text",
    "why": "Seal Foras: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: To Live Is To Eat|All Consumables and Concoctions held by the Summoner and their Allies will have their potency booste": {
-   "s": "text",
-   "why": "Seal Foras: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A kingly figure with an inhuman body. He has three heads; that of a Bull, Man, and Ram. His feet are": {
    "s": "text",
    "why": "Seal Asmoday: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
@@ -12811,55 +12807,11 @@
    "s": "text",
    "why": "Seal Ose: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Master Illusionist|Hallucikinesis Spells Cast by the Summoner have been Improved. Spells Cast while Ose was Active will": {
-   "s": "text",
-   "why": "Seal Ose: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Master Illusionist|False Doll | +2 Dolls.": {
-   "s": "text",
-   "why": "Seal Ose: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Master Illusionist|Fabricated Threat | Extra +20%.": {
-   "s": "text",
-   "why": "Seal Ose: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Master Illusionist|Black Box | Resistance Roll for Opponents must be Equal or Higher than 90 to free themselves from th": {
-   "s": "text",
-   "why": "Seal Ose: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Master Illusionist|Highlight | Spell Tier lowered to Moderate.": {
-   "s": "text",
-   "why": "Seal Ose: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Master Illusionist|Phantom Pain | Failed Rolls will not earn the Opponent Bonus Resistance for future Resistance Rolls.": {
-   "s": "text",
-   "why": "Seal Ose: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Master Illusionist|Marked | Items can be Marked.": {
-   "s": "text",
-   "why": "Seal Ose: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Master Illusionist|Invisibility | Spell Tier lowered to Moderate.": {
-   "s": "text",
-   "why": "Seal Ose: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Master Illusionist|Unseen Danger | Spell Tier lowered to Moderate.": {
-   "s": "text",
-   "why": "Seal Ose: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|An ever shifting Flame with an almost humanoid shape.": {
    "s": "text",
    "why": "Seal Amy: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Divine Prank|Characters can be granted either Demonic or Holy for 1 AP. Lasts until the End of Battle.": {
-   "s": "text",
-   "why": "Seal Amy: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A Man with the head of a Lion. Planetary symbols surround them, fading in and out of existence.": {
-   "s": "text",
-   "why": "Seal Orias: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Favorable Circumstances|The Summoner can choose the Strength of Any Roll up to its Cap for Any Character for 1 AP.": {
    "s": "text",
    "why": "Seal Orias: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -12939,30 +12891,6 @@
    "s": "text",
    "why": "Seal Amdusias: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Musical Discord|Certain Voice Abilities are improved thanks to their supernaturally enchanted vocals:": {
-   "s": "text",
-   "why": "Seal Amdusias: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Musical Discord|Sticks & Stones | True Damage is Doubled.": {
-   "s": "text",
-   "why": "Seal Amdusias: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Musical Discord|Incantation | Spells are no longer Delayed to their Next Turn.": {
-   "s": "text",
-   "why": "Seal Amdusias: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Musical Discord|High-Pitched Shriek | Disable Evasion for 1 Turn if Successful.": {
-   "s": "text",
-   "why": "Seal Amdusias: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Musical Discord|Beast Tongue | Double Damage for Spells.": {
-   "s": "text",
-   "why": "Seal Amdusias: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Musical Discord|Draconic Spirit: Debilitating Roar | Only Opponents are Targeted.": {
-   "s": "text",
-   "why": "Seal Amdusias: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A Pair of Beautiful Angels seated in a flaming chariot pulled by steeds with smoldering manes of fir": {
    "s": "text",
    "why": "Seal Belial: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
@@ -13028,38 +12956,6 @@
    "why": "Seal Seere: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A strange figure with Many Faces.": {
-   "s": "text",
-   "why": "Seal Dantalion: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Pathokinesis|The Emotions of One Character can be manipulated for 1 AP. Each Emotion has a Different Effect.": {
-   "s": "text",
-   "why": "Seal Dantalion: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Pathokinesis|Gleeful | Every AP used Recovers HP by 5% (Rounded Up) of their Max Total HP. Recovered HP can be gi": {
-   "s": "text",
-   "why": "Seal Dantalion: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Pathokinesis|Depressed | Both Damage dealt and taken is Halved (Rounded Down).": {
-   "s": "text",
-   "why": "Seal Dantalion: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Pathokinesis|Pissed | Both Damage dealt and taken is Doubled.": {
-   "s": "text",
-   "why": "Seal Dantalion: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Pathokinesis|Lustful | Every AP used increases PP by 50.": {
-   "s": "text",
-   "why": "Seal Dantalion: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Pathokinesis|Terrified | Evasion, Shield, and Barrier Rolls Doubled. Offensive Rolls and Actions that can cause D": {
-   "s": "text",
-   "why": "Seal Dantalion: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Pathokinesis|Maleficent | Curse Rolls are Doubled for both themselves and Opponents using them against them.": {
-   "s": "text",
-   "why": "Seal Dantalion: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Pathokinesis|Disgusted | Will always Change Position when Near Any Character if possible.": {
    "s": "text",
    "why": "Seal Dantalion: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },

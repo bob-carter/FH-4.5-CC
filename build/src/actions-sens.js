@@ -103,6 +103,7 @@ function sensRollRaw(extra, label) {
       )
     : Math.max(1, fl(raw * factor) + sa.add + sz.add + cp.v + sit + ex);
   if (ST.cur.sensFixed) total = ST.cur.sensFixed;
+  total = oriasTake(ST, "SEN") || total; // Orias: the chosen Strength
   // Composure: at Negative PP no Sensitivity Roll is made: anything that could trigger one gives the 1 Result
   const composed = (ST.cur.pp | 0) < 0 && regRule(ST, "negativePP");
   if (composed) total = 1;

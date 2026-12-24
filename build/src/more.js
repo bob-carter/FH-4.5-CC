@@ -14,7 +14,11 @@ function rollTotal(st, k) {
   const sC = computeFor(st);
   const d = sC.dice[k] || 100,
     r = eliBest(st, rnd(d), d);
-  return { raw: r, dice: d, total: fl(r * ((sC.rolls[k] || {}).factor || 1)) + ((sC.rolls[k] || {}).add | 0) };
+  return {
+    raw: r,
+    dice: d,
+    total: oriasTake(st, k) || fl(r * ((sC.rolls[k] || {}).factor || 1)) + ((sC.rolls[k] || {}).add | 0)
+  };
 }
 // a new character tab beside `near` (minions, duplicates, bodies)
 function spawnTab(st, near, side) {

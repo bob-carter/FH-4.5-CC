@@ -1943,6 +1943,11 @@
    "note": "the Milk they last sprayed that nothing gathered (a Thermos can collect it for 2 Turns): {t, n}",
    "cleared": []
   },
+  "emoAP": {
+   "lifetime": "battle",
+   "note": "Dantalion, Gleeful / Lustful: the AP they had at the last commit of Turn t: {ap, t}",
+   "cleared": []
+  },
   "sabAP": {
    "lifetime": "battle",
    "note": "Sabnock, Strange Illness: the AP they had at the last commit of Turn t: {ap, t}",

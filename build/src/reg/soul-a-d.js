@@ -451,9 +451,10 @@ function vialMake(st, f) {
 // a Concoction (f: its effects L, Lingering turns lt, Lasting rests lr, ×x with Milk) drunk by t, made by by
 function apoDrink(by, f, t) {
   if (t && t.cur) t.cur.ate = 1; // a Concoction taken since the last Rest (Tool Conversion's Sanitize)
+  const F = f.foras || forasX(by); // Foras: Doubled Effects and Turn Duration (f.foras: the holder's, reg/item.js vialUse)
   return (
     f.L.filter(c => c.fx !== "milk")
-      .map(c => apoApply(by, Object.assign({ x: f.x }, c), t, f.lt, f.lr))
+      .map(c => apoApply(by, Object.assign({ x: f.x, foras: F }, c), t, (f.lt | 0 || 1) * F, f.lr))
       .join(" · ") + (f.milk ? milkContact(t, by, true) : "")
   );
 }
@@ -1262,7 +1263,9 @@ REG("Draconic Spirit", {
     ok: () => (drakeTal(ST) !== "Debilitating Roar" ? "Needs the Debilitating Roar talent" : roarShut()),
     use: () => {
       const r = rollTotal(ST, "ATT"),
-        L = TABS.filter(t => t !== ST && (voiceFar(ST) || rangeBetween(ST, t) === "Near")); // Projection, a Photoacoustic Microphone or a Megaphone: Far and Distant too
+        L = TABS.filter(
+          t => t !== ST && (voiceFar(ST) || rangeBetween(ST, t) === "Near") && !(amdusiasOn(ST) && isAlly(t, ST)) // Amdusias: "Only Opponents are Targeted"
+        ); // Projection, a Photoacoustic Microphone or a Megaphone: Far and Distant too
       L.forEach(t =>
         pushIncoming(t, ST, {
           type: "ATT",

@@ -41,7 +41,7 @@ REG("Amplify", {
   orders: { send: 5.08 },
   send(st, o, P, t, info) {
     if (info && info.sr && info.sr.name === "Sticks & Stones") P.amp = 1;
-    if (incantDelay(st) && (P.type === "SPELL" || P.textSpell) && (P.dmg | 0) > 0) {
+    if (incantNow(st) && (P.type === "SPELL" || P.textSpell) && (P.dmg | 0) > 0) {
       P.dmg *= 2;
       P.label += " (Amplify: Incantation ×2)";
     }
@@ -657,24 +657,33 @@ REG("Beyond The Impossible", {
 });
 REG("Black Box", {
   order: 5,
-  spellFx: () => ({
-    dis: ["EVA"],
-    flags: { noMove: 1, noTarget: 1, blackBox: 1 },
-    note: "Sensory deprivation: can't move, target or Evade. Resistance 70 at the start of each turn breaks free (+10 per failure)"
-  }),
+  // Ose: an Opponent of the caster needs 90 (kept on the effect: it lasts after Ose has gone)
+  spellFx: (tier, x) => {
+    const n = x && x.apply && oseOn(x.caster) && foeOf(x.target, x.caster) ? 90 : 70;
+    return {
+      dis: ["EVA"],
+      flags: { noMove: 1, noTarget: 1, blackBox: n },
+      note:
+        "Sensory deprivation: can't move, target or Evade. Resistance " +
+        n +
+        (n > 70 ? " (Ose)" : "") +
+        " at the start of each turn breaks free (+10 per failure)"
+    };
+  },
   // at the start of their turn: Resistance 70 to regain their senses, +10 per earlier failure
   always: {
     turnStart(st, notes) {
       fxList(st)
         .filter(x => x.flags && x.flags.blackBox)
         .forEach(x => {
-          const tot = rollTotal(st, "RES").total + 10 * (x.fails | 0);
-          if (tot >= 70) {
+          const tot = rollTotal(st, "RES").total + 10 * (x.fails | 0),
+            n = Math.max(70, x.flags.blackBox | 0);
+          if (tot >= n) {
             removeEffect(st, x.id);
             notes.push(x.name + ": senses regained (Resistance " + tot + ")");
           } else {
             x.fails = (x.fails | 0) + 1;
-            notes.push(x.name + ": Resistance " + tot + " < 70");
+            notes.push(x.name + ": Resistance " + tot + " < " + n);
           }
         });
     }
@@ -2209,7 +2218,7 @@ function dopAware(v, t) {
     id = TAB_ID(v);
   if (DOP_LV.includes((D.set || {})[id])) return D.set[id];
   if (D.as === id || (D.sure || {})[id] || !(D.ok || (D.far || []).includes(id)))
-    return demonOf(t) === sealFull("Ose") ? "Suspicious" : "Certain"; // Ose: "Opponents will never become Certain"
+    return D.ose || oseOn(t) ? "Suspicious" : "Certain"; // Ose: "Opponents will never become Certain" (D.ose: cast while he was Active)
   return D.sus || (D.as && D.as !== "absent" && tabOf(D.as)) ? "Suspicious" : "Oblivious";
 }
 // an Opponent (v) trying to act against t: "" = as normal, {txt, never: 1} = Oblivious, {txt} = Suspicious and the d2 came up 2
@@ -2308,7 +2317,7 @@ REG("Doppelganger", {
         .map(TAB_ID);
     return {
       unique: 1,
-      flags: { doppel: { as, ok: c.length ? 1 : 0, far, sure: {}, set: {}, sus: "" } },
+      flags: { doppel: { as, ok: c.length ? 1 : 0, far, sure: {}, set: {}, sus: "", ose: oseOn(st) ? 1 : 0 } },
       note:
         "Disguised as " +
         dopAsTxt(as) +

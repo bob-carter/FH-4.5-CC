@@ -996,6 +996,10 @@ button.bpill{cursor:pointer}
 .bgrow>summary::-webkit-details-marker{display:none}
 .bgrow[open]>summary{border-bottom:1px solid var(--line)}
 .bgn{display:flex;flex-direction:column;gap:1px;min-width:0}
+/* a narrow list (the Play page's Items panel, a phone): the name on its own line, so it never runs under the buttons */
+.bgrow{container-type:inline-size}
+.bgn b{overflow-wrap:anywhere}
+@container (max-width:520px){.bgrow>summary{grid-template-columns:minmax(0,1fr) auto}.bgrow>summary>.bgnw{grid-column:1/-1}.bgrow>summary>.bgtags{grid-column:1;order:0}}
 .bgn b{font-size:13.5px}
 .bgtags{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .bgtags .bptag.on{border-color:var(--accent);color:var(--text)}

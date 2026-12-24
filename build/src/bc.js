@@ -76,11 +76,9 @@ function curseResist(st, o, mod) {
   const one = st.cur.curseOne && CURSE_ONE.get(st);
   const r = one || eliBest(st, rnd(sC.dice.RES || 100), sC.dice.RES || 100);
   if (st.cur.curseOne) CURSE_ONE.set(st, r);
-  const tot = clamp(
-    fl(r * sC.rolls.RES.factor) + sC.rolls.RES.add + z.add + bcLocMod(o) + (mod | 0),
-    1,
-    sC.dice.cap || 100
-  );
+  const tot =
+    (!one && oriasTake(st, "RES")) || // Orias: the chosen Strength
+    clamp(fl(r * sC.rolls.RES.factor) + sC.rolls.RES.add + z.add + bcLocMod(o) + (mod | 0), 1, sC.dice.cap || 100);
   const ok = tot >= o.str;
   if (ok) epiphany(st);
   return {

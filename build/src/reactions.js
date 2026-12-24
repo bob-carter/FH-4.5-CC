@@ -63,7 +63,7 @@ function ownedTraitSpells(st) {
     .concat(grantedTraitRecs(st)) // Traits a characteristic gives (Maternal Symbol: Dribble; boosts.js)
     .concat(tcWTRecs(st)) // a War Trophy's Spells it was made to cast, up to the Tier reached (reg/toolconv.js)
     .concat(rapeSpellRecs(st)) // an Equipped R.A.P.E's Traits, with its Mana (reg/body-m-r.js)
-    .map(o => tcWTLimit(traitSpell(o)))
+    .map(o => tcWTLimit(oseTier(st, traitSpell(o))))
     .filter(Boolean);
 }
 const curTraitSpell = () => {
@@ -71,12 +71,15 @@ const curTraitSpell = () => {
   if (!t.startsWith("TSPELL:")) return null;
   const id = t.slice(7);
   return tcWTLimit(
-    traitSpell(
-      ST.traits.find(o => o.id === id) ||
-        itemTraitRecs(ST).find(o => o.id === id) ||
-        grantedTraitRecs(ST).find(o => o.id === id) ||
-        tcWTRecs(ST).find(o => o.id === id) || // a War Trophy's Spell (reg/toolconv.js)
-        rapeSpellRecs(ST).find(o => o.id === id)
+    oseTier(
+      ST,
+      traitSpell(
+        ST.traits.find(o => o.id === id) ||
+          itemTraitRecs(ST).find(o => o.id === id) ||
+          grantedTraitRecs(ST).find(o => o.id === id) ||
+          tcWTRecs(ST).find(o => o.id === id) || // a War Trophy's Spell (reg/toolconv.js)
+          rapeSpellRecs(ST).find(o => o.id === id)
+      )
     )
   );
 };

@@ -4,7 +4,10 @@ REG("Fabricated Threat", {
     roll: "ATT",
     noDmg: 1,
     gate: (raw, dice, tier) => {
-      const pct = { Minor: 20, Moderate: 40, Major: 60, Monumental: 80, Magnificent: 100 }[tier] || 20;
+      const pct = Math.min(
+        100,
+        ({ Minor: 20, Moderate: 40, Major: 60, Monumental: 80, Magnificent: 100 }[tier] || 20) + (oseOn(ST) ? 20 : 0) // Ose: Extra +20%
+      );
       return raw > dice - Math.ceil((dice * pct) / 100)
         ? ""
         : "Not convincing (needs the top " + pct + "% of the dice): the opponents see through the illusion";
@@ -73,7 +76,7 @@ REG("False Doll", {
   spellOk: () => (fxFlag(ST, "invisible") || fxFlag(ST, "stealth") ? "can't be used while Hidden" : ""),
   // 1 / 3 / 5 / 7 / 9 Dolls until the Original is found; moves freely while Threatened / Surrounded
   spell: (t, tier) => {
-    const n = tierIx(tier) * 2 + 1;
+    const n = tierIx(tier) * 2 + 1 + (oseOn(ST) ? 2 : 0); // Ose: +2 Dolls
     addEffect(t, {
       name: "False Doll",
       src: "False Doll",

@@ -77,7 +77,7 @@ function resCheck(st, need, label) {
   const sC = computeFor(st);
   const d = sC.dice.RES || 100,
     r = eliBest(st, rnd(d), d);
-  const t = fl(r * (sC.rolls.RES.factor || 1)) + (sC.rolls.RES.add | 0);
+  const t = oriasTake(st, "RES") || fl(r * (sC.rolls.RES.factor || 1)) + (sC.rolls.RES.add | 0);
   const ok = t >= need;
   RES_LAST = { st, ok, bot: r <= fl(d * 0.2) };
   if (REG_N) regFire("resDone", st, need, label, ok);

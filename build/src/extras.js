@@ -12,7 +12,7 @@ function rollCheck(st, k, need, label) {
   const sC = computeFor(st);
   const d = sC.dice[k] || 100,
     r = eliBest(st, rnd(d), d);
-  const t = fl(r * ((sC.rolls[k] || {}).factor || 1)) + ((sC.rolls[k] || {}).add | 0);
+  const t = oriasTake(st, k) || fl(r * ((sC.rolls[k] || {}).factor || 1)) + ((sC.rolls[k] || {}).add | 0);
   const ok = t >= need;
   st.log.unshift({
     title: label + ": " + RNAME[k] + " " + t + " vs " + need,
@@ -267,17 +267,17 @@ function luckDealt(P) {
   if (!P || !(P.dmg > 0)) return;
   const z = fxFlag(ST, "dmgDealtZero"),
     inf = fxFlag(ST, "dmgDealtInf"),
-    x = fxFlag(ST, "dmgDealtX");
-  const e = z || inf || x;
-  if (!e) return;
-  P.dmg = z ? 0 : inf ? LUCK_INF : fl(P.dmg * x.flags.dmgDealtX);
-  P.label =
-    (P.label || "") +
-    " (" +
-    e.name +
-    ": " +
-    (z ? "no damage" : inf ? "infinite damage" : "×" + x.flags.dmgDealtX) +
-    ")";
+    X = fxLive(ST).filter(e => e.flags && e.flags.dmgDealtX != null); // several: each in turn (Dantalion's emotions too)
+  const e = z || inf;
+  if (!e) {
+    X.forEach(x => {
+      P.dmg = fl(P.dmg * x.flags.dmgDealtX);
+      P.label = (P.label || "") + " (" + x.name + ": ×" + x.flags.dmgDealtX + ")";
+    });
+    return;
+  }
+  P.dmg = z ? 0 : LUCK_INF;
+  P.label = (P.label || "") + " (" + e.name + ": " + (z ? "no damage" : "infinite damage") + ")";
 }
 function luckApply(c, W) {
   const st = [

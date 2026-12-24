@@ -496,9 +496,10 @@ REG("Sticks & Stones", {
     def: ["RES"],
     noDmg: 1,
     replace: 1,
+    info: () => (amdusiasOn(ST) ? { amd: 1 } : {}), // Amdusias: "True Damage is Doubled"
     land: p => {
       const b = C.hpOf("Main Body"),
-        d = (hasName(ST, "Codependency") ? 10 : 5) * (p.amp ? 2 : 1);
+        d = (hasName(ST, "Codependency") ? 10 : 5) * (p.amp ? 2 : 1) * (p.amd ? 2 : 1);
       ST.hp["Main Body"] = Math.max(0, b - d);
       return d + " True Damage to the Main Body (ignores Damage Negation)";
     }

@@ -1,7 +1,22 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.298.0",
+  "version": "0.7.299.0",
   "changelog": [
+    {
+      "v": "0.7.299.0",
+      "date": "2026-12-24",
+      "notes": [
+        "Six more Seals work by themselves: Amy, Foras, Orias, Dantalion, Amdusias and Ose.",
+        "Amy: 1 AP makes a character Holy or Demonic until the End of Battle, with everything that comes with it; what they can't be used with is Disabled meanwhile.",
+        "Foras: Consumables and Concoctions held by the Summoner or an Ally give Double their Effects for Double the Turns.",
+        "Orias: 1 AP picks the Strength of a character's next Roll of one kind, up to its Cap.",
+        "Dantalion: 1 AP puts one of seven Emotions on a character while he is present.",
+        "Amdusias: Sticks & Stones, Incantation, High-Pitched Shriek, Beast Tongue and Debilitating Roar are improved for the Summoner.",
+        "Ose: all nine Hallucikinesis Spells are improved for the Summoner, and Spells already cast stay improved after he leaves. Marked can be put on an Item.",
+        "Beast Tongue: with Amdusias or Draconic Spirit, a Combat Spell has a \"Cast with the Tongue\" tick, for Tongues that aren't a Body Part.",
+        "Items: in a narrow list the name has its own line, so long names no longer run under the buttons."
+      ]
+    },
     {
       "v": "0.7.298.0",
       "date": "2026-12-24",

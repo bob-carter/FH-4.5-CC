@@ -955,12 +955,6 @@
    "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"
   },
-  "Seal: Foras (To Live Is To Eat)": {
-   "x": "Most Common Appearance\nA robust and powerful Man with a commanding presence.\nAuthority: To Live Is To Eat\n\nAll Consumables and Concoctions held by the Summoner and their Allies will\nhave their potency boosted when taken, Doubling their Effects and Turn\nDuration.",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
   "Seal: Asmoday (King of Lust)": {
    "x": "Most Common Appearance\n\nA kingly figure with an inhuman body. He has three heads; that of a Bull, Man,\nand Ram. His feet are webbed, resembling that of a Goose and a long\nSerpent-Like tail trailing behind him.\n\nAuthority: King of Lust\n\nThe PP for All Characters cannot be lowered by any means.",
    "blk": "ISEAL",
@@ -1111,24 +1105,6 @@
    "p": "Plan phase 6: its Authority, if it matters in a fight.",
    "kind": "none"
   },
-  "Seal: Ose (Master Illusionist)": {
-   "x": "Most Common Appearance\n\nA humanoid Leopard.\n\nAuthority: Master Illusionist\n\nHallucikinesis Spells Cast by the Summoner have been Improved. Spells Cast\nwhile Ose was Active will retain their Improved Effect even after Ose is no longer\npresent.\n\nImproved Effect\n\nFalse Doll | +2 Dolls.\n\nFabricated Thre",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
-  "Seal: Amy (Divine Prank)": {
-   "x": "Most Common Appearance\nAn ever shifting Flame with an almost humanoid shape.\nAuthority: Divine Prank\nCharacters can be granted either Demonic or Holy for 1 AP. Lasts until the End\nof Battle.",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
-  "Seal: Orias (Favorable Circumstances)": {
-   "x": "Most Common Appearance\nA Man with the head of a Lion. Planetary symbols surround them, fading in and\nout of existence.\nAuthority: Favorable Circumstances\nThe Summoner can choose the Strength of Any Roll up to its Cap for Any\nCharacter for 1 AP.",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
   "Seal: Vapula (Engineer)": {
    "x": "Most Common Appearance\nA mythical creature with a Lion’s Body and an Eagle's Head and Wings.\nAuthority: Engineer\nThe Same High Tech Item can be used Twice in a Row for No Extra AP Cost.",
    "blk": "ISEAL",
@@ -1171,12 +1147,6 @@
    "p": "Plan phase 6: its Authority, if it matters in a fight.",
    "kind": "none"
   },
-  "Seal: Amdusias (Musical Discord)": {
-   "x": "Most Common Appearance\nAn Unicorn with musical instruments strapped to its body.\nAuthority: Musical Discord\nCertain Voice Abilities are improved thanks to their supernaturally enchanted\nvocals:\n\nSticks & Stones | Improved Effect\nIncantation\nTrue Damage is Doubled.\nHigh-Pitched Shriek  Spells are no ",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
   "Seal: Belial (Broken Chains)": {
    "x": "Most Common Appearance\nA Pair of Beautiful Angels seated in a flaming chariot pulled by steeds with\nsmoldering manes of fire.\nAuthority: Broken Chains\nThe Summoner can Automatically free themselves from anything that might\nrestrict their freedom. This means Immunity to the following:\n\n- Anything tha",
    "blk": "ISEAL",
@@ -1191,12 +1161,6 @@
   },
   "Seal: Seere (Practical Solution)": {
    "x": "Most Common Appearance\nA Noble Man riding a Winged Horse.\nAuthority: Practical Solution\nThe Same Ordinary Item can be used Twice in a Row for No Extra AP Cost.",
-   "blk": "ISEAL",
-   "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
-   "kind": "none"
-  },
-  "Seal: Dantalion (Pathokinesis)": {
-   "x": "Most Common Appearance\nA strange figure with Many Faces.\nAuthority: Pathokinesis\nThe Emotions of One Character can be manipulated for 1 AP. Each Emotion\nhas a Different Effect.\n\nGleeful | Effect\nDepressed\nEvery AP used Recovers HP by 5% (Rounded Up) of their Max\nTotal HP. Recovered HP can be given t",
    "blk": "ISEAL",
    "p": "Rule text after Item plan phase 6: narrative, or too situational to automate (only combat-relevant Authorities are automated, user decision).",
    "kind": "none"

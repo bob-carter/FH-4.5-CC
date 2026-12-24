@@ -494,7 +494,7 @@ function fxDiceVs(key, dice) {
   const T = rollTargets();
   if (T.length !== 1) return [dice, ""];
   const t = T[0];
-  if (fxFlag(t, "marked")) return [100, "Marked target: d100"];
+  if (markAim(t)) return [100, "Marked target: d100"];
   if (fxFlag(t, "smoke") && !litAll() && !cursedSeen(ST, t) && !immuneTo(ST, "Smoke Bomb"))
     return [10, "In the smoke: d10"]; // an attacker Immune to Smoke Bomb (Blind Savant) rolls as usual
   // Padded Paws against Blind Savant / Animal Ears Near: two dice tiers down
