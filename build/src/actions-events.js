@@ -1681,6 +1681,11 @@ ACT.endRound = () => endRound();
 // Styles with noSP ignore SP; spX multiplies damage to SP (reg/styles.js). "Bypass SP" (ST.ui.hitDirect) sends the hit straight to CD.
 // more: what a Pointed Weapon has left past the SP (the multipliers are already in it)
 function hitCloth(c, part, amt, more) {
+  if (naberiusOn(ST)) {
+    ST.ui.lastHit = c.name + " (" + part + "): Immune to Damage (Naberius)";
+    log("Clothing hit", ST.ui.lastHit);
+    return;
+  }
   const sty = styleOf(c);
   let msg;
   const ip = ipState(ST);

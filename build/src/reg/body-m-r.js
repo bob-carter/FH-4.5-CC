@@ -818,7 +818,7 @@ REG("Possessive Hold", {
 const hairLost = st =>
   st.bound.Hair ? "Hair Bound" : headBound(st) ? "Head Bound" : headArmorOn(st) ? "Head Armor equipped" : "";
 REG("Prehensile Ponytail", {
-  apOnly: { label: "Hair", re: /^$/, lost: st => hairLost(st) } // Bound table: Hair or (Any) Head Bound
+  apOnly: { label: "Hair", re: /^$/, extra: (o, st) => -claspTail(st), lost: st => hairLost(st) } // Bound table: Hair or (Any) Head Bound
 });
 // The Tail's Additional Action: "in either Physical Offensive Rolls or Spells … must be done with their Tail. Only One Can Be Chosen"
 // (Physical Only and Spell Only types settle it; an Any type chooses, o.tailK; Talented: both), and the type's own +1 AP (Thin, Milking
@@ -964,7 +964,7 @@ REG("Prehensile Twintail", {
       v = e && e.m ? e.m["EVA@H"] | 0 : 0;
     if (v < 0) return [["EVA@H", v, "Prehensile Twintail (Hair Evasion penalty ×2)"]];
   },
-  apOnly: { label: "Hair", re: /^$/, lost: st => hairLost(st) } // Bound table: Hair or (Any) Head Bound
+  apOnly: { label: "Hair", re: /^$/, extra: (o, st) => -claspTail(st), lost: st => hairLost(st) } // Bound table: Hair or (Any) Head Bound
 });
 REG("Professional Wrestler", {
   order: 30,

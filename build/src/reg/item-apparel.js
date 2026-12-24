@@ -176,6 +176,7 @@ const clothBelted = (t, c) =>
   (t.items || []).some(o => o.eq && o.beltFor === c.id && BYKEY[o.key] && BYKEY[o.key].n === "Belt");
 // why the piece c can't be Taken from t now ("" = it can)
 function clothTakeWhy(t, c) {
+  if (naberiusOn(t)) return "Naberius: nothing can tamper with it";
   if (clothBelted(t, c)) return "a Belt keeps it on";
   if (!t.cur.inBattle && !ST.cur.inBattle) return "";
   const r = (clothR(c) || {}).take;

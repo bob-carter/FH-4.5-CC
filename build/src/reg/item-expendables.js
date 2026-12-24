@@ -1759,6 +1759,65 @@ REG("Brush", {
     }
   }
 });
+// Clasp: "Disables use of One Tail or Tendril from Ponytail, Twintail, and Tangled": that Tail's or Tendril's AP is lost while it is worn
+const claspOn = st => (hasItem(st, "Clasp") ? 1 : 0);
+const claspTail = st =>
+  claspOn(st) && (hasName(st, "Prehensile Ponytail") || hasName(st, "Prehensile Twintail")) ? 1 : 0;
+REG("Clasp", {
+  order: 5,
+  mods(st) {
+    if (claspTail(st)) return [["AP", -1, "Clasp: One Tail Disabled"]];
+  },
+  block(st) {
+    if (st.roll.part === "Hair" && hasName(st, "Prehensile Ponytail"))
+      return ["Clasp", "The Ponytail is Disabled by the Clasp"];
+  }
+});
+// Comb (2 AP, on themself or an ally): Destroys a Hair Tendril of Tangled Hair (Hair Mana −250), and takes the Hair's Evasion Penalty
+// away for 10 Turns
+const COMBED = "Combed";
+REG("Comb", {
+  order: 5,
+  itemUI: (st, o, i) =>
+    targetPick(st, o, i) +
+    (hasName(useTarget(st, o), "Tangled")
+      ? ` <label class="inline">${sel(
+          `items.${i}.comb`,
+          [
+            ["", "Only remove the Evasion Penalty"],
+            ["tendril", "Also Destroy a Hair Tendril (Hair Mana −250)"]
+          ],
+          o.comb || "",
+          'style="width:auto"'
+        )}</label>`
+      : ""),
+  use: {
+    cost: { AP: 2 },
+    run(st, o) {
+      const t = useTarget(st, o),
+        out = [];
+      if (!hasHair(t)) {
+        note(tabName(t) + " has no Hair to comb.");
+        return false;
+      }
+      if (o.comb === "tendril" && hasName(t, "Tangled") && (t.cur.hair | 0) >= 250) {
+        const was = t.cur.hair | 0;
+        t.cur.hair = Math.max(0, was - 250);
+        out.push("a Hair Tendril Destroyed: Hair Mana " + was + " → " + t.cur.hair);
+      }
+      addEffect(t, {
+        name: COMBED,
+        src: tabName(st),
+        unique: 1,
+        turns: 10,
+        flags: { hairEvaFree: 1 },
+        note: "No Evasion Penalty from Hair"
+      });
+      out.push("no Evasion Penalty from Hair for 10 Turns");
+      return "Comb" + (t !== st ? " (" + tabName(t) + ")" : "") + ": " + out.join(" · ");
+    }
+  }
+});
 // Yoni Egg: inserted (equipped) in the Pussy, MR doubled; dropped on an Orgasm or Ejaculation while the Pussy is Exposed
 REG("Yoni Egg", {
   order: 5,

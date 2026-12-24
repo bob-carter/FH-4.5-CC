@@ -1313,3 +1313,265 @@ REG("Seal: Sallos (Love Bond)", {
     }
   }
 });
+// Valac, Snake Bane: "Characters with the following Characteristics will be unable to be Near the Summoner or Effect them in Any Way"
+const VALAC = ["Shiny Scales", "Serpentine Creature", "Draconic Spirit"];
+const valacBars = (st, w) =>
+  !!st &&
+  !!w &&
+  st !== w &&
+  demonOf(w) === sealFull("Valac") &&
+  VALAC.some(n => hasName(st, n)) &&
+  sealHits(st, sealKey("Valac"));
+// t can't be affected by `by` at all: Valac's Summoner by the barred ones, Bathin's Body by anyone (why, or "")
+const sealShut = (t, by) =>
+  valacBars(by, t)
+    ? "Valac: " + VALAC.find(n => hasName(by, n)) + " can't affect them"
+    : t !== by && bodyOwner(t) && bathinOn(bodyOwner(t))
+      ? "Bathin: Invulnerable to All Actions"
+      : "";
+REG("Seal: Valac (Snake Bane)", {
+  order: 5,
+  orders: { "always.sync": 40 },
+  always: {
+    block(st) {
+      const L = rollTargets(),
+        w = L.length && L.every(t => sealShut(t, st)) ? sealShut(L[0], st) : "";
+      if (w) return ["Can't affect " + tabName(L[0]), w];
+    },
+    curseIgnore(st, n, by) {
+      if (valacBars(by, st)) return n + ": no effect (" + sealShut(st, by) + ")";
+    },
+    moveStop(st, tg, to) {
+      const w = to === "Near" && tg && (tg.members || []).map(tabOf).find(t => valacBars(st, t));
+      if (w) return "Valac: " + tabName(st) + " can't be Near " + tabName(w);
+    },
+    // whoever ends up Near the Summoner is kept away, at Far
+    sync(st) {
+      const g = groupOf(st),
+        w = g && g.members.map(tabOf).find(t => valacBars(st, t));
+      if (!w) return;
+      const n = splitOff(st);
+      if (!n || n === g) return;
+      ENC.rel[relKey(n.id, g.id)] = "Far";
+      bcLog(st, "Snake Bane", tabName(st) + " can't be Near " + tabName(w) + ": moved to Far (Valac)");
+    }
+  }
+});
+// Belial, Broken Chains: freed from every Bind, Immune to Curse Effects and Enthrallment Traits
+const belialOn = st => !!st && demonOf(st) === sealFull("Belial");
+REG("Seal: Belial (Broken Chains)", {
+  order: 5,
+  rules: { curseImmune: belialOn },
+  bindBlock(st, o) {
+    if (sealOn(st, o)) return "Belial: " + tabName(st) + " can't be Bound";
+  },
+  immuneTest: (st, o, n, b, e) => sealOn(st, o) && !!e && e.b === "Magic" && e.g === "Enthrallment",
+  sync(st, o) {
+    if (!sealOn(st, o)) return;
+    const L = Object.keys(st.bound || {}).filter(p => st.bound[p]);
+    if (!L.length) return;
+    L.forEach(p => {
+      st.bound[p] = false;
+      delete (st.boundStr || {})[p];
+      delete (st.boundBy || {})[p];
+    });
+    delete st.tendrilB;
+    bcLog(st, "Broken Chains", L.join(", ") + " freed (Belial)");
+  }
+});
+// Bathin, Soul Cradle: Anima costs no Max HP; Animakinesis Traits by Opponents don't Affect the Summoner; the Body left behind by
+// Astral Projection can't be touched
+const bathinOn = st => demonOf(st) === sealFull("Bathin");
+const bodyOwner = t => (t && t.cur.bodyOf ? tabOf(t.cur.bodyOf) : null);
+REG("Seal: Bathin (Soul Cradle)", {
+  order: 5,
+  orders: { animaPay: 30 }, // before another way of paying (Blessing)
+  animaPay(st, o) {
+    if (sealOn(st, o)) return "Bathin";
+  },
+  immuneTest: (st, o, n, b, e) => sealOn(st, o) && foeOf(st, ST) && !!e && e.b === "Magic" && e.g === "Animakinesis",
+  aura: {
+    // an Opponent's Anima Imbuement doesn't Affect them: the roll is an ordinary one
+    send(w, o, st, P, t) {
+      if (t !== w || !P.anima || !sealOn(w, o) || !foeOf(st, w)) return;
+      delete P.anima;
+      delete P.animaX;
+      P.label += " (Bathin: no Anima effects)";
+    }
+  }
+});
+// Naberius, Preserved Honour: the Summoner's Clothing Fully Restored when he is Summoned, then nothing damages or tampers with it
+const naberiusOn = st => !!st && demonOf(st) === sealFull("Naberius");
+const clothMend = st =>
+  (st.clothes || []).filter(c => {
+    let k = 0;
+    for (const p in c.parts || {}) {
+      const m = effMax(c, p);
+      if (effCd(c, p) < m) {
+        c.parts[p].cd = m;
+        k = 1;
+      }
+    }
+    return k;
+  });
+REG("Seal: Naberius (Preserved Honour)", {
+  order: 5,
+  summoned: st => {
+    const L = clothMend(st);
+    return "Clothing Fully Restored" + (L.length ? " (" + L.map(c => c.name).join(", ") + ")" : "");
+  },
+  sync(st, o) {
+    if (sealOn(st, o)) clothMend(st);
+  }
+});
+// Asmoday, King of Lust: "The PP for All Characters cannot be lowered by any means" (cur.ppKeep: the highest PP since he was Summoned)
+REG("Seal: Asmoday (King of Lust)", {
+  order: 5,
+  orders: { "always.sync": 30 },
+  always: {
+    sync(st) {
+      const w = anySeal("Asmoday");
+      if (!w || (st !== w && !sealHits(st, sealKey("Asmoday")))) {
+        delete st.cur.ppKeep;
+        return;
+      }
+      const k = st.cur.ppKeep | 0,
+        p = st.cur.pp | 0;
+      if (p < k) {
+        st.cur.pp = k;
+        bcLog(st, "King of Lust", "PP can't be lowered: " + p + " back to " + k + " (Asmoday)");
+      } else st.cur.ppKeep = p;
+    }
+  }
+});
+// Andrealphus, Distorted Rainbow: 1 AP: One Guaranteed Elemental Status Effect on an Opponent, not one they are Immune to
+const ELEM_STATUS = Object.keys(STATUS).filter(n => / Elemental$/.test(STATUS[n].t));
+const andreWhy = (st, o, t, n) =>
+  !t || !foeOf(st, t)
+    ? "Pick an Opponent"
+    : !ELEM_STATUS.includes(n)
+      ? "Pick a Status Effect"
+      : !sealTo(st, t, o).length
+        ? tabName(t) + " isn't Affected by the Seal"
+        : t.status.some(x => x.name === n)
+          ? tabName(t) + " already has " + n
+          : immuneAt(t, n, "Main Body")
+            ? tabName(t) + " is Immune to " + n + " (" + immuneAt(t, n, "Main Body") + ")"
+            : "";
+REG("Seal: Andrealphus (Distorted Rainbow)", {
+  order: 5,
+  itemUI(st, o, i) {
+    if (!sealOn(st, o)) return "";
+    const L = TABS.filter(t => foeOf(st, t));
+    return `<label class="inline">Opponent ${sel(`items.${i}.to`, [["", "—"]].concat(L.map(t => [TAB_ID(t), tabName(t)])), o.to || "", 'style="width:auto"')}</label> <label class="inline">Status Effect ${sel(
+      `items.${i}.elemSt`,
+      [["", "—"]].concat(ELEM_STATUS.map(n => [n, n])),
+      o.elemSt || "",
+      'style="width:auto"'
+    )}</label>`;
+  },
+  use: {
+    avail: o => sealOn(ST, o),
+    cost: { AP: 1 },
+    run(st, o) {
+      const t = tabOf(o.to),
+        n = o.elemSt,
+        why = andreWhy(st, o, t, n);
+      if (why) {
+        note(why + ".");
+        return false;
+      }
+      const T = sealTo(st, t, o);
+      T.forEach(y => {
+        statusOn(y, n);
+        const s = y.status.find(x => x.name === n);
+        if (s && ["Brittle", "Petrified"].includes(n) && s.part == null) s.part = "Main Body";
+      });
+      return "Distorted Rainbow: " + sealToTxt(T, t) + T.map(tabName).join(" and ") + ": " + n + " (guaranteed)";
+    }
+  }
+});
+// Bune, Wealth Transfer: 1 AP: any of a character's Items that can be Targeted go into the Summoner's Inventory, their pick (o.buneL)
+const buneList = (st, t) =>
+  itemAimList(t)
+    .map(x => (t.items || []).find(o => o.id === x.id))
+    .filter(o => o && !takeBlock(t, o));
+REG("Seal: Bune (Wealth Transfer)", {
+  order: 5,
+  itemUI(st, o, i) {
+    if (!sealOn(st, o)) return "";
+    const L = TABS.filter(t => t !== st && t !== entOf(st)),
+      t = tabOf(o.to);
+    return (
+      `<label class="inline">From ${sel(`items.${i}.to`, [["", "—"]].concat(L.map(x => [TAB_ID(x), tabName(x)])), o.to || "", 'style="width:auto"')}</label>` +
+      (t
+        ? buneList(st, t)
+            .map(
+              x =>
+                `<label class="inline small"><input type="checkbox" data-a="bunePick" data-i="${i}" data-id="${esc(x.id)}" ${(o.buneL || []).includes(x.id) ? "checked" : ""}> ${esc(itemName(x))}</label>`
+            )
+            .join("") || '<span class="tiny muted">no Item that can be Targeted</span>'
+        : "")
+    );
+  },
+  actions: {
+    bunePick(el) {
+      const o = ST.items[+el.dataset.i],
+        id = el.dataset.id;
+      if (!o) return;
+      const L = o.buneL || [];
+      o.buneL = L.includes(id) ? L.filter(x => x !== id) : L.concat(id);
+      commit();
+    }
+  },
+  use: {
+    avail: o => sealOn(ST, o),
+    cost: { AP: 1 },
+    run(st, o) {
+      const t = tabOf(o.to),
+        L = t ? buneList(st, t).filter(x => (o.buneL || []).includes(x.id)) : [];
+      if (!L.length) {
+        note("Pick a Character and at least one of their Items.");
+        return false;
+      }
+      if (!sealHits(t, o)) {
+        note(tabName(t) + " isn't Affected by the Seal.");
+        return false;
+      }
+      L.forEach(x => {
+        if (t.items.includes(x)) takeItem(t, st, x, "Bune: Wealth Transfer");
+      });
+      o.buneL = [];
+      return "Wealth Transfer: " + L.map(itemName).join(", ") + " from " + tabName(t);
+    }
+  }
+});
+// Alloces, Vapula, Seere: "The Same Supernatural / High Tech / Ordinary Item can be used Twice in a Row for No Extra AP Cost": the
+// second use in a row of the same Item, in the same Turn, costs no AP (cur.itemRow: [Item, Turn, uses in a row])
+const TWICE = { "Supernatural": "Alloces", "High Tech": "Vapula", "Ordinary": "Seere" };
+const twiceFree = (st, o) => {
+  const e = BYKEY[o.key],
+    s = e && TWICE[e.s],
+    r = st.cur.itemRow;
+  return !!s &&
+    !/^Seal: /.test(e.n) &&
+    demonOf(st) === sealFull(s) &&
+    !!r &&
+    r[0] === o.id &&
+    r[1] === st.cur.turn &&
+    r[2] % 2 === 1
+    ? s
+    : "";
+};
+const twiceUsed = (st, o) => {
+  // only kept while one of the three is present
+  if (!Object.values(TWICE).some(n => demonOf(st) === sealFull(n))) {
+    delete st.cur.itemRow;
+    return;
+  }
+  const r = st.cur.itemRow;
+  st.cur.itemRow = [o.id, st.cur.turn, r && r[0] === o.id && r[1] === st.cur.turn ? r[2] + 1 : 1];
+};
+REG("Seal: Alloces (Scholarly Warrior)", { order: 5 });
+REG("Seal: Vapula (Engineer)", { order: 5 });
+REG("Seal: Seere (Practical Solution)", { order: 5 });

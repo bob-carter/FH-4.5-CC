@@ -1967,6 +1967,16 @@
    "lifetime": "saved",
    "note": "Sallos, Love Bond: the Summoners already counted since the last Battle",
    "cleared": []
+  },
+  "ppKeep": {
+   "lifetime": "battle",
+   "note": "Asmoday, King of Lust: the highest PP since he was Summoned (it can't go lower)",
+   "cleared": []
+  },
+  "itemRow": {
+   "lifetime": "turn",
+   "note": "Alloces / Vapula / Seere: the last Item used: [its id, the Turn, uses in a row]",
+   "cleared": []
   }
  }
 }

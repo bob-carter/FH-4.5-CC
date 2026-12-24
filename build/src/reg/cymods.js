@@ -57,6 +57,7 @@ function cyGuard(st, kind, what, by) {
 // CY_JUST keeps the one Block for both
 let CY_JUST = null;
 function cyGuardTrait(st, n, by, rolled) {
+  if (st && by && sealShut(st, by)) return sealShut(st, by); // Valac, Bathin
   if (rolled && CY_JUST && CY_JUST.st === st && CY_JUST.n === n) {
     const t = CY_JUST.t;
     CY_JUST = null;

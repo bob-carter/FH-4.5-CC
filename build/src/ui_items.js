@@ -427,7 +427,7 @@ function itemsDashHTML() {
 // Item records (Item registry plan): an Active Item's Use button and its own controls, from its record
 const itemUseCost = (U, o) => {
   const c = (typeof U.cost === "function" ? U.cost(o) : U.cost) || {};
-  return c.AP && novFree(ST, o) ? Object.assign({}, c, { AP: 0 }) : c;
+  return c.AP && (novFree(ST, o) || twiceFree(ST, o)) ? Object.assign({}, c, { AP: 0 }) : c;
 };
 // Combo Craft, Method of Use: the Use of its Base Item, or its Craft Item's when only that one is Active
 const craftRec = o => {
@@ -552,6 +552,7 @@ function useItemNow(i) {
     if (ip.bad.has("Something")) c.AP *= 2;
     else if (ip.pro.has("Something") && o.usedTurn === ST.cur.turn && ST.cur.inBattle) c.AP = 0;
   }
+  const tw = twiceFree(ST, o); // Alloces, Vapula, Seere: the second use in a row
   const qd = !!c.AP && qdFree(ST, o); // Quick Draw with Dedicated Warrior: 0 AP, Twice
   if (qd) c.AP = 0;
   if (auto("abilityCost")) {
@@ -600,10 +601,11 @@ function useItemNow(i) {
   if (o.combo) res = (res || "used") + comboSpend(ST, o);
   if (e.s === "Something") o.usedTurn = ST.cur.turn;
   if (e.s === "Consumable") ST.cur.ate = 1; // eaten since the last Rest (Tool Conversion's Sanitize)
-  let ipx = "";
+  twiceUsed(ST, o);
+  let ipx = tw ? " · " + tw + ": Twice in a Row, No Extra AP Cost" : "";
   if (qd) {
     o.qdN = (o.qdN | 0) + 1;
-    ipx = " · Quick Draw: 0 AP (" + o.qdN + " of 2)";
+    ipx += " · Quick Draw: 0 AP (" + o.qdN + " of 2)";
   }
   if (e.s === "Ordinary" && ip.pro.has("Ordinary")) {
     ST.cur.sp = Math.min(C.stats.SP, (ST.cur.sp | 0) + 2);

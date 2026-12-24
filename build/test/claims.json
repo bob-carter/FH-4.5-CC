@@ -10967,10 +10967,6 @@
    "s": "built",
    "where": "Clasp: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Clasp|A good way to deal with unruly Hair. Disables use of One Tail or Tendril from Ponytail, Twintail, an": {
-   "s": "text",
-   "why": "Clasp: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
   "Items|Brush|Active | Weight: Light | Held | OD: 4/4 | Cost: 2 AP": {
    "s": "built",
    "where": "Brush: meta line imported (OD and Weight against the text: data.itemNumbers)"
@@ -10990,14 +10986,6 @@
   "Items|Comb|Active | Weight: Light | Held | OD: 4/4 | Cost: 2 AP": {
    "s": "built",
    "where": "Comb: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
-  "Items|Comb|Great for detangling knots and dealing with curly Hair. Combining Tangled Hair can help tame it and ": {
-   "s": "text",
-   "why": "Comb: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Comb|Combs are so great at giving Hair such extra bounce that it can Temporarily Remove the Evasion Penal": {
-   "s": "text",
-   "why": "Comb: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Dryer|Active | Weight: Medium | Held | OD: 10/10 | Cost: 1 AP": {
    "s": "built",
@@ -12243,14 +12231,6 @@
    "s": "text",
    "why": "Seal Bathin: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Soul Cradle|Anima can be wielded without the need to shorten their Max HP and All Animakinesis Traits used again": {
-   "s": "text",
-   "why": "Seal Bathin: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Soul Cradle|Additionally, their Body will be Invulnerable to All Actions when using Astral Projection.": {
-   "s": "text",
-   "why": "Seal Bathin: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A Gallant Knight with a ducal crown perched upon his head.": {
    "s": "text",
    "why": "Seal Sallos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
@@ -12323,10 +12303,6 @@
    "s": "text",
    "why": "Seal Naberius: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Preserved Honour|The Summoner will have their Clothing Fully Restored upon Naberius being Summoned and will become Im": {
-   "s": "text",
-   "why": "Seal Naberius: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A large Winged Dog with the head of a Raven.": {
    "s": "text",
    "why": "Seal Glasya-Labolas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
@@ -12344,14 +12320,6 @@
    "why": "Seal Glasya-Labolas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A three-headed Dragon. Its heads are that of a Dog, Gryphon, and Man.": {
-   "s": "text",
-   "why": "Seal Bune: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Wealth Transfer|For 1 AP, the Items of Any Character can be Automatically placed into the Summoner's Inventory. What": {
-   "s": "text",
-   "why": "Seal Bune: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Wealth Transfer|Only Items that can be Targeted can be taken.": {
    "s": "text",
    "why": "Seal Bune: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -12384,10 +12352,6 @@
    "why": "Seal Foras: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A kingly figure with an inhuman body. He has three heads; that of a Bull, Man, and Ram. His feet are": {
-   "s": "text",
-   "why": "Seal Asmoday: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: King of Lust|The PP for All Characters cannot be lowered by any means.": {
    "s": "text",
    "why": "Seal Asmoday: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -12787,14 +12751,6 @@
    "s": "text",
    "why": "Seal Alloces: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Scholarly Warrior|The Same Supernatural Item can be used Twice in a Row for No Extra AP Cost.": {
-   "s": "text",
-   "why": "Seal Alloces: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Scholarly Warrior|Does not work with Seals.": {
-   "s": "text",
-   "why": "Seal Alloces: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A Blackbird with the physique of an adult man armed with a sword.": {
    "s": "text",
    "why": "Seal Caim: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
@@ -12911,10 +12867,6 @@
    "s": "text",
    "why": "Seal Vapula: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Engineer|The Same High Tech Item can be used Twice in a Row for No Extra AP Cost.": {
-   "s": "text",
-   "why": "Seal Vapula: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A Griffin-Winged Man with the head of a Bull with a cup in his hand.": {
    "s": "text",
    "why": "Seal Zagan: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
@@ -12955,22 +12907,6 @@
    "s": "text",
    "why": "Seal Valac: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
-  "Items|Authority: Snake Bane|Characters with the following Characteristics will be unable to be Near the Summoner or Effect them ": {
-   "s": "text",
-   "why": "Seal Valac: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Snake Bane|- Shiny Scales": {
-   "s": "text",
-   "why": "Seal Valac: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Snake Bane|- Serpentine Creature": {
-   "s": "text",
-   "why": "Seal Valac: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Snake Bane|- Draconic Spirit": {
-   "s": "text",
-   "why": "Seal Valac: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
   "Items|Most Common Appearance|A foreboding figure with the body of an Angel and the head of an Owl riding a Black Wolf.": {
    "s": "flavour",
    "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
@@ -12988,10 +12924,6 @@
    "why": "Seal Haures: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Colorful Peacock holding a staff within its beak.": {
-   "s": "text",
-   "why": "Seal Andrealphus: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Distorted Rainbow|The Summoner can inflict an Opponent with One Guaranteed Elemental Status Effect for 1 AP. Cannot in": {
    "s": "text",
    "why": "Seal Andrealphus: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -13032,22 +12964,6 @@
    "why": "Seal Amdusias: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Pair of Beautiful Angels seated in a flaming chariot pulled by steeds with smoldering manes of fir": {
-   "s": "text",
-   "why": "Seal Belial: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Broken Chains|The Summoner can Automatically free themselves from anything that might restrict their freedom. This": {
-   "s": "text",
-   "why": "Seal Belial: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Broken Chains|- Anything that can Bind them.": {
-   "s": "text",
-   "why": "Seal Belial: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Broken Chains|- Curse Effects.": {
-   "s": "text",
-   "why": "Seal Belial: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Broken Chains|- Enthrallment Traits.": {
    "s": "text",
    "why": "Seal Belial: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
@@ -13108,10 +13024,6 @@
    "why": "Seal Decarabia: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Noble Man riding a Winged Horse.": {
-   "s": "text",
-   "why": "Seal Seere: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
-  },
-  "Items|Authority: Practical Solution|The Same Ordinary Item can be used Twice in a Row for No Extra AP Cost.": {
    "s": "text",
    "why": "Seal Seere: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },

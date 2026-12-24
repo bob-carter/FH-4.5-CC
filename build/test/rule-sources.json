@@ -49988,5 +49988,157 @@
    "b": "Items",
    "q": "Allies who had Consensual Sex with the Summoner will be gifted with Roll Bonuses. +2 to Offensive, Evasion, Escape, Struggle, and Damage Negation per time they engaged in Sex outside of Battle. The Bonus is only granted Once per Sexual Encounter after a Completed Battle."
   }
+ ],
+ "v292.valacNear": [
+  {
+   "b": "Items",
+   "q": "Characters with the following Characteristics will be unable to be Near the Summoner or Effect them in Any Way.  - Shiny Scales - Serpentine Creature - Draconic Spirit"
+  }
+ ],
+ "v292.valacMove": [
+  {
+   "b": "Items",
+   "q": "Characters with the following Characteristics will be unable to be Near the Summoner or Effect them in Any Way."
+  }
+ ],
+ "v292.valacAct": [
+  {
+   "b": "Items",
+   "q": "Characters with the following Characteristics will be unable to be Near the Summoner or Effect them in Any Way."
+  }
+ ],
+ "v292.belialBind": [
+  {
+   "b": "Items",
+   "q": "The Summoner can Automatically free themselves from anything that might restrict their freedom. This means Immunity to the following:  - Anything that can Bind them."
+  }
+ ],
+ "v292.belialCurse": [
+  {
+   "b": "Items",
+   "q": "The Summoner can Automatically free themselves from anything that might restrict their freedom. This means Immunity to the following:  - Anything that can Bind them. - Curse Effects."
+  }
+ ],
+ "v292.belialEnth": [
+  {
+   "b": "Items",
+   "q": "The Summoner can Automatically free themselves from anything that might restrict their freedom. This means Immunity to the following:  - Anything that can Bind them. - Curse Effects. - Enthrallment Traits."
+  }
+ ],
+ "v292.bathinAnima": [
+  {
+   "b": "Items",
+   "q": "Anima can be wielded without the need to shorten their Max HP and All Animakinesis Traits used against them by Opponents will not Affect them."
+  }
+ ],
+ "v292.bathinFoe": [
+  {
+   "b": "Items",
+   "q": "Anima can be wielded without the need to shorten their Max HP and All Animakinesis Traits used against them by Opponents will not Affect them."
+  }
+ ],
+ "v292.bathinBody": [
+  {
+   "b": "Items",
+   "q": "Additionally, their Body will be Invulnerable to All Actions when using Astral Projection."
+  }
+ ],
+ "v292.naberius": [
+  {
+   "b": "Items",
+   "q": "The Summoner will have their Clothing Fully Restored upon Naberius being Summoned and will become Immune to Damage or anything that can tamper with it."
+  }
+ ],
+ "v292.asmoday": [
+  {
+   "b": "Items",
+   "q": "The PP for All Characters cannot be lowered by any means."
+  }
+ ],
+ "v292.andre": [
+  {
+   "b": "Items",
+   "q": "The Summoner can inflict an Opponent with One Guaranteed Elemental Status Effect for 1 AP. Cannot inflict Any Status Effects that the Opponent is Immune to."
+  }
+ ],
+ "v292.andreImm": [
+  {
+   "b": "Items",
+   "q": "The Summoner can inflict an Opponent with One Guaranteed Elemental Status Effect for 1 AP. Cannot inflict Any Status Effects that the Opponent is Immune to."
+  }
+ ],
+ "v292.bune": [
+  {
+   "b": "Items",
+   "q": "For 1 AP, the Items of Any Character can be Automatically placed into the Summoner’s Inventory. What Items the Summoner relieves from their Target can be picked at their discretion."
+  }
+ ],
+ "v292.buneAim": [
+  {
+   "b": "Items",
+   "q": "Only Items that can be Targeted can be taken."
+  }
+ ],
+ "v292.seere": [
+  {
+   "b": "Items",
+   "q": "The Same Ordinary Item can be used Twice in a Row for No Extra AP Cost."
+  }
+ ],
+ "v292.seereRow": [
+  {
+   "b": "Items",
+   "q": "The Same Ordinary Item can be used Twice in a Row for No Extra AP Cost."
+  }
+ ],
+ "v292.kinds": [
+  {
+   "b": "Items",
+   "q": "The Same Supernatural Item can be used Twice in a Row for No Extra AP Cost."
+  },
+  {
+   "b": "Items",
+   "q": "Does not work with Seals."
+  },
+  {
+   "b": "Items",
+   "q": "The Same High Tech Item can be used Twice in a Row for No Extra AP Cost."
+  },
+  {
+   "b": "Items",
+   "q": "The Same Ordinary Item can be used Twice in a Row for No Extra AP Cost."
+  }
+ ],
+ "v292.clasp": [
+  {
+   "b": "Items",
+   "q": "Passive | Weight: Light | Wearable: Outerwear | OD: 2/2 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "A good way to deal with unruly Hair. Disables use of One Tail or Tendril from Ponytail, Twintail, and Tangled."
+  }
+ ],
+ "v292.claspUse": [
+  {
+   "b": "Items",
+   "q": "A good way to deal with unruly Hair. Disables use of One Tail or Tendril from Ponytail, Twintail, and Tangled."
+  }
+ ],
+ "v292.combTangled": [
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD: 4/4 | Cost: 2 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Great for detangling knots and dealing with curly Hair. Combining Tangled Hair can help tame it and Destroy Any Hair Tendril, Reducing Hair Mana by 250."
+  }
+ ],
+ "v292.combEva": [
+  {
+   "b": "Items",
+   "q": "Combs are so great at giving Hair such extra bounce that it can Temporarily Remove the Evasion Penalty from Hair. Lasts 10 Turns and can be done outside Battle."
+  }
  ]
 }

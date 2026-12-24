@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.291.0",
+  "version": "0.7.292.0",
   "changelog": [
+    {
+      "v": "0.7.292.0",
+      "date": "2026-12-24",
+      "notes": [
+        "The second half of the small manual entries: Valac (Snake Bane) keeps the barred Characteristics away, Belial frees and protects, Bathin (free Anima, Invulnerable Body), Naberius (Clothing restored and Immune), Asmoday (PP can't be lowered), Andrealphus (one guaranteed Elemental Status Effect), Bune (take Items for 1 AP), Alloces / Vapula / Seere (the same Item twice in a row), Clasp and Comb"
+      ]
+    },
     {
       "v": "0.7.291.0",
       "date": "2026-12-24",

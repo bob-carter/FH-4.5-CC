@@ -16,7 +16,7 @@ function bOn(st, n) {
 }
 function cOn(st, n) {
   const o = st && bcRec(st, n);
-  return o && BYKEY[o.key].b === "Curse" && (o.str | 0) > 0 ? o : null;
+  return o && BYKEY[o.key].b === "Curse" && (o.str | 0) > 0 && !belialOn(st) ? o : null; // Belial: Immune to Curse Effects
 }
 const bcS = o => o.s || (o.s = {});
 const bcLocMod = o => (BC_LOCS.find(x => x[0] === o.loc) || [0, 0])[1];
@@ -44,6 +44,7 @@ function bEff(st, o) {
 // (user ruling 2026-12-15)
 function bLive(st, o) {
   const e = o && BYKEY[o.key];
+  if (e && e.b === "Curse" && belialOn(st)) return false; // Belial
   if (e && e.b === "Blessing" && e.n !== "Ascension" && blessAffOn(st)) return true;
   return ((o.temp ?? o.str) | 0) > 0;
 }

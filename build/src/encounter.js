@@ -1758,6 +1758,10 @@ function sendIncoming(info) {
       immune.push(tabName(t) + " (Hidden)");
       return;
     }
+    if (sealShut(t, ST)) {
+      immune.push(tabName(t) + " (" + sealShut(t, ST) + ")"); // Valac, Bathin
+      return;
+    }
     {
       const sy = symNoTarget(t, ST, type); // a Symbiont inside its Host, or a Second Skin
       if (sy) {

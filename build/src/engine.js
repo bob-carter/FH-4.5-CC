@@ -1163,7 +1163,9 @@ function compute(st) {
     scanOff = !!scan && !!scan.by && (st.roll || {}).vs === scan.by,
     scanRx = !!scan && !!scan.by && (st.roll || {})._scanFrom === scan.by;
   let curBody = false;
+  const combed = typeof fxFlag === "function" && !!fxFlag(st, "hairEvaFree"); // Comb: no Evasion Penalty from Hair
   const add = (key, v, src, extra) => {
+    if (combed && key === "EVA@H" && v < 0) return;
     if (!v && v !== 0) return;
     const p = parseKey(key);
     if (
@@ -1728,7 +1730,7 @@ function compute(st) {
     PP: PP,
     PPT: pptier(PP),
     HAIRCUR: st.cur.hair | 0,
-    TENDB: tendrilsBound(st),
+    TENDB: tendrilsBound(st) + claspOn(st), // a Clasp Disables One Tendril
     HEADFREE: headArmorOn(st) ? 0 : 1, // Head Armor: no AP from Secondary Hair Characteristics
     CDLOST: Math.max(0, cdMaxTotal - cdCurTotal),
     EXPOSED: exposedInfo.idolExposed,
