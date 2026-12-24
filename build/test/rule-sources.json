@@ -50786,5 +50786,153 @@
    "b": "Items",
    "q": "4 | Damage themselves with One Physical Attack. 5 | Damage themselves with One Combat Spell. Must use the strongest Spell available. 6 | Masturbate."
   }
+ ],
+ "v302.tarotArcana": [
+  {
+   "b": "Items",
+   "q": "A deck of 78 Tarot Cards created by Aleister Crowley and illustrated by Lady Frieda Harris. Cards are split into Two Categories; Major and Minor Arcana. The Deck itself is considered One Item. A Card can be Drawn from the Deck for either themselves or Any Ally for 1 AP. Once Drawn, its Effect will take place."
+  },
+  {
+   "b": "Items",
+   "q": "The Card chosen when Drawing from the Deck is random and is Determined by Rolling Several Dice. First the Character will Roll a 2 Sided Dice to Determine which Arcana."
+  },
+  {
+   "b": "Items",
+   "q": "| Arcana 1 | Major Arcana 2 | Minor Arcana"
+  },
+  {
+   "b": "Items",
+   "q": "Roll a 22 Sided Dice to Determine what Major Arcana is Drawn. | Major Arcana | Magic Category 1 | The Fool | Motokinesis 2 | The Magus | Manakinesis 3 | The Priestess | Umbrakinesis 4 | The Empress | Lactokinesis 18 | The Emperor | Transmutation 6 | The Hierophant | Animakinesis 7 | The Lovers | Telepathy 8 | The Chariot | Hemokinesis 12 | Adjustment | Gyrokinesis 10 | The Hermit | Chronokinesis 11 | Fortune | Tychokinesis 9 | Lust | Enthrallment 13 | The Hanged Man | Vitakinesis 14 | Death | Polymorphism 15 | Art | Magnokinesis 16 | The Devil | Erokinesis 17 | The Tower | Acoustikinesis 5 | The Star | Sanitization 19 | Moon | Hallucikinesis 20 | The Sun | Elemental 21 | The Aeon | Spatiokinesis 22 | The Universe | Telekinesis"
+  }
+ ],
+ "v302.tarotTrait": [
+  {
+   "b": "Items",
+   "q": "The Major Arcana is a reflection of the different archetypes of the human experience. Drawing a Major Arcana will temporarily bestow One Trait of Choice from the Magic Category it is associated with. The Character cannot pick a Trait if they do not have the current prerequisites for it."
+  },
+  {
+   "b": "Items",
+   "q": "The Trait will last for the Reminder of the Battle. Only One Trait per Character. Drawing another Card for a Character already under the influence of a Major Arcana will replace the Previous Trait with the New Trait."
+  }
+ ],
+ "v302.tarotAll": [
+  {
+   "b": "Items",
+   "q": "If the Character already has in their possession All Traits within a Magic Category, they will be able to Cast All Spells within said Category for Zero Mana. In the case of Elemental, both the Damage for Actions using Pure Elementals and Damage Potential used for Corrupted Elementals will be Doubled."
+  }
+ ],
+ "v302.tarotMinor": [
+  {
+   "b": "Items",
+   "q": "The Minor Arcana showcases different aspects of daily life. Each Minor Arcana can be separated into one of Four Suits; Wands, Cups, Swords, and Disks. Each Suit is tied to One Stat. Roll a 4 Sided Dice to Determine the Suit."
+  },
+  {
+   "b": "Items",
+   "q": "| Suit | Stat 1 | Wands | HP 2 | Cups | Mana 3 | Swords | SP 4 | Disks | PP Receiving a Wand, Cup, or Sword Suit will Recover the Stat associated with it. Disks will either Decrease or Increase PP per the preference of the Character. The Amount is Determined by Card Number or Court and based on the Character’s Max Cap of the Particular Stat. Roll a 14 Sided Dice to Determine the Percentage Amount. | Stat Change (Rounded Down) 1 | 5% 2 | 10% 3 | 15% 4 | 20% 5 | 25% 6 | 30% 7 | 35% 8 | 40% 9 | 45% 10 | 50% Knight | 11 | 55% Queen | 12 | 60% Prince | 13 | 65% Princess | 14 | 70%"
+  }
+ ],
+ "v302.matedPair": [
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD: 1/1 | Cost: 2 AP To Pair / 1 AP To Use"
+  },
+  {
+   "b": "Items",
+   "q": "This pyramid shaped device is quite the marvel when used correctly. One lone M.A.T.E.D is worthless on its own; only when Paired with another can they showcase their ability to transport mass without the need for them to physically cross 3-D space. Both Characters and Items can be teleported from one M.A.T.E.D to another as long as they have been Paired. To Pair, the two M.A.T.E.D must be Equipped and have their sync buttons held down for a couple of seconds. M.A.T.E.D cannot be Paired with Multiple MATED. If a M.A.T.E.D is already Paired and is Paired with a different MATED, the Previous Pairing will be desynced and replaced with the New Pairing."
+  }
+ ],
+ "v302.matedUser": [
+  {
+   "b": "Items",
+   "q": "The Parameters for teleportation can be adjusted. There are Three Parameters; Target, Execution Time, and Final Position."
+  },
+  {
+   "b": "Items",
+   "q": "The User themselves can be teleported. This includes all their Items."
+  },
+  {
+   "b": "Items",
+   "q": "The Target is immediately teleported."
+  },
+  {
+   "b": "Items",
+   "q": "What happens to the M.A.T.E.D that initiated the teleport. There are Two Options:"
+  },
+  {
+   "b": "Items",
+   "q": "The M.A.T.E.D stays at its Current Position. It will be Dropped if it was Equipped during the teleportation."
+  },
+  {
+   "b": "Items",
+   "q": "The M.A.T.E.D teleports along with the Target."
+  }
+ ],
+ "v302.matedItem": [
+  {
+   "b": "Items",
+   "q": "What is being teleported. There are Three Options:"
+  },
+  {
+   "b": "Items",
+   "q": "A Single Item from the User’s Inventory can be transported. The Item itself does not need to be Equipped, it just needs to be on their person and not Hidden. If the M.A.T.E.D receiving the teleport is possessed by Another Character, the teleported Items will be safely delivered into the Inventory of the recipient. Otherwise, they are Dropped Near the M.A.T.E.D."
+  }
+ ],
+ "v302.matedMany": [
+  {
+   "b": "Items",
+   "q": "Up to a Max of Three Characters in a Group or an Unlimited Number of Items from the User’s Inventory can be teleported at once. Anything more will cause the teleportation to Fail. Such mass teleportation can put a massive strain on the M.A.T.E.D, requiring it down time to avoid overheating. This will prevent it from being usable for 2 Turns."
+  }
+ ],
+ "v302.matedDelay": [
+  {
+   "b": "Items",
+   "q": "How long it takes for the teleportation to occur. There are Two Options:"
+  },
+  {
+   "b": "Items",
+   "q": "The Target is teleported after a set amount of time. The User can input how many Turns will pass before the Target is teleported. There is no limit to how long the Delay can be set. However, M.A.T.E.D cannot be used while it is Delayed. The User can cancel the Delay, but this will Cost 1 AP."
+  },
+  {
+   "b": "Items",
+   "q": "If the Target is not Near when the Delay has passed, the teleportation will Fail."
+  }
+ ],
+ "v302.capBeam": [
+  {
+   "b": "Items",
+   "q": "CAPTURE works by shrinking the Target and storing them inside itself. There are Two Methods that can be utilized. The Method used and Current HP of the Target will Determine the effectiveness of its Atomization Roll Strength. | Chance Number 100% ~ 80% HP | 10 79% ~ 60% HP | 20 59% ~ 40% HP | 30 39% ~ 20% HP | 40 19% ~ 0% HP | 50 Atomization Beam Cost: 2 AP"
+  },
+  {
+   "b": "Items",
+   "q": "An Undodgeable red laser is projected from its center, absorbing the Target and trapping them inside. This laser can reach both Near and Far Targets. The Target can disrupt the Atomization Process with a Struggle Roll Equal or Greater."
+  },
+  {
+   "b": "Items",
+   "q": "20 + Chance Number = Atomization Roll Strength"
+  }
+ ],
+ "v302.capGrapple": [
+  {
+   "b": "Items",
+   "q": "The CAPTURE is physically pressed against the Target and absorbs them. This is initiated with a Grapple Roll or alternatively with Think Fast to Target Far Characters. The Atomization Process happens instantaneously, but the Target can just as quickly break out their confinement with an Escape Roll."
+  },
+  {
+   "b": "Items",
+   "q": "40 + Chance Number = Atomization Roll Strength"
+  }
+ ],
+ "v302.capTrap": [
+  {
+   "b": "Items",
+   "q": "Having difficulty keeping your prisoner restrained during transport? Shaped similar to a rugby ball, CAPTURE can be used to house Unruly Targets who refuse to submit. Its size is quite small, capable of comfortably sitting within the palm of the average adult with ease. The device itself is semi-transparent on its upper hemisphere to allow the user to peek into its contents."
+  },
+  {
+   "b": "Items",
+   "q": "If the Target Succeeds, not only will they be free but also the CAPTURE will be Destroyed."
+  },
+  {
+   "b": "Items",
+   "q": "Success will ensure the Target is completely unable to free themselves. All Characteristics and Traits will Disabled. They are considered Defeated unless they are willingly released for 1 AP or the CAPTURE is Destroyed."
+  }
  ]
 }

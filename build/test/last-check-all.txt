@@ -1,7 +1,7 @@
-Full check: current v0.7.301.0 against HEAD (86019ee)
-Goldens: 2444 / 2444 match
+Full check: current v0.7.302.0 against HEAD (6c585d0)
+Goldens: 2440 / 2444 match; 4 differ: Item:C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid)|H (use it: state/log), Item:C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid)|E (use it: state/log), Item:Thoth Tarot|H (use it: state/log), Item:Thoth Tarot|E (use it: state/log)
 Interactions: 26 / 26 match
 Tables: identical (510 entries)
-Rules: 3601 / 3601 pass
+Rules: 3613 / 3613 pass
 Files: 71 / 71 pass
-PASSED in 254 s
+FAILED in 250 s

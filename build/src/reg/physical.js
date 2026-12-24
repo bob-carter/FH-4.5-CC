@@ -4680,7 +4680,10 @@ REG("Tension Relief", {
 // damage as Combat Pragmatist's); without it only the Weapon chosen is thrown
 // Explosives (an Explosive Categorization included: Egg Nuke's Curse Egg) can be thrown without it
 const tfOK = (st, o) =>
-  !o.dropped && !!BYKEY[o.key] && !itemIs(o, "weapon") && (hasName(st, "Combat Pragmatist") || itemExplosive(o));
+  !o.dropped &&
+  !!BYKEY[o.key] &&
+  !itemIs(o, "weapon") &&
+  (hasName(st, "Combat Pragmatist") || itemExplosive(o) || (BYKEY[o.key].n === CAPT && capFree(o.id))); // C.A.P.T.U.R.E: "with Think Fast"
 const tfItem = st => (st.roll.tfItem && st.items.find(o => o.id === st.roll.tfItem && tfOK(st, o))) || null;
 REG("Think Fast", {
   special: {

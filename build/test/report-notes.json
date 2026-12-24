@@ -349,12 +349,6 @@
    "p": "Narrative tool: stays rule text (user decision, 2026-10-23).",
    "kind": "none"
   },
-  "Thoth Tarot": {
-   "x": "A deck of 78 Tarot Cards created by Aleister Crowley and illustrated by Lady Frieda Harris.\nCards are split into Two Categories; Major and Minor Arcana. The Deck itself is considered\nOne Item. A Card can be Drawn from the Deck for either themselves or Any Ally for 1 AP. Once\nDrawn, its Effect will t",
-   "blk": "GM",
-   "p": "Narrative tool: stays rule text (user decision, 2026-10-23).",
-   "kind": "none"
-  },
   "Spiritual Object": {
    "x": "The magical significance of these Items allow even the most supernaturally inept to Cast Spells.\nMinor and Moderate Spells can be Cast for Zero Mana. Anything higher Tiered than Moderate\ncannot be Cast with a Spiritual Object.\n\nEach Spiritual Object is attuned to One Elemental. Combat Spells with th",
    "blk": "IUTIL",
@@ -445,12 +439,6 @@
    "p": "Narrative tool: stays rule text (user decision, 2026-10-23).",
    "kind": "none"
   },
-  "M.A.T.E.D. (Mass Atomization Temporal Euclid Device)": {
-   "x": "This pyramid shaped device is quite the marvel when used correctly. One lone M.A.T.E.D is\nworthless on its own; only when Paired with another can they showcase their ability to transport\nmass without the need for them to physically cross 3-D space. Both Characters and Items can\nbe teleported from on",
-   "blk": "GM",
-   "p": "Narrative tool: stays rule text (user decision, 2026-10-23).",
-   "kind": "none"
-  },
   "R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)": {
    "x": "A massive cylindrical device that uses kinetic force to launch a Variety of Items at Far and\nDistant Opponents including that of conventional ammunition such as missiles. Cost 1 AP to\nload or launch an Item. Only One Item can be loaded at a time. Once an Item has been loaded\ninside it cannot be Targ",
    "blk": "IUTIL",
@@ -461,12 +449,6 @@
    "x": "A strange gun-like device capable of producing a Single Particle Beam that can Bind One\nLimb of Any Character regardless of their Position. While Binding them, the Character can still\nperform Evasion Rolls. The Beam has a Grapple Roll and Bound Strength of 70.\n\nThe Beam itself is Invulnerable to Dam",
    "blk": "IUTIL",
    "p": "Not automated after Item plan phase 5: The binding beam (Grapple and Bound Strength 70, any range, pulling closer).",
-   "kind": "none"
-  },
-  "C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid)": {
-   "x": "Having difficulty keeping your prisoner restrained during transport? Shaped similar to a rugby\nball, CAPTURE can be used to house Unruly Targets who refuse to submit. Its size is quite\nsmall, capable of comfortably sitting within the palm of the average adult with ease. The device\nitself is semi-tra",
-   "blk": "GM",
-   "p": "Narrative tool: stays rule text (user decision, 2026-10-23).",
    "kind": "none"
   },
   "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)": {

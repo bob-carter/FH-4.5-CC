@@ -2514,23 +2514,7 @@ function gaapMove(st, tg, to) {
     from = relOf(g, tg);
   if (from === to || (from === "Near" && to === "Near")) return;
   moveApply(st, g, tg, to);
-  let n = 0;
-  const far = id => tabOf(id) && rangeBetween(st, tabOf(id)) !== "Near";
-  Object.entries(st.boundBy || {}).forEach(([l, b]) => {
-    if (b && st.bound[l] && far(b.by)) {
-      freeLimb(st, l);
-      n++;
-    }
-  });
-  Object.entries(st.penBy || {}).forEach(([h, b]) => {
-    if (b && (st.pen[h] | 0) > 0 && far(b.by)) {
-      endPen(st, h, "gone through a Chasm");
-      n++;
-    }
-  });
-  TABS.forEach(t => {
-    if (t !== st && rangeBetween(st, t) !== "Near") releaseAll(st, t);
-  });
+  const n = leaveHolds(st); // reg/item-followups.js
   bcLog(
     st,
     "Chasm",

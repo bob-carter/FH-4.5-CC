@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.301.0",
+  "version": "0.7.302.0",
   "changelog": [
+    {
+      "v": "0.7.302.0",
+      "date": "2026-12-24",
+      "notes": [
+        "Three more Items work by themselves: Thoth Tarot, M.A.T.E.D and C.A.P.T.U.R.E.",
+        "Thoth Tarot: 1 AP draws a random Card for the character or an Ally: a Trait of choice until the End of Battle, or HP, Mana, SP or PP.",
+        "M.A.T.E.D: Pair two (2 AP), then teleport the User, an Item, up to three Characters or several Items to the other, at once or after some Turns.",
+        "C.A.P.T.U.R.E: the Atomization Beam (2 AP) or a Grapple or Think Fast with it; whoever fails is trapped inside until released or it is Destroyed."
+      ]
+    },
     {
       "v": "0.7.301.0",
       "date": "2026-12-24",

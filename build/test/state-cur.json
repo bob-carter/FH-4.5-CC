@@ -2030,6 +2030,13 @@
    "cleared": [
     "battleEnd"
    ]
+  },
+  "tarot": {
+   "lifetime": "battle",
+   "note": "Thoth Tarot: the Magic Category whose Spells cost no Mana (Elemental: Damage Doubled)",
+   "cleared": [
+    "battleEnd"
+   ]
   }
  }
 }

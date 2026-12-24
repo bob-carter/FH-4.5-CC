@@ -665,3 +665,555 @@ REG("Steel Chains", {
   use: { cost: { AP: 1 }, run: (st, o) => lassoUse(st, o) },
   applied: ropeApplied("Steel Chains")
 });
+// ---- Thoth Tarot (v0.7.302.0): 1 AP: a random Card for themselves or Any Ally. d2 the Arcana; Major: d22, a Trait of Choice from its
+// Magic Category until the End of Battle (One per Character; with All of them already, that Category's Spells cost no Mana, or for the
+// Elementals Damage and Damage Potential Doubled: cur.tarot); Minor: d4 the Suit, d14 × 5% of that Stat's Max
+const ARCANA = {
+  1: ["The Fool", "Motokinesis"],
+  2: ["The Magus", "Manakinesis"],
+  3: ["The Priestess", "Umbrakinesis"],
+  4: ["The Empress", "Lactokinesis"],
+  18: ["The Emperor", "Transmutation"],
+  6: ["The Hierophant", "Animakinesis"],
+  7: ["The Lovers", "Telepathy"],
+  8: ["The Chariot", "Hemokinesis"],
+  12: ["Adjustment", "Gyrokinesis"],
+  10: ["The Hermit", "Chronokinesis"],
+  11: ["Fortune", "Tychokinesis"],
+  9: ["Lust", "Enthrallment"],
+  13: ["The Hanged Man", "Vitakinesis"],
+  14: ["Death", "Polymorphism"],
+  15: ["Art", "Magnokinesis"],
+  16: ["The Devil", "Erokinesis"],
+  17: ["The Tower", "Acoustikinesis"],
+  5: ["The Star", "Sanitization"],
+  19: ["Moon", "Hallucikinesis"],
+  20: ["The Sun", "Elemental"],
+  21: ["The Aeon", "Spatiokinesis"],
+  22: ["The Universe", "Telekinesis"]
+};
+const SUITS = ["Wands", "Cups", "Swords", "Disks"];
+const COURT = { 11: "Knight", 12: "Queen", 13: "Prince", 14: "Princess" };
+const arcanaTraits = cat => E.filter(e => e.b === "Magic" && e.g === cat);
+const tarotOff = t => {
+  t.traits = t.traits.filter(x => !x.tarot);
+  delete t.cur.tarot;
+};
+const tarotAsk = (t, title, text, btns) =>
+  (t.prompts = t.prompts || []).push({ id: uid(), title: "Thoth Tarot: " + title, text, btns });
+function tarotDraw(t) {
+  if (rnd(2) === 1) {
+    const [card, cat] = ARCANA[rnd(22)],
+      L = arcanaTraits(cat),
+      own = t.traits.filter(x => !x.tarot).map(x => x.key);
+    if (L.every(e => own.includes(e.key))) {
+      tarotOff(t);
+      t.cur.tarot = cat;
+      return (
+        card +
+        " (" +
+        cat +
+        "): All its Traits already theirs: " +
+        (cat === "Elemental" ? "Elemental Damage and Damage Potential Doubled" : cat + " Spells cost 0 Mana") +
+        " for the rest of the Battle"
+      );
+    }
+    const P = L.filter(e => !t.traits.some(x => x.key === e.key) && !reqUnmet(t, e));
+    if (!P.length) return card + " (" + cat + "): no Trait whose prerequisites " + tabName(t) + " meets";
+    tarotAsk(
+      t,
+      card,
+      "One Trait of Choice from " + cat + ", for the rest of the Battle.",
+      P.map(e => ({ label: e.n, fn: "tarotTrait", arg: e.key }))
+    );
+    return card + ": " + tabName(t) + " picks one Trait from " + cat;
+  }
+  const s = SUITS[rnd(4) - 1],
+    n = rnd(14),
+    c = computeFor(t),
+    card = (COURT[n] || n) + " of " + s,
+    of = m => fl(((m | 0) * n * 5) / 100);
+  if (s === "Cups") {
+    const g = manaGain(t, of(c.stats.MM), c.stats.MM);
+    return card + ": +" + g.n + " Mana" + g.to;
+  }
+  if (s === "Swords") {
+    const v = of(spMaxOf(t));
+    addSP(t, v, "Thoth Tarot");
+    return card + ": +" + v + " SP";
+  }
+  if (s === "Disks") {
+    const v = of(c.ppMax);
+    tarotAsk(t, card, v + " PP, up or down as they prefer.", [
+      { label: "Decrease", fn: "tarotPP", arg: String(-v), cls: "primary" },
+      { label: "Increase", fn: "tarotPP", arg: String(v) }
+    ]);
+    return card + ": " + tabName(t) + " picks PP ±" + v;
+  }
+  const v = of(c.totalHPmax),
+    P = gleeParts(t);
+  if (!P.length) return card + ": nothing to Recover";
+  if (P.length === 1) return card + ": " + healPart(t, P[0], v);
+  tarotAsk(
+    t,
+    card,
+    "Recover " + v + " HP. Which Body Part?",
+    P.map(p => ({ label: p, fn: "tarotHP", arg: v + "|" + p }))
+  );
+  return card + ": " + v + " HP for " + tabName(t);
+}
+REG("Thoth Tarot", {
+  order: 5,
+  orders: { "always.manaCost": 95, "always.send": 62 },
+  itemUI: (st, o, i) =>
+    `<label class="inline">For ${sel(
+      `items.${i}.to`,
+      [["", tabName(st)]].concat(TABS.filter(t => t !== st && isAlly(t, st)).map(t => [TAB_ID(t), tabName(t)])),
+      o.to || "",
+      'style="width:auto"'
+    )}</label>`,
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      const t = (o.to && tabOf(o.to)) || st;
+      return "Drawn for " + tabName(t) + ": " + tarotDraw(t);
+    }
+  },
+  prompts: {
+    tarotTrait(k) {
+      const e = BYKEY[k];
+      if (!e) return;
+      tarotOff(ST);
+      ST.traits.push({
+        id: uid(),
+        key: k,
+        tier: 0,
+        tier2: 0,
+        v: 0,
+        k: {},
+        c: {},
+        on: true,
+        free: true,
+        by: "Thoth Tarot",
+        tarot: 1
+      });
+      log("Thoth Tarot", e.n + " for the rest of the Battle");
+    },
+    tarotPP(v) {
+      const b = ST.cur.pp | 0;
+      ST.cur.pp = clamp(b + +v, 0, computeFor(ST).ppMax);
+      log("Thoth Tarot", "PP " + b + " → " + ST.cur.pp);
+    },
+    tarotHP(a) {
+      const [v, p] = String(a).split("|");
+      log("Thoth Tarot", healPart(ST, p, +v));
+    }
+  },
+  always: {
+    manaCost(st, v) {
+      const ts = st.cur.tarot && curTraitSpell(),
+        e = ts && (ts.e || BYKEY[TB_KEY(ts.name)]);
+      if (e && e.g === st.cur.tarot) return 0;
+    },
+    send(st, P) {
+      if (st.cur.tarot !== "Elemental" || !(P.imbue || []).length) return;
+      const cor = P.imbue.some(n => IMBUE[n] && IMBUE[n].corrupt);
+      if (P.dmg && !cor) P.dmg *= 2;
+      if (P.dmgPot) P.dmgPot *= 2;
+      P.label += " (The Sun: " + (cor ? "Damage Potential" : "Damage") + " ×2)";
+    },
+    battleEnd: tarotOff
+  }
+});
+// ---- M.A.T.E.D (v0.7.302.0): Paired with another (o.mate: its id, both ways), it teleports an Item, its User, or up to Three
+// Characters or any number of Items (o.hot: not for 2 Turns), at once or after a Delay (o.mtAt: the Turn, o.mtJob), and stays or goes along
+const MATED = "M.A.T.E.D. (Mass Atomization Temporal Euclid Device)";
+const matedAll = () =>
+  TABS.flatMap(t =>
+    (t.items || [])
+      .filter(o => BYKEY[o.key] && BYKEY[o.key].n === MATED)
+      .map(o => ({ o, st: t, g: (groupOf(t) || {}).id }))
+  ).concat(
+    Object.keys(ENC.piles || {}).flatMap(g =>
+      ENC.piles[g].filter(x => BYKEY[x.o.key] && BYKEY[x.o.key].n === MATED).map(x => ({ o: x.o, st: null, g, x }))
+    )
+  );
+const matedAt = id => id && matedAll().find(m => m.o.id === id);
+const matedWhere = m => (m.st ? tabName(m.st) : "Dropped at " + groupLabel({ id: m.g }));
+const matedNear = st => TABS.filter(t => (groupOf(t) || {}).id === (groupOf(st) || {}).id);
+const matedItems = (st, o) =>
+  (st.items || []).filter(x => x !== o && !x.hidden && !x.stored && !x.dropped && !isInteg(x));
+// out of the holds of (and off) everyone who isn't Near any more
+function leaveHolds(st) {
+  let n = 0;
+  const far = id => tabOf(id) && rangeBetween(st, tabOf(id)) !== "Near";
+  Object.entries(st.boundBy || {}).forEach(([l, b]) => {
+    if (b && st.bound[l] && far(b.by)) {
+      freeLimb(st, l);
+      n++;
+    }
+  });
+  Object.entries(st.penBy || {}).forEach(([h, b]) => {
+    if (b && (st.pen[h] | 0) > 0 && far(b.by)) {
+      endPen(st, h, "gone elsewhere");
+      n++;
+    }
+  });
+  TABS.forEach(t => {
+    if (t !== st && rangeBetween(st, t) !== "Near") releaseAll(st, t);
+  });
+  return n;
+}
+// an Item of st's to where the other M.A.T.E.D is: its holder's Inventory, or on the ground Near it
+function matedSend(st, x, D) {
+  if (D.st === st) return itemName(x);
+  if (D.st) {
+    takeItem(st, D.st, x, "M.A.T.E.D");
+    return itemName(x);
+  }
+  if (x.eq) itemEvent(st, x, "unequip");
+  const at = pileDrop(st, x, "Teleported");
+  if (!at) return "";
+  const P = pileOf(at.id);
+  pileOf(D.g).push(
+    P.splice(
+      P.findIndex(y => y.o === x),
+      1
+    )[0]
+  );
+  return itemName(x);
+}
+function matedGo(st, o, job) {
+  const D = matedAt(o.mate),
+    here = (groupOf(st) || {}).id;
+  if (!D) return "the Paired M.A.T.E.D is gone: nothing teleported";
+  const many = job.k === "chars" || job.k === "items";
+  if (many) o.hot = (st.cur.turn | 0) + 2;
+  const hot = many ? " · overheated for 2 Turns" : "";
+  if (!(st.items || []).includes(o)) return "Failed: " + tabName(st) + " no longer has it";
+  let txt;
+  const who = job.k === "user" ? [st] : job.k === "chars" ? job.ids.map(tabOf) : [];
+  if (job.k === "user" || job.k === "chars") {
+    if (who.length > 3) return "Failed: more than Three Characters" + hot;
+    if (!who.length || who.some(t => !t || (groupOf(t) || {}).id !== here))
+      return "Failed: the Target isn't Near" + hot;
+    if (job.f !== "move" && who.includes(st) && o.eq) pileDrop(st, o, "M.A.T.E.D (Stationary)");
+    if (job.f === "move" && !who.includes(st)) matedSend(st, o, D);
+    if (job.f !== "move" && who.includes(st) && (st.items || []).includes(o)) pileDrop(st, o, "M.A.T.E.D (Stationary)");
+    const to = D.st ? (groupOf(D.st) || {}).id : D.g;
+    if (!ENC.groups.some(g => g.id === to)) ENC.groups.push({ id: to, members: [] });
+    who.forEach(t => {
+      if ((groupOf(t) || {}).id !== to) placeIn(t, to);
+    });
+    encNormalize();
+    who.forEach(leaveHolds);
+    txt = who.map(tabName).join(", ");
+  } else {
+    const L = job.ids.map(id => (st.items || []).find(x => x.id === id));
+    if (!L.length || L.some(x => !x)) return "Failed: the Item isn't on them" + hot;
+    txt = L.map(x => matedSend(st, x, D)).join(", ");
+    if (job.f === "move") matedSend(st, o, D);
+  }
+  return (
+    txt +
+    " teleported to " +
+    (D.st ? tabName(D.st) : "the other M.A.T.E.D") +
+    (job.f === "move" ? ", the M.A.T.E.D along" : "") +
+    hot
+  );
+}
+const matedJob = (st, o) => {
+  const k = o.mtK || "user";
+  return {
+    k,
+    f: o.mtF || "stay",
+    ids:
+      k === "item"
+        ? [o.mtItem || (matedItems(st, o)[0] || {}).id].filter(Boolean)
+        : k === "user"
+          ? [TAB_ID(st)]
+          : (k === "chars" ? o.mtC : o.mtI) || []
+  };
+};
+const matedTick = (i, k, id, label, on) =>
+  `<label class="inline"><input type="checkbox" data-a="matedTick" data-i="${i}" data-k="${k}" data-id="${esc(id)}" ${on ? "checked" : ""}>${esc(label)}</label>`;
+REG(MATED, {
+  order: 5,
+  itemUI(st, o, i) {
+    const m = matedAt(o.mate),
+      w = 'style="width:auto"',
+      L = matedAll().filter(
+        x => x.o !== o && x.o.id !== o.mate && x.st && x.o.eq && (x.st === st || matedNear(st).includes(x.st))
+      ),
+      pair =
+        L.length || o.mtPair
+          ? `<label class="inline">Pair with ${sel(`items.${i}.mtPair`, [["", "—"]].concat(L.map(x => [x.o.id, matedWhere(x) + ": " + itemName(x.o)])), o.mtPair || "", w)}</label>`
+          : "";
+    if (!m) return pair || '<span class="tiny muted">Not Paired: Equip it and another one Near</span>';
+    if (o.mtAt)
+      return `<span class="chip">Teleports on Turn ${o.mtAt}</span> <span class="tiny muted">Use: cancel (1 AP)</span>`;
+    const k = o.mtK || "user",
+      IT = matedItems(st, o);
+    return (
+      `<span class="chip">Paired: ${esc(matedWhere(m))}</span> ` +
+      ((o.hot | 0) > 0 && st.cur.turn <= o.hot
+        ? `<span class="chip neg">overheated until Turn ${o.hot + 1}</span> `
+        : "") +
+      `<label class="inline">Teleports ${sel(
+        `items.${i}.mtK`,
+        [
+          ["user", "the User"],
+          ["item", "an Item"],
+          ["chars", "Characters (up to 3)"],
+          ["items", "several Items"]
+        ],
+        k,
+        w
+      )}</label> ` +
+      (k === "item"
+        ? sel(
+            `items.${i}.mtItem`,
+            IT.map(x => [x.id, itemName(x)]),
+            o.mtItem || "",
+            w
+          ) + " "
+        : "") +
+      (k === "chars"
+        ? matedNear(st)
+            .map(t => matedTick(i, "mtC", TAB_ID(t), tabName(t), (o.mtC || []).includes(TAB_ID(t))))
+            .join(" ") + " "
+        : "") +
+      (k === "items"
+        ? IT.map(x => matedTick(i, "mtI", x.id, itemName(x), (o.mtI || []).includes(x.id))).join(" ") + " "
+        : "") +
+      `<label class="inline">after ${num(`items.${i}.mtD`, o.mtD || 0, "s")} Turns</label> ` +
+      `<label class="inline">then it ${sel(
+        `items.${i}.mtF`,
+        [
+          ["stay", "stays there"],
+          ["move", "goes along"]
+        ],
+        o.mtF || "stay",
+        w
+      )}</label> ` +
+      pair
+    );
+  },
+  actions: {
+    matedTick(el) {
+      const o = ST.items[+el.dataset.i],
+        k = el.dataset.k,
+        id = el.dataset.id;
+      if (!o || !["mtC", "mtI"].includes(k)) return;
+      const L = o[k] || [];
+      o[k] = L.includes(id) ? L.filter(x => x !== id) : L.concat(id);
+      commit();
+    }
+  },
+  use: {
+    avail: o => itemActive(o) && (!!o.mtPair || !!matedAt(o.mate)),
+    cost: o => ({ AP: o.mtPair ? 2 : 1 }),
+    run(st, o) {
+      if (o.mtPair) {
+        const m = matedAt(o.mtPair);
+        o.mtPair = "";
+        if (!m || !m.o.eq || !m.st || !matedNear(st).includes(m.st)) {
+          note("Both M.A.T.E.D must be Equipped, and Near each other.");
+          return false;
+        }
+        [o, m.o].forEach(x => {
+          const old = matedAt(x.mate);
+          if (old) delete old.o.mate;
+          delete x.mtAt;
+        });
+        o.mate = m.o.id;
+        m.o.mate = o.id;
+        return "Paired with " + matedWhere(m) + "'s";
+      }
+      if (o.mtAt) {
+        delete o.mtAt;
+        delete o.mtJob;
+        return "the Delay is cancelled";
+      }
+      if ((o.hot | 0) > 0 && st.cur.turn <= o.hot) {
+        note("Overheated: usable again on Turn " + (o.hot + 1) + ".");
+        return false;
+      }
+      const job = matedJob(st, o),
+        n = Math.max(0, o.mtD | 0);
+      if (!job.ids.length) {
+        note("Pick what is teleported first.");
+        return false;
+      }
+      if (n) {
+        o.mtAt = (st.cur.turn | 0) + n;
+        o.mtJob = job;
+        return "teleports in " + n + " Turn" + (n > 1 ? "s" : "");
+      }
+      return matedGo(st, o, job);
+    }
+  },
+  always: {
+    turnStart(st, notes) {
+      (st.items || [])
+        .filter(o => o.mtAt && BYKEY[o.key] && BYKEY[o.key].n === MATED && st.cur.turn >= o.mtAt)
+        .forEach(o => {
+          const job = o.mtJob;
+          delete o.mtAt;
+          delete o.mtJob;
+          notes.push("M.A.T.E.D: " + matedGo(st, o, job));
+        });
+    },
+    battleEnd(st) {
+      (st.items || []).forEach(o => delete o.hot);
+    }
+  }
+});
+// ---- C.A.P.T.U.R.E (v0.7.302.0): the Atomization Beam (2 AP, Near or Far, Undodgeable: Struggle against 20 + the Chance Number) or
+// pressed against them with a Grapple Roll or Think Fast (Escape against 40 + it). Trapped (effect flag captured: the device's id):
+// Defeated, All Characteristics and Traits Disabled, until released for 1 AP or the device is Destroyed
+const CAPT = "C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid)";
+const capHeld = id => TABS.find(t => fxList(t).some(e => e.flags && e.flags.captured === id));
+const capFree = id => !capHeld(id);
+const capFx = st => fxList(st).find(e => e.flags && e.flags.captured);
+const capItem = id => {
+  for (const t of TABS) {
+    const o = (t.items || []).find(x => x.id === id);
+    if (o) return o;
+  }
+  for (const g in ENC.piles || {}) {
+    const x = ENC.piles[g].find(y => y.o.id === id);
+    if (x) return x.o;
+  }
+  return null;
+};
+const capGone = id => {
+  const o = capItem(id);
+  return !o || o.broken || o.od === 0;
+};
+const capChance = t => {
+  const c = computeFor(t),
+    p = (100 * c.totalHP) / Math.max(1, c.totalHPmax);
+  return p >= 80 ? 10 : p >= 60 ? 20 : p >= 40 ? 30 : p >= 20 ? 40 : 50;
+};
+function capAsk(t, id, k, base) {
+  const need = base + capChance(t),
+    off = computeFor(t).dice.disabled.has(k);
+  (t.prompts = t.prompts || []).push({
+    id: uid(),
+    title: "C.A.P.T.U.R.E",
+    text:
+      "Atomization Roll Strength " +
+      need +
+      ": " +
+      (off
+        ? RNAME[k] + " is Disabled."
+        : "a " + RNAME[k] + " Roll of " + need + " or more breaks free and Destroys it."),
+    btns: (off
+      ? []
+      : [{ label: RNAME[k] + " Roll", fn: "capRoll", arg: [id, k, need].join("|"), cls: "primary" }]
+    ).concat([{ label: off ? "Trapped" : "Don't resist", fn: "capRoll", arg: id + "|no" }])
+  });
+  return "Atomization, Roll Strength " + need + ": " + tabName(t) + " answers it";
+}
+const capTrap = (t, id) => {
+  addEffect(t, {
+    name: "C.A.P.T.U.R.E",
+    src: "C.A.P.T.U.R.E",
+    unique: 1,
+    dis: OFFR.concat(["EVA", "ESC", "STR", "RES", "BAR"]),
+    flags: {
+      captured: id,
+      noMove: 1,
+      noTarget: 1,
+      offNames: t.chars
+        .concat(t.traits)
+        .map(x => (BYKEY[x.key] || {}).n)
+        .filter(Boolean)
+    },
+    note: "Trapped inside: Defeated, All Characteristics and Traits Disabled, until released (1 AP) or the device is Destroyed"
+  });
+  Object.keys(t.bound || {}).forEach(l => t.bound[l] && freeLimb(t, l));
+  releaseAll(t);
+};
+REG(CAPT, {
+  order: 5,
+  itemUI(st, o, i) {
+    const t = capHeld(o.id);
+    if (t)
+      return `<span class="chip">Inside: ${esc(tabName(t))}</span> <span class="tiny muted">Use: release (1 AP)</span>`;
+    const L = TABS.filter(x => x !== st && !capFx(x) && ["Near", "Far"].includes(rangeBetween(st, x)));
+    return (
+      (L.length
+        ? `<label class="inline">Beam at ${sel(
+            `items.${i}.to`,
+            L.map(x => [TAB_ID(x), tabName(x)]),
+            o.to || TAB_ID(L.find(x => foeOf(x, st)) || L[0]),
+            'style="width:auto"'
+          )}</label> `
+        : "") + chk(`items.${i}.capOn`, o.capOn, "Press it on them with the next Grapple Roll")
+    );
+  },
+  use: {
+    cost: o => ({ AP: capHeld(o.id) ? 1 : 2 }),
+    run(st, o) {
+      const c = capHeld(o.id);
+      if (c) {
+        removeEffect(c, capFx(c).id);
+        if (groupOf(st)) placeIn(c, groupOf(st).id);
+        return tabName(c) + " is released";
+      }
+      const L = TABS.filter(x => x !== st && !capFx(x) && ["Near", "Far"].includes(rangeBetween(st, x))),
+        t = L.find(x => TAB_ID(x) === o.to) || L.find(x => foeOf(x, st));
+      if (!t) {
+        note("Atomization Beam: a Near or Far Target.");
+        return false;
+      }
+      return "Atomization Beam at " + tabName(t) + ": " + capAsk(t, o.id, "STR", 20);
+    }
+  },
+  send(st, o, P) {
+    if (!capFree(o.id)) return;
+    const thrown = P.sr === "Think Fast" && st.roll.tfItem === o.id;
+    if (!(thrown || (o.capOn && P.type === "GRA" && !P.pe && !P.place && !P.sr))) return;
+    P.capture = o.id;
+    if (thrown) P.dmg = 0;
+    o.capOn = false;
+    P.label += " (C.A.P.T.U.R.E)";
+  },
+  prompts: {
+    capRoll(a) {
+      const [id, k, need] = String(a).split("|"),
+        o = capItem(id);
+      if (!o || capGone(id)) return log("C.A.P.T.U.R.E", "it is gone");
+      if (k !== "no" && rollCheck(ST, k, +need, "C.A.P.T.U.R.E")) {
+        o.od = 0;
+        o.broken = 1;
+        o.eq = false;
+        return log("C.A.P.T.U.R.E", "Broke free: the device is Destroyed");
+      }
+      capTrap(ST, id);
+      log("C.A.P.T.U.R.E", "Trapped inside: Defeated until released or the device is Destroyed");
+    }
+  },
+  always: {
+    bindBlock(st, p) {
+      if (p.capture && capFree(p.capture) && !capGone(p.capture)) return capAsk(st, p.capture, "ESC", 40);
+    },
+    struck(T, A, p) {
+      if (p.capture && p.type !== "GRA" && capFree(p.capture) && !capGone(p.capture))
+        return capAsk(T, p.capture, "ESC", 40);
+    },
+    targets(st, L) {
+      return L.some(t => t !== st && capFx(t)) ? L.filter(t => t === st || !capFx(t)) : L;
+    },
+    defeatAt: st => (capFx(st) ? "yes" : undefined),
+    sync(st) {
+      const e = capFx(st);
+      if (e && capGone(e.flags.captured)) {
+        removeEffect(st, e.id);
+        bcLog(st, "C.A.P.T.U.R.E", "Destroyed: " + tabName(st) + " is free");
+      }
+    }
+  }
+});
