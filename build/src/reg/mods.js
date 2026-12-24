@@ -109,11 +109,11 @@ MOD("Gemstone Accessory", {
   defaults: { gem: "Feathery" },
   effects(x) {
     const g = GEMS.find(y => y[0] === x.m.gem) || GEMS[0];
-    x.add("ACCMM", g[2], x.src + " (" + g[0] + ")");
+    x.add("ACCMM", fl(g[2] / (x.m.cut || 1)), x.src + " (" + g[0] + (x.m.cut ? ", split" : "") + ")");
   },
   weight(o, m, w) {
     const g = GEMS.find(x => x[0] === m.gem) || GEMS[0];
-    return w + g[1];
+    return w + fl(g[1] / (m.cut || 1));
   },
   ui: x =>
     sel(
@@ -140,7 +140,7 @@ function reqItemOnly(st, n) {
 MOD("Enhanced Armory", {
   grants(o, m, v, label) {
     if (styleTraitOK(o, m.trait)) v(m.trait, m.traitTier, label + " (Enhanced Armory)");
-    if (idealOn(o, "Special") && styleTraitOK(o, m.trait2))
+    if ((m.tria || idealOn(o, "Special")) && styleTraitOK(o, m.trait2))
       v(m.trait2, m.trait2Tier, label + " (Enhanced Armory · Special)");
   },
   grantKeys: (m, o) => traitGrant(m).filter(k => !o || styleTraitOK(o, k)), // a Comfy or Form Fitting piece: only its kind

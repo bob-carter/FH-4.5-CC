@@ -11491,161 +11491,9 @@
    "s": "built",
    "where": "Tria Prima: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Tria Prima|Named by Paracelsus, a Swiss philosopher born in the 16th century, the Tria Prima was proposed to co": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Tria Prima|The Weight of a Prime Determines how many times it can be used. Each use of a Prime will deplete it,": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Tria Prima|Light | 1 | 2": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Tria Prima|Medium | 2 | 4": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Tria Prima|Heavy | 4 | 8": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Tria Prima|Cumbersome | 8 | 16": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Tria Prima|Leaden | 16 | 32": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|🜍|A substance that embodies Masculinity and the Soul. It takes the shape of a Pyramid, always facing u": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Improves Transmutation Traits. How they are improved depends on the Trait. The window of opportunity": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Fashionista | Reduce Spell Tier to Moderate.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Item Shift | Reduce Spell Tier to Moderate.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Material Alteration | Enable the use of a Spell on even Items that are normally unaffected.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Perfect Fit | Weight of the Item will remain the same.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Forge: Item Recycling | The Combined Weight of the Items being used can be at a Minimum One Tier Lig": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Forge: Clothing | The CD needed for each Weight Tier is Halved (Rounded Down).": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Replicate | Create a Perfect Replicate with the Same Stats as the Original.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Enhancement | Implant One Additional Trait onto an already Enhanced Item. This can only be done Once": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Disenchant | Reduce Spell Tier to Moderate.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Gemstone Encrustment: Manifest | Max MM Sacrificed x 2 = Gemstone Max MM": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Gemstone Encrustment: Transfer | Gemstone can be split in Half and given to Two Items. Max MM and We": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Item Reconstruction | Double ID Restored.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Material Transformation|Emergency Fix | Increase repair exchange rate to 2 Mana per 2 ID.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
   "Items|Material Transformation|Material Conversion | Increase Conversion Rate to 1 ID per 2 Mana.": {
    "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Spiritual Transformation|Stoke the flames of their Soul. Invigorate the following Characteristics. Can only be done Once per ": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Spiritual Transformation|Henshin A Go Go Baby! | Second Wind. Transform again, Restoring All HP and CD. All Temporary Roll Pe": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Spiritual Transformation|Magical Girl Transformation | Restore Mana to Halve (Rounded Down) of their Max MM. Can only be used": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Spiritual Transformation|Super Mode Transformation | Restore Super Mode Uses back to full.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Spiritual Transformation|Carnal Mode Transformation | Second Wind. Raise PP to its Max and Trigger Carnal Mode once more afte": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|☿|A substance that embodies Femininity and the Spirit. It takes the shape of an Icosahedron, multi-fac": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Life Border|Anima Imbued Actions can be used without Reducing their Max HP for 1 Turn.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Life Border|Any HP they Restore to Characters or have Restored to themselves is Doubled for 1 Turn.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Life Border|Temporarily Remove Undead from Themselves or a Near Character. Lasts until the End of Battle.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Death Border|Upon Defeat, All HP is Restored to Full for the Character this is used on. This will Reduce the Numb": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Death Border|Reduce the HP for All Body Parts of Any Immortal to 1 HP. This will Reduce the Number of Uses for ☿ ": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Death Border|Temporarily Transform Themselves or a Near Character into an Undead. Lasts until the End of Battle.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|🜔|A substance that embodies the concrete form of Reality and the Body. It takes the shape of a Cube, s": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Solid Transformation|Combat Spells Cast by or against the Character can be given a more firm form, turning their Damage f": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Solid Transformation|Apparition Characters are rendered tangible, allowing them to use Physical Actions or be affected by": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Impurity Protection|Cure All Status Effects, Toxicology, and Roll Penalties gained during Battle on One Character. Does ": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "why": "Tria Prima: the rules have no Trait named Material Conversion, so there is nothing to Improve"
   },
   "Items|Thoth Tarot|Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP": {
    "s": "built",
@@ -40737,10 +40585,6 @@
    "s": "built",
    "where": "entry Ambush (its data / registry record)"
   },
-  "Items|Material Transformation|Weapon Alteration | Reduce Spell Tier to Moderate.": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23)"
-  },
   "Magic|Movement|The Portals will only remain open for the duration of their Turn, but can allow for Multiple Charact": {
    "s": "built",
    "where": "Border Crossing: the ability is once per Turn and moves them through at 0 AP (reg/magic-a-e.js)"
@@ -40768,10 +40612,6 @@
   "Magic|Earthquake|Magnificent | 740": {
    "s": "ruling",
    "why": "User ruling 2026-12-12: Magnificent is 640, not 740 (a typo; every tier doubles); QUAKE_SUB, check el191.quake"
-  },
-  "Items|Impurity Protection|Trap Grounded or Floating Characters with a Corruption of Sinful or Higher in a magical circle compo": {
-   "s": "text",
-   "why": "Tria Prima: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Physical|Zoom!|Passive | Requires 6 Combined Physical Traits from either Technique or Movement | Must Be Grounded": {
    "s": "built",

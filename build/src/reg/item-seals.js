@@ -1742,7 +1742,7 @@ const gleeParts = st => {
 };
 function gleeHeal(st, ap) {
   const c = symC(st),
-    n = ap * Math.ceil((c.totalHPmax || c.stats.HP) * 0.05),
+    n = fl(ap * Math.ceil((c.totalHPmax || c.stats.HP) * 0.05) * blessedF(st, "Loved Existence")),
     L = gleeParts(st);
   if (!L.length) return "";
   if (L.length === 1) return healPart(st, L[0], n);
@@ -1873,7 +1873,9 @@ REG("Seal: Amdusias (Musical Discord)", { order: 5 });
 const oseOn = st => !!st && demonOf(st) === sealFull("Ose");
 const OSE_TIER = ["Highlight", "Invisibility", "Unseen Danger"]; // Spell Tier lowered to Moderate
 const oseTier = (st, ts) =>
-  ts && OSE_TIER.includes(ts.name) && oseOn(st) ? Object.assign(ts, { tiers: ["Moderate"] }) : ts;
+  ts && ((OSE_TIER.includes(ts.name) && oseOn(st)) || (TRIA_TIER.includes(ts.name) && triaOn(st)))
+    ? Object.assign(ts, { tiers: ["Moderate"] })
+    : ts;
 REG("Seal: Ose (Master Illusionist)", { order: 5 });
 // ---- the Seals that change what a character has (v0.7.300.0)
 // Valefor, Phantom Thief: 1 AP: 20% (Rounded Down) of the Original Max of HP, MM, MR, CD or PP, from a Near Character, until the End of

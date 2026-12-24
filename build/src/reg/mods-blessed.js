@@ -110,7 +110,9 @@ const blessedF = (st, up, down) => {
   // Ferrous Sulfate (Pills & Injectables): Double All HP Recovered
   const u =
       (up ? blessedN(st, up) : 0) +
-      (up === "Loved Existence" && st && typeof fxFlag === "function" && fxFlag(st, "healX2") ? 1 : 0),
+      (up === "Loved Existence" && st && typeof fxFlag === "function"
+        ? (fxFlag(st, "healX2") ? 1 : 0) + (st !== ST && fxFlag(ST, "healOutX2") ? 1 : 0) // Tria Prima: HP they Restore to others
+        : 0),
     d = down ? blessedN(st, down) : 0;
   return u || d ? factorOf(2 * u, 2 * d) : 1;
 };

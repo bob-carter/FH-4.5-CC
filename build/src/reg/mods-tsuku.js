@@ -309,7 +309,7 @@ function itemTraitRecs(st) {
       if (!m) return;
       [
         [m.trait, m.traitTier],
-        [idealOn(o, "Special") ? m.trait2 : "", m.trait2Tier]
+        [m.tria || idealOn(o, "Special") ? m.trait2 : "", m.trait2Tier]
       ].forEach(([k, t], j) => {
         if (k && BYKEY[k] && styleTraitOK(o, k))
           out.push({ id: "ea." + o.id + "." + j, key: k, tier: t | 0, tier2: 0, k: {}, c: {}, on: true, item: o });

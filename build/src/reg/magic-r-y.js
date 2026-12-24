@@ -138,9 +138,10 @@ REG("Replicate", {
     c.eq = false;
     c.label = "Replica of " + itemName(o);
     delete c.gemMM; // MM: the Gemstone Will Always Be Empty
-    addMod(c, { n: "Replica" });
+    const same = triaOn(ST); // Tria Prima: a Perfect Replicate
+    if (!same) addMod(c, { n: "Replica" });
     t.items.push(c);
-    return c.label + " created (stats halved)";
+    return c.label + (same ? " created (a perfect one)" : " created (stats halved)");
   }
 });
 REG("Reroute", {

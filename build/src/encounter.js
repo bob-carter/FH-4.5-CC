@@ -1317,8 +1317,11 @@ function natDN(p, d) {
 }
 const recvFor = (p, d) =>
   p.ignoreDN
-    ? { d: d + ((p.type === "SPELL" ? C.stats.SDR : C.stats.PDR) | 0), txt: " (Fulgur: Damage Negation ignored)" }
-    : recvAdj(p.magDmg ? "SPELL" : p.type, d, p);
+    ? {
+        d: d + ((p.type === "SPELL" && !p.solid ? C.stats.SDR : C.stats.PDR) | 0),
+        txt: " (Fulgur: Damage Negation ignored)"
+      }
+    : recvAdj(p.magDmg ? "SPELL" : p.solid ? "ATT" : p.type, d, p); // p.solid: Tria Prima, Physical Damage
 // a limb's share of a won Shield Roll: the other dice and reductions, as on Accept
 function limbShare(p, part, d0) {
   const e = Object.assign({}, p, { imbue: (p.imbue || []).slice(), dmg: d0, _dsPart: part });

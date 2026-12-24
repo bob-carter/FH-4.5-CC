@@ -375,7 +375,7 @@ const sizeUnsuit = (st, o) => {
 // the carried weight factor (engine.js, next to greedX)
 function sizeWeightX(st, o) {
   if (hasName(st, "Super Giant") && sizeOf(o) !== "Enlarged") return 0; // "The Weight of All Non-Enlarged Items will not affect them"
-  if (!sizeUnsuit(st, o)) return 1;
+  if (!sizeUnsuit(st, o) || modOn(o, "Size Matters").sameW) return 1;
   return sizeOf(o) === "Shrunken" ? 0 : o.eq ? 5 : 1;
 }
 // a Consumable's uses (reg/item-expendables.js usesOf): Shrunken, only one

@@ -604,7 +604,7 @@ const swapChar = (st, from, to, why) => {
 const entityOf = st => st && st.cur && st.cur.entity;
 function infiniteParts(st) {
   if (entityOf(st)) return "all";
-  if (!hasName(st, "Immortal")) return null;
+  if (!hasName(st, "Immortal") || (st.temps || []).some(e => e.flags && e.flags.triaMortal)) return null; // Tria Prima: 1 HP
   return hasName(st, "Undead") ? "all" : "main";
 }
 const isInf = (st, part) => {

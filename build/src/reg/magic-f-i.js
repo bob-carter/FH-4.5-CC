@@ -509,7 +509,7 @@ const forgeWhy = (t, L, k) => {
   const cl = L.filter(o => o.parts);
   if (cl.length && cl.length < L.length) return "use items or clothing, not both";
   if (cl.length) {
-    const need = FORGE_CD[w],
+    const need = FORGE_CD[w] == null ? null : fl(FORGE_CD[w] / (triaOn(ST) ? 2 : 1)), // Tria Prima: Halved
       cd = cl.reduce((s, o) => s + Object.values(o.parts).reduce((a, p) => a + (p.cd | 0), 0), 0);
     if (need == null) return "Clothing can't be Forged into something that heavy";
     return cd < need ? cl.map(o => o.name).join(" + ") + " has " + cd + " CD (" + need + " needed)" : "";
@@ -526,7 +526,8 @@ const forgeWhy = (t, L, k) => {
       return itemName(o) + " can't be used to Forge";
     sum += P.w | 0;
   }
-  return sum < w
+  // Tria Prima: "at a Minimum One Tier Lighter than what is being Forged"
+  return sum < (triaOn(ST) ? ([0, 0, 1, 2, 4, 8][[0, 1, 2, 4, 8, 16].indexOf(w)] ?? w) : w)
     ? (L.length > 1 ? "their Combined Weight is lighter" : itemName(L[0]) + " is lighter") + " than what is Forged"
     : "";
 };
@@ -657,6 +658,14 @@ REG("Gemstone Encrustment", {
           "",
           'class="abil-in" data-in="f" style="width:auto"'
         ) +
+        (triaOn(ST) && F.length
+          ? sel(
+              "",
+              [["", "The whole Gemstone"]].concat(L.map(o => [o.id, "Split: the other half to " + itemName(o)])),
+              "",
+              'class="abil-in" data-in="h" style="width:auto"'
+            )
+          : "") +
         numIn("Max MM to sacrifice", 100)
       );
     },
@@ -681,6 +690,17 @@ REG("Gemstone Encrustment", {
           m = s && s !== o && (s.mods || []).find(x => x && x.n === "Gemstone Accessory");
         if (!m) return false;
         s.mods = s.mods.filter(x => x !== m);
+        // Tria Prima: split in Half and given to Two Items, Max MM and Weight Halved (its Mana with it)
+        const h = triaOn(ST) && i.h ? L.find(x => x.id === i.h) : null;
+        if (h && h !== o) {
+          const mm = fl((s.gemMM | 0) / 2);
+          delete s.gemMM;
+          [o, h].forEach(x => {
+            (x.mods = x.mods || []).push(Object.assign({}, m, { cut: (m.cut || 1) * 2 }));
+            if (mm) x.gemMM = mm;
+          });
+          return "Gemstone of " + itemName(s) + " split between " + itemName(o) + " and " + itemName(h);
+        }
         (o.mods = o.mods || []).push(m);
         if (s.gemMM) {
           o.gemMM = s.gemMM;
@@ -693,7 +713,7 @@ REG("Gemstone Encrustment", {
       const g =
         GEMS.slice()
           .reverse()
-          .find(x => x[2] <= n) || GEMS[0];
+          .find(x => x[2] <= n * (triaOn(ST) ? 2 : 1)) || GEMS[0]; // Tria Prima: Max MM Sacrificed x 2
       addMod(o, { n: "Gemstone Accessory", gem: g[0] });
       addEffect(ST, {
         name: "Gemstone Encrustment",
@@ -1880,7 +1900,7 @@ REG("Item Reconstruction", {
     const R = st.traits.filter(x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].n === "Item Reconstruction"),
       n = Math.max(R.length, ...R.map(x => +x.lvl || 1));
     if (!n) return;
-    const pc = [0.1, 0.2, 0.3, 0.4, 0.5][Math.min(4, n)];
+    const pc = [0.1, 0.2, 0.3, 0.4, 0.5][Math.min(4, n)] * (triaOn(st) ? 2 : 1); // Tria Prima: Doubled
     let k = 0;
     st.items.forEach(x => {
       if (x.eq && x.odMax && x.od > 0 && x.od < x.odMax) {

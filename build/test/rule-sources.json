@@ -50934,5 +50934,171 @@
    "b": "Items",
    "q": "Success will ensure the Target is completely unable to free themselves. All Characteristics and Traits will Disabled. They are considered Defeated unless they are willingly released for 1 AP or the CAPTURE is Destroyed."
   }
+ ],
+ "v303.triaUses": [
+  {
+   "b": "Items",
+   "q": "Active | Weight: Varies | Held | OD: 1/1 | Cost: 1 AP Named by Paracelsus, a Swiss philosopher born in the 16th century, the Tria Prima was proposed to contain the different elements that defined Humanity. These Three Primes each possess unique qualities that can be exploited by those who understand the potential held within them. Can be used on themselves or Any Near Character."
+  },
+  {
+   "b": "Items",
+   "q": "The Weight of a Prime Determines how many times it can be used. Each use of a Prime will deplete it, shrinking it in size and Weight. Once used up or Destroyed, it will be reduced to only tiny fragments. It cannot be Repaired by any means like other Items. Instead, it has to be reborn by the Character during a Successful Short Rest or Long Rest. A trivial task for someone like your Character. The Character is free to choose a Different Weight for the Prime if they so wish."
+  },
+  {
+   "b": "Items",
+   "q": "| Weight | Number of Uses Light | 1 | 2 Medium | 2 | 4 Heavy | 4 | 8 Cumbersome | 8 | 16 Leaden | 16 | 32 🜍"
+  }
+ ],
+ "v303.triaTier": [
+  {
+   "b": "Items",
+   "q": "Material Transformation Improves Transmutation Traits. How they are improved depends on the Trait. The window of opportunity for these Improved Effects are 2 Turns per use of 🜍."
+  },
+  {
+   "b": "Items",
+   "q": "| Improved Effect Fashionista | Reduce Spell Tier to Moderate."
+  },
+  {
+   "b": "Items",
+   "q": "Item Shift | Reduce Spell Tier to Moderate."
+  },
+  {
+   "b": "Items",
+   "q": "Weapon Alteration | Reduce Spell Tier to Moderate."
+  },
+  {
+   "b": "Items",
+   "q": "Disenchant | Reduce Spell Tier to Moderate."
+  }
+ ],
+ "v303.triaItems": [
+  {
+   "b": "Items",
+   "q": "Material Alteration | Enable the use of a Spell on even Items that are normally unaffected."
+  },
+  {
+   "b": "Items",
+   "q": "Perfect Fit | Weight of the Item will remain the same."
+  },
+  {
+   "b": "Items",
+   "q": "Forge: Item Recycling | The Combined Weight of the Items being used can be at a Minimum One Tier Lighter than what is being Forged."
+  },
+  {
+   "b": "Items",
+   "q": "Forge: Clothing | The CD needed for each Weight Tier is Halved (Rounded Down)."
+  },
+  {
+   "b": "Items",
+   "q": "Replicate | Create a Perfect Replicate with the Same Stats as the Original."
+  },
+  {
+   "b": "Items",
+   "q": "Enhancement | Implant One Additional Trait onto an already Enhanced Item. This can only be done Once per Enhanced Item."
+  }
+ ],
+ "v303.triaGems": [
+  {
+   "b": "Items",
+   "q": "Gemstone Encrustment: Manifest | Max MM Sacrificed x 2 = Gemstone Max MM"
+  },
+  {
+   "b": "Items",
+   "q": "Gemstone Encrustment: Transfer | Gemstone can be split in Half and given to Two Items. Max MM and Weight for the Two Gemstones will be Halved (Rounded Down)."
+  }
+ ],
+ "v303.triaMend": [
+  {
+   "b": "Items",
+   "q": "Item Reconstruction | Double ID Restored."
+  },
+  {
+   "b": "Items",
+   "q": "Emergency Fix | Increase repair exchange rate to 2 Mana per 2 ID."
+  }
+ ],
+ "v303.triaSoul": [
+  {
+   "b": "Items",
+   "q": "A substance that embodies Masculinity and the Soul. It takes the shape of a Pyramid, always facing upward no matter what. Use it to transform the Material and Spiritual."
+  },
+  {
+   "b": "Items",
+   "q": "Spiritual Transformation Stoke the flames of their Soul. Invigorate the following Characteristics. Can only be done Once per Battle. |"
+  },
+  {
+   "b": "Items",
+   "q": "Henshin A Go Go Baby! | Second Wind. Transform again, Restoring All HP and CD. All Temporary Roll Penalties and Status Effects are Removed."
+  },
+  {
+   "b": "Items",
+   "q": "Magical Girl Transformation | Restore Mana to Halve (Rounded Down) of their Max MM. Can only be used if brought to below 100 Mana."
+  },
+  {
+   "b": "Items",
+   "q": "Super Mode Transformation | Restore Super Mode Uses back to full."
+  },
+  {
+   "b": "Items",
+   "q": "Carnal Mode Transformation | Second Wind. Raise PP to its Max and Trigger Carnal Mode once more after it had already been used in Battle."
+  }
+ ],
+ "v303.triaLife": [
+  {
+   "b": "Items",
+   "q": "A substance that embodies Femininity and the Spirit. It takes the shape of an Icosahedron, multi-faced and ever changing. Use it to better control the border between Life and Death."
+  },
+  {
+   "b": "Items",
+   "q": "Anima Imbued Actions can be used without Reducing their Max HP for 1 Turn."
+  },
+  {
+   "b": "Items",
+   "q": "Any HP they Restore to Characters or have Restored to themselves is Doubled for 1 Turn."
+  },
+  {
+   "b": "Items",
+   "q": "Temporarily Remove Undead from Themselves or a Near Character. Lasts until the End of Battle."
+  }
+ ],
+ "v303.triaDeath": [
+  {
+   "b": "Items",
+   "q": "Upon Defeat, All HP is Restored to Full for the Character this is used on. This will Reduce the Number of Uses for ☿ to Zero. This Effect cannot be Stacked, but will last Indefinitely until used."
+  },
+  {
+   "b": "Items",
+   "q": "Reduce the HP for All Body Parts of Any Immortal to 1 HP. This will Reduce the Number of Uses for ☿ to Zero."
+  },
+  {
+   "b": "Items",
+   "q": "Temporarily Transform Themselves or a Near Character into an Undead. Lasts until the End of Battle."
+  }
+ ],
+ "v303.triaSolid": [
+  {
+   "b": "Items",
+   "q": "A substance that embodies the concrete form of Reality and the Body. It takes the shape of a Cube, solid and sturdy. Use it to make the intangible into something Solid or protect against Impurity."
+  },
+  {
+   "b": "Items",
+   "q": "Combat Spells Cast by or against the Character can be given a more firm form, turning their Damage from Magic to Physical. Lasts 1 Turn."
+  },
+  {
+   "b": "Items",
+   "q": "Apparition Characters are rendered tangible, allowing them to use Physical Actions or be affected by them for the Remainder of the Battle."
+  }
+ ],
+ "v303.triaCircle": [
+  {
+   "b": "Items",
+   "q": "Trap Grounded or Floating Characters with a Corruption of Sinful or Higher in a magical circle composed of 🜔. This will prevent them from Changing Positions, even with Spells, and Targeting anything or anyone. They can still make Reactionary Rolls and defend themselves if Targeted by an Opponent. This is important to note as Any Actions made at them from those outside the circle will free them from their imprisonment."
+  }
+ ],
+ "v303.triaCure": [
+  {
+   "b": "Items",
+   "q": "Cure All Status Effects, Toxicology, and Roll Penalties gained during Battle on One Character. Does not remove Curses nor Roll Penalties caused by Curses or Characteristics."
+  }
  ]
 }

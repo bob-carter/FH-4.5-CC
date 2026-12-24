@@ -1250,7 +1250,7 @@ REG("Marked", {
       : { flags: { marked: 1 }, note: "Offensive Rolls against them use d100 and ignore negative modifiers" };
   }
 });
-const alterable = o => /^(Weapons|Shields|Something)$/.test((BYKEY[o.key] || {}).s || "");
+const alterable = o => /^(Weapons|Shields|Something)$/.test((BYKEY[o.key] || {}).s || "") || (triaOn(ST) && !o.parts); // Tria Prima: any Item
 REG("Material Alteration", {
   spellOk: () => {
     const { o } = pickItem();
@@ -1563,7 +1563,7 @@ REG("Perfect Fit", {
     if ((BYKEY[o.key] || {}).s === "Consumable" || /Sentient Sex Doll/.test(itemName(o)))
       return itemName(o) + " can't be resized";
     const s = ST.roll.itemOpt || "Enlarged";
-    formChange(o, "Size Matters", s !== "Normal" ? { size: s } : null);
+    formChange(o, "Size Matters", s !== "Normal" ? Object.assign({ size: s }, triaOn(ST) ? { sameW: 1 } : {}) : null); // Tria Prima: same Weight
     return itemName(o) + ": " + s;
   }
 });

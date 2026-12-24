@@ -750,7 +750,7 @@ function tarotDraw(t) {
     ]);
     return card + ": " + tabName(t) + " picks PP ±" + v;
   }
-  const v = of(c.totalHPmax),
+  const v = fl(of(c.totalHPmax) * blessedF(t, "Loved Existence")),
     P = gleeParts(t);
   if (!P.length) return card + ": nothing to Recover";
   if (P.length === 1) return card + ": " + healPart(t, P[0], v);
@@ -1214,6 +1214,313 @@ REG(CAPT, {
         removeEffect(st, e.id);
         bcLog(st, "C.A.P.T.U.R.E", "Destroyed: " + tabName(st) + " is free");
       }
+    }
+  }
+});
+// ---- Tria Prima (v0.7.303.0): one of the Three Primes (o.prime), for 1 AP on themselves or Any Near Character. Its Weight (o.prW) sets
+// its uses; each one shrinks it (o.prU: uses left); reborn by a Successful Rest, never Repaired.
+// Soul: Improved Transmutation for 2 Turns per use (cur.sulf: the last of them), read by triaOn in those Traits' own code
+const TRIA_USES = { Light: 2, Medium: 4, Heavy: 8, Cumbersome: 16, Leaden: 32 };
+const TRIA_TIER = ["Fashionista", "Item Shift", "Weapon Alteration", "Disenchant"]; // "Reduce Spell Tier to Moderate"
+const triaOn = st => !!(st && st.cur && st.cur.sulf) && (st.cur.turn | 0) <= st.cur.sulf;
+const triaMore = m => triaOn(ST) && !m.trait2 && !m.tria;
+const triaLeft = o => o.prU ?? TRIA_USES[o.prW || "Light"];
+const triaW = n =>
+  n > 16 ? "Leaden" : n > 8 ? "Cumbersome" : n > 4 ? "Heavy" : n > 2 ? "Medium" : n > 0 ? "Light" : "Feathery";
+const triaFx = (t, n, x) => addEffect(t, Object.assign({ name: "Tria Prima: " + n, src: "Tria Prima", unique: 1 }, x));
+// Status Effects, Toxins and Roll Penalties, but not those of Curses or Characteristics
+const TRIA_ROLL = /^(ATT|GRA|LEW|VIO|CUR|OFF|REACT|EVA|ESC|STR|RES|BAR|ALL)\/?$/;
+const rollPenalty = e =>
+  Object.entries(e.mods || {}).some(([k, v]) => TRIA_ROLL.test(k) && (/\/$/.test(k) ? +v > 1 : +v < 0)) &&
+  !/Curse/i.test(e.src || "") &&
+  !E.some(x => x.n === e.src && ["Body", "Soul", "BCTrait", "Curse"].includes(x.b));
+function triaCure(t) {
+  const n = t.status.length;
+  t.status = t.status.filter(s => ["Pregnant", "Lactating"].includes(s.name));
+  const L = fxList(t).filter(e => (e.flags && e.flags.toxin) || rollPenalty(e));
+  L.forEach(e => removeEffect(t, e.id));
+  return n - t.status.length + L.length;
+}
+const triaHP = t => {
+  const c = computeFor(t);
+  c.parts.forEach(p => (t.hp[p.n] = c.maxOf(p.n)));
+};
+const triaDeath = st => {
+  const e = fxFlag(st, "triaDeath");
+  if (!e || !defeatedNow(st)) return "";
+  removeEffect(st, e.id);
+  triaHP(st);
+  bcLog(st, "Tria Prima", "Defeated: All HP Restored to Full");
+  return "Tria Prima: All HP Restored to Full";
+};
+const triaSoul = (n, ok, run) => [
+  n,
+  (t, st) => !st.cur.triaSoul && !!recOf(t, n) && ok(t),
+  (t, st) => {
+    st.cur.triaSoul = 1;
+    return n + ": " + run(t);
+  }
+];
+// [effect, when it can be used on t, what it does, 1 = all of its uses]
+const TRIA = {
+  soul: [
+    [
+      "Improve Transmutation Traits (2 Turns)",
+      () => true,
+      t => {
+        t.cur.sulf = Math.max((t.cur.turn | 0) - 1, t.cur.sulf | 0) + 2;
+        return "Transmutation Improved until the end of Turn " + t.cur.sulf;
+      }
+    ],
+    triaSoul(
+      "Henshin A Go Go Baby!",
+      () => true,
+      t => {
+        const F = formsOf(t);
+        if (F.active === "base" && F.list.length) formSwitch(t, F.list[0].id, "Second Wind");
+        triaCure(t);
+        triaHP(t);
+        (t.clothes || []).forEach(c => Object.keys(c.parts || {}).forEach(p => (c.parts[p].cd = effMax(c, p))));
+        return "All HP and CD Restored, Roll Penalties and Status Effects Removed";
+      }
+    ),
+    triaSoul(
+      "Magical Girl Transformation",
+      t => (t.cur.mm | 0) < 100,
+      t => {
+        t.cur.mm = Math.max(t.cur.mm | 0, fl(computeFor(t).stats.MM / 2));
+        return "Mana " + t.cur.mm;
+      }
+    ),
+    triaSoul(
+      "Super Mode Transformation",
+      t => (t.cur.superUsed | 0) > 0,
+      t => {
+        t.cur.superUsed = 0;
+        return "uses back to full (" + superMax(t) + ")";
+      }
+    ),
+    triaSoul(
+      "Carnal Mode Transformation",
+      t => !!t.cur.carnalUsed,
+      t => {
+        const o = recOf(t, "Carnal Mode Transformation");
+        t.cur.pp = computeFor(t).ppMax;
+        (o.c = o.c || {})[CARNAL] = true;
+        return "PP " + t.cur.pp + ", Carnal Mode once more";
+      }
+    )
+  ],
+  spirit: [
+    [
+      "Anima without Reducing Max HP (1 Turn)",
+      () => true,
+      t => {
+        triaFx(t, "Anima", {
+          turns: 1,
+          flags: { triaAnima: 1 },
+          note: "Anima Imbued Actions don't Reduce their Max HP"
+        });
+        return "Anima costs no Max HP for 1 Turn";
+      }
+    ],
+    [
+      "HP Restored Doubled (1 Turn)",
+      () => true,
+      t => {
+        triaFx(t, "Life", {
+          turns: 1,
+          flags: { healX2: 1, healOutX2: 1 },
+          note: "HP they Restore or have Restored is Doubled"
+        });
+        return "HP they Restore or have Restored is Doubled for 1 Turn";
+      }
+    ],
+    [
+      "Remove Undead (End of Battle)",
+      t => hasName(t, "Undead"),
+      t => {
+        triaFx(t, "No Undead", {
+          flags: { battleOnly: 1, offNames: ["Undead"] },
+          note: "Undead Removed until the End of Battle"
+        });
+        fxList(t)
+          .filter(e => (e.grant || []).includes("Undead"))
+          .forEach(e => removeEffect(t, e.id));
+        return "no longer Undead until the End of Battle";
+      }
+    ],
+    [
+      "Restore All HP upon Defeat (all uses)",
+      t => !fxFlag(t, "triaDeath"),
+      t => {
+        triaFx(t, "Death Border", { flags: { triaDeath: 1 }, note: "Upon Defeat: All HP Restored to Full, Once" });
+        return "All HP Restored to Full upon their next Defeat";
+      },
+      1
+    ],
+    [
+      "Immortal: All Body Parts to 1 HP (all uses)",
+      t => hasName(t, "Immortal") && !fxFlag(t, "triaMortal"),
+      t => {
+        triaFx(t, "Mortal", {
+          flags: { battleOnly: 1, triaMortal: 1 },
+          note: "Their HP is no longer Immutable until the End of Battle"
+        });
+        computeFor(t).parts.forEach(p => (t.hp[p.n] = 1));
+        return "every Body Part at 1 HP";
+      },
+      1
+    ],
+    [
+      "Transform into an Undead (End of Battle)",
+      t => !hasName(t, "Undead"),
+      t => {
+        const off = fxNamed(t, "Tria Prima: No Undead");
+        if (off) removeEffect(t, off.id);
+        else
+          triaFx(t, "Undead", { grant: ["Undead"], flags: { battleOnly: 1 }, note: "Undead until the End of Battle" });
+        return "an Undead until the End of Battle";
+      }
+    ]
+  ],
+  body: [
+    [
+      "Combat Spells do Physical Damage (1 Turn)",
+      () => true,
+      t => {
+        triaFx(t, "Solid", {
+          turns: 1,
+          flags: { triaSolid: 1 },
+          note: "Combat Spells by or against them do Physical Damage"
+        });
+        return "Combat Spells by or against them do Physical Damage for 1 Turn";
+      }
+    ],
+    ["Apparition: tangible", t => appGhost(t), t => appMakePhys(t, recOf(t, "Apparition"), "Tria Prima")],
+    [
+      "Magical circle",
+      t =>
+        ["Grounded", "Floating"].includes(elevOf(t)) &&
+        STAGE_ORDER.indexOf(computeFor(t).stage) >= STAGE_ORDER.indexOf("Sinful") &&
+        !fxFlag(t, "triaCircle"),
+      t => {
+        triaFx(t, "Circle", {
+          flags: { battleOnly: 1, triaCircle: 1, noMove: 1, noTarget: 1 },
+          note: "Can't Change Position or Target anyone; Any Action made at them frees them"
+        });
+        return "trapped in a magical circle";
+      }
+    ],
+    ["Cure Status Effects, Toxins and Roll Penalties", () => true, t => triaCure(t) + " cured"]
+  ]
+};
+const TRIA_NAMES = [
+  ["soul", "🜍 Soul"],
+  ["spirit", "☿ Spirit"],
+  ["body", "🜔 Body"]
+];
+const triaTarget = (st, o) => (o.to && matedNear(st).find(t => TAB_ID(t) === o.to)) || st;
+const triaList = (st, o) => {
+  const t = triaTarget(st, o);
+  return TRIA[o.prime || "soul"].map((x, i) => [i, x]).filter(([, x]) => x[1](t, st));
+};
+REG("Tria Prima", {
+  order: 5,
+  rules: { noRepair: 1 },
+  itemUI(st, o, i) {
+    const left = triaLeft(o),
+      full = left === TRIA_USES[o.prW || "Light"],
+      w = 'style="width:auto"',
+      L = triaList(st, o);
+    return (
+      (full
+        ? sel(`items.${i}.prime`, TRIA_NAMES, o.prime || "soul", w) +
+          " " +
+          sel(
+            `items.${i}.prW`,
+            Object.keys(TRIA_USES).map(k => [k, k + " (" + TRIA_USES[k] + " uses)"]),
+            o.prW || "Light",
+            w
+          )
+        : `<span class="chip">${TRIA_NAMES.find(x => x[0] === (o.prime || "soul"))[1]}</span>`) +
+      ` <span class="chip ${left ? "" : "neg"}">${left ? left + (left > 1 ? " uses left" : " use left") : "only fragments: reborn by a Rest"}</span> ` +
+      (left
+        ? `<label class="inline">On ${sel(
+            `items.${i}.to`,
+            matedNear(st).map(t => [t === st ? "" : TAB_ID(t), tabName(t)]),
+            triaTarget(st, o) === st ? "" : o.to,
+            w
+          )}</label> ` +
+          sel(
+            `items.${i}.fx`,
+            L.map(([k, x]) => [String(k), x[0]]),
+            L.some(([k]) => String(k) === String(o.fx)) ? o.fx : String((L[0] || [""])[0]),
+            w
+          )
+        : "")
+    );
+  },
+  use: {
+    cost: { AP: 1 },
+    avail: o => triaLeft(o) > 0,
+    run(st, o) {
+      const L = triaList(st, o),
+        [, x] = L.find(([k]) => String(k) === String(o.fx)) || L[0] || [],
+        t = triaTarget(st, o);
+      if (!x) return false;
+      const r = x[2](t, st);
+      o.prU = x[3] ? 0 : triaLeft(o) - 1;
+      o.wSet = triaW(o.prU);
+      if (!o.prU) {
+        o.od = 0;
+        o.broken = 1;
+      }
+      return tabName(t) + ": " + r + (o.prU ? "" : " · only tiny fragments are left");
+    }
+  },
+  always: {
+    // "it has to be reborn by the Character during a Successful Short Rest or Long Rest"
+    rest(st) {
+      const L = (st.items || []).filter(
+        o => BYKEY[o.key] && BYKEY[o.key].n === "Tria Prima" && (o.prU != null || o.broken)
+      );
+      L.forEach(o => {
+        delete o.prU;
+        delete o.broken;
+        delete o.od;
+      });
+      delete st.cur.sulf;
+      return L.length ? "Tria Prima reborn" : undefined;
+    },
+    animaPay: st => (fxFlag(st, "triaAnima") ? true : undefined),
+    send(st, P, t) {
+      if (P.type === "SPELL" && (fxFlag(st, "triaSolid") || (t && fxFlag(t, "triaSolid")))) {
+        P.solid = 1;
+        P.label += " (firm: Physical Damage)";
+      }
+    },
+    targeted(st) {
+      const e = fxFlag(st, "triaCircle");
+      if (!e) return;
+      removeEffect(st, e.id);
+      bcLog(st, "Tria Prima", "An Action from outside the circle frees them");
+    },
+    // a Spell's effect from someone else is an Action made at them too
+    effectIn(st) {
+      const e = ST !== st && fxFlag(st, "triaCircle");
+      if (e) removeEffect(st, e.id);
+    },
+    defeatGuard: st => triaDeath(st) || undefined,
+    sync(st) {
+      (st.items || []).forEach(o => {
+        if (BYKEY[o.key] && BYKEY[o.key].n === "Tria Prima") o.wSet = triaW(triaLeft(o));
+      });
+      triaDeath(st);
+    },
+    battleEnd(st) {
+      delete st.cur.sulf;
+      delete st.cur.triaSoul;
     }
   }
 });

@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.302.0",
+  "version": "0.7.303.0",
   "changelog": [
+    {
+      "v": "0.7.303.0",
+      "date": "2026-12-24",
+      "notes": [
+        "Tria Prima works by itself: pick one of the Three Primes and its Weight on the Item (2 to 32 uses), then use it on themselves or a Near character for 1 AP.",
+        "Soul: Transmutation Traits are Improved for 2 Turns per use, and the four Transformations get their second wind.",
+        "Spirit: Anima without losing Max HP, HP Restored Doubled, Undead added or removed, All HP back upon Defeat, an Immortal down to 1 HP.",
+        "Body: Combat Spells made Physical, an Apparition tangible, a magical circle, and a full cure.",
+        "HP from Thoth Tarot and Gleeful is now Doubled or stopped by the effects that change HP Recovered."
+      ]
+    },
     {
       "v": "0.7.302.0",
       "date": "2026-12-24",

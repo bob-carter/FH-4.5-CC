@@ -2037,6 +2037,20 @@
    "cleared": [
     "battleEnd"
    ]
+  },
+  "sulf": {
+   "lifetime": "battle",
+   "note": "Tria Prima: the last Turn their Transmutation Traits are Improved",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "triaSoul": {
+   "lifetime": "battle",
+   "note": "Tria Prima: its Spiritual Transformation was used (Once per Battle)",
+   "cleared": [
+    "battleEnd"
+   ]
   }
  }
 }

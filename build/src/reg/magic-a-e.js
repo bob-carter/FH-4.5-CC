@@ -1740,11 +1740,12 @@ REG("Emergency Fix", {
       if (!o) return false;
       const mx = itemProps(BYKEY[o.key], o).od,
         cur = o.od ?? mx;
-      const n = Math.min(+i.n || 0, mx - cur, fl(manaHave(ST) / 2));
+      const per = triaOn(ST) ? 1 : 2, // Tria Prima: 2 Mana per 2 ID
+        n = Math.min(+i.n || 0, mx - cur, fl(manaHave(ST) / per));
       if (n <= 0) return false;
-      manaSpend(ST, 2 * n);
+      manaSpend(ST, per * n);
       o.od = cur + n;
-      return (o.label || BYKEY[o.key].n) + " +" + n + " OD (−" + 2 * n + " Mana)";
+      return (o.label || BYKEY[o.key].n) + " +" + n + " OD (−" + per * n + " Mana)";
     }
   }
 });
@@ -1795,13 +1796,15 @@ REG("Enhancement", {
     const { o } = pickItem();
     if (!o) return "choose the item";
     if (!enhanceable(o)) return itemName(o) + " can't be Enhanced";
-    return (o.mods || []).some(x => x && x.n === "Enhanced Armory") ? "already Enhanced" : "";
+    const m = (o.mods || []).find(x => x && x.n === "Enhanced Armory");
+    return m && !triaMore(m) ? "already Enhanced" : "";
   },
   spell: () => {
     const { o } = pickItem();
     if (!o) return "choose the item";
     if (!enhanceable(o)) return itemName(o) + " can't be Enhanced";
-    if ((o.mods || []).some(x => x && x.n === "Enhanced Armory")) return "already Enhanced";
+    const m0 = (o.mods || []).find(x => x && x.n === "Enhanced Armory");
+    if (m0 && !triaMore(m0)) return "already Enhanced";
     const tr =
       ST.traits.find(
         x =>
@@ -1812,6 +1815,12 @@ REG("Enhancement", {
           BYKEY[x.key].n === ST.roll.itemOpt
       ) || ST.traits.find(x => x.on !== false && !x.copied && BYKEY[x.key] && BYKEY[x.key].b !== "BCTrait");
     if (!tr) return "no Trait to imprint";
+    if (m0) {
+      if (m0.trait === tr.key) return itemName(o) + " already has " + BYKEY[tr.key].n;
+      m0.trait2 = tr.key;
+      m0.tria = 1; // Tria Prima: One Additional Trait, Once per Enhanced Item
+      return itemName(o) + " Enhanced with " + BYKEY[tr.key].n + " as well";
+    }
     addMod(o, { n: "Enhanced Armory", trait: tr.key });
     return itemName(o) + " Enhanced with " + BYKEY[tr.key].n;
   }

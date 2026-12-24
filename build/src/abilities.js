@@ -440,7 +440,7 @@ const boundByMe = () =>
 function repairable() {
   const noTech = o => ipState(ST, o).bad.has("High Tech");
   return ST.items
-    .filter(o => BYKEY[o.key] && !(BYKEY[o.key].s === "High Tech" && noTech(o)))
+    .filter(o => BYKEY[o.key] && !regRec(o, "noRepair") && !(BYKEY[o.key].s === "High Tech" && noTech(o))) // a Prime can't be Repaired
     .filter(o => typeof repairCatOk !== "function" || repairCatOk(ST, BYKEY[o.key])) // each Trait's own categories
     .map(o => [o, itemProps(BYKEY[o.key], o).od])
     .filter(([o, mx]) => mx && (o.od ?? mx) < mx * (cleanDouble(ST) && cleanTool(ST, BYKEY[o.key]) ? 2 : 1));

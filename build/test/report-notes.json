@@ -343,12 +343,6 @@
    "p": "Plan phase 5.",
    "kind": "none"
   },
-  "Tria Prima": {
-   "x": "Named by Paracelsus, a Swiss philosopher born in the 16th century, the Tria Prima was\nproposed to contain the different elements that defined Humanity. These Three Primes each\npossess unique qualities that can be exploited by those who understand the potential held\nwithin them. Can be used on themse",
-   "blk": "GM",
-   "p": "Narrative tool: stays rule text (user decision, 2026-10-23).",
-   "kind": "none"
-  },
   "Spiritual Object": {
    "x": "The magical significance of these Items allow even the most supernaturally inept to Cast Spells.\nMinor and Moderate Spells can be Cast for Zero Mana. Anything higher Tiered than Moderate\ncannot be Cast with a Spiritual Object.\n\nEach Spiritual Object is attuned to One Elemental. Combat Spells with th",
    "blk": "IUTIL",
