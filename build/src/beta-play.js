@@ -29,8 +29,17 @@ const bpOpen = s => (s.ui.bAct || "") + "";
 
 function bpColumn(s, i, isAct) {
   renderS2(); // unshown: keeps ST.roll valid for this character, as the classic Rolls card did
-  const T = tableOf();
-  return `<div class="pane bcol bp ${isAct ? "active" : ""} ${(s.incoming || []).length ? "waiting" : ""}" data-pane="${TAB_ID(s)}" style="--side:${sideColor(sideOf(s))}">${bpHead(s, i, isAct)}<div class="bcolbody"><div class="bpg"><div class="bpga">${bpReact(s, T)}${T.mode === "players" && !s.ctl ? "" : bpAct(s)}</div>${bpBody(s)}</div></div></div>`;
+  const T = tableOf(),
+    picked = () => s.roll.type + "|" + s.roll.vs,
+    was = picked(),
+    react = bpReact(s, T);
+  let act = T.mode === "players" && !s.ctl ? "" : bpAct(s);
+  // opening a panel picks its roll and a target: the checks run again, so its aim is ready in the same drawing
+  if (act && picked() !== was) {
+    renderS2();
+    act = bpAct(s);
+  }
+  return `<div class="pane bcol bp ${isAct ? "active" : ""} ${(s.incoming || []).length ? "waiting" : ""}" data-pane="${TAB_ID(s)}" style="--side:${sideColor(sideOf(s))}">${bpHead(s, i, isAct)}<div class="bcolbody"><div class="bpg"><div class="bpga">${react}${act}</div>${bpBody(s)}</div></div></div>`;
 }
 
 // ---- header: name and who controls them, then Main Body / Mana / PP / AP (tap one to adjust it). Tap the name for SP, MR,

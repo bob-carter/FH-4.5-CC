@@ -541,7 +541,7 @@ body.beta header.top,body.beta.dense header.top{display:block;padding:0}
 .bseg.kw>:first-child:nth-last-child(-n+3),.bseg.kw>:first-child:nth-last-child(-n+3)~button{grid-column:1/-1}
 .bseg.kw:has(>:nth-child(7)){display:flex}
 .bseg button.on,body.dense .bseg button.on{background:var(--accent);color:var(--accentText);font-weight:700}
-.bmode,body.dense .bmode{border-radius:999px;border-color:var(--accent);color:var(--accent);background:var(--hl);font-weight:600}
+.bmode,body.dense .bmode{border-radius:8px;border-color:var(--accent);color:var(--accent);background:var(--hl);font-weight:600}
 .bsync{display:inline-flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap}
 .bmore{position:relative}
 .bmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;display:flex;flex-direction:column;gap:2px;min-width:240px}
@@ -551,7 +551,7 @@ body.beta header.top,body.beta.dense header.top{display:block;padding:0}
 .bml{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:8px 2px 4px}
 .btop2{padding:0 14px 8px}
 .bchips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.bchip{display:inline-flex;gap:6px;align-items:center;padding:3px 4px 3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--chip);cursor:pointer;font-size:13px;max-width:100%}
+.bchip{display:inline-flex;gap:6px;align-items:center;padding:3px 4px 3px 9px;border:1px solid var(--line);border-radius:9px;background:var(--chip);cursor:pointer;font-size:13px;max-width:100%}
 .bchip .dot{width:8px;height:8px;border-radius:50%;background:var(--side);flex:none}
 .bchip.shown{border-color:var(--side)}
 .bchip.on{background:var(--hl);box-shadow:0 0 0 1px var(--accent)}
@@ -791,6 +791,7 @@ body.beta header.top,body.beta.dense header.top{display:block;padding:0}
 .bhcar{color:var(--muted);font-size:12px;flex:none}
 .bhmore{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
 .bhmore .bpform{margin:0}
+button.bpill,.pill.btn{border-radius:7px!important}
 .bpill,body.dense .bpill{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--text);min-height:0;font-weight:400}
 button.bpill{cursor:pointer}
 @container (min-width:430px){.bp .bpbars{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -866,7 +867,7 @@ button.bpill{cursor:pointer}
 .bhmore .bpills{gap:4px}
 .bpdet{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
 .bpdtabs{display:flex;flex-wrap:wrap;gap:4px}
-.bpdtabs button,body.dense .bpdtabs button{font-size:12px;padding:3px 10px;min-height:28px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--text)}
+.bpdtabs button,body.dense .bpdtabs button{font-size:12px;padding:3px 10px;min-height:28px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--text)}
 .bpdtabs button.on,body.dense .bpdtabs button.on{background:var(--hl);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .bpdbody{margin-top:8px;font-size:12.5px;min-width:0;overflow-x:auto}
 .bpdbody .card{margin:0 0 8px !important;padding:8px;box-shadow:none;background:var(--panel2)}
@@ -1198,7 +1199,7 @@ body.bdragon,body.bdragon *{cursor:grabbing!important;user-select:none!important
 @keyframes bptpulse{50%{box-shadow:0 0 0 2px var(--tside),0 0 4px color-mix(in srgb,var(--tside) 30%,transparent)}}
 /* your own Body: a strip of HP bars while you act in a one-pane column (the full figure in wider columns, or with Show) */
 .bpstrip{display:none;flex-wrap:wrap;gap:4px;align-items:center}
-.bpsp{display:inline-grid;grid-template-columns:auto 34px auto;align-items:center;gap:4px;padding:2px 6px;border:1px solid var(--line);border-radius:999px;font-size:11px;background:var(--panel2)}
+.bpsp{display:inline-grid;grid-template-columns:auto 34px auto;align-items:center;gap:4px;padding:2px 6px;border:1px solid var(--line);border-radius:7px;font-size:11px;background:var(--panel2)}
 .bpsp i{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--good,#4caf6a) var(--w),color-mix(in srgb,var(--line) 70%,transparent) var(--w))}
 .bpsp.bound{border-color:#b9773a}.bpsp.down{border-color:#a8473f;color:#e08a82}
 .bppeek{margin-left:auto}
@@ -1223,7 +1224,7 @@ body.bdragon,body.bdragon *{cursor:grabbing!important;user-select:none!important
 /* v0.7.16 · Options: chips, the Corruption stepper, dice and zone mods behind a link */
 .bpopts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
 .bpopts .bpx,.bpopts>div{display:contents}
-.bpopts label:has(>input[type=checkbox]){display:inline-flex;align-items:center;gap:5px;margin:0;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);font-size:12px;cursor:pointer;user-select:none}
+.bpopts label:has(>input[type=checkbox]){display:inline-flex;align-items:center;gap:5px;margin:0;padding:3px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:12px;cursor:pointer;user-select:none}
 .bpopts label:has(>input[type=checkbox]) input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .bpopts label:has(>input[type=checkbox])::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted)}
 .bpopts label:has(>input:checked){background:color-mix(in srgb,var(--rkc,var(--accent)) 22%,var(--panel2));border-color:var(--rkc,var(--accent));color:var(--text);font-weight:600}
@@ -1271,7 +1272,7 @@ body.bdragon,body.bdragon *{cursor:grabbing!important;user-select:none!important
 .pmv{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pmv>span{min-width:110px}
 .prels{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
-.prl{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);min-height:0}
+.prl{font-size:12px;padding:2px 10px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);min-height:0}
 .pteams{margin-top:6px}
 @media (max-width:700px){.pgc{flex-basis:180px;min-width:170px}.bpos2{max-height:none}}
 /* v0.7.17 · the entry picker: rows keep their height (they shrank and overlapped in the scrolling list) and clip a long description to one line */
@@ -1440,9 +1441,10 @@ section.bbsec{position:relative;overflow:hidden}
 .bbrh{flex-wrap:wrap;row-gap:4px}
 .bbrt{flex:1 1 220px}
 .bbrn b{overflow-wrap:anywhere}
+.bbrt,body.dense .bbrt{white-space:normal}
 .bbrt,body.dense .bbrt{flex:1 1 220px}
 /* v0.7.21 · Play › Details tabs in the new style (shared with Body & Pleasure and Gear) */
-.bpdtabs button{display:inline-flex;align-items:center;gap:5px}
+.bpdtabs button{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;gap:5px}
 .bpdn{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 5px;border-radius:999px;font-size:10.5px;font-weight:700;background:var(--accent);color:var(--accentText,#fff)}
 .bpdbody .bxrow .bxr1{grid-template-columns:minmax(90px,1.1fr) minmax(40px,1fr) auto 84px;gap:8px}
 .bpdbody .bxhp input{width:48px}
@@ -1778,7 +1780,7 @@ button.bmodecard.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent
 .btteams button{padding:3px 9px;font-size:12px}
 .btteamsrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .btteamsrow .bplbl{margin:0 4px 0 0}
-.btchip{display:inline-flex;align-items:center;gap:5px;padding:2px 4px 2px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);font-size:12.5px}
+.btchip{display:inline-flex;align-items:center;gap:5px;padding:2px 4px 2px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:12.5px}
 .btchip i{width:8px;height:8px;border-radius:50%}
 .btchip button{padding:0 6px;border:0;background:none;font-size:11px}
 .btadd{display:inline-flex;gap:4px}
@@ -1849,9 +1851,9 @@ button.bmodecard.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent
 /* v0.7.35 · items on the ground in the Encounter lanes */
 .bpile{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
 .bpileh{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
-.bpilec{display:inline-flex;align-items:center;gap:5px;padding:2px 4px 2px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);font-size:12px;max-width:100%}
+.bpilec{display:inline-flex;align-items:center;gap:5px;padding:2px 4px 2px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:12px;max-width:100%}
 .bpilec b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}
-.bpilec button{padding:1px 8px;font-size:11px;border-radius:999px}
+.bpilec button{padding:1px 8px;font-size:11px;border-radius:6px}
 /* v0.7.36 · the remaining detailed editors in the new layout */
 /* every editor's fields as tiles (R.A.P.E, Gemstone Host and the rest) */
 .bbadv .row>div:not(.shrink){padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}

@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.293.0",
+  "version": "0.7.294.0",
   "changelog": [
+    {
+      "v": "0.7.294.0",
+      "date": "2026-12-24",
+      "notes": [
+        "The separate round buttons (the detail tabs on the Play page, the character tabs, the table mode, option switches, small chips with a button) have the same small corners as the other controls, and the detail tabs fill each row.",
+        "A long entry name wraps on a phone instead of running out of its box.",
+        "Fixed: the first time an action was opened with no target yet, the Play page showed \"Aiming at nothing yet\" and the by-hand body part list until the next change; the target and its aim are now ready at once."
+      ]
+    },
     {
       "v": "0.7.293.0",
       "date": "2026-12-24",
