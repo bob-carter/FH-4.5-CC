@@ -266,22 +266,6 @@ REG("Animal Ears", {
     "Bael",
     "Blindfold"
   ],
-  // with Blind Savant a loud noise costs −100 instead of −10
-  mods(st, o) {
-    const l = condLabel(o, "Loud noise"),
-      L = [];
-    if (l && (o.c || {})[l] && hasName(st, "Blind Savant"))
-      L.push(
-        ["OFF", -90, "Animal Ears + Blind Savant (loud noise)"],
-        ["REACT", -90, "Animal Ears + Blind Savant (loud noise)"]
-      );
-    // Sound Damper (Cybernetics): the Penalty Halved
-    if (l && (o.c || {})[l] && cyMod(st, "Ears", "Sound Damper")) {
-      const v = L.length ? 50 : 5;
-      L.push(["OFF", v, "Sound Damper (Halved)"], ["REACT", v, "Sound Damper (Halved)"]);
-    }
-    return L.length ? L : undefined;
-  },
   boostRules: { secondEvasion: 1 },
   trapImmune() {
     return true;

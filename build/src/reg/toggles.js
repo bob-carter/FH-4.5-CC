@@ -73,12 +73,72 @@ const toolNow = (st, o) => {
   const R = st.roll || {};
   return !!R.type && (R.peUse === o.id || (!!R.breathless && itemActive(o) && heldReady(o)));
 };
+// no switch at all: the sheet already applies these by itself (an effect, a sync) or they always hold (off: the leftover switch would
+// count the effect twice)
+const togAll = (L, r) => L.forEach(n => (TOG_AT[n] = { "": Object.assign({ auto: 1 }, r) }));
+togAll(
+  [
+    "Contortionist",
+    "No Bindings Necessary",
+    "Perverse Sacrifice",
+    "Femininity Symbol",
+    "Masculinity Symbol",
+    "Relentless",
+    "Disarming Smile"
+  ],
+  {}
+);
+togAll(["Professional Wrestler", "Slurp"], { now: () => true });
+togAll(["Adrenaline Rush", "Sensational Dancer", "Possessive", "Animal Ears", "Prepared"], { now: () => false });
+// set by the sheet from their HP, PP or position: shown under Abilities as On / Off, not as a switch
+const TOG_STATUS = [
+  "Ascension",
+  "Faith",
+  "Figuration",
+  "Imperious",
+  "Seal",
+  "Galvanize",
+  "Self-Sufficiency",
+  "Animalistic",
+  "A Little Beastly",
+  "Desperate Strength",
+  "Hardcore Masochism",
+  "Full Force",
+  "Up Close & Personal",
+  "Zoom!",
+  "Plushy Plumage",
+  "Carnal Mode Transformation",
+  "Awakened Power: Nipples",
+  "Awakened Power: Clit",
+  "Magical Girl Transformation"
+];
+// abilities used only between battles (during a Rest, or after a Battle); Code Swap not with Technokinesis (no Rest needed)
+const abilRest = n => ABIL_REST.includes(n) && !(n === "Code Swap" && hasName(ST, "Technokinesis"));
+const ABIL_REST = [
+  "Apothecary",
+  "Metallic Frame",
+  "Chastity Barrier",
+  "Dressed For The Occasion",
+  "Combo Craft",
+  "Code Swap",
+  "Blacksmith",
+  "Handyman",
+  "Tinker",
+  "Life Advice",
+  "Ammo Run",
+  "Brown Bagger",
+  "Explosive Cook",
+  "Prepared Aid",
+  "Combo Spell",
+  "Idealized Form",
+  "Relaxing Massage"
+];
 TOG_TOOLS.forEach(n => (TOG_AT[n] = { "Using": { auto: 1, now: toolNow } }));
 // where a toggle is shown: its TOG_AT record, or null (Abilities)
 function togAt(e, label) {
   const P = e && TOG_AT[e.n],
     k = P && Object.keys(P).find(x => label.startsWith(x));
-  return k ? P[k] : null;
+  return k === undefined || !P ? null : P[k];
 }
 // whether a toggle counts right now, before its switch is read: true / false decide it, undefined leaves it to the switch
 // (user: what the switch was set to; def: its default)

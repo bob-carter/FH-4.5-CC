@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.296.0",
+  "version": "0.7.297.0",
   "changelog": [
+    {
+      "v": "0.7.297.0",
+      "date": "2026-12-24",
+      "notes": [
+        "Abilities: rebuilt in the same style as Options. An ability you only press is a tile with its cost and how often it can be used; one with choices of its own is a box with labelled rows and its Use button. The separate list of switches at the bottom is gone.",
+        "Abilities: an ability's lasting state (Rooted, Style Is Substance, Triggered) sits in the same box as its button. Through The Veil, Super Mode and Otherworldly Entity are switched only with their button, which charges the cost and counts the uses; the box says whether they are on. States without a button (Wondrous Wings, Skateboard, Rite, Receptacle and others) are tiles under States.",
+        "Abilities: states the sheet works out by itself, such as Ascension, Faith, Seal, Zoom! and Full Force, are listed under Automatic as On or Off. They can still be overridden on the entry itself in the sheet.",
+        "Abilities: actions used during a Rest or after a Battle are together under Between battles, folded away while a battle is on.",
+        "Switches that the sheet no longer needs are gone: Contortionist, No Bindings Necessary, Perverse Sacrifice, Femininity Symbol, Masculinity Symbol, Relentless, Disarming Smile, Professional Wrestler, Slurp.",
+        "Fixed: the old switches of Adrenaline Rush, Sensational Dancer, Possessive, Animal Ears and Prepared counted their effect a second time. The sheet applies these by itself, so the switches are removed and an old save with one on no longer counts double."
+      ]
+    },
     {
       "v": "0.7.296.0",
       "date": "2026-12-24",

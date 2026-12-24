@@ -50220,5 +50220,43 @@
    "b": "Physical",
    "q": "Pour everything into a Single Action. All AP is Spent to amplify One Offensive Roll or Neutral Action, giving it a Bonus to its Roll and Damage. The Roll Bonus is also added to Any Sensitivity Roll triggered by them."
   }
+ ],
+ "v297.leftover": [
+  {
+   "b": "Curses",
+   "q": "You have one chance to push through and turn around this impossible situation. While Faith is Active, you can push yourself to the absolute limit to gain a massive boost. For 2 Turns, they will gain the following:"
+  },
+  {
+   "b": "Body",
+   "q": "While she is on top, All Attack, Lewd, Struggle, Escape, and Violate Rolls for the Opponent she is dominating are Halved (Rounded Down). If the Opponent does manage a Successful Attack, Lewd, Struggle, Escape, or Violate Roll against her, this will completely throw off her sexual rhythm. All Attack, Struggle, Escape, Lewd and Violate Rolls for her will be Halved (Rounded Down) for 2 Turns."
+  },
+  {
+   "b": "Body",
+   "q": "This protection can be strengthened by fully taking their Ally for themselves. This can be done through consensual sex with their Ally. However, there are more forceful ways of ensuring they become yours and receive the enhanced protection, provided that the Player for the Ally gives consent. Such ways include:"
+  },
+  {
+   "b": "Body",
+   "q": "Although a boon in most situations, their sensitive hearing can cause them to be overwhelmed by loud sounds. The following will cause them to suffer a -10 Penalty to All Rolls on their Next Turn if Targeted regardless if they are Successful or not. Cannot be Stacked."
+  },
+  {
+   "b": "Physical",
+   "q": "One Extra AP on their Next Turn if Any Opponents change their Position to Near them."
+  }
+ ],
+ "v297.prepared": [
+  {
+   "b": "Physical",
+   "q": "One Extra AP on their Next Turn if Any Opponents change their Position to Near them."
+  },
+  {
+   "b": "Physical",
+   "q": "Will only Activate Once per Opponent per Turn."
+  }
+ ],
+ "v297.wrestler": [
+  {
+   "b": "Body",
+   "q": "Although their binding techniques are top notch, their knowledge and skill in fighting is lacking. All Physical Attack Rolls are Halved (Rounded Down)."
+  }
  ]
 }

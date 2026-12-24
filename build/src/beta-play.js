@@ -369,7 +369,7 @@ function bpAct(s) {
       .map(([k, l]) => chip(k, l, dis.has(k) ? l + " is disabled by a status effect" : "", dz(k)))
       .join(
         ""
-      )}${spells.length ? chip("spell", "Spell…") : ""}${specials.length ? chip("special", "Special…") : ""}${chip("sens", "Sensitivity", "", C.dice.SEN ? "d" + C.dice.SEN : "")}${ab.length || activeToggleRows().length ? chip("abil", "Abilities" + (ab.length ? " · " + ab.length : "")) : ""}</div>`;
+      )}${spells.length ? chip("spell", "Spell…") : ""}${specials.length ? chip("special", "Special…") : ""}${chip("sens", "Sensitivity", "", C.dice.SEN ? "d" + C.dice.SEN : "")}${ab.length || bpStates(s).length ? chip("abil", "Abilities" + (ab.length ? " · " + ab.length : "")) : ""}</div>`;
     if (open === "sens") h += bpSens(s);
     else if (open === "abil") h += bpAbil(s);
     else if (open && open !== "defend") h += bpCompose(s, open, spells, specials, reac);
@@ -1189,21 +1189,91 @@ function bpSens(s) {
 // Abilities: one row each, with the entry's own inputs; situational toggles under them
 // what Abilities lists: the entries that aren't a choice for one roll (those are in its Options)
 const bpAbilList = () => abilEntries().filter(([e]) => !OPT_ONLY.includes(e.n));
+// tiles for the ones that are only pressed, boxes for the ones with choices of their own, each with its lasting switches; then the
+// other lasting states, what the sheet switches by itself, and the between-battles actions (folded away during a Battle)
 function bpAbil(s) {
   const L = bpAbilList(),
-    T = activeToggleRows();
-  const rows = L.map(([e, A, o]) => {
+    togs = bpStates(s),
+    G = { tile: "", box: "", restTile: "", restBox: "" };
+  let nRest = 0;
+  L.forEach(([e, A, o]) => {
     const c = abilCost(e, A),
       once = abilOnce(e, A),
       used = abilUsed(e, A),
       why = A && A.ok ? A.ok() : "",
-      on = A && A.toggle && A.toggle();
+      on = A && A.toggle && A.toggle(),
+      ui = A && A.ui ? A.ui() : "",
+      rest = abilRest(e.n),
+      mine = togs.filter(t => t.o === o && !t.status);
+    mine.forEach(t => (t.shown = 1));
     const cost = Object.entries(c)
-      .map(([k, v]) => v + " " + k)
-      .join(" + ");
-    return `<div class="abil bpabil" data-n="${esc(e.n)}"><button class="bpopt ${on ? "on" : ""}" data-a="useAbil" data-n="${esc(e.n)}" ${used || why ? "disabled" : ""} title="${esc(why || (used ? "Already used" : entrySummary(e)))}"><b>${esc((A && A.name) || e.n)}</b>${cost ? ` <span class="bpw">${esc(cost)}</span>` : ""}${once ? ` <span class="bpw">once per ${esc(once)}</span>` : ""}${on ? ' <span class="bpw">on</span>' : used ? ' <span class="bpw">used</span>' : ""}</button>${A && A.ui ? `<span class="bpabilui">${A.ui()}</span>` : ""}${!A ? `<span class="tiny muted">apply by hand</span>` : ""}</div>`;
-  }).join("");
-  return `<div class="bpcomp">${rows || '<div class="small muted">No abilities.</div>'}${T.length ? `<div class="bplbl">Situational toggles</div>${T.join("")}` : ""}</div>`;
+        .filter(([, v]) => v)
+        .map(([k, v]) => v + " " + (k === "MM" ? "Mana" : k))
+        .join(" + "),
+      info = [cost, once ? "once per " + once : "", !A ? "apply by hand" : "", on ? "on" : ""]
+        .filter(Boolean)
+        .join(" · "),
+      sub = why || (used ? "Used this " + (once || "turn") : info),
+      name = esc((A && A.name) || e.n),
+      btn = `data-a="useAbil" data-n="${esc(e.n)}" ${used || why ? "disabled" : ""} title="${esc(why || (used ? "Already used" : entrySummary(e)))}"`;
+    const box = ui || mine.length,
+      // an ability that is switched on and off by its own button (cost, uses): its states are told, not switched
+      lines = A && A.toggle ? mine : [],
+      tilesOf = A && A.toggle ? [] : mine,
+      h = box
+        ? `<div class="abil bpabil obox" data-n="${esc(e.n)}"><div class="ogl"><b>${name}</b><span>${esc(sub)}</span></div>${ui ? `<div class="bpabilui">${ui}</div>` : ""}<div class="abuse">${tilesOf.length ? `<div class="osw">${tilesOf.map(t => bpStateTile(t, 1)).join("")}</div>` : ""}${bpStateLines(lines, 1)}<button class="sm primary ${on ? "on" : ""}" ${btn}>${A && A.toggle ? (on ? "Switch off" : "Switch on") : "Use"}</button></div></div>`
+        : `<div class="abil" data-n="${esc(e.n)}"><button class="otile ${on ? "on" : ""}" ${btn}><b>${name}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</button></div>`;
+    if (rest) nRest++;
+    G[(rest ? "rest" : "") + (rest ? (box ? "Box" : "Tile") : box ? "box" : "tile")] += h;
+  });
+  const grid = h => (h ? `<div class="osw">${h}</div>` : ""),
+    sec = (t, h) => (h ? `<div class="bplbl ablbl">${t}</div>${h}` : ""),
+    states = togs.filter(t => !t.status && !t.shown),
+    auto_ = togs.filter(t => t.status),
+    open = (s.ui.bpFold || {}).rest !== undefined ? s.ui.bpFold.rest : !s.cur.inBattle;
+  const main = grid(G.tile) + G.box,
+    rest = nRest
+      ? `<button class="ofold" data-a="bpFold" data-k="rest" data-was="${open ? 1 : 0}" aria-expanded="${open}"><b>Between battles (${nRest})</b><span>${open ? "Close ▴" : "Open ▾"}</span></button>${open ? grid(G.restTile) + G.restBox : ""}`
+      : "";
+  return `<div class="bpcomp bpo bpab">${main || (states.length || auto_.length || rest ? "" : '<div class="small muted">No abilities.</div>')}${sec("States", grid(states.map(t => bpStateTile(t)).join("")))}${sec(
+    "Automatic",
+    auto_.length ? bpStateLines(auto_) : ""
+  )}${rest}</div>`;
+}
+// the lasting switches of everything they have: {e, o, list, i, label, on, status, mods}
+function bpStates(s) {
+  const L = [];
+  ["chars", "traits", "items", "bc"].forEach(list =>
+    (s[list] || []).forEach((o, i) => {
+      const e = BYKEY[o.key];
+      if (!e || o.on === false || (list === "items" && (!o.eq || o.dropped))) return;
+      entryConds(e, o, dwFor(s, e.n)).forEach(c => {
+        if (togAt(e, c[0])) return;
+        const u = (o.c || {})[c[0]];
+        L.push({
+          e,
+          o,
+          list,
+          i,
+          label: c[0],
+          on: c[3] ? evalCond(c[3], C.S) && u !== false : u === undefined ? !!c[2] : !!u,
+          status: TOG_STATUS.includes(e.n),
+          mods: Object.keys(c[1] || {})
+            .map(x => modTxt(x, c[1][x]))
+            .join(", ")
+        });
+      });
+    })
+  );
+  return L;
+}
+const bpStateLines = (L, own) =>
+  L.length
+    ? `<div class="astat">${L.map(t => `<div class="${t.on ? "on" : ""}" title="${esc(t.mods)}"><i aria-hidden="true"></i><span>${own ? "" : `<b>${esc(t.e.n)}</b> `}${esc(t.label)}</span><em>${t.on ? "On" : "Off"}</em></div>`).join("")}</div>`
+    : "";
+function bpStateTile(t, own) {
+  const [n, sub] = opSplit(t.label);
+  return `<label class="otile" title="${esc(t.mods)}"><input type="checkbox" class="kitno" data-a="ctog" data-ev="change" data-list="${t.list}" data-i="${t.i}" data-label="${esc(t.label)}" ${t.on ? "checked" : ""}><b>${esc(own ? n : t.e.n)}</b><span${/^d\d/.test(own ? sub : t.label) ? ' class="dl"' : ""}>${esc(own ? sub || t.mods : t.label)}</span></label>`;
 }
 
 // ---- Body figure: the body parts laid out like a mech's damage sheet: Head on top, Arms beside the Main Body, Legs below, any
@@ -1790,7 +1860,7 @@ const BP_ACT = {
   },
   bpFold(el) {
     const F = (ST.ui.bpFold = ST.ui.bpFold || {});
-    F[el.dataset.k] = !F[el.dataset.k];
+    F[el.dataset.k] = el.dataset.was != null ? el.dataset.was !== "1" : !F[el.dataset.k];
     commit();
   },
   // a next-roll action picked in Options (reg/toggles.js OPT_NEXT): used when Roll is pressed

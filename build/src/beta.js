@@ -240,10 +240,15 @@ const ABIL_IN_LAB = {
   z: "Zone"
 };
 function abilLabels(root) {
-  root.querySelectorAll(".bpabilui .abil-in").forEach(el => {
-    if (el.closest(".bpabf")) return;
-    const lab = el.getAttribute("aria-label") || el.title || ABIL_IN_LAB[el.dataset.in] || "";
-    if (!lab) return;
+  root.querySelectorAll(".bpabilui .abil-in, .bpabilui>select, .bpabilui>input").forEach(el => {
+    if (el.closest(".bpabf") || el.type === "checkbox") return;
+    // the words just before a control are its label
+    const was = el.previousSibling,
+      txt = was && was.nodeType === 3 && el.parentElement.matches(".bpabilui") ? was.textContent.trim() : "",
+      said = txt || el.getAttribute("aria-label") || el.title || ABIL_IN_LAB[el.dataset.in] || "";
+    if (!said) return;
+    if (txt) was.remove();
+    const lab = said[0].toUpperCase() + said.slice(1).replace(/:$/, "");
     const w = document.createElement("label");
     w.className = "bpabf";
     const t = document.createElement("span");

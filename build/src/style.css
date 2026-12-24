@@ -2039,3 +2039,36 @@ body.beta #app .ofold{display:flex;justify-content:space-between;align-items:cen
 .otile span::first-letter{text-transform:uppercase}
 .orow .kstep input[type=number],body.dense .orow .kstep input[type=number]{width:4.2em}
 @media (max-width:500px){.orow{grid-template-columns:88px minmax(0,1fr)}.ospell .kseg button,body.dense .ospell .kseg button,.orow .kseg button,body.dense .orow .kseg button{padding-left:3px;padding-right:3px}}
+/* v0.7.297 · Abilities: the same tiles, boxes and rows as Options */
+.osw>.abil{display:grid;min-width:0}
+body.beta #app button.otile,body.beta.dense #app button.otile{width:100%;text-align:left;white-space:normal;font-weight:400;font-size:inherit}
+body.beta #app button.otile:disabled{opacity:.55;cursor:not-allowed}
+body.beta #app button.otile.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--panel2))}
+@media (hover:hover){body.beta #app button.otile:hover:not(:disabled){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel2))}}
+.bpab{padding-top:8px}
+.bpab .bpabil{display:block;padding:7px 9px 8px;margin:0 0 9px;border-radius:9px;background:color-mix(in srgb,var(--panel2) 45%,transparent)}
+.bpab .bpabil .osw{margin:6px 0 0}
+.bpab .bpabilui{display:flex;flex-direction:column;align-items:stretch;gap:6px;font-size:12px}
+.bpab .bpabilui .bpabf{display:grid;grid-template-columns:116px minmax(0,1fr);gap:8px;align-items:center;margin:0;padding:0;border:0;background:none;color:var(--muted)}
+.bpab .bpabilui .bpabf .bprtk{margin:0;font-size:12px;text-transform:none;letter-spacing:0;font-weight:400;white-space:normal;line-height:1.25}
+.bpab .bpabilui .bpabf>select{width:100%!important;max-width:none}
+.bpab .bpabilui .kstep,.bpab .bpabilui .bpabf>input[type=number]{justify-self:start;align-self:start;max-width:120px}
+.bpab .bpabilui>div:has(>select){display:grid;grid-template-columns:116px minmax(0,1fr);gap:8px;align-items:center}
+.bpab .bpabilui>div>select{width:100%;margin:0}
+.bpab .abuse{display:flex;justify-content:flex-end;align-items:flex-end;gap:8px;margin-top:7px}
+.bpab .abuse .osw{flex:1;margin:0;min-width:0}
+.bpab .abuse button{min-width:88px;flex:none}
+.bpab .ablbl{margin:4px 0 5px}
+.astat{display:grid;gap:3px;margin:0 0 9px;font-size:12px;color:var(--muted)}
+.astat>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.astat i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--muted);align-self:center}
+.astat b{color:var(--text);font-weight:600}
+.astat em{font-style:normal}
+.astat .on i{background:var(--accent);border-color:var(--accent)}
+.astat .on em{color:var(--accent);font-weight:600}
+@media (max-width:500px){.bpab .bpabilui .bpabf,.bpab .bpabilui>div:has(>select){grid-template-columns:92px minmax(0,1fr)}
+.bpab .abuse:has(.otile+.otile){flex-wrap:wrap}.bpab .abuse:has(.otile+.otile) .osw{flex:1 1 100%}}
+.bpab .abuse .osw:not(:has(.otile+.otile)){grid-template-columns:minmax(0,1fr)}
+.otile>span.dl::first-letter{text-transform:none}
+@media (max-width:500px){body.beta #app .bpab .abuse button{min-height:34px}}
+.bpab .abuse .astat{flex:1;margin:0;min-width:0}
