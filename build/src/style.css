@@ -961,7 +961,7 @@ button.bpill{cursor:pointer}
 .bpsl{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:1px 0;border-bottom:1px dashed var(--line)}
 .bpdef{font-size:12px;margin:3px 0}
 .bpdef .num{color:var(--muted)}
-.bpcomp .bpfire{position:sticky;bottom:10px;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.bpcomp .bpfire{width:100%}
 .bprcard{margin-top:10px;padding:10px;border-radius:12px;border:1px solid var(--accent2);background:var(--panel2);display:flex;flex-direction:column;gap:6px}
 .bprtop{display:flex;gap:10px;align-items:center}
 .bprt{font-size:30px;font-weight:700;line-height:1;color:var(--accent)}
@@ -976,7 +976,7 @@ button.bpill{cursor:pointer}
 .blplain{font-size:12.5px;margin-top:1px}
 .blx,body.dense .blx{border:0;background:transparent;color:var(--accent);font-size:11px;padding:0 2px;min-height:0;cursor:pointer}
 .blnums{white-space:pre-wrap;color:var(--muted);font-size:11.5px;margin-top:2px}
-@media (max-width:700px){.bpcomp .bpfire{position:static;box-shadow:none}}
+@media (max-width:700px){.bpbar2{position:static}}
 /* ---- Gear page (beta-gear.js) ---- */
 .bgear{display:flex;flex-direction:column;gap:12px;max-width:1100px}
 .bgms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -1098,6 +1098,9 @@ button.bpill{cursor:pointer}
 /* phone: the More menu opens as a sheet inside the screen; the top bar fits one row */
 @media (max-width:700px){
   .btop1{flex-wrap:nowrap}
+  .btop1{gap:6px}
+  .btop1>*{flex-shrink:0}
+  .btop1>.bbrand{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .btop1 .bbrand{font-size:15px;white-space:nowrap}
   .btop1 .bmore{margin-left:auto}
   .bmenu{position:fixed !important;left:8px !important;right:8px !important;top:56px !important;width:auto !important;max-height:calc(100vh - 140px);overflow:auto;z-index:60}
@@ -1177,6 +1180,12 @@ details.bbsec[open] .bbcar{transform:rotate(45deg)}
 @container (min-width:700px){
 .bp .bpg{display:grid;grid-template-columns:repeat(2,minmax(320px,560px));justify-content:center;gap:12px;align-items:start}
 .bp .bpg>.bpbody{position:sticky;top:0}
+/* their figure beside the actions, your own body as a strip under it (Show opens it) */
+.bp .bpg .bptgt.in{display:none}
+.bp .bpg .bptgt.side{display:block;margin:5px 5px 12px}
+.bpbody.facing.acting>*:not(.bsh):not(.bpstrip):not(.bpbtns):not(.bpdet):not(.bptgt){display:none!important}
+.bpbody.facing.acting .bpstrip,.bpbody.facing.peek .bpstrip{display:flex}
+.bpbody.facing.acting .bpbsh .bpfseg{display:none}
 }
 @container (min-width:1060px){.bp .bpg:has(>.bpga>.bpreact){grid-template-columns:repeat(3,minmax(320px,560px))}.bp .bpga:has(>.bpreact){display:contents}}
 /* drag to reorder characters */
@@ -1189,7 +1198,38 @@ body.bdragon,body.bdragon *{cursor:grabbing!important;user-select:none!important
 /* v0.7.15 · the target's figure in a sight frame (their side colour, dashed edge, corner brackets), so it never reads as your own */
 .bptgt{position:relative;margin:8px 0 4px;padding:8px;border:1.5px dashed color-mix(in srgb,var(--tside) 70%,transparent);border-radius:12px;background:color-mix(in srgb,var(--tside) 7%,transparent)}
 .bptgt::before{content:"";position:absolute;inset:-5px;pointer-events:none;--c:var(--tside);background:linear-gradient(var(--c),var(--c)) top left/16px 3px,linear-gradient(var(--c),var(--c)) top left/3px 16px,linear-gradient(var(--c),var(--c)) top right/16px 3px,linear-gradient(var(--c),var(--c)) top right/3px 16px,linear-gradient(var(--c),var(--c)) bottom left/16px 3px,linear-gradient(var(--c),var(--c)) bottom left/3px 16px,linear-gradient(var(--c),var(--c)) bottom right/16px 3px,linear-gradient(var(--c),var(--c)) bottom right/3px 16px;background-repeat:no-repeat;border-radius:4px}
-.bptgth{display:flex;align-items:center;gap:8px;margin:-2px 0 6px;padding-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--tside) 35%,transparent)}
+.bptgth{display:flex;align-items:center;gap:8px;margin:-2px 0 4px}
+.bptgt.in .bptgth,.bptgt.side{display:none}
+/* the part boxes only as tall as what is in them */
+.bptgt .bpfig:not(.zones):not(.secs){grid-template-rows:auto auto auto;gap:4px;padding:5px}
+.bptgt .bpst.s0{display:none}
+/* the target drop-down: each row with its HP bar */
+.bptp{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:center;margin:6px 0 8px}
+.bptp .bplbl{margin:0}
+.bptd{position:relative;min-width:0}
+.bptd>summary{list-style:none;cursor:pointer;position:relative;min-height:46px;box-sizing:border-box;padding:6px 34px 7px 10px;display:flex;flex-direction:column;justify-content:center;gap:5px;border-radius:10px;border:2px solid var(--tc,var(--accent));background:color-mix(in srgb,var(--tc,var(--accent)) 14%,var(--input))}
+.bptd>summary::-webkit-details-marker{display:none}
+.bptd>summary::before{content:none!important}
+.bptd>summary::after{content:"";position:absolute;right:13px;top:50%;margin-top:-6px;width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.bptd[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
+.bptd>summary:focus-visible,.bptl button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bptd.none>summary{border-style:dashed;background:var(--input)}
+.bptn{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:12px;color:var(--muted)}
+.bptn b{font-size:15px;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bptn>span{white-space:nowrap}
+.bptn .num{margin-left:auto}
+.bptl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;max-height:min(340px,60vh);overflow-y:auto;padding:4px;border-radius:10px;border:1px solid var(--line);background:var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.bptl button,body.dense .bptl button{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;width:100%;min-height:42px;padding:5px 9px;text-align:left;white-space:normal;border:0;border-left:4px solid var(--tc,var(--line));border-radius:6px;background:none;color:var(--text)}
+.bptl button+button{margin-top:2px}
+.bptl button:hover:not(:disabled),.bptl button:focus-visible{background:var(--panel2)}
+.bptl button.on,body.dense .bptl button.on{background:color-mix(in srgb,var(--tc,var(--accent)) 16%,var(--panel))}
+.bptl button:disabled{opacity:.5}
+/* the roll bar: what is rolled, what answers it, the button; stays in view while the panel scrolls */
+.bpbar2{position:sticky;bottom:0;z-index:4;margin:8px -10px 0;padding:8px 10px 10px;border-top:1px solid var(--line);background:var(--panel)}
+.bpcomp>.bpstep:last-child{padding-bottom:0}
+.bpcomp>.bpstep:last-child>.bpbar2:last-child{margin-bottom:-10px;border-radius:0 0 12px 12px}
+.bpbar2 .bpsum{margin:0 0 4px;padding:0;border:0;background:none}
+.bpinl{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline;justify-content:center;font-size:12px;margin-bottom:5px}
 .bptgth .bav{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid var(--tside)}
 .bptgth .dot{width:12px;height:12px;border-radius:50%;flex:none}
 .bptgtn{display:flex;flex-direction:column;line-height:1.15;min-width:0;flex:1}
@@ -1914,24 +1954,10 @@ body.beta #app .bpopts label:has(>input[type=checkbox]) input[type=checkbox]{pos
 body.beta #app .bpopts label.inline:has(>input[type=checkbox]){display:inline-flex!important;gap:6px!important;padding-left:9px}
 /* v0.7.38 · the composer's drop-downs: larger; the target in its team's colour */
 .bpsel select{min-height:38px;font-size:14px;padding:6px 32px 6px 10px;border-radius:10px;width:100%}
-.bpsel.bptgt{grid-template-columns:64px minmax(0,1fr)}
-.bpsel.bptgt select{min-height:44px;font-size:15px;font-weight:700;border:2px solid var(--tc,var(--accent));background-color:color-mix(in srgb,var(--tc,var(--accent)) 12%,var(--input));color:var(--text)}
-.bpsel.bptgt .bplbl::after{content:" →";color:var(--tc,var(--accent))}
-.bpsel.bptgt.none select{border-style:dashed;font-weight:500;background-color:var(--input)}
-.bpsel.bptgt .dot{width:12px;height:12px}
 @media (pointer:coarse){.bpsel select{min-height:44px}}
 /* v0.7.39 · Target drop-down the same size as the Roll button: both span the composer, 46px tall */
-.bpsel.bptgt{grid-template-columns:1fr;gap:4px}
-.bpsel.bptgt .bpselw{display:flex;align-items:center;gap:8px;width:100%}
-.bpsel.bptgt select,body.dense .bpsel.bptgt select{min-height:46px;height:46px;border-radius:12px;font-size:16px;width:100%}
 .bpcomp .bpfire,body.dense .bpcomp .bpfire{width:100%}
-.bpsel.bptgt .bpselw>.dot{display:none}
-.bpsel.bptgt .bpselw{margin:0 -8px;width:calc(100% + 16px)}
-body.beta #app .bpsel.bptgt select{min-height:46px;height:46px;border-radius:12px;font-size:16px;font-weight:700;border:2px solid var(--tc,var(--accent));background-color:color-mix(in srgb,var(--tc,var(--accent)) 14%,var(--input));color:var(--text)}
-body.beta #app .bpsel.bptgt.none select{border-style:dashed;font-weight:500;background-color:var(--input)}
 /* v0.7.40 · Target label back on the same row as its drop-down (still 46px tall, ending where the Roll button ends) */
-.bpsel.bptgt{grid-template-columns:auto minmax(0,1fr);gap:8px}
-.bpsel.bptgt .bpselw{margin:0 -8px 0 0;width:calc(100% + 8px)}
 
 /* v0.7.42 · body and targeting figures: every text size 1pt (about 1.33px) larger */
 .bpfp,body.dense .bpfp{font-size:12.33px}

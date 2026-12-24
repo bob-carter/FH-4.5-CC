@@ -382,6 +382,14 @@ function betaPin(app) {
     b.insertAdjacentHTML("afterbegin", `<span class="bpink">Answer${n > 1 ? " 1 of " + n : ""}</span>`);
   const pin = document.createElement("div");
   pin.className = "bpin";
+  const sum = src.classList.contains("bpfire") && col.querySelector(".bpbar2 .bpsums");
+  if (sum) {
+    const d = document.createElement("div"),
+      def = col.querySelectorAll(".bpbar2 .bpdef");
+    d.className = "bpinl";
+    d.innerHTML = sum.innerHTML + (def.length === 1 ? '<span class="muted">·</span>' + def[0].innerHTML : "");
+    pin.appendChild(d);
+  }
   pin.appendChild(b);
   app.appendChild(pin);
 }

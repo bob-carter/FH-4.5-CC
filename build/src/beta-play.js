@@ -337,6 +337,7 @@ const BP_RK_NAME = {
 };
 const bpSide = s => (s.ui.bSide === "react" || (!s.ui.bSide && bpOpen(s) === "defend") ? "react" : "act");
 function bpAct(s) {
+  BP_SIDE = "";
   const R = s.roll,
     open = bpOpen(s),
     dis = C.dice.disabled,
@@ -386,9 +387,8 @@ function bpCompose(s, open, spells, specials, reac) {
   if (OFFR.includes(open) && R.type !== open) R.type = open;
   const opt = (k, v, lab, on, why) =>
     `<button class="bpopt ${on ? "on" : ""}" data-a="bpSet" data-k="${k}" data-v="${esc(v)}" ${why ? `disabled title="${esc(why)}"` : ""}>${lab}</button>`;
-  const step = (n, lab, body) =>
-    body ? `<div class="bpstep"><div class="bpsth"><span class="bpstn">${n}</span>${esc(lab)}</div>${body}</div>` : "";
-  let n = 0;
+  const step = (lab, body) =>
+    body ? `<div class="bpstep">${lab ? `<div class="bpsth">${esc(lab)}</div>` : ""}${body}</div>` : "";
   let h = "";
   // 1 · What: the Spell or Special, Cast as
   let what = "";
@@ -416,14 +416,14 @@ function bpCompose(s, open, spells, specials, reac) {
           opt("wtPole", "1", esc(tabName(tabOf(wt[0].wtBy))) + " (War Trophy: its Mana and Damage)", !!R.wtPole)
       );
   }
-  if (what) h += step(++n, "What", what);
+  if (what) h += step("What", what);
   // 2 · Who and where
   const offensive =
     OFFR.includes(R.type) ||
     R.type.startsWith("SPELL:") ||
     R.type.startsWith("TSPELL:") ||
     (R.type.startsWith("SR:") && rollKind(R.type) !== "reac");
-  if (offensive) h += step(++n, "Who and where", bpTargets(s));
+  if (offensive) h += step("", bpTargets(s));
   // 3 · With: the weapon and the part used (defaults: an unbound limb holding a weapon, unless chosen here)
   bpDefaults(s);
   let wth = "";
@@ -453,10 +453,10 @@ function bpCompose(s, open, spells, specials, reac) {
     const U = cxpUsing((S2_PARTS.using || []).map(([v, l]) => [v, l]));
     if (U.length) wth += bpSelRow("Using", "part", U, R.part, "The part you act with");
   }
-  if (wth) h += step(++n, "With", wth);
+  if (wth) h += step("With", wth);
   // 4 · Options: the roll's own controls and the rarely used ones, in one fold that names what is switched on
   const extra = S2_PARTS.extra && S2_PARTS.extra.replace(/\s/g, "") ? S2_PARTS.extra : "";
-  h += step(++n, "Options", bpOptions(s, extra));
+  h += step("Options", bpOptions(s, extra));
   // Roll
   const key = ROLLS.includes(R.type) ? R.type : R.type.startsWith("SPELL:") ? "ATT" : null;
   const srD = (curSR() || {}).dice, // a special roll with dice of its own
@@ -466,8 +466,10 @@ function bpCompose(s, open, spells, specials, reac) {
   const tName =
     T.length === 1
       ? tabName(T[0]) +
-        (R.vsAim === "cloth" && R.vsClothPart && !["LEW", "VIO"].includes(R.type)
-          ? "'s " + R.vsClothPart + " clothing"
+        (R.vsAim === "cloth" && !["LEW", "VIO"].includes(R.type)
+          ? R.vsClothPart
+            ? "'s " + R.vsClothPart + " clothing"
+            : ""
           : R.vsAim === "item" && aimItemName(T[0]) && !["LEW", "VIO"].includes(R.type)
             ? "'s " + aimItemName(T[0])
             : R.vsPart && !["LEW", "VIO"].includes(R.type)
@@ -481,15 +483,15 @@ function bpCompose(s, open, spells, specials, reac) {
   const blk = offensive && T.length ? rangeBlock(key || "ATT", R.type.startsWith("SPELL:")) : "";
   const lab = (rollTypeOptions().find(([v]) => v === R.type) || [, RNAME[R.type] || "Roll"])[1];
   const ovr = R.override && R.ovr ? "d" + R.ovr : dice;
-  const roll = `${S2_PARTS.notes ? `<div class="bpnotes">${S2_PARTS.notes}</div>` : ""}${S2_PARTS.noRoll ? "" : bpSummary(s, offensive, T)}
+  const roll = `${S2_PARTS.notes ? `<div class="bpnotes">${S2_PARTS.notes}</div>` : ""}
    <div class="bpledger small">${rollCostPreview()}${offRollChip()}<label class="inline">Situational ± ${num("roll.sit", R.sit, "s")}</label></div>
    ${bpCorrRow(s)}${offensive && T.length && rollImmuneTxt(curSR(), curTraitSpell()) ? `<div class="badline small">✕ ${esc(rollImmuneTxt(curSR(), curTraitSpell()))}</div>` : ""}${blk ? `<div class="badline small">✕ ${esc(blk)}</div>` : ""}${S2_PARTS.warn ? `<div class="bpwarn small">${S2_PARTS.warn}</div>` : ""}
-   ${
+   <div class="bpbar2">${S2_PARTS.noRoll ? "" : bpSummary(s, offensive, T)}${
      S2_PARTS.noRoll
        ? `<button class="bpfire" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast ${esc(lab.replace(/ \(.*\)$/, ""))}${tName ? " → " + esc(tName) : ""}</button>`
        : `<button class="bpfire" data-a="rollCombat"${offLimitHit() ? ' disabled title="The Offensive Roll Limit: six Offensive Rolls already made this turn"' : ""}>Roll ${esc(lab.replace(/ \(.*\)$/, ""))}${ovr ? " " + ovr : ""}${tName ? " → " + esc(tName) : ""}</button>`
-   }${R.type === "CUR" ? `<div class="bpbtns" style="margin-top:6px"><button class="sm" data-a="bpAddCurse" title="Open Blessings & Curses on ${esc(T.length === 1 ? tabName(T[0]) : tabName(s))}'s Build page to place the Curse">Add a curse${T.length === 1 ? " to " + esc(tabName(T[0])) : ""} ▸</button></div>` : ""}${S2_PARTS.vigil ? `<div class="bpbtns" style="margin-top:6px">${S2_PARTS.vigil}</div>` : ""}${bpResult(s, "c")}`;
-  h += step("▸", "Roll", roll);
+   }</div>${R.type === "CUR" ? `<div class="bpbtns" style="margin-top:6px"><button class="sm" data-a="bpAddCurse" title="Open Blessings & Curses on ${esc(T.length === 1 ? tabName(T[0]) : tabName(s))}'s Build page to place the Curse">Add a curse${T.length === 1 ? " to " + esc(tabName(T[0])) : ""} ▸</button></div>` : ""}${S2_PARTS.vigil ? `<div class="bpbtns" style="margin-top:6px">${S2_PARTS.vigil}</div>` : ""}${bpResult(s, "c")}`;
+  h += step("", roll);
   return `<div class="bpcomp" style="--rkc:${bpRkVar(R.type)}">${h}</div>`;
 }
 // a roll type's colour variable (style.css --rk-*), for the composer's and React cards' edge
@@ -691,6 +693,50 @@ function bpSelRow(lab, k, L, cur, title, pre, cls, sty) {
   return `<label class="bpsel nokit ${cls || ""}" ${sty ? `style="${sty}"` : ""}><span class="bplbl">${esc(lab)}</span><span class="bpselw">${pre || ""}<select data-a="bpSel" data-ev="change" data-k="${k}" title="${esc(title || lab)}">${has ? "" : '<option value="" selected>Choose…</option>'}${L.map(([v, l, off]) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""} ${off ? "disabled" : ""}>${esc(l)}</option>`).join("")}</select></span></label>`;
 }
 // the target, then their body parts as status chips (Lewd and Violate: their Zones)
+// who the roll is aimed at: a drop-down like the others, whose rows show each character's HP bar (a browser's own list can't)
+function bpTargetPick(s, selfOK) {
+  const cur = s.roll.vs || "",
+    L = (selfOK ? [s] : []).concat(TABS.filter(t => t !== s)),
+    on = L.find(t => TAB_ID(t) === cur);
+  const face = t => {
+    const tC = computeFor(t),
+      mb = tC.parts.find(p => p.n === "Main Body") || tC.parts[0],
+      hp = mb ? tC.hpOf(mb.n) : 0,
+      mx = mb ? tC.maxOf(mb.n) : 0,
+      hid = t.status.some(x => x.name === "Hidden"),
+      rg = t === s ? "" : rangeBetween(s, t) + (hid ? " · Hidden" : "");
+    return {
+      hid,
+      h: `<span class="bptn"><b>${esc(t === s ? "Yourself" : tabName(t))}</b><span>${esc(rg)}</span><span class="num">${hp}/${mx} HP</span></span><span class="bphp"><i style="width:${mx ? Math.max(0, Math.min(100, (hp / mx) * 100)) : 0}%"></i></span>`
+    };
+  };
+  const none = '<span class="bptn"><b>Nobody</b><span>aim by hand</span></span>';
+  const row = (v, h, col, dis) =>
+    `<button class="${v === cur ? "on" : ""}" role="option" aria-selected="${v === cur}" ${col ? `style="--tc:${col}"` : ""} data-a="bpVs" data-v="${esc(v)}" ${dis ? "disabled" : ""}>${h}</button>`;
+  return `<div class="bptp"><span class="bplbl">Target</span><details class="bptd${on ? "" : " none"}" ${on ? `style="--tc:${sideColor(sideOf(on))}"` : ""}><summary aria-label="Target">${on ? face(on).h : none}</summary><div class="bptl" role="listbox" aria-label="Target">${L.map(
+    t => {
+      const f = face(t);
+      return row(TAB_ID(t), f.h, sideColor(sideOf(t)), f.hid);
+    }
+  ).join("")}${row("", none, "var(--line)")}</div></details></div>`;
+}
+// the open target list: a click elsewhere or Escape closes it, the arrow keys move through it
+document.addEventListener("click", e => {
+  document.querySelectorAll(".bptd[open]").forEach(d => d.contains(e.target) || (d.open = false));
+});
+document.addEventListener("keydown", e => {
+  const d = document.querySelector(".bptd[open]");
+  if (!d) return;
+  if (e.key === "Escape") {
+    d.open = false;
+    d.querySelector("summary").focus();
+  } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && d.contains(e.target)) {
+    e.preventDefault();
+    const B = [...d.querySelectorAll(".bptl button:not(:disabled)")],
+      n = B.indexOf(document.activeElement);
+    (B[n < 0 ? 0 : (n + (e.key === "ArrowDown" ? 1 : B.length - 1)) % B.length] || d).focus();
+  }
+});
 function bpTargets(s) {
   const R = s.roll,
     mode = rollMode();
@@ -737,28 +783,7 @@ function bpTargets(s) {
     );
   bpTargetDefault(s);
   const selfOK = isSpellRoll() || (peUsing() && R.type !== "LEW");
-  const others = TABS.filter(t => t !== s);
-  const L = (selfOK ? [[TAB_ID(s), "Yourself"]] : []).concat(
-    others.map(t => [
-      TAB_ID(t),
-      tabName(t) + " · " + rangeBetween(s, t) + (t.status.some(x => x.name === "Hidden") ? " · Hidden" : ""),
-      t.status.some(x => x.name === "Hidden")
-    ]),
-    [["", "Nobody: aim by hand (More)"]]
-  );
-  const cur = TABS.find(t => TAB_ID(t) === R.vs);
-  h += bpSelRow(
-    "Target",
-    "vs",
-    L,
-    R.vs || "",
-    "Who the roll is aimed at",
-    cur && cur !== s
-      ? `<i class="dot" style="background:${sideColor(sideOf(cur))}" title="${esc(sideOf(cur) || "")}"></i>`
-      : "",
-    "bptgt" + (cur ? "" : " none"),
-    cur && cur !== s ? `--tc:${sideColor(sideOf(cur))}` : ""
-  );
+  h += bpTargetPick(s, selfOK);
   const t = rollTargets()[0];
   if (!t) return h;
   const tC = computeFor(t);
@@ -855,7 +880,7 @@ function bpTargets(s) {
   let secs = null,
     lab = two
       ? `Their body: tap a limb, then ${two === "pair" ? "the other Arm or Leg" : "a second limb"} to restrain both at once`
-      : "Their body: tap a part";
+      : "";
   if (R.vsAim === "cloth") {
     const T = clothTargetParts(t);
     secs = T.map(cp => {
@@ -893,7 +918,7 @@ function bpTargets(s) {
   }
   if (R.vsAim === "cloth") h += wornOverTxt(t, clothTargetParts(t));
   h +=
-    `<div class="bplbl">${lab}</div>` +
+    (lab ? `<div class="bplbl">${lab}</div>` : "") +
     bpFigure(t, tC, P, {
       box: n => ({
         on: onPart === n || (both && R.vsPart2 === n),
@@ -920,16 +945,24 @@ function bpTargets(s) {
             bpName(t, R.vsPart) +
             (ap ? " · lands on the Armor at the " + ap + " (" + armorAt(t, ap).name + ")" : "")
           : "nothing yet";
-  h += `<div class="bpaimnow small">Aiming at <b>${esc(tgtTxt)}</b></div>`;
+  // the Roll button names the part: said here only when there is more to it
+  if (ap || both || R.vsAim === "cloth" || !R.vsPart)
+    h += `<div class="bpaimnow small">Aiming at <b>${esc(tgtTxt)}</b></div>`;
   if (R.vsAim === "cloth" && dress && R.vsClothPart && !t.simpleCloth)
     h += tg("roll.vsWhole", R.vsWhole, "Whole piece");
   if (R.vsAim === "cloth") h += clothAimNote(t);
   return framed(h);
 }
 // the frame around whoever the roll is aimed at, so it never reads as your own Body
+let BP_SIDE = ""; // the open composer's target frame, for the column beside it (bpBody)
 function bpTgtFrame(s, t, inner) {
+  const frame = bpTgtFrame0(s, t, inner);
+  BP_SIDE = frame.replace('class="bptgt', 'class="bptgt side');
+  return frame.replace('class="bptgt', 'class="bptgt in');
+}
+function bpTgtFrame0(s, t, inner) {
   const self = t === s;
-  return `<div class="bptgt${self ? " self" : ""}" style="--tside:${sideColor(sideOf(t))}"><div class="bptgth">${t.id.img ? `<img class="bav" src="${esc(t.id.img)}" alt="">` : `<i class="dot" style="background:var(--tside)"></i>`}<span class="bptgtn"><span class="bptgtk">◎ Targeting</span><b>${esc(self ? "Yourself" : tabName(t))}</b></span>${self ? "" : `<span class="bpw">${esc(rangeBetween(s, t))}</span>`}</div>${inner}</div>`;
+  return `<div class="bptgt${self ? " self" : ""}" style="--tside:${sideColor(sideOf(t))}"><div class="bptgth">${t.id.img ? `<img class="bav" src="${esc(t.id.img)}" alt="">` : `<i class="dot" style="background:var(--tside)"></i>`}<span class="bptgtn"><b>${esc(self ? "Yourself" : tabName(t))}</b></span>${self ? "" : `<span class="bpw">${esc(rangeBetween(s, t))}</span>`}</div>${inner}</div>`;
 }
 // Sensitivity: the Zone hit and its source, then Roll; Climax, Masturbate and Expose beside it
 // the Zones a Sensitivity Roll can hit on this character
@@ -1535,7 +1568,8 @@ function bpBody(s) {
       ) + bpDetails(s);
   const k = bpOpen(s),
     acting = !!k && k !== "sens" && bpSide(s) === "act",
-    peek = acting && s.ui.bBodyPeek;
+    peek = acting && s.ui.bBodyPeek,
+    side = acting ? BP_SIDE : "";
   const strip = acting
     ? `<div class="bpstrip">${C.parts
         .map(p => {
@@ -1547,7 +1581,7 @@ function bpBody(s) {
           ""
         )}<button class="sm bppeek" data-a="bpBodyPeek" title="${peek ? "Shrink your body while you act" : "Show your whole body"}">${peek ? "Shrink ▴" : "Show ▾"}</button></div>`
     : "";
-  return `<section class="bsec bpbody${acting ? (peek ? " peek" : " acting") : ""}"><div class="bsh bpbsh"><span>Your body</span>${seg}</div>${strip}
+  return `<section class="bsec bpbody${acting ? (peek ? " peek" : " acting") : ""}${side ? " facing" : ""}">${side}<div class="bsh bpbsh"><span>Your body</span>${seg}</div>${strip}
    ${st || fx ? `<div class="bptags" style="margin:0 0 6px">${st}${fx}</div>` : ""}${fig}
    <div class="bpbtns" style="margin-top:8px"><button class="sm primary" data-a="endTurn">End Turn ▸</button>${TABS.length > 1 ? `<button class="sm" data-a="endRound" title="End Turn for every character still on this round, then everyone on the highest turn">End Round ▸▸</button>` : ""}${s.cur.inBattle ? `<button class="sm" data-a="endBattle">End Battle</button>` : `<button class="sm" data-a="startBattle">Start Battle</button>`}<button class="sm" data-a="shortRest">Short Rest…</button><button class="sm" data-a="longRest">Long Rest</button><button class="sm" data-a="bpSheet" title="This character's whole sheet">Full sheet ▸</button></div></section>`;
 }
@@ -1629,6 +1663,14 @@ const BP_ACT = {
       ST.ui.rollTab = "";
       ST.roll.type = v;
     }
+    commit();
+  },
+  // a row of the target list tapped (no value: by hand)
+  bpVs(el) {
+    const v = el.dataset.v;
+    ST.roll.vs = v;
+    ST.roll.vsNone = v ? 0 : 1;
+    if (v) ST.ui.lastVs = v;
     commit();
   },
   bpSel(el) {

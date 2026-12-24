@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.294.0",
+  "version": "0.7.295.0",
   "changelog": [
+    {
+      "v": "0.7.295.0",
+      "date": "2026-12-24",
+      "notes": [
+        "The target drop-down on the Play page shows each character's HP bar, HP and range, in their side's colour, both on the field and on every row of its list.",
+        "On a wide page the target's body stands beside the actions while you act; your own body is a strip of HP bars under it (Show opens it).",
+        "The target's name and the aimed part are said once, the body boxes are only as tall as their contents, and the dice, the opponent's defence and the Roll button are in one bar that stays in view. A phone's pinned Roll button shows the dice too."
+      ]
+    },
     {
       "v": "0.7.294.0",
       "date": "2026-12-24",
