@@ -1,16 +1,16 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.285.0 (2026-12-24): 510 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.286.0 (2026-12-24): 417 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 1115 | 0 | 134 |
-| Items | 2633 | 0 | 36 |
+| Items | 2644 | 0 | 27 |
 | Body | 1823 | 0 | 110 |
-| Soul | 1516 | 0 | 136 |
+| Soul | 1599 | 0 | 53 |
 | Magic | 1791 | 0 | 60 |
 | Physical | 802 | 0 | 17 |
-| Curses | 667 | 0 | 17 |
+| Curses | 668 | 0 | 16 |
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
 
@@ -23,19 +23,16 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Lactation: the Thermos has no record: it doesn't gather Milk (claim check v45) (lines 1625)
 - 1 · Harm (Holy Version) inflicting Physical Status Effects (claim check v49) (lines 2261)
 
-## Items (36 claims)
+## Items (27 claims)
 
 - 8 · Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table) (lines 649, 655, 657, 658 …)
 - 6 · Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47) (lines 1861, 2260, 2696, 3062 …)
-- 6 · Musical Instrument: the Pitch (combined Instrument weight) and its improved versions aren't built; playing it improves the four dancer entries (lines 4436, 4438, 4440, 4442 …)
-- 2 · Earwear: Headphones keep Sensational Dancer's rhythm; Battle Dancer's +3 Leg AP, The Art of War's Dance Traits and Whirlwind Dance's all body parts aren't applied (voice system, v0.5.9.0) (lines 3878, 3890)
 - 1 · Explosive Crash set off early by damage to its carrier: the carrier takes it; the blast on the other characters in its radius is by hand (a thrown one reaches them all) (lines 439)
 - 1 · Rolled Gauze: HP recovered doubled on its body part (the partial table) (lines 554)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): A Ranged Weapon To Use (lines 613)
 - 1 · Only the Amount of EPD is chosen (the Power tiers); the Era and the Trait aren't (the Special Ammo row) (lines 615)
 - 1 · Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46) (lines 2819)
 - 1 · Enchanted Jewelry: the Mana in its own section below the Main Mana Meter, one line per Accessory (text sheet) (claim check v49) (lines 4157)
-- 1 · Musical Instrument: the Pitch improvements aren't built (lines 4460)
 - 1 · Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; the Teleportation / Toss! / Jump! / Vacuum Jump! turn limits aren't built (lines 4543)
 - 1 · Augmented Reality Visor: Scanner, and X-Ray's Double Damage to Armor CD, Shields and Wall, aren't built (v0.7.210.0) (lines 6354)
 - 1 · Max Penetration: Stage 5 belongs to Violate Rolls against the Strap-On Gag, which aren't built (the Strap-On Gag row); blocking Oral Penetration and Consumables is (lines 7089)
@@ -54,9 +51,8 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · White Projectile: on Wings, the extra Wing Evasion Roll and the Near limit aren't removed (note only) (note-only scan, 2026-10-29) (lines 2667)
 - 1 · Modification Tentacle: the tier drop every second change (and losing Secondaries that need the old Main) is only noted (Body read claim by claim, 2026-10-29) (lines 5324)
 
-## Soul (136 claims)
+## Soul (53 claims)
 
-- 83 · The Art of War: there is no custom Physical Trait builder on the sheet (points, AP cost, Roll Types, Effects) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4099, 4103, 4107, 4111 …)
 - 41 · Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4354, 4358, 4396, 4398 …)
 - 9 · Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0) (lines 2956, 3025, 3029, 3030 …)
 - 1 · Prodigious Spellslinger: the Combo Spell boost isn't built (the report's boost list) (Soul read claim by claim, 2026-10-29) (lines 331)
@@ -97,14 +93,13 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 - 1 · Mouthful: Ronove: Dictate has no record (the Seal isn't built) (claim check v32) (lines 1856)
 - 1 · Handyman: limited to Apparel, Ordinary, Pacification Equipment and Something (the Repair ability takes any damaged item) (claim check v52) (lines 1889)
 
-## Curses (17 claims)
+## Curses (16 claims)
 
 - 5 · Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29) (lines 1122, 1124, 1126, 1128 …)
 - 3 · Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29) (lines 1114, 1116, 1118)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Character To Be At 0 PP (lines 469)
 - 1 · Faithful Companion's Companion sheet isn't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0) (lines 647)
 - 1 · S.P.E.L.L Creation's created Spells aren't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0) (lines 655)
-- 1 · The Art of War's Custom Physical Traits aren't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0) (lines 657)
 - 1 · Dramatic Call's Call List isn't built: the Characteristic itself isn't built yet, so its Improved Effect has nothing to improve (v0.7.197.0) (lines 659)
 - 1 · hand sample 2026-10-29: Animalistic Animal Babble at 300–599 PP: the +2 AP for voice actions isn't applied (lines 1142)
 - 1 · Animalistic: the +1 / +2 AP on voice actions at 100 / 300 PP isn't applied, and Triggered isn't affected at all (random sample of built claims, 2026-10-29) (lines 1167)

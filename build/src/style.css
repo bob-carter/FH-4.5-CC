@@ -1944,6 +1944,7 @@ body.beta #app .bpsel.bptgt.none select{border-style:dashed;font-weight:500;back
 .cxgrid select,.cxed textarea{width:100%;min-width:0}
 .cxrg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .cxf>summary{cursor:pointer;font-weight:600;padding:4px 0}
+.cxig{grid-column:1/-1;display:grid;gap:4px}
 .cxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;padding:4px 0}
 .cxn{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
 .cxn.on{border-color:var(--accent)}

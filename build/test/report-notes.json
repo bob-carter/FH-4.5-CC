@@ -1394,25 +1394,11 @@
  ],
  "partial": [
   [
-   "Earwear",
-   "Earplugs negate voice effects and come out on a Grapple; Earmuffs prevent Frigid / Chilled; Headphones keep Sensational Dancer's rhythm; Earplugs negate Custom Acoustikinesis: Audible Spells.",
-   "Headphones' The Art of War boost (Custom Traits aren't built).",
-   "S",
-   "The Art of War"
-  ],
-  [
-   "Musical Instrument",
-   "Played (1 AP) until the player's next turn: them and every Near / Far character get Sensational Dancer's, Battle Dancer's (+3 AP) and Whirlwind Dance's (every body part) improvements; the Pitch (the player’s combined Equipped Instrument weight): Hypnagogic Tone −10 at 0, Honeyed Words’ AP doubled at 0 ~ 2, Incantation 0 Mana at 4 ~ 8, Hypnotic Suggestion’s Resistance Halved at 2 ~ 4, Attack Order’s Ally bonuses Doubled at 8 ~ 16, Sonic Boom Double Damage at 16+; Custom Acoustikinesis Spells' Main Stats doubled.",
-   "The other Pitch improvements (Come Get Some); The Art of War.",
-   "S",
-   "The Art of War"
-  ],
-  [
    "Refined Gold",
-   "Every Improved Soul Characteristic that matches a Tsukumogami Resonate (Idios Kosmos: Utility Mage, Mana Barrier, Chastity Barrier, Power Inverter, Miasma Immunity, Perfect Miasma Control, the three Transformations, Sexual Learning, Draconic Spirit, Holy, Demonic, Silver / Tarnished Heart, Inner Confidence, Idol Love, Reserved Spirit, Reckless Drive) or Mastery (the Koinos Kosmos table), while Deliberation is active; and Energy Blast, Magic Resistant, Master Of None, Extra Extraordinary, Prodigious Spellslinger, Special, Mana Powered, Apparition, Immortal, Mundane and Tool Conversion (Any Tool Form regardless of the Method).",
-   "The Improved Faithful Companion, S.P.E.L.L Creation, The Art of War and Dramatic Call (those Characteristics aren't built themselves).",
+   "Every Improved Soul Characteristic that matches a Tsukumogami Resonate (Idios Kosmos: Utility Mage, Mana Barrier, Chastity Barrier, Power Inverter, Miasma Immunity, Perfect Miasma Control, the three Transformations, Sexual Learning, Draconic Spirit, Holy, Demonic, Silver / Tarnished Heart, Inner Confidence, Idol Love, Reserved Spirit, Reckless Drive) or Mastery (the Koinos Kosmos table), while Deliberation is active; and Energy Blast, Magic Resistant, Master Of None, Extra Extraordinary, Prodigious Spellslinger, Special, Mana Powered, Apparition, Immortal, Mundane, S.P.E.L.L Creation, The Art of War and Tool Conversion (Any Tool Form regardless of the Method).",
+   "The Improved Faithful Companion and Dramatic Call (those Characteristics aren't built themselves).",
    "S",
-   "S.P.E.L.L Creation, The Art of War, Dramatic Call"
+   "Dramatic Call"
   ],
   [
    "Mouthful",
@@ -1509,8 +1495,7 @@
  ],
  "listedOnly": {
   "Heal": "Undead's record lists it among the healing Spells Holy makes them immune to; the Spell itself has no behaviour.",
-  "Lovely Teat": "Multi-Breasted's record lists it in its MR table (+8); the Main Nipple itself has no bonuses.",
-  "The Art of War": "Soul Rend lists what losing it stops; there is no Custom Physical editor."
+  "Lovely Teat": "Multi-Breasted's record lists it in its MR table (+8); the Main Nipple itself has no bonuses."
  },
  "labelOnly": {
   "Passed": "advanced2.js uses \"Passed\" as a button label (Gemstone lust check), not this entry.",

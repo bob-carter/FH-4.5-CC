@@ -464,7 +464,7 @@ function renderS2() {
   if (!zoneUse && R.part && R.part !== "Cock" && USE_ZONE[R.part]) R.part = "";
   const srUse = (() => {
     const sr = curSR();
-    return sr && !sr.spell && sr.using ? sr.using : "";
+    return sr && !sr.spell && sr.using ? sr.using : sr && sr.cxp ? cxpPart(sr.cxp) : "";
   })();
   if (srUse) R.part = srUse;
   else if (dsdPart(ST)) R.part = dsdPart(ST); // the Double-Sided Dildo in both: their Pussies do the Violating (reg/item-expendables.js)
@@ -634,7 +634,7 @@ function renderS2() {
   const spellBits =
     spTypeSel +
     spellExtra +
-    (rtype === "ATT"
+    (cxpRollAs() === "ATT"
       ? `<div><label>Weapon</label>${sel("roll.weapon", [["", "Unarmed / all EPD"]].concat(weapons), R.weapon)}</div>`
       : "");
   const fxPick =

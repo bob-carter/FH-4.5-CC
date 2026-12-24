@@ -2441,12 +2441,14 @@ REG("Special Ammo", {
   },
   preRoll(st, o) {
     if (o.ammoTr) C = compute(st);
-    const n = Math.min(o.volley | 0, o.qty || 1);
-    st.temps = st.temps.filter(t => t.name !== "Special Ammo volley");
-    if (n > 1 && ipState(st).pro.has("Special Ammo") && (st.roll.type || "") === "ATT" && rangedHeld(st)) {
+    const un = o.eq && cxpItem("unload"), // Unload (The Art of War): every piece of it at once
+      n = un ? o.qty || 1 : Math.min(o.volley | 0, o.qty || 1);
+    st.temps = st.temps.filter(t => t.name !== "Special Ammo volley" || (un && t.ammo !== o.id));
+    if (n > 1 && (un || ipState(st).pro.has("Special Ammo")) && cxpRollAs() === "ATT" && rangedHeld(st)) {
       st.temps.push({
         id: uid(),
         name: "Special Ammo volley",
+        ammo: o.id,
         src: "Special Ammo",
         mods: { EPD: ([2, 4, 8, 16, 32][o.tier | 0] || 2) * (n - 1) },
         next: true
@@ -2460,8 +2462,9 @@ REG("Special Ammo", {
     if (!w || !/^Ranged/.test((tierOf(BYKEY[w.key], w, 2) || [""])[0])) return;
     if (o.load && o.load !== w.id) return; // loaded in another weapon
     if (!ammoFits(o, w)) return; // another Era
-    const vol = st.temps.some(t => t.name === "Special Ammo volley") ? Math.min(o.volley | 0, o.qty || 1) : 1;
-    st.temps = st.temps.filter(t => t.name !== "Special Ammo volley");
+    const mine = t => t.name === "Special Ammo volley" && t.ammo === o.id,
+      vol = st.temps.some(mine) ? (cxpItem("unload") ? o.qty || 1 : Math.min(o.volley | 0, o.qty || 1)) : 1;
+    st.temps = st.temps.filter(t => !mine(t));
     for (let k = 0; k < vol; k++) {
       if ((o.qty || 1) > 1) o.qty--;
       else {

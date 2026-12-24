@@ -48248,5 +48248,441 @@
    "b": "Items",
    "q": "All Gags prevent the following: … - Triggered"
   }
+ ],
+ "v286.make": [
+  {
+   "b": "Soul",
+   "q": "Becoming a master at combat takes more than learning techniques and skills from those before you. Innovating is key to staying ahead of your Opponents. Using their knowledge of fighting techniques and creativity, they can craft their own Custom Physical. Creation is divided into Four Parts; Identity, Action Cost, Roll Type, and Effect. Each Custom Physical will be considered a Physical Trait and thus will be treated as such. Crafting a Custom Physical is the same as selecting a Trait."
+  },
+  {
+   "b": "Soul",
+   "q": "Give the Custom Physical a Name and Description."
+  }
+ ],
+ "v286.ap": [
+  {
+   "b": "Soul",
+   "q": "How much AP a Custom Physical Costs is Determined by how many Points are gained when choosing Effects. The more Points gained, the higher the AP needed."
+  },
+  {
+   "b": "Soul",
+   "q": "1 AP | 0 ~ 24 2 AP | 25 ~ 49 3 AP | 50 ~ 74 4 AP | 75 ~ 100"
+  }
+ ],
+ "v286.pay": [
+  {
+   "b": "Soul",
+   "q": "Choose what Effects the Martial Skill will have. Each Effect will earn Points, raising the AP Cost. The Max Number of Points is 100."
+  }
+ ],
+ "v286.rolls": [
+  {
+   "b": "Soul",
+   "q": "Choose Two Roll Types; One Offensive Roll to initiate the Custom Physical and One Reactionary Roll that Opponents will use to Challenge the Custom Physical."
+  }
+ ],
+ "v286.std": [
+  {
+   "b": "Soul",
+   "q": "The chosen Offensive Roll will follow the standard rules for said Roll."
+  }
+ ],
+ "v286.who": [
+  {
+   "b": "Soul",
+   "q": "Choose what Effects the Martial Skill will have. Each Effect will earn Points, raising the AP Cost. The Max Number of Points is 100. Who Can Be Targeted (Choose Only One) | Points Earned Yourself | 0 Allies | 5 Yourself & Allies | 10 Opponents | 15 Anyone | 20"
+  }
+ ],
+ "v286.noRoll": [
+  {
+   "b": "Soul",
+   "q": "Note: Martial Skills that Target yourself or Allies do not require Rolls."
+  }
+ ],
+ "v286.methPts": [
+  {
+   "b": "Soul",
+   "q": "Arms | N/A | N/A | 0 Legs | Battle Dancer | One Reroll if Roll is within the Bottom 20%. | 5 Head | N/A | Double Damage against Head. | 5 Voice | N/A | Is affected by Seductive Whisper, Disorientation, Defense Shatter, Silence, and Amplify. | 10 Ass | Weapon of Ass Destruction | Effects for Main Stats are Doubled if Target has their Evasion Disabled. | 10 Horns | Horny | Can be combined with Shove or Toss. | 5 Tail | Prehensile Tail / Multi-Tailed | Can be used even if dispositioned for only Spells. | 10 Tongue | Beast Tongue: Extremely Long | +1 Sensitivity Roll for Target. | 5 Tentacle | Non-Human: Tentacle | +1 Sensitivity Roll for Target. | 5 Wings | Wondrous Wings | Can change to Any Position for 0 AP after Successful Roll. | 20"
+  }
+ ],
+ "v286.methReq": [
+  {
+   "b": "Soul",
+   "q": "Arms | N/A | N/A | 0 Legs | Battle Dancer | One Reroll if Roll is within the Bottom 20%. | 5 Head | N/A | Double Damage against Head. | 5 Voice | N/A | Is affected by Seductive Whisper, Disorientation, Defense Shatter, Silence, and Amplify. | 10 Ass | Weapon of Ass Destruction | Effects for Main Stats are Doubled if Target has their Evasion Disabled. | 10 Horns | Horny | Can be combined with Shove or Toss. | 5 Tail | Prehensile Tail / Multi-Tailed | Can be used even if dispositioned for only Spells. | 10 Tongue | Beast Tongue: Extremely Long | +1 Sensitivity Roll for Target. | 5 Tentacle | Non-Human: Tentacle | +1 Sensitivity Roll for Target. | 5 Wings | Wondrous Wings | Can change to Any Position for 0 AP after Successful Roll. | 20"
+  }
+ ],
+ "v286.legs": [
+  {
+   "b": "Soul",
+   "q": "Legs | Battle Dancer | One Reroll if Roll is within the Bottom 20%. | 5"
+  }
+ ],
+ "v286.head": [
+  {
+   "b": "Soul",
+   "q": "Head | N/A | Double Damage against Head. | 5"
+  }
+ ],
+ "v286.voice": [
+  {
+   "b": "Soul",
+   "q": "Voice | N/A | Is affected by Seductive Whisper, Disorientation, Defense Shatter, Silence, and Amplify. | 10"
+  }
+ ],
+ "v286.ass": [
+  {
+   "b": "Soul",
+   "q": "Ass | Weapon of Ass Destruction | Effects for Main Stats are Doubled if Target has their Evasion Disabled. | 10"
+  }
+ ],
+ "v286.horns": [
+  {
+   "b": "Soul",
+   "q": "Horns | Horny | Can be combined with Shove or Toss. | 5"
+  }
+ ],
+ "v286.tossMiss": [
+  {
+   "b": "Soul",
+   "q": "Horns | Horny | Can be combined with Shove or Toss. | 5"
+  }
+ ],
+ "v286.tail": [
+  {
+   "b": "Soul",
+   "q": "Tail | Prehensile Tail / Multi-Tailed | Can be used even if dispositioned for only Spells. | 10"
+  }
+ ],
+ "v286.tongue": [
+  {
+   "b": "Soul",
+   "q": "Tongue | Beast Tongue: Extremely Long | +1 Sensitivity Roll for Target. | 5 Tentacle | Non-Human: Tentacle | +1 Sensitivity Roll for Target. | 5"
+  }
+ ],
+ "v286.wings": [
+  {
+   "b": "Soul",
+   "q": "Wings | Wondrous Wings | Can change to Any Position for 0 AP after Successful Roll. | 20"
+  }
+ ],
+ "v286.catPts": [
+  {
+   "b": "Soul",
+   "q": "Damage | All Damage is Doubled. | 20 Brutality | Points for Status Effects are Halved. | 40 Technique | Can only be used Once per Turn in exchange for lowering AP Cost by 1. | 20 Movement | Every Successful Roll will earn +1 AP for Changing Positions on their Next Turn. Only lasts 1 Turn. | 20 Deception | Can choose to use the Modifiers from a Different Roll instead of the Roll being made. | 10 Defense | All Effects are Doubled in exchange for only being able to Target themselves. | 20 Style | Will give SP based on Half (Rounded Down) their Max as long as the Action doesn’t Fail. | 20 Restrain | Ignore Offensive Penalties when Targeting Limbs. | 10 Sensitivity | Anytime the Target is forced to make a Sensitivity Roll, it will always be done with a 100 Sided Dice. | 10 Perversion | PP Effect is Quadrupled. | 10 Item Mastery | Can Choose Item Use Effects. | 0 Tech Savvy | Can only affect Cybernetic Body Parts, Metallic Frame, R.A.P.E, Transformative Mech Suit, and Power Armor in exchange for Doubling Rolls. | 5 Survival | HP and Mana are Restored by a Quarter (Rounded Down) based on their Max in exchange for only being able to Target themselves. Cannot perform Any Active Actions during their Turn. Counts as a Successful Short Rest. | 60 Roll Bonuses | Duration of Roll Modifiers last 2 Turns. | 40"
+  }
+ ],
+ "v286.damage": [
+  {
+   "b": "Soul",
+   "q": "Damage | All Damage is Doubled. | 20"
+  }
+ ],
+ "v286.brutal": [
+  {
+   "b": "Soul",
+   "q": "Brutality | Points for Status Effects are Halved. | 40"
+  }
+ ],
+ "v286.technique": [
+  {
+   "b": "Soul",
+   "q": "Technique | Can only be used Once per Turn in exchange for lowering AP Cost by 1. | 20"
+  }
+ ],
+ "v286.movement": [
+  {
+   "b": "Soul",
+   "q": "Movement | Every Successful Roll will earn +1 AP for Changing Positions on their Next Turn. Only lasts 1 Turn. | 20"
+  }
+ ],
+ "v286.deception": [
+  {
+   "b": "Soul",
+   "q": "Deception | Can choose to use the Modifiers from a Different Roll instead of the Roll being made. | 10"
+  }
+ ],
+ "v286.defense": [
+  {
+   "b": "Soul",
+   "q": "Defense | All Effects are Doubled in exchange for only being able to Target themselves. | 20"
+  }
+ ],
+ "v286.style": [
+  {
+   "b": "Soul",
+   "q": "Style | Will give SP based on Half (Rounded Down) their Max as long as the Action doesn’t Fail. | 20"
+  }
+ ],
+ "v286.restrain": [
+  {
+   "b": "Soul",
+   "q": "Restrain | Ignore Offensive Penalties when Targeting Limbs. | 10"
+  }
+ ],
+ "v286.sens": [
+  {
+   "b": "Soul",
+   "q": "Sensitivity | Anytime the Target is forced to make a Sensitivity Roll, it will always be done with a 100 Sided Dice. | 10"
+  }
+ ],
+ "v286.perv": [
+  {
+   "b": "Soul",
+   "q": "Perversion | PP Effect is Quadrupled. | 10"
+  }
+ ],
+ "v286.mast": [
+  {
+   "b": "Soul",
+   "q": "Item Mastery | Can Choose Item Use Effects. | 0"
+  },
+  {
+   "b": "Soul",
+   "q": "Item Use (Multiple Can Be Chosen | Item Mastery Only)"
+  }
+ ],
+ "v286.tech": [
+  {
+   "b": "Soul",
+   "q": "Tech Savvy | Can only affect Cybernetic Body Parts, Metallic Frame, R.A.P.E, Transformative Mech Suit, and Power Armor in exchange for Doubling Rolls. | 5"
+  }
+ ],
+ "v286.survival": [
+  {
+   "b": "Soul",
+   "q": "Survival | HP and Mana are Restored by a Quarter (Rounded Down) based on their Max in exchange for only being able to Target themselves. Cannot perform Any Active Actions during their Turn. Counts as a Successful Short Rest. | 60"
+  }
+ ],
+ "v286.bonuses": [
+  {
+   "b": "Soul",
+   "q": "Roll Bonuses | Duration of Roll Modifiers last 2 Turns. | 40"
+  },
+  {
+   "b": "Soul",
+   "q": "Note: The Turn Duration is 1 Turn. Can be Stacked."
+  }
+ ],
+ "v286.itemPts": [
+  {
+   "b": "Soul",
+   "q": "Combo Attack | Attack with All Equipped Weapons. The Extra Damage from them are all combined. | 20 Guaranteed Status Effect | The Status Effect of the Weapon will always be inflicted upon a Successful Roll. Cannot inflict Any Status Effects that the Opponent is Immune to. | 40"
+  },
+  {
+   "b": "Soul",
+   "q": "Leading Shot | One Additional Roll after a Failed Roll. | 20 Unload | Use up all Equipped Ammo at once. The Extra Physical Damage of the Ammo used is combined. | 40"
+  },
+  {
+   "b": "Soul",
+   "q": "Cautious | Their Damage is Halved (Rounded Down) in exchange for Doubling the Shield Roll on their Current Turn. | 10 Turtle | Their Offensive Roll is Halved (Rounded Down) in exchange for Doubling the Shield Damage Negation Roll on their Current Turn. | 10"
+  },
+  {
+   "b": "Soul",
+   "q": "Headwear | +40 to Offensive Roll when Targeting the Head. | 10 Collars | Extra tight. Removing Requires Opponent to make Two Successful Escape Rolls. | 20 Gags | Can be performed with Lewd. | 10 Vibrators | Violate Rolls can reach Stage 5 Penetration. | 10 Dildos | Penetration Stage advancement is Doubled. | 20 Onaholes | Penetration Stage advancement is Doubled. | 20 Ointments | Can be Stacked up to Five Times. | 20 Restraints | Can be performed with Attack. | 10 Impact | The Sensitivity Roll Modifier from using Lewd on a Covered Body Part is ignored. | 10"
+  }
+ ],
+ "v286.combo": [
+  {
+   "b": "Soul",
+   "q": "Combo Attack | Attack with All Equipped Weapons. The Extra Damage from them are all combined. | 20"
+  }
+ ],
+ "v286.sure": [
+  {
+   "b": "Soul",
+   "q": "Guaranteed Status Effect | The Status Effect of the Weapon will always be inflicted upon a Successful Roll. Cannot inflict Any Status Effects that the Opponent is Immune to. | 40"
+  }
+ ],
+ "v286.lead": [
+  {
+   "b": "Soul",
+   "q": "Leading Shot | One Additional Roll after a Failed Roll. | 20"
+  }
+ ],
+ "v286.unload": [
+  {
+   "b": "Soul",
+   "q": "Unload | Use up all Equipped Ammo at once. The Extra Physical Damage of the Ammo used is combined. | 40"
+  }
+ ],
+ "v286.cautious": [
+  {
+   "b": "Soul",
+   "q": "Cautious | Their Damage is Halved (Rounded Down) in exchange for Doubling the Shield Roll on their Current Turn. | 10"
+  }
+ ],
+ "v286.turtle": [
+  {
+   "b": "Soul",
+   "q": "Turtle | Their Offensive Roll is Halved (Rounded Down) in exchange for Doubling the Shield Damage Negation Roll on their Current Turn. | 10"
+  }
+ ],
+ "v286.headwear": [
+  {
+   "b": "Soul",
+   "q": "Headwear | +40 to Offensive Roll when Targeting the Head. | 10"
+  }
+ ],
+ "v286.collars": [
+  {
+   "b": "Soul",
+   "q": "Collars | Extra tight. Removing Requires Opponent to make Two Successful Escape Rolls. | 20"
+  }
+ ],
+ "v286.gags": [
+  {
+   "b": "Soul",
+   "q": "Gags | Can be performed with Lewd. | 10"
+  }
+ ],
+ "v286.vibrators": [
+  {
+   "b": "Soul",
+   "q": "Vibrators | Violate Rolls can reach Stage 5 Penetration. | 10"
+  }
+ ],
+ "v286.dildos": [
+  {
+   "b": "Soul",
+   "q": "Dildos | Penetration Stage advancement is Doubled. | 20 Onaholes | Penetration Stage advancement is Doubled. | 20"
+  }
+ ],
+ "v286.ointments": [
+  {
+   "b": "Soul",
+   "q": "Ointments | Can be Stacked up to Five Times. | 20"
+  }
+ ],
+ "v286.restraints": [
+  {
+   "b": "Soul",
+   "q": "Restraints | Can be performed with Attack. | 10"
+  }
+ ],
+ "v286.impact": [
+  {
+   "b": "Soul",
+   "q": "Impact | The Sensitivity Roll Modifier from using Lewd on a Covered Body Part is ignored. | 10"
+  }
+ ],
+ "v286.main": [
+  {
+   "b": "Soul",
+   "q": "Physical Damage | 1 HP & ID. | 1 Mana Damage | 10 Mana. | 1 PP | +/- 10 | 1"
+  }
+ ],
+ "v286.mainNoAtt": [
+  {
+   "b": "Soul",
+   "q": "Physical Damage | 1 HP & ID. | 1"
+  }
+ ],
+ "v286.physPts": [
+  {
+   "b": "Soul",
+   "q": "Bleed | +20% of Top Dice Roll | 10 Concussed | +20% of Top Dice Roll | 10 Broken | +20% of Top Dice Roll | 10 Severed | +20% of Top Dice Roll | 10 Knock Down | +20% of Top Dice Roll | 20 Special | Effect | Points Earned Heartache | +20% of Bottom Dice Roll of Opponent | 20 Stunted | +20% of Bottom Dice Roll of Opponent | 20 Vulnerable | +20% of Bottom Dice Roll of Opponent | 20 Weakness | +20% of Bottom Dice Roll of Opponent | 20 Roll Modifiers (Can Choose Each Multiple Times) Note: The Turn Duration is 1 Turn. Can be Stacked. Offensive Roll | Effect | Points Earned Attack | +/- 1 | 2 Lewd | +/- 1 | 2 Curse | +/- 1 | 2 Grapple | +/- 1 | 2 Violate | +/- 1 | 2 Reactionary Rolls | Effect | Points Earned Evasion | +/- 1 | 2 Barrier | +/- 1 | 2 Escape | +/- 1 | 2 Struggle | +/- 1 | 2 Resistance | +/- 1 | 2 Sensitivity | +/- 1 | 2 Unique Rolls | Effect | Points Earned Shield | +/- 1 | 2 Damage Negation | +/- 5 | 2"
+  }
+ ],
+ "v286.phys": [
+  {
+   "b": "Soul",
+   "q": "Bleed | +20% of Top Dice Roll | 10 Concussed | +20% of Top Dice Roll | 10 Broken | +20% of Top Dice Roll | 10 Severed | +20% of Top Dice Roll | 10 Knock Down | +20% of Top Dice Roll | 20"
+  }
+ ],
+ "v286.spec": [
+  {
+   "b": "Soul",
+   "q": "Bleed | +20% of Top Dice Roll | 10 Concussed | +20% of Top Dice Roll | 10 Broken | +20% of Top Dice Roll | 10 Severed | +20% of Top Dice Roll | 10 Knock Down | +20% of Top Dice Roll | 20 Special | Effect | Points Earned Heartache | +20% of Bottom Dice Roll of Opponent | 20 Stunted | +20% of Bottom Dice Roll of Opponent | 20 Vulnerable | +20% of Bottom Dice Roll of Opponent | 20 Weakness | +20% of Bottom Dice Roll of Opponent | 20"
+  }
+ ],
+ "v286.modPts": [
+  {
+   "b": "Soul",
+   "q": "Bleed | +20% of Top Dice Roll | 10 Concussed | +20% of Top Dice Roll | 10 Broken | +20% of Top Dice Roll | 10 Severed | +20% of Top Dice Roll | 10 Knock Down | +20% of Top Dice Roll | 20 Special | Effect | Points Earned Heartache | +20% of Bottom Dice Roll of Opponent | 20 Stunted | +20% of Bottom Dice Roll of Opponent | 20 Vulnerable | +20% of Bottom Dice Roll of Opponent | 20 Weakness | +20% of Bottom Dice Roll of Opponent | 20 Roll Modifiers (Can Choose Each Multiple Times) Note: The Turn Duration is 1 Turn. Can be Stacked. Offensive Roll | Effect | Points Earned Attack | +/- 1 | 2 Lewd | +/- 1 | 2 Curse | +/- 1 | 2 Grapple | +/- 1 | 2 Violate | +/- 1 | 2 Reactionary Rolls | Effect | Points Earned Evasion | +/- 1 | 2 Barrier | +/- 1 | 2 Escape | +/- 1 | 2 Struggle | +/- 1 | 2 Resistance | +/- 1 | 2 Sensitivity | +/- 1 | 2 Unique Rolls | Effect | Points Earned Shield | +/- 1 | 2 Damage Negation | +/- 5 | 2"
+  }
+ ],
+ "v286.mods": [
+  {
+   "b": "Soul",
+   "q": "Bleed | +20% of Top Dice Roll | 10 Concussed | +20% of Top Dice Roll | 10 Broken | +20% of Top Dice Roll | 10 Severed | +20% of Top Dice Roll | 10 Knock Down | +20% of Top Dice Roll | 20 Special | Effect | Points Earned Heartache | +20% of Bottom Dice Roll of Opponent | 20 Stunted | +20% of Bottom Dice Roll of Opponent | 20 Vulnerable | +20% of Bottom Dice Roll of Opponent | 20 Weakness | +20% of Bottom Dice Roll of Opponent | 20 Roll Modifiers (Can Choose Each Multiple Times) Note: The Turn Duration is 1 Turn. Can be Stacked. Offensive Roll | Effect | Points Earned Attack | +/- 1 | 2 Lewd | +/- 1 | 2 Curse | +/- 1 | 2 Grapple | +/- 1 | 2 Violate | +/- 1 | 2 Reactionary Rolls | Effect | Points Earned Evasion | +/- 1 | 2 Barrier | +/- 1 | 2 Escape | +/- 1 | 2 Struggle | +/- 1 | 2 Resistance | +/- 1 | 2 Sensitivity | +/- 1 | 2 Unique Rolls | Effect | Points Earned Shield | +/- 1 | 2 Damage Negation | +/- 5 | 2"
+  }
+ ],
+ "v286.dance": [
+  {
+   "b": "Items",
+   "q": "The line between their dancing and combat skills has become indistinguishable. Any Custom Traits labeled as a ‘Dance’ will have either its Main Stats or Roll Modifiers Doubled."
+  }
+ ],
+ "v286.danceMusic": [
+  {
+   "b": "Items",
+   "q": "The line between their dancing and combat skills has become indistinguishable. Any Custom Traits labeled as a ‘Dance’ will have either its Main Stats or Roll Modifiers Doubled."
+  }
+ ],
+ "v286.mastery": [
+  {
+   "b": "Items",
+   "q": "The Art of War | AP Cost for Custom Physical Traits are Halved (Rounded Up)."
+  },
+  {
+   "b": "Curses",
+   "q": "The Art of War | AP Cost for Custom Physical Traits are Halved (Rounded Up)."
+  }
+ ],
+ "v286.endow": [
+  {
+   "b": "Items",
+   "q": "The Art of War | Physical Traits created do not count towards their Trait Total, but can only be used while Item is Equipped."
+  }
+ ],
+ "v286.rend": [
+  {
+   "b": "Soul",
+   "q": "Becoming a master at combat takes more than learning techniques and skills from those before you. Innovating is key to staying ahead of your Opponents. Using their knowledge of fighting techniques and creativity, they can craft their own Custom Physical. Creation is divided into Four Parts; Identity, Action Cost, Roll Type, and Effect. Each Custom Physical will be considered a Physical Trait and thus will be treated as such. Crafting a Custom Physical is the same as selecting a Trait."
+  }
+ ],
+ "v286.keep": [
+  {
+   "b": "Soul",
+   "q": "Give the Custom Physical a Name and Description."
+  }
+ ],
+ "v286.form": [
+  {
+   "b": "Soul",
+   "q": "How much AP a Custom Physical Costs is Determined by how many Points are gained when choosing Effects. The more Points gained, the higher the AP needed."
+  }
+ ],
+ "v286.headphones": [
+  {
+   "b": "Items",
+   "q": "Feel the rhythm! Listening to beats can help the Character groove their way to victory by improving the following:"
+  },
+  {
+   "b": "Items",
+   "q": "Their footwork is the hottest around! AP for Legs increased to +3."
+  },
+  {
+   "b": "Items",
+   "q": "Their movements are like a blur! They can Target Multiple Opponents within a Group and All Body Parts at once."
+  }
+ ],
+ "v286.comeGetSome": [
+  {
+   "b": "Items",
+   "q": "Come Get Some | 8 Or Higher | Requires 2 AP to ignore."
+  }
+ ],
+ "v286.instWeight": [
+  {
+   "b": "Items",
+   "q": "Feathery | 0 | 2 Light | 1 | 4 Medium | 2 | 8 Heavy | 4 | 16 Cumbersome | 8 | 32 Leaden | 16 | 64"
+  }
+ ],
+ "v286.dmgLog": [
+  {
+   "b": "Soul",
+   "q": "Physical Damage | 1 HP & ID. | 1"
+  }
  ]
 }

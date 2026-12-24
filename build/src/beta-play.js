@@ -418,7 +418,7 @@ function bpCompose(s, open, spells, specials, reac) {
   // 3 · With: the weapon and the part used (defaults: an unbound limb holding a weapon, unless chosen here)
   bpDefaults(s);
   let wth = "";
-  if (R.type === "ATT") {
+  if (cxpRollAs() === "ATT") {
     const W = s.items.filter(i => i.eq && !i.dropped && itemIs(i, "weapon") && heldReady(i));
     if (W.length)
       wth += bpSelRow(
@@ -440,7 +440,7 @@ function bpCompose(s, open, spells, specials, reac) {
         "An item the Curse Roll is made with (Fundamental Force Imbalance on it changes the roll)"
       );
   }
-  if (OFFR.includes(R.type) || R.type.startsWith("SPELL:")) {
+  if (OFFR.includes(cxpRollAs()) || R.type.startsWith("SPELL:")) {
     const U = (S2_PARTS.using || []).map(([v, l]) => [v, l]);
     if (U.length) wth += bpSelRow("Using", "part", U, R.part, "The part you act with");
   }
@@ -648,7 +648,7 @@ function bpDefaults(s) {
   const okPart = p => !!p && !s.bound[p] && (!C.parts.some(x => x.n === p) || C.hpOf(p) > 0);
   const W = s.items.filter(i => i.eq && !i.dropped && itemIs(i, "weapon") && heldReady(i));
   const Wok = W.filter(i => okPart(i.slot));
-  if (R.type === "ATT" && !R.weaponPick && Wok.length && !Wok.some(i => i.id === R.weapon)) R.weapon = Wok[0].id;
+  if (cxpRollAs() === "ATT" && !R.weaponPick && Wok.length && !Wok.some(i => i.id === R.weapon)) R.weapon = Wok[0].id;
   const U = (S2_PARTS.using || []).map(([v]) => v);
   if (!U.length) return;
   const bad = !U.includes(R.part) || !okPart(R.part);

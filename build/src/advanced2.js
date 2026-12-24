@@ -425,7 +425,7 @@ function peUsable(st, k) {
       heldReady(o) &&
       BYKEY[o.key].g === "Pacification Equipment" &&
       !itemRec(BYKEY[o.key]).tape &&
-      peRolls(BYKEY[o.key]).includes(k)
+      peRolls(BYKEY[o.key]).concat(cxpPeRolls(BYKEY[o.key])).includes(k)
   );
 }
 function peTape(st) {
@@ -433,8 +433,8 @@ function peTape(st) {
 }
 function peUseCtl() {
   const R = ST.roll,
-    k = R.type;
-  if (!["GRA", "LEW", "VIO"].includes(k)) return "";
+    k = cxpRollAs();
+  if (!["GRA", "LEW", "VIO"].includes(k) && !(k === "ATT" && cxpItem("restraints"))) return "";
   const tape = k === "GRA" ? peTape(ST) : null,
     L = peUsable(ST, k)
       .map(o => [o.id, itemName(o)])
@@ -461,14 +461,15 @@ function peInserted(t, zone) {
       BYKEY[r.key] &&
       peMeta(BYKEY[r.key]).hole !== undefined &&
       peRolls(BYKEY[r.key]).includes("VIO") &&
-      (r.stage | 0) < (peMeta(BYKEY[r.key]).maxStage || 6)
+      (r.stage | 0) <
+        Math.max(BYKEY[r.key].s === "Vibrators" && cxpItem("vibrators") ? 5 : 0, peMeta(BYKEY[r.key]).maxStage || 6)
   );
 }
 // a held piece whose record names a Zone for a roll type (heldZone: {type, zone, sens}): used with that roll it targets the Zone at
 // once, whatever the PP, and the Sensitivity Roll gets sens. Returns the heldZone or null
 function peHeldZone(type) {
   const R = ST.roll;
-  type = type || R.type;
+  type = type || cxpRollAs();
   if (!R.peUse || /^tape:/.test(R.peUse)) return null;
   const o = (ST.items || []).find(x => x.id === R.peUse),
     e = o && BYKEY[o.key],
@@ -479,7 +480,7 @@ function peHeldZone(type) {
 // Grapple: its mode, else ""
 function peTwoLimb() {
   const R = ST.roll;
-  if (R.type !== "GRA" || !R.peUse || /^tape:/.test(R.peUse)) return "";
+  if (cxpRollAs() !== "GRA" || !R.peUse || /^tape:/.test(R.peUse)) return "";
   const o = (ST.items || []).find(x => x.id === R.peUse),
     e = o && BYKEY[o.key];
   return (e && e.s === "Restraints" && REGS[e.n] && REGS[e.n].twoLimb) || "";
@@ -496,12 +497,12 @@ const peTwoOk = (mode, a, b) =>
   (mode !== "pair" || peLimbKind(a) === peLimbKind(b));
 const peUsing = () => {
   const R = ST.roll;
-  return ["GRA", "LEW", "VIO"].includes(R.type) && !!R.peUse;
+  return (["GRA", "LEW", "VIO"].includes(cxpRollAs()) || cxpPeSub() === "Restraints") && !!R.peUse;
 };
 // the sent roll carries the piece: {id, name, key, tape}
 function pePayload(P, type) {
   const R = ST.roll;
-  if (!R.peUse || !["GRA", "LEW", "VIO"].includes(type)) return;
+  if (!R.peUse || !(["GRA", "LEW", "VIO"].includes(type) || (type === "ATT" && cxpItem("restraints")))) return;
   const tape = /^tape:/.test(R.peUse),
     id = R.peUse.replace(/^tape:/, ""),
     o = ST.items.find(x => x.id === id && itemActive(x) && heldReady(x));

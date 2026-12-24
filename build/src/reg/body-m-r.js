@@ -853,7 +853,10 @@ function tailPool(st, o, t) {
   return {
     m,
     x,
-    um: m && t !== "MOVE" && tail && tailKinds(o).includes(spell ? "SPELL" : "PHYS") ? 1 : 0,
+    um:
+      m && t !== "MOVE" && tail && (tailKinds(o).includes(spell ? "SPELL" : "PHYS") || (cxpNow() || {}).meth === "Tail")
+        ? 1
+        : 0,
     ux: x && tail && TAIL_X[o.tier | 0](st, t, ts && ts.e && ts.e.g) ? 1 : 0
   };
 }

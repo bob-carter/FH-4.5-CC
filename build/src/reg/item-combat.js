@@ -55,8 +55,18 @@ const pitchIn = (st, lo, hi) => {
   const w = musicPitch(st);
   return w != null && w >= lo && w <= hi;
 };
+const INSTRUMENT_WT = {
+  0: ["Feathery", 2],
+  1: ["Light", 4],
+  2: ["Medium", 8],
+  4: ["Heavy", 16],
+  8: ["Cumbersome", 32],
+  16: ["Leaden", 64]
+};
 REG("Musical Instrument", {
   order: 5,
+  // the Instrument Weight table: Weight | HP
+  item: { byWeight: o => INSTRUMENT_WT[+o.wt || 0] },
   itemUI: (st, o, i) =>
     `<label class="inline">Weight ${sel(
       `items.${i}.wt`,

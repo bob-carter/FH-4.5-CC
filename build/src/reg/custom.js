@@ -90,11 +90,12 @@ const CX_MODS = [
   ["DNEG", "Damage Negation"]
 ];
 const CX_DEFS = ["EVA", "ESC", "STR", "RES"];
-const cxAud = D => D.cat === "Acoustikinesis: Audible",
-  cxForce = D => D.cat === "Acoustikinesis: Force";
+// a Custom Physical (reg/custom-phys.js) made with the Voice counts as both
+const cxAud = D => D.cat === "Acoustikinesis: Audible" || D.meth === "Voice",
+  cxForce = D => D.cat === "Acoustikinesis: Force" || D.meth === "Voice";
 const cxOf = n => {
-  const e = BYKEY["Magic|" + n];
-  return e && e.cdef ? e.cdef : null;
+  const e = [BYKEY["Magic|" + n], BYKEY["Physical|" + n]].find(x => x && x.cdef);
+  return e ? e.cdef : null;
 };
 const cxOfP = p => (p && (p.cdef || (p.sr && cxOf(p.sr)))) || null;
 // "Spells that Target yourself or Allies do not require Rolls"
@@ -112,6 +113,7 @@ function cxFromList() {
 }
 // ---- Points, Tier, and what is wrong with a definition
 function cxPoints(D) {
+  if (cxpIs(D)) return cxpPoints(D);
   const n = o => Object.values(o || {}).filter(Boolean).length;
   let p = 0;
   const v = D.from && cxVariable(D.from);
@@ -127,8 +129,10 @@ function cxPoints(D) {
   for (const k in D.mods || {}) p += Math.abs(D.mods[k] | 0) * 2;
   return v ? p * 2 : p;
 }
-const cxTier = D => PK_NAMES[Math.max(0, Math.min(4, Math.ceil(cxPoints(D) / 20) - 1))];
+const cxTier = D =>
+  cxpIs(D) ? cxpBaseAP(D) + " AP" : PK_NAMES[Math.max(0, Math.min(4, Math.ceil(cxPoints(D) / 20) - 1))];
 function cxErrors(D, st) {
+  if (cxpIs(D)) return cxpErrors(D, st);
   const L = [],
     pts = cxPoints(D),
     ts = D.from && cxFromTS(D.from);
@@ -158,26 +162,32 @@ function cxErrors(D, st) {
   if (w) L.push(w);
   return L;
 }
-// why Custom Spells can't be made (create) or used now
-function cxCreateBlock(st, create) {
-  if (regRule(st, "magicNull")) return "Incompatible with Magic Null";
-  const own = (st.chars || []).filter(o => BYKEY[o.key] && BYKEY[o.key].n === CX_SOUL);
-  if (own.length && own.every(o => o.on === false || o.rent)) return "S.P.E.L.L Creation is Disabled";
-  if (create && !hasName(st, CX_SOUL)) return "Needs S.P.E.L.L Creation";
+// why Custom Spells (kind "phys": Custom Physicals) can't be made (create) or used now
+function cxCreateBlock(st, create, kind) {
+  const soul = cxSoul(kind),
+    lab = kind === "phys" ? soul : "S.P.E.L.L Creation";
+  if (kind !== "phys" && regRule(st, "magicNull")) return "Incompatible with Magic Null";
+  const own = (st.chars || []).filter(o => BYKEY[o.key] && BYKEY[o.key].n === soul);
+  if (own.length && own.every(o => o.on === false || o.rent)) return lab + " is Disabled";
+  if (create && !hasName(st, soul)) return "Needs " + lab;
   return "";
 }
+const cxSoul = kind => (kind === "phys" ? CXP_SOUL : CX_SOUL);
+const cxNameOf = s =>
+  String(s || "")
+    .trim()
+    .replace(/[|{}#\[\]]/g, "")
+    .slice(0, 60);
 // ---- a clean copy of a definition (from the form or a file): only known fields, no zeros
 function cxClean(x) {
   const int = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.trunc(+v) || 0)),
     set = (o, L) => Object.fromEntries(L.filter(k => (o || {})[k]).map(k => [k, true])),
     nums = (o, L, lo, hi) => Object.fromEntries(L.map(k => [k, int((o || {})[k], lo, hi)]).filter(z => z[1]));
   x = x && typeof x === "object" ? x : {};
+  if (x.kind === "phys") return cxpClean(x);
   const D = {
     kind: "spell",
-    name: String(x.name || "")
-      .trim()
-      .replace(/[|{}#\[\]]/g, "")
-      .slice(0, 60),
+    name: cxNameOf(x.name),
     desc: String(x.desc || "").slice(0, 2000),
     off: OFFR.includes(x.off) ? x.off : "ATT",
     def: CX_DEFS.includes(x.def) ? x.def : "EVA",
@@ -209,7 +219,8 @@ function cxClean(x) {
   return D;
 }
 // ---- registration: BYKEY / SR / FX_DEFS. Two different Spells of one name: the second is "<name> (2)"
-const cxEffTxt = D =>
+const cxEffTxt = D => (cxpIs(D) ? cxpEffTxt(D) : cxSpellTxt(D));
+const cxSpellTxt = D =>
   [
     D.from ? "the effect of " + BYKEY[D.from].n : "",
     ...CX_MAIN.filter(m => (D.main || {})[m[0]]).map(m => {
@@ -236,7 +247,8 @@ const cxEffTxt = D =>
     ),
     ...CX_MODS.filter(m => (D.mods || {})[m[0]]).map(m => sgn(D.mods[m[0]] * (m[0] === "DNEG" ? 5 : 1)) + " " + m[1])
   ].filter(Boolean);
-const cxMeta = D =>
+const cxMeta = D => (cxpIs(D) ? cxpMeta(D) : cxSpellMeta(D));
+const cxSpellMeta = D =>
   [
     "Custom",
     cxFriendly(D) ? "Neutral Action" : RNAME[D.off] + " Roll",
@@ -251,37 +263,41 @@ const cxUsed = (key, except) =>
   TABS.some(
     t =>
       (t.traits || []).some(x => x !== except && x.cdef && x.key === key) ||
-      (t.incoming || []).some(p => p.cdef && "Magic|" + p.cdef.name === key)
+      (t.incoming || []).some(p => p.cdef && cxKind(p.cdef) + "|" + p.cdef.name === key)
   );
+const cxKind = D => (cxpIs(D) ? "Physical" : "Magic"); // the book its entry belongs to
 function cxDrop(key) {
   const n = BYKEY[key].n;
   delete BYKEY[key];
   delete SR[n];
   delete FX_DEFS[n];
+  delete ABIL[n];
 }
 function cxReg(o) {
   if (!o || !o.cdef) return null;
   const D = (o.cdef = cxClean(o.cdef));
-  if (!D.name) D.name = "Custom Spell";
-  const same = JSON.stringify(D),
+  if (!D.name) D.name = cxpIs(D) ? "Custom Physical" : "Custom Spell";
+  const B = cxKind(D),
+    same = JSON.stringify(D),
     base = D.name;
   let n = base;
   for (let i = 2; ; i++) {
-    let was = BYKEY["Magic|" + n];
+    let was = BYKEY[B + "|" + n];
+    const other = BYKEY[(B === "Magic" ? "Physical|" : "Magic|") + n]; // SR and FX_DEFS go by name
     if (was && was.cdef && JSON.stringify(Object.assign({}, was.cdef, { name: base })) === same) break;
     if (was && was.cdef && !cxUsed(was.key, o)) {
       cxDrop(was.key);
       was = null;
     }
-    if (!E.some(e => e.n === n) && !was) break;
+    if (!E.some(e => e.n === n) && !was && !(other && other.cdef)) break;
     n = base.replace(/ \(\d+\)$/, "") + " (" + i + ")";
   }
   D.name = n;
-  const key = "Magic|" + n;
+  const key = B + "|" + n;
   o.key = key;
   if (!BYKEY[key]) {
     BYKEY[key] = {
-      b: "Magic",
+      b: B,
       g: D.cat,
       s: "",
       n,
@@ -291,14 +307,16 @@ function cxReg(o) {
       meta: "Active | " + cxMeta(D),
       x:
         (D.desc ? D.desc + "\n\n" : "") +
-        (CX_CATS[D.cat] || ["", ""])[1] +
+        (cxpIs(D) ? [CXP_METH[D.meth][1], CXP_CATS[D.cat][1]].join("\n") : (CX_CATS[D.cat] || ["", ""])[1]) +
         "\n" +
         cxEffTxt(D)
           .map(t => "- " + t)
           .join("\n")
     };
-    if (!cxFriendly(D)) SR[n] = cxSR(BYKEY[key].cdef);
-    FX_DEFS[n] = (tier, x) => cxCastFx(BYKEY[key].cdef, tier, x);
+    const D1 = BYKEY[key].cdef;
+    if (!cxFriendly(D)) SR[n] = cxpIs(D) ? cxpSR(D1) : cxSR(D1);
+    if (!cxpIs(D)) FX_DEFS[n] = (tier, x) => cxCastFx(D1, tier, x);
+    else if (D.who !== "Opponents") ABIL[n] = cxpABIL(D1);
   }
   return BYKEY[key];
 }
@@ -464,6 +482,7 @@ const cxNoWeight = (t, p) => !!(p && p.cxGyro) && (hasName(t, "Lead Weight") || 
 // ---- the effects on one character t: from A, at payload p (null: cast without a roll)
 // Doubled (Magnokinesis on a Charge, Hemokinesis on Bleed; music with Acoustikinesis), reversed (Vitakinesis on the Undead, Sanitization on Demonic)
 function cxScale(D, t, A, p) {
+  if (cxpIs(D)) return cxpScale(D, t, A);
   const main = [];
   if (
     (D.cat === "Magnokinesis" && (charged(t) || (p && p.cxCh))) ||
@@ -498,13 +517,13 @@ function cxHeal(t, amt) {
 function cxHurt(t, part, d, p) {
   return asTab(t, () => {
     const pt = C.parts.some(q => q.n === part) ? part : "Main Body",
-      r = recvAdj(D_PHYS(p) ? "ATT" : "SPELL", d, p || {}),
+      r = recvAdj(!p || D_PHYS(p) ? "ATT" : "SPELL", d, p || {}),
       n = Math.max(0, r.d);
     ST.hp[pt] = Math.max(0, C.hpOf(pt) - n);
     return pt + " −" + n + " HP" + r.txt;
   });
 }
-const D_PHYS = p => (cxOfP(p) || {}).cat === "Telekinesis";
+const D_PHYS = p => (cxOfP(p) || {}).cat === "Telekinesis" || cxpIs(cxOfP(p));
 function cxCD(t, pct) {
   if (t.simpleCloth || !(t.clothes || []).length) return "";
   let left = fl((computeFor(t).cd.max * Math.abs(pct)) / 100),
@@ -536,13 +555,13 @@ function cxInstant(D, t, A, p) {
     const r = cxCD(t, 20 * v("rep"));
     if (r) out.push(r);
   }
-  const mn = 10 * v("mana");
+  const mn = 10 * v("mana") * (D.cat === "Damage" ? 2 : 1); // Damage (Custom Physical): All Damage is Doubled
   if (mn > 0) {
     const b = manaHave(t);
     manaSpend(t, Math.min(b, mn));
     out.push("−" + Math.min(b, mn) + " Mana");
   } else if (mn < 0) out.push("+" + manaGain(t, -mn).n + " Mana");
-  const pp = 10 * v("pp") * (D.cat === "Erokinesis" ? 4 : 1);
+  const pp = 10 * v("pp") * (D.cat === "Erokinesis" || D.cat === "Perversion" ? 4 : 1);
   if (pp) {
     const b = t.cur.pp | 0;
     t.cur.pp = Math.max(0, Math.min(c.ppMax, b + pp));
@@ -553,7 +572,7 @@ function cxInstant(D, t, A, p) {
     ? p.cxDmg | 0
     : cxFriendly(D)
       ? D.main.dmg | 0
-        ? ((D.main.dmg | 0) + (C.stats.SD | 0)) * X.x * X.s
+        ? ((D.main.dmg | 0) + (cxpIs(D) ? 0 : C.stats.SD | 0)) * X.x * X.s * (D.cat === "Damage" ? 2 : 1)
         : 0
       : 0;
   if (d > 0)
@@ -568,6 +587,7 @@ function cxInstant(D, t, A, p) {
   }
   return out;
 }
+const cxTurns = D => (D.cat === "Roll Bonuses" ? 2 : 1);
 // what lasts: Roll Modifiers, AP / WC / Corruption, Immunity, Strip Protection (1 Turn, or while Sustained)
 function cxLasting(D, t, A, p) {
   const X = cxScale(D, t, A, p),
@@ -635,6 +655,7 @@ function cxFields(D, t, A, p, tier) {
   if (!(f.immune || []).length) delete f.immune;
   return { f: any ? f : null, txt };
 }
+const CX_NONE = "nothing to change";
 // cast without a roll (effects.js castFx): the effect fields for t
 function cxCastFx(D, tier, x) {
   if (!x || !x.apply) return cxLasting(D, (x && x.target) || ST, ST);
@@ -647,8 +668,8 @@ function cxCastFx(D, tier, x) {
   const did = cxInstant(D, t, ST, null),
     r = cxFields(D, t, ST, null, tier),
     all = did.concat(r.txt).filter(Boolean).join(", ");
-  if (!r.f && D.dur !== "Sustained") return { skip: all || "nothing to change" };
-  return Object.assign({ turns: D.dur === "Sustained" ? null : 1, note: cxEffTxt(D).join("; ") }, r.f || {}, {
+  if (!r.f && D.dur !== "Sustained") return { skip: all || CX_NONE };
+  return Object.assign({ turns: D.dur === "Sustained" ? null : cxTurns(D), note: cxEffTxt(D).join("; ") }, r.f || {}, {
     did: all
   });
 }
@@ -711,6 +732,14 @@ function cxStatuses(D, p) {
   for (const n in D.stat || {}) {
     const k = D.stat[n] | 0,
       spec = !!CX_SPEC[n];
+    if (k && cxpIs(D) && CXP_PHYS[n]) {
+      const at = ["LEW", "VIO"].includes(p.type) ? ZONE_PART[p.zone] || part : part;
+      if (p.pct != null && p.pct > 1 - 0.2 * k + 1e-9)
+        out.push(
+          physStatusLand(Object.assign({}, p, { pstat: n, pstatG: 1, statusSure: 0, part: at })).replace(/^ · /, "")
+        );
+      continue;
+    }
     if (!k || ST.status.some(s => s.name === n)) continue;
     const pc = spec ? p.defPct : p.pct;
     if (spec ? !(pc != null && pc <= 0.2 * k + 1e-9) : !(pc != null && pc > 1 - 0.2 * k + 1e-9)) continue;
@@ -761,7 +790,17 @@ const CX_KEYS = [
   "noArmor",
   "sonic",
   "shatter",
-  "pct"
+  "pct",
+  "cxSen100",
+  "cxVib",
+  "cxStageX",
+  "cxTwoEsc",
+  "cxOil",
+  "cxLead",
+  "cxWith",
+  "doubleSens",
+  "tossInto",
+  "tossAir"
 ];
 const cxCarry = p => Object.fromEntries(CX_KEYS.filter(k => p[k] !== undefined).map(k => [k, p[k]]));
 function cxCarried(p, s) {
@@ -1021,14 +1060,22 @@ function cxEditor(st, kind) {
         : "";
     })
     .join("");
-  const x = st.ui.cx;
+  const x = st.ui.cx && (st.ui.cx.kind || "spell") === kind ? st.ui.cx : null,
+    ph = kind === "phys";
   if (!x)
-    return `<div class="cx">${list}<button class="sm primary" data-a="cxNew" ${cxCreateBlock(st, 1) ? "disabled" : ""}>Create a Custom Spell</button><span class="tiny muted">Each one is a Magic Trait and takes a Trait Point.</span></div>`;
+    return `<div class="cx">${list}<button class="sm primary" data-a="cxNew" data-k="${kind}" ${cxCreateBlock(st, 1, kind) ? "disabled" : ""}>Create a Custom ${ph ? "Physical" : "Spell"}</button><span class="tiny muted">Each one is a ${ph ? "Physical" : "Magic"} Trait and takes a Trait Point.</span></div>`;
   const D = cxClean(Object.assign({}, x, { dh: hasName(st, "Divine Healer") })),
     pts = cxPoints(D),
     err = cxErrors(D, st),
     fr = cxFriendly(D),
     ts = D.from ? cxFromTS(D.from) : null;
+  const foot = `${err.map(t => `<div class="bbwarn">⚠ ${esc(t)}</div>`).join("")}
+    <div class="cxbtn"><button class="primary" data-a="cxSave" ${err.length ? "disabled" : ""}>${x.id ? "Save the changes" : ph ? "Add the Physical" : "Add the Spell"}</button><button data-a="cxCancel">Cancel</button></div>`,
+    top =
+      costs => `<div class="cxtop"><label class="bxtile"><span class="bprtk">Name</span>${txt("ui.cx.name", x.name, 'maxlength="60" aria-label="Name"')}</label><div class="cxsum"><b class="num">${pts}</b><span class="tiny muted">of 100 Points</span><b>${esc(cxTier(D))}</b><span class="tiny muted">${costs}</span></div></div>
+    <label class="bxtile"><span class="bprtk">Description</span><textarea data-bind="ui.cx.desc" rows="2" aria-label="Description">${esc(x.desc || "")}</textarea></label>`;
+  if (ph)
+    return `<div class="cx">${list}<div class="cxed">${top(cxpAP(D, st) !== cxpBaseAP(D) ? cxpAP(D, st) + " AP with Mastery" : "Action Cost")}${cxpForm(st, x, D)}${foot}</div></div>`;
   const stat = L =>
     Object.entries(L)
       .map(([k, v]) => cxNum("ui.cx.stat." + k, D.stat[k], k, v + " Points for each 20%", 0, 5))
@@ -1092,13 +1139,19 @@ function cxEditor(st, kind) {
   </div></div>`;
 }
 // the Soul is lent by an Item (Endow, Bestow, Gift): no row of its own, so the builder is in the Traits card
-const cxLentUI = (st, tab) =>
-  tab === "Magic" && hasName(st, CX_SOUL) && !st.chars.some(o => BYKEY[o.key] && BYKEY[o.key].n === CX_SOUL)
-    ? `<div class="bbopt bbreg">${cxEditor(st, "spell")}</div>`
+const cxLentUI = (st, tab) => {
+  const kind = tab === "Magic" ? "spell" : tab === "Physical" ? "phys" : "",
+    soul = cxSoul(kind);
+  return kind && hasName(st, soul) && !st.chars.some(o => BYKEY[o.key] && BYKEY[o.key].n === soul)
+    ? `<div class="bbopt bbreg">${cxEditor(st, kind)}</div>`
     : "";
+};
 Object.assign(ENC_ACT, {
-  cxNew() {
-    ST.ui.cx = cxBlank();
+  cxNew(el) {
+    ST.ui.cx =
+      el && el.dataset.k === "phys"
+        ? Object.assign(cxBlank(), { kind: "phys", cat: "Damage", meth: "Arms", item: {}, dance: "" })
+        : cxBlank();
     commit();
   },
   cxCancel() {
@@ -1117,7 +1170,10 @@ Object.assign(ENC_ACT, {
     if (!D || cxErrors(D, ST).length) return;
     const t = cxAdd(ST, D, x.id);
     delete ST.ui.cx;
-    log((x.id ? "Changed: " : "Custom Spell: ") + BYKEY[t.key].n, cxTier(D) + " (" + cxPoints(D) + " Points)");
+    log(
+      (x.id ? "Changed: " : cxpIs(D) ? "Custom Physical: " : "Custom Spell: ") + BYKEY[t.key].n,
+      cxTier(D) + " (" + cxPoints(D) + " Points)"
+    );
     commit();
   },
   async cxDel(el) {
@@ -1137,7 +1193,7 @@ function cxAdd(st, D, id) {
   } else {
     o = { id: uid(), key: "", tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true, cdef: D };
     // Endow: "Spells created do not count towards their Trait Total, but can only be used while Item is Equipped"
-    if (endowOn(st, CX_SOUL)) {
+    if (endowOn(st, cxSoul(D.kind))) {
       o.free = true;
       o.endow = 1;
     }

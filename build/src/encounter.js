@@ -1522,7 +1522,7 @@ function buildPayload(info, type, t, multi, tC) {
   if (type === "CUR" && info.relent > 0) P.relent = info.relent; // Relentless: the Bonus is kept, but not in the Curse's Strength (bc.js curseLanded)
   if (info.disoHi != null) P.disoHi = info.disoHi; // Disoriented attacker: the higher roll's total
   itemAimDef(P);
-  if (!info.sr) pePayload(P, type);
+  if (!info.sr || info.sr.cxp) pePayload(P, type);
   if (type === "GRA" && R.placeId) {
     const o = ST.items.find(x => x.id === R.placeId); // Place an Item (take.js placeRoll)
     if (o) {
@@ -1966,6 +1966,10 @@ function sensLand(p) {
   ST.cur.sensFrom = p.fromId; // who forced it (Corruption tracking, Healslut, War Trophy)
   if (p.anima) ST.cur.sensAnima = 1;
   if (p.penAt != null) R.penAt = p.penAt;
+  if (p.cxSen100) {
+    ST.cur.cxSen100 = 1; // Sensitivity (Custom Physical): made with a d100
+    C = compute(ST);
+  }
   try {
     doSensRoll(ex, "from " + p.from);
   } finally {
@@ -1977,13 +1981,17 @@ function sensLand(p) {
       mc = A ? milkContact(A, ST, false) : "";
     if (mc) msg += mc.slice(3) + " · ";
   }
-  /* the sprayed Milk touches whoever stimulated them */ if (p.doubleSens) {
+  /* the sprayed Milk touches whoever stimulated them */ for (let k = p.doubleSens | 0; k > 0; k--) {
     if (p.ppX) ST.cur.ppX = p.ppX;
     if (p.anima) ST.cur.sensAnima = 1;
     if (top != null) ST.cur.sensTop = top;
     if (p.rawDice && p.rawRoll != null) ST.cur.sensPct = p.rawRoll / p.rawDice;
     if (p.nePl) ST.cur.sensNe = p.nePl;
     doSensRoll(ex, "from " + p.from + " (second roll)");
+  }
+  if (p.cxSen100) {
+    delete ST.cur.cxSen100;
+    C = compute(ST);
   }
   R.cloth = kc;
   msg +=
@@ -2649,7 +2657,8 @@ const ENC_ACT = {
           was = ST.pen[h] | 0,
           noStr = was > 0 && was < 5 && !p.oneStage && !(p.done || []).includes("STR");
         // Mouth Onahole, Lubricated (twoStage): a Successful Violate Roll advances Two Stages
-        ST.pen[h] = Math.min(lim, was + (noStr || p.twoStage ? 2 : 1));
+        // Dildos / Onaholes of a Custom Physical (cxStageX): the advancement is Doubled
+        ST.pen[h] = Math.min(lim, was + (noStr || p.twoStage ? 2 : 1) * (p.cxStageX || 1));
         // Combined Violate: +1 Stage per Additional Action (to the hole's limit); once at Stage 5+, +4 to their Sensitivity Roll instead
         let cmbTxt = "";
         if (p.acts > 1) {
@@ -2711,7 +2720,7 @@ const ENC_ACT = {
       // Lewd Healing: "An Ally makes the Character Roll for Sensitivity" / "Character makes an Ally Roll for Sensitivity"
       if (A1 && A1 !== ST && isAlly(A1, ST) && (regRule(A1, "lewdHealing") || regRule(ST, "lewdHealing")))
         ST.cur.lewdHeal = 1;
-      if (p.zone === "O" && !p.sr && !p.noSens && !oralSensOk(ST, tabOf(p.fromId))) {
+      if (p.zone === "O" && (!p.sr || cxpIs(p.cdef)) && !p.noSens && !oralSensOk(ST, tabOf(p.fromId))) {
         p.noSens = 1;
         p.oralNo = 1;
       } // Oral: no Pleasure or Sensitivity Roll (Base Mechanics)
@@ -2737,8 +2746,8 @@ const ENC_ACT = {
       const r = (ST.peApplied || []).find(q => q.id === p.peIn),
         h = holeFor(p.zone);
       if (r && h && h in ST.pen) {
-        const mx = peMeta(BYKEY[r.key]).maxStage || 5; // "Max Penetration: Stage 5" on every held piece
-        r.stage = Math.min(mx, Math.max((r.stage | 0) + 1, ST.pen[h] | 0));
+        const mx = Math.max(p.cxVib | 0, peMeta(BYKEY[r.key]).maxStage || 5); // "Max Penetration: Stage 5" on every held piece
+        r.stage = Math.min(mx, Math.max((r.stage | 0) + (p.cxStageX || 1), ST.pen[h] | 0));
         ST.pen[h] = r.stage;
         msg +=
           " · " +

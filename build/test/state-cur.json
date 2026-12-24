@@ -1849,6 +1849,29 @@
    "cleared": [
     "battleEnd"
    ]
+  },
+  "cxMoveNext": {
+   "lifetime": "battle",
+   "note": "AP for Changing Positions a Custom Physical (Movement) gives on their next Turn",
+   "cleared": [
+    "turnStart",
+    "battleEnd"
+   ]
+  },
+  "cxNoAct": {
+   "lifetime": "battle",
+   "note": "the Turn a Survival Custom Physical was used: no Active Actions in it",
+   "cleared": [
+    "turnStart",
+    "battleEnd"
+   ]
+  },
+  "cxSen100": {
+   "lifetime": "battle",
+   "note": "set around a Sensitivity Roll a Custom Physical (Sensitivity) forces: a d100",
+   "cleared": [
+    "sensLand"
+   ]
   }
  }
 }

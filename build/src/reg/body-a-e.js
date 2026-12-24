@@ -1085,19 +1085,23 @@ REG("Come Get Some", {
       TABS.filter(
         t => t !== ST && !isAlly(t, ST) && !L.includes(t) && hasName(t, "Codependency") && L.some(u => isAlly(u, t))
       ).forEach(t => L.push(t));
+      // a Musical Instrument at a Pitch of 8 Or Higher: "Requires 2 AP to ignore"
+      const ig = pitchIn(ST, 8, Infinity) ? 2 : 1;
       L.forEach(t => {
         const o = fxNamed(t, "Come Get Some");
         if (o) {
           o.mods.OFF = (o.mods.OFF | 0) + 5;
           o.turns = 3;
+          if (o.flags) o.flags.ignoreAP = ig;
+          o.note = "Must target " + tabName(ST) + " (spend " + ig + " AP to ignore)";
         } else
           addEffect(t, {
             name: "Come Get Some",
             src: tabName(ST),
             mods: { OFF: 5 },
             turns: 3,
-            flags: { taunt: TAB_ID(ST), ignoreAP: 1 },
-            note: "Must target " + tabName(ST) + " (spend 1 AP to ignore)"
+            flags: { taunt: TAB_ID(ST), ignoreAP: ig },
+            note: "Must target " + tabName(ST) + " (spend " + ig + " AP to ignore)"
           });
       });
       return "Taunted " + L.map(tabName).join(", ");

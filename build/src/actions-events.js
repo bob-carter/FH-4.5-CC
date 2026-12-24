@@ -1827,7 +1827,7 @@ function peMultiEscape(st, part) {
     if (!(r.boundParts || []).includes(part) && r.part !== part) continue;
     const e = BYKEY[r.key],
       RA = e && (REGS[e.n] || {}).applied,
-      need = RA && typeof RA.escNeed === "function" ? RA.escNeed(st, r) | 0 : 1;
+      need = Math.max(r.escNeed | 0, RA && typeof RA.escNeed === "function" ? RA.escNeed(st, r) | 0 : 1);
     if (need > 1) return { n: e.n, need };
   }
   return null;
@@ -2064,7 +2064,7 @@ Object.assign(ACT, {
     // applied.escNeed: how many successful Escapes it needs within one turn (Bodysack, Titanium Carbon Fiber Net)
     {
       const RA = (REGS[e.n] || {}).applied,
-        need = RA && typeof RA.escNeed === "function" ? RA.escNeed(ST, r) | 0 : 1;
+        need = Math.max(r.escNeed | 0, RA && typeof RA.escNeed === "function" ? RA.escNeed(ST, r) | 0 : 1); // r.escNeed: Collars (The Art of War)
       if (t >= str && need > 1) {
         if (r.escTurn !== ST.cur.turn) {
           r.escTurn = ST.cur.turn;

@@ -86,7 +86,7 @@ function shieldTake(o, p, res, dub) {
   const ep = itemElemProof(ST, o, p);
   if (ep) return "blocked with " + itemName(o) + " (" + ep + ")";
   const fulgur = (p.imbue || []).some(n => /^Fulgur/.test(n)) && !(dub && o.fulgImb);
-  const dn = dnD && !fulgur && dnOn() ? dnRoll("shield", dnD) : 0,
+  const dn = dnD && !fulgur && dnOn() ? dnRoll("shield", dnD) * (fxFlag(ST, "cxShieldDN") ? 2 : 1) : 0, // Turtle (The Art of War)
     d = Math.max(0, (p.dmg | 0) - dn),
     out = [];
   if (dnD0 && !fulgur) dsMeet(p, { o });

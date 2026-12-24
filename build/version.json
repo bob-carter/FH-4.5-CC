@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.285.0",
+  "version": "0.7.286.0",
   "changelog": [
+    {
+      "v": "0.7.286.0",
+      "date": "2026-12-24",
+      "notes": [
+        "The Art of War works: a Custom Physical builder in the Soul's row on the Build page (Points and AP Cost shown as you choose).",
+        "Custom Physicals are Physical Traits: rolled ones are under the special rolls, ones for yourself or an Ally under Abilities (no Roll).",
+        "Every Method, Category, Item Use, Main Stat, Status Effect and Roll Modifier applies by itself.",
+        "A Custom Physical marked as a Dance is Doubled with Headphones or a Musical Instrument.",
+        "Mastery and Endow (Tsukumogami) for The Art of War work.",
+        "Musical Instrument: its Weight now sets its HP (2 to 64) and counts toward Weight Capacity; at a Pitch of 8 Or Higher, ignoring Come Get Some costs 2 AP."
+      ]
+    },
     {
       "v": "0.7.285.0",
       "date": "2026-12-24",

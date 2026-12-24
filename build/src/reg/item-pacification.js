@@ -42,7 +42,7 @@ function peRowUI(r, j) {
   if (R.stack)
     h += `<label class="inline">Applications ${sel(
       `peApplied.${j}.stk`,
-      Array.from({ length: R.stack }, (_, k) => [k + 1, String(k + 1)]),
+      Array.from({ length: Math.max(R.stack, r.stkMax | 0) }, (_, k) => [k + 1, String(k + 1)]),
       Math.max(1, r.stk | 0),
       'style="width:auto"'
     )}</label>`;

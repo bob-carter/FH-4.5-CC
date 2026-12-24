@@ -1,10 +1,5 @@
 {
  "//": "The sheet's ⚠ markers, worded by hand (checked against the code 2026-12-23). build.js builds window.IMPL from the report's open entries, then the partial table (report-notes.json), then this file, then the claims ledger's gaps for any entry none of these cover. s = open (manual: the sheet does nothing) / partial (partly manual) / narrative (manual, GM); w = what the sheet applies; m = what the player applies by hand (ends with a full stop). null = the ledger still counts a gap here, but there is nothing for the player to do. The build lists an entry here once the ledger and the table have nothing left for it: remove it then, or give it keep: 1 (a ruling, or something the ledger doesn't count). An entry with a partial-table row takes its note from the row: don't word it here.",
- "The Art of War": {
-  "s": "open",
-  "w": "",
-  "m": "Build custom Physical Traits on paper (points, AP cost, rolls): the sheet has no Trait builder."
- },
  "Dramatic Call": {
   "s": "open",
   "w": "",

@@ -461,6 +461,7 @@ function doCombatRoll() {
   if (ts) key = ts.key;
   if (ts && !key && SR[ts.name] && SR[ts.name].spell && SR[ts.name].roll) key = SR[ts.name].roll;
   const sr = curSR();
+  if (sr && sr.cxp && cxpPart(sr.cxp)) R.part = cxpPart(sr.cxp); // a Custom Physical is made with its Method's part
   // a Trait Spell whose record applies it in one go (its spell slot: Fling rolls its own Attack) is cast, not rolled
   if (ts && !sr && SPELL_FX[ts.name]) key = null;
   if (type.startsWith("SR:") && !sr) {
@@ -1036,6 +1037,11 @@ function doCombatRoll() {
     raw = Math.max(raw, ...more);
     R.feint = false;
   }
+  if (sr && sr.cxp && !swift) {
+    const [r, t] = cxpRaw(sr.cxp, raw, dice);
+    raw = r;
+    if (t) lines.push(t);
+  }
   if (key) {
     const dn = fxDiceVs(key, dice)[1];
     if (dn) lines.push(dn);
@@ -1046,7 +1052,9 @@ function doCombatRoll() {
     lines.push(rollBreakdown(C.g("CHA").list));
   }
   if (sk) {
-    const tt = C.g(sk);
+    const mk = (sr && sr.modKey && sr.modKey()) || sk, // the Modifiers of a Different Roll (Deception)
+      tt = C.g(mk);
+    if (mk !== sk) lines.push("Modifiers of " + RNAME[mk]);
     add = tt.add;
     mul = tt.mul;
     div = tt.div;
@@ -1167,6 +1175,12 @@ function doCombatRoll() {
       lines.push(sgn(b[0]) + " " + b[1]);
     }
   }
+  ((sr && sr.factor && sr.factor()) || []).forEach(([m, v, t]) => {
+    mul += m;
+    div += v;
+    lines.push((m ? "×" + m : "÷" + v) + " " + t);
+    mulL.push({ src: t, op: m ? "*" : "/", v: m || v });
+  });
   const mo = soulRec(ST, "Master of One"); // their own, or an item's (Endow: the roll picked on the item)
   if (swift) lines.push("Swift Form: rolled with Evasion dice & modifiers");
   let factor = factorOf(mul, div);
@@ -1366,7 +1380,7 @@ function doCombatRoll() {
     const s = C.stats;
     let epd = s.EPD;
     const weps = ST.items.filter(i => i.eq && itemIs(i, "weapon"));
-    if (R.weapon && !R.breathless) {
+    if (R.weapon && !R.breathless && !(sr && sr.allWeapons)) {
       const all = weps.reduce((a, o) => a + itemEPD(o), 0);
       const w = weps.find(o => o.id === R.weapon);
       epd = s.EPD - all + (w ? itemEPD(w) : 0);
@@ -1791,12 +1805,13 @@ function doCombatRoll() {
       (imb.length ? " (imbued: " + imb.join(", ") + ")" : "") +
       " set on your position";
   }
-  if (type === "ATT" && R.weapon) {
+  if ((type === "ATT" || (sr && sr.cxp && key === "ATT")) && R.weapon) {
     const wo = ST.items.find(o => o.id === R.weapon);
     const t2 = wo && tierOf(BYKEY[wo.key], wo, 2);
     if (t2 && /^Ranged/.test(t2[0]) && trkGet(ST, "ammo")) {
-      trkAdd(ST, "ammo", -1);
-      dmgTxt += " · −1 Ammo (" + trkGet(ST, "ammo") + " left)";
+      const n = cxpItem("unload") ? trkGet(ST, "ammo") : 1;
+      trkAdd(ST, "ammo", -n);
+      dmgTxt += " · −" + n + " Ammo (" + trkGet(ST, "ammo") + " left)";
     }
   }
   if (spell || ts) cyAbsorb(ST, spCost, rollTargets());
@@ -1875,6 +1890,7 @@ function doCombatRoll() {
         })
       : "";
   if (sent) {
+    if (sr && sr.dmgAdd) dmgTxt += sr.dmgAdd(); // damage a special roll adds for each target after the total above
     dmgTxt += sent;
     delete ST.cur.unavoidNext;
   }
