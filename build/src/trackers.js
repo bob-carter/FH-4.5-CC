@@ -343,6 +343,7 @@ function ejacOutsideIn(st, t, cause, legs) {
 
 // ---- traps on a position (Devious Trap, Rune Trap): triggered when an opponent enters or leaves that group
 function placeTrap(kind, info) {
+  if (terrBuried(ST) > 1) ["total", "str", "ev"].forEach(k => info[k] && (info[k] *= 2)); // Buried Surprise (reg/terrain.js)
   (ENC.traps = ENC.traps || []).push(
     Object.assign({ id: uid(), kind, owner: TAB_ID(ST), ownerName: tabName(ST), group: (groupOf(ST) || {}).id }, info)
   );

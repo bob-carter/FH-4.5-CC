@@ -477,9 +477,10 @@
    "cleared": []
   },
   "grown": {
-   "lifetime": "turn",
+   "lifetime": "battle",
+   "note": "Overgrown: hid in the Vegetation this Battle",
    "cleared": [
-    "turnStart"
+    "battleEnd"
    ]
   },
   "growTo": {
@@ -1620,9 +1621,11 @@
    "cleared": []
   },
   "ate": {
-   "lifetime": "saved",
-   "note": "a Consumable or Concoction taken since the last Rest (Tool Conversion's Sanitize)",
-   "cleared": []
+   "lifetime": "battle",
+   "note": "Edible: ate the Vegetation this Battle",
+   "cleared": [
+    "battleEnd"
+   ]
   },
   "orgFresh": {
    "lifetime": "saved",
@@ -2144,6 +2147,30 @@
    "cleared": [
     "battleEnd"
    ]
+  },
+  "climb": {
+   "lifetime": "battle",
+   "note": "Hard Climb: the Terrain they were made to Occupy",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "unstab": {
+   "lifetime": "battle",
+   "note": "Unstable: their next Evasion Roll is Disabled",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "pit": {
+   "lifetime": "saved",
+   "note": "Pit: the one they are in (its Damage is dealt once)",
+   "cleared": []
+  },
+  "noNoise": {
+   "lifetime": "saved",
+   "note": "Noise Pollution: Animal Ears Disabled, set every commit",
+   "cleared": []
   }
  }
 }

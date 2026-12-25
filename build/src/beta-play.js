@@ -188,7 +188,9 @@ function bpWhere(p) {
   return p.cloth
     ? p.cloth.part + " clothing (" + p.cloth.name + (p.cloth.whole ? ", whole piece" : "") + ")"
     : p.item
-      ? "your item: " + p.item.name + (p.item.dropped ? " (dropped)" : "")
+      ? terrItem(p)
+        ? "the Terrain " + p.item.name
+        : "your item: " + p.item.name + (p.item.dropped ? " (dropped)" : "")
       : p.type === "VIO"
         ? holeFor(p.zone) || ZONENAME[p.zone] || p.zone
         : p.type === "LEW"
@@ -241,11 +243,13 @@ function bpReact(s, T) {
       contests = contestKeys(p, next);
     const land = p.cloth
       ? clothOutText(p)
-      : p.textSpell && p.type === "ATT"
-        ? p.textSpell + " takes effect (see its rule text)"
-        : OUT_TEXT[p.type]
-          ? OUT_TEXT[p.type](p)
-          : p.label;
+      : terrItem(p)
+        ? (p.dmg | 0) + " damage to " + p.item.name
+        : p.textSpell && p.type === "ATT"
+          ? p.textSpell + " takes effect (see its rule text)"
+          : OUT_TEXT[p.type]
+            ? OUT_TEXT[p.type](p)
+            : p.label;
     const need = ST.id.type === "Enemy" ? "more than " + p.total : p.total + " or more";
     // Damage Negation is the last reaction: offered as the main answer once nothing is left to contest with
     const dnL = auto("dnAuto") || p.dnRolled ? [] : dnPlan(p),

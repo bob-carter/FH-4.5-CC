@@ -253,6 +253,7 @@ const offKeys = st => {
   });
   // a Frequency / Scent Dial set to off (reg/cymods.js)
   const D = (st.cur || {}).dialOff;
+  if ((st.cur || {}).noNoise) E.filter(e => e.n === "Animal Ears").forEach(e => s.add(e.key)); // Noise Pollution (reg/terrain.js)
   if (D) E.filter(e => D.includes(e.n)).forEach(e => s.add(e.key));
   return s;
 };

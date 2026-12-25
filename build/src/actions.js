@@ -1201,6 +1201,12 @@ function doCombatRoll() {
     lines.push((m ? "×" + m : "÷" + v) + " " + t);
     mulL.push({ src: t, op: m ? "*" : "/", v: m || v });
   });
+  terrRollX(ST, key, !!spell || !!ts).forEach(([m, v, t]) => {
+    mul += m;
+    div += v;
+    lines.push((m ? "×" + m : "÷" + v) + " " + t);
+    mulL.push({ src: t, op: m ? "*" : "/", v: m || v });
+  });
   const mo = soulRec(ST, "Master of One"); // their own, or an item's (Endow: the roll picked on the item)
   if (swift) lines.push("Swift Form: rolled with Evasion dice & modifiers");
   let factor = factorOf(mul, div);

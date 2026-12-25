@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.312.0",
+  "version": "0.7.313.0",
   "changelog": [
+    {
+      "v": "0.7.313.0",
+      "date": "2026-12-25",
+      "notes": [
+        "Terrain, part 3: every Type and Special Property of Land, Vegetation and Artificial Terrain. The character's card has the buttons: Hide (Overgrown), Climb the Canopy, Eat (Edible) and Climb out (Hard Climb).",
+        "Rock Formations, Trees and Urban Obstructions take the Attacks of Far and Distant Opponents for whoever is Near them. They and Destructible Terrain have HP set in the Terrain window and are removed at 0.",
+        "Medium and Massive Artificial Terrain has Entrances, which limit how many separate Positions there can be Near it."
+      ]
+    },
     {
       "v": "0.7.312.0",
       "date": "2026-12-25",

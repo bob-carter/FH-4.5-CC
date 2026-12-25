@@ -134,6 +134,7 @@ const pileChip = o =>
   BYKEY[o.key] && BYKEY[o.key].g === "Pacification Equipment" ? '<span class="chip">PE</span>' : "";
 function rangeBetween(a, b) {
   if (a !== b && PP_FEED && (a === PP_FEED || b === PP_FEED)) return "Near"; // through a Poppet
+  if (a !== b && terrCanopy(a, b)) return "Far"; // Tall Canopy
   return a === b ? "Self" : relOf(groupOf(a), groupOf(b));
 }
 function sideOf(st) {
@@ -496,6 +497,16 @@ async function moveTo(st, tg, to) {
       commit();
       return;
     }
+  }
+  if (to === "Near" && terrLost(st)) {
+    st.log.unshift({
+      title: "Move Near",
+      body: "Lost: a 2 on the 2 Sided Dice, they stay where they are · −" + cost + " AP",
+      turn: st.cur.turn,
+      t: Date.now()
+    });
+    commit();
+    return;
   }
   if ((challenged || hz) && st.cur.inBattle && moveChalStart(st, g, tg, to, d, hz)) {
     commit();

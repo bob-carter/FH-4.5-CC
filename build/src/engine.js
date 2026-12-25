@@ -1869,9 +1869,14 @@ function compute(st) {
         add("AP", -down.length, "Tentacle AP lost (" + why + ")");
       }
       allTentDown = !!multi && tP.length > 1 && tP.every(p => hpOf(p.n) <= 0);
+      if (!allTentDown && want > down.length && terrMaw(st)) {
+        C.apSpec.push({ src: "Tentacles", label: "Tentacle", ap: want - down.length, lost: "" });
+        add("AP", want - down.length, "Tentacle Maw (Terrain): Tentacle AP doubled");
+      }
     }
     // Hydra Type: the Number of Actions is the Number of Tentacles above Zero HP
-    if (abom && (abom[0].tier | 0) === 1 && tP.length) hydraAP = tP.filter(p => hpOf(p.n) > 0).length;
+    if (abom && (abom[0].tier | 0) === 1 && tP.length)
+      hydraAP = tP.filter(p => hpOf(p.n) > 0).length * (terrMaw(st) ? 2 : 1);
   }
   if (hasDW)
     for (const w of Object.values(st.cur.dwAdj || {}))

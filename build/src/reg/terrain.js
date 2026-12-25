@@ -36,18 +36,36 @@ const TERR_CAT = {
     types: {
       Flat: { mods: [["OFF", 2], ["EVA", 2]] }, // prettier-ignore
       Loose: { mods: [["OFF", -2], ["EVA", -2]] }, // prettier-ignore
-      Squishy: { mods: [["OFF", -5], ["EVA", -5]] } // prettier-ignore
+      Squishy: { mods: [["OFF", -5], ["EVA", -5]] }, // prettier-ignore
+      Unstable: { txt: "a bottom 20% Evasion Roll Disables their next one" },
+      Pit: { sizes: ["Small", "Medium", "Massive"], pit: 1 }
     },
-    props: {}
+    // prettier-ignore
+    props: {
+      "Buried Surprise": { sunk: 1, txt: "the Rolls of Rune, Gooey and Devious Traps and Caltrops doubled · Dropped Items take 1 more AP to retrieve" },
+      "Hard Climb": { sizes: ["Small", "Medium", "Massive"], txt: "whoever was made to Occupy it spends a whole Turn to Leave" },
+      "Rock Formation": { sizes: ["Tiny"], hp: 1, cover: 1, txt: "Far and Distant Opponents' Attacks on anyone Near it hit it instead" },
+      "Concentrated Miasma": { less: "Sacratus", txt: "Sacratus Damage and Rolls halved" },
+      "Concentrated Holiness": { less: "Malignus", txt: "Malignus Damage and Rolls halved" },
+      "Tentacle Maw": { txt: "Tentacle AP doubled" }
+    }
   },
   Vegetation: {
     color: "#4f8a4a",
     kind: "Type",
     types: {
       Grassland: { mods: [["OFF", 2], ["EVA", 2]] }, // prettier-ignore
-      Dense: { mods: [["OFF/", 2], ["EVA/", 2]] } // prettier-ignore
+      Overgrown: { txt: "Hide: Stealth, once per Battle" },
+      Dense: { mods: [["OFF/", 2], ["EVA/", 2]] }, // prettier-ignore
+      "Tall Canopy": { txt: "Climb for 1 AP: Far from Everyone and Attack doubled" }
     },
-    props: {}
+    // prettier-ignore
+    props: {
+      Edible: { txt: "Eat for 2 AP, once per Battle: half of Max Mana or Max HP" },
+      Magical: { mods: [["BAR*", 2]], txt: "Spell Rolls doubled" },
+      Lost: { txt: "moving to Near only works on a 1 of a d2" },
+      Tree: { sizes: ["Tiny"], hp: 1, cover: 1, txt: "Far and Distant Opponents' Attacks on anyone Near it hit it instead" }
+    }
   },
   Artificial: {
     color: "#7a7f8c",
@@ -58,7 +76,16 @@ const TERR_CAT = {
       "Hard Concrete": { ap: ["Telekinesis", "Acoustikinesis"] },
       "Cold Metal": { ap: ["Magnokinesis", "Transmutation"] }
     },
-    props: { Cramped: { sizes: ["Small"], mods: [["OFF*", 2], ["EVA/", 2]] } } // prettier-ignore
+    // Entrances (Medium and Massive): how many Positions there are Near it
+    ents: { "Open Floor Plan": 4, "Three Way": 3, "Back Entrance": 2, "One Exit": 1 },
+    // prettier-ignore
+    props: {
+      Smog: { each: -2, txt: "−2 to All Rolls for every Bestial Characteristic" },
+      "Noise Pollution": { txt: "Animal Ears Disabled" },
+      Destructible: { hp: 1, txt: "can be Attacked and Destroyed" },
+      Cramped: { sizes: ["Small"], mods: [["OFF*", 2], ["EVA/", 2]] },
+      "Urban Obstruction": { sizes: ["Tiny"], hp: 1, cover: 1, txt: "Far and Distant Opponents' Attacks on anyone Near it hit it instead" }
+    }
   }
 };
 const terrList = () => ENC.terrain || [];
@@ -129,6 +156,8 @@ const terrNear = st => {
 };
 // after every change (encNormalize): places that are gone, depths past the Size, groups Near a Tiny or Small Terrain joined into one,
 // and who Occupies what (anyone Far or Distant from an Edge is inside; leaving a Terrain ends Occupying it)
+// somebody up in the Canopy (Tall Canopy): a Position of their own
+const terrUp = g => (g.members || []).some(m => tabOf(m) && fxFlag(tabOf(m), "canopy"));
 function terrNormalize() {
   const ok = x => {
     const T = terrBy(x.at);
@@ -144,7 +173,7 @@ function terrNormalize() {
   terrList()
     .filter(T => TERR_MAX[T.size] === 0)
     .forEach(T => {
-      const L = ENC.groups.filter(g => g.at === T.id);
+      const L = ENC.groups.filter(g => g.at === T.id && !terrUp(g));
       L.slice(1).forEach(g => {
         L[0].members.push(...g.members);
         g.members = [];
@@ -154,6 +183,25 @@ function terrNormalize() {
         }
       });
       if (L.length > 1) ENC.groups = ENC.groups.filter(g => g.members.length || g.keep);
+    });
+  // Entrances: past the limit, whoever came last joins the smallest Position there
+  terrList()
+    .filter(T => T.ent)
+    .forEach(T => {
+      const n = (TERR_CAT[T.cat].ents || {})[T.ent] || 99,
+        at = () =>
+          ENC.groups.filter(g => g.at === T.id && (g.dep || "Near") === "Near" && g.members.length && !terrUp(g));
+      for (let L = at(); L.length > n; L = at()) {
+        const x = L.find(g => ST && g.members.includes(TAB_ID(ST)) && g.members.length === 1) || L[L.length - 1],
+          y = L.filter(g => g !== x).sort((a, b) => a.members.length - b.members.length)[0];
+        y.members.push(...x.members);
+        x.members = [];
+        if ((ENC.piles || {})[x.id]) {
+          pileOf(y.id).push(...ENC.piles[x.id]);
+          delete ENC.piles[x.id];
+        }
+        ENC.groups = ENC.groups.filter(g => g.members.length || g.keep);
+      }
     });
   const O = (ENC.occ = ENC.occ || {});
   ENC.groups.forEach(g => {
@@ -240,6 +288,10 @@ function terrMoveWhy(st, tg, to) {
     T = terrBy(tg.id),
     L = terrChain(tg),
     o = terrIn(st);
+  if (fxFlag(st, "canopy")) return "is up in the Canopy: they climb down first (no AP)";
+  if (to === "Near" && tg !== g && tg.members && terrUp(tg))
+    return "can't reach someone up in the Canopy (they can climb it themselves)";
+  if (o && st.cur.climb === o.id && !L.includes(o)) return "must Leave " + o.name + " first (Hard Climb: a whole Turn)";
   for (const O of o ? terrChain(o) : []) {
     if (!terrOcc(st, O) || terrDep(g, O) === "Near" || terrDep(g, O) === "" || L.includes(O)) continue;
     return "must be Near the Edge of " + O.name + " to Leave it";
@@ -289,19 +341,34 @@ function terrEnter(st, T) {
   });
   return true;
 }
+// Hard Climb: made to Occupy it, in a battle
+const terrStuck = st => {
+  const T = terrIn(st);
+  return !!T && inBattle() && st.cur.climb === T.id && terrHas(terrFx(st), "Hard Climb");
+};
 function terrLeave(st) {
   const T = terrIn(st),
     g = groupOf(st),
-    w = terrHeld(st);
+    w = terrHeld(st),
+    terrWas = T && terrStuck(st);
   if (!T) return false;
   if (w) return (note(tabName(st) + ": " + w + "."), false);
   if (terrDep(g, T) !== "Near")
     return (note(tabName(st) + " must be Near the Edge of " + T.name + " to Leave it."), false);
+  if (terrStuck(st)) {
+    if ((st.cur.ap | 0) < (computeFor(st).stats.AP | 0))
+      return (
+        note(tabName(st) + ": climbing out of " + T.name + " takes a whole Turn (Hard Climb): no AP spent before it."),
+        false
+      );
+    st.cur.ap = 0;
+  }
+  delete st.cur.climb;
   const up = T.in && terrBy(T.at);
   if (up) ENC.occ[TAB_ID(st)] = up.id;
   else delete ENC.occ[TAB_ID(st)];
   encNormalize();
-  terrLog(st, "Terrain", "Leaves " + T.name + " (no AP)");
+  terrLog(st, "Terrain", "Leaves " + T.name + (terrWas ? " (Hard Climb: their whole Turn)" : " (no AP)"));
   return true;
 }
 // forced to Occupy by Another Character: these offer it for whoever they reached (or moved) Near a Terrain
@@ -332,6 +399,7 @@ function terrForceIn(t, T, name) {
     encNormalize();
   }
   terrPutIn(t, T);
+  if (terrHas(T, "Hard Climb")) t.cur.climb = T.id;
   terrLog(t, name, "forced to Occupy " + T.name);
 }
 // st makes f() with name: whoever it targeted or moved is offered (spells: abilities.js spellFx)
@@ -412,6 +480,13 @@ function terrMods(st) {
         const r = terrMod(st, k, v);
         if (r) out.push([r[0], r[1], T.name + " (Terrain" + (r[2] ? ": " + r[2] : "") + ")"]);
       });
+    if (o.each && !ig) {
+      const n = (st.chars || []).filter(
+          c => BYKEY[c.key] && BYKEY[c.key].g === "Non-Human" && BYKEY[c.key].s === "Bestial"
+        ).length,
+        r = n && terrMod(st, "ALL", o.each * n);
+      if (r) out.push([r[0], r[1], T.name + " (Terrain: " + n + " Bestial" + (r[2] ? ", " + r[2] : "") + ")"]);
+    }
     if (o.ap && (st.traits || []).some(t => BYKEY[t.key] && o.ap.includes(BYKEY[t.key].g)))
       out.push(["AP", 1, T.name + " (Terrain)"]);
   });
@@ -526,7 +601,7 @@ function terrRemove(T) {
 }
 
 // ---- in words
-const TERR_KEY = { OFF: "Offensive", EVA: "Evasion", AP: "AP" };
+const TERR_KEY = { OFF: "Offensive", EVA: "Evasion", AP: "AP", BAR: "Mana Barrier", ALL: "All Rolls" };
 const terrModTxt = L => {
   const by = {};
   L.forEach(([k, v]) => {
@@ -542,7 +617,10 @@ function terrTexts(T) {
     out.push(...terrModTxt(o.mods || []));
     if (o.ap) out.push("+1 AP with any " + o.ap.join(" or ") + " Trait");
     if (o.txt) out.push(o.txt);
+    if (o.pit) out.push(TERR_PIT[T.size] + " Physical Damage to All Body Parts when they fall in");
   });
+  const n = T.ent && TERR_CAT[T.cat].ents[T.ent];
+  if (n) out.push(n === 1 ? "everyone Near its Edge is Near each other" : "at most " + n + " Positions Near its Edge");
   return out;
 }
 const terrKind = T => (T.size === "All-Encompassing" ? T.size : T.cat + " · " + T.size);
@@ -665,13 +743,36 @@ function terrMeHTML(st) {
     i = TERR_R.indexOf(d),
     btn = (a, id, lab, pri, x) => `<button class="sm${pri ? " primary" : ""}" data-a="${a}" data-id="${id}" ${x || ""}>${esc(lab)}</button>`, // prettier-ignore
     B = [];
-  if (T && d === "Near") B.push(btn("terrLeave", T.id, "Leave", 1));
+  if (T && d === "Near")
+    B.push(
+      btn(
+        "terrLeave",
+        T.id,
+        terrStuck(st) ? "Climb out (a whole Turn)" : "Leave",
+        !terrHeld(st),
+        terrHeld(st) ? `disabled title="${esc(terrHeld(st))}"` : ""
+      )
+    );
   if (T && i > 0) B.push(btn("terrGo", T.id, "Toward the Edge (1 AP)", 1, `data-to="${TERR_R[i - 1]}"`));
   if (T && i < TERR_MAX[T.size]) B.push(btn("terrGo", T.id, "Go deeper (1 AP)", 0, `data-to="${TERR_R[i + 1]}"`));
   if (terrDiveIn(st)) {
     const w = terrDiveWhy(st);
     B.push(btn("terrDive", X.id, "Dive" + (w ? " (" + w + ")" : ": Stealth, 2 Turns"), 0, w ? "disabled" : ""));
   }
+  if (fxFlag(st, "canopy")) B.push(btn("terrDown", X.id, "Climb down", 1));
+  else if (terrType(st, "Tall Canopy")) B.push(btn("terrClimb", X.id, "Climb the Canopy (1 AP)", 0));
+  if (terrType(st, "Overgrown") && !fxFlag(st, "terrDive"))
+    B.push(
+      btn(
+        "terrHide",
+        X.id,
+        "Hide: Stealth" + (st.cur.grown ? " (used)" : ""),
+        0,
+        st.cur.grown || !inBattle() ? "disabled" : ""
+      )
+    );
+  if (terrHas(terrFx(st), "Edible") && inBattle() && !st.cur.ate)
+    B.push(btn("terrEat", "mm", "Eat: Mana (2 AP)", 0), btn("terrEat", "hp", "Eat: HP (2 AP)", 0));
   if (fxFlag(st, "iceT"))
     B.push(btn("terrIceEsc", X.id, "Break free: Escape Roll vs " + fxFlag(st, "iceT").flags.iceStr, 1));
   near.forEach(N => B.push(btn("terrEnter", N.id, "Enter " + N.name, !T)));
@@ -681,6 +782,7 @@ function terrMeHTML(st) {
         : terrModTxt(terrMods(st)).concat(ig[0] ? ["roll modifiers ignored: " + ig[1]] : [], terrOpts(A).map(o => o.txt))) // prettier-ignore
         .filter(Boolean)
     : [];
+  if (st.cur.unstab) act.push("their next Evasion Roll is Disabled (Unstable)");
   const pen = T && TERR_PEN[i] ? "−" + -TERR_PEN[i] + " Offensive to and from anyone neither in nor Near it" : "";
   const head = T
     ? `<b>In ${esc(T.name)}</b> · ${i > 0 ? d + " from the Edge" : "by the Edge"} · ${esc(T.type)}`
@@ -693,9 +795,12 @@ function terrMeHTML(st) {
 let TERR_D = null;
 const terrTypes = d => Object.entries(TERR_CAT[d.cat].types).filter(([, o]) => !o.sizes || o.sizes.includes(d.size)).map(x => x[0]); // prettier-ignore
 const terrProps = d => Object.entries(TERR_CAT[d.cat].props).filter(([, o]) => (!o.sizes || o.sizes.includes(d.size)) && (!o.types || o.types.includes(d.type))).map(x => x[0]); // prettier-ignore
+// Entrances (Choose One | Medium or Massive Terrain Only)
+const terrEnts = d => (["Medium", "Massive"].includes(d.size) ? Object.keys(TERR_CAT[d.cat].ents || {}) : []);
 function terrFit(d) {
   if (!terrTypes(d).includes(d.type)) d.type = terrTypes(d)[0];
   d.props = (d.props || []).filter(p => terrProps(d).includes(p));
+  if (!terrEnts(d).includes(d.ent)) d.ent = "";
 }
 const terrHpWanted = d => terrOpts(d).some(o => o.hp);
 function terrWheres(d) {
@@ -739,6 +844,13 @@ function terrDlg() {
           seg("prop", P, x => d.props.includes(x))
         )
       : ""
+  }${
+    terrEnts(d).length
+      ? row(
+          "Entrances",
+          seg("ent", terrEnts(d), x => x === d.ent)
+        )
+      : ""
   }${terrHpWanted(d) ? row("HP (decided by the GM)", `<input id="terrHp" type="number" min="1" value="${d.hpMax || 20}">`) : ""}${d.size === "All-Encompassing" ? "" : row("Where", `<select id="terrWhere">${W.map(([v, l]) => `<option value="${v}" ${v === d.where ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`)}
     <div class="tprev"><b>What it does</b><div>${d.size === "Tiny" ? "Anyone Near it" : d.size === "All-Encompassing" ? "Everyone not in another Terrain" : "Anyone Occupying it"}: ${esc(tx.join(" · ") || "no Effect")}</div>${terrPenTxt(d) ? `<div>${terrPenTxt(d)}</div>` : ""}</div>
     <div class="flex tdb">${d.id ? `<button class="danger" data-a="terrDel">Remove</button>` : ""}<button data-a="terrCancel" style="margin-left:auto">Cancel</button><button class="primary" data-a="terrOk">${d.id ? "Save" : "Add"}</button></div></div>`;
@@ -759,7 +871,14 @@ const terrClose = () => {
 // a draft saved: why not, or ""
 function terrSave(d) {
   terrFit(d);
-  const f = { cat: d.cat, name: (d.name || "").trim() || d.type, size: d.size, type: d.type, props: d.props.slice() };
+  const f = {
+    cat: d.cat,
+    name: (d.name || "").trim() || d.type,
+    size: d.size,
+    type: d.type,
+    props: d.props.slice(),
+    ent: d.ent || ""
+  };
   if (terrHpWanted(d)) f.hpMax = Math.max(1, d.hpMax | 0 || 20);
   const T = terrBy(d.id);
   if (!T) return terrAdd(Object.assign(f, f.hpMax ? { hp: f.hpMax } : {}), d.where);
@@ -801,7 +920,8 @@ const TERR_ACT = {
     terrRead();
     const { k, v } = el.dataset,
       d = TERR_D;
-    if (k === "prop") d.props = d.props.includes(v) ? d.props.filter(x => x !== v) : d.props.concat(v);
+    if (k === "ent" && d.ent === v) d.ent = "";
+    else if (k === "prop") d.props = d.props.includes(v) ? d.props.filter(x => x !== v) : d.props.concat(v);
     else d[k] = v;
     terrDlg();
   },
@@ -878,7 +998,41 @@ REG("Zoom!", {
       notes.push("Trip: fell over on the Ice, no Offensive Rolls, Evasion or moving this Turn");
     },
     battleEnd(st) {
-      ["tripT", "diveT", "diveNeg", "iceEsc"].forEach(k => delete st.cur[k]);
+      ["tripT", "diveT", "diveNeg", "iceEsc", "climb", "unstab", "grown", "ate"].forEach(k => delete st.cur[k]);
+    },
+    // Unstable: a bottom 20% Evasion Roll Disables Evasion on the next one
+    defendResult(st, win, p, k, L) {
+      if (k !== "EVA" || !terrOn()) return win;
+      if (st.cur.unstab) {
+        delete st.cur.unstab;
+        terrLog(st, "Unstable", "Evasion Disabled for this Roll");
+        return false;
+      }
+      if (L && L.bot && terrType(st, "Unstable")) {
+        st.cur.unstab = 1;
+        terrLog(st, "Unstable", "a bottom 20% Evasion Roll: Evasion Disabled on their next one");
+      }
+      return win;
+    },
+    // Terrain with HP: whoever is at it can have it Targeted instead of them
+    itemTargets: t =>
+      !terrOn()
+        ? []
+        : [...new Set([terrOf(t), terrIn(t)].concat(terrNear(t)))]
+            .filter(T => T && T.hpMax)
+            .map(T => ({
+              id: "terr:" + T.id,
+              label: T.name + " (" + T.hp + "/" + T.hpMax + " HP) · Terrain",
+              pen: 0,
+              dropped: true
+            })),
+    itemTargetHit(st, p) {
+      const m = String((p.item || {}).id || "").match(/^terr:(.*)$/);
+      if (!m) return;
+      const T = terrBy(m[1]);
+      if (!T) return (p.item.name || "The Terrain") + " is already gone";
+      if (p.type !== "ATT" && p.type !== "SPELL") return T.name + ": no effect";
+      return terrHurt(T, p.dmg | 0);
     },
     rollUI: () => terrRollUI(),
     actGate(st) {
@@ -891,7 +1045,15 @@ REG("Zoom!", {
       return T && NYM_COST[T.type] !== undefined ? fl(c * NYM_COST[T.type]) : c;
     },
     send(st, P, t) {
-      if (!terrOn() || !isSpellRoll()) return;
+      if (!terrOn()) return;
+      const V = terrLess(st, P.imbue || []);
+      if (V) {
+        P.dmg = fl((P.dmg | 0) / 2);
+        if (P.dmgPot) P.dmgPot = fl(P.dmgPot / 2);
+        P.label += " (" + V + ")";
+      }
+      terrCover(st, P, t);
+      if (!isSpellRoll()) return;
       const I = P.imbue || [],
         E = terrElec(),
         N = I.some(n => elemOf(n) === "Nympha") && terrNym(st);
@@ -950,6 +1112,7 @@ function terrRolled(st, L) {
   const S = terrNear(st).find(T => terrHas(T, "Splash"));
   if (S) {
     terrPutIn(st, S);
+    if (terrHas(S, "Hard Climb")) st.cur.climb = S.id;
     terrLog(st, "Splash", "a bottom 20% Roll: falls into " + S.name);
   }
 }
@@ -1099,6 +1262,12 @@ function terrSync(st) {
   const T = terrOf(st),
     id = (T || {}).id;
   if (st.cur.diveNeg && st.cur.diveNeg !== id) delete st.cur.diveNeg;
+  if (st.cur.climb && !(terrIn(st) && terrOcc(st, terrBy(st.cur.climb) || {}))) delete st.cur.climb;
+  if (st.cur.unstab && !terrType(st, "Unstable")) delete st.cur.unstab;
+  if (terrHas(terrFx(st), "Noise Pollution")) st.cur.noNoise = 1;
+  else delete st.cur.noNoise;
+  terrPit(st);
+  st.temps.filter(e => e.flags && e.flags.canopy && e.flags.canopy !== id).forEach(e => removeEffect(st, e.id));
   st.temps.filter(e => e.flags && ((e.flags.terrDive && e.flags.terrDive !== id) || (e.flags.iceT && !terrIce(terrBy(e.flags.iceT))))).forEach(e => removeEffect(st, e.id)); // prettier-ignore
 }
 // the traps Water (Somewhat Deep, Deep) has no use for: why, or ""
@@ -1120,6 +1289,154 @@ Object.assign(TERR_ACT, {
   },
   terrIceEsc() {
     terrIceEsc(ST);
+    commit();
+  }
+});
+// ======================= LAND, VEGETATION, ARTIFICIAL =======================
+const TERR_PIT = { Small: 5, Medium: 20, Massive: 60 };
+// st's Terrain when it is of that Type (null while they ignore everything)
+const terrType = (st, y) => {
+  const T = terrFx(st);
+  return T && T.type === y ? T : null;
+};
+// Pit: whoever comes to Occupy it takes Physical Damage to All Body Parts, once per fall (cur.pit: the one they are in)
+function terrPit(st) {
+  const T = terrIn(st),
+    id = T && T.type === "Pit" ? T.id : "";
+  if ((st.cur.pit || "") === id) return;
+  if (!id) return void delete st.cur.pit;
+  st.cur.pit = id;
+  if (terrIgnore(st)[0] === "all") return;
+  const c = computeFor(st),
+    d = TERR_PIT[T.size] | 0;
+  c.parts.forEach(p => (st.hp[p.n] = Math.max(0, c.hpOf(p.n) - d)));
+  terrLog(st, "Pit", "falls into " + T.name + ": −" + d + " HP to every Body Part");
+}
+// Concentrated Miasma / Holiness: why this Imbued roll is halved, or ""
+function terrLess(st, L) {
+  const T = terrFx(st),
+    o = T && terrOpts(T).find(x => x.less && L.some(n => elemOf(n) === x.less));
+  return o ? T.name + ": " + o.less + " halved" : "";
+}
+// a roll's factors that go by the action, not by the roll: [[×, ÷, why]] (actions.js)
+function terrRollX(st, key, spell) {
+  if (!terrOn() || !TABS.includes(st)) return [];
+  const T = terrFx(st),
+    ig = terrIgnore(st)[0],
+    v = key && terrLess(st, activeImbues(key)),
+    out = v ? [[0, 2, v]] : [];
+  if (T && !ig && spell && key !== "BAR" && terrHas(T, "Magical"))
+    out.push([terrMod(st, "ATT*", 2)[1], 0, T.name + " (Terrain: Magical)"]);
+  return out;
+}
+// Rock Formation, Tree, Urban Obstruction: a Far or Distant Opponent's Attack hits it instead of whoever is Near it
+function terrCover(st, P, t) {
+  if (!["ATT", "SPELL"].includes(P.type) || !t || !TABS.includes(t) || isAlly(st, t)) return;
+  if (!["Far", "Distant"].includes(rangeBetween(st, t))) return;
+  const T = terrFx(t);
+  if (!T || !T.hpMax || !terrOpts(T).some(o => o.cover)) return;
+  P.item = { id: "terr:" + T.id, name: T.name, dropped: true };
+  P.itemsMore = null;
+  P.cloth = null;
+  P.multiParts = null;
+  P.def = [];
+  P.label += " (hits " + T.name + " instead)";
+}
+// a roll at a Terrain (its HP), not at an Item
+const terrItem = p => !!p.item && /^terr:/.test(p.item.id || "");
+function terrHurt(T, d) {
+  T.hp = Math.max(0, (T.hp ?? T.hpMax) - d);
+  const s = T.name + " −" + d + " HP (" + T.hp + "/" + T.hpMax + ")";
+  if (T.hp > 0) return s;
+  terrRemove(T);
+  return s + " · Destroyed";
+}
+// Tentacle Maw (engine.js: the AP the Tentacles give, once more)
+const terrMaw = st => terrOn() && TABS.includes(st) && terrHas(terrFx(st), "Tentacle Maw");
+// Buried Surprise: a Trap's Rolls doubled (trackers.js placeTrap, Devious Trap's acts)
+const terrBuried = st => (terrOn() && terrHas(terrFx(st), "Buried Surprise") ? 2 : 1);
+// Lost: an attempt to move to Near only works on a 1 of a 2 Sided Dice
+const terrLost = st => terrOn() && terrHas(terrFx(st), "Lost") && rnd(2) !== 1;
+// Tall Canopy: Far from Everyone, Attack doubled (positions.js rangeBetween)
+const terrCanopy = (a, b) => terrOn() && !!(fxFlag(a, "canopy") || fxFlag(b, "canopy"));
+function terrClimb(st) {
+  const T = terrType(st, "Tall Canopy"),
+    w = terrHeld(st);
+  if (!T || fxFlag(st, "canopy")) return;
+  if (w) return note(tabName(st) + ": " + w + ".");
+  if (inBattle()) {
+    if ((st.cur.ap | 0) < 1) return note("Climbing the Canopy needs 1 AP.");
+    st.cur.ap--;
+  }
+  const g = groupOf(st);
+  addEffect(st, {
+    name: "Up in the Canopy",
+    src: T.name,
+    unique: 1,
+    mods: { "ATT*": 2 },
+    flags: { canopy: T.id, from: g && g.members.length > 1 ? g.id : "" },
+    note: "Far from Everyone, Attack doubled; climbing down costs no AP"
+  });
+  const at = g.at,
+    dep = g.dep,
+    occ = (ENC.occ || {})[TAB_ID(st)],
+    n = splitOff(st);
+  if (at) Object.assign(n, { at, dep: dep || "Near" }); // still at the same Terrain
+  if (occ) ENC.occ[TAB_ID(st)] = occ;
+  encNormalize();
+  terrLog(st, "Tall Canopy", "climbs up: Far from Everyone, Attack doubled");
+}
+function terrDown(st) {
+  const e = fxFlag(st, "canopy"),
+    g = e && ENC.groups.find(x => x.id === e.flags.from);
+  if (!e) return;
+  removeEffect(st, e.id);
+  if (g && g !== groupOf(st)) {
+    const o = groupOf(st);
+    o.members = o.members.filter(m => m !== TAB_ID(st));
+    g.members.push(TAB_ID(st));
+  }
+  encNormalize();
+  terrLog(st, "Tall Canopy", "climbs down");
+}
+// Edible: half of Max Mana, or half of every Body Part's Max HP
+function terrEat(st, k) {
+  const T = terrFx(st);
+  if (!terrHas(T, "Edible") || !inBattle() || st.cur.ate) return;
+  if ((st.cur.ap | 0) < 2) return note("Eating the Vegetation needs 2 AP.");
+  st.cur.ap -= 2;
+  st.cur.ate = 1;
+  const c = computeFor(st);
+  if (k === "mm") {
+    const n = manaGain(st, fl(c.stats.MM / 2), c.stats.MM).n;
+    return terrLog(st, "Edible", "eats from " + T.name + ": +" + n + " Mana");
+  }
+  c.parts.forEach(p => (st.hp[p.n] = Math.min(c.maxOf(p.n), c.hpOf(p.n) + fl(c.maxOf(p.n) / 2))));
+  terrLog(st, "Edible", "eats from " + T.name + ": half of the Max HP of every Body Part back");
+}
+Object.assign(TERR_ACT, {
+  terrHide() {
+    const T = terrType(ST, "Overgrown");
+    if (T && inBattle() && !ST.cur.grown) {
+      if (fxFlag(ST, "glow") || fxFlag(ST, "gleamed")) note("Can't hide (Glow / Gleam).");
+      else {
+        terrHide(ST, "Hidden in the Vegetation", T, 0);
+        ST.cur.grown = 1;
+        terrLog(ST, "Overgrown", "hides in " + T.name);
+      }
+    }
+    commit();
+  },
+  terrClimb() {
+    terrClimb(ST);
+    commit();
+  },
+  terrDown() {
+    terrDown(ST);
+    commit();
+  },
+  terrEat(el) {
+    terrEat(ST, el.dataset.id);
     commit();
   }
 });

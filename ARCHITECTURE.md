@@ -212,7 +212,7 @@ blocks using an Active.
 | `physical.js` | Physical Traits |
 | `magic-a-e.js`, `magic-f-i.js`, `magic-j-p.js`, `magic-r-y.js` | Magic Traits |
 | `elemental-tech.js` | the Elemental Advanced Techniques (Pyro-, Electro-, Glacio-, Geo-, Aero- and Hydrokinesis): Target Ranges that aren't Spells (`etOpts`, `etTech`), toggled fields (`etToggle`, `etFields`), Ice (`iceBind`, `iceOn`), what draws Fulgur (`drawsPart`) |
-| `terrain.js` | Terrain (optional GM rules): `ENC.terrain` / `ENC.occ`, the positions inside and Near one (`terrRel`, `terrMoveApply`), Occupying (`terrEnter`, `terrLeave`, `terrOffer`), its Effects (`terrOf`, `terrMods`), its cards in the Encounter panel and its dialog |
+| `terrain.js` | Terrain (optional GM rules): `ENC.terrain` / `ENC.occ`, the positions inside and Near one (`terrRel`, `terrMoveApply`), Occupying (`terrEnter`, `terrLeave`, `terrOffer`), its Effects (`terrOf`, `terrFx`, `terrMods`, `terrRollX`), Water and its Elemental interactions (`terrWays`), cover and Terrain with HP (`terrCover`, `terrHurt`), its cards in the Encounter panel and its dialog |
 | `telepathy.js` | Wordless Connection's Magical Bonds |
 | `bctrait.js`, `blessing.js`, `curse.js` | Blessing / Curse Traits, Blessings, Curses |
 | `item.js` | core Items |

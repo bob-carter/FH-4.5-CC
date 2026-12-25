@@ -54045,6 +54045,10 @@
   {
    "b": "Base",
    "q": "Deep | Zero"
+  },
+  {
+   "b": "Base",
+   "q": "Shallow | N/A"
   }
  ],
  "v312.nymDmg": [
@@ -54067,6 +54071,142 @@
   {
    "b": "Base",
    "q": "All-Encompassing | Quintuple"
+  },
+  {
+   "b": "Base",
+   "q": "Tiny | N/A"
+  }
+ ],
+ "v313.unstable": [
+  {
+   "b": "Base",
+   "q": "Unstable | Every Evasion Roll has a chance to Disable Evasion on their Next Evasion Roll if they Roll within the Bottom Twenty Percent of their Dice."
+  }
+ ],
+ "v313.pit": [
+  {
+   "b": "Base",
+   "q": "Pit (Small / Medium / Massive Only) | Any Character who Occupies this Terrain will take Physical Damage to All Body Parts. The Amount of Damage is Determined by the Size of the Pit. Small | 5 Damage Medium | 20 Damage Massive | 60 Damage"
+  }
+ ],
+ "v313.buried": [
+  {
+   "b": "Base",
+   "q": "Buried Surprise | Double Rolls for Rune Trap / Gooey Trap / Devious Trap / Caltrops. Anything Dropped will take an Additional 1 AP to retrieve."
+  }
+ ],
+ "v313.climb": [
+  {
+   "b": "Base",
+   "q": "Hard Climb | If made to Occupy, the Character is Required to spend 1 Turn to Leave."
+  }
+ ],
+ "v313.cover": [
+  {
+   "b": "Base",
+   "q": "Rock Formation (Tiny Only) | All Attacks from Far or Distant Opponents against the Character will Target it instead as long as they are Near it. Can be Destroyed with Attacks. HP is decided by GM."
+  },
+  {
+   "b": "Base",
+   "q": "Tree (Tiny Only) | All Attacks from Far or Distant Opponents against the Character will Target it instead as long as they are Near it. Can be Destroyed with Attacks. HP is decided by GM."
+  },
+  {
+   "b": "Base",
+   "q": "Urban Obstruction (Tiny Only) | All Attacks from Far or Distant Opponents against the Character will Target it instead as long as they are Near it. Can be Destroyed with Attacks. HP is decided by GM."
+  }
+ ],
+ "v313.less": [
+  {
+   "b": "Base",
+   "q": "Concentrated Miasma | Sacratus is made less potent. Both Damage and Rolls are Halved (Rounded Down)."
+  },
+  {
+   "b": "Base",
+   "q": "Concentrated Holiness | Malignus is made less potent. Both Damage and Rolls are Halved (Rounded Down)."
+  }
+ ],
+ "v313.maw": [
+  {
+   "b": "Base",
+   "q": "Tentacle Maw | Double Action Points for Tentacles."
+  }
+ ],
+ "v313.overgrown": [
+  {
+   "b": "Base",
+   "q": "Overgrown | Allows All Characters to use Stealth by hiding in the Vegetation. Can only be Activated Once per Battle."
+  }
+ ],
+ "v313.canopy": [
+  {
+   "b": "Base",
+   "q": "Tall Canopy | Characters can spend 1 AP to climb the Vegetation around them. Makes them Far from Everyone and Doubles their Attack."
+  }
+ ],
+ "v313.edible": [
+  {
+   "b": "Base",
+   "q": "Edible | Characters can spend 2 AP to eat the Vegetation around them to gain either Half (Rounded Down) of their Max Mana or Max HP. Can only be done Once per Battle."
+  }
+ ],
+ "v313.magical": [
+  {
+   "b": "Base",
+   "q": "Magical | All Spells and Mana Barrier Rolls are Doubled."
+  }
+ ],
+ "v313.lost": [
+  {
+   "b": "Base",
+   "q": "Lost | All attempts to Change their Position to Near has a Chance to Fail. This chance is Determined by a 2 Sided Dice. They must Roll a 1 to Succeed."
+  }
+ ],
+ "v313.entrances": [
+  {
+   "b": "Base",
+   "q": "Open Floor Plan | Max of 4 Characters can be Near Terrain without being Near each other."
+  },
+  {
+   "b": "Base",
+   "q": "Three Way | Max of 3 Characters can be Near Terrain without being Near each other."
+  },
+  {
+   "b": "Base",
+   "q": "Back Entrance | Max of 2 Characters can be Near Terrain without being Near each other."
+  },
+  {
+   "b": "Base",
+   "q": "One Exit | All Characters Near Terrain are Near each other."
+  },
+  {
+   "b": "Base",
+   "q": "Entrances (Choose One | Medium or Massive Terrain Only)"
+  }
+ ],
+ "v313.smog": [
+  {
+   "b": "Base",
+   "q": "Smog | -2 to All Rolls for Every Bestial Characteristic they have."
+  },
+  {
+   "b": "Base",
+   "q": "Noise Pollution | Animal Ears are Disabled."
+  }
+ ],
+ "v313.destructible": [
+  {
+   "b": "Base",
+   "q": "Destructible | The Terrain itself can be Attacked and Destroyed. HP is decided by GM."
+  }
+ ],
+ "v313.tiers": [
+  {
+   "b": "Base",
+   "q": "Can electrify Water. Allows Single-Target Spells to indiscriminately Target All Heroines and Enemies inside a Water Terrain. The Bigger the Size, the Higher the Spell Tier is needed to electrify it. | Size Minor | Tiny Moderate | Small Major | Medium Monumental | Massive Magnificent | All Encompassing"
+  },
+  {
+   "b": "Base",
+   "q": "Incendium can melt Ice into Water while Glacialis can freeze Water into Ice.The Bigger the Size, the Higher the Spell Tier is needed to change it. | Size Minor | Tiny Moderate | Small Major | Medium Monumental | Massive Magnificent | All Encompassing"
   }
  ]
 }

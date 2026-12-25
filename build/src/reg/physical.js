@@ -1584,7 +1584,7 @@ REG("Devious Trap", {
       if (!k)
         return itemName(o) + " protects the Trap: " + tr.hp + " OD, Damage Negation d" + Math.max(1, fl(tr.max / 5));
       delete tr.spent;
-      const r = { total: Math.max(1, rollTotal(ST, k).total) },
+      const r = { total: Math.max(1, rollTotal(ST, k).total) * terrBuried(ST) }, // Buried Surprise
         at = i.at || "",
         e = BYKEY[o.key],
         dz = dtPE(o) && (peMeta(e).hole !== undefined ? INS_Z[insHoles(e)[0]] : "");
