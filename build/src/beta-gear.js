@@ -32,11 +32,12 @@ function bgPage() {
     all = ST.items.filter(o => !o.adPart).length + ST.clothes.length;
   const bud = gearBudget();
   const meters = `<div class="bgms">${bgMeter("Creation budget", spent, bud, spent < bud ? `${bud - spent} points left (convertible to EP)${gearEPBtn(bud - spent)}` : spent > bud ? '<span class="badline">Over budget</span>' : "all spent", spent > bud ? "bad" : "")}${bgMeter("Weight", C.weight, C.stats.WC, C.over ? `<span class="badline">Encumbered: −${2 * C.over} to rolls</span>` : "Over Weight Capacity gives penalties", C.over ? "bad" : "")}${bgMeter("Item Mana", mana, C.stats.ACCMM | 0, "Stored in Gemstones, jewelry, piercings, batteries")}${bgMeter("Equipped", eqN, all, all - eqN ? all - eqN + " not equipped" : "")}</div>`;
-  const add = ST.ui.bgAdd || "";
-  const btn = (v, l) =>
-    `<button class="${add === v ? "primary" : ""}" data-a="bgAdd" data-v="${v}" aria-expanded="${add === v}">${l}</button>`;
-  const addBar = `<div class="bgadd">${btn("item", "+ Add Item")}${btn("cloth", "+ Add Clothing or Armor")}<span class="tiny muted">Costs: Warfare 10 · Expendable 2 · Apparel / Clothing 2 · Utility 20 · Pacification 10 · Narrative 1 · plus modifications</span></div>${add ? `<div class="bgaddp">${add === "item" ? `<div class="bbpickbody">${bbPickerBody("items", ["Item"])}</div>` : bgClothPicker()}</div>` : ""}`;
-  return `<div class="bgwrap"><div class="bgear">${meters}${gearWarnHTML()}${addBar}${bgItems()}${bgClothing()}</div>${bbAside(true)}</div>`;
+  // each section: its own list and everything there is to add, by category (beta-browse.js)
+  const head = (cls, ic, t, sub, right) =>
+    `<section class="bbsec ${cls}"><div class="bbsh"><span class="bbic" aria-hidden="true">${ic}</span><h3 class="bdisp">${t}</h3><span class="muted small">${sub}</span>${right || ""}</div>`;
+  const items = `${head("bgs-items", BG_IC.Warfare, "Items", `${ST.items.length} item${ST.items.length === 1 ? "" : "s"} · modifiers apply while equipped`)}${bwBrowser("items")}</section>`,
+    cloth = `${head("bgs-cloth", BG_IC.Apparel, "Clothing &amp; Armor", `${ST.clothes.length} piece${ST.clothes.length === 1 ? "" : "s"} · ${ITEM_COST.Apparel} points each`, '<span class="bgr"><button class="sm" data-a="repairAllCloth">Repair all</button></span>')}${bwBrowser("cloth")}</section>`;
+  return `<div class="bgwrap"><div class="bgear">${meters}${gearWarnHTML()}${items}${cloth}</div>${bbAside(true)}</div>`;
 }
 
 // ---- Items, grouped by where they are
@@ -54,7 +55,7 @@ function bgItems() {
       : "";
   }).join("");
   const gem = hostGemRow();
-  return `<section class="bbsec bgs-items"><div class="bbsh"><span class="bbic" aria-hidden="true">⚔\uFE0E</span><h3 class="bdisp">Items</h3><span class="muted small">${ST.items.length} item${ST.items.length === 1 ? "" : "s"} · modifiers apply while equipped</span></div>${gem ? `<div class="bgrow bgplain">${gem}</div>` : ""}${groups || `<div class="small muted">No items. + Add Item above.</div>`}${pileReachHTML()}</section>`;
+  return `${gem ? `<div class="bgrow bgplain">${gem}</div>` : ""}${groups || `<div class="small muted">No items yet: pick a category to add some.</div>`}${pileReachHTML()}`;
 }
 function bgItemRow(o, i) {
   const e = BYKEY[o.key],
@@ -137,10 +138,10 @@ function bgClothing() {
     )
     .join("");
   const pieces = ST.clothes.map((c, i) => bgClothRow(c, i)).join("");
-  return `<section class="bbsec bgs-cloth"><div class="bbsh"><span class="bbic" aria-hidden="true">✧</span><h3 class="bdisp">Clothing &amp; Armor</h3><span class="muted small">${ST.clothes.length} piece${ST.clothes.length === 1 ? "" : "s"}</span><span class="bgr"><button class="sm" data-a="repairAllCloth">Repair all</button></span></div>
+  return `
    ${clash.map(t => `<div class="warnline small">⚠ ${esc(t)}</div>`).join("")}${ST.simpleCloth ? `<div class="note small">Simplified Clothing rules are on: CD, styles, modifications, weight and the Lewd / Violate penalty are ignored.</div>` : ""}
    <div class="tw"><table class="bgcov"><tr><th>Part</th><th>Outermost layer</th><th class="num">CD</th><th>Displaced</th></tr>${rows}</table></div>
-   <div class="bblbl">Pieces</div>${pieces || `<div class="small muted">No clothing: characters are Nude by default. + Add Clothing or Armor above.</div>`}</section>`;
+   <div class="bblbl">Pieces</div>${pieces || `<div class="small muted">No clothing: characters are Nude by default. Pick a category to add some.</div>`}`;
 }
 function bgClothRow(c, i) {
   let mx = 0,
@@ -161,45 +162,11 @@ function bgClothRow(c, i) {
   return `<details class="bgrow ly-${bgSlug(c.layer)} ${c.eq === false ? "off" : ""}" data-a="bgOpen" data-k="c:${esc(c.id || i)}" ${open ? "open" : ""}><summary><span class="bgnw"><span class="bgic" aria-hidden="true" title="${esc(c.layer)}">${BG_IC[c.layer] || "•"}</span><span class="bgn"><b>${esc(c.name)}</b><span class="tiny muted">${esc(c.layer)} · ${esc(Object.keys(c.parts).join(", "))}</span></span></span><span class="bgtags"><span class="bptag ${c.eq !== false ? "on" : ""}">${c.eq === false ? "not worn" : "worn"}</span><span class="bptag">CD ${cu}/${mx}</span>${disp ? `<span class="bptag warn">displaced</span>` : ""}<span class="bphp bgcd"><i style="width:${pct}%"></i></span></span><span class="bgq">${quick}</span></summary><div class="bgbody">${bgClothDetail(c, i)}</div></details>`;
 }
 
-// ---- v0.7.26: the Add panels in the new style. Items use the Build picker (book list, search, group, entries as a list, the
-// chosen one's modifiers and rule text, its point cost and weight); clothing gets the same shape: layer tabs, a search, the group,
-// the pieces as a list (CD and weight), the chosen piece's CD by part and text, then an Armor Piece and a custom piece in folds
-const BG_LAYERS = ["Underwear", "Outerwear", "Overwear", "Armor"];
-function bgClothPicker() {
-  const P = ST.ui.pick_cloth || (ST.ui.pick_cloth = { layer: "Underwear", group: "", q: "" });
-  if (!BG_LAYERS.includes(P.layer)) P.layer = "Underwear";
-  const q = (P.q || "").toLowerCase();
-  const inLayer = CLOTHES.map((c, i) => [c, i]).filter(([c]) => c.layer === P.layer);
-  const groups = [...new Set(inLayer.map(([c]) => c.group))];
-  if (!groups.includes(P.group)) P.group = groups[0] || "";
-  const list = q
-    ? CLOTHES.map((c, i) => [c, i]).filter(([c]) => (c.n + " " + c.group + " " + (c.d || "")).toLowerCase().includes(q))
-    : inLayer.filter(([c]) => c.group === P.group);
-  const pi = ST.ui.clothPick;
-  if (!list.some(([, i]) => String(i) === String(pi))) ST.ui.clothPick = list[0] ? String(list[0][1]) : "";
-  const pc = ST.ui.clothPick !== "" && ST.ui.clothPick != null ? CLOTHES[+ST.ui.clothPick] : null;
-  const cdOf = c => Object.values(c.parts).reduce((a, b) => a + b, 0);
-  const worn = new Set(ST.clothes.map(c => c.name));
-  let h = `<div class="bbpk"><span class="bseg">${BG_LAYERS.map(l => `<button class="${P.layer === l && !q ? "on" : ""}" data-a="bgPk" data-f="layer" data-v="${l}">${l}</button>`).join("")}</span>
-    <input class="bbpkq" data-bind="ui.pick_cloth.q" value="${esc(P.q || "")}" placeholder="Search names and text" aria-label="Search clothing">
-    ${q ? `<button class="sm" data-a="bgPk" data-f="q" data-v="">Clear</button>` : sel("ui.pick_cloth.group", groups, P.group, 'aria-label="Group" class="bbpkg"')}</div>
-   <div class="bbpkl" role="listbox" aria-label="Clothing">${
-     list
-       .map(
-         ([c, i]) =>
-           `<button class="bbpki ${String(i) === String(ST.ui.clothPick) ? "on" : ""}" data-a="bgPk" data-f="pick" data-v="${i}" role="option" aria-selected="${String(i) === String(ST.ui.clothPick)}"><b>${esc(c.n)}</b>${worn.has(c.n) ? '<span class="bptag on">owned</span>' : ""}<span class="tiny muted">${q ? esc(c.layer) + " · " : ""}${esc(c.group)} · CD ${cdOf(c)} · ${esc(c.w)}</span></button>`
-       )
-       .join("") || `<div class="small muted">Nothing matches.</div>`
-   }</div><div class="tiny muted">${list.length} piece${list.length === 1 ? "" : "s"}${q ? " (every layer)" : ""}</div>`;
-  if (pc)
-    h += `<div class="bbpkd"><div class="bbpkdh"><b>${esc(pc.n)}</b><span class="muted small">${esc(pc.layer)} · ${esc(pc.group)} · Weight ${esc(pc.w)}</span></div>
-     <div class="bxfxs">${Object.entries(pc.parts)
-       .map(([p, v]) => `<span class="bxfx small">${esc(p)} <b>${v}</b> CD</span>`)
-       .join(
-         ""
-       )}</div>${pc.d ? `<div class="small" style="white-space:pre-line">${esc(pc.d)}</div>` : ""}${pc.gt ? `<details class="bbtext"><summary>${esc(pc.group)} rules</summary><div class="entry-text">${esc(pc.gt)}</div></details>` : ""}
-     <div class="bbbtns"><button class="primary" data-a="addClothPreset">Add ${esc(pc.n)}</button><span class="tiny muted">${ITEM_COST.Apparel} points · weight ${WEIGHTS[pc.w] || 0}</span></div></div>`;
-  const armor = `<details class="bxmore bgaddx" ${ST.ui.bgArmorOpen ? "open" : ""} data-a="bgFold" data-k="bgArmorOpen"><summary>Armor Piece: one part, by weight</summary><div class="bgaddrow"><label class="bxtile"><span class="bprtk">Weight</span>${sel(
+// ---- an Armor Piece (one part, by weight) and a custom piece, for the clothing browser
+function bgClothForm(which) {
+  if (which === "custom")
+    return `<div class="bwsh"><b>Custom clothing piece</b></div><div class="bgcustom">${customClothForm()}</div>`;
+  return `<div class="bwsh"><b>Armor Piece</b><span class="tiny muted">one part, by weight</span></div><div class="bgaddrow"><label class="bxtile"><span class="bprtk">Weight</span>${sel(
     "",
     Object.keys(ARMOR_CD).map(k => [k, k]),
     "Medium",
@@ -208,29 +175,9 @@ function bgClothPicker() {
     .map(k => k + " " + ARMOR_CD[k] + " CD")
     .join(
       " · "
-    )}</span></label><label class="bxtile"><span class="bprtk">Covers</span>${sel("", CLOTH_PARTS, "Chest", 'id="armorPart" aria-label="Part it covers"')}</label><button data-a="addArmor">Add Armor Piece</button></div></details>`;
-  const custom = `<details class="bxmore bgaddx" ${ST.ui.cuOpen ? "open" : ""} data-a="bgFold" data-k="cuOpen"><summary>Custom clothing piece</summary><div class="bgcustom">${customClothForm()}</div></details>`;
-  return `<div class="bbpickbody">${h}</div>${armor}${custom}`;
+    )}</span></label><label class="bxtile"><span class="bprtk">Covers</span>${sel("", CLOTH_PARTS, "Chest", 'id="armorPart" aria-label="Part it covers"')}</label><button data-a="addArmor">Add Armor Piece</button></div>`;
 }
 const BG_ACT = {
-  // the clothing picker: a layer tab, a search cleared, a piece chosen
-  bgPk(el) {
-    const P = ST.ui.pick_cloth || (ST.ui.pick_cloth = {});
-    const f = el.dataset.f,
-      v = el.dataset.v;
-    if (f === "pick") ST.ui.clothPick = v;
-    else if (f === "layer") {
-      P.layer = v;
-      P.q = "";
-    } else if (f === "q") P.q = "";
-    commit();
-  },
-  bgAdd(el) {
-    const v = el.dataset.v;
-    ST.ui.bgAdd = ST.ui.bgAdd === v ? "" : v;
-    if (ST.ui.bgAdd) ST.ui.addTab = v;
-    commit();
-  },
   // Equip / Unequip from an item's line: the same field and follow-ups as its Equipped tick
   bgEq(el) {
     const i = +el.dataset.i,
@@ -248,11 +195,6 @@ document.addEventListener(
   ev => {
     const d = ev.target;
     if (!(d instanceof HTMLDetailsElement)) return;
-    // the Add panel's Armor Piece and custom piece folds (ui flags)
-    if (d.dataset.a === "bgFold" && /^(bgArmorOpen|cuOpen)$/.test(d.dataset.k)) {
-      ST.ui[d.dataset.k] = d.open ? 1 : 0;
-      return persist();
-    }
     if (d.dataset.a !== "bgOpen") return;
     (ST.ui.bgOpen = ST.ui.bgOpen || {})[d.dataset.k] = d.open;
     persist();

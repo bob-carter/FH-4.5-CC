@@ -54394,5 +54394,23 @@
    "r": "Trying to add a Main Characteristic should replace the previous option in that category.",
    "d": "2026-12-25"
   }
+ ],
+ "v850.reach": [
+  {
+   "r": "We will do version 1 (a category list instead of the drop-down). Can we apply the same logic to Items and Clothing?",
+   "d": "2026-12-25"
+  }
+ ],
+ "v850.rows": [
+  {
+   "r": "The characteristics rows don't tell you enough about the characteristic at first glance. We will do version 1.",
+   "d": "2026-12-25"
+  }
+ ],
+ "v850.text": [
+  {
+   "r": "Just have the full rule text show up when an option is hovered over or double tapped on mobile.",
+   "d": "2026-12-25"
+  }
  ]
 }

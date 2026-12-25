@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.4.1",
+  "version": "0.8.5.0",
   "changelog": [
+    {
+      "v": "0.8.5.0",
+      "date": "2026-12-25",
+      "notes": [
+        "Characteristics, Traits, Items and Clothing are found in a new browser: the categories are always in view beside their entries (a strip to swipe on a phone) instead of in a drop-down. “Everything chosen” / “Your items” keeps the full list.",
+        "A Characteristic's Main options are cards: tap one to choose it, another to swap, the chosen one for its options. Its Secondaries are below, and what you have stays in place, marked.",
+        "Rows show what an entry changes, its levels side by side, Active or Passive, its cost and what it needs. Locked entries stay in the list, greyed out with the reason. Tapping a row shows what it would change.",
+        "The full rule text shows while the mouse is over an entry (move into it to scroll), or on a double tap on a touch screen.",
+        "One search covers all Characteristics, all Traits, all Items or all Clothing, and filters as you type. Characteristics and Traits also have “Can take now”; Traits have Active and Passive."
+      ]
+    },
     {
       "v": "0.8.4.1",
       "date": "2026-12-25",

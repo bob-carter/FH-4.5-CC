@@ -43,7 +43,7 @@ function bbPage() {
 function bbAside(gear) {
   if (!betaPhone()) return `<aside class="bbstats" aria-label="Live stats">${bbStats(gear)}</aside>`;
   const s = C.stats;
-  return `<aside class="bbstats" aria-label="Live stats"><details data-a="bbStOpen" ${ST.ui.bbStOpen || (!gear && bbPreview()) ? "open" : ""}><summary><b>Live stats</b> <span class="small muted">HP ${s.HP} · Mana ${s.MM} · AP ${s.AP} · SP ${s.SP}${gear ? ` · Weight ${C.weight} / ${s.WC}` : ""}</span></summary>${bbStats(gear)}</details>${ST.ui.bbStOpen ? "" : hpGiveHTML(ST, C)}</aside>`;
+  return `<aside class="bbstats" aria-label="Live stats"><details data-a="bbStOpen" ${ST.ui.bbStOpen ? "open" : ""}><summary><b>Live stats</b> <span class="small muted">HP ${s.HP} · Mana ${s.MM} · AP ${s.AP} · SP ${s.SP}${gear ? ` · Weight ${C.weight} / ${s.WC}` : ""}</span></summary>${bbStats(gear)}</details>${ST.ui.bbStOpen ? "" : hpGiveHTML(ST, C)}</aside>`;
 }
 // Mana and SP that were full follow their maximum while a character is built or geared (outside battle). Kept here, not saved: what the
 // maxima were when this character was last drawn
@@ -79,22 +79,6 @@ const bbAskN = (kind, L) => {
   const n = L.filter(o => BYKEY[o.key] && bbAsks(kind, o, BYKEY[o.key])).length;
   return n ? ` · <span class="bbask">${n} need${n > 1 ? "" : "s"} a choice</span>` : "";
 };
-// the Main groups at a glance: what is chosen in each, and which are still empty (tap one: its entries in the picker)
-function bbMains() {
-  const G = groupsOf("Body").filter(
-    id =>
-      / · Main$/.test(id) &&
-      E.some(e => e.b === "Body" && e.g + " · " + e.s === id && !genLock(ST, e) && !entryDeny(ST, e))
-  );
-  const own = {};
-  ST.chars.forEach(o => {
-    const e = BYKEY[o.key];
-    if (e && e.b === "Body" && e.s === "Main") own[e.g + " · Main"] = e.n;
-  });
-  const n = G.filter(g => own[g]).length;
-  return `<details class="bbmains" data-a="bbMainsOpen" ${ST.ui.bbMainsOpen ? "open" : ""}><summary>Main Characteristics <span class="muted small">${n} of ${G.length} chosen</span></summary><div class="bbmg">${G.map(g => `<button class="bbmc${own[g] ? " on" : ""}" data-a="bbMain" data-v="${esc(g)}" title="${own[g] ? "Chosen: " + esc(own[g]) : "Nothing chosen: show its entries"}"><span class="tiny muted">${esc(g.replace(/ · Main$/, ""))}</span><b>${esc(own[g] || "—")}</b></button>`).join("")}</div></details>`;
-}
-
 // ---- Identity: type, name, player, picture, genitals; an Enemy's Category and Horde; forms and Mech
 function bbIdentity() {
   const t = ST.id.type,
@@ -388,30 +372,34 @@ function bbMenu(kind, i, o, e) {
   const hand = regActs(REGS[e.n])
     ? `<label class="bbswr" data-tip="${tip(HAND_TIP)}"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.manual" ${o.manual ? "checked" : ""}><span></span></span><span>Handle by hand</span></label>`
     : "";
-  return `<details class="bbmenu"><summary class="sm" aria-label="More for ${esc(e.n)}" title="More">⋯</summary><div class="bbmenup">${hand}<button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1" ${i ? "" : "disabled"}>↑ Move up</button><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕ Remove ${esc(e.n)}</button></div></details>`;
+  return `<details class="bbmenu"><summary class="sm" aria-label="More for ${esc(e.n)}" title="More">⋯</summary><div class="bbmenup">${hand}<button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1" ${i ? "" : "disabled"}>↑ Move up</button>${e.s === "Main" || kind === "bc" ? "" : `<button class="sm" data-a="bwAdd" data-k="${kind}" data-v="${esc(e.key)}" title="For an entry that can be taken more than once">+ Add another</button>`}<button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕ Remove ${esc(e.n)}</button></div></details>`;
 }
-function bbOwned(kind, arr) {
-  if (!arr.length) return `<div class="small muted">None yet.</div>`;
+function bbOwnRow(kind, o, i) {
   const RO = ST.ui.bbRow || {};
-  const rows = arr
-    .map((o, i) => {
-      const e = BYKEY[o.key];
-      if (!e)
-        return `<div class="bbrow"><span class="badline">Unknown entry ${esc(o.key)}</span><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕</button></div>`;
-      const w = reqCheck(e),
-        off = o.on === false,
-        rk = kind + ":" + o.key,
-        open = !!RO[rk],
-        ctl = open ? bbEntryControls(kind, i, o, e) : "";
-      const mods = entryModChips(e, o),
-        noMods = /No fixed modifiers/.test(mods);
-      return `<div class="bbrow bk-${esc(String(e.b || "").toLowerCase())}${off ? " off" : ""}${open ? " open" : ""}" id="bbr-${esc(rk.replace(/[^\w-]/g, "_"))}"><div class="bbrh"><button class="bbrt" data-a="bbRowTog" data-k="${esc(rk)}" aria-expanded="${open}" title="${open ? "Fold" : "Unfold: options and rule text"}"><span class="bbrcar" aria-hidden="true"></span><span class="bbrn"><b>${esc(e.n)}</b><span class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}${o.by ? " · given by " + esc(o.by) : ""}${o.free ? " · free" : ""}${o.manual ? " · by hand" : ""}</span></span></button>${implChip(e, 1)}${bbAsks(kind, o, e) ? `<span class="bptag warn">${bbAsks(kind, o, e)}</span>` : ""}${w.length && !open ? `<span class="bptag warn" title="${esc(w.join(" · "))}">⚠ ${w.length}</span>` : ""}<span class="bbract"><label class="bbswl"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.on" ${off ? "" : "checked"} aria-label="${esc(e.n)} on"><span></span></span>On</label>${bbMenu(kind, i, o, e)}</span></div>
+  const e = BYKEY[o.key];
+  if (!e)
+    return `<div class="bbrow"><span class="badline">Unknown entry ${esc(o.key)}</span><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕</button></div>`;
+  const w = reqCheck(e),
+    off = o.on === false,
+    rk = kind + ":" + o.key,
+    open = !!RO[rk],
+    ctl = open ? bbEntryControls(kind, i, o, e) : "";
+  const mods = entryModChips(e, o),
+    noMods = /No fixed modifiers/.test(mods);
+  return `<div class="bbrow bk-${esc(String(e.b || "").toLowerCase())}${off ? " off" : ""}${open ? " open" : ""}" id="bbr-${esc(rk.replace(/[^\w-]/g, "_"))}" data-rt="${esc(rk)}"><div class="bbrh"><button class="bbrt" data-a="bbRowTog" data-k="${esc(rk)}" aria-expanded="${open}" title="${open ? "Fold" : "Unfold: options and rule text"}"><span class="bbrcar" aria-hidden="true"></span><span class="bbrn"><b>${esc(e.n)}</b><span class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}${o.by ? " · given by " + esc(o.by) : ""}${o.free ? " · free" : ""}${o.manual ? " · by hand" : ""}</span></span></button>${implChip(e, 1)}${bbAsks(kind, o, e) ? `<span class="bptag warn">${bbAsks(kind, o, e)}</span>` : ""}${w.length && !open ? `<span class="bptag warn" title="${esc(w.join(" · "))}">⚠ ${w.length}</span>` : ""}<span class="bbract"><label class="bbswl"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.on" ${off ? "" : "checked"} aria-label="${esc(e.n)} on"><span></span></span>On</label>${bbMenu(kind, i, o, e)}</span></div>
        ${
          open
            ? `${bbWarnHTML(kind, w)}${bbAsks(kind, o, e) === "Needs a choice" ? `<div class="bbwarn">Pick one of the options below, or <button class="bplink" data-a="bbAskOk" data-v="${esc(o.id)}">keep it as it is</button></div>` : ""}${bbAboutHTML(e, o)}${noMods ? "" : `<div class="bbmods">${mods}</div>`}${ctl ? `<div class="bbctl">${ctl}</div>` : ""}${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}
        <details class="bbtext"><summary>Rule text</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim() || "(no rule text)")}</div></details>`
            : (m => (/No fixed modifiers/.test(m) ? "" : `<div class="bbmods bbmods1">${m}</div>`))(entryModChips(e, o))
        }</div>`;
+}
+function bbOwned(kind, arr) {
+  if (!arr.length) return `<div class="small muted">None yet.</div>`;
+  const RO = ST.ui.bbRow || {};
+  const rows = arr
+    .map((o, i) => {
+      return bbOwnRow(kind, o, i);
     })
     .join("");
   const on = ST.ui["bbOwn_" + kind] !== false,
@@ -419,13 +407,12 @@ function bbOwned(kind, arr) {
   return `<details class="bbown" data-a="bbOwnOpen" data-k="${kind}" ${on ? "open" : ""}><summary><span class="bbownh">Added</span><span class="bcount">${arr.length}</span></summary><div class="bbownt">${nOpen < arr.length ? `<button class="bplink" data-a="bbRowAll" data-k="${kind}" data-v="1">Unfold all</button>` : ""}${nOpen ? `<button class="bplink" data-a="bbRowAll" data-k="${kind}" data-v="0">Fold all</button>` : ""}<span class="tiny muted">Tap a name for its options and rule text</span></div>${rows}</details>`;
 }
 function bbChars() {
-  // the detailed editors (ADV, the Tentacles card) open inside their entries' rows (v0.7.27.0)
-  const h = bbMains() + bbPicker("chars", ["Body", "Soul"], "Add a Characteristic") + bbOwned("chars", ST.chars);
+  // found and chosen in the entry browser (beta-browse.js); the detailed editors (ADV, the Tentacles card) open inside their entries' rows
   return bbCard(
     "chars",
     "Characteristics",
     `${ST.chars.length} chosen · Body & Soul · modifiers apply automatically${bbAskN("chars", ST.chars)}`,
-    h
+    bwBrowser("chars")
   );
 }
 // Traits a Characteristic gives for free (v0.7.34.0), as rows like the owned ones: "Granted by …", free or "also taken" (the
@@ -467,23 +454,16 @@ function bbItemGranted() {
   return `<div class="bbgranth"><span class="bplbl">Granted by Items</span><span class="bcount">${G.length}</span><span class="tiny muted">apply while the item is Equipped; change them on the item's card under Gear; they can't fulfil your own Traits' prerequisites</span></div>${rows}`;
 }
 function bbTraits() {
-  const TB = { Physical: ["Physical"], Magic: ["Magic"], "Blessing & Curse Traits": ["BCTrait"] };
-  const tab = Object.hasOwn(TB, ST.ui.traitTab) ? ST.ui.traitTab : "Physical";
   const isE = ST.id.type === "Enemy";
   const tp = isE
     ? `Traits ${C.tpUsed} / ${C.traitLimit}`
     : `TP used ${C.tpUsed} / ${C.stats.TP}${C.stats.TPM ? " (+" + C.stats.TPM + " Magic-only)" : ""}${C.stats.TPP ? " (+" + C.stats.TPP + " Physical-only)" : ""}`;
   const over = isE ? C.tpUsed > C.traitLimit : C.tpUsed > C.stats.TP + (C.stats.TPM | 0) + (C.stats.TPP | 0);
-  const h = `<div class="bbchips">${Object.keys(TB)
-    .map(t => `<button class="bbch ${t === tab ? "on" : ""}" data-a="traitTab" data-k="${t}"><b>${esc(t)}</b></button>`)
-    .join(
-      ""
-    )}</div>${bbPicker("traits_" + tab.replace(/\W/g, ""), TB[tab], "Add a " + tab.replace(/s$/, "").replace(" Traits", " Trait") + (tab === "Blessing & Curse Traits" ? "" : " Trait"))}${cxLentUI(ST, tab)}${bbOwned("traits", ST.traits)}${bbGranted()}${bbItemGranted()}${regRule(ST, "dwUpgrades") ? `<div class="small muted">Dedicated Warrior upgrades active.</div>` : ""}`;
   return bbCard(
     "traits",
     "Traits",
     `<span class="${over ? "badline" : ""}">${tp}</span>${bbAskN("traits", ST.traits)}`,
-    h
+    bwBrowser("traits")
   );
 }
 function bbNotes() {
@@ -686,13 +666,10 @@ document.addEventListener(
     const d = ev.target;
     if (!(d instanceof HTMLDetailsElement) || !d.closest(".bbuild")) return;
     const a = d.dataset.a;
-    if (a === "bbPickOpen") ST.ui["bbPick_" + d.dataset.k] = d.open;
-    else if (a === "bbOwnOpen") ST.ui["bbOwn_" + d.dataset.k] = d.open;
+    if (a === "bbOwnOpen") ST.ui["bbOwn_" + d.dataset.k] = d.open;
     else if (a === "bbEarly") ST.ui.bbEarly = d.open;
     else if (a === "bbAdv") ST.ui.bbAdv = d.open;
-    else if (a === "bbMainsOpen") ST.ui.bbMainsOpen = d.open;
     else if (a === "bbStOpen") ST.ui.bbStOpen = d.open;
-    else if (a === "bbTextTog") ST.ui.bbTextShut = !d.open;
     else return;
     persist();
   },
@@ -708,88 +685,6 @@ const bbOpenOf = id => {
 };
 const bbCard = (id, title, sub, body) =>
   `<details class="bbsec bbs-${id}" id="bb-${id}" data-a="bbSec" data-k="${id}" ${bbOpenOf(id) ? "open" : ""}><summary class="bbsh">${BB_IC[id] ? `<span class="bbic" aria-hidden="true">${BB_IC[id]}</span>` : ""}<h3 class="bdisp">${esc(title)}</h3>${sub ? `<span class="muted small">${sub}</span>` : ""}<span class="bbcar" aria-hidden="true"></span></summary><div class="bbsb">${body}</div></details>`;
-
-// the entry picker: Book, a search, the Group, then the entries as a list; the chosen one shows its modifiers, warnings and
-// rule text with Add and Preview (Live stats shows what adding it changes)
-function bbPicker(kind, books, title) {
-  return `<details class="bbpick" ${ST.ui["bbPick_" + kind] ? "open" : ""} data-a="bbPickOpen" data-k="${kind}"><summary>+ ${esc(title)}</summary><div class="bbpickbody">${bbPickerBody(kind, books)}</div></details>`;
-}
-// the picker itself (also Gear › + Add Item: kind "items", no Live stats preview; an item shows its point cost and weight)
-// the rule text of a Characteristic being added starts open (those the character has start folded); folding it keeps the next ones
-// folded until one is opened again (ui.bbTextShut)
-const bbTextAttr = kind => (kind === "chars" ? ` data-a="bbTextTog"${ST.ui.bbTextShut ? "" : " open"}` : "");
-function bbPickerBody(kind, books) {
-  const P = ST.ui["pick_" + kind] || (ST.ui["pick_" + kind] = { book: books[0], group: "", q: "", sel: "" });
-  if (!books.includes(P.book)) P.book = books[0];
-  const un = anySecOf(ST),
-    locked = e => !P.showLocked && !!lockReason(ST, e, un);
-  const groups = groupsOf(P.book).filter(
-    id => P.showLocked || E.some(e => e.b === P.book && e.g + (e.s ? " · " + e.s : "") === id && !genLock(ST, e))
-  );
-  if (!groups.includes(P.group)) P.group = groups[0] || "";
-  const q = (P.q || "").toLowerCase();
-  const all = E.filter(
-    e =>
-      e.b === P.book &&
-      !entryDeny(ST, e) &&
-      (q ? (e.n + " " + (e.x || "")).toLowerCase().includes(q) : e.g + (e.s ? " · " + e.s : "") === P.group)
-  );
-  // a search lists names first: the exact one, then those that start with it, those that have it, then the rule texts
-  const rank = e => {
-    const n = e.n.toLowerCase();
-    return n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : 3;
-  };
-  if (q) all.sort((a, b) => rank(a) - rank(b));
-  const list = all.filter(e => !locked(e)).slice(0, 200),
-    hidden = all.length - all.filter(e => !locked(e)).length;
-  if (!list.some(e => e.key === P.sel)) P.sel = list[0] ? list[0].key : "";
-  const e = BYKEY[P.sel],
-    prev = (ST.ui.bbPrev || "") === kind;
-  const BL = {
-    Body: "Body",
-    Soul: "Soul",
-    Physical: "Physical",
-    Magic: "Magic",
-    BCTrait: "Blessing & Curse",
-    Item: "Items"
-  };
-  const isItem = kind === "items";
-  const owned = new Set((kind === "chars" ? ST.chars : isItem ? ST.items : ST.traits).map(o => o.key));
-  let body = `<div class="bbpk">${books.length > 1 ? `<span class="bseg">${books.map(b => `<button class="${P.book === b ? "on" : ""}" data-a="bbPk" data-k="${kind}" data-f="book" data-v="${b}">${esc(BL[b] || b)}</button>`).join("")}</span>` : ""}
-    <input class="bbpkq" data-bind="ui.pick_${kind}.q" value="${esc(P.q || "")}" placeholder="Search names and rule text" aria-label="Search">
-    ${q ? `<button class="sm" data-a="bbPk" data-k="${kind}" data-f="q" data-v="">Clear</button>` : sel(`ui.pick_${kind}.group`, groups, P.group, 'aria-label="Group" class="bbpkg"')}</div>
-   <div class="bbpkl" data-keep="${esc([kind, P.book, P.group, q].join("|"))}" role="listbox" aria-label="Entries">${
-     list
-       .map(
-         x =>
-           `<button class="bbpki ${x.key === P.sel ? "on" : ""}" data-a="bbPk" data-k="${kind}" data-f="sel" data-v="${esc(x.key)}" role="option" aria-selected="${x.key === P.sel}"><b>${esc(x.n)}</b>${owned.has(x.key) ? '<span class="bptag on">owned</span>' : ""}<span class="tiny muted">${esc((entrySummary(x) || x.g || "").replace(/^(?=[^]{91})(.{0,88}\S)\s[^]*$/, "$1 …"))}</span></button>`
-       )
-       .join("") || `<div class="small muted">Nothing matches.</div>`
-   }</div><div class="tiny muted bbpkn">${list.length} entr${list.length === 1 ? "y" : "ies"}${hidden ? ` · ${hidden} locked` : ""} ${books.some(b => b === "Body" || b === "Soul") ? chk(`ui.pick_${kind}.showLocked`, P.showLocked, "show locked") : ""}</div>`;
-  if (e) {
-    const fake = { tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {} };
-    const old = kind === "chars" ? mainOwned(ST, e) : null, // a Main takes the place of the group's
-      all_ = ST.chars;
-    if (old) ST.chars = all_.filter(x => x !== old);
-    const w = reqCheck(e);
-    ST.chars = all_;
-    const lim =
-      e.max && kind === "chars"
-        ? ST.chars.filter(
-            o => BYKEY[o.key] && BYKEY[o.key].g === e.g && BYKEY[o.key].s === e.s && BYKEY[o.key].b === e.b
-          ).length
-        : 0;
-    body += `<div class="bbpkd"><div class="bbpkdh"><b>${esc(e.n)}</b>${implChip(e)}<span class="muted small">${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}${e.max ? ` · max ${e.max} (${lim} taken)` : ""}</span></div>
-     <div class="bbmods">${entryModChips(e, fake)}</div>${boostsFor(ST, e)
-       .map(([sx, tx]) => `<div class="small boostnote">★ <b>${esc(boostLabel(sx))}:</b> ${esc(tx)}</div>`)
-       .join(
-         ""
-       )}${w.map(x => `<div class="warnline small">⚠ ${esc(x)}</div>`).join("")}${e.max && lim >= e.max && !old ? `<div class="warnline small">⚠ Group limit reached (${e.max})</div>` : ""}
-     <details class="bbtext"${bbTextAttr(kind)}><summary>Rule text</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim() || "(no rule text)")}</div>${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</details>
-     <div class="bbbtns"><button class="primary" data-a="addEntry" data-k="${kind}"${old && old.key === e.key ? " disabled" : ""}>${old ? (old.key === e.key ? esc(e.n) + " is chosen" : `Replace ${esc(BYKEY[old.key].n)} with ${esc(e.n)}`) : `Add ${esc(e.n)}`}</button>${isItem ? `<span class="tiny muted">${ITEM_COST[itemCat(e)] || 0} point${ITEM_COST[itemCat(e)] === 1 ? "" : "s"} · weight ${esc(String(itemProps(e, fake).w))}</span>` : `<button class="sm ${prev ? "primary" : ""}" data-a="bbPrev" data-k="${kind}" aria-pressed="${prev}">${prev ? "Previewing" : "Preview"} in Live stats</button>`}</div></div>`;
-  }
-  return body;
-}
 
 // ---- Blessings & Curses: what to place and how strong, where on the body (the figure: tap a part, pick the location), then
 // each placed one as a row
@@ -893,30 +788,17 @@ Object.assign(ACT, {
   bbJumpRow(el) {
     const k = el.dataset.k;
     (ST.ui.bbRow = ST.ui.bbRow || {})[k] = true;
+    // the entry's own category is brought up
+    const kind = k.split(":")[0],
+      e = BYKEY[k.slice(kind.length + 1)];
+    if (e && BW_NAME[kind]) Object.assign(bwUi(kind), { cat: bwCatOf(e), q: "", f: "" });
+    if (e && e.s === "Main") ST.ui.bwMain = e.key;
     commit();
     const r = document.getElementById("bbr-" + k.replace(/[^\w-]/g, "_"));
     if (r) r.scrollIntoView({ block: "center" });
   },
   bbAskOk(el) {
     if (ST.ui.bbAsk) delete ST.ui.bbAsk[el.dataset.v];
-    commit();
-  },
-  // a Main group: its entries in the picker
-  bbMain(el) {
-    const P = (ST.ui.pick_chars = ST.ui.pick_chars || { book: "Body", group: "", q: "", sel: "" });
-    Object.assign(P, { book: "Body", group: el.dataset.v, q: "" });
-    ST.ui.bbPick_chars = true;
-    commit();
-    const d = document.querySelector('#bb-chars [data-a="bbPickOpen"]');
-    if (d) d.scrollIntoView({ block: "nearest" });
-  },
-  // picker: book, search cleared, entry chosen
-  bbPk(el) {
-    const P = ST.ui["pick_" + el.dataset.k];
-    if (!P) return;
-    const f = el.dataset.f;
-    if (!/^(book|q|sel)$/.test(f)) return;
-    P[f] = el.dataset.v;
     commit();
   },
   bbBcSet(el) {
@@ -954,7 +836,7 @@ document.addEventListener(
   },
   true
 );
-// adding an entry on Build: the search is cleared and shows the entry's group; one with a choice to make opens and is marked until it is made
+// adding an entry on Build: one with a choice to make opens and is marked until it is made
 {
   const add = ACT.addEntry;
   ACT.addEntry = async function (el, ev) {
@@ -962,20 +844,18 @@ document.addEventListener(
     const st = ST,
       kind = el.dataset.k,
       list = kind === "chars" ? "chars" : kind === "items" ? "items" : "traits",
-      P = st.ui["pick_" + kind],
       had = new Set(st[list].map(o => o.id));
     const r = await add.call(this, el, ev);
     const o = st[list].find(x => !had.has(x.id)),
       e = o && BYKEY[o.key];
     if (!e) return r;
-    if (P && P.q) {
-      P.q = "";
-      P.group = e.g + (e.s ? " · " + e.s : "");
-    }
     if (list !== "items") {
       const t = (e.t && e.t.length > 1 && !(REGS[e.n] && REGS[e.n].noTierPick)) || (e.t2 && e.t2.length > 1);
       if (t) (st.ui.bbAsk = st.ui.bbAsk || {})[o.id] = 1;
-      if (t || bbAsks(list, o, e)) (st.ui.bbRow = st.ui.bbRow || {})[list + ":" + o.key] = 1;
+      if (t || bbAsks(list, o, e)) {
+        (st.ui.bbRow = st.ui.bbRow || {})[list + ":" + o.key] = 1;
+        if (e.s === "Main") st.ui.bwMain = e.key;
+      }
     }
     commit();
     return r;

@@ -213,13 +213,15 @@ function betaRender() {
     $("#topbar").innerHTML = betaTop();
     // what was scrolled stays where it was: the page, and a list that still shows the same entries (data-keep)
     const top = window.scrollY,
-      lists = [...app.querySelectorAll("[data-keep]")].map(l => [l.dataset.keep, l.scrollTop]);
+      lists = [...app.querySelectorAll("[data-keep]")].map(l => [l.dataset.keep, l.scrollTop, l.scrollLeft]);
     app.innerHTML = betaSheet() + betaNav(page);
     enhanceCollapsibles(app);
     kitEnhance(app);
     app.querySelectorAll("[data-keep]").forEach(l => {
       const k = lists.find(x => x[0] === l.dataset.keep);
       if (k && k[1]) l.scrollTop = k[1];
+      if (k && k[2]) l.scrollLeft = k[2];
+      if (!k && phone) bwSeen(l);
     });
     if (Math.abs(window.scrollY - top) > 1) window.scrollTo(0, top);
     document.documentElement.style.setProperty("--hdr", (document.querySelector("#topbar").offsetHeight | 0) + "px");
