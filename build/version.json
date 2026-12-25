@@ -1,9 +1,9 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.314.0",
+  "version": "0.8.0.0",
   "changelog": [
     {
-      "v": "0.7.314.0",
+      "v": "0.8.0.0",
       "date": "2026-12-25",
       "notes": [
         "Terrain, rulings: Kunoichi / Ninja in the Terrain tables means Shinobi No Jutsu. Its owner ignores negative roll modifiers, doubles positive ones and ignores Splash and Trip; the negative ones reach them while they Dive.",
