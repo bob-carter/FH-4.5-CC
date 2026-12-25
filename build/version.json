@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.313.0",
+  "version": "0.7.314.0",
   "changelog": [
+    {
+      "v": "0.7.314.0",
+      "date": "2026-12-25",
+      "notes": [
+        "Terrain, rulings: Kunoichi / Ninja in the Terrain tables means Shinobi No Jutsu. Its owner ignores negative roll modifiers, doubles positive ones and ignores Splash and Trip; the negative ones reach them while they Dive.",
+        "Dive can be used again 3 Turns after it ends, not 3 Turns after it was used.",
+        "Flooring's +1 AP no longer reaches anyone in the air (Flight, Levitation, Vacuum Jump!, Wondrous Wings).",
+        "Buried Surprise: avoiding Caltrops takes 100. Ball Bearings and Noise Makers, which it doesn't name, keep their numbers."
+      ]
+    },
     {
       "v": "0.7.313.0",
       "date": "2026-12-25",

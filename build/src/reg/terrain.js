@@ -42,7 +42,7 @@ const TERR_CAT = {
     },
     // prettier-ignore
     props: {
-      "Buried Surprise": { sunk: 1, txt: "the Rolls of Rune, Gooey and Devious Traps and Caltrops doubled · Dropped Items take 1 more AP to retrieve" },
+      "Buried Surprise": { sunk: 1, txt: "the Rolls of Rune, Gooey and Devious Traps doubled, Caltrops need 100 · Dropped Items take 1 more AP to retrieve" },
       "Hard Climb": { sizes: ["Small", "Medium", "Massive"], txt: "whoever was made to Occupy it spends a whole Turn to Leave" },
       "Rock Formation": { sizes: ["Tiny"], hp: 1, cover: 1, txt: "Far and Distant Opponents' Attacks on anyone Near it hit it instead" },
       "Concentrated Miasma": { less: "Sacratus", txt: "Sacratus Damage and Rolls halved" },
@@ -442,6 +442,12 @@ function terrIgnore(st) {
 }
 // the Terrain whose Effects other than roll modifiers reach st now (null: ignored)
 const terrFx = st => (terrOn() && terrIgnore(st)[0] !== "all" ? terrOf(st) : null);
+// "Ignore all Negative": Feather Weight (once it Dives, not until it Leaves) and Shinobi No Jutsu, the tables' Kunoichi / Ninja (not
+// while in a Dive)
+const terrDiving = st => st.temps.some(e => e.name === "Dive" && e.flags && e.flags.terrDive);
+const terrNegOff = st =>
+  (hasName(st, "Feather Weight") && !(st.cur.diveNeg && st.cur.diveNeg === (terrOf(st) || {}).id)) ||
+  (hasName(st, "Shinobi No Jutsu") && !terrDiving(st));
 // one roll modifier after their Traits: [key, value, why] or null
 function terrMod(st, k, v) {
   const op = /[*/]$/.test(k) ? k.slice(-1) : "",
@@ -456,12 +462,10 @@ function terrMod(st, k, v) {
     else x = -v;
     bad = false;
     why.push("Amorphous Blob");
-  } else if (neg && hasName(st, "Feather Weight") && !(st.cur.diveNeg && st.cur.diveNeg === (terrOf(st) || {}).id)) return null; // prettier-ignore
+  } else if (neg && terrNegOff(st)) return null;
   const D = bad
     ? ["Decelerate", "Slow"].filter(fx).concat(["Lead Weight", "Undead"].filter(n => hasName(st, n)))
-    : hasName(st, "Dedicated Warrior")
-      ? ["Dedicated Warrior"]
-      : [];
+    : ["Dedicated Warrior", "Shinobi No Jutsu"].filter(n => hasName(st, n));
   if (D.length) {
     x *= 2 * D.length;
     why.push(...D);
@@ -487,7 +491,8 @@ function terrMods(st) {
         r = n && terrMod(st, "ALL", o.each * n);
       if (r) out.push([r[0], r[1], T.name + " (Terrain: " + n + " Bestial" + (r[2] ? ", " + r[2] : "") + ")"]);
     }
-    if (o.ap && (st.traits || []).some(t => BYKEY[t.key] && o.ap.includes(BYKEY[t.key].g)))
+    // Flooring: not for whoever is off the floor
+    if (o.ap && !ig && (st.traits || []).some(t => BYKEY[t.key] && o.ap.includes(BYKEY[t.key].g)))
       out.push(["AP", 1, T.name + " (Terrain)"]);
   });
   return out;
@@ -1093,7 +1098,7 @@ const terrThose = T =>
   );
 // Splash, Dive and Trip: who can Ignore them
 const terrSkips = (st, L) => L.some(n => hasName(st, n));
-const SPLASH_SKIP = ["Amorphous Blob", "Lead Weight", "Dedicated Warrior"];
+const SPLASH_SKIP = ["Amorphous Blob", "Lead Weight", "Dedicated Warrior", "Shinobi No Jutsu"];
 // "Triggered if they Roll within the Bottom Twenty Percent of their Dice": Splash (Offensive or Evasion, Near the Water) and Trip
 // (Attack or Evasion, on the Ice)
 function terrRolled(st, L) {
@@ -1219,7 +1224,8 @@ function terrNym(st) {
   return L.sort((a, b) => terrRank(b) - terrRank(a))[0] || null;
 }
 const NYM_COST = { "Somewhat Shallow": 0.5, "Somewhat Deep": 0.25, Deep: 0 };
-// Dive: Stealth in the Water, 2 Turns, again 3 Turns after it was used (no limit on the 2 Turns for some)
+// Dive: Stealth in the Water, 2 Turns, again 3 Turns after it ended (no limit on the 2 Turns for some). cur.diveT: the Turn it
+// ended, -1 while hidden
 const terrDiveIn = st => {
   const T = terrFx(st);
   return terrHas(T, "Dive") ? T : null;
@@ -1227,7 +1233,7 @@ const terrDiveIn = st => {
 function terrDiveWhy(st) {
   if (fxFlag(st, "terrDive")) return "already hidden";
   if (fxFlag(st, "glow") || fxFlag(st, "gleamed")) return "can't hide (Glow / Gleam)";
-  const n = st.cur.diveT == null ? 0 : st.cur.diveT + 3 - (st.cur.turn | 0);
+  const n = st.cur.diveT == null ? 0 : st.cur.diveT < 0 ? 3 : st.cur.diveT + 3 - (st.cur.turn | 0);
   return n > 0 ? "again in " + n + " Turn" + (n > 1 ? "s" : "") : "";
 }
 function terrHide(st, name, T, turns) {
@@ -1252,7 +1258,7 @@ function terrDive(st) {
     w = T ? terrDiveWhy(st) : "not in Water they can Dive in";
   if (w) return note("Dive: " + w + ".");
   terrHide(st, "Dive", T, terrSkips(st, ["Amorphous Blob", "Undead"]) ? 0 : 2);
-  st.cur.diveT = st.cur.turn | 0;
+  st.cur.diveT = -1;
   if (hasName(st, "Feather Weight")) st.cur.diveNeg = T.id; // its negative roll modifiers reach them until they Leave
   terrLog(st, "Dive", "hides in " + T.name);
 }
@@ -1269,6 +1275,7 @@ function terrSync(st) {
   terrPit(st);
   st.temps.filter(e => e.flags && e.flags.canopy && e.flags.canopy !== id).forEach(e => removeEffect(st, e.id));
   st.temps.filter(e => e.flags && ((e.flags.terrDive && e.flags.terrDive !== id) || (e.flags.iceT && !terrIce(terrBy(e.flags.iceT))))).forEach(e => removeEffect(st, e.id)); // prettier-ignore
+  if (st.cur.diveT < 0 && !terrDiving(st)) st.cur.diveT = st.cur.turn | 0;
 }
 // the traps Water (Somewhat Deep, Deep) has no use for: why, or ""
 const terrNoTrap = st => {
@@ -1353,7 +1360,7 @@ function terrHurt(T, d) {
 }
 // Tentacle Maw (engine.js: the AP the Tentacles give, once more)
 const terrMaw = st => terrOn() && TABS.includes(st) && terrHas(terrFx(st), "Tentacle Maw");
-// Buried Surprise: a Trap's Rolls doubled (trackers.js placeTrap, Devious Trap's acts)
+// Buried Surprise: a Trap's Rolls doubled; Caltrops have none, so avoiding them takes 100 instead of 70 (trackers.js placeTrap, Devious Trap's acts)
 const terrBuried = st => (terrOn() && terrHas(terrFx(st), "Buried Surprise") ? 2 : 1);
 // Lost: an attempt to move to Near only works on a 1 of a 2 Sided Dice
 const terrLost = st => terrOn() && terrHas(terrFx(st), "Lost") && rnd(2) !== 1;

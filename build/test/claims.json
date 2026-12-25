@@ -40256,14 +40256,6 @@
   "Soul|Koinos Kosmos|- Armed & Dangerous": {
    "s": "skip",
    "why": "contents list"
-  },
-  "Base|Characteristics|Kunoichi / Ninja | Ignore all Negative and Double All Positive Roll Modifier Terrain Effects.": {
-   "s": "text",
-   "why": "Kunoichi / Ninja isn't an entry in the books, so nobody can have it; nothing to build until it is"
-  },
-  "Base|Special Characteristic Interactions|Kunoichi / Ninja | Can Ignore. | Will be Affected by the Negative Roll Modifiers. Reset upon Dive en": {
-   "s": "text",
-   "why": "Kunoichi / Ninja isn't an entry in the books, so nobody can have it; nothing to build until it is"
   }
  }
 }

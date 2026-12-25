@@ -217,7 +217,13 @@ REG("Shinobi No Jutsu", {
       if (S.k === "trap") {
         const ev = n === "Noise Maker" && hasName(ST, "Padded Paws") ? 40 : S.ev;
         placeTrap("Shinobi No Jutsu: " + n, { shin: n, ev, allies: 1, keep: 1, od: S.od });
-        out = n + " laid on " + groupLabel(groupOf(ST) || { id: "?" }) + " (Evasion " + ev + "+ to avoid)";
+        out =
+          n +
+          " laid on " +
+          groupLabel(groupOf(ST) || { id: "?" }) +
+          " (Evasion " +
+          ENC.traps[ENC.traps.length - 1].ev +
+          "+ to avoid)";
       } else if (S.k === "dis") {
         const g = ENC.groups.find(x => x.id === i.g) || groupOf(ST);
         const T = g ? g.members.map(tabOf).filter(Boolean) : [ST];

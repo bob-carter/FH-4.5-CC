@@ -54208,5 +54208,29 @@
    "b": "Base",
    "q": "Incendium can melt Ice into Water while Glacialis can freeze Water into Ice.The Bigger the Size, the Higher the Spell Tier is needed to change it. | Size Minor | Tiny Moderate | Small Major | Medium Monumental | Massive Magnificent | All Encompassing"
   }
+ ],
+ "v314.shinobi": [
+  {
+   "b": "Base",
+   "q": "Kunoichi / Ninja | Ignore all Negative and Double All Positive Roll Modifier Terrain Effects."
+  },
+  {
+   "b": "Base",
+   "q": "Kunoichi / Ninja | Can Ignore. | Will be Affected by the Negative Roll Modifiers. Reset upon Dive ending. | Can Ignore."
+  }
+ ],
+ "v314.floorFly": [
+  {
+   "b": "Base",
+   "q": "Levitation | Ignore All Negative and Positive Roll Modifier Terrain Effects while Active."
+  },
+  {
+   "b": "Base",
+   "q": "Flight | Ignore All Negative and Positive Roll Modifier Terrain Effects while Active."
+  },
+  {
+   "b": "Base",
+   "q": "Hard Concrete | +1 AP if they have any Telekinesis or Acoustikinesis Traits."
+  }
  ]
 }
