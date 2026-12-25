@@ -177,7 +177,7 @@ function betaStart() {
   if (!startBlank()) return "";
   const saved = Object.keys(loadAll().slots || {}).length,
     b = (a, x, t, d) => `<button class="bstb" ${a} ${x}><b>${t}</b><span>${d}</span></button>`;
-  return `<section class="bstart" aria-label="Start"><h2 class="bdisp">Start here</h2><div class="bstg">${b('data-a="bStart"', 'data-v="build"', "Build a character", "Type, level, Characteristics, Traits and gear, step by step")}${saved ? b('data-a="saves"', "", "Open a saved character", saved + " in this browser's Compendium") : ""}${b('data-a="importOpen"', "", "Import a character", "A file or picture card, or text copied from another sheet")}${b('data-a="bStart"', 'data-v="example"', "Try an example fight", "Opens ready-made characters in new tabs")}</div><button class="bplink" data-a="bStart" data-v="no">Keep the blank sheet and hide this</button></section>`;
+  return `<section class="bstart" aria-label="Start"><h2 class="bdisp">Start here</h2><div class="bstg">${b('data-a="bStart"', 'data-v="build"', "Build a character", "Type, level, Characteristics, Traits and gear")}${saved ? b('data-a="saves"', "", "Open a saved character", saved + " in this browser's Compendium") : ""}${b('data-a="importOpen"', "", "Import a character", "A file or picture card, or text copied from another sheet")}${b('data-a="bStart"', 'data-v="example"', "Try an example fight", "Opens ready-made characters in new tabs")}</div><button class="bplink" data-a="bStart" data-v="no">Keep the blank sheet and hide this</button></section>`;
 }
 ACT.bStart = el => {
   if (el.dataset.v === "example") {
