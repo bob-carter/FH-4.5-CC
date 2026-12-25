@@ -1230,7 +1230,7 @@
    "kind": "unread",
    "line": 701,
    "text": "Geokinesis",
-   "n": 9,
+   "n": 1,
    "next": [
     "Sinkhole",
     "Active | Neutral Action | Single-Target / AOE / Omni",
@@ -1241,100 +1241,9 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 716,
-   "text": "Seismic Sense",
-   "n": 5,
-   "next": [
-    "Passive | Must Be Grounded or Subsurfaced",
-    "Become one with the Earth. Allows them to Target Grounded Characters while Submerged, Subsurface Cha",
-    "- Doesn’t require a Roll."
-   ],
-   "key": "MagicTraits|unread|Seismic Sense"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 726,
-   "text": "Unearth",
-   "n": 3,
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni | Requires Seismic Sense",
-    "Gifts from Gaia. Change the Elevation Level of Subsurface Characters or Items to Grounded.",
-    "Treasure Hunter"
-   ],
-   "key": "MagicTraits|unread|Unearth"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 733,
-   "text": "Treasure Hunter",
-   "n": 19,
-   "next": [
-    "Active | Neutral Action | Cost: 2 AP | Requires Unearth | Must Be Grounded Or Subsurface",
-    "There be gems in those hills! Mine Unrefined Gemstones from the Earth. One per Use of Treasure Hunte",
-    "Weight"
-   ],
-   "key": "MagicTraits|unread|Treasure Hunter"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 772,
-   "text": "Gemstone Love",
-   "n": 3,
-   "next": [
-    "Active | Neutral Action | Cost: 2 AP | Must Be Grounded Or Subsurface",
-    "Make those precious stones shine! Restore the OD and Mana of One Special Gemstone or Gemstoned Item ",
-    "Green Thumb"
-   ],
-   "key": "MagicTraits|unread|Gemstone Love"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 779,
-   "text": "Green Thumb",
-   "n": 3,
-   "next": [
-    "Active | Neutral Action | Cost: 2 AP | Must Be Grounded",
-    "The whole world is your garden. Grow One Solid Consumable of choice.",
-    "Pillar"
-   ],
-   "key": "MagicTraits|unread|Green Thumb"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 786,
-   "text": "Pillar",
-   "n": 5,
-   "next": [
-    "Active | Reactionary Action | Cost: Varies | Must Be Grounded",
-    "Mother Gaia will protect you. Create a large solid block of Earth to protect Yourself and Allies wit",
-    "OD depends on AP Spent and is only reduced by Spell or Physical Attacks. Once their Turn Ends, the P"
-   ],
-   "key": "MagicTraits|unread|Pillar"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 797,
-   "text": "True 🜔 Maniplation",
-   "n": 3,
-   "next": [
-    "Passive",
-    "Crystallization of the Material World.The Weight of 🜔 is Reduced to Zero and can be used infinitely",
-    "Aerokinesis"
-   ],
-   "key": "MagicTraits|unread|True 🜔 Maniplation"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
    "line": 804,
    "text": "Aerokinesis",
-   "n": 4,
+   "n": 1,
    "next": [
     "Buoyancy Lock",
     "Active | Neutral Action | Single-Target / AOE / Omni",
@@ -1345,184 +1254,28 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 813,
-   "text": "Tailwind",
-   "n": 3,
+   "line": 887,
+   "text": "Hydrokinesis",
+   "n": 1,
    "next": [
+    "Downpour",
     "Active | Neutral Action | Single-Target / AOE / Omni",
-    "A playful gale dances with you! One Additional Evasion Roll after Failing for 1 Turn.",
-    "Favorable Wind"
+    "Soak them good! Summon rain to Inflict a Guaranteed Wet or Thirsty. The sudden moisture is enough to"
    ],
-   "key": "MagicTraits|unread|Tailwind"
+   "key": "MagicTraits|unread|Hydrokinesis"
   },
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 820,
-   "text": "Favorable Wind",
-   "n": 3,
+   "line": 975,
+   "text": "Manakinesis",
+   "n": 2,
    "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni",
-    "The direction of the wind is always exactly what you need. +1 AP for Physically Changing Position fo",
-    "Cushion"
+    "Spell Manipulation",
+    "Overcharged",
+    "Passive"
    ],
-   "key": "MagicTraits|unread|Favorable Wind"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 827,
-   "text": "Cushion",
-   "n": 3,
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni",
-    "Softer than a pillow. Change the Elevation Level of Any Grounded or Freefalling Character to Floatin",
-    "Updraft"
-   ],
-   "key": "MagicTraits|unread|Cushion"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 834,
-   "text": "Updraft",
-   "n": 9,
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni",
-    "Up, up and away! Change the Elevation Level of Any Grounded or Floating Character to Airborne for 1 ",
-    "Characters can prevent themselves from being blown into the sky with an Evasion Roll Equal or Greate"
-   ],
-   "key": "MagicTraits|unread|Updraft"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 853,
-   "text": "Blowout",
-   "n": 4,
-   "next": [
-    "Active | Neutral Action | Cost: 2 AP",
-    "Whosh! All Near Characters and Dropped Items are pushed to Far. This will separate Any Characters be",
-    "Those with Featherweight have it worse and will be blown to Distant."
-   ],
-   "key": "MagicTraits|unread|Blowout"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 862,
-   "text": "Purified Bubble",
-   "n": 10,
-   "next": [
-    "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off",
-    "Clean the surrounding air of any impurities Near the Character. The following will be Negated while ",
-    "- On Your Knees For Your Queen"
-   ],
-   "key": "MagicTraits|unread|Purified Bubble"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 877,
-   "text": "Thin Air",
-   "n": 9,
-   "next": [
-    "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requ",
-    "Feeling dizzy. Oxygen is rapidly Removed from their surroundings, Negating Incendium and Inflicting ",
-    "Any Characters who haven’t Changed Position after 1 Turn will start receiving Penalties to All Offen"
-   ],
-   "key": "MagicTraits|unread|Thin Air"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 896,
-   "text": "Waterlogged",
-   "n": 9,
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Wet",
-    "Soggy, uncomfortable, and heavy with water. -1 AP per Equipped Clothing Item. Most Overwear Clothing",
-    "- Coats"
-   ],
-   "key": "MagicTraits|unread|Waterlogged"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 912,
-   "text": "Dehydrate",
-   "n": 7,
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Thirsty",
-    "Mouth drier than the Sahara Desert. Thirsty lasts indefinitely and can only be Removed by drinking t",
-    "- Liquid Consumable"
-   ],
-   "key": "MagicTraits|unread|Dehydrate"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 924,
-   "text": "Temperature Dial",
-   "n": 8,
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Wet Or Thirsty",
-    "From hot to cold to hot again at the flick of a wrist. Any Character with Wet or Thirsty can be infl",
-    "- Mana Burn"
-   ],
-   "key": "MagicTraits|unread|Temperature Dial"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 938,
-   "text": "Water Abstraction",
-   "n": 8,
-   "next": [
-    "Active | Neutral Action Or Attack Roll | Cost: Varies",
-    "Draw crisp, pure water from your Surroundings or an Opponent with an Attack Roll. Create a Liquid Co",
-    "| AP Cost"
-   ],
-   "key": "MagicTraits|unread|Water Abstraction"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 955,
-   "text": "Dense Pressure",
-   "n": 3,
-   "next": [
-    "Active | Combat Spell Or Energy Blast Must Have Only Nympha Imbued",
-    "Water so tightly condensed that it resembles a laser. A Dense Single-Target Combat Spell can be comp",
-    "Harmless Splash"
-   ],
-   "key": "MagicTraits|unread|Dense Pressure"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 962,
-   "text": "Harmless Splash",
-   "n": 3,
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni",
-    "The equivalent of getting sprayed with a supersoaker. Damage and Mana Cost from Any Action Imbued wi",
-    "True ☿ Maniplation"
-   ],
-   "key": "MagicTraits|unread|Harmless Splash"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 969,
-   "text": "True ☿ Maniplation",
-   "n": 5,
-   "next": [
-    "Passive",
-    "Fromless and transcendent. The Weight of ☿ is Reduced to Zero and can be used infinitely.",
-    "Manakinesis"
-   ],
-   "key": "MagicTraits|unread|True ☿ Maniplation"
+   "key": "MagicTraits|unread|Manakinesis"
   },
   {
    "file": "MagicTraits",
@@ -1908,48 +1661,6 @@
     "This is repeatable and includes Curses that are limited to one Activation per Opponent."
    ],
    "key": "MagicTraits|heading|Imbuement Effect"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "heading",
-   "line": 703,
-   "text": "Sinkhole",
-   "n": 1,
-   "in": "",
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni",
-    "Watch your step! Changes the Elevation Level of Grounded Characters and Dropped Items to Subsurface.",
-    "- PRISON"
-   ],
-   "key": "MagicTraits|heading|Sinkhole"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "heading",
-   "line": 806,
-   "text": "Buoyancy Lock",
-   "n": 1,
-   "in": "",
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni",
-    "Vertically stuck. Prevent Floating and Airborne from being Removed or Changed for 3 Turns.",
-    "Tailwind"
-   ],
-   "key": "MagicTraits|heading|Buoyancy Lock"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "heading",
-   "line": 889,
-   "text": "Downpour",
-   "n": 1,
-   "in": "",
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni",
-    "Soak them good! Summon rain to Inflict a Guaranteed Wet or Thirsty. The sudden moisture is enough to",
-    "Waterlogged"
-   ],
-   "key": "MagicTraits|heading|Downpour"
   },
   {
    "file": "MagicTraits",

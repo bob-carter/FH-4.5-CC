@@ -42,6 +42,7 @@ const removeTab = t => {
 };
 // direct incoming roll built by hand (reflections, redirections, Magic Mimicry)
 function pushIncoming(to, from, o) {
+  if (REG_N && pillarStop(to, from, o)) return; // a standing Pillar takes it (reg/elemental-tech.js)
   (to.incoming = to.incoming || []).push(
     Object.assign(
       {

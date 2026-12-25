@@ -70,7 +70,7 @@ function pileDrop(st, o, why) {
 }
 // an item on the ground: Subsurface (dropped by a Subsurface Character) and Hidden (they were Submerged: Hidden can't be Targeted by
 // Opponents or Allies, so only the one who dropped it can pick it up)
-const pileHiddenFrom = (x, st) => !!x.hidden && x.owner !== TAB_ID(st);
+const pileHiddenFrom = (x, st) => !!x.hidden && x.owner !== TAB_ID(st) && !(seisOn(st) && regRule(st, "unseenCarry")); // Seismic Sense: Unseen Hand reaches it
 const pileElevChip = x =>
   x.sky
     ? '<span class="chip neg" title="Teleported into the sky: 20 Physical Direct Damage when it lands, at the end of the following Character\'s Turn, unless caught">Falling</span>'
@@ -372,6 +372,7 @@ async function moveTo(st, tg, to) {
       t =>
         t !== st &&
         !isAlly(t, st) &&
+        !bubbleOn(st) && // Purified Bubble
         regRule(t, "pheromoneAttraction") &&
         // Dedicated Warrior (~Perversion~): Affects Both Near and Far Opponents
         (rangeBetween(st, t) === "Near" || (rangeBetween(st, t) === "Far" && dwFor(t, "pheromoneAttraction")))
@@ -427,9 +428,10 @@ async function moveTo(st, tg, to) {
       return;
     }
   }
-  const cost = REG_N
-    ? regReduce("moveCost", st, MOVE_COST[from + ">" + to] || 1, from, to)
-    : MOVE_COST[from + ">" + to] || 1;
+  const cost0 = REG_N
+      ? regReduce("moveCost", st, MOVE_COST[from + ">" + to] || 1, from, to)
+      : MOVE_COST[from + ">" + to] || 1,
+    cost = Math.max(0, cost0 - (st.cur.inBattle ? windAP(st) : 0)); // Favorable Wind: an AP only for this
   const hz = from === "Near" ? hordeEscapes(st) : 0;
   const msg = [
     why.length ? "Can't normally move: " + why.join(" and ") + "." : "",
@@ -460,7 +462,8 @@ async function moveTo(st, tg, to) {
     ))
   )
     return;
-  st.cur.ap = Math.max(0, st.cur.ap - neutralAP(st, cost)[0]); // Neutral Action: Strenuous / Worthwhile Effort
+  if (st.cur.inBattle) windUse(st, cost0);
+  st.cur.ap = Math.max(0, st.cur.ap - (cost ? neutralAP(st, cost)[0] : 0)); // Neutral Action: Strenuous / Worthwhile Effort
   {
     const dny = denyNow(st, "Neutral"); // Denied (reg/physical.js)
     if (dny) {

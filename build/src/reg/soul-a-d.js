@@ -450,6 +450,7 @@ function vialMake(st, f) {
 }
 // a Concoction (f: its effects L, Lingering turns lt, Lasting rests lr, ×x with Milk) drunk by t, made by by
 function apoDrink(by, f, t) {
+  if (t && t.status) dryQuench(t); // a drink ends Dehydrate
   if (t && t.cur) t.cur.ate = 1; // a Concoction taken since the last Rest (Tool Conversion's Sanitize)
   const F = f.foras || forasX(by); // Foras: Doubled Effects and Turn Duration (f.foras: the holder's, reg/item.js vialUse)
   return (

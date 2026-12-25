@@ -1020,6 +1020,7 @@ function peStr(r) {
 // layer first; ejaculating (forced or willing): ejac
 function bcSemen(t, hole, A) {
   if (!REG_N) return "";
+  if (/Mouth|Oral|Throat/.test(hole || "")) dryQuench(t); // Dehydrate: Semen is a drink
   if (stillOn(t)) return "Stillness: no Effects From Semen";
   const guard = !!regFirst("semenGuard", t, hole, A),
     out = [];

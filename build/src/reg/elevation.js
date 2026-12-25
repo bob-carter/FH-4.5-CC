@@ -100,6 +100,7 @@ const elevGripLock = st => gripOnly(st) || TABS.some(h => h !== st && elevGrip(h
 function elevMeans(st, lvl, src) {
   const out = [];
   if (!st || lvl === "Grounded") return ["Grounded"];
+  if (buoyLock(st) && elevOf(st) === lvl) return ["Buoyancy Lock"];
   if (elevPinned(st)) return out;
   if (typeof appGhost === "function" && appGhost(st)) out.push("Apparition"); // "Not even gravity can affect them"
   if (st.cur && st.cur.elevGM === lvl) out.push("GM");
@@ -142,6 +143,7 @@ function safeLand(st) {
 }
 // out of Freefall / off the level, no damage
 function elevClear(st) {
+  if (buoyLock(st)) return; // can't be Removed or Changed (reg/elemental-tech.js)
   st.status = st.status.filter(
     s => !ELEV_ST.includes(s.name) && s.name !== "Freefall" && !(s.name === "Hidden" && s.src === "Subsurface")
   );
@@ -153,6 +155,7 @@ function elevClear(st) {
 // st is now at lvl (from src); "Subsurface" starts Submerged
 function elevSet(st, lvl, src) {
   const had = elevOf(st);
+  if (buoyLock(st)) return had;
   elevClear(st);
   if (lvl !== "Grounded") st.status.push({ name: lvl, turns: null, src: src || "" });
   if (lvl === "Subsurface") st.status.push({ name: "Hidden", turns: null, src: "Subsurface" });
@@ -197,7 +200,7 @@ function elevCarry(st, lvl, src) {
 }
 // Freefall starts: they land at the start of their next Turn (kind "jump": Jump!'s own landing, no Freefall status)
 function freefallStart(st, src, kind) {
-  if (st.cur.ff) return "";
+  if (st.cur.ff || buoyLock(st)) return "";
   st.cur.ff = { src: src || "", kind: kind || "fall" };
   if (kind !== "jump" && !elevHas(st, "Freefall")) st.status.push({ name: "Freefall", turns: null, src: src || "" });
   return kind === "jump" ? "" : (src ? src + ": " : "") + "Freefall (lands at the start of their next Turn)";
@@ -233,6 +236,7 @@ function freefallLand(st, forced) {
 function elevForce(st, lvl, src, opt) {
   const was = elevOf(st);
   if (was === lvl) return "";
+  if (buoyLock(st)) return tabName(st) + " stays " + was + " (Buoyancy Lock)";
   if (lvl !== "Grounded" && !elevOk(lvl)) return tabName(st) + " can't be made " + lvl + " here (Environment)";
   elevSet(st, lvl, src);
   if (lvl === "Grounded")
@@ -262,7 +266,7 @@ function elevWays(st) {
       if (!elevOk(lvl) || elevOf(st) === lvl) return;
       if (!W[lvl] || W[lvl].ap > ap) W[lvl] = { ap, src, cancel: cancel || "" };
     };
-  if (elevPinned(st)) return W;
+  if (elevPinned(st) || buoyLock(st)) return W;
   // Apparition: "They can freely change to Any Elevation Level for 1 AP" (while a ghost, not Made Physical)
   if (typeof appGhost === "function" && appGhost(st)) ELEVS.forEach(l => add(l, 1, "Apparition"));
   if (elevOf(st) === "Subsurface") {
@@ -409,7 +413,7 @@ function elevBlock(T, nearOnly) {
 // ---- every commit (Flight's always.sync): the levels follow their means
 function elevSync(st) {
   if (!st || !st.status || !st.cur) return;
-  if (elevPinned(st)) {
+  if (elevPinned(st) && !buoyLock(st)) {
     if (aloft(st) || st.cur.ff) {
       const x = freefallLand(st, true);
       if (x) (st.log = st.log || []).unshift({ title: "Grounded", body: x, turn: st.cur.turn, t: Date.now() });

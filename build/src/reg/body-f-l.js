@@ -1460,6 +1460,7 @@ function fgInfect(T, A) {
   if (isAlly(T, A) || fgRec(T) || fxNamed(T, INF_NAME)) return "";
   const im = immuneTo(T, "Funny Funga: Mushroom Host Infection");
   if (im) return "not Infected (" + im + ")";
+  if (bubbleOn(T)) return "not Infected (Purified Bubble)";
   if (fxFlag(T, "noFunga")) return "not Infected (" + fxFlag(T, "noFunga").name + ")";
   addEffect(T, {
     name: INF_NAME,

@@ -2111,6 +2111,11 @@
    "lifetime": "battle",
    "note": "Frozen Coffin: entombed in Ice, Defeated",
    "cleared": []
+  },
+  "thin": {
+   "lifetime": "battle",
+   "note": "Thin Air: {n: Turns in a row spent in it, pen: the Penalty}",
+   "cleared": []
   }
  }
 }

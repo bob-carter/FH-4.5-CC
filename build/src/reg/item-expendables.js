@@ -93,8 +93,9 @@ const healPart = (t, part, amt) => {
   return p + " " + (amt >= 0 ? "+" : "") + amt + " HP";
 };
 const dropStatus = (t, names) => {
-  const had = t.status.filter(s => names.includes(s.name)).map(s => s.name);
-  t.status = t.status.filter(s => !names.includes(s.name));
+  const go = s => names.includes(s.name) && !s.dry; // s.dry: Dehydrate, only a drink ends it (reg/elemental-tech.js)
+  const had = t.status.filter(go).map(s => s.name);
+  t.status = t.status.filter(s => !go(s));
   return had;
 };
 
@@ -180,6 +181,7 @@ function consApply(st, o, t, lt) {
     s = (up ? 1 : -1) * (o.x || 1) * F;
   if (fxFlag(t, "noConsume")) return "it does nothing (" + fxFlag(t, "noConsume").name + ")";
   if (o.dryUp) return "it does nothing (Desertification)";
+  if ((BYKEY[o.key] || {}).n === "Consumable Connoisseur" && !consTier(o).solid) dryQuench(t); // a drink ends Dehydrate
   if (o.shroom) return fgEat(t);
   if (fx === "HP") {
     const a = fl(((c.totalHPmax || c.stats.HP) / (isHordeT(t) ? Math.max(1, t.enemy.members | 0) : 1)) * 0.2);

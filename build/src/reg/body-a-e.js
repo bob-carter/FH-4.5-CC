@@ -2789,7 +2789,8 @@ const dvReachOn = st => dvAuth(st) === "Reach" && !(st.bound || {})[DV_ARM] && !
 const reachPast = (a, b) =>
   (a === ST && a.roll.part === DV_ARM && dvReachOn(a)) ||
   (a === ST && a.roll.part === "Roots" && netReach(a, b)) ||
-  (a === ST && netHit(a, b));
+  (a === ST && netHit(a, b)) ||
+  seisReach(a, b); // Seismic Sense (reg/elemental-tech.js)
 // an effect of a Magic Trait or Spell, or of a Supernatural Item
 const dvFxOf = e => {
   const f = s =>

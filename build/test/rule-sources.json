@@ -53046,5 +53046,563 @@
    "b": "Magic",
    "q": "Grapple Rolls can be performed to encase Body Parts inside Ice. Unlike regular Grapple Rolls, Characters can still make Evasion Rolls. To free a Bound Limb, the Opponent must either make a Successful Escape Roll against the Strength of the Ice or Destroy the Ice with an Attack."
   }
+ ],
+ "v309.require": [
+  {
+   "b": "Magic",
+   "q": "Geokinesis | Terra"
+  },
+  {
+   "b": "Magic",
+   "q": "Aerokinesis | Ventus"
+  },
+  {
+   "b": "Magic",
+   "q": "Hydrokinesis | Nympha"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Single-Target / AOE / Omni | Requires Seismic Sense"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Cost: 2 AP | Requires Unearth | Must Be Grounded Or Subsurface"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requires Two Aerokinesis Traits"
+  }
+ ],
+ "v309.sinkhole": [
+  {
+   "b": "Magic",
+   "q": "Sinkhole Active | Neutral Action | Single-Target / AOE / Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "Watch your step! Changes the Elevation Level of Grounded Characters and Dropped Items to Subsurface. Can Remove Traps such as:"
+  },
+  {
+   "b": "Magic",
+   "q": "- PRISON"
+  },
+  {
+   "b": "Magic",
+   "q": "- Shinobi No Jutsu: Traps"
+  },
+  {
+   "b": "Magic",
+   "q": "- Rune Trap"
+  },
+  {
+   "b": "Magic",
+   "q": "- Sticky Goop: Gooey Trap"
+  },
+  {
+   "b": "Magic",
+   "q": "- Devious Trap"
+  }
+ ],
+ "v309.sinkItem": [
+  {
+   "b": "Magic",
+   "q": "Watch your step! Changes the Elevation Level of Grounded Characters and Dropped Items to Subsurface. Can Remove Traps such as:"
+  },
+  {
+   "b": "Magic",
+   "q": "Gifts from Gaia. Change the Elevation Level of Subsurface Characters or Items to Grounded."
+  }
+ ],
+ "v309.seismic": [
+  {
+   "b": "Magic",
+   "q": "Passive | Must Be Grounded or Subsurfaced"
+  },
+  {
+   "b": "Magic",
+   "q": "Become one with the Earth. Allows them to Target Grounded Characters while Submerged, Subsurface Characters, and Hidden Subsurface Items with Spells as long as fits either of the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Doesn’t require a Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "- Is Challenged by Struggle or Resistance by Default."
+  }
+ ],
+ "v309.seisRoll": [
+  {
+   "b": "Magic",
+   "q": "Become one with the Earth. Allows them to Target Grounded Characters while Submerged, Subsurface Characters, and Hidden Subsurface Items with Spells as long as fits either of the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Doesn’t require a Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "- Is Challenged by Struggle or Resistance by Default."
+  }
+ ],
+ "v309.unearth": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Single-Target / AOE / Omni | Requires Seismic Sense"
+  },
+  {
+   "b": "Magic",
+   "q": "Gifts from Gaia. Change the Elevation Level of Subsurface Characters or Items to Grounded."
+  }
+ ],
+ "v309.treasure": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Cost: 2 AP | Requires Unearth | Must Be Grounded Or Subsurface"
+  },
+  {
+   "b": "Magic",
+   "q": "There be gems in those hills! Mine Unrefined Gemstones from the Earth. One per Use of Treasure Hunter. The Weight is Determined by a 6 Sided Dice while the Type is Determined with an 8 Sided Dice."
+  },
+  {
+   "b": "Magic",
+   "q": "There be gems in those hills! Mine Unrefined Gemstones from the Earth. One per Use of Treasure Hunter. The Weight is Determined by a 6 Sided Dice while the Type is Determined with an 8 Sided Dice. Weight"
+  },
+  {
+   "b": "Magic",
+   "q": "1 | Feathery"
+  },
+  {
+   "b": "Magic",
+   "q": "2 | Light"
+  },
+  {
+   "b": "Magic",
+   "q": "3 | Medium"
+  },
+  {
+   "b": "Magic",
+   "q": "4 | Heavy"
+  },
+  {
+   "b": "Magic",
+   "q": "5 | Cumbersome"
+  },
+  {
+   "b": "Magic",
+   "q": "6 | Leaden"
+  },
+  {
+   "b": "Magic",
+   "q": "6 | Leaden Type"
+  },
+  {
+   "b": "Magic",
+   "q": "1 | Sunstone"
+  },
+  {
+   "b": "Magic",
+   "q": "2 | Amethyst"
+  },
+  {
+   "b": "Magic",
+   "q": "3 | Celestite"
+  },
+  {
+   "b": "Magic",
+   "q": "4 | Jade"
+  },
+  {
+   "b": "Magic",
+   "q": "5 | Kyanite"
+  },
+  {
+   "b": "Magic",
+   "q": "6 | Aquamarine"
+  },
+  {
+   "b": "Magic",
+   "q": "7 | Labradorite"
+  },
+  {
+   "b": "Magic",
+   "q": "8 | Opal"
+  }
+ ],
+ "v309.gemLove": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Cost: 2 AP | Must Be Grounded Or Subsurface"
+  },
+  {
+   "b": "Magic",
+   "q": "Make those precious stones shine! Restore the OD and Mana of One Special Gemstone or Gemstoned Item in their possession to Full."
+  }
+ ],
+ "v309.greenThumb": [
+  {
+   "b": "Magic",
+   "q": "Green Thumb Active | Neutral Action | Cost: 2 AP | Must Be Grounded"
+  },
+  {
+   "b": "Magic",
+   "q": "The whole world is your garden. Grow One Solid Consumable of choice."
+  }
+ ],
+ "v309.pillar": [
+  {
+   "b": "Magic",
+   "q": "Active | Reactionary Action | Cost: Varies | Must Be Grounded"
+  },
+  {
+   "b": "Magic",
+   "q": "Mother Gaia will protect you. Create a large solid block of Earth to protect Yourself and Allies with its earthly bulk. All Offensive Actions will Target the Pillar as long as they do not Change Position."
+  },
+  {
+   "b": "Magic",
+   "q": "OD depends on AP Spent and is only reduced by Spell or Physical Attacks. Once their Turn Ends, the Pillar will recede back down into the ground if it hasn't been Destroyed."
+  },
+  {
+   "b": "Magic",
+   "q": "40 x AP = OD"
+  }
+ ],
+ "v309.pillarBreak": [
+  {
+   "b": "Magic",
+   "q": "Active | Reactionary Action | Cost: Varies | Must Be Grounded"
+  },
+  {
+   "b": "Magic",
+   "q": "Mother Gaia will protect you. Create a large solid block of Earth to protect Yourself and Allies with its earthly bulk. All Offensive Actions will Target the Pillar as long as they do not Change Position."
+  },
+  {
+   "b": "Magic",
+   "q": "OD depends on AP Spent and is only reduced by Spell or Physical Attacks. Once their Turn Ends, the Pillar will recede back down into the ground if it hasn't been Destroyed."
+  }
+ ],
+ "v309.trueBody": [
+  {
+   "b": "Magic",
+   "q": "True 🜔 Maniplation Passive"
+  },
+  {
+   "b": "Magic",
+   "q": "Crystallization of the Material World.The Weight of 🜔 is Reduced to Zero and can be used infinitely."
+  },
+  {
+   "b": "Magic",
+   "q": "True ☿ Maniplation Passive"
+  },
+  {
+   "b": "Magic",
+   "q": "Fromless and transcendent. The Weight of ☿ is Reduced to Zero and can be used infinitely."
+  }
+ ],
+ "v309.buoyancy": [
+  {
+   "b": "Magic",
+   "q": "Buoyancy Lock Active | Neutral Action | Single-Target / AOE / Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "Vertically stuck. Prevent Floating and Airborne from being Removed or Changed for 3 Turns."
+  }
+ ],
+ "v309.tailwind": [
+  {
+   "b": "Magic",
+   "q": "Tailwind Active | Neutral Action | Single-Target / AOE / Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "A playful gale dances with you! One Additional Evasion Roll after Failing for 1 Turn."
+  }
+ ],
+ "v309.wind": [
+  {
+   "b": "Magic",
+   "q": "Favorable Wind Active | Neutral Action | Single-Target / AOE / Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "The direction of the wind is always exactly what you need. +1 AP for Physically Changing Position for 3 Turns."
+  }
+ ],
+ "v309.cushion": [
+  {
+   "b": "Magic",
+   "q": "Cushion Active | Neutral Action | Single-Target / AOE / Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "Softer than a pillow. Change the Elevation Level of Any Grounded or Freefalling Character to Floating for 1 Turn."
+  }
+ ],
+ "v309.updraft": [
+  {
+   "b": "Magic",
+   "q": "Updraft Active | Neutral Action | Single-Target / AOE / Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "Up, up and away! Change the Elevation Level of Any Grounded or Floating Character to Airborne for 1 Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "Characters can prevent themselves from being blown into the sky with an Evasion Roll Equal or Greater than the Roll Strength of Updraft. The Roll Strength is Determined by the AP Cost."
+  },
+  {
+   "b": "Magic",
+   "q": "Characters can prevent themselves from being blown into the sky with an Evasion Roll Equal or Greater than the Roll Strength of Updraft. The Roll Strength is Determined by the AP Cost. | Roll Strength"
+  },
+  {
+   "b": "Magic",
+   "q": "Characters can prevent themselves from being blown into the sky with an Evasion Roll Equal or Greater than the Roll Strength of Updraft. The Roll Strength is Determined by the AP Cost. | Roll Strength 1 AP | 25"
+  },
+  {
+   "b": "Magic",
+   "q": "Characters can prevent themselves from being blown into the sky with an Evasion Roll Equal or Greater than the Roll Strength of Updraft. The Roll Strength is Determined by the AP Cost. | Roll Strength 1 AP | 25 2 AP | 50"
+  },
+  {
+   "b": "Magic",
+   "q": "Characters can prevent themselves from being blown into the sky with an Evasion Roll Equal or Greater than the Roll Strength of Updraft. The Roll Strength is Determined by the AP Cost. | Roll Strength 1 AP | 25 2 AP | 50 3 AP | 75"
+  },
+  {
+   "b": "Magic",
+   "q": "Characters can prevent themselves from being blown into the sky with an Evasion Roll Equal or Greater than the Roll Strength of Updraft. The Roll Strength is Determined by the AP Cost. | Roll Strength 1 AP | 25 2 AP | 50 3 AP | 75 4 AP | Guaranteed Succuss"
+  }
+ ],
+ "v309.blowout": [
+  {
+   "b": "Magic",
+   "q": "Blowout Active | Neutral Action | Cost: 2 AP"
+  },
+  {
+   "b": "Magic",
+   "q": "Whosh! All Near Characters and Dropped Items are pushed to Far. This will separate Any Characters being Bound by Another Character, freeing them from their grasp."
+  },
+  {
+   "b": "Magic",
+   "q": "Those with Featherweight have it worse and will be blown to Distant."
+  }
+ ],
+ "v309.bubble": [
+  {
+   "b": "Magic",
+   "q": "Purified Bubble Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off"
+  },
+  {
+   "b": "Magic",
+   "q": "Clean the surrounding air of any impurities Near the Character. The following will be Negated while Purified Bubble is Active:"
+  },
+  {
+   "b": "Magic",
+   "q": "- On Your Knees For Your Queen"
+  },
+  {
+   "b": "Magic",
+   "q": "- On Your Knees for Your King"
+  },
+  {
+   "b": "Magic",
+   "q": "- Funny Funga: Spores"
+  },
+  {
+   "b": "Magic",
+   "q": "- Shinobi No Jutsu: Smoke Bomb"
+  },
+  {
+   "b": "Magic",
+   "q": "- Shinobi No Jutsu: Glitter Bomb"
+  },
+  {
+   "b": "Magic",
+   "q": "- Aphrodisiac Breath"
+  },
+  {
+   "b": "Magic",
+   "q": "- Pheromone Attraction"
+  }
+ ],
+ "v309.thinAir": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requires Two Aerokinesis Traits"
+  },
+  {
+   "b": "Magic",
+   "q": "Feeling dizzy. Oxygen is rapidly Removed from their surroundings, Negating Incendium and Inflicting a Guaranteed Lightheaded or Airhead on Near Characters that remains indefinitely as long as they remain Near."
+  }
+ ],
+ "v309.thinPen": [
+  {
+   "b": "Magic",
+   "q": "Any Characters who haven’t Changed Position after 1 Turn will start receiving Penalties to All Offensive and Resistance Rolls. -10 per Turn Thin Air is Active. The Effect is Cumulative. Once freed, these Penalties will be Removed at a rate of 10 per Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "If the Character Fails to Change Position after 3 Turns have passed, they will fall unconscious and will be Defeated. Those with Any Means to Reduce Vento Damage, possess Vento, or become Subsurface are Immune."
+  }
+ ],
+ "v309.downpour": [
+  {
+   "b": "Magic",
+   "q": "Downpour Active | Neutral Action | Single-Target / AOE / Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "Soak them good! Summon rain to Inflict a Guaranteed Wet or Thirsty. The sudden moisture is enough to Remove Brittle and Petrified from All Body Parts from those drenched like a drowned rat."
+  }
+ ],
+ "v309.waterlogged": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Wet"
+  },
+  {
+   "b": "Magic",
+   "q": "Soggy, uncomfortable, and heavy with water. -1 AP per Equipped Clothing Item. Most Overwear Clothing is not affected. These are the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Coats"
+  },
+  {
+   "b": "Magic",
+   "q": "- Jackets"
+  },
+  {
+   "b": "Magic",
+   "q": "- Protective Wear"
+  },
+  {
+   "b": "Magic",
+   "q": "- Armor Pieces"
+  },
+  {
+   "b": "Magic",
+   "q": "Wearing any of the above will also prevent Any Clothing underneath it from being affected by Waterlogged as long as they are Completely Covered."
+  },
+  {
+   "b": "Magic",
+   "q": "Waterlogged is Removed upon Wet being Removed."
+  }
+ ],
+ "v309.dehydrate": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Thirsty"
+  },
+  {
+   "b": "Magic",
+   "q": "Mouth drier than the Sahara Desert. Thirsty lasts indefinitely and can only be Removed by drinking the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "Mouth drier than the Sahara Desert. Thirsty lasts indefinitely and can only be Removed by drinking the following: - Liquid Consumable"
+  },
+  {
+   "b": "Magic",
+   "q": "Mouth drier than the Sahara Desert. Thirsty lasts indefinitely and can only be Removed by drinking the following: - Liquid Consumable - Concoction"
+  },
+  {
+   "b": "Magic",
+   "q": "Mouth drier than the Sahara Desert. Thirsty lasts indefinitely and can only be Removed by drinking the following: - Liquid Consumable - Concoction - Milk"
+  },
+  {
+   "b": "Magic",
+   "q": "- Semen"
+  }
+ ],
+ "v309.dial": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Single-Target / AOE / Omni | Target Must Be Wet Or Thirsty"
+  },
+  {
+   "b": "Magic",
+   "q": "From hot to cold to hot again at the flick of a wrist. Any Character with Wet or Thirsty can be inflicted with an Additional Status Effect from the following options:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Mana Burn"
+  },
+  {
+   "b": "Magic",
+   "q": "- Frigid (Main Body Only)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Flushed"
+  },
+  {
+   "b": "Magic",
+   "q": "- Chilled (Main Body Only)"
+  },
+  {
+   "b": "Magic",
+   "q": "Only One Additional Status Effect per Character. New Status Effects replace the Previous One."
+  }
+ ],
+ "v309.abstract": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action Or Attack Roll | Cost: Varies"
+  },
+  {
+   "b": "Magic",
+   "q": "Draw crisp, pure water from your Surroundings or an Opponent with an Attack Roll. Create a Liquid Consumable with a Single-Turn Effect that Restores Mana or HP. Weight Determined by AP Cost. Must be Consumed immediately or placed in a Thermos."
+  },
+  {
+   "b": "Magic",
+   "q": "| AP Cost"
+  },
+  {
+   "b": "Magic",
+   "q": "Light | 1"
+  },
+  {
+   "b": "Magic",
+   "q": "Medium | 2"
+  },
+  {
+   "b": "Magic",
+   "q": "Heavy | 4"
+  }
+ ],
+ "v309.abstractFoe": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action Or Attack Roll | Cost: Varies"
+  },
+  {
+   "b": "Magic",
+   "q": "Draw crisp, pure water from your Surroundings or an Opponent with an Attack Roll. Create a Liquid Consumable with a Single-Turn Effect that Restores Mana or HP. Weight Determined by AP Cost. Must be Consumed immediately or placed in a Thermos."
+  },
+  {
+   "b": "Magic",
+   "q": "Drawing from an Opponent is riskier as they can defend themselves with a Struggle Roll and prevent their precious liquids from being taken. A Successful Abstraction will make the Opponent lose 20% (Rounded Down) of either their Mana or HP depending on whether a Liquid Consumable for Restoring HP or Mana is being created."
+  }
+ ],
+ "v309.pressure": [
+  {
+   "b": "Magic",
+   "q": "Active | Combat Spell Or Energy Blast Must Have Only Nympha Imbued"
+  },
+  {
+   "b": "Magic",
+   "q": "Water so tightly condensed that it resembles a laser. A Dense Single-Target Combat Spell can be compressed to Target only One Body Part of a Character in exchange for multiplying its Damage based on the Number of Body Parts the Target has."
+  }
+ ],
+ "v309.splash": [
+  {
+   "b": "Magic",
+   "q": "Harmless Splash Active | Neutral Action | Single-Target / AOE / Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "The equivalent of getting sprayed with a supersoaker. Damage and Mana Cost from Any Action Imbued with Nympha is Reduced to Zero for 1 Turn."
+  }
  ]
 }

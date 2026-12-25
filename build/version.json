@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.308.0",
+  "version": "0.7.309.0",
   "changelog": [
+    {
+      "v": "0.7.309.0",
+      "date": "2026-12-25",
+      "notes": [
+        "Advanced Techniques for Terra, Ventus and Nympha (24 new Magic Traits); every entry of the rulebook of 2026-12-24 is now in the sheet",
+        "Geokinesis: Sinkhole, Seismic Sense, Unearth, Treasure Hunter, Gemstone Love, Green Thumb, Pillar, True 🜔 Maniplation",
+        "Aerokinesis: Buoyancy Lock, Tailwind, Favorable Wind, Cushion, Updraft, Blowout, Purified Bubble, Thin Air",
+        "Hydrokinesis: Downpour, Waterlogged, Dehydrate, Temperature Dial, Water Abstraction, Dense Pressure, Harmless Splash, True ☿ Maniplation",
+        "A standing Pillar takes the Offensive Actions aimed at whoever it protects, until it is Destroyed or its maker's Turn ends"
+      ]
+    },
     {
       "v": "0.7.308.0",
       "date": "2026-12-25",

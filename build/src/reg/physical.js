@@ -132,6 +132,7 @@ REG("Aphrodisiac Breath", {
       return t && rangeBetween(ST, t) !== "Near" ? "The opponent must be Near" : "";
     },
     land: p => {
+      if (bubbleOn(ST)) return "Aphrodisiac Breath: Negated (Purified Bubble)";
       const n = Math.min(4, (ST.cur.aphroBreath | 0) + 1);
       ST.cur.aphroBreath = n;
       const bx = tabOf(p.fromId) && dwFor(tabOf(p.fromId), "Aphrodisiac Breath") ? 2 : 1; // Dedicated Warrior (~Perversion~): Doubled

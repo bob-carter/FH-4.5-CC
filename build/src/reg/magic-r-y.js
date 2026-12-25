@@ -79,6 +79,7 @@ REG("Refresh", {
     const g = n * grantX(by, t);
     t.hp["Main Body"] = Math.min(tC.maxOf("Main Body"), tC.hpOf("Main Body") + fl(g * blessedF(t, "Loved Existence")));
     t.cur.mm += g;
+    dryQuench(t); // Dehydrate
     const k = fl(n / 25);
     const gone = t.status
       .filter(x => (STATUS[x.name] || {}).t === "Physical")
@@ -95,6 +96,7 @@ REG("Refresh", {
     mjDrink() {
       const n = trkGet(ST, "mj");
       if (!n) return;
+      dryQuench(ST);
       trk(ST).mj = 0;
       ST.hp["Main Body"] = Math.min(
         C.maxOf("Main Body"),

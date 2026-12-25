@@ -1162,26 +1162,7 @@
    "eff": "—"
   }
  ],
- "partial": [
-  [
-   "Geokinesis",
-   "Nothing yet: new in the rulebook of 2026-12-24.",
-   "All 8 of its Traits.",
-   "L"
-  ],
-  [
-   "Aerokinesis",
-   "Nothing yet: new in the rulebook of 2026-12-24.",
-   "All 8 of its Traits.",
-   "L"
-  ],
-  [
-   "Hydrokinesis",
-   "Nothing yet: new in the rulebook of 2026-12-24.",
-   "All 8 of its Traits.",
-   "L"
-  ]
- ],
+ "partial": [],
  "boosts": [
   {
    "s": "Holy",
@@ -1248,33 +1229,7 @@
   "Items: Wearable Types": "Wearable Items",
   "Base: Lactation": "Lactation and Milk",
   "Items: Gags": "Gags (Items)",
-  "Maternal Symbol": "Moovement",
-  "Magic: Advanced Techniques": "Geokinesis",
-  "Magic: Passive": "Geokinesis",
-  "Magic: Sinkhole": "Geokinesis",
-  "Magic: Seismic Sense": "Geokinesis",
-  "Magic: Unearth": "Geokinesis",
-  "Magic: Treasure Hunter": "Geokinesis",
-  "Magic: Weight": "Geokinesis",
-  "Magic: Type": "Geokinesis",
-  "Magic: Gemstone Love": "Geokinesis",
-  "Magic: Green Thumb": "Geokinesis",
-  "Magic: Pillar": "Geokinesis",
-  "Magic: Buoyancy Lock": "Aerokinesis",
-  "Magic: Tailwind": "Aerokinesis",
-  "Magic: Favorable Wind": "Aerokinesis",
-  "Magic: Cushion": "Aerokinesis",
-  "Magic: Updraft": "Aerokinesis",
-  "Magic: Blowout": "Aerokinesis",
-  "Magic: Purified Bubble": "Aerokinesis",
-  "Magic: Thin Air": "Aerokinesis",
-  "Magic: Downpour": "Hydrokinesis",
-  "Magic: Waterlogged": "Hydrokinesis",
-  "Magic: Dehydrate": "Hydrokinesis",
-  "Magic: Temperature Dial": "Hydrokinesis",
-  "Magic: Water Abstraction": "Hydrokinesis",
-  "Magic: Dense Pressure": "Hydrokinesis",
-  "Magic: Harmless Splash": "Hydrokinesis"
+  "Maternal Symbol": "Moovement"
  },
  "leftover": {},
  "nothing": {

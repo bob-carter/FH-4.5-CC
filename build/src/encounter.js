@@ -1766,7 +1766,7 @@ function sendIncoming(info) {
     const tC = computeFor(t);
     // Base Mechanics, Key Terms: a Hidden character can't be targeted by Opponents or Allies
     // (rule targetsHidden: a Trait or Characteristic that can Target Hidden opponents, ruling 2026-12-08)
-    if (t !== ST && t.status.some(s => s.name === "Hidden") && !regRule(ST, "targetsHidden")) {
+    if (t !== ST && t.status.some(s => s.name === "Hidden") && !regRule(ST, "targetsHidden") && !seisReach(ST, t)) {
       immune.push(tabName(t) + " (Hidden)");
       return;
     }
@@ -1919,6 +1919,7 @@ function sendIncoming(info) {
       P.multiParts = [P.part].concat(rest.slice(n - 1));
       P.label = lab + " (roll 1 of " + n + ")";
     }
+    if (pillarStop(t, ST, P)) return own.forEach(p => pillarStop(t, ST, p)); // a standing Pillar takes it
     (t.incoming = t.incoming || []).push(P);
     hordeExtras(P, t).forEach(x => t.incoming.push(x));
     if (info.counter && P.undodge && autoHit(t, P)) autoN++;

@@ -745,3 +745,768 @@ REG("Icy Coating", {
     }
   }
 });
+
+// ================= Geokinesis
+const onEarth = st => elevOf(st) === "Grounded",
+  inEarth = st => ["Grounded", "Subsurface"].includes(elevOf(st));
+const trapName = tr => tr.kind || "a Trap";
+// the piles of dropped Items a Technique reaches: a Group's, or everyone's; a single Target's Position isn't one
+const etPiles = T =>
+  (T.k === "O" ? Object.keys(ENC.piles || {}) : T.k === "A" ? [T.gid] : []).flatMap(g => (ENC.piles || {})[g] || []);
+const digList = () =>
+  (ENC.traps || []).map(tr => [
+    "T:" + tr.id,
+    trapName(tr) + " on " + groupLabel(ENC.groups.find(g => g.id === tr.group) || { id: "?" }) + " (1 AP)"
+  ]);
+const pileList = f =>
+  Object.values(ENC.piles || {})
+    .flat()
+    .filter(f)
+    .map(x => ["D:" + x.o.id, itemName(x.o) + ", dropped (1 AP)"]);
+const pileById = id =>
+  Object.values(ENC.piles || {})
+    .flat()
+    .find(x => x.o.id === id);
+// Sinkhole and Unearth also take a dropped Item (or a Trap) as their Target
+const earthTech = (run, item, extra, stop) => ({
+  cost: {},
+  ui: () => flSel("tg", etOpts().concat(extra()), "Target"),
+  use(i) {
+    const v = i.tg || etOpts()[0][0];
+    if (v[0] === "D" || v[0] === "T") {
+      const x = v[0] === "D" ? pileById(v.slice(2)) : (ENC.traps || []).find(t => t.id === v.slice(2));
+      if (!x || !flPay(1)) return false;
+      if (v[0] === "D") return itemName(x.o) + ": " + item(x) + " · −1 AP";
+      ENC.traps = ENC.traps.filter(t => t !== x);
+      return trapName(x) + " swallowed · −1 AP";
+    }
+    const T = etTgts(v);
+    if (!T.L.length) return (note("Pick a target."), false);
+    if (!flPay(T.ap)) return false;
+    const out = T.L.map(t => tabName(t) + ": " + ((stop || etStop)(t, T) || run(t)));
+    etPiles(T).forEach(x => {
+      const r = item(x);
+      if (r) out.push(itemName(x.o) + ": " + r);
+    });
+    if (item === sinkItem && T.k !== "S") {
+      const G = T.k === "O" ? null : T.gid,
+        L = (ENC.traps || []).filter(t => !G || t.group === G);
+      ENC.traps = (ENC.traps || []).filter(t => !L.includes(t));
+      if (L.length) out.push(L.map(trapName).join(", ") + " swallowed");
+    }
+    return out.join(" · ") + " · −" + T.ap + " AP";
+  }
+});
+const sinkItem = x => {
+  if (x.elev && x.elev !== "Grounded") return "";
+  x.elev = "Subsurface";
+  x.hidden = 1;
+  return "sinks out of sight (Subsurface)";
+};
+const riseItem = x => {
+  if (x.elev !== "Subsurface") return "";
+  delete x.elev;
+  delete x.hidden;
+  return "brought up (Grounded)";
+};
+REG("Sinkhole", {
+  order: 40,
+  ability: earthTech(
+    t => {
+      if (!onEarth(t)) return "not Grounded (" + elevOf(t) + ")";
+      if (!elevOk("Subsurface")) return "Subsurface is Unavailable here (Environment)";
+      elevSet(t, "Subsurface", "Sinkhole");
+      return "sinks: Subsurface";
+    },
+    sinkItem,
+    () => pileList(x => !x.elev || x.elev === "Grounded").concat(digList())
+  )
+});
+// ---- Seismic Sense: while Grounded or Subsurface, a Spell with no Roll, or one that isn't against Evasion, reaches Grounded Characters
+// while Submerged, Subsurface Characters, and dropped Subsurface Items (reg/elevation.js elevBlock, encounter.js)
+const seisOn = st => hasName(st, "Seismic Sense") && inEarth(st);
+function seisSpell() {
+  if (!seisOn(ST)) return false;
+  const ts = curTraitSpell(),
+    sr = ts ? (REGS[ts.name] || {}).special : /^SR:/.test(ST.roll.type || "") ? curSR() : null;
+  if (ts && !ts.key && !(sr && sr.def)) return true;
+  return !!sr && !!(ts || sr.spell) && !!(sr.def || []).length && sr.def.every(k => k === "STR" || k === "RES");
+}
+const seisReach = (a, t) =>
+  a === ST && t !== a && seisSpell() && (elevOf(t) === "Subsurface" || (submerged(a) && elevOf(t) === "Grounded"));
+REG("Seismic Sense", {
+  order: 40,
+  tipNote:
+    "While Grounded or Subsurface: Spells with no Roll, or Challenged by Struggle or Resistance, reach Subsurface Characters, and Grounded ones while Submerged"
+});
+REG("Unearth", {
+  order: 40,
+  ability: earthTech(
+    t => {
+      if (elevOf(t) !== "Subsurface") return "not Subsurface";
+      elevSet(t, "Grounded", "Unearth");
+      return "brought up: Grounded";
+    },
+    riseItem,
+    () => pileList(x => x.elev === "Subsurface"),
+    (t, T) => (elevOf(t) === "Subsurface" ? "" : etStop(t, T)) // Hidden below the ground is no obstacle
+  )
+});
+const MINE_W = ["Feathery", "Light", "Medium", "Heavy", "Cumbersome", "Leaden"],
+  MINE_G = ["Sunstone", "Amethyst", "Celestite", "Jade", "Kyanite", "Aquamarine", "Labradorite", "Opal"];
+const earthOk = f => () => (f(ST) ? "" : "Must be " + (f === onEarth ? "Grounded" : "Grounded or Subsurface"));
+REG("Treasure Hunter", {
+  order: 40,
+  ability: {
+    cost: { AP: 2 },
+    ok: earthOk(inEarth),
+    use() {
+      const w = rnd(6),
+        g = rnd(8);
+      giveItem(ST, "Unrefined Gemstone", "", { gem: MINE_G[g - 1], wSet: MINE_W[w - 1], eq: false, unique: 0 });
+      return "mined a " + MINE_W[w - 1] + " " + MINE_G[g - 1] + " (d6 = " + w + ", d8 = " + g + ")";
+    }
+  }
+});
+// ---- Gemstone Love: a Special Gemstone (Gemstone Host) or an Item with a Gemstone Accessory, its OD and Mana to Full
+const loveOpts = st =>
+  (gemState(st) ? [["H", "their Special Gemstone"]] : []).concat(
+    (st.items || []).filter(o => gemStoneOn(o)).map(o => ["I:" + o.id, itemName(o)]),
+    (st.clothes || []).filter(o => gemStoneOn(o)).map(o => ["I:" + o.id, o.name || itemName(o)])
+  );
+const gemStoneOn = o => !!modOn(o, "Gemstone Accessory");
+REG("Gemstone Love", {
+  order: 40,
+  ability: {
+    cost: { AP: 2 },
+    ok: () => earthOk(inEarth)() || (loveOpts(ST).length ? "" : "No Special Gemstone and no Gemstoned Item"),
+    ui: () => flSel("g", loveOpts(ST), "Gemstone"),
+    use(i) {
+      const v = (loveOpts(ST).find(x => x[0] === i.g) || loveOpts(ST)[0])[0];
+      if (v === "H") {
+        const g = gemState(ST);
+        g.A.od = g.S.od;
+        g.A.mm = g.S.mm;
+        return "Special Gemstone: OD and Mana restored to Full";
+      }
+      const o = ST.items.concat(ST.clothes).find(x => x.id === v.slice(2)),
+        cl = ST.clothes.includes(o),
+        mx = !cl && BYKEY[o.key] ? itemProps(BYKEY[o.key], o).od : null;
+      if (mx != null) {
+        o.od = mx;
+        delete o.broken;
+      } else if (cl && o.parts) for (const p in o.parts) o.parts[p].cd = o.parts[p].max;
+      const c = gemCap(ST, o);
+      if (c > 0) o.gemMM = c;
+      return (o.name || itemName(o)) + ": " + (cl ? "CD" : "OD") + " and Mana restored to Full";
+    }
+  }
+});
+// ---- Green Thumb: one Solid Consumable, its Weight and Effect of choice (set on its Item row)
+REG("Green Thumb", {
+  order: 40,
+  ability: {
+    cost: { AP: 2 },
+    ok: earthOk(onEarth),
+    ui: () =>
+      flSel("w", ["Light", "Medium", "Heavy"], "Weight") +
+      flSel(
+        "fx",
+        CONS_FX.filter(x => x[0] !== "tox" && x[0] !== "toxImm"),
+        "Effect"
+      ),
+    use(i) {
+      const w = Math.max(0, ["Light", "Medium", "Heavy"].indexOf(i.w));
+      giveItem(ST, "Consumable Connoisseur", "Green Thumb Consumable", {
+        tier: w,
+        fx: i.fx || "HP",
+        eq: false,
+        unique: 0
+      });
+      return (
+        "grew a Solid Consumable (" + (i.w || "Light") + ", " + CONS_FX.find(x => x[0] === (i.fx || "HP"))[1] + ")"
+      );
+    }
+  }
+});
+// ---- Pillar: a Reaction; the block of Earth takes every Offensive Action aimed at them or an Ally at their Position (ENC.pillars: {group,
+// by, od, max, turn}) until it is destroyed or its maker's Turn ends
+const pillarAt = st => {
+  const g = groupOf(st);
+  return (
+    g &&
+    (ENC.pillars || []).find(q => q.group === g.id && tabOf(q.by) && (q.by === TAB_ID(st) || isAlly(tabOf(q.by), st)))
+  );
+};
+// an Offensive Action aimed at someone behind a standing Pillar hits it instead (more.js pushIncoming, encounter.js); the copies of one
+// AOE or Omni roll damage it once
+function pillarStop(t, from, p) {
+  if (!t || t === from || !OFFR.concat("SPELL").includes(p.type) || !pillarAt(t)) return false;
+  ET_LOG(t, "Pillar", (p.label || p.type) + ": " + pillarHit(t, p));
+  return true;
+}
+const pillarDrop = q => (ENC.pillars = (ENC.pillars || []).filter(x => x !== q));
+function pillarHit(st, p) {
+  const q = pillarAt(st);
+  if (!q) return "";
+  const d = ["ATT", "SPELL"].includes(p.type) && !(p.grp && p.grp === q.grp) ? Math.max(0, p.dmg | 0) : 0;
+  if (p.grp) q.grp = p.grp;
+  q.od = Math.max(0, q.od - d);
+  if (q.od > 0) return "the Pillar takes it (OD " + q.od + "/" + q.max + ")";
+  pillarDrop(q);
+  return "the Pillar takes it and is destroyed";
+}
+REG("Pillar", {
+  noAbil: 1,
+  order: 40,
+  reaction: {
+    has: () => hasName(ST, "Pillar") && onEarth(ST) && (ST.cur.ap | 0) > 0 && !pillarAt(ST),
+    when: p => OFFR.concat("SPELL").includes(p.type) && p.fromId !== TAB_ID(ST),
+    label: "Pillar (the AP set on its row, 40 OD each)",
+    run(p) {
+      const n = Math.max(1, Math.min(ST.cur.ap | 0, (recOf(ST, "Pillar") || {}).plAP | 0 || 1));
+      ST.cur.ap -= n;
+      (ENC.pillars = ENC.pillars || []).push({ group: groupOf(ST).id, by: TAB_ID(ST), od: 40 * n, max: 40 * n });
+      return { negate: 1, txt: "Pillar raised (" + 40 * n + " OD, −" + n + " AP): " + pillarHit(ST, p) };
+    }
+  },
+  entryUI: (st, o, list, i) =>
+    `<label class="inline">AP for the Pillar ${sel(
+      list + "." + i + ".plAP",
+      [1, 2, 3, 4, 5, 6].map(n => [n, n + " AP (" + 40 * n + " OD)"]),
+      o.plAP || 1,
+      'style="width:auto"'
+    )}</label>`,
+  always: {
+    turnEnd(st, notes) {
+      const L = (ENC.pillars || []).filter(q => q.by === TAB_ID(st));
+      if (!L.length) return;
+      ENC.pillars = ENC.pillars.filter(q => q.by !== TAB_ID(st));
+      notes.push("the Pillar recedes back into the ground");
+    },
+    battleEnd() {
+      delete ENC.pillars;
+    }
+  }
+});
+// a standing Pillar's own button on an incoming roll (the Allies behind it, and later rolls): no AP
+Object.assign(RX, {
+  "Pillar (standing)": {
+    has: () => !!pillarAt(ST),
+    when: p => OFFR.concat("SPELL").includes(p.type) && p.fromId !== TAB_ID(ST),
+    label: "The Pillar takes it (0 AP)",
+    run: p => ({ negate: 1, txt: pillarHit(ST, p) })
+  }
+});
+const primeWeightless = {
+  itemWeightX: (st, f, o) => (o && (BYKEY[o.key] || {}).n === "Tria Prima" && primeTrue(st, o) ? 0 : f)
+};
+REG("True 🜔 Maniplation", { order: 40, always: primeWeightless });
+REG("True ☿ Maniplation", { order: 40, always: primeWeightless });
+
+// ================= Aerokinesis
+const etFx = (t, name, turns, flags, nt) => addEffect(t, { name, src: tabName(ST), unique: 1, turns, flags, note: nt });
+// ---- Buoyancy Lock: Floating or Airborne can't be Removed or Changed (reg/elevation.js elevSet, elevClear, elevMeans)
+const buoyLock = st => {
+  const f = fxFlag(st, "buoy");
+  return f && f.flags.buoy === elevOf(st) ? f : null;
+};
+REG("Buoyancy Lock", {
+  order: 40,
+  ability: etTech(t => {
+    const l = elevOf(t);
+    if (!aloft(t)) return "neither Floating nor Airborne";
+    if (t.cur.ff) {
+      delete t.cur.ff;
+      t.status = t.status.filter(s => s.name !== "Freefall");
+    }
+    etFx(t, "Buoyancy Lock", 3, { buoy: l }, l + " can't be Removed or Changed");
+    return l + " locked for 3 Turns";
+  })
+});
+// ---- Tailwind: One Additional Evasion Roll after a Failed one, for 1 Turn (the Elevation reaction's rule: once per Failed Roll)
+REG("Tailwind", {
+  order: 40,
+  ability: etTech(
+    t => {
+      etFx(t, "Tailwind", 1, { tailwind: 1 }, "One Additional Evasion Roll after Failing");
+      return "One Additional Evasion Roll after Failing, for 1 Turn";
+    },
+    null,
+    1
+  )
+});
+Object.assign(RX, {
+  "Tailwind Evasion": {
+    has: () => !!fxFlag(ST, "tailwind"),
+    when: p => (p.done || []).includes("EVA") && !p.windRetry,
+    label: "Another Evasion (Tailwind)",
+    run: p => {
+      p.windRetry = 1;
+      p.done = p.done.filter(k => k !== "EVA");
+      (ST.incoming = ST.incoming || []).includes(p) || ST.incoming.push(p);
+      return { txt: "Evasion can be rolled again" };
+    }
+  }
+});
+// ---- Favorable Wind: +1 AP each Turn that only pays for Physically Changing Position (effect flag wind = the Turn it was last used)
+REG("Favorable Wind", {
+  order: 40,
+  ability: etTech(
+    t => {
+      etFx(t, "Favorable Wind", 3, { wind: -1 }, "+1 AP each Turn, only for Physically Changing Position");
+      return "+1 AP for Physically Changing Position, for 3 Turns";
+    },
+    null,
+    1
+  )
+});
+const windAP = st => {
+  const e = fxFlag(st, "wind");
+  return e && e.flags.wind !== (st.cur.turn | 0) ? 1 : 0;
+};
+function windUse(st, c) {
+  if (!c || !windAP(st)) return c;
+  fxFlag(st, "wind").flags.wind = st.cur.turn | 0;
+  return c - 1;
+}
+// ---- Cushion and Updraft: held up for 1 Turn (flags floating / airborne: elevMeans)
+function liftFor(t, lvl, from, src) {
+  const l = elevOf(t),
+    fall = !!t.cur.ff;
+  if (!(from.includes(l) || (lvl === "Floating" && fall))) return "not " + from.join(" or ") + " (" + l + ")";
+  if (!elevOk(lvl)) return lvl + " is Unavailable here (Environment)";
+  if (elevPinned(t)) return "held down by gravity";
+  etFx(t, src, 1, lvl === "Floating" ? { floating: 1 } : { airborne: 1 }, lvl + " for 1 Turn");
+  elevSet(t, lvl, src);
+  return lvl + " for 1 Turn";
+}
+REG("Cushion", { order: 40, ability: etTech(t => liftFor(t, "Floating", ["Grounded"], "Cushion"), null, 1) });
+REG("Updraft", {
+  order: 40,
+  ability: {
+    cost: {},
+    ui: () =>
+      flSel("tg", etOpts(), "Target") +
+      flSel(
+        "ap",
+        TWITCH.map((s, i) => [String(i + 1), i + 1 + " AP: " + (s ? "Strength " + s : "guaranteed")]),
+        "AP for the Roll Strength"
+      ),
+    use(i) {
+      const T = etTgts(i.tg || etOpts()[0][0]),
+        n = Math.max(T.ap, Math.min(4, +i.ap || 1)),
+        str = TWITCH[n - 1];
+      if (!T.L.length) return (note("Pick a target."), false);
+      if (!flPay(n)) return false;
+      return (
+        T.L.map(t => {
+          const b = etStop(t, T);
+          if (b) return tabName(t) + ": " + b;
+          if (str && t !== ST && !isAlly(t, ST) && !computeFor(t).dice.disabled.has("EVA")) {
+            const r = asTab(t, () => rollTotal(ST, "EVA").total);
+            hyperHit(t);
+            ET_LOG(t, "Updraft: Evasion " + r + " vs " + str, r >= str ? "stayed down" : "failed");
+            if (r >= str) return tabName(t) + ": stayed down (Evasion " + r + " vs " + str + ")";
+          }
+          return tabName(t) + ": " + liftFor(t, "Airborne", ["Grounded", "Floating"], "Updraft");
+        }).join(" · ") +
+        " · −" +
+        n +
+        " AP"
+      );
+    }
+  }
+});
+// ---- Blowout: every Near Character and Dropped Item to Far (Feather Weight: Distant); grips let go
+function letGo(t, all) {
+  const out = [];
+  Object.keys(t.bound || {}).forEach(l => {
+    const b = (t.boundBy || {})[l],
+      by = b && tabOf(b.by);
+    if (!t.bound[l] || !by || by === t || b.ice || b.od != null || b.tool) return;
+    freeLimb(t, l);
+    out.push(l);
+  });
+  return out;
+}
+REG("Blowout", {
+  order: 40,
+  ability: {
+    cost: { AP: 2 },
+    use() {
+      const g = groupOf(ST),
+        L = TABS.filter(t => t !== ST && rangeBetween(ST, t) === "Near" && !etHidden(t));
+      const free = [ST].concat(L).flatMap(t => letGo(t).map(l => tabName(t) + "'s " + l));
+      const out = L.map(t => {
+        const far = hasName(t, "Feather Weight") ? "Distant" : "Far";
+        splitOff(t);
+        ENC.rel[relKey(groupOf(t).id, groupOf(ST).id)] = far;
+        return tabName(t) + " → " + far;
+      });
+      encNormalize();
+      const P = (g && (ENC.piles || {})[g.id]) || [],
+        away = P.filter(x => x.elev !== "Subsurface");
+      if (away.length) {
+        const id = uid();
+        pileOf(id).push(...away);
+        ENC.piles[g.id] = P.filter(x => !away.includes(x));
+        ENC.rel[relKey(id, groupOf(ST).id)] = "Far";
+        out.push(away.map(x => itemName(x.o)).join(", ") + " → Far");
+      }
+      return (out.join(" · ") || "nobody Near") + (free.length ? " · freed: " + free.join(", ") : "");
+    }
+  }
+});
+// ---- Purified Bubble: the air around whoever is Near is clean (its user included)
+const bubbleOn = st => etFields(st, "Purified Bubble", true).length > 0;
+REG("Purified Bubble", {
+  order: 40,
+  ability: Object.assign(etToggle("Purified Bubble"), { once: null }),
+  always: {
+    sync(st) {
+      if (!(st.temps || []).length || !bubbleOn(st)) return;
+      fxList(st)
+        .filter(e => e.flags && (e.flags.smoke || e.flags.glitter))
+        .forEach(e => removeEffect(st, e.id));
+    }
+  }
+});
+// ---- Thin Air: Incendium Negated in range; Lightheaded or Airhead while Near; from the 1st Turn without Changing Position −10 a Turn to
+// Offensive and Resistance Rolls; after 3 Turns unconscious (cur.thin: {n Turns spent in it, pen})
+const AERO = ["Buoyancy Lock", "Tailwind", "Favorable Wind", "Cushion", "Updraft", "Blowout", "Purified Bubble"];
+const thinFields = st => etFields(st, "Thin Air");
+const thinImmune = st => elevOf(st) === "Subsurface" || etProof(st, "Ventus", "Ventus");
+REG("Thin Air", {
+  order: 40,
+  ownWarn(st) {
+    const n = AERO.filter(x => hasName(st, x)).length;
+    return n < 2 ? ["Requires Two Aerokinesis Traits (has " + n + ")"] : [];
+  },
+  ability: (() => {
+    const A = etToggle("Thin Air");
+    return Object.assign({}, A, {
+      ui: () => A.ui() + flSel("st", ["Lightheaded", "Airhead"], "Status Effect"),
+      use(i) {
+        const o = recOf(ST, "Thin Air");
+        if (o && !o.fieldOn) o.thinSt = i.st || "Lightheaded";
+        return A.use(i);
+      }
+    });
+  })(),
+  always: {
+    sync(st) {
+      const L = thinImmune(st) ? [] : thinFields(st),
+        w = L.length ? recOf(L[0], "Thin Air").thinSt || "Lightheaded" : "";
+      (st.status || [])
+        .filter(s => s.src === "Thin Air" && s.name !== w)
+        .forEach(s => (st.status = st.status.filter(x => x !== s)));
+      if (w && !immuneTo(st, w) && !st.status.some(s => s.name === w)) {
+        st.status.push({ name: w, turns: null, src: "Thin Air" });
+        statusHook(st, w);
+      }
+      if (!L.length && st.cur.thin) {
+        st.cur.thin.n = 0;
+        if (!st.cur.thin.pen) delete st.cur.thin;
+      }
+    },
+    elemTaken(st, n) {
+      if (elemOf(n) === "Incendium" && (thinFields(st).length || etFieldOf(st, "Thin Air")))
+        return { x: 0, txt: "Thin Air: Incendium Negated" };
+    },
+    turnEnd(st, notes) {
+      const T = st.cur.thin;
+      if (thinFields(st).length && !thinImmune(st)) {
+        const q = (st.cur.thin = T || { n: 0, pen: 0 });
+        q.n++;
+        q.pen += 10;
+        notes.push(
+          "Thin Air: −" + q.pen + " to Offensive and Resistance Rolls" + (q.n >= 3 ? ", unconscious (Defeated)" : "")
+        );
+        if (q.n >= 3)
+          addEffect(st, {
+            name: "Unconscious (Thin Air)",
+            src: "Thin Air",
+            unique: 1,
+            flags: { battleOnly: 1, unconscious: 1 },
+            note: "Defeated: 3 Turns in Thin Air without Changing Position"
+          });
+      } else if (T) {
+        T.pen = Math.max(0, T.pen - 10);
+        T.n = 0;
+        if (!T.pen) delete st.cur.thin;
+      }
+    },
+    mods: st =>
+      st.cur.thin && st.cur.thin.pen
+        ? ["ATT", "GRA", "LEW", "VIO", "CUR", "RES"].map(k => [k, -st.cur.thin.pen, "Thin Air (−10 per Turn)"])
+        : undefined,
+    defeatAt: st => (fxNamed(st, "Unconscious (Thin Air)") ? "yes" : undefined),
+    battleEnd(st) {
+      delete st.cur.thin;
+      ["Purified Bubble", "Thin Air"].forEach(n => {
+        const o = recOf(st, n);
+        if (o) delete o.fieldOn;
+      });
+    }
+  }
+});
+
+// ================= Hydrokinesis
+REG("Downpour", {
+  order: 40,
+  ability: etTech(
+    (t, i) => etStatus(t, i.st || "Wet") + etDrop(t, ["Brittle", "Petrified"]),
+    etPick("st", ["Wet", "Thirsty"], "Status Effect")
+  )
+});
+const hasSt = (t, n) => (t.status || []).some(s => s.name === n);
+// ---- Waterlogged: −1 AP for each soaked Clothing Item, until Wet ends. Coats, Jackets, Protective Gear and Armor stay dry, and so does
+// what they Completely Cover
+const DRY_G = ["Coat", "Jacket", "Protective Gear"];
+const dryWear = c =>
+  c.layer === "Armor" ||
+  (c.layer === "Overwear" &&
+    (DRY_G.includes((CLOTHES.find(x => x.n === c.name) || {}).group) || /\b(Coat|Jacket)\b/.test(c.name || "")));
+function soaked(t) {
+  const W = (t.clothes || []).filter(c => c.eq !== false && c.parts),
+    dry = W.filter(dryWear);
+  const on = c => Object.keys(c.parts).filter(p => (c.parts[p].max | 0) > 0);
+  return W.filter(c => !dry.includes(c)).filter(
+    c =>
+      !(
+        on(c).length &&
+        on(c).every(p =>
+          dry.some(d => (LAYER_RANK[d.layer] | 0) > (LAYER_RANK[c.layer] | 0) && d.parts[p] && effCd(d, p) > 0)
+        )
+      )
+  );
+}
+REG("Waterlogged", {
+  order: 40,
+  ability: etTech(t => {
+    if (!hasSt(t, "Wet")) return "not Wet";
+    etFx(t, "Waterlogged", null, { soaked: 1 }, "−1 AP for each soaked Clothing Item, until Wet is Removed");
+    return "Waterlogged: −" + soaked(t).length + " AP";
+  }),
+  always: {
+    sync(st) {
+      const e = fxFlag(st, "soaked");
+      if (e && !hasSt(st, "Wet")) removeEffect(st, e.id);
+    },
+    mods(st) {
+      const n = fxFlag(st, "soaked") ? soaked(st).length : 0;
+      return n ? [["AP", -n, "Waterlogged (" + n + " soaked Clothing)"]] : undefined;
+    }
+  }
+});
+// ---- Dehydrate: Thirsty has no end, and only a drink takes it away (s.dry)
+const DRINKS = "a Liquid Consumable, a Concoction, Milk or Semen";
+REG("Dehydrate", {
+  order: 40,
+  ability: etTech(t => {
+    const s = t.status.find(x => x.name === "Thirsty");
+    if (!s) return "not Thirsty";
+    s.turns = null;
+    s.dry = 1;
+    return "Thirsty until they drink " + DRINKS;
+  })
+});
+function dryQuench(t) {
+  if (!t.status.some(s => s.name === "Thirsty" && s.dry)) return "";
+  t.status = t.status.filter(s => !(s.name === "Thirsty" && s.dry));
+  return " · no longer Thirsty (Dehydrate)";
+}
+// ---- Temperature Dial: one more Elemental Status Effect on a Wet or Thirsty Character (s.dial); a new one replaces the last
+REG("Temperature Dial", {
+  order: 40,
+  ability: etTech(
+    (t, i) => {
+      if (!hasSt(t, "Wet") && !hasSt(t, "Thirsty")) return "neither Wet nor Thirsty";
+      const n = i.st || "Mana Burn",
+        old = t.status.filter(s => s.dial && s.name !== n).map(s => s.name);
+      t.status = t.status.filter(s => !(s.dial && s.name !== n));
+      const r = etStatus(t, n),
+        s = t.status.find(x => x.name === n);
+      if (s) {
+        s.dial = 1;
+        if (["Frigid", "Chilled"].includes(n)) s.parts = ["Main Body"];
+      }
+      return r + (old.length ? " (replaces " + old.join(", ") + ")" : "");
+    },
+    etPick("st", ["Mana Burn", "Frigid", "Flushed", "Chilled"], "Status Effect")
+  )
+});
+// ---- Water Abstraction: a Liquid Consumable (Restores HP or Mana), drunk at once or kept in a Thermos; from an Opponent by an Attack
+// Roll that only a Struggle Roll stops, taking 20% of their Mana or HP
+const WA_W = [
+  ["Light", 1],
+  ["Medium", 2],
+  ["Heavy", 4]
+];
+function waMake(st, w, fx, how) {
+  const k = ITEM_KEY("Consumable Connoisseur"),
+    o = {
+      id: uid(),
+      key: k,
+      tier: 3 + w,
+      tier2: 0,
+      v: 0,
+      k: {},
+      c: {},
+      on: true,
+      eq: false,
+      qty: 1,
+      mods: [],
+      fx,
+      label: "Abstracted Water",
+      unique: 1
+    };
+  const th = (st.items || []).find(x => itemActive(x) && BYKEY[x.key].n === "Thermos" && !thermFull(st, x));
+  if (how === "T" && th) {
+    th.th = { k: "cons", o };
+    th.mj = 0;
+    return "kept in the Thermos";
+  }
+  const t = tabOf(how) || st;
+  let r = "";
+  for (let n = 0; n < consTier(o).uses; n++) r = consApply(st, o, t, 1);
+  return tabName(t) + " drinks it: " + r + (consTier(o).uses > 1 ? " (× " + consTier(o).uses + ")" : "") + dryQuench(t);
+}
+const waUI = p =>
+  flSel(
+    "w",
+    WA_W.map(([n, a], i) => [String(i), n + (p ? " (" + a + " AP)" : "")]),
+    "Weight"
+  ) +
+  flSel(
+    "fx",
+    [
+      ["HP", "Restores HP"],
+      ["MM", "Restores Mana"]
+    ],
+    "Effect"
+  ) +
+  flSel(
+    "to",
+    [ST]
+      .concat(TABS.filter(t => t !== ST && isAlly(t, ST) && rangeBetween(ST, t) === "Near"))
+      .map(t => [TAB_ID(t), tabName(t) + " drinks it"])
+      .concat(
+        (ST.items || []).some(x => itemActive(x) && BYKEY[x.key].n === "Thermos" && !thermFull(ST, x))
+          ? [["T", "into the Thermos"]]
+          : []
+      ),
+    "Use"
+  );
+REG("Water Abstraction", {
+  order: 40,
+  ability: {
+    cost: {},
+    ui: () =>
+      flSel(
+        "vs",
+        [["", "the Surroundings"]].concat(
+          TABS.filter(t => t !== ST && !isAlly(t, ST)).map(t => [TAB_ID(t), tabName(t)])
+        ),
+        "Draw from"
+      ) + waUI(1),
+    use(i) {
+      const w = Math.max(0, Math.min(2, +i.w || 0)),
+        n = WA_W[w][1],
+        fx = i.fx || "HP",
+        t = tabOf(i.vs);
+      if (t && etHidden(t)) return (note(tabName(t) + " is Hidden."), false);
+      if (!flPay(n)) return false;
+      if (!t) return waMake(ST, w, fx, i.to || TAB_ID(ST)) + " · −" + n + " AP";
+      const r = rollTotal(ST, "ATT");
+      hyperHit(ST);
+      pushIncoming(t, ST, {
+        type: "ATT",
+        label: "Water Abstraction",
+        total: r.total,
+        dmg: 0,
+        def: ["STR"],
+        landBy: "Water Abstraction",
+        wa: { w, fx, to: i.to || TAB_ID(ST) }
+      });
+      return "Attack Roll " + r.total + " at " + tabName(t) + " (Struggle prevents it) · −" + n + " AP";
+    }
+  },
+  spellLand(p) {
+    const A = tabOf(p.fromId),
+      W = p.wa || {},
+      c = computeFor(ST);
+    let x;
+    if (W.fx === "MM") {
+      const n = Math.min(ST.cur.mm, fl((c.stats.MM | 0) * 0.2));
+      ST.cur.mm -= n;
+      x = "−" + n + " Mana";
+    } else {
+      const n = fl((c.totalHPmax || c.stats.HP) * 0.2);
+      ST.hp["Main Body"] = Math.max(0, c.hpOf("Main Body") - n);
+      x = "−" + n + " HP";
+    }
+    return "Water Abstraction: " + x + (A ? " · " + asTab(A, () => waMake(ST, W.w | 0, W.fx, W.to)) : "");
+  }
+});
+// ---- Dense Pressure: a Dense Single-Target cast with only Nympha lands on one Body Part, its Damage × the Target's Body Parts (roll.densP)
+const densPick = () => {
+  const k = ST.roll.type || "";
+  return (
+    hasName(ST, "Dense Pressure") &&
+    denseAim() &&
+    rollMode() === "single" &&
+    (/^SPELL:/.test(k) || k === "SR:Energy Blast") &&
+    etOnly(activeImbues("ATT"), "Nympha")
+  );
+};
+REG("Dense Pressure", {
+  order: 40,
+  notSpell: 1, // a Trait for Spells, not a Spell
+  rollUI(st) {
+    if (!densPick()) return "";
+    const [t] = rollTargets(),
+      L = t ? etPartsOf(t) : [];
+    return L.length
+      ? `<label class="inline">Dense Pressure ${sel("roll.densP", [["", "no: every Body Part"]].concat(L.map(p => [p, p + " only (Damage ×" + L.length + ")"])), st.roll.densP || "", 'style="width:auto"')}</label>`
+      : "";
+  },
+  orders: { send: 9.9 },
+  send(st, o, P, t) {
+    if (!t || !st.roll.densP || !densPick()) return;
+    const L = etPartsOf(t);
+    if (!L.includes(st.roll.densP)) return;
+    P.part = st.roll.densP;
+    delete P.multiParts;
+    delete P.dense;
+    P.dmg = (P.dmg | 0) * L.length;
+    P.label += " (Dense Pressure: " + P.part + ", Damage ×" + L.length + ")";
+  }
+});
+const splashOn = st =>
+  !!fxFlag(st, "splash") &&
+  activeImbues(/^SPELL:|^SR:/.test(st.roll.type || "") ? "ATT" : st.roll.type || "ATT").some(
+    n => elemOf(n) === "Nympha"
+  );
+// ---- Harmless Splash: their Nympha Imbued Actions cost no Mana and deal no Damage for 1 Turn
+REG("Harmless Splash", {
+  order: 40,
+  ability: etTech(
+    t => {
+      etFx(t, "Harmless Splash", 1, { splash: 1 }, "Any Action Imbued with Nympha: no Damage and no Mana Cost");
+      return "Nympha Imbued Actions cost no Mana and deal no Damage for 1 Turn";
+    },
+    null,
+    1
+  ),
+  orders: { "always.send": 99 },
+  always: {
+    manaCost: (st, c) => (splashOn(st) ? 0 : c),
+    send(st, P) {
+      if (!fxFlag(st, "splash") || !(P.imbue || []).some(n => elemOf(n) === "Nympha")) return;
+      P.dmg = 0;
+      P.label += " (Harmless Splash: no Damage)";
+    }
+  }
+});

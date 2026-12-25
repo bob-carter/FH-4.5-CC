@@ -555,6 +555,7 @@ REG("On Your Knees for Your King", {
           exP &&
           rangeBetween(st, t) === "Near" && // All Near Opponents
           hasName(t, "On Your Knees for Your King") &&
+          !bubbleOn(st) && // Purified Bubble
           (t.id.genitals === "Cock" || t.id.genitals === "Both") &&
           key !== "LEW" &&
           key !== "VIO"
@@ -586,6 +587,7 @@ REG("On Your Knees For Your Queen", {
           exP &&
           rangeBetween(st, t) === "Near" && // All Near Opponents
           hasName(t, "On Your Knees For Your Queen") &&
+          !bubbleOn(st) && // Purified Bubble
           (t.id.genitals === "Pussy" || t.id.genitals === "Both") &&
           key !== "LEW" &&
           key !== "VIO"
