@@ -83,6 +83,22 @@ const etDrop = (t, L) => {
   return d.length ? " · " + d.join(", ") + " removed" : "";
 };
 const etPick = (k, L, label) => () => flSel(k, L, label);
+// the Status Effects the caster's own version of the Element gives (user 2026-12-25): Pure the first, Corrupted the second; with
+// both versions they pick
+const elStList = (el, pure, corr) => {
+  const p = hasName(ST, el + ": Pure"),
+    c = hasName(ST, el + ": Corrupted");
+  return p === c ? [pure, corr] : [p ? pure : corr];
+};
+const elStPick = (...a) => flSel("st", elStList(...a), "Status Effect");
+const elStOf = (i, ...a) => {
+  const L = elStList(...a);
+  return L.includes(i.st) ? i.st : L[0];
+};
+const HEAT_ST = ["Incendium", "Mana Burn", "Flushed"],
+  COLD_ST = ["Glacialis", "Frigid", "Chilled"],
+  THIN_ST = ["Ventus", "Lightheaded", "Airhead"],
+  RAIN_ST = ["Nympha", "Wet", "Thirsty"];
 
 // ---- toggles for 0 AP, Once per Turn: Microwave, Frostbite (o.fieldOn: on; o.fieldT: the Turn it was turned on)
 const etFieldOf = (st, n) => {
@@ -112,8 +128,8 @@ const etFields = (st, n, self) =>
 REG("Heat Wave", {
   order: 40,
   ability: etTech(
-    (t, i) => etStatus(t, i.st || "Mana Burn") + etDrop(t, ["Frigid", "Chilled"]),
-    etPick("st", ["Mana Burn", "Flushed"], "Status Effect")
+    (t, i) => etStatus(t, elStOf(i, ...HEAT_ST)) + etDrop(t, ["Frigid", "Chilled"]),
+    () => elStPick(...HEAT_ST)
   )
 });
 // the Ice on a limb (boundBy.ice): Superionic Ice is Immune to Incendium and Microwave
@@ -367,7 +383,8 @@ REG("Generator", {
 const genFree = st => hasName(st, "Generator");
 // Battery Charge: up to six Charges held instead of three
 const chargeMax = t => (hasName(t, "Battery Charge") ? 6 : 3);
-// ---- Ghost In The Machine: High Tech at 0 ID works again (o.ghost), or a machine Character ignores every Zero HP Consequence (flag
+// ---- Ghost In The Machine: High Tech at 0 ID works again (o.ghost), or a machine Character ignores every Zero HP Consequence but the
+// Main Body's (user 2026-12-25, for now: the authors are checking) (flag
 // ghost); more Damage goes into the negatives (o.od < 0, cur.ghostNeg); it ends with the battle
 const GHOST_BODY = [
   "Cybernetics",
@@ -381,7 +398,7 @@ const ghostDebt = t => Object.values(t.cur.ghostNeg || {}).some(n => n > 0);
 function ghostOpts() {
   return TABS.filter(t => !etHidden(t)).flatMap(t =>
     (ghostBody(t) && !ghostOn(t) && !ghostDebt(t)
-      ? [["C:" + TAB_ID(t), tabName(t) + ": Zero HP Consequences"]]
+      ? [["C:" + TAB_ID(t), tabName(t) + ": Zero HP Consequences (not the Main Body)"]]
       : []
     ).concat(
       (t.items || [])
@@ -410,9 +427,9 @@ REG("Ghost In The Machine", {
           src: tabName(ST),
           unique: 1,
           flags: { ghost: 1 },
-          note: "Every Zero HP Body Part Consequence Negated until the battle ends; further Damage pushes the Body Part into the Negatives"
+          note: "Every Zero HP Body Part Consequence but the Main Body's Negated until the battle ends; further Damage pushes the Body Part into the Negatives"
         });
-        return tabName(t) + " ignores every Zero HP Body Part Consequence until the battle ends";
+        return tabName(t) + " ignores every Zero HP Body Part Consequence (not the Main Body's) until the battle ends";
       }
       const o = t.items.find(x => x.id === it);
       o.ghost = 1;
@@ -424,7 +441,7 @@ REG("Ghost In The Machine", {
     // before the hit comes off: what goes past 0 HP
     damaged(st, r, p, part) {
       const P = part || "Main Body",
-        over = ghostOn(st) ? (r.d | 0) - Math.max(0, computeFor(st).hpOf(P)) : 0;
+        over = ghostOn(st) && P !== "Main Body" ? (r.d | 0) - Math.max(0, computeFor(st).hpOf(P)) : 0;
       if (over > 0) {
         const N = (st.cur.ghostNeg = st.cur.ghostNeg || {});
         N[P] = (N[P] | 0) + over;
@@ -432,7 +449,6 @@ REG("Ghost In The Machine", {
       }
       return r;
     },
-    defeatAt: st => (ghostOn(st) && !st.cur.coffin && !petrifiedAt(st, "Head") ? "no" : undefined),
     battleEnd(st) {
       fxList(st)
         .filter(e => e.flags && e.flags.ghost)
@@ -574,8 +590,8 @@ REG("Twitch", {
 REG("Cold Front", {
   order: 40,
   ability: etTech(
-    (t, i) => etStatus(t, i.st || "Frigid", 1) + etDrop(t, ["Mana Burn", "Flushed"]),
-    etPick("st", ["Frigid", "Chilled"], "Status Effect")
+    (t, i) => etStatus(t, elStOf(i, ...COLD_ST), 1) + etDrop(t, ["Mana Burn", "Flushed"]),
+    () => elStPick(...COLD_ST)
   )
 });
 // the Body Parts Frigid or Chilled now (s.parts; one added by hand without a part: all of them)
@@ -634,7 +650,7 @@ REG("Popsicle", {
       etFields(st, "Frostbite")
         .filter(a => hasName(a, "Popsicle"))
         .forEach(a => {
-          const n = 360 - 2 * etCD(st),
+          const n = 360 - etCD(st), // the book prints CD x 2, which runs out at 180, not at its own 360 (user 2026-12-25, for now: the authors are checking)
             L = popParts(st),
             w = (recOf(a, "Popsicle") || {}).popAt;
           if (n <= 0 || !L.length || etProof(st, "Glacialis", "Incendium")) return;
@@ -1186,10 +1202,10 @@ REG("Thin Air", {
   ability: (() => {
     const A = etToggle("Thin Air");
     return Object.assign({}, A, {
-      ui: () => A.ui() + flSel("st", ["Lightheaded", "Airhead"], "Status Effect"),
+      ui: () => A.ui() + elStPick(...THIN_ST),
       use(i) {
         const o = recOf(ST, "Thin Air");
-        if (o && !o.fieldOn) o.thinSt = i.st || "Lightheaded";
+        if (o && !o.fieldOn) o.thinSt = elStOf(i, ...THIN_ST);
         return A.use(i);
       }
     });
@@ -1256,8 +1272,8 @@ REG("Thin Air", {
 REG("Downpour", {
   order: 40,
   ability: etTech(
-    (t, i) => etStatus(t, i.st || "Wet") + etDrop(t, ["Brittle", "Petrified"]),
-    etPick("st", ["Wet", "Thirsty"], "Status Effect")
+    (t, i) => etStatus(t, elStOf(i, ...RAIN_ST)) + etDrop(t, ["Brittle", "Petrified"]),
+    () => elStPick(...RAIN_ST)
   )
 });
 const hasSt = (t, n) => (t.status || []).some(s => s.name === n);

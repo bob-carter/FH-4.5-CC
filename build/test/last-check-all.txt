@@ -1,31 +1,8 @@
-Full check: current v0.7.309.0 against HEAD (f4b6ee4)
-Goldens: 2522 / 2570 match; 48 new
+Full check: current v0.7.310.0 against HEAD (1a13bd9)
+Goldens: 2570 / 2570 match
 Interactions: 26 / 26 match
-Tables: 24 differences (532 entries)
-  ABIL : key order differs
-  ABIL Sinkhole: added
-  ABIL Unearth: added
-  ABIL Treasure Hunter: added
-  ABIL Gemstone Love: added
-  ABIL Green Thumb: added
-  ABIL Buoyancy Lock: added
-  ABIL Tailwind: added
-  ABIL Favorable Wind: added
-  ABIL Cushion: added
-  ABIL Updraft: added
-  ABIL Blowout: added
-  ABIL Purified Bubble: added
-  ABIL Thin Air: added
-  ABIL Downpour: added
-  ABIL Waterlogged: added
-  ABIL Dehydrate: added
-  ABIL Temperature Dial: added
-  ABIL Water Abstraction: added
-  ABIL Harmless Splash: added
-  RX : key order differs
-  RX Pillar (standing): added
-  RX Tailwind Evasion: added
-  RX Pillar: added
+Tables: 1 differences (554 entries)
+  ABIL Thin Air: differs
 Rules: 3760 / 3760 pass
 Files: 71 / 71 pass
-FAILED in 286 s
+FAILED in 305 s

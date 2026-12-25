@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.309.0",
+  "version": "0.7.310.0",
   "changelog": [
+    {
+      "v": "0.7.310.0",
+      "date": "2026-12-25",
+      "notes": [
+        "Heat Wave, Cold Front, Downpour and Thin Air: the Pure Element gives Mana Burn, Frigid, Wet or Lightheaded; the Corrupted one Flushed, Chilled, Thirsty or Airhead; with both, the player picks",
+        "Popsicle: Ice Bound Strength and OD are 360 − Max Total CD, so it reaches everyone below 360 CD (provisional: the rulebook's authors are checking)",
+        "Ghost In The Machine: the Main Body's Zero HP Consequences aren't Negated any more (provisional: the rulebook's authors are checking)"
+      ]
+    },
     {
       "v": "0.7.309.0",
       "date": "2026-12-25",
