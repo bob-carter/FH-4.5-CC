@@ -28,6 +28,7 @@ REG("Immortal", {
   },
   struck(st, o, A, p) {
     if (p.type === "ATT" && p.part === "Head") return immMark(st, "head");
+    if (["ATT", "SPELL"].includes(p.type) && p.part === "Mushroom Cap" && fgHost(st)) return immMark(st, "cap");
   },
   turnStart(st, o, notes) {
     if (st.cur.ap <= 0) {

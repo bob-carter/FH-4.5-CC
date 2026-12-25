@@ -103,7 +103,7 @@
 //                  spGain       addSP               n, why                   the SP gained (Style Is Substance)
 //                  spDefaultOff spRegain            why                      truthy: the default ways of gaining SP don't apply (Sin Embodiment: Envy)
 //                  armorDN      armorDie            die, clothing part, p    the armor Damage Negation die (Habitual Defense, Nitro Charge)
-//   Items          heldSlots    heldExtra (held items) —                     [{slot, multi, dropOn, noWeight}]: slots of its own for held items
+//   Items          heldSlots    heldExtra (held items) —                     [{slot, multi, max, dropOn, noWeight}]: slots of its own for held items (max: how many it holds)
 //                  curseOn      curseAct (others)   the cursed, curse name   —: a Curse activated on someone else (Sin Embodiment: Envy)
 //                  autoReact    autoReact           the incoming roll        {negate, txt, name}: a reaction that happens by itself as the roll arrives (Wall)
 //                  upkeep       sustained upkeep    the sustained entry      text: it kept the Spell up instead of Mana (Talisman User)
@@ -703,6 +703,7 @@ function itemActive(o) {
     !o.paStop &&
     o.empOff == null &&
     !o.gold && // turned into Gold (Berith: All That Glitters, reg/item-seals.js)
+    !o.dvOff && // a Supernatural Item touched by a Divine Right Hand (Truth), until the battle ends
     !o.pulseOff && // shut down by a Pulse Grenade until Restarted (reg/soul-s.js)
     !(o.broken && !(o.od > 0)) &&
     BYKEY[o.key]

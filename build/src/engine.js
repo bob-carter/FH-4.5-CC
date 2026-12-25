@@ -3,7 +3,7 @@ var REG_LIVE = false; // set once reg/core.js has loaded (regRule answers nothin
 
 ("use strict");
 // "Limbs | This refers to Arms, Legs, Tails, Wings, and Tentacles" (Base Mechanics)
-const LIMB_RE = /Arm|Leg|Tail|Wing|Tentacle/;
+const LIMB_RE = /Arm|Leg|Tail|Wing|Tentacle|Roots/;
 // ======================= DATA INDEX =======================
 const DB = window.DB;
 const E = DB.entries;
@@ -880,6 +880,7 @@ function itemProps(e, o) {
     const m = meta.match(/Weight: (\w+)/);
     w = m ? (WEIGHTS[m[1]] ?? 0) : 0;
   }
+  if (o && o.shroom) [w, od] = [0, 1]; // a Mushroom Piece (Funny Funga): Feathery, OD 1/1
   if (o && o.dollW != null) w = o.dollW; // a Living Doll: half of their WC
   if (o && o.pod && o.podOD != null) od = o.podOD | 0; // Piece of Divine (Ascension): OD Based On Max SP
   if (od === null) {
@@ -2265,6 +2266,11 @@ function computeDice(st, C, F, S) {
     if (/Tongue/.test(p.n) && st.bound[p.n]) {
       pct = 100;
       blab = "Tongue bound";
+    }
+    // Roots (Fresh Flora) and a Mushroom Cap (Funny Funga): Bound, Evasion Disabled; the Roots at 0 HP too
+    if (/^(Roots|Mushroom Cap)$/.test(p.n) && (st.bound[p.n] || (p.n === "Roots" && C.hpOf(p.n) <= 0))) {
+      pct = 100;
+      blab = p.n + (st.bound[p.n] ? " bound" : " at 0 HP");
     }
     // Wondrous Wings: Evasion Disabled only if Bound by a Character
     if (/^Wings?$/.test(p.n) && st.bound[p.n] && ((st.boundBy || {})[p.n] || {}).by) {

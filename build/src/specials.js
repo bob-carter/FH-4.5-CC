@@ -51,7 +51,12 @@ const curSR = () => {
   if (t.startsWith("SR:")) {
     const n = t.slice(3);
     return SR[n] && srHas(n)
-      ? Object.assign({ name: n }, SR[n], SR[n].boostAoe && boosted(ST, n) ? { aoe: SR[n].boostAoe } : {})
+      ? Object.assign(
+          { name: n },
+          SR[n],
+          SR[n].boostAoe && boosted(ST, n) ? { aoe: SR[n].boostAoe } : {},
+          SR[n].setup ? SR[n].setup() : {}
+        )
       : null;
   }
   const ts = curTraitSpell();
@@ -121,7 +126,17 @@ function srControls(sr) {
   const b = srBlock(sr);
   const facts = [
     sr.def ? (sr.def.length ? "defended with " + sr.def.map(k => RNAME[k]).join(" or ") : "can't be defended") : "",
-    sr.aoe ? (sr.aoe === "near" ? "everyone Near" : sr.aoe === "allOpp" ? "all opponents" : "all Near opponents") : "",
+    sr.aoe
+      ? sr.aoe === "near"
+        ? "everyone Near"
+        : sr.aoe === "nearFar"
+          ? "everyone Near and Far"
+          : sr.aoe === "all"
+            ? "everyone"
+            : sr.aoe === "allOpp"
+              ? "all opponents"
+              : "all Near opponents"
+      : "",
     sr.part ? "targets the " + sr.part : "",
     sr.noAP ? "0 AP" : "",
     sr.cost

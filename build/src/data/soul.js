@@ -48,7 +48,7 @@ X("Dedicated Warrior",{},{k:[["+1 Physical Trait (500 MM)",{TPP:1,MM:-500},20],[
 X("Vitality Powered",{},{inc:"Mana Powered,Clothing Powered",fl:{dice:"HP"}});
 X("Clothing Powered",{},{inc:"Mana Powered,Vitality Powered",fl:{dice:"CD"}});
 X("Chosen Discipline",{AP:1},{inc:"Multi-Tailed: Immediate",t:[["Physical (Spells disabled)",{}],["Magic (Physical Attacks disabled)",{}]]});
-X("Battle Dancer",{AP:2},{inc:"Handicapped: Missing Leg,Legless,Serpentine Creature,Multi-Tailed: Immediate",f:{OFF:"-10*LEGSBOUND"},note:"+2 AP (Legs only) is lost while a leg is Bound or at 0 HP; −10 Offensive per Bound/0 HP leg is applied automatically."});
+X("Battle Dancer",{AP:2},{inc:"Handicapped: Missing Leg,Legless,Serpentine Creature,Fresh Flora,Multi-Tailed: Immediate",f:{OFF:"-10*LEGSBOUND"},note:"+2 AP (Legs only) is lost while a leg is Bound or at 0 HP; −10 Offensive per Bound/0 HP leg is applied automatically."});
 X("Apothecary",{});
 X("Toxicology",{},{t:[["Toxic Trip",{}],["Mana Madness",{}],["Primrose Path",{}],["Dulled Desire",{}],["Bone Brittle",{}],["Anticoagulant Agent",{}],["Simulated Slumber",{}],["Numbed Nerves",{}],["Heavenway High",{}]]});
 X("Shinobi No Jutsu",{ATT:-20,GRA:-20},{_from:"Physical Roll it’s being applied to."});   // its own heading, not the Toxicology table row

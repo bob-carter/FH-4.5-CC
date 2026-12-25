@@ -875,6 +875,7 @@ REG("Ylang Ylang Oil", {
     {
       mods(w, r) {
         const k = Math.max(1, r.stk | 0);
+        if (r.disp) return [["SEN", noseyOn(w) ? 15 : 10, "Ylang Ylang Oil (dispersed)"]]; // Dispersion: All Sensitivity Rolls
         return [["SEN_" + peZone(r), 10 * k, "Ylang Ylang Oil" + (k > 1 ? " ×" + k : "")]].concat(
           noseyOn(w) ? [["SEN", 15, "Ylang Ylang Oil (Nosey Snout)"]] : []
         );

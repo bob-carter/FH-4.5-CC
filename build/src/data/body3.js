@@ -10,14 +10,14 @@ X("Fuzzy Fluff",{},{inc:"Shiny Scales,Plushy Plumage,Slippery Slime",t:[["Extra 
 X("Shiny Scales",{},{inc:"Fuzzy Fluff,Plushy Plumage,Slippery Slime",t:[["Heat Lover",{}],["Reflective",{}],["Aquatic",{}],["Shed Skin",{}],["Natural Armor",{},{DNEG:"floor(HPMAX/10)"}]]});
 X("Plushy Plumage",{},{inc:"Fuzzy Fluff,Shiny Scales,Slippery Slime",t:[["Eye of the Storm",{}],["Downery",{}],["Waterproof",{}],["Vibrant",{}],["Sky Dancer",{},{},[["Airborne (+1 AP)",{AP:1}]]]]});
 X("Slippery Slime",{},{inc:"Fuzzy Fluff,Shiny Scales,Plushy Plumage",t:[["Sponge",{}],["Mud Bath",{}],["Permeability",{}],["Super Slippery",{},{},[["Escaping bound parts (×2)",{"ESC*":2},1]]],["Thick Coating",{}]]});
-X("Serpentine Creature",{"ESC@SNAKE":10},{inc:"Multi-Legged,Prehensile Tail,Handicapped: Missing Leg,Cybernetics: Leg Mod,Battle Dancer,Right To Bear Legs",parts:[["Snake Body",40,0,"SEN_SNAKE"]],fl:{noLegs:1}});
+X("Serpentine Creature",{"ESC@SNAKE":10},{inc:"Multi-Legged,Prehensile Tail,Fresh Flora,Handicapped: Missing Leg,Cybernetics: Leg Mod,Battle Dancer,Right To Bear Legs",parts:[["Snake Body",40,0,"SEN_SNAKE"]],fl:{noLegs:1}});
 X("Exotic Meat",{},{req:"cock",t:[["Tying The Knot",{}],["Bumpy Ride (+5 opp. Sens; 2 dmg)",{"VIO@CK":-5}],["Drill Bit (Cock Violate ×2)",{"VIO@CK*":2},{},[],[],{cockDmgX:1}],["Prehensile Worm (Cock Violate ½)",{"VIO@CK/":2}]]});
 
 G("Non-Human","Fantastical",0);
-X("Multi-Armed",{},{v:["Extra arms",2,6],f:{AP:"V",OFF:"-5*V"},inc:"Multi-Tailed,Multi-Tentacled,Armless",note:"−1 AP and −10 EVA per bound arm. Opponents gain +5 Offensive per extra arm."});
-X("Armless",{},{inc:"Handicapped: Missing Arm,Multi-Armed,Cybernetics: Arm Mod",fl:{noArms:1}});
+X("Multi-Armed",{},{v:["Extra arms",2,6],f:{AP:"V",OFF:"-5*V"},inc:"Multi-Tailed,Multi-Tentacled,Armless,Divine Right Hand",note:"−1 AP and −10 EVA per bound arm. Opponents gain +5 Offensive per extra arm."});
+X("Armless",{},{inc:"Handicapped: Missing Arm,Multi-Armed,Cybernetics: Arm Mod,Divine Right Hand",fl:{noArms:1}});
 X("Multi-Legged",{},{v:["Extra legs",1,8],f:{EVA:"min(12,2*V)"},inc:"Handicapped,Legless,Serpentine Creature",note:"−10 EVA per leg at 0 HP. Evasion disabled if any leg is bound."});
-X("Legless",{},{inc:"Handicapped,Multi-Legged,Serpentine Creature,Cybernetics: Leg Mod,Battle Dancer,Right To Bear Legs,group:Movement",fl:{noLegs:1,evaDice:10}});
+X("Legless",{},{inc:"Handicapped,Multi-Legged,Serpentine Creature,Fresh Flora,Cybernetics: Leg Mod,Battle Dancer,Right To Bear Legs,group:Movement",fl:{noLegs:1,evaDice:10}});
 X("Multi-Headed",{},{v:["Extra heads",1,7],note:"Opponents gain +10 Attack per extra head when targeting heads. −10 to OFF/EVA/ESC/STR/RES per head at 0 HP."});
 X("Headless",{},{inc:"Mind,Voice,Personality,Hair,Eyes,Lips,Hypnotic Suggestion,Honeyed Words,Hypnagogic Tone,Help Me,Autosuggestion,Command,Task,Triggered",fl:{noHead:1}});
 X("Off With Their Head",{},{inc:"group:Form,group:Height,group:Breast,group:Nipples,group:Pussy,group:Clit,group:Ass,group:Womb,group:Cock,group:Balls,Dangerous Claws,Padded Paws,Serpentine Creature,Exotic Meat,Multi-Armed,Armless,Multi-Legged,Legless,Multi-Headed,Headless,Multi-Breasted,Detachable,Gemstone Host,Refined Automatonic Pacification Equipment (R.A.P.E),Vore-ior,Cryptoid Symbiont,Battle Dancer,Right To Bear Legs,group:Movement",fl:{onlyHead:1}});
@@ -27,6 +27,9 @@ X("Lead Weight",{EVA:-25,ESC:25,STR:25,"BPD*":2},{inc:"Feather Weight",c:[["Duri
 X("Feather Weight",{EVA:25,ATT:25,LEW:25,ESC:-25,STR:-25,"WC/":2},{inc:"Lead Weight",fl:{dmgTakenX:2}});
 X("Rooted",{},{c:[["Entrenched (EVA dice d10)",{},0]]});
 X("Extreme Stretchiness",{});
+X("Divine Right Hand",{},{inc:"Handicapped: Missing Arm,Multi-Armed,Armless",t:["Justice","Care","Truth","Favor","Protection","Skilled","Reach"].map(n=>[n,{}])});
+X("Fresh Flora",{},{inc:"Handicapped: Missing Leg,Multi-Legged,Legless,Serpentine Creature,Cybernetics: Leg Mod,Battle Dancer,Right To Bear Legs,group:Movement",parts:[["Roots",40,-10]],fl:{noLegs:1},t:["No Ability","Photosynthesis","Aromatherapy","Root Network"].map(n=>[n,{}]),note:"Incompatible with every Bestial Characteristic and Funny Funga (except a Mushroom Host)."});
+X("Funny Funga",{},{t:[["Small",-40],["Medium",-20],["Large",0],["Massive",20]].map(x=>[x[0],{},{},[],[["Mushroom Cap",1,x[1]]]]),t2:["No Ability","Mycelial Network","Mushroom Host","Infectious Spores","Edible Cap"].map(n=>[n,{}]),note:"Incompatible with every Bestial Characteristic and Fresh Flora (except as a Mushroom Host)."});
 X("Amorphous Blob",{},{t:[["Solid",{}],["Semi-Solid",{}],["Liquid",{}]],note:"State can be switched for 0 AP."});
 X("True Shapeshifter",{});
 X("Divide & Conquer",{});

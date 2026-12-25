@@ -488,8 +488,9 @@ function heldChoices(st, o, c) {
   const X = heldExtra(st),
     xs = s => X.find(y => y.slot === s);
   const ok = s =>
-    !!xs(s) ||
-    slotParts(s).every(p => c.parts.some(x => x.n === p) && (s === "Head (Mouthful)" || !(st.bound || {})[p]));
+    xs(s)
+      ? !(xs(s).max && heldNow(st).filter(x => x !== o && x.slot === s).length >= xs(s).max)
+      : slotParts(s).every(p => c.parts.some(x => x.n === p) && (s === "Head (Mouthful)" || !(st.bound || {})[p]));
   const used = new Set();
   heldNow(st)
     .filter(x => x !== o && !(xs(x.slot) || {}).multi)

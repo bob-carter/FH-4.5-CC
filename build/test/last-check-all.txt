@@ -1,16 +1,15 @@
-Full check: current v0.7.306.0 against HEAD (4adecfe)
-Goldens: 2468 / 2468 match
+Full check: current v0.7.307.0 against HEAD (7a3e617)
+Goldens: 2468 / 2474 match; 6 new
 Interactions: 26 / 26 match
-Tables: 9 differences (511 entries)
+Tables: 7 differences (517 entries)
   ABIL : key order differs
-  ABIL Burrow!: added
-  ABIL Another One: added
-  ABIL Denied: added
-  RX : key order differs
-  RX Burrow!: added
-  RX Denied: added
-  AP_ONLY : key order differs
-  AP_ONLY Armed & Dangerous: added
-Rules: 3667 / 3667 pass
+  ABIL Divine Right Hand: added
+  ABIL Fresh Flora: added
+  ABIL Funny Funga: added
+  SR : key order differs
+  SR Funny Funga: added
+  RX Chastity Barrier: differs
+Rules: 3699 / 3700 pass
+  cc8.armless: expected [true,"Handicapped: Missing Arm,Multi-Armed,Cybernetics: Arm Mod"], got [true,"Handicapped: Missing Arm,Multi-Armed,Cybernetics: Arm Mod,Divine Right Hand"]
 Files: 71 / 71 pass
-FAILED in 278 s
+FAILED in 822 s

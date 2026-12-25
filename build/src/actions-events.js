@@ -1817,12 +1817,13 @@ function escNoFree(st, part) {
   if (/Tail/.test(part) && !/Snake/.test(part)) return "A Bound Tail can't be freed with an Escape Roll";
   if (/^Wings?$/.test(part)) return "Bound Wings can't be freed with an Escape Roll";
   if (part === "Hair") return "Bound Hair can't be freed with an Escape Roll";
+  if (part === "Mushroom Cap") return "A Bound Mushroom Cap can't be freed with an Escape Roll";
   return "";
 }
 // the Limbs Bound now
 function boundLimbs(st) {
   return Object.keys(st.bound || {}).filter(
-    p => st.bound[p] && (LIMB_RE.test(p) || /Hand|Foot/.test(p)) && !boundFree(st, p)
+    p => st.bound[p] && (LIMB_RE.test(p) || /Hand|Foot|Mushroom Cap/.test(p)) && !boundFree(st, p)
   );
 }
 function escBtnAttr(st, part) {

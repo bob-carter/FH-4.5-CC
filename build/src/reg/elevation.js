@@ -395,10 +395,10 @@ function surfBlock(t, part, zone) {
 // a Near-Ranged Action (Physical Offensive Rolls with no Range, Spells that only reach Near) against targets at an Elevation the
 // table says No to; a Submerged character can only Target themselves or their Items
 function elevBlock(T, nearOnly) {
-  if (submerged(ST) && T.some(t => t !== ST))
+  if (submerged(ST) && T.some(t => t !== ST && !reachPast(ST, t)))
     return tabName(ST) + " is Submerged (Subsurface): they can only Target themselves or their Items";
   if (!nearOnly) return "";
-  const far = T.filter(t => t !== ST && rangeBetween(ST, t) === "Near" && !elevReach(ST, t));
+  const far = T.filter(t => t !== ST && rangeBetween(ST, t) === "Near" && !elevReach(ST, t) && !reachPast(ST, t));
   return far.length
     ? "Near-Ranged Actions can't reach " +
         far.map(t => tabName(t) + " (" + elevOf(t) + ")").join(", ") +

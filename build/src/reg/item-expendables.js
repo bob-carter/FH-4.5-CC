@@ -173,6 +173,7 @@ function consApply(st, o, t, lt) {
     c = computeFor(t),
     s = (up ? 1 : -1) * (o.x || 1) * F;
   if (fxFlag(t, "noConsume")) return "it does nothing (" + fxFlag(t, "noConsume").name + ")";
+  if (o.shroom) return fgEat(t);
   if (fx === "HP") {
     const a = fl(((c.totalHPmax || c.stats.HP) / (isHordeT(t) ? Math.max(1, t.enemy.members | 0) : 1)) * 0.2);
     return healPart(t, "Main Body", s * a);
@@ -383,7 +384,9 @@ REG("Consumable Connoisseur", {
           "Force-feed " + itemName(o),
           !T.solid
         );
-      const g = wornRule(t, "noConsumables") || (T.solid && wornRule(t, "noSolid"));
+      const g =
+        wornRule(t, "noConsumables") ||
+        (T.solid && (wornRule(t, "noSolid") || (floraOf(t) === "Photosynthesis" && "Photosynthesis")));
       if (g) {
         note(tabName(t) + " can't eat or drink it (" + g + ").");
         return false;

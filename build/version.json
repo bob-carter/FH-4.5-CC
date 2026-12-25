@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.306.0",
+  "version": "0.7.307.0",
   "changelog": [
+    {
+      "v": "0.7.307.0",
+      "date": "2026-12-24",
+      "notes": [
+        "New Characteristic, Divine Right Hand: one of Seven Divine Authorities (Justice, Care, Truth, Favor, Protection, Skilled, Reach), invoked by a Touch for 1 AP, by an Offensive Action made with the Right Arm, or by a roll that hits it",
+        "New Characteristic, Fresh Flora: Roots instead of Legs (40 HP, one Item for every 10 Max HP), its Immunities, and Photosynthesis, Aromatherapy with Dispersion, or a Root Network that reaches and Transports across the field",
+        "New Characteristic, Funny Funga: a Mushroom Cap whose Size sets the Spores' reach, and a Mycelial Network, Mushroom Host, Infectious Spores or an Edible Cap (Mushroom Pieces)",
+        "Roots and a Mushroom Cap follow the Base Mechanics of the other extra Body Parts: Bound or (the Roots) at Zero HP, Evasion is Disabled; a Bound Mushroom Cap can't be freed with an Escape Roll",
+        "Avatar and Immortal work with a Mushroom Host: the Cap is the Avatar's Controller, and gives an Immortal more ways to be Knocked Unconscious"
+      ]
+    },
     {
       "v": "0.7.306.0",
       "date": "2026-12-24",

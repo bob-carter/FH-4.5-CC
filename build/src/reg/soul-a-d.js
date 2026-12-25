@@ -833,6 +833,7 @@ REG("Chastity Barrier", {
       (["VIO", "CUR"].includes(p.type) ||
         (p.type === "LEW" && p.zone === "CT" && cyMod(ST, "Clit", "Mini Barrier") > 0)) &&
       (!p.magNull || malphasOn(ST)) && // Magic Null ignores it
+      !p.noCha && // Divine Right Hand (Truth) too
       chaDice() > 0,
     label: "Chastity Barrier",
     run: p => {

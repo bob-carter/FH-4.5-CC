@@ -2086,6 +2086,16 @@
    "cleared": [
     "battleEnd"
    ]
+  },
+  "still": {
+   "lifetime": "battle",
+   "note": "Turns without Changing Position (Root Network, Mycelial Network)",
+   "cleared": []
+  },
+  "myc": {
+   "lifetime": "battle",
+   "note": "HP and Mana at the last commit (Mycelial Network)",
+   "cleared": []
   }
  }
 }

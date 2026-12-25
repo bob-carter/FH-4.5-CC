@@ -4,14 +4,17 @@
 // each on its own page in its own browser context (own storage). Prints one summary,
 // and puts baseline.html back. Results are saved by the runner as usual (last-run / last-interactions / last-tables / last-rules.json).
 // Exit code 0 only when every golden matches, every interaction script matches, the tables are identical and every rule passes.
-// env: KEEP_BASELINE=1 leaves the built baseline in place (for inspect: node pw.js runner inspect), PORT (default 8769)
+// env: KEEP_BASELINE=1 leaves the built baseline in place (for inspect: node pw.js runner inspect), PORT (default 8769),
+// PAR (default 8): how many parts run at once; 2 when memory is short (a page that runs out of it stops with "Target crashed")
 const { spawn, execFileSync } = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
 const { chromium } = require("playwright");
 
 const ROOT = path.join(__dirname, "..", "..", ".."), TEST = path.join(ROOT, "build", "test"), BASE = path.join(TEST, "baseline.html");
 const PORT = +process.env.PORT || 8769, commit = process.argv[2] || "HEAD";
 const { runFiles } = require("./files-run.js");
-const GOLDEN_PARTS = 4;
+const GOLDEN_PARTS = 4, PAR = Math.max(1, +process.env.PAR || 8);
+let slots = PAR; const queue = [];
+const slot = async f => { if (slots > 0) slots--; else await new Promise(r => queue.push(r)); try { return await f(); } finally { const n = queue.shift(); if (n) n(); else slots++; } };
 const run_ = require("util").promisify(require("child_process").execFile);
 const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).trim();
 
@@ -48,7 +51,7 @@ const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).tr
     const regWarn = [];
     const onWarn = m => { if (m.type() === "warning" && /^REG /.test(m.text()) && !/baseline.html/.test((m.location() || {}).url || "") && !regWarn.includes(m.text())) regWarn.push(m.text()); };
     // one part on a page of its own; a part that stops with an error in the runner (it never sets its result) fails the check
-    const run = async (fn, key, filter) => {
+    const run = (fn, key, filter) => slot(async () => {
       const ctx = await browser.newContext(), page = await ctx.newPage();
       page.on("pageerror", e => errs.push(String(e))); page.on("console", onWarn);
       await page.goto(`http://localhost:${PORT}/`); await page.waitForTimeout(1500);
@@ -59,7 +62,7 @@ const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).tr
       if (out === undefined) throw new Error(fn + " stopped: " + await page.evaluate(() => (document.querySelector("#summary").innerText + " " + document.querySelector("#detail").innerText).slice(0, 2000)));
       await ctx.close();
       return out;
-    };
+    });
     const ver = JSON.parse(fs.readFileSync(path.join(ROOT, "build", "version.json"), "utf8")).version;
     // the parts, started together; the interactions and the tables wait for the baseline's build
     const base = buildBaseline();
@@ -68,7 +71,7 @@ const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).tr
       base.then(() => run("interactions", "__inter")),
       base.then(() => run("tables", "__tables")),
       run("rulesCheck", "__rules"),
-      (async () => { const c = await browser.newContext(); const r = await runFiles(c, PORT); await c.close(); return r; })()
+      slot(async () => { const c = await browser.newContext(); const r = await runFiles(c, PORT); await c.close(); return r; })
     ]);
     const [gParts, it, tb, rl, fl] = await all;
     say(`Full check: current v${ver} against ${commit} (${sha})`);

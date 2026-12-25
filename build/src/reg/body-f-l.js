@@ -427,6 +427,9 @@ REG("Handicapped", {
   },
   // both Legs: Incompatible with Battle Dancer, Right To Bear Legs and All Movement Traits
   ownWarn(st, o) {
+    if ((o.tier | 0) < 2)
+      return hasName(st, "Divine Right Hand") ? ["Missing an Arm: Incompatible with Divine Right Hand"] : [];
+    if (hasName(st, "Fresh Flora")) return ["Missing a Leg: Incompatible with Fresh Flora"];
     if ((o.tier | 0) !== 3) return [];
     const L = ["Battle Dancer", "Right To Bear Legs"]
       .filter(n => hasName(st, n))
@@ -1181,4 +1184,565 @@ REG("Lost In The Crowd", {
 });
 REG("Loving", {
   apOnly: { label: "Tentacle", re: /^Tentacle$/, lost: apPartLost }
+});
+// ======================= FRESH FLORA AND FUNNY FUNGA (the Doc of 2026-12-24) =======================
+const PLANT_IMM = ["Bleed", "Concussed", "Sweet Suffocation", "Breath Play"];
+const plantImmune = (n, b, e) => PLANT_IMM.includes(n) || PLANT_IMM.includes(b) || !!(e && e.g === "Hemokinesis");
+const bestials = st =>
+  st.chars.filter(
+    o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === "Non-Human" && BYKEY[o.key].s === "Bestial"
+  );
+const plantWarn = (st, other) => {
+  const L = bestials(st)
+    .map(o => BYKEY[o.key].n)
+    .concat(hasName(st, other) && !fgHost(st) ? [other] : []);
+  return L.length ? ["Incompatible with " + L.join(", ")] : [];
+};
+const floraRec = st => (st && st.chars && hasName(st, "Fresh Flora") ? recOf(st, "Fresh Flora") : null);
+const floraOf = st => {
+  const o = floraRec(st);
+  return o ? tierName(o) : "";
+};
+// ---- Root Network: 2 Turns without Changing Position (cur.still), Grounded or Subsurface, the Roots above Zero HP and free
+const lowDown = t => ["Grounded", "Subsurface"].includes(elevOf(t));
+const rootNet = st =>
+  !!st &&
+  floraOf(st) === "Root Network" &&
+  (st.cur.still | 0) >= 2 &&
+  lowDown(st) &&
+  computeFor(st).hpOf("Roots") > 0 &&
+  !(st.bound || {}).Roots;
+// "Near-Ranged Physical Actions towards All Grounded and Subsurface Characters or Items"; "All Far and Distant Roots … are
+// incapable of Equipping Items"
+const netReach = (st, t) =>
+  rootNet(st) && lowDown(t) && (rangeBetween(st, t) === "Near" || (!st.roll.weapon && !st.roll.peUse));
+// the inverse: Attack or Lewd Rolls of any Grounded or Subsurface Character against those Roots (a Lewd Roll: Non-Erotic)
+const netHit = (a, t) =>
+  t !== a &&
+  rootNet(t) &&
+  lowDown(a) &&
+  ((a.roll.type === "ATT" && a.roll.vsPart === "Roots" && a.roll.vsAim !== "item") ||
+    (a.roll.type === "LEW" && a.roll.vsZone === "NE" && rangeBetween(a, t) !== "Near"));
+// ---- Aromatherapy: the Ointment they secrete now (o.oil), applied with their Lewd Rolls, or dispersed (o.disp)
+const floraOils = () => E.filter(e => e.b === "Item" && e.s === "Ointments");
+const floraOil = st => {
+  const o = floraRec(st);
+  return o && tierName(o) === "Aromatherapy" && o.oil ? BYKEY[o.oil] : null;
+};
+const isLube = e => !!e && e.n === "Lube";
+const floraDisp = st => !!(floraOil(st) && floraRec(st).disp && !isLube(floraOil(st)));
+function floraApply(st, T, p) {
+  const e = floraOil(st),
+    part = PE_HOLE_OF[p.zone] || p.part || "Main Body",
+    me = TAB_ID(st);
+  if (!e) return "";
+  T.peApplied = (T.peApplied || []).filter(r => !(r.flora === me && r.key !== e.key && !r.disp)); // Only One Ointment Effect at a time
+  const was = T.peApplied.find(r => r.key === e.key && r.part === part && !r.disp);
+  if (was) {
+    if (Math.max(1, was.stk | 0) >= 3) return e.n + ": already applied Three Times";
+    was.stk = Math.max(1, was.stk | 0) + 1;
+    was.at = T.cur.turn | 0;
+    return e.n + " ×" + was.stk + " (Aromatherapy)";
+  }
+  const x = pePlaceOn(st, T, { id: uid(), key: e.key, qty: 2 }, { type: "LEW", zone: p.zone, at: part }),
+    r = T.peApplied[T.peApplied.length - 1];
+  if (r && r.key === e.key) r.flora = me;
+  return x + " (Aromatherapy)";
+}
+const partOut = (t, n) => {
+  const S =
+    n === "Head"
+      ? ["Head"]
+      : n === "Main Body"
+        ? ["Shoulders", "Chest", "Stomach", "Hips", "Ass", "Genitalia"]
+        : /^(Left|Right) (Arm|Leg)$/.test(n)
+          ? ["Upper", "Lower"].map(u => n[0] + " " + u + " " + n.split(" ")[1])
+          : [];
+  return !S.length || S.some(s => isExposed(t, s));
+};
+const flPay = n => {
+  if (auto("abilityCost") && (ST.cur.ap | 0) < n) {
+    note("Needs " + n + " AP.");
+    return false;
+  }
+  if (auto("abilityCost")) ST.cur.ap -= neutralAP(ST, n)[0];
+  return true;
+};
+const flSel = (k, L, label) =>
+  sel("", L, (L[0] || [""])[0], `class="abil-in" data-in="${k}" style="width:auto" aria-label="${label}"`);
+REG("Fresh Flora", {
+  order: 32,
+  tipNote: "Roots hold one Item for every 10 of their Max HP; every Offensive Roll made with them has −10",
+  immuneTest: (st, o, n, b, e) => plantImmune(n, b, e),
+  ownWarn: st => plantWarn(st, "Funny Funga"),
+  heldSlots(st) {
+    const n = fl((computeFor(st).maxOf("Roots") | 0) / 10);
+    return n > 0 && computeFor(st).hpOf("Roots") > 0 ? [{ slot: "Roots", multi: 1, max: n, dropOn: "Roots" }] : [];
+  },
+  mods(st) {
+    const R = st.roll || {},
+      w = R.weapon && (st.items || []).find(x => x.id === R.weapon);
+    if (R.part === "Roots" || (R.type === "ATT" && w && w.slot === "Roots")) return [["OFF", -10, "Roots"]];
+  },
+  rangeOK(st, o, key) {
+    const T = rollTargets();
+    return st.roll.part === "Roots" && T.length > 0 && T.every(t => netReach(st, t));
+  },
+  elemTaken(st, o, el) {
+    if (floraOf(st) === "Aromatherapy" && ["Incendium", "Fulgur"].includes(el))
+      return { x: 2, txt: "Aromatherapy: Double Damage from " + el };
+  },
+  rollUI(st, o, type) {
+    const e = type === "LEW" && floraOil(st);
+    return e ? chk("chars." + st.chars.indexOf(o) + ".oilOff", o.oilOff, "Don't apply " + e.n + " (Aromatherapy)") : "";
+  },
+  landed(st, o, T, p) {
+    return T && p.type === "LEW" && !p.pe && !o.oilOff && floraOil(st) ? floraApply(st, T, p) : "";
+  },
+  battleStart(st) {
+    st.cur.still = 0;
+  },
+  moved(st) {
+    st.cur.still = 0;
+  },
+  turnStart(st, o, notes) {
+    st.cur.still = (st.cur.still | 0) + 1;
+    delete o.dispT;
+    if (floraOf(st) === "Root Network" && st.cur.still === 2 && lowDown(st)) notes.push("Root Network established");
+    if (floraOf(st) !== "Photosynthesis" || o.shade || submerged(st)) return;
+    const c = computeFor(st),
+      n = fl(c.stats.SP * 0.2),
+      L = c.parts.filter(p => c.hpOf(p.n) < c.maxOf(p.n) && partOut(st, p.n));
+    if (n > 0 && L.length) notes.push("Photosynthesis: " + L.map(p => healPart(st, p.n, n)).join(", "));
+  },
+  always: {
+    rangeOK(st) {
+      const T = rollTargets();
+      return T.length > 0 && T.every(t => netHit(st, t));
+    },
+    send(st, P, t) {
+      if (P.type === "LEW" && t && netHit(st, t)) P.part = "Roots";
+    },
+    // Dispersion: every other character Near has the Ointment's Effect, once, for as long as they stay Near
+    sync(st) {
+      if (!st.peApplied) st.peApplied = [];
+      const S = TABS.filter(t => t !== st && floraDisp(t) && rangeBetween(t, st) === "Near"),
+        ok = r => S.some(t => TAB_ID(t) === r.disp && floraOil(t).key === r.key);
+      if (st.peApplied.some(r => r.disp && !ok(r))) st.peApplied = st.peApplied.filter(r => !r.disp || ok(r));
+      S.forEach(t => {
+        const k = floraOil(t).key,
+          id = TAB_ID(t);
+        if (stillOn(st) || st.peApplied.some(r => r.disp && r.key === k)) return; // "Dispersed Ointments cannot be Stacked"
+        st.peApplied.push({
+          id: uid(),
+          key: k,
+          part: "Main Body",
+          str: 0,
+          od: 0,
+          odMax: 0,
+          stage: 0,
+          dis: false,
+          by: id,
+          disp: id
+        });
+      });
+    }
+  },
+  ability: {
+    name: "Fresh Flora",
+    shown: () => !!floraRec(ST) && floraOf(ST) !== "No Ability",
+    ok: () =>
+      floraOf(ST) === "Root Network" && !rootNet(ST)
+        ? "The Network needs 2 Turns without Changing Position, Grounded or Subsurface (" +
+          (ST.cur.still | 0) +
+          " so far)"
+        : "",
+    ui: () => {
+      const a = floraOf(ST),
+        o = floraRec(ST);
+      if (a === "Photosynthesis")
+        return `<span class="tiny muted">${o.shade ? "Not in the Sun" : "Outside in the Sun: " + fl(C.stats.SP * 0.2) + " HP per Exposed Body Part each Turn"}</span>`;
+      if (a === "Aromatherapy")
+        return flSel(
+          "act",
+          (floraOil(ST) && !isLube(floraOil(ST))
+            ? [["disp", "Dispersion " + (o.disp ? "off" : "on") + " (0 AP)"]]
+            : []
+          ).concat(
+            floraOils()
+              .filter(e => e.key !== o.oil)
+              .map(e => ["oil|" + e.key, (o.oil ? "Switch to " : "Choose ") + e.n + " (2 AP)"])
+          ),
+          "Aromatherapy"
+        );
+      const P = vorePrey(ST).filter(t => (fxNamed(t, "Devoured (Vore)").stage | 0) >= 6);
+      return (
+        flSel(
+          "act",
+          ST.items
+            .filter(x => BYKEY[x.key] && !x.dropped && !x.stored && !isInteg(x))
+            .filter(x => hasName(ST, "Vore-ior") || itemProps(BYKEY[x.key], x).w <= 4)
+            .map(x => ["I|" + x.id, itemName(x)])
+            .concat(P.map(t => ["V|" + TAB_ID(t), tabName(t) + " (Swallowed)"])),
+          "Transport"
+        ) +
+        pickTab(
+          TABS.filter(t => t !== ST && rangeBetween(ST, t) !== "Near" && lowDown(t)),
+          "Far or Distant character"
+        )
+      );
+    },
+    use: i => {
+      const a = floraOf(ST),
+        o = floraRec(ST),
+        [k, ...rest] = String(i.act || "").split("|"),
+        id = rest.join("|"); // an entry key has its own "|"
+      if (a === "Photosynthesis") {
+        o.shade = !o.shade;
+        return o.shade ? "Out of the Sun: no Photosynthesis" : "Outside in the Sun";
+      }
+      if (a === "Aromatherapy") {
+        if (k === "oil") {
+          if (!flPay(2)) return false;
+          o.oil = id;
+          if (isLube(BYKEY[id])) o.disp = false;
+          return "Secreting " + BYKEY[id].n;
+        }
+        const m =
+          metaKind({ meta: "Metaphysical: Soul" }) &&
+          (ST.status || []).some(s => (STATUS[s.name] || {}).t === "Special");
+        if (m) return (note("Dispersion (Metaphysical: Soul) is disabled by a Special Status Effect"), false);
+        if (o.dispT) return (note("Dispersion was already toggled this Turn"), false);
+        o.dispT = ST.cur.inBattle ? 1 : 0;
+        o.disp = !o.disp;
+        return "Dispersion " + (o.disp ? "on: " + floraOil(ST).n + " to every Near character" : "off");
+      }
+      const T = tabOf(i.t);
+      if (!T || !groupOf(T) || !id) return false;
+      if (!flPay(1)) return false;
+      if (k === "V") {
+        const V = tabOf(id);
+        voreRelease(ST, "Transported through the Roots");
+        placeIn(V, groupOf(T).id);
+        return tabName(V) + " transported Near " + tabName(T);
+      }
+      const x = ST.items.find(y => y.id === id);
+      if (!x) return false;
+      const was = pileDrop(ST, x, "Transported through the Roots"),
+        A = was && pileOf(was.id),
+        q = A && A.findIndex(y => y.o === x);
+      if (q >= 0) {
+        pileOf(groupOf(T).id).push(A.splice(q, 1)[0]);
+      }
+      return itemName(x) + " Dropped Near " + tabName(T);
+    }
+  }
+});
+
+// ---- Funny Funga: the Cap's Size is its type, the Ability its second type
+const fgRec = st => (st && st.chars && hasName(st, "Funny Funga") ? recOf(st, "Funny Funga") : null);
+const fgAbil = st => {
+  const o = fgRec(st);
+  return o ? (tierOf(BYKEY[o.key], o, 2) || [""])[0] : "";
+};
+const fgHost = st => fgAbil(st) === "Mushroom Host";
+const FG_USES = [1, 2, 4, 8];
+const capUp = st => computeFor(st).hpOf("Mushroom Cap") > 0;
+function fgEat(t) {
+  if (fgRec(t)) return "nothing happens (Funga)";
+  const n = computeFor(t).stats.SP;
+  t.cur.sp = Math.max(t.cur.sp | 0, n);
+  return "SP Fully Restored (" + n + ")";
+}
+// Infected: the Mushroom Host Characteristic after 5 Turns (cur.fgInf: {by, at})
+const INF_NAME = "Infected by Spores";
+function fgInfect(T, A) {
+  if (isAlly(T, A) || fgRec(T) || fxNamed(T, INF_NAME)) return "";
+  const im = immuneTo(T, "Funny Funga: Mushroom Host Infection");
+  if (im) return "not Infected (" + im + ")";
+  if (fxFlag(T, "noFunga")) return "not Infected (" + fxFlag(T, "noFunga").name + ")";
+  addEffect(T, {
+    name: INF_NAME,
+    src: "Funny Funga",
+    flags: { fgAt: (T.cur.turn | 0) + 5, fgBy: TAB_ID(A) },
+    note:
+      "Becomes a Mushroom Host of " +
+      tabName(A) +
+      "'s after 5 Turns (Fluconazole, Incendium, Glacialis, Sanitize or Detox prevents it)"
+  });
+  return "Infected: a Mushroom Host after 5 Turns";
+}
+function fgTurn(T, by) {
+  const e = E.find(x => x.b === "Body" && x.n === "Funny Funga");
+  T.chars.push({ id: uid(), key: e.key, tier: 0, tier2: 2, v: 0, k: {}, c: {}, on: true, fgBy: by });
+  return "transformed into a Mushroom Host" + (tabOf(by) ? " of " + tabName(tabOf(by)) + "'s" : "");
+}
+function fgCure(T) {
+  const e = fxNamed(T, INF_NAME),
+    o = fgRec(T),
+    out = [];
+  if (e) {
+    removeEffect(T, e.id);
+    out.push("the Infection is prevented");
+  }
+  if (o && fgHost(T)) {
+    T.chars = T.chars.filter(x => x !== o);
+    delete T.hp["Mushroom Cap"];
+    out.push("Mushroom Host removed");
+  }
+  fxList(T)
+    .filter(x => x.flags && x.flags.fgOrder)
+    .forEach(x => removeEffect(T, x.id));
+  if (T.conv && T.conv.src === "Funny Funga") {
+    if (T.conv.was) T.side = T.conv.was;
+    else delete T.side;
+    delete T.conv;
+    out.push("back to their own side");
+  }
+  return out.join(", ");
+}
+const fluconOf = st =>
+  (st.items || []).find(
+    o => BYKEY[o.key] && BYKEY[o.key].n === "Pills & Injectables" && /Fluconazole/.test(tierName(o)) && !o.dropped
+  );
+// [key, label] of the methods st has
+const fgMeans = st =>
+  [
+    ["flu", "Fluconazole", !!fluconOf(st)],
+    ["inc", "Incendium", tcElem(st, "Incendium")],
+    ["gla", "Glacialis", tcElem(st, "Glacialis")],
+    ["san", "Sanitize", tcOwnsTrait(st, "Sanitization")],
+    ["det", "Detox", hasName(st, "Detox")]
+  ].filter(x => x[2]);
+function fgActs() {
+  const out = [],
+    me = TAB_ID(ST),
+    o = fgRec(ST);
+  if (fgAbil(ST) === "Edible Cap") out.push(["cap", "Create a Mushroom Piece (1 AP, 5 HP of the Cap)"]);
+  if (fgAbil(ST) === "Infectious Spores")
+    TABS.filter(t => t !== ST && (fgRec(t) || {}).fgBy === me).forEach(t => {
+      out.push(["obey|" + TAB_ID(t), "Compel " + tabName(t) + " to obey"]);
+      if (!isAlly(t, ST)) out.push(["join|" + TAB_ID(t), "Compel " + tabName(t) + " to join as an Ally"]);
+    });
+  const M = fgMeans(ST);
+  if (M.length)
+    [ST].concat(nearAllies()).forEach(t => {
+      const inf = fxNamed(t, INF_NAME),
+        host = fgHost(t),
+        risk =
+          !fgRec(t) &&
+          !fxFlag(t, "noFunga") &&
+          TABS.some(x => !isAlly(x, t) && x !== t && fgAbil(x) === "Infectious Spores");
+      if (inf || host || risk)
+        M.forEach(m =>
+          out.push([
+            "cure|" + TAB_ID(t) + "|" + m[0],
+            (host ? "Remove Mushroom Host from " : inf ? "Stop the Infection of " : "Protect from Mushroom Host: ") +
+              tabName(t) +
+              " (" +
+              m[1] +
+              ", 1 AP)"
+          ])
+        );
+    });
+  return out;
+}
+REG("Funny Funga", {
+  order: 28, // before Avatar and Immortal: a Host's Cap decides
+  tipNote: "Distribute HP to the Mushroom Cap: at Zero HP its Spores are Disabled",
+  immuneTest: (st, o, n, b, e) =>
+    fgHost(st) ? (n === "Bleed" || b === "Bleed") && STATUS_AT === "Mushroom Cap" : plantImmune(n, b, e),
+  ownWarn: (st, o) => (fgHost(st) ? [] : plantWarn(st, "Fresh Flora")),
+  entryUI: (st, o, list, i) =>
+    '<div class="flex small" style="margin-top:4px">Mushroom Cap on the ' +
+    sel(
+      `${list}.${i}.capAt`,
+      [
+        ["", "Head"],
+        ["Main Body", "Main Body"]
+      ],
+      o.capAt || "",
+      'style="width:auto"'
+    ) +
+    "</div>",
+  // "cannot be Defeated unless the Mushroom Cap HP is Reduced to Zero along with the Main Body"
+  defeatAt(st) {
+    if (fgHost(st) && !hasName(st, "Avatar") && !fxFlag(st, "unconscious") && capUp(st)) return "no";
+  },
+  battleStart(st) {
+    st.cur.still = 0;
+    delete st.cur.myc;
+  },
+  moved(st) {
+    st.cur.still = 0;
+  },
+  turnStart(st) {
+    if (!floraRec(st)) st.cur.still = (st.cur.still | 0) + 1;
+  },
+  // Mycelial Network: HP or Mana Recovered since the last commit is split with the Grounded and Subsurface Allies
+  sync(st) {
+    if (fgAbil(st) !== "Mycelial Network" || !st.cur.inBattle) return;
+    const c = computeFor(st),
+      now = { mm: st.cur.mm | 0, hp: {} },
+      was = st.cur.myc;
+    c.parts.forEach(p => (now.hp[p.n] = c.hpOf(p.n)));
+    if (was && (st.cur.still | 0) >= 1 && lowDown(st)) {
+      const L = allies().length || st !== ST ? TABS.filter(t => t !== st && isAlly(t, st) && lowDown(t)) : [];
+      const give = (n, get, add) => {
+        const s = fl(n / (L.length + 1));
+        if (s < 1) return;
+        const got = L.map(t => [t, add(t, s)]).filter(x => x[1] > 0);
+        const sum = got.reduce((a, x) => a + x[1], 0);
+        if (sum) {
+          get(sum);
+          bcLog(
+            st,
+            "Mycelial Network",
+            n + " Recovered, split with " + got.map(x => tabName(x[0]) + " +" + x[1]).join(", ")
+          );
+        }
+      };
+      if (L.length) {
+        if (now.mm > was.mm)
+          give(
+            now.mm - was.mm,
+            n => (st.cur.mm = now.mm = now.mm - n),
+            (t, s) => {
+              const m = Math.min(s, Math.max(0, computeFor(t).stats.MM - (t.cur.mm | 0)));
+              t.cur.mm = (t.cur.mm | 0) + m;
+              if (t.cur.myc) t.cur.myc.mm = t.cur.mm;
+              return m;
+            }
+          );
+        for (const n in now.hp)
+          if (was.hp[n] != null && now.hp[n] > was.hp[n])
+            give(
+              now.hp[n] - was.hp[n],
+              x => (st.hp[n] = now.hp[n] = now.hp[n] - x),
+              (t, s) => {
+                const tc = computeFor(t),
+                  q = tc.parts.some(p => p.n === n) ? n : "Main Body",
+                  m = Math.min(s, tc.maxOf(q) - tc.hpOf(q));
+                if (m <= 0) return 0;
+                t.hp[q] = tc.hpOf(q) + m;
+                if (t.cur.myc) t.cur.myc.hp[q] = t.hp[q];
+                return m;
+              }
+            );
+      }
+    }
+    st.cur.myc = now;
+  },
+  special: {
+    roll: "ATT",
+    label: "Spores",
+    cost: { AP: 0 },
+    once: "turn",
+    noDmg: 1,
+    noImbue: 1,
+    notSelf: 1,
+    using: "Mushroom Cap",
+    setup: () => {
+      const k = (fgRec(ST) || {}).tier | 0,
+        head = (fgRec(ST) || {}).spHead;
+      return Object.assign(
+        k ? { aoe: ["", "near", "nearFar", "all"][k] } : {},
+        k > 1 ? { anyRange: 1 } : {},
+        k && head ? { part: "Head" } : {}
+      );
+    },
+    ok: () => {
+      if (!capUp(ST)) return "The Mushroom Cap is at Zero HP: Spores Disabled";
+      if (ST.bound["Mushroom Cap"]) return "The Mushroom Cap is Bound";
+      const t = !((fgRec(ST) || {}).tier | 0) && tabOf(ST.roll.vs);
+      return t && rangeBetween(ST, t) !== "Near" ? "A Small Mushroom Cap reaches One Near Character" : "";
+    },
+    ui: () => {
+      const i = ST.chars.indexOf(fgRec(ST));
+      return i >= 0 && ST.chars[i].tier | 0
+        ? chk("chars." + i + ".spHead", ST.chars[i].spHead, "Aim at their Heads")
+        : "";
+    },
+    info: () => ({ spInf: fgAbil(ST) === "Infectious Spores" ? 1 : 0 }),
+    replace: 1,
+    land: p => {
+      const A = tabOf(p.fromId);
+      return (
+        "Spores: a bit irritating, no damage" +
+        (p.spInf && A && p.part === "Head" ? " · " + (fgInfect(ST, A) || "no Infection") : "")
+      );
+    }
+  },
+  always: {
+    turnStart(st, notes) {
+      const e = fxNamed(st, INF_NAME);
+      if (e && st.cur.turn >= e.flags.fgAt) {
+        removeEffect(st, e.id);
+        if (!fgRec(st)) notes.push(fgTurn(st, e.flags.fgBy));
+      }
+      // "a Successful Resistance Roll of 70 or Greater at the Beginning of Their Turn anytime they are compelled to obey"
+      fxList(st)
+        .filter(x => x.flags && x.flags.fgOrder)
+        .forEach(x => {
+          if (!resCheck(st, 70, "Compelled by the Mushroom")) return;
+          removeEffect(st, x.id);
+          notes.push("The Mushroom is suppressed: they don't have to obey");
+        });
+    },
+    sync(st) {
+      if (!fxFlag(st, "noFunga")) return;
+      const o = fgRec(st);
+      if (fxNamed(st, INF_NAME) || (o && o.fgBy)) bcLog(st, fxFlag(st, "noFunga").name, fgCure(st));
+    }
+  },
+  ability: {
+    name: "Funny Funga",
+    shown: () => fgActs().length > 0,
+    open: () => fgActs().length > 0,
+    skipOnce: () => true,
+    ui: () => flSel("act", fgActs(), "Funny Funga"),
+    use: i => {
+      const [k, id, m] = String(i.act || "").split("|"),
+        T = tabOf(id);
+      if (k === "cap") {
+        if (computeFor(ST).hpOf("Mushroom Cap") < 5) return (note("Needs 5 HP in the Mushroom Cap"), false);
+        if (!flPay(1)) return false;
+        ST.hp["Mushroom Cap"] = computeFor(ST).hpOf("Mushroom Cap") - 5;
+        const n = FG_USES[(fgRec(ST) || {}).tier | 0];
+        giveItem(ST, "Consumable Connoisseur", "Mushroom Piece", { shroom: 1, left: n, eq: false });
+        return "Mushroom Piece created (" + n + (n > 1 ? " uses)" : " use)");
+      }
+      if (!T) return false;
+      if (k === "obey") {
+        addEffect(T, {
+          name: "Compelled to obey " + tabName(ST),
+          src: "Funny Funga",
+          unique: 1,
+          flags: { fgOrder: 1 },
+          note: "The Mushroom forces them to obey; Resistance 70+ at the start of their Turn suppresses it"
+        });
+        return tabName(T) + " is compelled to obey";
+      }
+      if (k === "join") return tabName(T) + " " + convertTo(T, ST, "Permanent", "Funny Funga");
+      if (k !== "cure" || !fgMeans(ST).some(x => x[0] === m)) return false;
+      if (!flPay(1)) return false;
+      let x = "";
+      if (m === "flu") {
+        const o = fluconOf(ST);
+        x = " · " + pillDose(ST, o, T);
+        if ((o.qty || 1) > 1) o.qty--;
+        else ST.items.splice(ST.items.indexOf(o), 1);
+      }
+      const was = fgCure(T);
+      if (!was && m !== "flu")
+        addEffect(T, {
+          name: "Protected from Spores",
+          src: "Funny Funga",
+          unique: 1,
+          flags: { noFunga: 1, battleOnly: 1 },
+          note: "Can't be given Mushroom Host this battle"
+        });
+      return tabName(T) + ": " + (was || "protected from Mushroom Host this battle") + x;
+    }
+  }
 });

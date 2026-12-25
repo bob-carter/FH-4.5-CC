@@ -300,10 +300,12 @@ function rollTargetsAll() {
   if (mode === "omni") {
     const sr = curSR();
     if (sr && sr.aoe === "allOpp") return TABS.filter(s => s !== ST && !isAlly(s, ST)); // every Opponent, at any range
+    if (sr && sr.aoe === "all" && sr.notSelf) return TABS.filter(s => s !== ST);
     return TABS.filter(s => s !== ST || R.omniSelf); // Base Mechanics, Omni: the caster can exclude themselves (an option)
   }
   if (mode === "near") {
     const sr = curSR();
+    if (sr.aoe === "nearFar") return TABS.filter(s => s !== ST && ["Near", "Far"].includes(rangeBetween(ST, s)));
     return TABS.filter(s => s !== ST && rangeBetween(ST, s) === "Near" && (sr.aoe === "near" || !isAlly(s, ST)));
   }
   if (mode === "group" || mode === "whirl") {
@@ -483,8 +485,9 @@ const graCount = st => {
   return g && g.turn === st.cur.turn ? g.n : 0;
 };
 const graSlots = st =>
-  computeFor(st).parts.filter(p => /Arm|Leg|Tentacle|Tail|Tongue/.test(p.n) && !/Snake/.test(p.n) && !st.bound[p.n])
-    .length;
+  computeFor(st).parts.filter(
+    p => /Arm|Leg|Tentacle|Tail|Tongue|Roots/.test(p.n) && !/Snake/.test(p.n) && !st.bound[p.n]
+  ).length;
 function graRollNow() {
   const R = ST.roll;
   if (R.type === "GRA") return true;

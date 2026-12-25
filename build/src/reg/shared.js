@@ -422,7 +422,8 @@ const PART_ACTS = [
   [/^Pussy$/, "LEW VIO CUR", {}],
   [/^Clit$/, "", { SPELL: ["Cybernetics"] }],
   [/^Cock$/, "LEW VIO CUR", {}],
-  [/Tentacle/, "ATT GRA LEW VIO CUR ESC SPELL", {}],
+  [/Tentacle|^Roots$/, "ATT GRA LEW VIO CUR ESC SPELL", {}], // Roots: "the Same Actions as a Tentacle"
+  [/^Mushroom Cap$/, "", {}],
   [
     /Tongue/,
     "LEW SPELL",

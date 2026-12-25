@@ -445,45 +445,6 @@
   {
    "file": "BodyCharacteristics",
    "kind": "unread",
-   "line": 3459,
-   "text": "Divine Right Hand",
-   "n": 16,
-   "next": [
-    "Requires a Right Arm. Will Be Disabled If Right Arm Is Reduced To Zero HP.",
-    "A significant symbol within many religions, the Right Hand has deep connections to divinity. Your ow",
-    "There are Seven Divine Authorities. Only One can be Chosen. Regardless of what Divine Authority is p"
-   ],
-   "key": "BodyCharacteristics|unread|Divine Right Hand"
-  },
-  {
-   "file": "BodyCharacteristics",
-   "kind": "unread",
-   "line": 3738,
-   "text": "Fresh Flora",
-   "n": 46,
-   "next": [
-    "Roots Requires HP To Be Used | Roots Replace Legs And Are Given 40 HP As The Default",
-    "More Plant than Beast. Even among those who look fairly humanoid, the green pigmentation of their sk",
-    "Their Plant-Like Physiology makes them Incompatible with All Bestial Characterstics and Funny Funga "
-   ],
-   "key": "BodyCharacteristics|unread|Fresh Flora"
-  },
-  {
-   "file": "BodyCharacteristics",
-   "kind": "unread",
-   "line": 3820,
-   "text": "Funny Funga",
-   "n": 48,
-   "next": [
-    "Mushroom Cap Requires HP To Be Used",
-    "More Mushroom than Beast. They come in a variety of appearances, ranging from fairly humanoid to an ",
-    "Their Fungus-Like Physiology makes them Incompatible with All Bestial Characterstics and Fresh Flora"
-   ],
-   "key": "BodyCharacteristics|unread|Funny Funga"
-  },
-  {
-   "file": "BodyCharacteristics",
-   "kind": "unread",
    "line": 5373,
    "text": "Tentacle",
    "n": 4,
@@ -541,7 +502,7 @@
    "line": 3781,
    "text": "Aromatherapy",
    "n": 1,
-   "in": "",
+   "in": "Fresh Flora",
    "next": [
     "Active | Cost: 2 AP To Choose Or Switch Ointments",
     "Mmmmm! What an enchanting smell! They are capable of replicating the Effects of Ointments without th",
@@ -555,7 +516,7 @@
    "line": 3793,
    "text": "Dispersion",
    "n": 1,
-   "in": "",
+   "in": "Fresh Flora",
    "next": [
     "Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP To Toggle On Or Off | Once Per Turn",
     "All Ointments, with the exception of Lube, will apply their Effect to All Near Characters. Dispersed",
@@ -569,7 +530,7 @@
    "line": 3803,
    "text": "Establishing Network",
    "n": 1,
-   "in": "",
+   "in": "Fresh Flora",
    "next": [
     "Passive | 2 Turns Without Changing Position Must Pass | Must Be Grounded Or Subsurface",
     "Their Roots can be used for more than slurping up nutrients from the tasty soil below. With a bit of",
@@ -583,7 +544,7 @@
    "line": 3811,
    "text": "Transporting",
    "n": 1,
-   "in": "",
+   "in": "Fresh Flora",
    "next": [
     "Active | Cost: 1 AP To Swallow & Transport",
     "An established Root Network is capable of Transporting Items to Far and Distant Characters through t",
@@ -597,7 +558,7 @@
    "line": 3852,
    "text": "Mycelial Network",
    "n": 1,
-   "in": "",
+   "in": "Funny Funga",
    "next": [
     "Passive | 1 Turn Without Changing Position Must Pass | Must Be Grounded Or Subsurface",
     "Spread thousands upon thousands of very fine threads throughout the ground in a massive wide area. U",
@@ -611,7 +572,7 @@
    "line": 3874,
    "text": "Preventing & Removing Mushroom Host",
    "n": 1,
-   "in": "",
+   "in": "Funny Funga",
    "next": [
     "Active | Cost: 1 AP",
     "There are a number of eligible methods that can be used to either Preemptively Prevent or Remove Mus",
@@ -625,7 +586,7 @@
    "line": 3886,
    "text": "Edible Cap",
    "n": 1,
-   "in": "",
+   "in": "Funny Funga",
    "next": [
     "Active | Cost: 1 AP & 5 HP From Mushroom Cap",
     "Share yourself with those you care about. Create an Unique Mushroom Solid Consumable from your own M",
@@ -639,7 +600,7 @@
    "line": 3902,
    "text": "Mushroom Piece",
    "n": 1,
-   "in": "",
+   "in": "Funny Funga",
    "next": [
     "Unique | Consumable: Solid | Active | Weight: Feathery | OD: 1/1",
     "A strange Mushroom from a strange being. Fully Restores SP. Does nothing when Consumed by Any Charac",

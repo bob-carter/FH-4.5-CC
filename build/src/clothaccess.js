@@ -587,7 +587,7 @@ function itemAccept(p) {
     R = REGS[e.n],
     ip = itemProps(e, o);
   if (p.type === "ATT" || p.type === "SPELL") {
-    const ep = itemElemProof(ST, o, p);
+    const ep = itemElemProof(ST, o, p) || dvItemSafe(ST, o);
     if (ep) return itemName(o) + ": no damage (" + ep + ")";
   }
   const own = R && typeof R.itemHit === "function" ? regSafe(R, "itemHit", () => R.itemHit(ST, o, A, p)) : "";

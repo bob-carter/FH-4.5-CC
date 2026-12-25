@@ -390,6 +390,7 @@ const IMM_COND = {
   pp: "1000 PP",
   org: "three Orgasms in one turn",
   head: "a successful Attack on the Head",
+  cap: "a successful Attack on the Mushroom Cap",
   conc: "Concussed",
   dmg: "damage of at least their Max Total HP to the Main Body / Head in one turn"
 };
@@ -434,7 +435,7 @@ function immMark(st, c) {
   return "";
 }
 function immDamage(st, part, d) {
-  if (!(part === "Main Body" || part === "Head") || d <= 0) return "";
+  if (!(part === "Main Body" || part === "Head" || (part === "Mushroom Cap" && fgHost(st))) || d <= 0) return "";
   const K = immTurn(st);
   K.dmg += d;
   const c = computeFor(st),

@@ -50,6 +50,15 @@ function trueHit(st, part, n, label) {
   if (vineOn(st)) return;
   const sC = computeFor(st);
   if (!sC.parts.some(x => x.n === part)) part = "Main Body";
+  if (dvSafe(st, part)) {
+    st.log.unshift({
+      title: label,
+      body: "Invulnerable (" + dvSafe(st, part) + "): no damage to the " + part,
+      turn: st.cur.turn,
+      t: Date.now()
+    });
+    return;
+  }
   n = fl(n * blessedF(st, "Pained Existence")); // Profane: All HP Damage is Doubled
   st.hp[part] = Math.max(0, sC.hpOf(part) - n);
   st.log.unshift({ title: label, body: n + " True Damage to the " + part, turn: st.cur.turn, t: Date.now() });

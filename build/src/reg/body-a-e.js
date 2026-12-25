@@ -491,7 +491,7 @@ const avPlaces = st =>
         .filter(x => (itemIs(x, "weapon") || BYKEY[x.key].g === "Pacification Equipment") && !x.dropped)
         .map(x => ["I:" + x.id, itemName(x)])
     );
-const avAt = o => o.soulAt || "Main Body";
+const avAt = o => (o.capCtl ? "Mushroom Cap" : o.soulAt || "Main Body"); // a Mushroom Host's Cap must be the Controller
 const avAtName = (st, o) => (avPlaces(st).find(x => x[0] === avAt(o)) || ["", "their body"])[1];
 const avSoul = o => !!o && o.ctl !== "bound" && !o.soulBy;
 const avFound = o => avSoul(o) && o.soulSeen === avAt(o);
@@ -512,6 +512,7 @@ REG("Avatar", {
   // no conventional Defeat: the Main Body at 0 HP only disables their Traits. The Soul Item hit by an Attack, or the Character who
   // controls them Defeated, does
   defeatAt(st, o) {
+    if (fgHost(st)) return computeFor(st).hpOf("Mushroom Cap") > 0 ? "no" : "yes"; // the Cap is the Controller
     if (o.ctl !== "bound") return o.soulHit ? "yes" : "no";
     const c = o.ctlBy && tabOf(o.ctlBy);
     return c && c !== st && !avRec(c) && defeatedNow(c) ? "yes" : "no";
@@ -525,6 +526,11 @@ REG("Avatar", {
   },
   // "Their Soul Object can be taken back by Defeating / Killing the Character who has it"
   sync(st, o) {
+    if (fgHost(st)) {
+      o.capCtl = 1;
+      delete o.ctl;
+      delete o.soulBy;
+    } else delete o.capCtl;
     if (!o.soulBy) return;
     const h = tabOf(o.soulBy);
     if (h && !defeatedNow(h)) return;
@@ -566,6 +572,7 @@ REG("Avatar", {
   itemTargets(st, o) {
     if (!avFound(o)) return;
     const it = /^I:/.test(avAt(o)) && st.items.find(x => "I:" + x.id === avAt(o));
+    if (o.capCtl) return;
     return [{ id: "soul:" + o.id, label: "Soul Item (" + avAtName(st, o) + ")", pen: it && !it.eq ? 0 : -50 }];
   },
   itemTargetHit(st, o, p, A) {
@@ -2737,3 +2744,365 @@ function blobMagic(st, p, k, v) {
   const e = p.sr && E.find(x => x.n === p.sr && x.b !== "Item");
   return ["SPELL", "CUR"].includes(p.type) || (e && e.b === "Magic") ? fl(v / 2) : v;
 }
+// ======================= DIVINE RIGHT HAND (the Doc of 2026-12-24) =======================
+// One of Seven Divine Authorities (its type), enforced upon Physical Contact: an Offensive Action they make with the Right Arm that
+// lands (landed), a Physical Offensive Roll that hits their Right Arm (struck, unless o.noHit), or a Touch for 1 AP (the ability)
+const DV_ARM = "Right Arm";
+const dvRec = st => (st && st.chars && hasName(st, "Divine Right Hand") ? recOf(st, "Divine Right Hand") : null);
+// the Authority they can use now: "" without the Characteristic, without a Right Arm, or with it at 0 HP
+function dvAuth(st) {
+  const o = dvRec(st);
+  if (!o) return "";
+  const c = computeFor(st);
+  return c.parts.some(p => p.n === DV_ARM) && c.hpOf(DV_ARM) > 0 ? tierName(o) : "";
+}
+const dvTruthNear = () =>
+  TABS.some(t =>
+    (t.chars || []).some(o => o.on !== false && (o.tier | 0) === 2 && (BYKEY[o.key] || {}).n === "Divine Right Hand")
+  );
+// the Items their Right Hand touches: Held in the Right Arm, and their Gloves
+const dvHeld = st =>
+  (st.items || []).filter(
+    o =>
+      itemActive(o) &&
+      !isInteg(o) &&
+      ((isHeldItem(o) && slotParts(o.slot).includes(DV_ARM)) || (BYKEY[o.key].n === "Gloves" && !o.holdWear))
+  );
+// the Body Parts Grappled with their Right Hand: [{t, limb}]
+const dvGrips = st => holdsOf(st).bind.filter(x => ((x.t.boundBy || {})[x.limb] || {}).with === DV_ARM);
+// Protection: what keeps this Body Part (or Item) from all damage, or ""
+function dvSafe(st, part) {
+  if (!st) return "";
+  if (fxList(st).some(e => e.flags && e.flags.dvPart === part)) return "Divine Right Hand: Protection";
+  const by = tabOf(((st.boundBy || {})[part] || {}).by || "");
+  return by && (st.bound || {})[part] && st.boundBy[part].with === DV_ARM && dvAuth(by) === "Protection"
+    ? "Divine Right Hand: Protection"
+    : "";
+}
+const dvItemSafe = (st, o) =>
+  o && ((o.dvInv | 0) > (st.cur.turn | 0) || (dvAuth(st) === "Protection" && dvHeld(st).includes(o)))
+    ? "Divine Right Hand: Protection"
+    : "";
+// Reach: Right Arm Unbound with No Items Equipped
+const dvReachOn = st => dvAuth(st) === "Reach" && !(st.bound || {})[DV_ARM] && !dvHeld(st).length;
+// a Near-Ranged Action of a's reaches b whatever the Position or Elevation (elevBlock)
+const reachPast = (a, b) =>
+  (a === ST && a.roll.part === DV_ARM && dvReachOn(a)) ||
+  (a === ST && a.roll.part === "Roots" && netReach(a, b)) ||
+  (a === ST && netHit(a, b));
+// an effect of a Magic Trait or Spell, or of a Supernatural Item
+const dvFxOf = e => {
+  const f = s =>
+    E.find(
+      x =>
+        x.n ===
+        String(s || "")
+          .replace(/ \(.*$/, "")
+          .split(":")[0]
+          .trim()
+    );
+  return f(e.sus && e.sus.spell) || f(e.src) || f(e.name);
+};
+function dvTruth(st, T, part) {
+  const out = [];
+  fxList(T)
+    .slice()
+    .forEach(e => {
+      if (!fxList(T).includes(e)) return;
+      if (e.sus) {
+        const c = TABS.find(t => ((t.cur || {}).sustain || []).some(s => s.link === e.sus.link));
+        if (c) sustainCancel(c, e.sus.link, "Divine Right Hand: Truth");
+        else removeEffect(T, e.id);
+        return out.push(e.name + " Cancelled");
+      }
+      const x = dvFxOf(e);
+      if (!x) return;
+      const sup = x.b === "Item" && (x.s === "Supernatural" || /^Seal/.test(x.n)),
+        dv = x.n === "Divine Right Hand";
+      if (!(sup || dv || (x.b === "Magic" && (e.at == null || e.at === T.cur.turn)))) return;
+      removeEffect(T, e.id);
+      out.push(e.name + " removed");
+    });
+  // the Curses and Blessings where they touch: Removed if the character is willing, otherwise Disabled for the rest of the battle
+  const will = T === st || isAlly(T, st),
+    L = T.bc.filter(o => BYKEY[o.key] && !o.dis && dvLocs(part).includes(o.loc || "Stomach"));
+  L.forEach(o => {
+    if (will) T.bc = T.bc.filter(x => x !== o);
+    else o.dis = o.dvDis = true;
+    out.push(BYKEY[o.key].n + (will ? " removed" : " Disabled for the rest of the battle"));
+  });
+  return out.join(", ");
+}
+const dvLocs = part =>
+  BC_LOCS.map(x => x[0]).filter(n =>
+    /Head/.test(part)
+      ? /^Head/.test(n)
+      : /Arm/.test(part)
+        ? /Arm$/.test(n)
+        : /Leg/.test(part)
+          ? /Leg$/.test(n)
+          : part === "Main Body" && !/^Head|Arm$|Leg$/.test(n)
+  );
+// the Chaste Blessing Favor gives (the one picked on their row)
+const dvBless = () => E.filter(e => e.b === "Blessing" && e.g === "Chaste Blessing");
+function dvFavor(st, T, part, key) {
+  const e = BYKEY[key || (dvRec(st) || {}).fav] || dvBless()[0],
+    loc = curseLocs(T, part).filter(n => dvLocs(part).includes(n))[0];
+  if (!e) return "";
+  if (!loc) return "no Exposed place on the " + part + " for a Blessing";
+  const old = T.bc.find(o => o.key === e.key);
+  if (old) {
+    if ((old.str | 0) >= 200) return e.n + " is already at least as strong";
+    old.str = old.temp = 200;
+    return e.n + ": Strength 200";
+  }
+  T.bc.push({
+    id: uid(),
+    key: e.key,
+    str: 200,
+    temp: 200,
+    s: {},
+    loc,
+    tier: 0,
+    c: {},
+    k: {},
+    v: e.v ? e.v[1] : 0,
+    by: T === st ? "self" : TAB_ID(st),
+    epFree: 1
+  });
+  return e.n + " imprinted (Strength 200, " + loc + ")";
+}
+// their Right Hand touches a Body Part of T's, or an Item on T
+function dvTouch(st, T, at) {
+  const a = dvAuth(st),
+    o = at.item,
+    part = at.part,
+    nm = o ? itemName(o) : tabName(T) + "'s " + part;
+  const say = x => (x ? "Divine Right Hand (" + a + "): " + x : "");
+  if (a === "Justice") {
+    if (o) {
+      if (dvItemSafe(T, o)) return say(nm + " is Invulnerable");
+      if (!itemProps(BYKEY[o.key], o).od || (o.od != null && o.od <= 0)) return "";
+      o.od = 0;
+      o.broken = 1;
+      const x = itemEvent(T, o, "destroyed");
+      if (o.eq && !o.pod) {
+        o.eq = false;
+        itemEvent(T, o, "unequip");
+      }
+      return say(nm + " reduced to Zero ID" + (x ? " · " + x : ""));
+    }
+    const n = computeFor(T).hpOf(part);
+    if (!(n > 0)) return "";
+    if (dvSafe(T, part)) return say(nm + " is Invulnerable");
+    const im = regFirst("trueImmune", T, part, st, { type: "ATT", part, fromId: TAB_ID(st) });
+    if (im) return say(im.replace(/^ · /, ""));
+    T.hp[part] = 0;
+    const h = T.cur.inBattle && isInf(T, part) ? "" : bcDefeatCheck(T);
+    return say(n + " True Damage to " + nm + " (Zero HP)" + (h ? " · " + h : ""));
+  }
+  if (a === "Care") {
+    if (o) {
+      const mx = itemProps(BYKEY[o.key], o).od;
+      if (!mx || (o.od ?? mx) >= mx) return "";
+      o.od = mx;
+      delete o.broken;
+      return say(nm + " Fully Restored (" + mx + "/" + mx + " ID)");
+    }
+    const c = computeFor(T);
+    if (c.hpOf(part) >= c.maxOf(part)) return "";
+    return say(tabName(T) + ": " + healPart(T, part, c.maxOf(part)));
+  }
+  if (a === "Truth") {
+    if (o) {
+      const L = [];
+      if ((o.curses || []).length) L.push(o.curses.length + " Curse(s) removed");
+      o.curses = [];
+      if ((BYKEY[o.key].s === "Supernatural" || /^Seal/.test(BYKEY[o.key].n)) && !o.dvOff) {
+        o.dvOff = 1;
+        L.push("its Supernatural Effects are Negated for the rest of the battle");
+      }
+      return say(L.length ? nm + ": " + L.join(", ") : "");
+    }
+    const x = dvTruth(st, T, part);
+    return say(x ? tabName(T) + ": " + x : "");
+  }
+  if (a === "Favor") return o ? "" : say(tabName(T) + ": " + dvFavor(st, T, part, at.key));
+  if (a === "Protection") {
+    if (o) o.dvInv = (T.cur.turn | 0) + 1;
+    else
+      addEffect(T, {
+        name: "Invulnerable (" + part + ")",
+        src: "Divine Right Hand",
+        unique: 1,
+        flags: { dvPart: part, dvTurn: (T.cur.turn | 0) + 1 },
+        note: "Invulnerable to All Damage until the start of their next Turn: " + part
+      });
+    return say(nm + " is Invulnerable to All Damage for 1 Turn");
+  }
+  return "";
+}
+// the Item in their Right Arm this roll is made with (Skilled): the Weapon, the Pacification Equipment, or the Item of the Special
+function dvSkill(st) {
+  if (dvAuth(st) !== "Skilled") return null;
+  const R = st.roll,
+    sr = String(R.type || "").startsWith("SR:") ? R.type.slice(3) : "";
+  return (
+    dvHeld(st).find(
+      o =>
+        isHeldItem(o) &&
+        ((R.type === "ATT" && o.id === R.weapon) ||
+          (["GRA", "LEW", "VIO"].includes(R.type) && String(R.peUse || "").replace(/^tape:/, "") === o.id) ||
+          (sr && BYKEY[o.key].n === sr))
+    ) || null
+  );
+}
+REG("Divine Right Hand", {
+  order: 32,
+  tipNote:
+    "A Touch costs 1 AP. A Physical Offensive Roll that lands on, or is made with, the bare Right Arm counts as Physical Contact",
+  entryUI(st, o, list, i) {
+    const b = list + "." + i + ".";
+    return (
+      '<div class="flex small" style="margin-top:4px">' +
+      (tierName(o) === "Favor"
+        ? "Blessing " +
+          sel(
+            b + "fav",
+            dvBless().map(e => [e.key, e.n]),
+            o.fav || (dvBless()[0] || {}).key,
+            'style="width:auto"'
+          )
+        : "") +
+      chk(b + "noHit", o.noHit, "Rolls that hit their Right Arm don't invoke it") +
+      "</div>"
+    );
+  },
+  sync(st, o) {
+    if (dvAuth(st) === "Justice")
+      dvHeld(st).forEach(x => {
+        const t = dvTouch(st, st, { item: x });
+        if (t) bcLog(st, "Divine Right Hand", t);
+      });
+  },
+  // Truth: "The Effects of Almost Any Magic Trait or Spell", Dragon Breath, Energy Blast and Authorities stop at the Right Arm
+  damaged(st, o, r, p, part) {
+    if (!(r.d > 0) || part !== DV_ARM || dvAuth(st) !== "Truth" || p.sr === "Unseen Hand") return r;
+    const n = p.sr || p.textSpell || "";
+    if (p.type !== "SPELL" && !p.textSpell && !["Dragon Breath", "Energy Blast"].includes(n)) return r;
+    r.txt += "Divine Right Hand (Truth): Negated · ";
+    r.d = 0;
+    return r;
+  },
+  send(st, o, P, T) {
+    const a = dvAuth(st);
+    if (a === "Truth" && P.using === DV_ARM && !(P.type === "ATT" && st.roll.weapon)) P.noBar = P.noCha = 1;
+    if (dvSkill(st)) {
+      P.undodge = 1;
+      P.def = [];
+      P.label += " (Skilled: automatic success)";
+    }
+  },
+  preRoll(st) {
+    if (dvSkill(st)) st.cur.unavoidNext = 1;
+  },
+  afterRoll(st) {
+    const x = dvSkill(st);
+    if (x) trueHit(st, DV_ARM, 5, "Divine Right Hand (Skilled): " + itemName(x));
+  },
+  rangeOK: st => st.roll.part === DV_ARM && dvReachOn(st),
+  // an Offensive Action made with the bare Right Hand
+  landed(st, o, T, p) {
+    if (!T || p.using !== DV_ARM || p.type === "SPELL" || p.textSpell || p.pe || p.dvWpn) return "";
+    if (p.item && !p.item.dropped) {
+      const x = T.items.find(y => y.id === p.item.id);
+      return x ? dvTouch(st, T, { item: x }) : "";
+    }
+    return dvTouch(st, T, { part: p.part || "Main Body" });
+  },
+  // "Any Successful Offensive Rolls against their Right Arm can count as Physical Contact": what touched it is affected
+  struck(st, o, A, p) {
+    if (!A || A === st || o.noHit || p.part !== DV_ARM || p.type === "SPELL" || p.textSpell) return "";
+    const w = p.dvWpn && A.items.find(x => x.id === p.dvWpn);
+    if (w) return wpnRanged(w) || rangeBetween(A, st) !== "Near" ? "" : dvTouch(st, A, { item: w });
+    if (p.pe) return "";
+    const c = computeFor(A);
+    return dvTouch(st, A, { part: c.parts.some(x => x.n === p.using) ? p.using : "Main Body" });
+  },
+  turnStart(st, o, notes) {
+    if (dvAuth(st) !== "Care") return;
+    dvHeld(st)
+      .map(x => dvTouch(st, st, { item: x }))
+      .concat(dvGrips(st).map(x => dvTouch(st, x.t, { part: x.limb })))
+      .filter(Boolean)
+      .forEach(x => notes.push(x));
+  },
+  always: {
+    send(st, P) {
+      if (P.type === "ATT" && !P.textSpell && st.roll.weapon && TABS.some(t => dvRec(t))) P.dvWpn = st.roll.weapon;
+    },
+    damaged(st, r, p, part) {
+      if (r.d > 0 && dvSafe(st, part)) {
+        r.txt += dvSafe(st, part) + ": Invulnerable · ";
+        r.d = 0;
+      }
+      return r;
+    },
+    trueImmune: (st, part) => (dvSafe(st, part) ? " · " + dvSafe(st, part) + ": Invulnerable" : ""),
+    turnStart(st) {
+      fxList(st)
+        .filter(e => e.flags && e.flags.dvTurn && e.flags.dvTurn <= st.cur.turn)
+        .forEach(e => removeEffect(st, e.id));
+    },
+    battleEnd(st) {
+      st.bc.forEach(o => {
+        if (o.dvDis) o.dis = false;
+        delete o.dvDis;
+      });
+      (st.items || []).forEach(o => {
+        delete o.dvOff;
+        delete o.dvInv;
+      });
+      fxList(st)
+        .filter(e => e.flags && e.flags.dvPart)
+        .forEach(e => removeEffect(st, e.id));
+    }
+  },
+  ability: {
+    name: "Divine Right Hand: Touch",
+    cost: { AP: 1 },
+    shown: () => !["Skilled", "Reach"].includes(tierName(dvRec(ST) || { key: "" })),
+    ok: () =>
+      !dvAuth(ST) ? "Disabled: it needs a Right Arm above Zero HP" : ST.bound[DV_ARM] ? "The Right Arm is Bound" : "",
+    ui: () => {
+      const a = dvAuth(ST);
+      const L = [ST].concat(nearAllies()).flatMap(t =>
+        computeFor(t)
+          .parts.filter(p => t !== ST || p.n !== DV_ARM)
+          .map(p => ["P:" + TAB_ID(t) + ":" + p.n, (t === ST ? "Their own " : tabName(t) + "'s ") + p.n])
+      );
+      const I =
+        a === "Favor"
+          ? []
+          : ST.items.filter(o => BYKEY[o.key] && !o.dropped && !o.stored).map(o => ["I:" + o.id, itemName(o)]);
+      return (
+        sel("", L.concat(I), "", 'class="abil-in" data-in="to" style="width:auto" aria-label="Touch"') +
+        (a === "Favor"
+          ? sel(
+              "",
+              dvBless().map(e => [e.key, e.n]),
+              (dvRec(ST) || {}).fav || "",
+              'class="abil-in" data-in="k" style="width:auto" aria-label="Blessing"'
+            )
+          : "")
+      );
+    },
+    use: i => {
+      const [k, a, ...r] = String(i.to || "").split(":");
+      const T = k === "P" ? tabOf(a) : ST;
+      const x = k === "I" ? ST.items.find(o => o.id === a) : null;
+      if (!T || (k === "I" && !x)) return false;
+      return dvTouch(ST, T, x ? { item: x } : { part: r.join(":"), key: i.k }) || "nothing there to change";
+    }
+  }
+});

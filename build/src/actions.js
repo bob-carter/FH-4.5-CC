@@ -566,7 +566,7 @@ function doCombatRoll() {
     OFFR.includes(key) &&
     R.part &&
     (tailBound ||
-      ((/^(Tentacle|Wing|Snake Body|Horn|Tail|Tongue)/.test(R.part) ||
+      ((/^(Tentacle|Roots|Mushroom Cap|Wing|Snake Body|Horn|Tail|Tongue)/.test(R.part) ||
         (R.part === "Hair" && !regRule(ST, "tangledHair"))) &&
         ST.bound[R.part] &&
         !(typeof boundFree === "function" && boundFree(ST, R.part))))

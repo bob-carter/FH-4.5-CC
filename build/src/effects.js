@@ -46,6 +46,7 @@ function addEffect(st, def) {
     const old = fxNamed(st, e.name);
     if (old) fxEnd(st, old, "replaced");
   }
+  if (dvTruthNear()) e.at = st.cur.turn; // Truth deals with an Immediate Spell only in the Turn it was cast
   fxList(st).push(e);
   return e;
 }
@@ -795,14 +796,14 @@ const physPartOk = (n, part) =>
     : n === "Broken"
       ? /Arm|Leg/.test(part)
       : n === "Severed"
-        ? /Tail|Tentacle|Tongue|Hair Tendril/.test(part)
+        ? /Tail|Tentacle|Tongue|Hair Tendril|Mushroom Cap/.test(part)
         : n === "Knock Down"
           ? part === "Main Body"
           : true;
 const PHYS_PART_TXT = {
   Concussed: "the Head",
   Broken: "an Arm or Leg",
-  Severed: "a Tail, Tentacle or Tongue",
+  Severed: "a Tail, Tentacle, Tongue or Mushroom Cap",
   "Knock Down": "the Main Body"
 };
 function physOptions(key) {

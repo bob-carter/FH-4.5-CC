@@ -51998,5 +51998,575 @@
    "b": "Magic",
    "q": "Armed & Dangerous | MM and SP Sacrifices remain intact, but the Status Effects and Item Modifications are Disabled."
   }
+ ],
+ "v307.dvList": [
+  {
+   "b": "Body",
+   "q": "Requires a Right Arm. Will Be Disabled If Right Arm Is Reduced To Zero HP."
+  },
+  {
+   "b": "Body",
+   "q": "There are Seven Divine Authorities. Only One can be Chosen. Regardless of what Divine Authority is picked, they are Passive Abilities that always enforce their Effect upon Physical Contact. Any Succussful Offensive Rolls against their Right Arm can count as Physical Contact."
+  }
+ ],
+ "v307.dvInc": [
+  {
+   "b": "Body",
+   "q": "Incomparable with the following: - Handicapped: Missing Right Arm"
+  },
+  {
+   "b": "Body",
+   "q": "Incomparable with the following: - Handicapped: Missing Right Arm - Multi-Armed"
+  },
+  {
+   "b": "Body",
+   "q": "Incomparable with the following: - Handicapped: Missing Right Arm - Multi-Armed - Armless"
+  },
+  {
+   "b": "Body",
+   "q": "- Divine Right Hand"
+  },
+  {
+   "b": "Body",
+   "q": "- Early Sacrifice Exchange - Multi-Tailed - Multi-Tentacled - Armless - Divine Right Hand"
+  },
+  {
+   "b": "Body",
+   "q": "They are Incompatible with the following: - Handicapped: Missing Arm - Multi-Armed - Divine Right Hand"
+  }
+ ],
+ "v307.dvTouch": [
+  {
+   "b": "Body",
+   "q": "The Character can also invoke it with an Offensive Action or a Touch. They are free to Touch their own Body Part, the Body Part of an Ally, or Item within their possession for 1 AP."
+  }
+ ],
+ "v307.dvContact": [
+  {
+   "b": "Body",
+   "q": "A significant symbol within many religions, the Right Hand has deep connections to divinity. Your own Right Hand has inherited a fraction of this majestic power, allowing them to perform impossible feats with a single touch in the form of a Divine Authority."
+  },
+  {
+   "b": "Body",
+   "q": "There are Seven Divine Authorities. Only One can be Chosen. Regardless of what Divine Authority is picked, they are Passive Abilities that always enforce their Effect upon Physical Contact. Any Succussful Offensive Rolls against their Right Arm can count as Physical Contact."
+  },
+  {
+   "b": "Body",
+   "q": "The Character can also invoke it with an Offensive Action or a Touch. They are free to Touch their own Body Part, the Body Part of an Ally, or Item within their possession for 1 AP."
+  }
+ ],
+ "v307.dvJustice": [
+  {
+   "b": "Body",
+   "q": "Justice Inflict True Damage Equivalent to exactly what is needed to Reduce the HP or ID of the Target to Zero. No more, no less. This does make Equipping Held Items and Gloves to their Right Arm highly inconvenient as their Right Hand will Reduce those to Zero ID."
+  }
+ ],
+ "v307.dvCare": [
+  {
+   "b": "Body",
+   "q": "Care Fully Restore the HP or ID of Any Body Part or Item. Any Held Items Equipped or Body Parts Grappled with their Right Hand will be Fully Restored Once per Turn."
+  }
+ ],
+ "v307.dvTruthFx": [
+  {
+   "b": "Body",
+   "q": "Truth Their Right Arm will Negate or Remove the following: The Effects of Almost Any Magic Trait or Spell. Immediate Spells must be dealt with in the Same Turn they were Cast. For Sunstained Spells, this will Cancel them. The sole exception is Attacks from Unseen Hand. Both Mana or Chastity Barriers can be Ignored. Blessings and Curses. It can only Temporarily Disable their Effects for the Reminder of the Battle if the Character with the Tattoo is unwilling. Otherwise, the Blessing or Curse will be Completely Removed. Supernatural Item Effects. Demon and Divine Authorities. Dragon Breath. Energy Blast."
+  }
+ ],
+ "v307.dvTruthBar": [
+  {
+   "b": "Body",
+   "q": "Truth Their Right Arm will Negate or Remove the following: The Effects of Almost Any Magic Trait or Spell. Immediate Spells must be dealt with in the Same Turn they were Cast. For Sunstained Spells, this will Cancel them. The sole exception is Attacks from Unseen Hand. Both Mana or Chastity Barriers can be Ignored. Blessings and Curses. It can only Temporarily Disable their Effects for the Reminder of the Battle if the Character with the Tattoo is unwilling. Otherwise, the Blessing or Curse will be Completely Removed. Supernatural Item Effects. Demon and Divine Authorities. Dragon Breath. Energy Blast."
+  }
+ ],
+ "v307.dvTruthBC": [
+  {
+   "b": "Body",
+   "q": "Truth Their Right Arm will Negate or Remove the following: The Effects of Almost Any Magic Trait or Spell. Immediate Spells must be dealt with in the Same Turn they were Cast. For Sunstained Spells, this will Cancel them. The sole exception is Attacks from Unseen Hand. Both Mana or Chastity Barriers can be Ignored. Blessings and Curses. It can only Temporarily Disable their Effects for the Reminder of the Battle if the Character with the Tattoo is unwilling. Otherwise, the Blessing or Curse will be Completely Removed. Supernatural Item Effects. Demon and Divine Authorities. Dragon Breath. Energy Blast."
+  }
+ ],
+ "v307.dvTruthItem": [
+  {
+   "b": "Body",
+   "q": "Truth Their Right Arm will Negate or Remove the following: The Effects of Almost Any Magic Trait or Spell. Immediate Spells must be dealt with in the Same Turn they were Cast. For Sunstained Spells, this will Cancel them. The sole exception is Attacks from Unseen Hand. Both Mana or Chastity Barriers can be Ignored. Blessings and Curses. It can only Temporarily Disable their Effects for the Reminder of the Battle if the Character with the Tattoo is unwilling. Otherwise, the Blessing or Curse will be Completely Removed. Supernatural Item Effects. Demon and Divine Authorities. Dragon Breath. Energy Blast."
+  }
+ ],
+ "v307.dvFavor": [
+  {
+   "b": "Body",
+   "q": "Favor An Exposed Body Part will have an Chaste Blessing with 200 Strength imprinted upon it without having the EP required to Level Up being permanently increased. All other rules for Blessings will still be followed."
+  }
+ ],
+ "v307.dvProtect": [
+  {
+   "b": "Body",
+   "q": "Protection Grant Invulnerability to All Damage for 1 Turn. Any Held Items Equipped or Body Parts Grappled with their Right Hand will also be granted Invulnerability."
+  }
+ ],
+ "v307.dvSkilled": [
+  {
+   "b": "Body",
+   "q": "Skilled Any Held Item they have Equipped to their Right Arm will always Automatically Success in exchange for inflicting 5 True Damage to their Right Arm per use."
+  }
+ ],
+ "v307.dvReach": [
+  {
+   "b": "Body",
+   "q": "Reach Can make Near-Ranged Actions towards Anyone or Anything regardless of Position or Elevation Level. Their Right Arm must be Unbound and have No Items Equipped."
+  }
+ ],
+ "v307.floraRoots": [
+  {
+   "b": "Body",
+   "q": "Roots Requires HP To Be Used | Roots Replace Legs And Are Given 40 HP As The Default"
+  },
+  {
+   "b": "Body",
+   "q": "More Plant than Beast. Even among those who look fairly humanoid, the green pigmentation of their skin and vegetation growing out of them makes it obvious they are not a member of the Kingdom of Animalia."
+  },
+  {
+   "b": "Body",
+   "q": "Where their Legs should be instead are Roots. They are surprisingly versatile, their long tubular form capable of performing the Same Actions as a Tentacle. Their great numbers allow them to Equip Items and wield them. Multiple Items can be Equipped to Roots. The Amount is Determined by their Max Total Roots HP."
+  },
+  {
+   "b": "Body",
+   "q": "Max Total Roots HP ÷ 10 = Item Equip Limit (Rounded Down)"
+  },
+  {
+   "b": "Body",
+   "q": "Unfortunately, Roots are nowhere near as flexible or precise to control. The Offensive Roll Penalty for Targeting Roots is -10 and their own Offensive Rolls suffer a -10 Penalty. Additionally, they are incapable of Ejaculation."
+  },
+  {
+   "b": "Base",
+   "q": "Roots: Fresh Flora Opponent Offensive Roll Penalty -10 Zero HP Consequence Evasion is Disabled."
+  }
+ ],
+ "v307.floraActs": [
+  {
+   "b": "Body",
+   "q": "Where their Legs should be instead are Roots. They are surprisingly versatile, their long tubular form capable of performing the Same Actions as a Tentacle. Their great numbers allow them to Equip Items and wield them. Multiple Items can be Equipped to Roots. The Amount is Determined by their Max Total Roots HP."
+  },
+  {
+   "b": "Base",
+   "q": "Roots: Fresh Flora Opponent Offensive Roll Penalty -10 Zero HP Consequence Evasion is Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Fresh Flora: Roots | Funny Funga: Mushroom Cap"
+  },
+  {
+   "b": "Base",
+   "q": "Fresh Flora: Roots | Funny Funga: Mushroom Cap AP N/A | N/A"
+  },
+  {
+   "b": "Base",
+   "q": "Fresh Flora: Roots | Funny Funga: Mushroom Cap AP N/A | N/A Evasion Disabled. | Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Fresh Flora: Roots | Funny Funga: Mushroom Cap AP N/A | N/A Evasion Disabled. | Disabled. Escape Roll Yes. | No."
+  }
+ ],
+ "v307.plantImmune": [
+  {
+   "b": "Body",
+   "q": "Their Plant-Like Physiology makes them Incompatible with All Bestial Characterstics and Funny Funga along with Immunity to the following:"
+  },
+  {
+   "b": "Body",
+   "q": "- Bleed"
+  },
+  {
+   "b": "Body",
+   "q": "- Concussed"
+  },
+  {
+   "b": "Body",
+   "q": "- Sweet Suffocation"
+  },
+  {
+   "b": "Body",
+   "q": "- Hemokinesis Spells"
+  },
+  {
+   "b": "Body",
+   "q": "- Breath Play"
+  },
+  {
+   "b": "Body",
+   "q": "As it turns out, the Mushroom Cap is the true form of the Character. The Body is just simply a Host they are manipulating. As such, the Immunities of Funga do not apply and they are capable of possessing Bestial Characterstics or Fresh Flora. The Mushroom Top is still Immune to Bleed however."
+  },
+  {
+   "b": "Body",
+   "q": "Their Fungus-Like Physiology makes them Incompatible with All Bestial Characterstics and Fresh Flora along with Immunity to the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Their Fungus-Like Physiology makes them Incompatible with All Bestial Characterstics and Fresh Flora along with Immunity to the following: - Bleed"
+  },
+  {
+   "b": "Body",
+   "q": "Their Fungus-Like Physiology makes them Incompatible with All Bestial Characterstics and Fresh Flora along with Immunity to the following: - Bleed - Concussed"
+  },
+  {
+   "b": "Body",
+   "q": "Their Fungus-Like Physiology makes them Incompatible with All Bestial Characterstics and Fresh Flora along with Immunity to the following: - Bleed - Concussed - Sweet Suffocation"
+  },
+  {
+   "b": "Body",
+   "q": "Their Fungus-Like Physiology makes them Incompatible with All Bestial Characterstics and Fresh Flora along with Immunity to the following: - Bleed - Concussed - Sweet Suffocation - Hemokinesis Spells"
+  },
+  {
+   "b": "Body",
+   "q": "Their Fungus-Like Physiology makes them Incompatible with All Bestial Characterstics and Fresh Flora along with Immunity to the following: - Bleed - Concussed - Sweet Suffocation - Hemokinesis Spells - Breath Play"
+  }
+ ],
+ "v307.plantInc": [
+  {
+   "b": "Body",
+   "q": "Their Plant-Like Physiology makes them Incompatible with All Bestial Characterstics and Funny Funga along with Immunity to the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Their Fungus-Like Physiology makes them Incompatible with All Bestial Characterstics and Fresh Flora along with Immunity to the following:"
+  },
+  {
+   "b": "Body",
+   "q": "As it turns out, the Mushroom Cap is the true form of the Character. The Body is just simply a Host they are manipulating. As such, the Immunities of Funga do not apply and they are capable of possessing Bestial Characterstics or Fresh Flora. The Mushroom Top is still Immune to Bleed however."
+  }
+ ],
+ "v307.floraInc": [
+  {
+   "b": "Body",
+   "q": "They are Incompatible with the following:"
+  },
+  {
+   "b": "Body",
+   "q": "They are Incompatible with the following: - Handicapped: Missing Leg"
+  },
+  {
+   "b": "Body",
+   "q": "They are Incompatible with the following: - Handicapped: Missing Leg - Multi-Legged"
+  },
+  {
+   "b": "Body",
+   "q": "They are Incompatible with the following: - Handicapped: Missing Leg - Multi-Legged - Legless"
+  },
+  {
+   "b": "Body",
+   "q": "They are Incompatible with the following: - Handicapped: Missing Leg - Multi-Legged - Legless - Serpentine Creature"
+  },
+  {
+   "b": "Body",
+   "q": "They are Incompatible with the following: - Handicapped: Missing Leg - Multi-Legged - Legless - Serpentine Creature - Cybernetics: Leg Mod"
+  },
+  {
+   "b": "Body",
+   "q": "They are Incompatible with the following: - Handicapped: Missing Leg - Multi-Legged - Legless - Serpentine Creature - Cybernetics: Leg Mod - Battle Dancer"
+  },
+  {
+   "b": "Body",
+   "q": "They are Incompatible with the following: - Handicapped: Missing Leg - Multi-Legged - Legless - Serpentine Creature - Cybernetics: Leg Mod - Battle Dancer - Right To Bear Legs"
+  },
+  {
+   "b": "Body",
+   "q": "They are Incompatible with the following: - Handicapped: Missing Leg - Multi-Legged - Legless - Serpentine Creature - Cybernetics: Leg Mod - Battle Dancer - Right To Bear Legs - All Movement Traits"
+  },
+  {
+   "b": "Body",
+   "q": "- Fresh Flora"
+  },
+  {
+   "b": "Body",
+   "q": "- Fresh Flora"
+  },
+  {
+   "b": "Body",
+   "q": "- Fresh Flora"
+  },
+  {
+   "b": "Soul",
+   "q": "- Fresh Flora"
+  }
+ ],
+ "v307.photo": [
+  {
+   "b": "Body",
+   "q": "Not all Flora are the same. Different Flora have Different Abilities."
+  },
+  {
+   "b": "Body",
+   "q": "Choose No More than One"
+  },
+  {
+   "b": "Body",
+   "q": "Photosynthesis Similar to their more immobile cousins, they are Autotrophic. This makes them incapable of eating Solid Consumables. Instead, they produce their own food through the use of Photosynthesis. This allows them to Recover HP to Any Exposed Body Part as long as they are outside during daytime and the Sun isn’t obstructed. Being Submerged while Subsurface will also prevent them from using Photosynthesis."
+  },
+  {
+   "b": "Body",
+   "q": "The Amount of HP Recovered is Determined by their Max Total SP."
+  },
+  {
+   "b": "Body",
+   "q": "20% of Max Total SP = HP Recovered For Exposed Body Part Per Turn (Rounded Down)"
+  }
+ ],
+ "v307.aroma": [
+  {
+   "b": "Body",
+   "q": "Aromatherapy Active | Cost: 2 AP To Choose Or Switch Ointments"
+  },
+  {
+   "b": "Body",
+   "q": "Mmmmm! What an enchanting smell! They are capable of replicating the Effects of Ointments without the need of the Item itself. Ointments can be applied with a Lewd Roll or by Dispersion."
+  },
+  {
+   "b": "Body",
+   "q": "Only One Ointment Effect is applicable at time. Due to the Oils they constantly secrete, they are quite flammable. Both Incendium and Fulgur inflict Double Damage."
+  },
+  {
+   "b": "Body",
+   "q": "Lewd Roll Application is identical to how it is used as an Item."
+  }
+ ],
+ "v307.disperse": [
+  {
+   "b": "Body",
+   "q": "Dispersion Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP To Toggle On Or Off | Once Per Turn"
+  },
+  {
+   "b": "Body",
+   "q": "All Ointments, with the exception of Lube, will apply their Effect to All Near Characters. Dispersed Ointments cannot be Stacked, but the Effect will remain indefinitely as long as Characters remain Near them. Once they Change Position, the Effects of the Dispersed Ointment will be Removed."
+  },
+  {
+   "b": "Body",
+   "q": "Ylang Ylang Oil works slightly differently as a Dispersed Ointment. Instead of increasing the Sensitivity of a Targeted Body Part, it will apply to All Sensitivity Rolls."
+  }
+ ],
+ "v307.network": [
+  {
+   "b": "Body",
+   "q": "Establishing Network Passive | 2 Turns Without Changing Position Must Pass | Must Be Grounded Or Subsurface"
+  },
+  {
+   "b": "Body",
+   "q": "Their Roots can be used for more than slurping up nutrients from the tasty soil below. With a bit of time, they can dig their Roots into the ground and extend them out far beyond themselves. This enables their Roots to make Near-Ranged Physical Actions towards All Grounded and Subsurface Characters or Items. The inverse is also possible, allowing All Grounded and Subsurface Characters to make Near-Ranged Attack or Lewd Actions against their Roots."
+  },
+  {
+   "b": "Body",
+   "q": "All Far and Distant Roots from the Character themselves are incapable of Equipping Items. They simply lack the dexterity."
+  }
+ ],
+ "v307.transport": [
+  {
+   "b": "Body",
+   "q": "Transporting Active | Cost: 1 AP To Swallow & Transport"
+  },
+  {
+   "b": "Body",
+   "q": "An established Root Network is capable of Transporting Items to Far and Distant Characters through the Roots themselves. Any Item with a Weight of 4 or Less can be Swallowed and transported to Another Character. All Items transported in this matter are Dropped Near the Character."
+  },
+  {
+   "b": "Body",
+   "q": "Vore-ior Characters are not only capable of Transporting Any Item regardless of Weight, but can even Transport Any Character they have Swallowed who reached Stage 6. Keep in mind doing this will Release them."
+  }
+ ],
+ "v307.cap": [
+  {
+   "b": "Body",
+   "q": "Mushroom Cap Requires HP To Be Used"
+  },
+  {
+   "b": "Body",
+   "q": "More Mushroom than Beast. They come in a variety of appearances, ranging from fairly humanoid to an outright incomprehensible abomination."
+  },
+  {
+   "b": "Body",
+   "q": "All Fungus have Mushroom Caps attached to their Heads or Main Body. These Mushroom Caps are considered a Separate Body Part and are used to disperse a concentrated mass of Spores. This can be done Once per Turn for 0 AP with an Attack Roll. The Spores are considered a Physical Attack, but they do not inflict Any Damage. By themselves, they are simply a bit irritating."
+  },
+  {
+   "b": "Body",
+   "q": "Small | One Near Character | -40"
+  },
+  {
+   "b": "Body",
+   "q": "Medium | All Near Characters | -20"
+  },
+  {
+   "b": "Body",
+   "q": "Large | All Near & Far Characters | 0"
+  },
+  {
+   "b": "Body",
+   "q": "Massive | All Characters | +20"
+  },
+  {
+   "b": "Base",
+   "q": "Mushroom Cap: Funny Funga Opponent Offensive Roll Penalty Depends on Size Zero HP Consequence Ability to use Spores are Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "With a single stroke, a Character can cleanly bisect Tentacles, Tails, Tongues, and Mushroom Caps. This will Reduce their HP to Zero regardless of how much HP they have."
+  },
+  {
+   "b": "Base",
+   "q": "Fresh Flora: Roots | Funny Funga: Mushroom Cap AP N/A | N/A Evasion Disabled. | Disabled. Escape Roll Yes. | No."
+  }
+ ],
+ "v307.spores": [
+  {
+   "b": "Body",
+   "q": "All Fungus have Mushroom Caps attached to their Heads or Main Body. These Mushroom Caps are considered a Separate Body Part and are used to disperse a concentrated mass of Spores. This can be done Once per Turn for 0 AP with an Attack Roll. The Spores are considered a Physical Attack, but they do not inflict Any Damage. By themselves, they are simply a bit irritating."
+  },
+  {
+   "b": "Body",
+   "q": "The Range of the Spores is Determined by the Size of their Mushroom Cap. The Bigger the Mushroom Cap, the Bigger the Range. However, a bigger Mushroom Cap also means the Offensive Penalty for Targeting is Smaller or even Completely Reversed."
+  },
+  {
+   "b": "Body",
+   "q": "| Range | Offensive Penalty"
+  },
+  {
+   "b": "Body",
+   "q": "Small | One Near Character | -40"
+  },
+  {
+   "b": "Body",
+   "q": "Medium | All Near Characters | -20"
+  },
+  {
+   "b": "Body",
+   "q": "Large | All Near & Far Characters | 0"
+  },
+  {
+   "b": "Body",
+   "q": "Massive | All Characters | +20"
+  }
+ ],
+ "v307.mycelial": [
+  {
+   "b": "Body",
+   "q": "Not all Funga are the same. Different Funga have Different Abilities."
+  },
+  {
+   "b": "Body",
+   "q": "Choose No More than One"
+  },
+  {
+   "b": "Body",
+   "q": "Mycelial Network Passive | 1 Turn Without Changing Position Must Pass | Must Be Grounded Or Subsurface"
+  },
+  {
+   "b": "Body",
+   "q": "Spread thousands upon thousands of very fine threads throughout the ground in a massive wide area. Use your Mycelium to split Any HP or Mana you Recover with Any Grounded and Subsurface Allies."
+  }
+ ],
+ "v307.hostDefeat": [
+  {
+   "b": "Body",
+   "q": "Mushroom Host As it turns out, the Mushroom Cap is the true form of the Character. The Body is just simply a Host they are manipulating. As such, the Immunities of Funga do not apply and they are capable of possessing Bestial Characterstics or Fresh Flora. The Mushroom Top is still Immune to Bleed however."
+  },
+  {
+   "b": "Body",
+   "q": "The Character cannot be Defeated unless the Mushroom Cap HP is Reduced to Zero along with the Main Body."
+  }
+ ],
+ "v307.hostAvatar": [
+  {
+   "b": "Body",
+   "q": "If the Character has Avatar or Immortal, there will be a slight change to how these Characteristics work."
+  },
+  {
+   "b": "Body",
+   "q": "Avatar Mushroom Cap must be the Controller. Immortal Two Additional Conditions that can force them to become Knocked Unconscious. Successful Attack against their Mushroom Cap. Receive Damage Equal or Greater than their Max Total HP to the Main Body or Mushroom Cap within One Turn."
+  }
+ ],
+ "v307.infect": [
+  {
+   "b": "Body",
+   "q": "Infectious Spores Successfully Targeting the Head of an Opponent with Spores will Infect them and give them the Funny Funga: Mushroom Host Characteristic after 5 Turns. All Opponents they transform can be compelled to obey them or join them as an Ally. The Opponent can suppress the Mushroom from forcing them to obey with a Successful Resistance Roll of 70 or Greater at the Beginning of Their Turn anytime they are compelled to obey."
+  },
+  {
+   "b": "Items",
+   "q": "- Funny Funga: Mushroom Host Infection"
+  },
+  {
+   "b": "Items",
+   "q": "Fluconzone | Prevents and Removes Funny Funga: Mushroom Host. | Inflicted with Heartache. Cannot be Removed until Side Effect wears off."
+  }
+ ],
+ "v307.compel": [
+  {
+   "b": "Body",
+   "q": "Successfully Targeting the Head of an Opponent with Spores will Infect them and give them the Funny Funga: Mushroom Host Characteristic after 5 Turns. All Opponents they transform can be compelled to obey them or join them as an Ally. The Opponent can suppress the Mushroom from forcing them to obey with a Successful Resistance Roll of 70 or Greater at the Beginning of Their Turn anytime they are compelled to obey."
+  },
+  {
+   "b": "Body",
+   "q": "They can only be compelled by the Character who originally Infected them."
+  }
+ ],
+ "v307.cure": [
+  {
+   "b": "Body",
+   "q": "Preventing & Removing Mushroom Host Active | Cost: 1 AP"
+  },
+  {
+   "b": "Body",
+   "q": "There are a number of eligible methods that can be used to either Preemptively Prevent or Remove Mushroom Host. This can be enacted by either the Character Themselves or a Near Ally. It can only be used if the Character is willing."
+  },
+  {
+   "b": "Body",
+   "q": "- Fluconazole"
+  },
+  {
+   "b": "Body",
+   "q": "- Incendium"
+  },
+  {
+   "b": "Body",
+   "q": "- Glacialis"
+  },
+  {
+   "b": "Body",
+   "q": "- Sanitize"
+  },
+  {
+   "b": "Body",
+   "q": "- Detox"
+  }
+ ],
+ "v307.piece": [
+  {
+   "b": "Body",
+   "q": "Edible Cap Active | Cost: 1 AP & 5 HP From Mushroom Cap"
+  },
+  {
+   "b": "Body",
+   "q": "Share yourself with those you care about. Create an Unique Mushroom Solid Consumable from your own Mushroom Cap. The Number of Uses the Mushroom Piece has is Determined by the Size of their Cap."
+  },
+  {
+   "b": "Body",
+   "q": "Share yourself with those you care about. Create an Unique Mushroom Solid Consumable from your own Mushroom Cap. The Number of Uses the Mushroom Piece has is Determined by the Size of their Cap. | Number of Uses Small | 1"
+  },
+  {
+   "b": "Body",
+   "q": "Share yourself with those you care about. Create an Unique Mushroom Solid Consumable from your own Mushroom Cap. The Number of Uses the Mushroom Piece has is Determined by the Size of their Cap. | Number of Uses Small | 1 Medium | 2"
+  },
+  {
+   "b": "Body",
+   "q": "Share yourself with those you care about. Create an Unique Mushroom Solid Consumable from your own Mushroom Cap. The Number of Uses the Mushroom Piece has is Determined by the Size of their Cap. | Number of Uses Small | 1 Medium | 2 Large | 4"
+  },
+  {
+   "b": "Body",
+   "q": "Share yourself with those you care about. Create an Unique Mushroom Solid Consumable from your own Mushroom Cap. The Number of Uses the Mushroom Piece has is Determined by the Size of their Cap. | Number of Uses Small | 1 Medium | 2 Large | 4 Massive | 8"
+  },
+  {
+   "b": "Body",
+   "q": "Mushroom Piece Unique | Consumable: Solid | Active | Weight: Feathery | OD: 1/1"
+  },
+  {
+   "b": "Body",
+   "q": "A strange Mushroom from a strange being. Fully Restores SP. Does nothing when Consumed by Any Character with Funga."
+  }
  ]
 }
