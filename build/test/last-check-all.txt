@@ -1,11 +1,8 @@
-Full check: current v0.8.2.0 against HEAD (5d33b64)
+Full check: current v0.8.3.0 against HEAD (9e86141)
 Goldens: 2561 / 2570 match; 9 differ: Body:Off With Their Head|E (sensitivity rolls: state/log), Soul:Extra Extraordinary|E (owner is attacked: state/log), Curse:Sensitivity|E (sensitivity rolls: state/log), Body:Feather Weight|H (forced orgasm & ejaculation: state/log), setup:immortal knock-out (head attack: state/log), Body:Ethereal Beauty|H (forced orgasm & ejaculation: state/log), Body:Ethereal Beauty|E (sensitivity rolls: state/log), Body:Off With Their Head|H (sensitivity rolls: state/log), Soul:Extra Extraordinary|H (forced orgasm & ejaculation: state/log)
-Interactions: 22 / 26 match
-  semen: semen state log, continence gone state, ejaculation state, forced ejaculation state
-  turn start: radiance moved away state log
-  true damage: pose state log
-  body rules: bound state log, rolls state, turn state
-Tables: identical (554 entries)
-Rules: 3822 / 3822 pass
+Interactions: 26 / 26 match
+Tables: 1 differences (554 entries)
+  ADV Dedicated Warrior: differs
+Rules: 3828 / 3828 pass
 Files: 71 / 71 pass
-FAILED in 321 s
+FAILED in 356 s

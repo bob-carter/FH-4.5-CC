@@ -1049,7 +1049,7 @@ REG("Dedicated Warrior", {
       const t = this.totals(A),
         over = C.stats.MM < 0 || C.stats.MR < 0;
       const pair = (base, x, lim) =>
-        `<span class="dwst"><span class="tiny muted">MM</span>${num(base + ".MM", x.MM | 0, "xs", `min="0"${lim != null ? ` max="${lim}"` : ""} aria-label="With MM"`)}</span><span class="dwst"><span class="tiny muted">MR</span>${num(base + ".MR", x.MR | 0, "xs", `min="0"${lim != null ? ` max="${lim}"` : ""} aria-label="With MR"`)}</span>`;
+        `<span class="dwst"><span class="tiny muted">× with MM</span>${num(base + ".MM", x.MM | 0, "xs", `min="0"${lim != null ? ` max="${lim}"` : ""} aria-label="With MM"`)}</span><span class="dwst"><span class="tiny muted">× with MR</span>${num(base + ".MR", x.MR | 0, "xs", `min="0"${lim != null ? ` max="${lim}"` : ""} aria-label="With MR"`)}</span>`;
       const tile = (lab, cost, x, base, lim) => {
         const n = (x.MM | 0) + (x.MR | 0);
         return `<div class="dwt${n ? " on" : ""}"><div class="dwth"><b>${esc(lab)}</b><span class="bptag ${n ? "on" : ""}">+${n}</span></div><span class="tiny muted">${cost}</span><div class="dwsts">${pair(base, x, lim)}</div></div>`;

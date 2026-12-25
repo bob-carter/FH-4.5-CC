@@ -39,7 +39,7 @@ function chipsFor(mods, cls) {
       const p = parseKey(k);
       const c =
         cls || (p.op !== "+" ? "" : v > 0 === (!p.k.startsWith("SEN") && !["SEN"].includes(p.k)) ? "pos" : "neg");
-      return `<span class="chip ${c}">${esc(modTxt(k, v))}</span>`;
+      return `<span class="chip ${c}">${esc(rollWord(modTxt(k, v)))}</span>`;
     })
     .join("");
 }
@@ -50,7 +50,7 @@ function srcTable(list, title, valFn) {
     .map(c => {
       const t = c.op === "+" ? sgn(c.v) : c.op === "*" ? (c.v === 0 ? "=0" : "×" + c.v) : "÷" + c.v;
       if (c.op === "+") tot += c.v;
-      return `<tr><td>${esc(c.src)}${c.next ? ' <span class="muted">(next roll)</span>' : ""}</td><td style="text-align:right" class="${c.op !== "+" ? "" : c.v > 0 ? "pos" : c.v < 0 ? "neg" : "zero"}">${t}</td></tr>`;
+      return `<tr><td>${esc(c.src.replace(/ \[= (.+)\]$/, (m, x) => (exprWords(x) ? " (" + exprWords(x) + ")" : "")))}${c.next ? ' <span class="muted">(next roll)</span>' : ""}</td><td style="text-align:right" class="${c.op !== "+" ? "" : c.v > 0 ? "pos" : c.v < 0 ? "neg" : "zero"}">${t}</td></tr>`;
     })
     .join("");
   return `<h5>${esc(title)}</h5><table>${rows}</table>`;

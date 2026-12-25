@@ -2137,3 +2137,26 @@ body.beta #app .bpab .shut .abhd>.primary{min-height:36px}}
 .bchip.down>b,.bchip.down>.dot,.bchip.down>.thumb,.bchip.down>.bchp,.bchip.down>.bchn{opacity:.55}
 .bpdown{margin-top:6px;padding:6px 10px;border-radius:8px;font-size:13px;background:#8f2f2a;color:#fff}
 .bpdown.zero{background:transparent;color:var(--warn);border:1px solid var(--warn)}
+/* Build: choices still to make, the Main groups; Move Near; the log's folded lines */
+.bbask{color:var(--warn);font-weight:600}
+.bbmains{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:10px 0}
+.bbmains>summary{cursor:pointer;font-weight:600}
+.bbmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:8px}
+.bbmc,body.dense .bbmc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;padding:5px 9px;border-radius:8px;border:1px dashed var(--line);background:transparent;color:var(--text);min-width:0}
+.bbmc.on{border-style:solid;background:var(--chip)}
+.bbmc b{font-size:12.5px;overflow-wrap:anywhere}
+.bpnear{margin:4px 0}
+.blprep{display:block;margin:10px auto}
+.bbstats>details>summary{cursor:pointer}
+@media (max-width:760px){.bbsaved{display:none}.bbstats .bbsth{display:none}}
+/* phone: buttons big enough for a thumb */
+@media (max-width:700px){
+  body.beta button.sm,body.dense.beta button.sm{min-height:34px;padding:4px 11px;font-size:13px}
+  body.beta .bpside button,body.beta #app .bseg button{min-height:34px}
+  body.beta .bpcomp button:not(.bpfire):not(.bplink):not(.popx),body.beta .bpcomp input[type=number],body.beta .bpcomp select{min-height:34px}
+  body.beta .bpdet,body.beta [data-a=bpDet]{min-height:34px}
+  body.beta .bchip .x{min-width:30px;min-height:30px}
+  body.beta header.top button.sm,body.dense.beta header.top button.sm{padding:4px 7px;font-size:12px}
+  body.beta .btop1 .bmode,body.beta .bpstepper button,body.beta #app .bpsel select,body.beta #app .bptags button,body.beta #app [data-a=bpDet],body.beta #app [data-a=bpDiceOpen]{min-height:34px}
+  .bpnear{margin:6px 0 0}
+}

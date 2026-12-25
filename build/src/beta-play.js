@@ -508,7 +508,7 @@ function bpCompose(s, open, spells, specials, reac) {
           ? ` title="${esc(tip)}"`
           : "";
   const roll = `${S2_PARTS.notes ? `<div class="bpnotes">${S2_PARTS.notes}</div>` : ""}
-   ${look.L.map(x => `<div class="badline small">✕ ${esc(stopTxt(x))}</div>`).join("")}${look.may.map(x => `<div class="warnline small">${esc(x)}</div>`).join("")}${S2_PARTS.warn ? `<div class="bpwarn small">${S2_PARTS.warn}</div>` : ""}
+   ${look.L.map(x => `<div class="badline small">✕ ${esc(stopTxt(x))}</div>`).join("")}${bpNearHTML(s, look, T)}${look.may.map(x => `<div class="warnline small">${esc(x)}</div>`).join("")}${S2_PARTS.warn ? `<div class="bpwarn small">${S2_PARTS.warn}</div>` : ""}
    <div class="bpbar2"><div class="obar">${S2_PARTS.noRoll ? '<span class="small muted">No roll needed</span>' : optPeek(s, () => bpSummary(s, offensive, T))}<span class="r">${optPeek(s, rollCostPreview)}${offRollChip()}</span></div>${
      S2_PARTS.noRoll
        ? `<button class="bpfire${look.free ? " anyway" : ""}" data-a="rollCombat"${fireAttr("No roll needed: spends the cost and applies the effect")}>${look.free ? "Cast anyway: " : "Cast "}${esc(lab.replace(/ \(.*\)$/, ""))}${tName ? " → " + esc(tName) : ""}</button>`
@@ -516,6 +516,16 @@ function bpCompose(s, open, spells, specials, reac) {
    }</div>${R.type === "CUR" ? `<div class="bpbtns" style="margin-top:6px"><button class="sm" data-a="bpAddCurse" title="Open Blessings & Curses on ${esc(T.length === 1 ? tabName(T[0]) : tabName(s))}'s Build page to place the Curse">Add a curse${T.length === 1 ? " to " + esc(tabName(T[0])) : ""} ▸</button></div>` : ""}${S2_PARTS.vigil ? `<div class="bpbtns" style="margin-top:6px">${S2_PARTS.vigil}</div>` : ""}${bpResult(s, "c")}`;
   h += step("", roll);
   return `<div class="bpcomp" style="--rkc:${bpRkVar(R.type)}">${h}</div>`;
+}
+// out of range: Move Near the first target that is, from here (its AP and rules are the Positions panel's)
+const bpFarOf = (s, T) => T.find(t => t !== s && groupOf(t) && rangeBetween(s, t) !== "Near");
+function bpNearHTML(s, look, T) {
+  const t = look.L.some(x => /can't reach|only reach Near/.test(x.t)) && bpFarOf(s, T);
+  if (!t) return "";
+  const from = rangeBetween(s, t),
+    c0 = MOVE_COST[from + ">Near"] || 1,
+    c = Math.max(0, regReduce("moveCost", s, c0, from, "Near") - (s.cur.inBattle ? windAP(s) : 0));
+  return `<div class="bpnear"><button class="sm" data-a="bpNear">Move Near ${esc(tabName(t))} (${c} AP)</button></div>`;
 }
 // a roll type's colour variable (style.css --rk-*), for the composer's and React cards' edge
 function bpRkVar(t) {
@@ -1914,7 +1924,7 @@ function bpBody(s) {
     : "";
   return `<section class="bsec bpbody${acting ? (peek ? " peek" : " acting") : ""}${side ? " facing" : ""}">${side}<div class="bsh bpbsh"><span>Your body</span>${seg}</div>${strip}
    ${st || fx ? `<div class="bptags" style="margin:0 0 6px">${st}${fx}</div>` : ""}${fig}
-   <div class="bpbtns" style="margin-top:8px"><button class="sm primary" data-a="endTurn">End Turn ▸</button>${TABS.length > 1 ? `<button class="sm" data-a="endRound" title="End Turn for every character still on this round, then everyone on the highest turn">End Round ▸▸</button>` : ""}${s.cur.inBattle ? `<button class="sm" data-a="endBattle">End Battle</button>` : `<button class="sm" data-a="startBattleAsk">Start Battle</button>`}<button class="sm" data-a="shortRest">Short Rest…</button><button class="sm" data-a="longRest">Long Rest</button><button class="sm" data-a="bpSheet" title="This character's whole sheet">Full sheet ▸</button></div></section>`;
+   <div class="bpbtns" style="margin-top:8px"><button class="sm primary" data-a="endTurn">End Turn ▸</button>${TABS.length > 1 ? `<button class="sm" data-a="endRound" title="End Turn for every character still on this round, then everyone on the highest turn">End Round ▸▸</button>` : ""}${s.cur.inBattle ? `<button class="sm" data-a="endBattle">End Battle</button>` : `<button class="sm" data-a="startBattleAsk">Start Battle</button>${TABS.filter(t => !t.cur.inBattle).length > 1 ? '<button class="sm" data-a="startBattleAll" title="Start Battle for every character who isn\'t in one yet">Start for everyone</button>' : ""}`}<button class="sm" data-a="shortRest">Short Rest…</button><button class="sm" data-a="longRest">Long Rest</button><button class="sm" data-a="bpSheet" title="This character's whole sheet">Full sheet ▸</button></div></section>`;
 }
 
 const BP_ACT = {
@@ -2025,6 +2035,10 @@ const BP_ACT = {
       ST.roll.type = v;
     }
     commit();
+  },
+  async bpNear() {
+    const t = bpFarOf(ST, rollTargets());
+    if (t) await moveTo(ST, groupOf(t), "Near");
   },
   // a row of the target list tapped (no value: by hand)
   bpVs(el) {

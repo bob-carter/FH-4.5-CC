@@ -384,6 +384,24 @@ function afterBind(path, val) {
   }
   if (path === "id.genitals") setTimeout(() => lockSweep("Genitals changed to " + val + "."), 0);
   if (/^chars\.\d+\.on$/.test(path) && !val) setTimeout(() => lockSweep(), 0);
+  // Dedicated Warrior's exchange: a count typed past its limit, or past the Mana or MR there is, stops at what can be bought
+  {
+    const m = path.match(/^chars\.\d+\.adv\.(buy|roll)\.(\w+)\.(MM|MR)$/);
+    if (m && val > 0) {
+      const b = m[1] === "buy" ? DW_BUY.find(x => x[0] === m[2]) : null,
+        cost = b ? b[m[3] === "MM" ? 2 : 3] : DW_ROLL[m[3] === "MM" ? 0 : 1];
+      let n = Math.min(val | 0, b ? b[4] : 999),
+        k = 0;
+      setPath(path, n);
+      while (n > 0 && k++ < 6) {
+        const left = compute(ST).stats[m[3]];
+        if (left >= 0) break;
+        n = Math.max(0, n - Math.ceil(-left / cost));
+        setPath(path, n);
+      }
+      if (n !== val) setTimeout(() => showToast("Only " + n + " can be bought (" + cost + " " + m[3] + " each)"), 0);
+    }
+  }
   if (path === "preg.stage" && val && !ST.status.some(s => s.name === "Pregnant"))
     ST.status.push({ name: "Pregnant", turns: null });
   if (path === "preg.stage" && !val) ST.status = ST.status.filter(s => s.name !== "Pregnant");

@@ -180,6 +180,34 @@ const ACT = {
     }
     ACT.startBattle();
   },
+  // everybody who isn't in battle yet, in one go; one question for all the HP that was never handed out
+  async startBattleAll() {
+    const T = tableOf(),
+      keep = ST,
+      L = TABS.filter(t => !t.cur.inBattle && !t.cur.dollOf && !(T.mode === "players" && !t.ctl)),
+      H = L.filter(t => t.id.type !== "Enemy" && hpToGive(t));
+    if (!L.length) return;
+    let spread = false;
+    if (H.length) {
+      const r = await dlg(
+        "Not all HP is handed out:\n• " +
+          H.map(t => tabName(t) + ": " + hpGiveTxt(hpToGive(t))).join("\n• ") +
+          "\n\nSpread it now? Half goes to the Main Body and a tenth to each other part, as with the default 200.",
+        { ok: "Spread it", alt: "Start anyway", cancel: "Cancel" }
+      );
+      if (!r) return;
+      spread = r === true;
+    }
+    L.filter(t => TABS.includes(t)).forEach(t => {
+      ST = t;
+      C = compute(ST);
+      if (spread && H.includes(t)) ACT.hpSpread();
+      ACT.startBattle();
+    });
+    ST = TABS.includes(keep) ? keep : TABS[0];
+    C = compute(ST);
+    commit();
+  },
   startBattle() {
     ST.cur.inBattle = true;
     delete ST.cur.repaired; // the rest is over: no Repair until the next one

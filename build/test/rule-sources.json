@@ -54324,5 +54324,41 @@
    "r": "Build all five (helpful Spells start on the last Ally helped, or yourself; the last enemy is remembered separately).",
    "d": "2026-12-25"
   }
+ ],
+ "v803.words": [
+  {
+   "r": "Do the rest (of the Building, Fighting and Phone feedback): raw formulas",
+   "d": "2026-12-25"
+  }
+ ],
+ "v803.dwLimit": [
+  {
+   "r": "Do the rest (of the Building, Fighting and Phone feedback): Dedicated Warrior's exchange box",
+   "d": "2026-12-25"
+  }
+ ],
+ "v803.logPairs": [
+  {
+   "r": "Do the rest (of the Building, Fighting and Phone feedback): each hit is logged twice",
+   "d": "2026-12-25"
+  }
+ ],
+ "v803.plain": [
+  {
+   "r": "Do the rest (of the Building, Fighting and Phone feedback): “It landed · −32 HP · negated” reads as a contradiction",
+   "d": "2026-12-25"
+  }
+ ],
+ "v803.follow": [
+  {
+   "r": "Do the rest (of the Building, Fighting and Phone feedback): Mana and SP don't follow their new maximums",
+   "d": "2026-12-25"
+  }
+ ],
+ "v803.ask": [
+  {
+   "r": "Do the rest (of the Building, Fighting and Phone feedback): no “needs a choice” mark",
+   "d": "2026-12-25"
+  }
  ]
 }

@@ -350,6 +350,48 @@ function condToggles(list, i, o, e) {
     })
     .join("");
 }
+// a formula of the data in plain words ("-10*LEGSBOUND": −10 × Legs Bound); "" when it only uses the entry's own value
+const EXPR_WORDS = {
+  BPD: "Base Physical",
+  WAD: "Weapon Of Ass Destruction",
+  HPMAX: "Max Total HP",
+  HPMAIN: "Main Body Max HP",
+  MMMAX: "Max Mana",
+  APMAX: "Max AP",
+  WCMAX: "Weight Capacity",
+  WEIGHT: "Weight",
+  CDLOST: "CD lost",
+  EXPOSED: "Exposed parts",
+  COVERED: "Covered parts",
+  LEGSBOUND: "Legs Bound",
+  LEGS: "Legs",
+  PPT: "PP tier"
+};
+function exprWords(ex) {
+  ex = String(ex);
+  if (/HAIRCUR/.test(ex)) return "1 for each 250 Hair Mana, less the Bound Tendrils";
+  if (!/[A-Z]{2,}/.test(ex)) return "";
+  const down = /floor\(/.test(ex) && /\//.test(ex);
+  let t = ex
+    .replace(/BSTR\('([^']+)'\)/g, "$1’s Strength")
+    .replace(/max\(0,/g, "(")
+    .replace(/floor\(/g, "(");
+  t = t.replace(/\b[A-Z]+\b/g, w => EXPR_WORDS[w] || w);
+  t = t
+    .replace(/^-(?=[A-Z])/, "−1*")
+    .replace(/-/g, " − ")
+    .replace(/^ − /, "−")
+    .replace(/\+/g, " + ")
+    .replace(/\*/g, " × ")
+    .replace(/\//g, " ÷ ");
+  while (/\(\(([^()]*)\)\)/.test(t)) t = t.replace(/\(\(([^()]*)\)\)/, "($1)");
+  t = t
+    .replace(/^\(([^()]*)\)$/, "$1")
+    .replace(/\(([^()×÷+−]*)\)/g, "$1")
+    .replace(/^\(([^()]*(?:\([^()]*\))?[^()]*)\)$/, "$1");
+  return t.trim() + (down ? ", rounded down" : "");
+}
+const rollWord = l => l.replace(/^OFF\b/, "Offensive Rolls").replace(/^REA\b/, "Reactionary Rolls");
 function entryModChips(e, o) {
   const hasDW = dwFor(ST, e.n);
   let m = Object.assign({}, hasDW && e.dw && e.dw.m ? e.dw.m : e.m || {});
@@ -359,7 +401,7 @@ function entryModChips(e, o) {
   const fchip = (k, ex) => {
     const v = evalExpr(ex, uiEnv(o));
     const p = parseKey(k);
-    return `<span class="chip ${v > 0 ? "pos" : v < 0 ? "neg" : ""}" title="= ${esc(ex)}">${esc(keyLabel(p.k, p.z))} ${p.op === "+" ? sgn(v) : (p.op === "*" ? "×" : "÷") + v} <span class="muted">(= ${esc(ex)})</span></span>`;
+    return `<span class="chip ${v > 0 ? "pos" : v < 0 ? "neg" : ""}" title="${esc(exprWords(ex) || "set by its value")}">${esc(rollWord(keyLabel(p.k, p.z)))} ${p.op === "+" ? sgn(v) : (p.op === "*" ? "×" : "÷") + v} ${exprWords(ex) ? `<span class="muted">(${esc(exprWords(ex))})</span>` : ""}</span>`;
   };
   const F = hasDW && e.dw && e.dw.f ? e.dw.f : e.f;
   if (F)

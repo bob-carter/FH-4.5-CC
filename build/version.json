@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.2.0",
+  "version": "0.8.3.0",
   "changelog": [
+    {
+      "v": "0.8.3.0",
+      "date": "2026-12-25",
+      "notes": [
+        "Build: entries that still need a choice are marked, open when added, and counted beside the heading; an overview of the Main Characteristic groups shows what is chosen and what is empty.",
+        "Build: a search lists names first and clears after adding. Formulas are written in words (Battle Dancer: −10 × Legs Bound). Dedicated Warrior's exchange stops at what the character can pay for.",
+        "Outside battle, Mana and SP that were full follow their maximum as it changes.",
+        "Play: Start for everyone starts the battle for all characters at once. An out-of-range warning has a Move Near button with its AP cost.",
+        "Combat Log: each answered roll is listed once instead of from both sides, and what was put on before the battle is folded away. A hit that is partly negated says how much of it was.",
+        "Phone: bigger buttons, no blank gap around the section list on Build, and Live stats folds to one line."
+      ]
+    },
     {
       "v": "0.8.2.0",
       "date": "2026-12-25",

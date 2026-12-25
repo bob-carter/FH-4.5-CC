@@ -159,6 +159,7 @@ function betaRender() {
   document.body.classList.remove("split");
   const phone = betaPhone();
   BETA_PHONE = phone;
+  maxFollow(ST);
   document.body.classList.toggle("bphone", phone);
   const page = LAYOUT.page === "sheet" ? "sheet" : LAYOUT.page === "log" && phone ? "log" : "play";
   BETA_MODE = page === "sheet" ? "sheet" : "play";
@@ -441,6 +442,8 @@ function betaPin(app) {
     d.className = "bpinl badline small";
     d.textContent = "✕ " + b.title;
     pin.appendChild(d);
+    const near = col.querySelector(".bpnear button");
+    if (near) d.appendChild(near.cloneNode(true));
   }
   pin.appendChild(b);
   app.appendChild(pin);
@@ -492,13 +495,16 @@ function blPlain(l) {
   m = /(\d+) dmg/.exec(b);
   if (m) out.push(m[1] + " damage");
   const hp = b.match(/([A-Z][A-Za-z]+(?: [A-Z][a-z]+)?(?: \d)?) ([−-]\d+) HP/g);
-  if (hp) hp.slice(0, 3).forEach(x => out.push(x.replace("-", "−")));
+  if (hp) hp.slice(0, 3).forEach(x => out.push(/[−-]0 HP/.test(x) ? "no damage got through" : x.replace("-", "−")));
   m =
     /\b(Evasion|Barrier|Escape|Struggle|Resistance|Parry|Shield|Damage Negation) (\d+) vs (\d+)(?::\s*([a-z ]+))?/.exec(
       b
     );
   if (m) out.push(m[1] + " " + m[2] + " against " + m[3] + (m[4] ? ": " + m[4].trim() : ""));
-  if (/\bnegated\b/i.test(b) && !(m && m[4])) out.push("negated");
+  // part of a hit negated: how much; the whole roll negated: just that
+  const neg = [...b.matchAll(/(\d+) negated/g)].reduce((a, x) => a + +x[1], 0);
+  if (neg) out.push(neg + " of it negated");
+  else if (/\bnegated\b/i.test(b) && !/\d+ negated/.test(b) && !(m && m[4])) out.push("negated");
   m = /([−-]\d+) AP\b/.exec(b);
   if (m) out.push(m[1].replace("-", "−") + " AP");
   m = /([−-]\d+) (?:MM|Mana)\b/.exec(b);
@@ -561,6 +567,26 @@ function blRows(L, mark) {
   }).join("");
   return rows;
 }
+const BL_PREP = /^(Clothing added|Clothing removed|Held items put away|Max HP spread)/;
+function blPairs(L) {
+  const by = {};
+  L.forEach(x => BP_ANS_RE.test(x.l.title || "") && (by[x.who] = by[x.who] || []).push(x));
+  return L.filter(x => {
+    const m = /^vs /.test(x.l.title || "") && x.l.title;
+    if (!m) return true;
+    return !Object.keys(by).some(
+      n =>
+        n !== x.who &&
+        m.startsWith("vs " + n + ": ") &&
+        by[n].some(y => Math.abs((y.l.t || 0) - (x.l.t || 0)) <= 60 && (y.l.title || "").includes(x.who + "'s "))
+    );
+  });
+}
+ACT.bLogPrep = () => {
+  LAYOUT.logPrep = !LAYOUT.logPrep;
+  persist();
+  render();
+};
 function betaRail() {
   const T = tableOf(),
     f = LAYOUT.logF || "all",
@@ -570,6 +596,13 @@ function betaRail() {
   if (f === "shown") L = L.filter(x => shown.has(TAB_ID(x.t)));
   if (f === "active") L = L.filter(x => x.t === ST);
   if (f === "rolls") L = L.filter(x => x.l.rt || /Roll|roll/.test(x.l.title || ""));
+  // both sides note the same result: the one who answered keeps the line, the roller's copy ("vs …") is left out; what was put on before
+  // the battle is folded away
+  if (f === "all" || f === "shown") L = blPairs(L);
+  const b0 = betaBattleStart(),
+    prep = x => b0 && (x.l.t || 0) < b0 && BL_PREP.test(x.l.title || ""),
+    nPrep = L.filter(prep).length;
+  if (nPrep && !LAYOUT.logPrep) L = L.filter(x => !prep(x));
   const total = L.length;
   L = L.reverse().slice(0, 250);
   const rows = blRows(L, mark);
@@ -578,7 +611,7 @@ function betaRail() {
   return `<aside class="brail"><div class="brh"><b>Combat Log</b><span class="muted small">${total} line${total === 1 ? "" : "s"}${nNew ? " · " + nNew + " new since the last Recap" : ""}</span><button class="sm bx" data-a="bLogHide" title="Hide the log">◂</button></div>
    <div class="brh2"><span class="bseg">${fb("all", "Everyone")}${fb("shown", "Columns")}${fb("active", esc(tabName(ST)))}${fb("rolls", "Rolls")}</span></div>
    <div class="brh2"><button class="sm primary" data-a="bRecap">Recap…</button>${tableOf().mode === "players" ? `<button class="sm" data-a="bSend">Send…</button><button class="sm" data-a="importOpen">Paste…</button>` : ""}<button class="sm" data-a="clOpen" title="Every character's log as a file">Export…</button>${f === "active" ? `<button class="sm" data-a="exportLog" title="${esc(tabName(ST))}'s own log as a file">Export ${esc(tabName(ST))}'s log</button>` : ""}</div>
-   <div class="blog">${rows || '<div class="muted small" style="padding:10px">Nothing yet. Rolls, reactions and changes from every character appear here in order.</div>'}</div></aside>`;
+   <div class="blog">${rows || '<div class="muted small" style="padding:10px">Nothing yet. Rolls, reactions and changes from every character appear here in order.</div>'}${nPrep ? `<button class="bplink blprep" data-a="bLogPrep">${LAYOUT.logPrep ? "Hide" : "Show"} ${nPrep} line${nPrep > 1 ? "s" : ""} from before the battle</button>` : ""}</div></aside>`;
 }
 
 // ---- Sheet page: the active character's full sheet, by tab
