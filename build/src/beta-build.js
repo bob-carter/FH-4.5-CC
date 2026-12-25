@@ -567,7 +567,9 @@ function bbPreview() {
       what = "Adding " + e.n;
       apply = x => {
         const o = { id: "preview", key: e.key, tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {}, on: true };
-        (kind === "chars" ? x.chars : x.traits).push(o);
+        const old = kind === "chars" ? mainOwned(x, e) : null;
+        if (old) x.chars.splice(x.chars.indexOf(old), 1, o);
+        else (kind === "chars" ? x.chars : x.traits).push(o);
       };
     }
   }
@@ -690,6 +692,7 @@ document.addEventListener(
     else if (a === "bbAdv") ST.ui.bbAdv = d.open;
     else if (a === "bbMainsOpen") ST.ui.bbMainsOpen = d.open;
     else if (a === "bbStOpen") ST.ui.bbStOpen = d.open;
+    else if (a === "bbTextTog") ST.ui.bbTextShut = !d.open;
     else return;
     persist();
   },
@@ -712,6 +715,9 @@ function bbPicker(kind, books, title) {
   return `<details class="bbpick" ${ST.ui["bbPick_" + kind] ? "open" : ""} data-a="bbPickOpen" data-k="${kind}"><summary>+ ${esc(title)}</summary><div class="bbpickbody">${bbPickerBody(kind, books)}</div></details>`;
 }
 // the picker itself (also Gear › + Add Item: kind "items", no Live stats preview; an item shows its point cost and weight)
+// the rule text of a Characteristic being added starts open (those the character has start folded); folding it keeps the next ones
+// folded until one is opened again (ui.bbTextShut)
+const bbTextAttr = kind => (kind === "chars" ? ` data-a="bbTextTog"${ST.ui.bbTextShut ? "" : " open"}` : "");
 function bbPickerBody(kind, books) {
   const P = ST.ui["pick_" + kind] || (ST.ui["pick_" + kind] = { book: books[0], group: "", q: "", sel: "" });
   if (!books.includes(P.book)) P.book = books[0];
@@ -752,17 +758,21 @@ function bbPickerBody(kind, books) {
   let body = `<div class="bbpk">${books.length > 1 ? `<span class="bseg">${books.map(b => `<button class="${P.book === b ? "on" : ""}" data-a="bbPk" data-k="${kind}" data-f="book" data-v="${b}">${esc(BL[b] || b)}</button>`).join("")}</span>` : ""}
     <input class="bbpkq" data-bind="ui.pick_${kind}.q" value="${esc(P.q || "")}" placeholder="Search names and rule text" aria-label="Search">
     ${q ? `<button class="sm" data-a="bbPk" data-k="${kind}" data-f="q" data-v="">Clear</button>` : sel(`ui.pick_${kind}.group`, groups, P.group, 'aria-label="Group" class="bbpkg"')}</div>
-   <div class="bbpkl" role="listbox" aria-label="Entries">${
+   <div class="bbpkl" data-keep="${esc([kind, P.book, P.group, q].join("|"))}" role="listbox" aria-label="Entries">${
      list
        .map(
          x =>
-           `<button class="bbpki ${x.key === P.sel ? "on" : ""}" data-a="bbPk" data-k="${kind}" data-f="sel" data-v="${esc(x.key)}" role="option" aria-selected="${x.key === P.sel}"><b>${esc(x.n)}</b>${owned.has(x.key) ? '<span class="bptag on">owned</span>' : ""}<span class="tiny muted">${esc((entrySummary(x) || x.g || "").replace(/^(.{0,88}\S)\s[^]{4,}$/, "$1 …"))}</span></button>`
+           `<button class="bbpki ${x.key === P.sel ? "on" : ""}" data-a="bbPk" data-k="${kind}" data-f="sel" data-v="${esc(x.key)}" role="option" aria-selected="${x.key === P.sel}"><b>${esc(x.n)}</b>${owned.has(x.key) ? '<span class="bptag on">owned</span>' : ""}<span class="tiny muted">${esc((entrySummary(x) || x.g || "").replace(/^(?=[^]{91})(.{0,88}\S)\s[^]*$/, "$1 …"))}</span></button>`
        )
        .join("") || `<div class="small muted">Nothing matches.</div>`
    }</div><div class="tiny muted bbpkn">${list.length} entr${list.length === 1 ? "y" : "ies"}${hidden ? ` · ${hidden} locked` : ""} ${books.some(b => b === "Body" || b === "Soul") ? chk(`ui.pick_${kind}.showLocked`, P.showLocked, "show locked") : ""}</div>`;
   if (e) {
     const fake = { tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {} };
+    const old = kind === "chars" ? mainOwned(ST, e) : null, // a Main takes the place of the group's
+      all_ = ST.chars;
+    if (old) ST.chars = all_.filter(x => x !== old);
     const w = reqCheck(e);
+    ST.chars = all_;
     const lim =
       e.max && kind === "chars"
         ? ST.chars.filter(
@@ -774,9 +784,9 @@ function bbPickerBody(kind, books) {
        .map(([sx, tx]) => `<div class="small boostnote">★ <b>${esc(boostLabel(sx))}:</b> ${esc(tx)}</div>`)
        .join(
          ""
-       )}${w.map(x => `<div class="warnline small">⚠ ${esc(x)}</div>`).join("")}${e.max && lim >= e.max ? `<div class="warnline small">⚠ Group limit reached (${e.max})</div>` : ""}
-     <details class="bbtext"><summary>Rule text</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim() || "(no rule text)")}</div>${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</details>
-     <div class="bbbtns"><button class="primary" data-a="addEntry" data-k="${kind}">Add ${esc(e.n)}</button>${isItem ? `<span class="tiny muted">${ITEM_COST[itemCat(e)] || 0} point${ITEM_COST[itemCat(e)] === 1 ? "" : "s"} · weight ${esc(String(itemProps(e, fake).w))}</span>` : `<button class="sm ${prev ? "primary" : ""}" data-a="bbPrev" data-k="${kind}" aria-pressed="${prev}">${prev ? "Previewing" : "Preview"} in Live stats</button>`}</div></div>`;
+       )}${w.map(x => `<div class="warnline small">⚠ ${esc(x)}</div>`).join("")}${e.max && lim >= e.max && !old ? `<div class="warnline small">⚠ Group limit reached (${e.max})</div>` : ""}
+     <details class="bbtext"${bbTextAttr(kind)}><summary>Rule text</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim() || "(no rule text)")}</div>${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</details>
+     <div class="bbbtns"><button class="primary" data-a="addEntry" data-k="${kind}"${old && old.key === e.key ? " disabled" : ""}>${old ? (old.key === e.key ? esc(e.n) + " is chosen" : `Replace ${esc(BYKEY[old.key].n)} with ${esc(e.n)}`) : `Add ${esc(e.n)}`}</button>${isItem ? `<span class="tiny muted">${ITEM_COST[itemCat(e)] || 0} point${ITEM_COST[itemCat(e)] === 1 ? "" : "s"} · weight ${esc(String(itemProps(e, fake).w))}</span>` : `<button class="sm ${prev ? "primary" : ""}" data-a="bbPrev" data-k="${kind}" aria-pressed="${prev}">${prev ? "Previewing" : "Preview"} in Live stats</button>`}</div></div>`;
   }
   return body;
 }

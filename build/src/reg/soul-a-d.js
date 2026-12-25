@@ -746,8 +746,10 @@ REG("Super Mode Transformation", {
       delete ST.cur.superAft;
       ST.cur.superUsed = (ST.cur.superUsed | 0) + 1;
       ST.cur.superTurns = 1;
-      const L = ST.status.map(x => x.name);
-      ST.status = [];
+      // "All Status Effects are Removed and Ignored": an Elevation Level (Airborne, Floating, Subsurface) isn't one, so they stay where
+      // they are (user ruling 2026-12-25)
+      const L = ST.status.filter(x => !ELEV_ST.includes(x.name)).map(x => x.name);
+      ST.status = ST.status.filter(x => ELEV_ST.includes(x.name));
       return (
         "Super Mode (use " +
         ST.cur.superUsed +
@@ -788,7 +790,7 @@ REG("Super Mode Transformation", {
     return r;
   },
   immuneTest(st, o, n, b) {
-    return superOn(o) && !!STATUS[b || n];
+    return superOn(o) && !!STATUS[b || n] && !ELEV_ST.includes(b || n);
   },
   sensPre(st, o) {
     if (superOn(o)) {

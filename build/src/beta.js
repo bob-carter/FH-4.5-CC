@@ -211,9 +211,17 @@ function betaRender() {
   BETA_MODE = page === "sheet" ? "sheet" : "play";
   if (page === "sheet") {
     $("#topbar").innerHTML = betaTop();
+    // what was scrolled stays where it was: the page, and a list that still shows the same entries (data-keep)
+    const top = window.scrollY,
+      lists = [...app.querySelectorAll("[data-keep]")].map(l => [l.dataset.keep, l.scrollTop]);
     app.innerHTML = betaSheet() + betaNav(page);
     enhanceCollapsibles(app);
     kitEnhance(app);
+    app.querySelectorAll("[data-keep]").forEach(l => {
+      const k = lists.find(x => x[0] === l.dataset.keep);
+      if (k && k[1]) l.scrollTop = k[1];
+    });
+    if (Math.abs(window.scrollY - top) > 1) window.scrollTo(0, top);
     document.documentElement.style.setProperty("--hdr", (document.querySelector("#topbar").offsetHeight | 0) + "px");
     return;
   }

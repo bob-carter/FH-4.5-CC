@@ -1,5 +1,12 @@
 // adding a Characteristic or Trait that takes MR or Max Mana below 0 (or further below): say so, with Undo
-async function negCheck(kind, o, e, before) {
+// a group has one Main Characteristic: the one that adding e takes the place of (user 2026-12-25)
+const mainOwned = (st, e) =>
+  e && e.b === "Body" && e.s === "Main"
+    ? st.chars.find(
+        x => BYKEY[x.key] && BYKEY[x.key].b === "Body" && BYKEY[x.key].s === "Main" && BYKEY[x.key].g === e.g
+      )
+    : null;
+async function negCheck(kind, o, e, before, old) {
   const L = [
     ["MR", "MR"],
     ["MM", "Max Mana"]
@@ -10,10 +17,10 @@ async function negCheck(kind, o, e, before) {
   if (await dlg(e.n + " puts you in the negatives:\n\n• " + L.join("\n• "), { ok: "Keep it", cancel: "Undo" })) return;
   const arr = ST[kind],
     j = arr.indexOf(o);
-  if (j >= 0) arr.splice(j, 1);
+  if (j >= 0) arr.splice(j, 1, ...(old ? [old] : []));
   const g = e.n === CM_BY ? arr.findIndex(x => x.by === CM_BY) : -1;
   if (g >= 0) arr.splice(g, 1);
-  log("Undone", e.n + " removed (it put " + L.join(", ") + ")");
+  log("Undone", e.n + " removed (it put " + L.join(", ") + ")" + (old ? ", " + BYKEY[old.key].n + " is back" : ""));
   commit();
 }
 // ======================= EVENTS =======================
@@ -836,8 +843,14 @@ const ACT = {
     if (!e) return;
     if (entryDeny(ST, e)) return note("Can't add " + e.n + ": " + entryDeny(ST, e) + ".");
     const o = { id: uid(), key: e.key, tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {}, on: true };
+    const old = kind === "chars" ? mainOwned(ST, e) : null;
+    if (old && old.key === e.key) return showToast(e.n + " is already chosen");
+    // what stands against it is looked up as if the Main it replaces were gone
+    const keep = ST.chars;
+    if (old) ST.chars = keep.filter(x => x !== old);
     const w = reqCheck(e);
-    if (kind === "chars" && e.max) {
+    ST.chars = keep;
+    if (kind === "chars" && e.max && !old) {
       const lim = ST.chars.filter(
         x => BYKEY[x.key] && BYKEY[x.key].g === e.g && BYKEY[x.key].s === e.s && BYKEY[x.key].b === e.b
       ).length;
@@ -855,7 +868,10 @@ const ACT = {
       w.push(e.n + " is already taken: raise its Level on the Trait instead");
     if (w.length && !(await ask("Add " + e.n + " anyway?\n\n• " + w.join("\n• "), "Add anyway"))) return;
     if (kind === "chars") {
-      ST.chars.push(o);
+      if (old) {
+        ST.chars.splice(ST.chars.indexOf(old), 1, o);
+        showToast(e.n + " replaced " + BYKEY[old.key].n);
+      } else ST.chars.push(o);
       if (e.n === CM_BY) {
         const t = cmDualAdd(ST);
         if (t) log("Cock Metamorphose", t);
@@ -875,7 +891,9 @@ const ACT = {
     implAdvise(e);
     const before = { MR: C.stats.MR, MM: C.stats.MM };
     commit();
-    if (kind !== "items") await negCheck(kind, o, e, before);
+    if (kind !== "items") await negCheck(kind, o, e, before, old);
+    // Secondaries that needed the Main that is gone
+    if (old && ST.chars.includes(o)) await lockSweep(e.n + " replaced " + BYKEY[old.key].n + ".");
   },
   async rmEntry(el) {
     const arr = ST[el.dataset.k];

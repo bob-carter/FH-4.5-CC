@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.4.0",
+  "version": "0.8.4.1",
   "changelog": [
+    {
+      "v": "0.8.4.1",
+      "date": "2026-12-25",
+      "notes": [
+        "Super Mode Transformation no longer grounds a flier or stops one from taking off: Airborne, Floating and Subsurface are Elevation Levels, not Status Effects.",
+        "Build: picking a Characteristic or Trait keeps the list where it was scrolled to, and the rule text of a Characteristic you are about to add is open from the start.",
+        "Build: adding a Main Characteristic replaces the one its group already has. The button says which, and Secondaries that needed the old one are asked about.",
+        "Build: short descriptions in the entry list are shown whole again."
+      ]
+    },
     {
       "v": "0.8.4.0",
       "date": "2026-12-25",

@@ -1,7 +1,7 @@
-Full check: current v0.8.4.0 against HEAD (a3de323)
+Full check: current v0.8.4.1 against HEAD (1623682)
 Goldens: 2570 / 2570 match
 Interactions: 26 / 26 match
 Tables: identical (554 entries)
-Rules: 3831 / 3831 pass
+Rules: 3833 / 3833 pass
 Files: 71 / 71 pass
-PASSED in 337 s
+PASSED in 315 s
