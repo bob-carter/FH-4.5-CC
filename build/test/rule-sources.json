@@ -54360,5 +54360,23 @@
    "r": "Do the rest (of the Building, Fighting and Phone feedback): no “needs a choice” mark",
    "d": "2026-12-25"
   }
+ ],
+ "v804.round": [
+  {
+   "r": "We will do 1 (show who still has to act), the smaller fixes, and the two bigger ideas (first-time start, Live stats on Gear).",
+   "d": "2026-12-25"
+  }
+ ],
+ "v804.start": [
+  {
+   "r": "We will do 1 (show who still has to act), the smaller fixes, and the two bigger ideas (first-time start, Live stats on Gear).",
+   "d": "2026-12-25"
+  }
+ ],
+ "v804.target": [
+  {
+   "r": "We will do 1 (show who still has to act), the smaller fixes, and the two bigger ideas (first-time start, Live stats on Gear).",
+   "d": "2026-12-25"
+  }
  ]
 }

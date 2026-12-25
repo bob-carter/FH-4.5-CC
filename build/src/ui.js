@@ -764,7 +764,7 @@ function renderS2() {
     diceOvr,
     zone2: `<div><label>Zone mods</label>${sel("roll.zone2", ZONES, R.zone2 || "")}</div>`,
     manual:
-      R.vs && tabOf(R.vs)
+      (R.vs && tabOf(R.vs)) || (!R.target && rollTargets().length)
         ? ""
         : `<div><label>Their body part (no character)</label>${sel("roll.target", TARGETS, R.target)}</div>`,
     warn: partWarn + rollWarn,

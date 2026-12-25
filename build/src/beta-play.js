@@ -385,7 +385,7 @@ function bpAct(s) {
       )
       .join(
         ""
-      )}${spells.length ? chip("spell", "Spell…", gone) : ""}${specials.length ? chip("special", "Special…", gone) : ""}${chip("sens", "Sensitivity", "", C.dice.SEN ? "d" + C.dice.SEN : "")}${ab.length || bpStates(s).length ? chip("abil", "Abilities" + (ab.length ? " · " + ab.length : ""), gone) : ""}</div>`;
+      )}${spells.length ? chip("spell", "Spell…", gone) : ""}${specials.length ? chip("special", "Special…", gone) : ""}${chip("sens", "Sensitivity", "", C.dice.SEN ? "d" + C.dice.SEN : "")}${ab.length || bpStates(s).some(t => !t.status) ? chip("abil", ab.length ? "Abilities · " + ab.length : "States", gone) : ""}</div>`;
     if (open === "sens") h += bpSens(s);
     else if (open === "abil") h += bpAbil(s);
     else if (open && open !== "defend") h += bpCompose(s, open, spells, specials, reac);
@@ -408,8 +408,13 @@ function bpCompose(s, open, spells, specials, reac) {
   let h = "";
   // 1 · What: the Spell or Special, Cast as
   let what = "";
-  if (open === "spell") what += bpRow("Spell", spells.map(([v, l]) => opt("type", v, esc(l), R.type === v)).join(""));
-  if (open === "special")
+  // on a phone a long list is a drop-down
+  const pick = L => betaPhone() && L.length > 3;
+  if (open === "spell" && pick(spells)) what += bpSelRow("Spell", "type", spells, R.type, "The Spell to cast");
+  else if (open === "spell")
+    what += bpRow("Spell", spells.map(([v, l]) => opt("type", v, esc(l), R.type === v)).join(""));
+  if (open === "special" && pick(specials)) what += bpSelRow("Special", "type", specials, R.type, "The special to use");
+  else if (open === "special")
     what += bpRow("Special", specials.map(([v, l]) => opt("type", v, esc(l), R.type === v)).join(""));
   if (R.type.startsWith("SPELL:"))
     what += bpRow(
@@ -2055,7 +2060,7 @@ const BP_ACT = {
   },
   bpSel(el) {
     const k = el.dataset.k;
-    if (!/^(part|vs|weapon)$/.test(k) || (!el.value && k !== "vs" && k !== "weapon")) return;
+    if (!/^(part|vs|weapon|type)$/.test(k) || (!el.value && k !== "vs" && k !== "weapon")) return;
     ST.roll[k] = el.value;
     // a choice made here stands: the defaults (bpDefaults) don't replace it
     if (k === "part") ST.roll.partPick = 1;

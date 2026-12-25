@@ -25,6 +25,7 @@ function bgMeter(lab, v, max, sub, cls) {
   return `<div class="bgm bgm-${bgSlug(lab)} ${cls || ""}"><div class="bgml"><span class="bgmi" aria-hidden="true">${BG_MIC[lab] || ""}</span>${esc(lab)}</div><div class="bgmv"><b class="num">${v}</b><span class="muted"> / ${max}</span></div><span class="bphp"><i style="width:${pct}%"></i></span>${sub ? `<div class="tiny muted">${sub}</div>` : ""}</div>`;
 }
 function bgPage() {
+  if (!BB_BASE[TAB_ID(ST)]) BB_BASE[TAB_ID(ST)] = bbVals(C);
   const spent = gearSpent(),
     mana = gemItems(ST).reduce((a, o) => a + (o.gemMM | 0), 0),
     eqN = ST.items.filter(o => o.eq && !o.dropped && !o.adPart).length + ST.clothes.filter(c => c.eq !== false).length,
@@ -35,7 +36,7 @@ function bgPage() {
   const btn = (v, l) =>
     `<button class="${add === v ? "primary" : ""}" data-a="bgAdd" data-v="${v}" aria-expanded="${add === v}">${l}</button>`;
   const addBar = `<div class="bgadd">${btn("item", "+ Add Item")}${btn("cloth", "+ Add Clothing or Armor")}<span class="tiny muted">Costs: Warfare 10 · Expendable 2 · Apparel / Clothing 2 · Utility 20 · Pacification 10 · Narrative 1 · plus modifications</span></div>${add ? `<div class="bgaddp">${add === "item" ? `<div class="bbpickbody">${bbPickerBody("items", ["Item"])}</div>` : bgClothPicker()}</div>` : ""}`;
-  return `<div class="bgear">${meters}${gearWarnHTML()}${addBar}${bgItems()}${bgClothing()}</div>`;
+  return `<div class="bgwrap"><div class="bgear">${meters}${gearWarnHTML()}${addBar}${bgItems()}${bgClothing()}</div>${bbAside(true)}</div>`;
 }
 
 // ---- Items, grouped by where they are

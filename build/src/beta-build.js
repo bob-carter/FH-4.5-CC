@@ -40,10 +40,10 @@ function bbPage() {
 }
 
 // Live stats: beside the sections; on a phone one line above them that opens (HP still to hand out always shows)
-function bbAside() {
-  if (!betaPhone()) return `<aside class="bbstats" aria-label="Live stats">${bbStats()}</aside>`;
+function bbAside(gear) {
+  if (!betaPhone()) return `<aside class="bbstats" aria-label="Live stats">${bbStats(gear)}</aside>`;
   const s = C.stats;
-  return `<aside class="bbstats" aria-label="Live stats"><details data-a="bbStOpen" ${ST.ui.bbStOpen || bbPreview() ? "open" : ""}><summary><b>Live stats</b> <span class="small muted">HP ${s.HP} · Mana ${s.MM} · AP ${s.AP} · SP ${s.SP}</span></summary>${bbStats()}</details>${ST.ui.bbStOpen ? "" : hpGiveHTML(ST, C)}</aside>`;
+  return `<aside class="bbstats" aria-label="Live stats"><details data-a="bbStOpen" ${ST.ui.bbStOpen || (!gear && bbPreview()) ? "open" : ""}><summary><b>Live stats</b> <span class="small muted">HP ${s.HP} · Mana ${s.MM} · AP ${s.AP} · SP ${s.SP}${gear ? ` · Weight ${C.weight} / ${s.WC}` : ""}</span></summary>${bbStats(gear)}</details>${ST.ui.bbStOpen ? "" : hpGiveHTML(ST, C)}</aside>`;
 }
 // Mana and SP that were full follow their maximum while a character is built or geared (outside battle). Kept here, not saved: what the
 // maxima were when this character was last drawn
@@ -586,9 +586,10 @@ function bbPreview() {
     C = keepC;
   }
 }
-function bbStats() {
+// gear: on the Gear page (what is pending on Build isn't previewed there)
+function bbStats(gear) {
   const now = bbVals(C),
-    pv = bbPreview(),
+    pv = gear ? null : bbPreview(),
     base = BB_BASE[TAB_ID(ST)] || now;
   const from = pv ? now : base,
     to = pv && pv.vals ? pv.vals : now;
@@ -603,7 +604,7 @@ function bbStats() {
   }).join("");
   const head = pv
     ? `<div class="bbpv">Pending: <b>${esc(pv.what)}</b>${pv.err ? `<div class="badline small">Couldn't preview: ${esc(pv.err)}</div>` : ""}</div>`
-    : `<div class="tiny muted">${changed ? "Changed since you opened Build: old → new." : "Every pending choice shows here first: old → new."}</div>`;
+    : `<div class="tiny muted">${changed ? "Changed since you opened the sheet: old → new." : gear ? "What you equip changes these: old → new." : "Every pending choice shows here first: old → new."}</div>`;
   return `<div class="bbsth"><b>Live stats</b>${!pv && changed ? `<button class="sm" data-a="bbBase" title="Compare with the stats as they are now">Reset</button>` : ""}</div>${head}<div class="bbstl">${rows}</div><div class="tiny muted">Hover a stat to see every source.</div>`;
 }
 
@@ -758,7 +759,7 @@ function bbPickerBody(kind, books) {
            `<button class="bbpki ${x.key === P.sel ? "on" : ""}" data-a="bbPk" data-k="${kind}" data-f="sel" data-v="${esc(x.key)}" role="option" aria-selected="${x.key === P.sel}"><b>${esc(x.n)}</b>${owned.has(x.key) ? '<span class="bptag on">owned</span>' : ""}<span class="tiny muted">${esc((entrySummary(x) || x.g || "").replace(/^(.{0,88}\S)\s[^]{4,}$/, "$1 …"))}</span></button>`
        )
        .join("") || `<div class="small muted">Nothing matches.</div>`
-   }</div><div class="tiny muted">${list.length} entr${list.length === 1 ? "y" : "ies"}${hidden ? ` · ${hidden} locked` : ""} ${books.some(b => b === "Body" || b === "Soul") ? chk(`ui.pick_${kind}.showLocked`, P.showLocked, "show locked") : ""}</div>`;
+   }</div><div class="tiny muted bbpkn">${list.length} entr${list.length === 1 ? "y" : "ies"}${hidden ? ` · ${hidden} locked` : ""} ${books.some(b => b === "Body" || b === "Soul") ? chk(`ui.pick_${kind}.showLocked`, P.showLocked, "show locked") : ""}</div>`;
   if (e) {
     const fake = { tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {} };
     const w = reqCheck(e);

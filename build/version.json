@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.3.1",
+  "version": "0.8.4.0",
   "changelog": [
+    {
+      "v": "0.8.4.0",
+      "date": "2026-12-25",
+      "notes": [
+        "In battle, each character's tab shows the AP they have left, or “done” once they ended their turn this round, and the line beside the tabs names who still has to act.",
+        "A first visit starts with a panel: build a character, open a saved one, import one, or try an example fight.",
+        "Gear shows Live stats beside the items, so you see what each one changes (one folded line on a phone).",
+        "Smaller fixes: no Abilities button when there is nothing to use, no “Their body part (no character)” for a Spell aimed at a group, a full-width Reroll on a phone, Spells and Specials as a drop-down on a phone, and “show locked” in line with its text."
+      ]
+    },
     {
       "v": "0.8.3.1",
       "date": "2026-12-25",

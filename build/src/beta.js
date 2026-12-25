@@ -120,7 +120,16 @@ const BETA_EYE =
   '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>';
 const BETA_EYE_OFF =
   '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/><path d="M4 20L20 4" stroke="currentColor" stroke-width="2"/></svg>';
+// the round: End Turn moves a character to the next turn, so whoever is ahead of the slowest one still fighting has acted. Null outside
+// battle or alone; {turn, todo: who still has to act}
+function roundNow() {
+  const L = TABS.filter(t => t.cur.inBattle && !t.cur.dollOf && !defeatedNow(t));
+  if (L.length < 2) return null;
+  const turn = Math.min(...L.map(t => t.cur.turn | 0));
+  return { turn, todo: L.filter(t => (t.cur.turn | 0) === turn), L };
+}
 function betaChips() {
+  const rnd_ = roundNow();
   const shown = new Set(betaPanes().map(TAB_ID)),
     phone = betaPhone();
   return `<div class="bchips">${TABS.map((s, i) => {
@@ -131,12 +140,13 @@ function betaChips() {
       cu = mb ? sC.hpOf(mb.n) : 0,
       mx = mb ? sC.maxOf(mb.n) : 0,
       on = shown.has(TAB_ID(s)),
-      down = downState(s, sC);
+      down = downState(s, sC),
+      acts = rnd_ && rnd_.L.includes(s) ? (rnd_.todo.includes(s) ? "todo" : "done") : "";
     const why = phone ? "tap to switch to them" : on ? "tap to make them active" : "tap to show and make them active";
-    return `<span class="bchip ${down === "def" ? "down " : ""}${on ? "shown" : ""}${s === ST ? " cur" : ""}" data-a="bShow" data-i="${i}" data-drag="${TAB_ID(s)}" role="button" tabindex="0" aria-pressed="${on}" style="--side:${sideColor(sideOf(s))}" title="${esc(tabName(s))} · ${esc(s.id.type === "Enemy" ? s.enemy.cat : s.id.type)}${own ? " · " + esc(own) : ""} · ${mb ? esc(mb.n) + " " + cu + "/" + mx : ""}: ${why}">${s.id.img ? `<img class="thumb" src="${esc(s.id.img)}" alt="">` : `<i class="dot"></i>`}<b>${esc(tabName(s))}</b>${mb ? `<span class="bchp ${mx && cu / mx <= 0.25 ? "low" : ""}" aria-hidden="true"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="bchn">${cu}</span>` : ""}${down === "def" ? '<span class="bdef">Defeated</span>' : ""}${own ? `<span class="tiny muted">${esc(own)}</span>` : ""}${n ? `<span class="badge" title="${n} roll${n > 1 ? "s" : ""} to answer">${n}</span>` : ""}${TABS.length > 1 && !phone ? `<button class="beye ${on ? "on" : ""}" data-a="bEye" data-i="${i}" title="${on ? "Hide" : "Show"} ${esc(tabName(s))}'s column" aria-label="${on ? "Hide" : "Show"} ${esc(tabName(s))}'s column" aria-pressed="${on}">${on ? BETA_EYE : BETA_EYE_OFF}</button>` : ""}<button class="x" data-a="tabClose" data-i="${i}" title="Close ${esc(tabName(s))}" aria-label="Close ${esc(tabName(s))}">✕</button></span>`;
+    return `<span class="bchip ${down === "def" ? "down " : ""}${on ? "shown" : ""}${s === ST ? " cur" : ""}" data-a="bShow" data-i="${i}" data-drag="${TAB_ID(s)}" role="button" tabindex="0" aria-pressed="${on}" style="--side:${sideColor(sideOf(s))}" title="${esc(tabName(s))} · ${esc(s.id.type === "Enemy" ? s.enemy.cat : s.id.type)}${own ? " · " + esc(own) : ""} · ${mb ? esc(mb.n) + " " + cu + "/" + mx : ""}: ${why}">${s.id.img ? `<img class="thumb" src="${esc(s.id.img)}" alt="">` : `<i class="dot"></i>`}<b>${esc(tabName(s))}</b>${mb ? `<span class="bchp ${mx && cu / mx <= 0.25 ? "low" : ""}" aria-hidden="true"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="bchn">${cu}</span>` : ""}${down === "def" ? '<span class="bdef">Defeated</span>' : acts === "done" ? '<span class="bdone" title="Ended their turn this round">✓ done</span>' : acts ? `<span class="btodo" title="Still to act this round">${s.cur.ap | 0} AP</span>` : ""}${own ? `<span class="tiny muted">${esc(own)}</span>` : ""}${n ? `<span class="badge" title="${n} roll${n > 1 ? "s" : ""} to answer">${n}</span>` : ""}${TABS.length > 1 && !phone ? `<button class="beye ${on ? "on" : ""}" data-a="bEye" data-i="${i}" title="${on ? "Hide" : "Show"} ${esc(tabName(s))}'s column" aria-label="${on ? "Hide" : "Show"} ${esc(tabName(s))}'s column" aria-pressed="${on}">${on ? BETA_EYE : BETA_EYE_OFF}</button>` : ""}<button class="x" data-a="tabClose" data-i="${i}" title="Close ${esc(tabName(s))}" aria-label="Close ${esc(tabName(s))}">✕</button></span>`;
   }).join(
     ""
-  )}<button class="sm" data-a="tabNew" title="New blank character">+ New</button><button class="sm" data-a="tabDup" title="Copy ${esc(tabName(ST))} (e.g. several identical enemies)">Duplicate</button>${TABS.length > 1 && !phone ? `<span class="tiny muted bchint">Tap a character to show them and make them active · the Sheets drop-down sets how many columns · drag to reorder</span>` : ""}</div>`;
+  )}<button class="sm" data-a="tabNew" title="New blank character">+ New</button><button class="sm" data-a="tabDup" title="Copy ${esc(tabName(ST))} (e.g. several identical enemies)">Duplicate</button>${TABS.length > 1 && !phone ? `<span class="tiny muted bchint">${rnd_ ? `Turn ${rnd_.turn} · still to act: ${esc(rnd_.todo.map(tabName).join(", "))} · ` : ""}Tap a character to show them and make them active · the Sheets drop-down sets how many columns · drag to reorder</span>` : ""}</div>`;
 }
 // who controls a character, in a few words (the column header and the chips)
 function betaBadge(s, short) {
@@ -151,6 +161,42 @@ function betaBadge(s, short) {
   return short ? (o === "GM" ? "GM's" : o + "'s") : "Copy from " + (o === "GM" ? "the GM's" : o + "'s") + " sheet";
 }
 
+// ---- a first visit: one blank character and nothing done yet. Gone once anything is on the sheet, or by its last button
+function startBlank() {
+  const s = ST;
+  return (
+    TABS.length === 1 &&
+    !s.ui.startNo &&
+    !(s.id.name || "").replace(/^New Character$/, "") &&
+    s.id.type === "Heroine" &&
+    (s.lvl.level | 0) <= 1 &&
+    !["chars", "traits", "items", "clothes", "bc", "log"].some(k => (s[k] || []).length)
+  );
+}
+function betaStart() {
+  if (!startBlank()) return "";
+  const saved = Object.keys(loadAll().slots || {}).length,
+    b = (a, x, t, d) => `<button class="bstb" ${a} ${x}><b>${t}</b><span>${d}</span></button>`;
+  return `<section class="bstart" aria-label="Start"><h2 class="bdisp">Start here</h2><div class="bstg">${b('data-a="bStart"', 'data-v="build"', "Build a character", "Type, level, Characteristics, Traits and gear, step by step")}${saved ? b('data-a="saves"', "", "Open a saved character", saved + " in this browser's Compendium") : ""}${b('data-a="importOpen"', "", "Import a character", "A file or picture card, or text copied from another sheet")}${b('data-a="bStart"', 'data-v="example"', "Try an example fight", "Opens ready-made characters in new tabs")}</div><button class="bplink" data-a="bStart" data-v="no">Keep the blank sheet and hide this</button></section>`;
+}
+ACT.bStart = el => {
+  if (el.dataset.v === "example") {
+    // the example takes the blank character's place
+    const blank = ST;
+    ACT.loadExample({ dataset: { n: Object.keys(EXAMPLES)[0] } });
+    if (TABS.length > 1 && TABS.includes(blank)) {
+      TABS = TABS.filter(t => t !== blank);
+      if (ST === blank) ST = TABS[0];
+      encNormalize();
+    }
+  } else if (el.dataset.v === "no") ST.ui.startNo = 1;
+  else {
+    LAYOUT.page = "sheet";
+    LAYOUT.sheetTab = "build";
+  }
+  commit();
+  window.scrollTo(0, 0);
+};
 // ---- Play page
 function betaRender() {
   BETA_LIVE = true;
@@ -205,7 +251,7 @@ function betaRender() {
     : LAYOUT.logHide
       ? `<button class="blogshow" data-a="bLogShow" title="Show the Combat Log">Log ▸</button>`
       : betaRail();
-  app.innerHTML = `${pos}<div class="bplay ${LAYOUT.logHide || phone ? "nolog" : ""}"><div class="bcols" style="--n:${n}">${cols}</div>${rail}</div>${betaNav(page)}`;
+  app.innerHTML = `${betaStart()}${pos}<div class="bplay ${LAYOUT.logHide || phone ? "nolog" : ""}"><div class="bcols" style="--n:${n}">${cols}</div>${rail}</div>${betaNav(page)}`;
   if (phone) betaPin(app);
   document.documentElement.style.setProperty("--hdr", (document.querySelector("#topbar").offsetHeight | 0) + "px");
   app.querySelectorAll(".pane").forEach(p => {
