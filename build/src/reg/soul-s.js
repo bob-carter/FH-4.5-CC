@@ -209,6 +209,10 @@ REG("Shinobi No Jutsu", {
         note("Fake Threat only works once a battle.");
         return false;
       }
+      if (n === "Caltrops" && terrNoTrap(ST)) {
+        note(terrNoTrap(ST) + ".");
+        return false;
+      }
       let out = "";
       if (S.k === "trap") {
         const ev = n === "Noise Maker" && hasName(ST, "Padded Paws") ? 40 : S.ev;

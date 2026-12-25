@@ -571,6 +571,12 @@ REG("Fulgur: Corrupted", {
     send: { bareSkin: 1, noNegSens: 1 },
     status: { n: "Ahegao", at: "Head" },
     land: p => {
+      if (p.elecAll) {
+        // electrified Water: "Effects for All Body Parts are Activated" (reg/terrain.js)
+        const g = ST.id.genitals,
+          Z = ["B", "N", "A"].concat(g === "Cock" ? ["CK"] : g === "Both" ? ["P", "CT", "CK"] : ["P", "CT"]);
+        return Z.map(q => IMBUE["Fulgur: Corrupted"].land(Object.assign({}, p, { elecAll: 0, zone: q }))).join(" · ");
+      }
       const v = p.dmgPot | 0,
         z = p.zone;
       // Breast: Milk Spray · Nipples: Extra Tingly (÷2) · Ass / Pussy: Twitching (÷4) · Clit / Cock: Forced To Cum; penalties last 1 turn

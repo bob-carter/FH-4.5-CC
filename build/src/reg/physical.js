@@ -1534,6 +1534,10 @@ REG("Devious Trap", {
     use: i => {
       let o = dtItems(ST).find(x => x.id === i.w);
       if (!o) return false;
+      if (terrNoTrap(ST)) {
+        note(terrNoTrap(ST) + ".");
+        return false;
+      }
       const k = dtRoll(o),
         ln = !k && dtLauncher(o),
         shield = !k, // Roll Used: None (a Shield, the Launcher): it takes no AP of its own
@@ -4281,6 +4285,7 @@ function goopUse(st, o) {
   if (G.k === "trap") {
     const g = groupOf(st);
     if (!g) return "no Position to Drop it at";
+    if (terrNoTrap(st)) return terrNoTrap(st);
     if ((ENC.traps || []).some(tr => tr.gooey && tr.group === g.id))
       return "a Gooey Trap is already at this Position: Adding Multiple Traps at the Same Position will do Nothing";
     const r = rollTotal(st, "GRA");

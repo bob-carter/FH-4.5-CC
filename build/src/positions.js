@@ -80,7 +80,8 @@ function pileDrop(st, o, why) {
   pileOf(g.id).push(
     Object.assign(
       { o, owner: TAB_ID(st), why: why || "" },
-      sub ? { elev: "Subsurface", hidden: submerged(st) ? 1 : 0 } : {}
+      sub ? { elev: "Subsurface", hidden: submerged(st) ? 1 : 0 } : {},
+      terrOn() && terrSunk(st) ? { sunk: 1 } : {}
     )
   );
   return g;
@@ -104,9 +105,10 @@ function pileFind(st, id) {
 }
 // Pick up / Take: 1 AP in battle (none with Quick Retrieval or Quick Draw); free outside battle
 // Gooey Trap: Any Dropped Items on the Same Position as the Trap are sticky and require Double AP to pick up
-const pileCost = st =>
+const pileCost = (st, x) =>
+  (x && x.sunk && st.cur.inBattle && auto("equipAP") ? 1 : 0) + // Sink Below, Buried Surprise (reg/terrain.js)
   (st.cur.inBattle && auto("equipAP") && !regRule(st, "quickRetrieval") && !regRule(st, "quickDraw") ? 1 : 0) *
-  (typeof gooeyAt === "function" && gooeyAt(st) ? 2 : 1);
+    (typeof gooeyAt === "function" && gooeyAt(st) ? 2 : 1);
 // a battle ends for st: their items on the ground come back (unequipped); items whose owner left the encounter are gone
 function pileBattleEnd(st) {
   const back = [];
@@ -799,7 +801,7 @@ const POS_ACT = {
       return note(
         itemName(L[i].o) + " is Hidden (dropped while Submerged): it can't be Targeted by Opponents or Allies."
       );
-    const c = pileCost(ST);
+    const c = pileCost(ST, L[i]);
     if (c && ST.cur.ap < c) {
       note("Needs " + c + " AP.");
       return;

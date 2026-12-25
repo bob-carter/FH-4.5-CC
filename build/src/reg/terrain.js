@@ -17,11 +17,18 @@ const TERR_CAT = {
     types: {
       Shallow: { mods: [["OFF", -2], ["EVA", -2]] }, // prettier-ignore
       "Somewhat Shallow": { mods: [["OFF", -5], ["EVA", -5]] }, // prettier-ignore
-      "Somewhat Deep": { mods: [["OFF", -10], ["EVA", -10]] }, // prettier-ignore
-      Deep: { mods: [["OFF", -20], ["EVA", -20]] }, // prettier-ignore
+      "Somewhat Deep": { mods: [["OFF", -10], ["EVA", -10]], noTrap: 1, txt: "no Rune, Gooey or Devious Traps, or Caltrops" }, // prettier-ignore
+      Deep: { mods: [["OFF", -20], ["EVA", -20]], noTrap: 1, txt: "no Rune, Gooey or Devious Traps, or Caltrops" }, // prettier-ignore
       Ice: {}
     },
-    props: { Slippery: { types: ["Ice"], mods: [["OFF", -10], ["EVA", -10]] } } // prettier-ignore
+    // prettier-ignore
+    props: {
+      Splash: { types: ["Shallow", "Somewhat Shallow", "Somewhat Deep", "Deep"], sizes: ["Small", "Medium", "Massive"], txt: "Splash: Near it, a bottom 20% Offensive or Evasion Roll puts them in" },
+      Dive: { types: ["Somewhat Shallow", "Somewhat Deep", "Deep"], txt: "Dive: Stealth for up to 2 Turns" },
+      "Sink Below": { types: ["Somewhat Deep", "Deep"], sunk: 1, txt: "Dropped Items take 1 more AP to retrieve" },
+      Slippery: { types: ["Ice"], mods: [["OFF", -10], ["EVA", -10]] },
+      Trip: { types: ["Ice"], txt: "Trip: a bottom 20% Attack or Evasion Roll costs them their next Turn's Offensive Rolls, Evasion and moving" }
+    }
   },
   Land: {
     color: "#a07a45",
@@ -381,7 +388,7 @@ function terrMod(st, k, v) {
     else x = -v;
     bad = false;
     why.push("Amorphous Blob");
-  } else if (neg && hasName(st, "Feather Weight")) return null;
+  } else if (neg && hasName(st, "Feather Weight") && !(st.cur.diveNeg && st.cur.diveNeg === (terrOf(st) || {}).id)) return null; // prettier-ignore
   const D = bad
     ? ["Decelerate", "Slow"].filter(fx).concat(["Lead Weight", "Undead"].filter(n => hasName(st, n)))
     : hasName(st, "Dedicated Warrior")
@@ -493,6 +500,7 @@ function terrAdd(d, w) {
 }
 // gone: whatever was at it stays where it was
 function terrRemove(T) {
+  terrThaw(T);
   const M = terrSnap(),
     kids = ENC.groups.concat(terrList()).filter(x => x.at === T.id);
   ENC.terrain = terrList().filter(x => x !== T);
@@ -660,6 +668,12 @@ function terrMeHTML(st) {
   if (T && d === "Near") B.push(btn("terrLeave", T.id, "Leave", 1));
   if (T && i > 0) B.push(btn("terrGo", T.id, "Toward the Edge (1 AP)", 1, `data-to="${TERR_R[i - 1]}"`));
   if (T && i < TERR_MAX[T.size]) B.push(btn("terrGo", T.id, "Go deeper (1 AP)", 0, `data-to="${TERR_R[i + 1]}"`));
+  if (terrDiveIn(st)) {
+    const w = terrDiveWhy(st);
+    B.push(btn("terrDive", X.id, "Dive" + (w ? " (" + w + ")" : ": Stealth, 2 Turns"), 0, w ? "disabled" : ""));
+  }
+  if (fxFlag(st, "iceT"))
+    B.push(btn("terrIceEsc", X.id, "Break free: Escape Roll vs " + fxFlag(st, "iceT").flags.iceStr, 1));
   near.forEach(N => B.push(btn("terrEnter", N.id, "Enter " + N.name, !T)));
   const act = A
     ? (ig[0] === "all"
@@ -758,6 +772,10 @@ function terrSave(d) {
   if (r === 4 && T.size !== d.size && terrList().some(x => x.at === T.id || ENC.groups.some(g => g.at === T.id)))
     return "Someone or something is at " + T.name + ": remove it and add the All-Encompassing one.";
   const old = Object.assign({}, T);
+  if (T.type !== f.type) {
+    delete T.was;
+    terrThaw(T);
+  }
   Object.assign(T, f);
   if (f.hpMax) T.hp = Math.min(f.hpMax, old.hpMax === f.hpMax ? (old.hp ?? f.hpMax) : f.hpMax);
   else ["hp", "hpMax"].forEach(k => delete T[k]);
@@ -829,9 +847,66 @@ const TERR_ACT = {
 // Zoom! hosts what Terrain does to everyone
 REG("Zoom!", {
   order: 30,
+  orders: { "always.turnStart": 5 },
   rules: { freeMove: "legs" },
   always: {
-    mods: st => (terrOn() ? terrMods(st) : [])
+    mods: st => (terrOn() ? terrMods(st) : []),
+    sync: st => terrSync(st),
+    afterRoll(st, L) {
+      if (!terrOn()) return;
+      if (st.roll.terrE) {
+        const F = terrWayNow("Freeze"),
+          M = terrWayNow("Melt"),
+          x = F ? terrFreeze(F, L.total | 0) : M ? terrMelt(M) : "";
+        if (x) terrLog(st, "Terrain", x);
+        st.roll.terrE = "";
+      }
+      terrRolled(st, L);
+    },
+    turnStart(st, notes) {
+      const e = fxNamed(st, "Tripped");
+      if (e) removeEffect(st, e.id);
+      if (!st.cur.tripT) return;
+      delete st.cur.tripT;
+      addEffect(st, {
+        name: "Tripped",
+        src: "Terrain",
+        dis: ["EVA"].concat(OFFR),
+        flags: { noMove: 1, battleOnly: 1 },
+        note: "Fell over on the Ice: Offensive Rolls, Evasion and Changing Position Without Magic Disabled this Turn"
+      });
+      notes.push("Trip: fell over on the Ice, no Offensive Rolls, Evasion or moving this Turn");
+    },
+    battleEnd(st) {
+      ["tripT", "diveT", "diveNeg", "iceEsc"].forEach(k => delete st.cur[k]);
+    },
+    rollUI: () => terrRollUI(),
+    actGate(st) {
+      const s = curSR();
+      return s && s.trap && (s.trapName || s.name) === "Rune Trap" ? terrNoTrap(st) || undefined : undefined;
+    },
+    // Nympha Near or in Water: the Cost by its Depth, the Damage by its Size
+    manaCost(st, c, c0, spell) {
+      const T = spell !== false && terrOn() && isSpellRoll() && terrElems().includes("Nympha") && terrNym(st);
+      return T && NYM_COST[T.type] !== undefined ? fl(c * NYM_COST[T.type]) : c;
+    },
+    send(st, P, t) {
+      if (!terrOn() || !isSpellRoll()) return;
+      const I = P.imbue || [],
+        E = terrElec(),
+        N = I.some(n => elemOf(n) === "Nympha") && terrNym(st);
+      if (N && terrRank(N)) {
+        P.dmg = (P.dmg | 0) * (terrRank(N) + 1);
+        P.label += " (" + N.name + ": Damage ×" + (terrRank(N) + 1) + ")";
+      }
+      if (!E) return;
+      if (I.includes("Fulgur: Pure")) {
+        P.dmg = (P.dmg | 0) * 2;
+        P.multiParts = computeFor(t).parts.map(x => x.n);
+      }
+      if (I.includes("Fulgur: Corrupted")) P.elecAll = 1;
+      P.label += " (electrified Water)";
+    }
   },
   prompts: {
     terrForce(arg) {
@@ -840,5 +915,211 @@ REG("Zoom!", {
         T = terrBy(id);
       if (t && T && !terrOcc(t, T)) terrForceIn(t, T, name);
     }
+  }
+});
+// ======================= WATER =======================
+const terrWater = T => !!T && T.cat === "Water";
+const terrIce = T => terrWater(T) && T.type === "Ice";
+// whoever a Terrain reaches by where they are: inside it, Near a Tiny one, everyone in no other for an All-Encompassing one
+const terrThose = T =>
+  TABS.filter(t =>
+    T.size === "All-Encompassing"
+      ? terrOf(t) === T
+      : T.size === "Tiny"
+        ? !!groupOf(t) && relOf(groupOf(t), T) === "Near"
+        : terrOcc(t, T)
+  );
+// Splash, Dive and Trip: who can Ignore them
+const terrSkips = (st, L) => L.some(n => hasName(st, n));
+const SPLASH_SKIP = ["Amorphous Blob", "Lead Weight", "Dedicated Warrior"];
+// "Triggered if they Roll within the Bottom Twenty Percent of their Dice": Splash (Offensive or Evasion, Near the Water) and Trip
+// (Attack or Evasion, on the Ice)
+function terrRolled(st, L) {
+  const k = L.key || (/^SPELL:/.test(st.roll.type || "") ? "ATT" : st.roll.type);
+  if (!terrOn() || !L.bot || !(OFFR.includes(k) || k === "EVA") || !TABS.includes(st)) return;
+  if (terrIgnore(st)[0] === "all" || terrSkips(st, SPLASH_SKIP)) return;
+  const A = terrOf(st);
+  if (terrHas(A, "Trip") && (k === "ATT" || k === "EVA")) {
+    st.cur.tripT = 1;
+    terrLog(
+      st,
+      "Trip",
+      "fell over on " + A.name + ": Offensive, Evasion and Changing Position Disabled on their Next Turn"
+    );
+  }
+  const S = terrNear(st).find(T => terrHas(T, "Splash"));
+  if (S) {
+    terrPutIn(st, S);
+    terrLog(st, "Splash", "a bottom 20% Roll: falls into " + S.name);
+  }
+}
+// a Water Terrain by Elemental: the Spell Tier needed is its Size
+const terrTierOk = T => tierN(spellTierNow()) >= terrRank(T);
+const terrElems = () => {
+  const act = imbueActionKey("ATT");
+  return [...new Set(imbuedOn(act).concat(ST.roll.imbue || []))].map(elemOf);
+};
+// what the Combat Spell being made could do to each Water Terrain: [[Terrain, "Electrify" / "Freeze" / "Melt", Tier needed or ""]]
+function terrWays() {
+  if (!terrOn() || !isSpellRoll()) return [];
+  const E = terrElems(),
+    out = [];
+  terrList()
+    .filter(terrWater)
+    .forEach(T => {
+      const need = terrTierOk(T) ? "" : TIERS5[terrRank(T)];
+      if (E.includes("Fulgur") && !terrIce(T) && rollMode() === "single") out.push([T, "Electrify", need]);
+      if (E.includes("Glacialis") && !terrIce(T)) out.push([T, "Freeze", need]);
+      if (E.includes("Incendium") && terrIce(T)) out.push([T, "Melt", need]);
+    });
+  return out;
+}
+const terrWayNow = k => (terrWays().find(([T, w, need]) => !need && w === k && ST.roll.terrE === w + "|" + T.id) || [])[0] || null; // prettier-ignore
+// Fulgur: a Single-Target Spell at everyone inside (encounter.js rollTargetsAll)
+function terrElec() {
+  if (!ST.roll || !/^Electrify/.test(ST.roll.terrE || "")) return null;
+  const T = terrWayNow("Electrify"),
+    v = ST.roll.vs && tabOf(ST.roll.vs),
+    L = T ? terrThose(T) : [];
+  return T && L.length && (!v || L.includes(v)) ? L : null;
+}
+function terrRollUI() {
+  const W = terrWays();
+  if (!W.length) return "";
+  return `<div><label>Water</label>${sel("roll.terrE", [["", "leave it alone"]].concat(W.map(([T, w, need]) => [w + "|" + T.id, w + " " + T.name + (need ? " (needs a " + need + " Spell)" : w === "Electrify" ? " (hits everyone in it)" : "")])), ST.roll.terrE || "")}</div>`; // prettier-ignore
+}
+// frozen with someone inside: stuck, by the Depth before it froze
+const ICE_STUCK = {
+  Shallow: { mods: { "EVA/": 2 }, dis: [], txt: "Evasion Halved" },
+  "Somewhat Shallow": { mods: {}, dis: ["EVA"], txt: "Evasion Disabled" },
+  "Somewhat Deep": { mods: { "OFF/": 2 }, dis: ["EVA"], txt: "Offensive Rolls Halved, Evasion Disabled" },
+  Deep: {
+    mods: {},
+    dis: ["EVA"].concat(["ATT", "GRA", "LEW", "VIO", "CUR"]),
+    txt: "Offensive Rolls and Evasion Disabled"
+  }
+};
+function terrFreeze(T, str) {
+  const who = T.size === "Tiny" ? [] : terrThose(T).filter(t => terrIgnore(t)[0] !== "all"),
+    was = T.type;
+  T.was = { type: T.type, props: T.props };
+  T.type = "Ice";
+  T.props = ["Slippery", "Trip"];
+  const D = ICE_STUCK[was];
+  who.forEach(t =>
+    addEffect(t, {
+      name: "Frozen In",
+      src: T.name,
+      unique: 1,
+      mods: Object.assign({}, D.mods),
+      dis: D.dis.slice(),
+      flags: { noMove: 1, iceT: T.id, iceStr: str },
+      note: D.txt + "; can't Change Position Without Magic; an Escape Roll of " + str + " frees them"
+    })
+  );
+  return (
+    T.name +
+    " froze into Ice" +
+    (who.length ? ": " + who.map(tabName).join(", ") + " stuck (Escape Roll " + str + ")" : "")
+  );
+}
+const terrThaw = T => TABS.forEach(t => fxList(t).filter(e => e.flags && e.flags.iceT === T.id).forEach(e => removeEffect(t, e.id))); // prettier-ignore
+function terrMelt(T) {
+  const w = T.was || { type: "Shallow", props: [] };
+  T.type = w.type;
+  T.props = w.props;
+  delete T.was;
+  terrThaw(T);
+  return T.name + " melted into Water (" + T.type + ")";
+}
+function terrIceEsc(st) {
+  const e = fxFlag(st, "iceT");
+  if (!e) return;
+  if (inBattle() && st.cur.iceEsc === st.cur.turn) return note("Escape can be Rolled Once per Turn.");
+  st.cur.iceEsc = st.cur.turn;
+  const r = escapeRoll();
+  if (r == null) return;
+  if (r >= e.flags.iceStr) removeEffect(st, e.id);
+  log(
+    "Frozen In",
+    "Escape Roll " + r + " vs " + e.flags.iceStr + ": " + (r >= e.flags.iceStr ? "free" : "still stuck")
+  );
+}
+// Nympha: the best Water Terrain st Occupies or is Near (none of it with Ice)
+function terrNym(st) {
+  if (!terrOn() || !TABS.includes(st) || terrIgnore(st)[0] === "all") return null;
+  const o = terrIn(st);
+  if (o) return terrWater(o) && !terrIce(o) ? o : null;
+  const L = terrNear(st)
+    .concat(terrOf(st) || [])
+    .filter(T => terrWater(T) && !terrIce(T));
+  return L.sort((a, b) => terrRank(b) - terrRank(a))[0] || null;
+}
+const NYM_COST = { "Somewhat Shallow": 0.5, "Somewhat Deep": 0.25, Deep: 0 };
+// Dive: Stealth in the Water, 2 Turns, again 3 Turns after it was used (no limit on the 2 Turns for some)
+const terrDiveIn = st => {
+  const T = terrFx(st);
+  return terrHas(T, "Dive") ? T : null;
+};
+function terrDiveWhy(st) {
+  if (fxFlag(st, "terrDive")) return "already hidden";
+  if (fxFlag(st, "glow") || fxFlag(st, "gleamed")) return "can't hide (Glow / Gleam)";
+  const n = st.cur.diveT == null ? 0 : st.cur.diveT + 3 - (st.cur.turn | 0);
+  return n > 0 ? "again in " + n + " Turn" + (n > 1 ? "s" : "") : "";
+}
+function terrHide(st, name, T, turns) {
+  addEffect(
+    st,
+    Object.assign(
+      {
+        name,
+        src: T.name,
+        unique: 1,
+        flags: { stealth: 1, endOnAttack: 1, endOnHit: 1, freeMove: 1, battleOnly: 1, terrDive: T.id },
+        note:
+          "Stealth: Opponents use d10 for Offensive and Evasion against them; ends when hit, after an Offensive Roll or out of " +
+          T.name
+      },
+      turns ? { turns } : {}
+    )
+  );
+}
+function terrDive(st) {
+  const T = terrDiveIn(st),
+    w = T ? terrDiveWhy(st) : "not in Water they can Dive in";
+  if (w) return note("Dive: " + w + ".");
+  terrHide(st, "Dive", T, terrSkips(st, ["Amorphous Blob", "Undead"]) ? 0 : 2);
+  st.cur.diveT = st.cur.turn | 0;
+  if (hasName(st, "Feather Weight")) st.cur.diveNeg = T.id; // its negative roll modifiers reach them until they Leave
+  terrLog(st, "Dive", "hides in " + T.name);
+}
+// every commit: hidden or marked by a Terrain they are no longer in; stuck in Ice that is gone
+function terrSync(st) {
+  if (!st.cur || !st.temps) return;
+  const T = terrOf(st),
+    id = (T || {}).id;
+  if (st.cur.diveNeg && st.cur.diveNeg !== id) delete st.cur.diveNeg;
+  st.temps.filter(e => e.flags && ((e.flags.terrDive && e.flags.terrDive !== id) || (e.flags.iceT && !terrIce(terrBy(e.flags.iceT))))).forEach(e => removeEffect(st, e.id)); // prettier-ignore
+}
+// the traps Water (Somewhat Deep, Deep) has no use for: why, or ""
+const terrNoTrap = st => {
+  const T = terrFx(st);
+  return T && terrOpts(T).some(o => o.noTrap)
+    ? T.name + " (" + T.type + "): Rune Traps, Gooey Traps, Devious Traps and Caltrops cannot be used"
+    : "";
+};
+// something Dropped where it Sinks Below: 1 more AP to retrieve
+const terrSunk = st => {
+  const T = terrFx(st);
+  return !!T && terrOpts(T).some(o => o.sunk);
+};
+Object.assign(TERR_ACT, {
+  terrDive() {
+    terrDive(ST);
+    commit();
+  },
+  terrIceEsc() {
+    terrIceEsc(ST);
+    commit();
   }
 });

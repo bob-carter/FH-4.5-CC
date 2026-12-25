@@ -297,6 +297,7 @@ function rollTargetsAll() {
   }
   const R = ST.roll,
     mode = rollMode();
+  if (R.terrE && terrOn() && mode === "single" && terrElec()) return terrElec(); // Fulgur through a Water Terrain
   if (mode === "omni") {
     const sr = curSR();
     if (sr && sr.aoe === "allOpp") return TABS.filter(s => s !== ST && !isAlly(s, ST)); // every Opponent, at any range

@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.311.0",
+  "version": "0.7.312.0",
   "changelog": [
+    {
+      "v": "0.7.312.0",
+      "date": "2026-12-25",
+      "notes": [
+        "Terrain, part 2: Water. Splash, Dive, Sink Below and Trip can be ticked on a Water Terrain. Somewhat Deep and Deep Water stop Rune Traps, Gooey Traps, Devious Traps and Caltrops.",
+        "Spells and Water: a Fulgur Spell can electrify it and hit everyone inside, Glacialis freezes it and traps whoever is in it, Incendium melts it again. The choice shows as Water on the roll. The Spell Tier needed goes by the Terrain's Size.",
+        "Nympha Spells Near or in Water cost less Mana by its Depth and deal more Damage by its Size."
+      ]
+    },
     {
       "v": "0.7.311.0",
       "date": "2026-12-25",

@@ -53906,5 +53906,167 @@
    "b": "Base",
    "q": "To Leave a Terrain, Characters must be Near its Edge. This will not Cost AP and can be done at any time during their Turn. This will place the Character outside the Terrain and Near it. Most Terrain Effects will be removed upon Leaving."
   }
+ ],
+ "v312.traps": [
+  {
+   "b": "Base",
+   "q": "Somewhat Deep | -10 Offensive / Evasion. Rune Trap / Gooey Trap / Devious Trap / Caltrops cannot be used."
+  },
+  {
+   "b": "Base",
+   "q": "Deep | -20 Offensive / Evasion. Rune Trap / Gooey Trap / Devious Trap / Caltrops cannot be used."
+  }
+ ],
+ "v312.splash": [
+  {
+   "b": "Base",
+   "q": "Splash | N/A | Every Offensive or Evasion Roll made by the Character has a chance to force them to Occupy a Water Terrain if they are Near it. This is Triggered if they Roll within the Bottom Twenty Percent of their Dice."
+  },
+  {
+   "b": "Base",
+   "q": "Amorphous Blob | Can Ignore. | No Turn Limit on Stealth. | Can Ignore."
+  },
+  {
+   "b": "Base",
+   "q": "Lead Weight | Can Ignore. | N/A | Can Ignore."
+  },
+  {
+   "b": "Base",
+   "q": "Dedicated Warrior | Can Ignore. | N/A | Can Ignore."
+  }
+ ],
+ "v312.dive": [
+  {
+   "b": "Base",
+   "q": "Dive | Somewhat Shallow / Somewhat Deep / Deep | Allows All Characters to use Stealth by hiding in the Water. Lasts a Max of 2 Turns. Once used, they will have to wait 3 Turns before they can Activate it again."
+  },
+  {
+   "b": "Base",
+   "q": "Amorphous Blob | Can Ignore. | No Turn Limit on Stealth. | Can Ignore."
+  },
+  {
+   "b": "Base",
+   "q": "Undead | N/A | No Turn Limit on Stealth | N/A"
+  }
+ ],
+ "v312.feather": [
+  {
+   "b": "Base",
+   "q": "Feather Weight | N/A | Will be Affected by the Negative Roll Modifiers. Reset upon Leaving Terrain. | N/A"
+  }
+ ],
+ "v312.sink": [
+  {
+   "b": "Base",
+   "q": "Sink Below | Somewhat Deep / Deep | Anything Dropped will take an Additional 1 AP to retrieve."
+  }
+ ],
+ "v312.trip": [
+  {
+   "b": "Base",
+   "q": "Trip | Every Evasion or Attack Roll made by the Character has a chance to make them fall over, Disabling their Offensive, Evasion, and Ability to Change Position Without Magic on their Next Turn. This is Triggered if they Roll within the Bottom Twenty Percent of their Dice."
+  },
+  {
+   "b": "Base",
+   "q": "Amorphous Blob | Can Ignore. | No Turn Limit on Stealth. | Can Ignore."
+  },
+  {
+   "b": "Base",
+   "q": "Lead Weight | Can Ignore. | N/A | Can Ignore."
+  },
+  {
+   "b": "Base",
+   "q": "Dedicated Warrior | Can Ignore. | N/A | Can Ignore."
+  }
+ ],
+ "v312.fulgur": [
+  {
+   "b": "Base",
+   "q": "Can electrify Water. Allows Single-Target Spells to indiscriminately Target All Heroines and Enemies inside a Water Terrain. The Bigger the Size, the Higher the Spell Tier is needed to electrify it."
+  },
+  {
+   "b": "Base",
+   "q": "Pure | Double Damage to All Body Parts."
+  }
+ ],
+ "v312.fulgurCor": [
+  {
+   "b": "Base",
+   "q": "Corrupted | Effects for All Body Parts are Activated."
+  }
+ ],
+ "v312.freeze": [
+  {
+   "b": "Base",
+   "q": "Incendium can melt Ice into Water while Glacialis can freeze Water into Ice.The Bigger the Size, the Higher the Spell Tier is needed to change it."
+  }
+ ],
+ "v312.stuck": [
+  {
+   "b": "Base",
+   "q": "Any Character Occupying a Body of Water when it is frozen will be stuck and receive further Penalties depending on the Depth of the Water before it was frozen."
+  },
+  {
+   "b": "Base",
+   "q": "Shallow | Evasion Roll Halved (Rounded Down) and Ability To Change Positions Without Magic Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Somewhat Shallow | Evasion and Ability To Change Positions Without Magic Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Somewhat Deep | Offensive Rolls are Halved (Rounded Down). Evasion and Ability To Change Positions Without Magic Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Deep | Offensive, Evasion, and Ability To Change Positions Without Magic Disabled."
+  }
+ ],
+ "v312.iceFree": [
+  {
+   "b": "Base",
+   "q": "Characters can free themselves by making an Escape Roll against the Original Roll Strength of Glacialis."
+  }
+ ],
+ "v312.nymCost": [
+  {
+   "b": "Base",
+   "q": "The Cost for Nympha Spells is Reduced when Near or Occupying a Water Terrain depending on its Depth."
+  },
+  {
+   "b": "Base",
+   "q": "Somewhat Shallow | Halved (Rounded Down)"
+  },
+  {
+   "b": "Base",
+   "q": "Somewhat Deep | Quartered (Rounded Down)"
+  },
+  {
+   "b": "Base",
+   "q": "Deep | Zero"
+  }
+ ],
+ "v312.nymDmg": [
+  {
+   "b": "Base",
+   "q": "Likewise, their Damage is Increased when Near or Occupying a Water Terrain depending on its Size. No Bonuses are given with Ice."
+  },
+  {
+   "b": "Base",
+   "q": "Small | Double"
+  },
+  {
+   "b": "Base",
+   "q": "Medium | Triple"
+  },
+  {
+   "b": "Base",
+   "q": "Massive | Quadruple"
+  },
+  {
+   "b": "Base",
+   "q": "All-Encompassing | Quintuple"
+  }
  ]
 }

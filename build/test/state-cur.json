@@ -2116,6 +2116,34 @@
    "lifetime": "battle",
    "note": "Thin Air: {n: Turns in a row spent in it, pen: the Penalty}",
    "cleared": []
+  },
+  "tripT": {
+   "lifetime": "battle",
+   "note": "Trip (Ice): fell over, their Next Turn is lost",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "diveT": {
+   "lifetime": "battle",
+   "note": "Dive (Water): the Turn it was last used",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "diveNeg": {
+   "lifetime": "battle",
+   "note": "Dive with Feather Weight: the Terrain whose negative roll modifiers reach them",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "iceEsc": {
+   "lifetime": "battle",
+   "note": "Frozen In: the Turn they last rolled to Escape",
+   "cleared": [
+    "battleEnd"
+   ]
   }
  }
 }
