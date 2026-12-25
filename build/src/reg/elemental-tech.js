@@ -1,7 +1,7 @@
 // ======================= ADVANCED TECHNIQUES: Pyro-, Electro-, Glacio-, Geo-, Aero- and Hydrokinesis =======================
 // "Many Elemental Traits use the Target Range Rules of Spells and are capable of Targeting Characters or Items of Any Position, but are
 // not Spells themselves": a Neutral Action with one Target drop-down (etOpts): one Character 1 AP, a Group 2 AP, everyone 4 AP.
-// Magic immunity doesn't stop them; a Horde needs an AOE (Small, Medium) or an Omni. Each needs its Elemental (data req).
+// Immunity to Magic stops them (magicOff; user 2026-12-25); a Horde needs an AOE (Small, Medium) or an Omni. Each needs its Elemental (data req).
 const ET_LOG = (t, title, body) => t.log.unshift({ title, body, turn: t.cur.turn, t: Date.now() });
 const etHidden = t => t !== ST && (t.status || []).some(s => s.name === "Hidden");
 function etOpts(own) {
@@ -37,9 +37,11 @@ function etTgts(v) {
 const etStop = (t, T) =>
   etHidden(t)
     ? "Hidden, can't be targeted"
-    : isHordeT(t) && t !== ST && !hordeReach(t, { omni: T.k === "O", multi: T.k === "A" }, "fx")
-      ? "a Horde, not reached"
-      : "";
+    : magicOff(t)
+      ? "unaffected (" + magicOff(t) + ")"
+      : isHordeT(t) && t !== ST && !hordeReach(t, { omni: T.k === "O", multi: T.k === "A" }, "fx")
+        ? "a Horde, not reached"
+        : "";
 // one of these Neutral Actions: run(t, i) → text for each Character reached
 const etTech = (run, ui, own) => ({
   cost: {},
@@ -122,7 +124,7 @@ const etToggle = n => ({
 });
 // whose n reaches st now (its own user included when self)
 const etFields = (st, n, self) =>
-  TABS.filter(a => etFieldOf(a, n) && (a === st ? self : rangeBetween(a, st) === "Near"));
+  magicOff(st) ? [] : TABS.filter(a => etFieldOf(a, n) && (a === st ? self : rangeBetween(a, st) === "Near"));
 
 // ================= Pyrokinesis
 REG("Heat Wave", {
@@ -276,9 +278,10 @@ function isMetal(o) {
 const isTech = o => ((BYKEY[(o || {}).key] || {}).s || "") === "High Tech";
 const posCharge = t => !!t && (charged(t) || {}).sign === "+";
 const drawsItem = (t, o) =>
-  !!o && (isMetal(o) || isTech(o) || posCharge(t) || !!(o.superI && elemItem(t, o, "Glacialis")));
+  !!o && !magicOff(t) && (isMetal(o) || isTech(o) || posCharge(t) || !!(o.superI && elemItem(t, o, "Glacialis")));
 const elemItem = (t, o, el) => (((t.cur || {}).imbued || {})["ITEM:" + o.id] || []).some(n => elemOf(n) === el);
 function drawsPart(t, part) {
+  if (magicOff(t)) return false;
   if (posCharge(t) || hasName(t, "Metallic Frame") || cyPart(t, part) || iceSuper(t, part)) return true;
   if (part === "Main Body" && t.status.some(s => s.name === "Wet")) return true;
   if ((t.clothes || []).some(c => c.eq !== false && modOn(c, "Power Armor Upgrade") && clothCovers(c, part)))
@@ -344,7 +347,7 @@ const CIRCUIT = { Airborne: 1, Floating: 2, Grounded: 4, Subsurface: 8 };
 REG("Complete Circuit", {
   order: 40,
   landed(st, o, T, p) {
-    if (!T || !fulRoll(p) || p.multi || p.multiParts || p.item || p.cloth) return "";
+    if (!T || magicOff(T) || !fulRoll(p) || p.multi || p.multiParts || p.item || p.cloth) return "";
     const div = CIRCUIT[elevOf(T)];
     if (p.type === "LEW")
       return asTab(T, () =>
@@ -368,7 +371,8 @@ REG("Complete Circuit", {
 });
 REG("Strike Down", {
   order: 41,
-  landed: (st, o, T, p) => (T && fulRoll(p) && elevOf(T) === "Airborne" ? freefallStart(T, "Strike Down") : "")
+  landed: (st, o, T, p) =>
+    T && !magicOff(T) && fulRoll(p) && elevOf(T) === "Airborne" ? freefallStart(T, "Strike Down") : ""
 });
 // ---- Generator: Power Armor and a Mech roll without Mana (reg/tech.js techCharge); a Spell cast from a High Tech Item costs none
 REG("Generator", {
@@ -383,9 +387,8 @@ REG("Generator", {
 const genFree = st => hasName(st, "Generator");
 // Battery Charge: up to six Charges held instead of three
 const chargeMax = t => (hasName(t, "Battery Charge") ? 6 : 3);
-// ---- Ghost In The Machine: High Tech at 0 ID works again (o.ghost), or a machine Character ignores every Zero HP Consequence but the
-// Main Body's (user 2026-12-25, for now: the authors are checking) (flag
-// ghost); more Damage goes into the negatives (o.od < 0, cur.ghostNeg); it ends with the battle
+// ---- Ghost In The Machine: High Tech at 0 ID works again (o.ghost), or a machine Character ignores every Zero HP Consequence, the
+// Main Body's too (user 2026-12-25) (flag ghost); more Damage goes into the negatives (o.od < 0, cur.ghostNeg); it ends with the battle
 const GHOST_BODY = [
   "Cybernetics",
   "Metallic Frame",
@@ -396,9 +399,9 @@ const ghostBody = t => GHOST_BODY.some(n => hasName(t, n)) || !!tcTechForm(t) ||
 const ghostOn = t => !!fxFlag(t, "ghost");
 const ghostDebt = t => Object.values(t.cur.ghostNeg || {}).some(n => n > 0);
 function ghostOpts() {
-  return TABS.filter(t => !etHidden(t)).flatMap(t =>
+  return TABS.filter(t => !etHidden(t) && !magicOff(t)).flatMap(t =>
     (ghostBody(t) && !ghostOn(t) && !ghostDebt(t)
-      ? [["C:" + TAB_ID(t), tabName(t) + ": Zero HP Consequences (not the Main Body)"]]
+      ? [["C:" + TAB_ID(t), tabName(t) + ": Zero HP Consequences"]]
       : []
     ).concat(
       (t.items || [])
@@ -427,9 +430,9 @@ REG("Ghost In The Machine", {
           src: tabName(ST),
           unique: 1,
           flags: { ghost: 1 },
-          note: "Every Zero HP Body Part Consequence but the Main Body's Negated until the battle ends; further Damage pushes the Body Part into the Negatives"
+          note: "Every Zero HP Body Part Consequence Negated until the battle ends; further Damage pushes the Body Part into the Negatives"
         });
-        return tabName(t) + " ignores every Zero HP Body Part Consequence (not the Main Body's) until the battle ends";
+        return tabName(t) + " ignores every Zero HP Body Part Consequence until the battle ends";
       }
       const o = t.items.find(x => x.id === it);
       o.ghost = 1;
@@ -441,7 +444,7 @@ REG("Ghost In The Machine", {
     // before the hit comes off: what goes past 0 HP
     damaged(st, r, p, part) {
       const P = part || "Main Body",
-        over = ghostOn(st) && P !== "Main Body" ? (r.d | 0) - Math.max(0, computeFor(st).hpOf(P)) : 0;
+        over = ghostOn(st) ? (r.d | 0) - Math.max(0, computeFor(st).hpOf(P)) : 0;
       if (over > 0) {
         const N = (st.cur.ghostNeg = st.cur.ghostNeg || {});
         N[P] = (N[P] | 0) + over;
@@ -449,7 +452,9 @@ REG("Ghost In The Machine", {
       }
       return r;
     },
+    defeatAt: st => (ghostOn(st) && !st.cur.coffin && !petrifiedAt(st, "Head") ? "no" : undefined),
     battleEnd(st) {
+      if (st.cur.ghostNeg) delete st.cur.ghostNeg["Main Body"]; // the End of Battle leaves it with at least 1 HP
       fxList(st)
         .filter(e => e.flags && e.flags.ghost)
         .forEach(e => removeEffect(st, e.id));
@@ -484,6 +489,7 @@ REG("Hyper Impulse", {
     use(i) {
       const t = tabOf(String(i.tg || "").slice(2)) || ST;
       if (etHidden(t)) return (note(tabName(t) + " is Hidden."), false);
+      if (magicOff(t)) return (note(tabName(t) + " is unaffected (" + magicOff(t) + ")."), false);
       addEffect(t, {
         name: "Hyper Impulse",
         src: tabName(ST),
@@ -566,6 +572,7 @@ REG("Twitch", {
         str = TWITCH[n - 1];
       if (!t || t === ST) return (note("Pick a target."), false);
       if (etHidden(t)) return (note(tabName(t) + " is Hidden."), false);
+      if (magicOff(t)) return (note(tabName(t) + " is unaffected (" + magicOff(t) + ")."), false);
       const on = tabOf(i.on) || ST;
       if (a[0] === "+" && on === t) return (note("Pick someone else for the forced Action."), false);
       if (!flPay(n)) return false;
@@ -636,6 +643,7 @@ REG("Frostbite", {
 });
 REG("Popsicle", {
   order: 40,
+  tipNote: "Ice OD is 360 − Max Total CD; Ice Bound Strength is half of that",
   entryUI(st, o, list, i) {
     const L = [...new Set(["", ...TABS.filter(t => t !== st).flatMap(etPartsOf)])];
     return `<label class="inline">Encase ${sel(
@@ -650,7 +658,8 @@ REG("Popsicle", {
       etFields(st, "Frostbite")
         .filter(a => hasName(a, "Popsicle"))
         .forEach(a => {
-          const n = 360 - etCD(st), // the book prints CD x 2, which runs out at 180, not at its own 360 (user 2026-12-25, for now: the authors are checking)
+          const n = 360 - etCD(st), // the Ice's OD; its Strength is half (user 2026-12-25; the book prints 360 - CD x 2 for both)
+            x = superIceOn(a) ? 2 : 1,
             L = popParts(st),
             w = (recOf(a, "Popsicle") || {}).popAt;
           if (n <= 0 || !L.length || etProof(st, "Glacialis", "Incendium")) return;
@@ -658,10 +667,12 @@ REG("Popsicle", {
           notes.push(
             "Popsicle: " +
               p +
-              " encased in Ice (Strength and OD " +
-              n * (superIceOn(a) ? 2 : 1) +
+              " encased in Ice (Strength " +
+              fl(n / 2) * x +
+              ", OD " +
+              n * x +
               ")" +
-              iceBind(st, p, a, n, n)
+              iceBind(st, p, a, fl(n / 2), n)
           );
         });
     }
@@ -687,7 +698,7 @@ REG("Frozen Coffin", {
   }
 });
 // ---- Permafrost: every AP Cost of a Subsurface Character doubled, for the battle (ENC.perma)
-const permaX = st => (ENC.perma && elevOf(st) === "Subsurface" ? 2 : 1);
+const permaX = st => (ENC.perma && elevOf(st) === "Subsurface" && !magicOff(st) ? 2 : 1);
 REG("Permafrost", {
   order: 40,
   ability: {
@@ -733,7 +744,7 @@ function superImbue(st, act, L) {
   if (o.od != null) o.od += mx;
   return " · Superionic Ice: OD ×2";
 }
-// ---- Icy Coating: +4 Damage Negation, 3 Turns or until Direct Damage; stacks
+// ---- Icy Coating: +4 Damage Negation, 3 Turns or until Direct Damage; stacks, and one hit breaks them all (user 2026-12-25)
 REG("Icy Coating", {
   order: 40,
   ability: etTech(
@@ -865,7 +876,7 @@ REG("Unearth", {
     },
     riseItem,
     () => pileList(x => x.elev === "Subsurface"),
-    (t, T) => (elevOf(t) === "Subsurface" ? "" : etStop(t, T)) // Hidden below the ground is no obstacle
+    (t, T) => (elevOf(t) === "Subsurface" && !magicOff(t) ? "" : etStop(t, T)) // Hidden below the ground is no obstacle
   )
 });
 const MINE_W = ["Feathery", "Light", "Medium", "Heavy", "Cumbersome", "Leaden"],
@@ -1152,7 +1163,7 @@ REG("Blowout", {
     cost: { AP: 2 },
     use() {
       const g = groupOf(ST),
-        L = TABS.filter(t => t !== ST && rangeBetween(ST, t) === "Near" && !etHidden(t));
+        L = TABS.filter(t => t !== ST && rangeBetween(ST, t) === "Near" && !etHidden(t) && !magicOff(t));
       const free = [ST].concat(L).flatMap(t => letGo(t).map(l => tabName(t) + "'s " + l));
       const out = L.map(t => {
         const far = hasName(t, "Feather Weight") ? "Distant" : "Far";
@@ -1433,6 +1444,7 @@ REG("Water Abstraction", {
         fx = i.fx || "HP",
         t = tabOf(i.vs);
       if (t && etHidden(t)) return (note(tabName(t) + " is Hidden."), false);
+      if (t && magicOff(t)) return (note(tabName(t) + " is unaffected (" + magicOff(t) + ")."), false);
       if (!flPay(n)) return false;
       if (!t) return waMake(ST, w, fx, i.to || TAB_ID(ST)) + " · −" + n + " AP";
       const r = rollTotal(ST, "ATT");

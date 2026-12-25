@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.0.0",
+  "version": "0.8.1.0",
   "changelog": [
+    {
+      "v": "0.8.1.0",
+      "date": "2026-12-25",
+      "notes": [
+        "Popsicle: the Ice's OD is 360 − Max Total CD and its Bound Strength is half of that.",
+        "Ghost In The Machine: the Main Body's Zero HP Consequences are Negated too, so the character isn't Defeated at 0 HP until the battle ends.",
+        "Advanced Techniques (all 48 Elemental Traits) no longer affect anyone immune to Magic, such as Magic Null."
+      ]
+    },
     {
       "v": "0.8.0.0",
       "date": "2026-12-25",

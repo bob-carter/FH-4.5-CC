@@ -1038,20 +1038,22 @@ function bcEjac(st, forced) {
 // a Spell's effect placed on someone): immune to all Magic, friend or foe (an effect flag immuneMagic, or the rule magicNull),
 // except a Spell whose record has magicPierce (Energy Blast, Anima; Unseen Hand's Attacks). spell: the Spell's name ("" for a
 // Combat Spell), attack: it is an Attack. Returns why they are immune, or ""
+// the immunity itself: Magic Null (improved by Refined Gold: they can allow Spells to affect them, its record's o.mnLet) or an effect
+function magicOff(st) {
+  const mnLet =
+    typeof refinedHas === "function" && refinedHas(st, "Magic Null") && !!(recOf(st, "Magic Null") || {}).mnLet;
+  return regRule(st, "magicNull") && !mnLet ? "Magic Null" : fxFlag(st, "immuneMagic") ? "immune to Magic" : "";
+}
 function magicImmune(st, spell, attack) {
   if (!st) return "";
   if (st !== ST && typeof smokeBlock === "function" && smokeBlock(st, spell)) return "Smoke Bomb"; // Shinobi No Jutsu: Neutral Action Spells
   if (st !== ST && typeof succNear === "function" && succNear(st)) return "S.U.C.C: drawn into the device";
-  // Magic Null improved by Refined Gold: they can allow Spells to affect them (the Magic Null record's o.mnLet)
-  const mnLet =
-    typeof refinedHas === "function" && refinedHas(st, "Magic Null") && !!(recOf(st, "Magic Null") || {}).mnLet;
   if (st !== ST && fxFlag(st, "omnilock") && !isAlly(st, ST)) return "Omnilock";
-  const nm = regRule(st, "magicNull") && !mnLet,
-    fx = fxFlag(st, "immuneMagic");
-  if (!nm && !fx) return "";
+  const why = magicOff(st);
+  if (!why) return "";
   const R = spell && REGS[spell];
   if (R && (R.magicPierce === true || (R.magicPierce === "attack" && attack))) return "";
-  return nm ? "Magic Null" : "immune to Magic";
+  return why;
 }
 function immuneTo(st, n) {
   if (!st || !n || !REG_N) return "";

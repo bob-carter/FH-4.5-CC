@@ -54232,5 +54232,21 @@
    "b": "Base",
    "q": "Hard Concrete | +1 AP if they have any Telekinesis or Acoustikinesis Traits."
   }
+ ],
+ "v801.magicOff": [
+  {
+   "b": "Magic",
+   "q": "Many Elemental Traits below use the Target Range Rules of Spells and are capable of Targeting Characters or Items of Any Position, but are not Spells themselves."
+  },
+  {
+   "b": "Soul",
+   "q": "No Magic can touch them. All Spells and Supernatural Item Effects harmlessly disperse into nothingness upon contact. Mana Barrier, Chastity Barrier, Items from Armory Creation or White Armory, and Phantom Armor are ignored as if they don’t exist. Whether it be friend or foe, Any Spells or Magic Targeting them will be nullified."
+  }
+ ],
+ "v801.ghostMain": [
+  {
+   "b": "Magic",
+   "q": "How the hell is that pile of junk still working?! High Tech Items can be forced into an usable state even if they are Reduced to 0 ID. This brute force method can even be used on Characters with the following to Negate All Zero HP Body Part Consequences."
+  }
  ]
 }
