@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.3.0",
+  "version": "0.8.3.1",
   "changelog": [
+    {
+      "v": "0.8.3.1",
+      "date": "2026-12-25",
+      "notes": [
+        "Phone: Aim at (Body, Clothing, an item they carry) is a drop-down instead of three stacked buttons."
+      ]
+    },
     {
       "v": "0.8.3.0",
       "date": "2026-12-25",

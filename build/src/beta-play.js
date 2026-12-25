@@ -1109,9 +1109,14 @@ function bpTargets(s) {
   else if (R.vsAim === "cloth" && !ci) R.vsAim = "body";
   if (!R.vsAim) R.vsAim = "body";
   if (aims.length > 1)
-    h += `<div class="bprow2"><span class="bplbl">Aim at</span><span class="bseg bpaimseg">${aims
-      .map(([v, l]) => `<button class="${R.vsAim === v ? "on" : ""}" data-a="bpAimMode" data-v="${v}">${l}</button>`)
-      .join("")}</span></div>`;
+    // a phone has no room for the buttons side by side: a drop-down there
+    h += betaPhone()
+      ? `<label class="bpsel nokit"><span class="bplbl">Aim at</span><span class="bpselw"><select data-a="bpAimMode" data-ev="change" aria-label="Aim at">${aims.map(([v, l]) => `<option value="${v}" ${R.vsAim === v ? "selected" : ""}>${l}</option>`).join("")}</select></span></label>`
+      : `<div class="bprow2"><span class="bplbl">Aim at</span><span class="bseg bpaimseg">${aims
+          .map(
+            ([v, l]) => `<button class="${R.vsAim === v ? "on" : ""}" data-a="bpAimMode" data-v="${v}">${l}</button>`
+          )
+          .join("")}</span></div>`;
   if (R.vsAim === "item") return framed(h + `<div class="bpx">${itemAimControls(t)}</div>`);
   // their body parts: HP, Bound, Armored, the aim penalty
   const P = tC.parts.map(p => p.n);
@@ -2189,7 +2194,7 @@ const BP_ACT = {
   },
   // Aim at: Body, Clothing or an item they carry
   bpAimMode(el) {
-    const v = el.dataset.v;
+    const v = el.value || el.dataset.v;
     if (!/^(body|cloth|item)$/.test(v)) return;
     ST.roll.vsAim = v;
     ST.ui.bpCov = "";
