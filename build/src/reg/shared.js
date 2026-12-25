@@ -790,6 +790,7 @@ function dazzBlock(st) {
   const s = dazzRec(st),
     t = (st.roll || {}).type;
   if (!s || !OFFR.includes(t)) return;
+  if (!s.off && peekMay("Dazzled: a d5 picks the one Offensive Roll they can use")) return;
   if (!s.off) {
     s.off = rnd(5);
     log("Dazzled: d5 = " + s.off, RNAME[DAZ_OFF[s.off - 1]] + " is the Offensive Roll they use");

@@ -1180,10 +1180,9 @@ function showNotice(rows) {
   if (!t) {
     t = document.createElement("div");
     t.id = "notepop";
-    t.onclick = () => (t.className = "");
-    document.body.appendChild(t);
+    popStack().appendChild(t);
   }
-  t.innerHTML = `<b>⚑ Automatic changes</b>${rows.map(([n, L]) => `<div class="small"><b>${esc(n)}:</b> ${esc(L.join(" · "))}</div>`).join("")}<div class="tiny muted">click to close · Automation: Notify automatic changes</div>`;
+  t.innerHTML = `${POP_X}<b>⚑ Automatic changes</b>${rows.map(([n, L]) => `<div class="small"><b>${esc(n)}:</b> ${esc(L.join(" · "))}</div>`).join("")}<div class="tiny muted">Automation: Notify automatic changes</div>`;
   t.className = "show";
   clearTimeout(showNotice._t);
   showNotice._t = setTimeout(() => (t.className = ""), 7000);

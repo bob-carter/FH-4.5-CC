@@ -538,7 +538,7 @@ function bbStats() {
       ch = String(a) !== String(b);
     if (ch) changed++;
     const val = /^d/.test(k) || k === "PPMAX" ? esc(String(b)) : statSpan(k === "CORR" ? "CORR" : k, esc(String(b)));
-    return `<div class="bbst ${ch ? "ch" : ""}"><span class="k">${esc(l)}</span><span class="v">${ch ? `<s class="muted">${esc(String(a))}</s> → ` : ""}<b>${val}</b></span></div>`;
+    return `<div class="bbst ${ch ? "ch" : ""}"><span class="k">${esc(l)}</span><span class="v">${ch ? `<s class="muted">${esc(String(a))}</s> → ` : ""}<b>${val}</b></span></div>${k === "MM" ? hpGiveHTML(ST, C) : ""}`;
   }).join("");
   const head = pv
     ? `<div class="bbpv">Pending: <b>${esc(pv.what)}</b>${pv.err ? `<div class="badline small">Couldn't preview: ${esc(pv.err)}</div>` : ""}</div>`

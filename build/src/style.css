@@ -394,10 +394,12 @@ body.split .pane .grid.dashpair{grid-template-columns:repeat(auto-fill,minmax(ma
 .autoset{max-height:85vh;overflow:auto}
 .fxsus td:first-child b{color:var(--accent)}
 .sustaining .chip{margin:2px 4px 2px 0;display:inline-flex;gap:4px;align-items:center}
-#confirmpop{position:fixed;left:50%;top:calc(var(--hdr,48px) + 12px);transform:translateX(-50%) translateY(-10px);background:var(--panel);border:1px solid var(--accent);border-left:4px solid var(--accent);padding:8px 14px;border-radius:8px;opacity:0;pointer-events:none;transition:all .2s;z-index:101;max-width:min(420px,92vw);box-shadow:0 4px 14px rgba(0,0,0,.25)}
-#confirmpop.show{opacity:1;transform:translateX(-50%);pointer-events:auto;cursor:pointer}
-#notepop{position:fixed;right:16px;top:calc(var(--hdr,48px) + 12px);background:var(--panel);border:1px solid var(--accent);border-left:4px solid #c79a2b;padding:8px 14px;border-radius:8px;opacity:0;pointer-events:none;transition:all .2s;z-index:101;max-width:min(420px,92vw);box-shadow:0 4px 14px rgba(0,0,0,.25)}
-#notepop.show{opacity:1;pointer-events:auto;cursor:pointer}
+#popstack{position:fixed;right:16px;bottom:16px;width:min(340px,calc(100vw - 24px));display:flex;flex-direction:column;gap:8px;align-items:stretch;pointer-events:none;z-index:101}
+#confirmpop,#notepop{display:none;position:relative;background:var(--panel);border:1px solid var(--accent);border-left:4px solid var(--accent);padding:8px 34px 8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#notepop{border-left-color:#c79a2b}
+#confirmpop.show,#notepop.show{display:block}
+.popx,body.dense .popx{position:absolute;right:4px;top:4px;width:26px;height:26px;min-height:0;padding:0;border:0;background:transparent;color:var(--muted);pointer-events:auto;cursor:pointer;font-size:13px}
+@media (max-width:700px){#popstack{right:12px;left:12px;width:auto;bottom:calc(60px + var(--pin,0px) + env(safe-area-inset-bottom))}#toast{bottom:calc(60px + var(--pin,0px) + env(safe-area-inset-bottom))}}
 #notepop .small{margin-top:4px}
 /* roll-type labels in the roll log: light and dark shades with readable contrast */
 :root{--rt-red:#b42318;--rt-green:#1e7a3c;--rt-blue:#1d5fb8;--rt-purple:#4a5f7a;--rt-orange:#a85a00;--rt-pink:#5b6b80;--rt-plain:#1d2733}
@@ -2125,3 +2127,13 @@ body.beta #app .bpab .shut .abhd>.primary{min-height:36px}}
 .tprev{border-top:1px solid var(--line);padding-top:10px;font-size:13px;line-height:1.5}
 .tdb{margin-top:14px}
 @media (max-width:700px){.tz{flex-direction:column;align-items:stretch;gap:5px}.tzl{flex:none}.tcl{max-width:none}}
+/* a roll a rule stops (rollgate.js): the Roll button is off; amber when the Automation setting lets it be rolled anyway */
+.bpfire[disabled],body.dense .bpfire[disabled],.bpinbtn[disabled],body.dense .bpinbtn[disabled],[data-theme="vivid"] .bpfire[disabled],[data-theme="vivid"] .bpinbtn[disabled]{background:var(--panel2,#dfe5ec);color:var(--muted);box-shadow:none;cursor:not-allowed;opacity:1;border:1px solid var(--line)}
+.bpfire.anyway,body.dense .bpfire.anyway,.bpinbtn.anyway,body.dense .bpinbtn.anyway,[data-theme="vivid"] .bpfire.anyway,[data-theme="vivid"] .bpinbtn.anyway{background:#b7791f;color:#fff}
+/* HP not handed out yet; Defeated */
+.bpinl.badline{color:var(--bad,#b3352c)}
+.hpgive{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--warn);font-size:13px;font-weight:600;padding:4px 0}
+.bdef{font-size:11px;font-weight:700;color:#fff;background:#8f2f2a;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.bchip.down>b,.bchip.down>.dot,.bchip.down>.thumb,.bchip.down>.bchp,.bchip.down>.bchn{opacity:.55}
+.bpdown{margin-top:6px;padding:6px 10px;border-radius:8px;font-size:13px;background:#8f2f2a;color:#fff}
+.bpdown.zero{background:transparent;color:var(--warn);border:1px solid var(--warn)}

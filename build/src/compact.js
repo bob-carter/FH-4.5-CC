@@ -46,7 +46,7 @@ function resStrip() {
    ${it("PP", ST.cur.pp, C.ppMax, dIn("ppDelta", "pp") + `<button class="sm primary" data-a="climax">Climax</button>`)}
    ${it("WC", C.weight, statSpan("WC", s.WC), C.over ? `<span class="sub bad">−${2 * C.over} to rolls</span>` : "", C.over ? "badit" : "")}
    ${ST.id.type !== "Enemy" ? it("Corr", statSpan("CORR", C.corr), null, `<span class="sub">${esc(C.stage)} · spent ${ST.cur.corrSpent}/${Math.abs(C.corr)} · ±</span>${num("cur.corrAdj", ST.cur.corrAdj, "s")}`) : ""}
-  </div><div class="flex" style="margin-top:5px"><button class="sm alt" data-a="endTurn">End Turn ▸</button><button class="sm" data-a="startBattle">Start Battle</button><button class="sm" data-a="endBattle">End Battle</button><button class="sm" data-a="shortRest">Short Rest…</button><button class="sm" data-a="longRest">Long Rest</button></div></div>`;
+  </div><div class="flex" style="margin-top:5px"><button class="sm alt" data-a="endTurn">End Turn ▸</button><button class="sm" data-a="startBattleAsk">Start Battle</button><button class="sm" data-a="endBattle">End Battle</button><button class="sm" data-a="shortRest">Short Rest…</button><button class="sm" data-a="longRest">Long Rest</button></div></div>`;
 }
 
 // Dice Sizes, Damage, Roll Modifiers and Sensitivity Modifiers as tabs of one card

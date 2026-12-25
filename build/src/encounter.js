@@ -56,7 +56,7 @@ function bindsWithArms(tst, p) {
   });
 }
 function defenseChain(p, tC, tst, all) {
-  const has = k => (tC.dice[k] | 0) > 0 && !tC.dice.disabled.has(k);
+  const has = k => (tC.dice[k] | 0) > 0 && (ruleFree() || !tC.dice.disabled.has(k)); // a Disabled reaction rolled anyway (Automation)
   let chain;
   if (p.type === "ATT" || p.type === "SPELL") chain = ["EVA", "BAR"];
   // Lewd | Evasion → Barrier: Struggle against a Lewd is only Wiggle (Defense While Bound Or Penetrated, holds.js boundOptions)
@@ -2124,16 +2124,31 @@ function showToast(msg) {
   clearTimeout(showToast._t);
   showToast._t = setTimeout(() => (t.className = ""), 1600);
 }
-// a brief confirmation card after an ability or a Special roll: what was used and what it did (2.5 s; click to close)
+// the pop-up cards (this one and the automatic changes, rollio.js) stack in the bottom corner: over the end of the Combat Log on a wide
+// screen, above the Roll bar on a phone. Clicks and drags go through them, all but the ✕
+const POP_X = '<button class="popx" aria-label="Close" title="Close">✕</button>';
+function popStack() {
+  let s = $("#popstack");
+  if (!s) {
+    s = document.createElement("div");
+    s.id = "popstack";
+    s.onclick = ev => {
+      const c = ev.target.closest(".popx") && ev.target.closest("#popstack>div");
+      if (c) c.className = "";
+    };
+    document.body.appendChild(s);
+  }
+  return s;
+}
+// a brief confirmation card after an ability or a Special roll: what was used and what it did (2.5 s)
 function showConfirm(title, body) {
   let t = $("#confirmpop");
   if (!t) {
     t = document.createElement("div");
     t.id = "confirmpop";
-    t.onclick = () => (t.className = "");
-    document.body.appendChild(t);
+    popStack().appendChild(t);
   }
-  t.innerHTML = `<b>✓ ${esc(title)}</b>${body ? `<div class="small">${esc(String(body).slice(0, 240))}</div>` : ""}`;
+  t.innerHTML = `${POP_X}<b>✓ ${esc(title)}</b>${body ? `<div class="small">${esc(String(body).slice(0, 240))}</div>` : ""}`;
   t.className = "show";
   clearTimeout(showConfirm._t);
   showConfirm._t = setTimeout(() => (t.className = ""), 2500);

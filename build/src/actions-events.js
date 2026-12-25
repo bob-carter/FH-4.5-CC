@@ -157,6 +157,29 @@ const ACT = {
     commit();
     syncAfterEndTurn(); // charfile.js: Auto-copy after End Turn
   },
+  hpSpread() {
+    const t = hpSpread(ST);
+    if (t) log("Max HP spread", t);
+    commit();
+  },
+  // the Start Battle button: HP that was never handed out is asked about first (not an Enemy's: the GM sets it as they like)
+  async startBattleAsk() {
+    const st = ST,
+      d = st.id.type === "Enemy" ? 0 : hpToGive(st, C);
+    if (d) {
+      const r = await dlg(
+        tabName(st) +
+          " has " +
+          hpGiveTxt(d) +
+          ". Spread it now? Half goes to the Main Body and a tenth to each other part, as with the default 200.",
+        { ok: "Spread it", alt: "Start anyway", cancel: "Cancel" }
+      );
+      if (!r) return;
+      if (TABS.includes(st)) ST = st;
+      if (r === true) ACT.hpSpread();
+    }
+    ACT.startBattle();
+  },
   startBattle() {
     ST.cur.inBattle = true;
     delete ST.cur.repaired; // the rest is over: no Repair until the next one

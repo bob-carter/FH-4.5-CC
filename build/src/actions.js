@@ -435,302 +435,32 @@ function chargeAdd(t, v, src) {
 function doCombatRoll() {
   HID_E = null;
   SENT_LAST = [];
-  // a Combat Spell form picked as its own Spell (an older roll setting): cast as the Combat Spell of its tier in that form
-  {
-    const t0 = curTraitSpell();
-    if (t0 && spellForms(ST).includes(t0.name)) {
-      const sp = C.spell.find(s => s.tier === tsTier(t0)) || C.spell[0];
-      if (!sp) {
-        log("✕ " + t0.name, "Cast as a Polemokinesis Combat Spell: no Combat Spell Tier unlocked");
-        commit();
-        return;
-      }
-      ST.roll.type = "SPELL:" + sp.tier;
-      ST.roll.spForm = t0.name;
-    }
-  }
   const R = ST.roll,
     d = C.dice;
   const frag0 = fragSnap(R); // the sheet before this roll, for a Reroll (Fragment) of it
-  let type = R.type,
-    key = null,
-    spell = null;
-  if (ROLLS.includes(type)) key = type;
-  else if (type.startsWith("SPELL:")) {
-    key = "ATT";
-    spell = C.spell.find(s => s.tier === type.slice(6));
-    // Grimoire: a stored Combat Spell's Damage is based on the Caster who originally Stored it
-    if (spell && ST.cur.freeCast && ST.cur.freeCast.dmg != null)
-      spell = Object.assign({}, spell, { dmg: ST.cur.freeCast.dmg });
-  }
-  const ts = curTraitSpell();
-  if (type.startsWith("TSPELL:") && !ts) {
-    log("✕ Spell not found", "Pick the Spell again");
-    commit();
-    return;
-  }
-  if (ts) key = ts.key;
-  if (ts && !key && SR[ts.name] && SR[ts.name].spell && SR[ts.name].roll) key = SR[ts.name].roll;
-  const sr = curSR();
-  if (sr && sr.cxp && cxpPart(sr.cxp)) R.part = cxpPart(sr.cxp); // a Custom Physical is made with its Method's part
-  // a Trait Spell whose record applies it in one go (its spell slot: Fling rolls its own Attack) is cast, not rolled
-  if (ts && !sr && SPELL_FX[ts.name]) key = null;
-  if (type.startsWith("SR:") && !sr) {
-    log("✕ Not available", type.slice(3));
-    commit();
-    return;
-  }
-  if (sr && !sr.spell) key = srKey(sr);
-  if (sr && sr.using) R.part = sr.using; // a special made with a set body part (Lip Lock: the Mouth)
-  {
-    const b = srBlock(sr);
-    if (b) {
-      log("✕ " + sr.name, b);
-      commit();
-      return;
-    }
-    if (sr)
-      metaUsed(
-        ST,
-        E.find(e => e.n === sr.name)
-      );
-  }
-  // spiral (Spiral Pupils): no roll that inflicts Direct or True Damage this turn: Attacks, damaging specials and Trait Spells, Combat Spells
-  if (fxFlag(ST, "spiral") && (key === "ATT" || spell)) {
-    log("✕ " + fxFlag(ST, "spiral").name, "No actions that inflict Direct or True Damage this turn");
-    commit();
-    return;
-  }
-  {
-    const xq = OFFR.includes(key) && rollTargets().find(t => t !== ST && quietStops(t, ST));
-    if (xq) {
-      log(
-        "✕ " + (pawsQuiet(xq) ? "Padded Paws" : "Extra Quiet"),
-        tabName(xq) + " is hidden: Offensive Rolls against them are disabled"
-      );
-      commit();
-      return;
-    }
-  }
-  if ((OFFR.includes(key) || spell || curTraitSpell()) && defeatGate(ST)) {
-    log("✕ Defeated", defeatGate(ST));
-    commit();
-    return;
-  }
-  if (ST.cur.conserveTurn === ST.cur.turn && ["ATT", "ESC", "STR"].includes(key) && !spell) {
-    log("✕ Conserve", "No Attack, Escape or Struggle Rolls this turn (Conserve)");
-    commit();
-    return;
-  }
-  if ((type === "ESC" || (type === "RES" && R._escRes)) && !R._peEsc && R.part && ST.bound[R.part]) {
-    {
-      const nf = escNoFree(ST, R.part);
-      if (nf) {
-        log("✕ Escape", nf);
-        commit();
-        return;
-      }
-    }
-    const bb = (ST.boundBy || {})[R.part],
-      gb = bb && bb.noEsc != null && tabOf(bb.by);
-    if (gb && gb.cur.turn === bb.noEsc) {
-      log(
-        "✕ Escape",
-        R.part + " was Grappled under " + tabName(gb) + "'s Autosuggestion: no Escape until their next turn"
-      );
-      commit();
-      return;
-    }
-    const pm = peMultiEscape(ST, R.part);
-    if (pm) {
-      log(
-        "✕ Escape",
-        R.part +
-          " is held by the " +
-          pm.n +
-          ": escape from it with its own Escape button (" +
-          pm.need +
-          " successful Escapes in one turn)"
-      );
-      commit();
-      return;
-    }
-  }
-  // Binding (AP): Actions made with Bound Wings, a Bound Snake Body, a Bound Tentacle, Horns, Tail or Tongue, or Bound Hair (Ponytail &
-  // Twintail) are Disabled; with Multi-Tailed, Any Tail Bound Disables the Actions of All Tails
-  const tailBound =
-    /Tail/.test(R.part || "") &&
-    Object.entries(ST.bound || {}).some(
-      ([p, b]) => b && tailsBindAll(ST, p) && /Tail/.test(p) && !/Snake/.test(p) && !boundFree(ST, p)
+  // what stops a roll was looked up before it got here (rollgate.js, reg/core.js)
+  const Q = rollParts(),
+    { type, key, spell, ts, sr } = Q;
+  R.part = Q.part;
+  if (sr)
+    metaUsed(
+      ST,
+      E.find(e => e.n === sr.name)
     );
-  if (
-    OFFR.includes(key) &&
-    R.part &&
-    (tailBound ||
-      ((/^(Tentacle|Roots|Mushroom Cap|Wing|Snake Body|Horn|Tail|Tongue)/.test(R.part) ||
-        (R.part === "Hair" && !regRule(ST, "tangledHair"))) &&
-        ST.bound[R.part] &&
-        !(typeof boundFree === "function" && boundFree(ST, R.part))))
-  ) {
-    log("✕ " + (RNAME[key] || key), R.part + " is Bound: Actions made with it are Disabled");
-    commit();
-    return;
-  }
-  // Body Part Interaction: the body parts each roll can target (encounter.js partTargetBlock)
-  {
-    const why = rollTargets().length === 1 ? partTargetBlock(ST, type, R.vsPart) : "";
-    if (why) {
-      log("✕ " + (RNAME[type] || type), why);
-      commit();
-      return;
-    }
-  }
-  // Non-Human Parts: a Tail or Tentacle at 0 HP makes no Offensive Rolls (Undead, rule noZeroPen: no 0 HP penalties but the Main Body)
-  if (
-    OFFR.includes(key) &&
-    R.part &&
-    /Tail|Tentacle/.test(R.part) &&
-    C.parts.some(p => p.n === R.part) &&
-    C.hpOf(R.part) <= 0 &&
-    !regRule(ST, "noZeroPen")
-  ) {
-    log("✕ " + (RNAME[key] || key), R.part + " is at 0 HP: its Offensive Rolls are Disabled");
-    commit();
-    return;
-  }
-  if (
-    (type === "ESC" || (type === "RES" && R._escRes)) &&
-    !R._escAgain &&
-    R.part &&
-    ST.bound[R.part] &&
-    ((ST.boundStr || {})[R.part] | 0) > 0 &&
-    escLimbUsed(ST, R.part)
-  ) {
-    log(
-      "✕ Escape",
-      "An Escape Roll can be made for each Bound limb once per turn: " + R.part + " already tried this turn"
-    );
-    commit();
-    return;
-  }
-  if ((key === "LEW" || key === "VIO") && !spell && /^(Cock|Pussy|Ass)$/.test(R.part || "")) {
-    const z = { Cock: "CK", Pussy: "P", Ass: "A" }[R.part];
-    if (zoneCovered(ST, z)) {
-      log("✕ " + RNAME[key], "Their " + R.part + " must be Exposed to Lewd or Violate with it");
-      commit();
-      return;
-    }
-  }
-  // Offensive Roll Limit (Base Mechanics): six Offensive Rolls a turn; Combine several of the same Action into one roll (roll.acts)
+  // Offensive Roll Limit (Base Mechanics): Combine several of the same Action into one roll (roll.acts)
   const offX = offRollExempt(R, key, spell),
     cmb = offX ? 1 : cmbN(ST);
-  if (!offX && auto("rollLimit") && offRollsNow(ST) >= OFF_ROLL_MAX) {
-    log(
-      "✕ Offensive Roll Limit",
-      OFF_ROLL_MAX +
-        " Offensive Rolls already made this turn: Combine several of the same Action into one roll to use the rest of your AP"
-    );
-    commit();
-    return;
-  }
-  if (cmb > 1 && auto("actAP") && R.autoAP !== false && (ST.cur.ap | 0) < rollAPBase(sr, spell, ts) * cmb) {
-    log(
-      "✕ Combine",
-      cmb + " Actions in one roll need " + rollAPBase(sr, spell, ts) * cmb + " AP (you have " + (ST.cur.ap | 0) + ")"
-    );
-    commit();
-    return;
-  }
   delete R._slipN;
   if (key === "LEW" && R.slip && !spell) {
-    const t = rollTargets().find(x => x !== ST);
-    const cp = t && ZONE_PART[R.vsZone || "P"],
-      L = cp ? slipLayers(t, cp) : 0;
-    if (L < 0) {
-      log("✕ Lewd", "Armor can't be slipped inside");
-      commit();
-      return;
-    }
-    if (L && ST.cur.ap < L + 1) {
-      log("✕ Lewd", "Slipping inside " + L + " layer" + (L > 1 ? "s" : "") + " needs " + (L + 1) + " AP");
-      commit();
-      return;
-    }
-    if (L) {
-      ST.cur.ap -= L;
+    const L = slipNow();
+    if (L > 0) {
+      ST.cur.ap = Math.max(0, ST.cur.ap - L);
       R._slipN = L;
-    }
-  }
-  if (graRollNow()) {
-    const n = graSlots(ST);
-    if (n && graCount(ST) >= n) {
-      log(
-        "✕ Grapple",
-        "No more Grapple Rolls this turn: " + n + " free body part" + (n > 1 ? "s" : "") + " that can Grapple"
-      );
-      commit();
-      return;
-    }
-  }
-  {
-    const T = rollTargets().filter(t => t !== ST);
-    if (!spell && !ts && T.length && T.every(t => coveredTarget(t, key))) {
-      log(
-        "✕ " + RNAME[key],
-        "Curse and Violate can't target a Covered body part (" +
-          T.map(t => tabName(t) + ": " + coveredTarget(t, key)).join(", ") +
-          ")"
-      );
-      commit();
-      return;
-    }
-  }
-  if (ts && !ts.key && ST.cur.inBattle && neutralOff(ST)) {
-    log("✕ " + ts.name, neutralOff(ST) + " (a Neutral Spell)");
-    commit();
-    return;
-  }
-  {
-    const im = rollImmuneTxt(sr, ts);
-    if (im) {
-      log("✕ " + (sr ? sr.name : ts.name), im + ": not rolled, nothing spent");
-      commit();
-      return;
     }
   }
   const swift = swiftOn(),
     sk = swift ? "EVA" : key,
     counter = !!(R.counter && R.vs && R.vs === R.counter.vs);
-  if ((spell || ts) && fxFlag(ST, "noSpells") && !(ts && ts.name === "Anti-Magic")) {
-    log("✕ Anti-Magic", "Spells can't be cast or maintained under Anti-Magic");
-    commit();
-    return;
-  }
-  if (ts) {
-    const blk = fxCastBlock(ts) || soulReqBlock(ST, ts.e);
-    if (blk) {
-      log("✕ " + ts.name, blk);
-      commit();
-      return;
-    }
-  }
-  if (spell || ts) {
-    const tb = talismanBlock(spell ? spell.tier : tsTier(ts));
-    if (tb) {
-      log("✕ " + (ts ? ts.name : spell.tier + " Spell"), tb);
-      commit();
-      return;
-    }
-  }
-  // Infinite Mana limits an Enemy to its Category's Spell Tier (Lowly Minor … Lord Magnificent)
-  if ((spell || ts) && infTierOver(ST, spell ? spell.tier : tsTier(ts))) {
-    const cap = (ENEMY[ST.enemy.cat] || {}).tier;
-    {
-      log("✕ Infinite Mana", ST.enemy.cat + " Enemies with Infinite Mana cast up to " + cap + " Spells");
-      commit();
-      return;
-    }
-  }
   if (ST.cur.anima && (spell || ts || OFFR.includes(key))) {
     const mc =
       spell || ts
@@ -772,6 +502,8 @@ function doCombatRoll() {
     if (g === "fatigue") {
       ST.cur.fatigue = 1;
       log("Fatigue", "Failed Resistance: this Spell costs double Mana");
+    } else if (g && ruleFree()) {
+      if (!RULES_IGNORED.includes(g)) log("Rule ignored", g);
     } else if (g) {
       log("✕ Action lost", g);
       if (OFFR.includes(key) && auto("actAP") && ST.cur.ap > 0) ST.cur.ap--;
@@ -779,40 +511,17 @@ function doCombatRoll() {
       return;
     }
   }
+  // a Spell that Fatigue made dearer just now
+  if (ST.cur.fatigue && !ruleFree()) {
+    const m = manaStop(Q);
+    if (m) {
+      log("✕ " + m[0], m[1]);
+      commit();
+      return;
+    }
+  }
   if (ts && !key) {
-    // a Spell used another way (a reaction answering a roll, an ability): nothing to cast here, nothing spent
-    if (!SPELL_FX[ts.name] && !FX_DEFS[ts.name] && !isSustained(ts)) {
-      const how = RX[ts.name]
-        ? "a reaction: use it from the React card against the roll it answers"
-        : ABIL[ts.name]
-          ? "use it from Abilities"
-          : "";
-      if (how) {
-        log("✕ " + ts.name, how + " (nothing spent)");
-        commit();
-        return;
-      }
-    }
-    {
-      const R0 = REGS[ts.name],
-        why = R0 && typeof R0.spellOk === "function" ? R0.spellOk((ST.roll.vs && tabOf(ST.roll.vs)) || ST) : "";
-      if (why) {
-        log("✕ " + ts.name, why + " (nothing spent)");
-        commit();
-        return;
-      }
-    }
     const c = manaAdj(tsMana(ts), true);
-    if (auto("spellMana") && !canPay(c)) {
-      log("✕ Not enough " + (payWith() === "MM" ? "Mana" : payWith()), ts.name + " costs " + c);
-      commit();
-      return;
-    }
-    if (ST.status.some(s => s.name === "Heartache")) {
-      log("✕ Heartache", "Can't use Mana: Spells are unavailable");
-      commit();
-      return;
-    }
     if (auto("spellMana")) payMana(c);
     const w = ST.cur.wombCast ? 0 : apCostOf(null, ts);
     delete ST.cur.wombCast;
@@ -871,131 +580,33 @@ function doCombatRoll() {
     commit();
     return;
   }
-  let dice = R.override
-    ? +R.ovr || 1
-    : type === "SHD"
-      ? 100
-      : type === "CHA"
-        ? chaDice()
-        : type === "CUSTOM"
-          ? 100
-          : sk
-            ? d[sk]
-            : 0;
-  if (type === "BAR") dice = R.override ? +R.ovr || 1 : d.BAR;
-  if (ST.cur.anima && OFFR.includes(key) && !R.override) dice = d.RES || dice;
-  if ((spell || ts) && altPay() && !R.override) dice = 100;
-  const imperious =
-    ["BAR", "SHD", "CHA"].includes(type) &&
-    regRule(ST, "imperiousBarrier") &&
-    (ST.bc.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Imperious" && !o.dis && bLive(ST, o)) ||
-      !!fxNamed(ST, "Imperious (Impeccable Timing)"));
-  if (imperious && !R.override) dice = 200;
-  {
-    const idl = !R.override && idealDice(ST, type); // Mana Powered · Ideal: the item's Mana sets its dice (reg/mods-tsuku.js)
-    if (idl) dice = idl[0];
-  }
+  let dice = rollDie(Q) || 10; // a Disabled die rolled anyway (ruleFree): d10
+  const imperious = imperiousOn(type);
   const sf = spell ? spellFormOn(ST) : null;
-  if (sf && sf.dice && !R.override) dice = sf.dice; // a Combat Spell form's own dice (before the target's Smoke / unseen dice)
-  if (!dice) {
-    log("✕ " + (RNAME[type] || type) + " disabled", d.why.bound || "dice size 0");
-    return;
-  }
-  if (sk && d.disabled.has(sk) && !R.override && !(d.rapeOnly && d.rapeOnly.has(sk) && R.type !== sk)) {
-    log("✕ " + RNAME[sk] + " disabled by a status effect", "");
-    return;
-  }
-  if (fxFlag(ST, "noTarget") && R.vs && tabOf(R.vs)) {
-    log("✕ Can't target anyone", "Void / Black Box: targeting is disabled");
-    return;
-  }
   if (key) {
     const [dv, dn] = fxDiceVs(key, dice);
-    if (dn && !R.override) {
-      dice = dv;
-      if (!dice) {
-        log("✕ " + (RNAME[key] || key) + " disabled", dn);
-        return;
-      }
-    }
-  } // a dice size taken below d10 (Inferiority): Disabled
+    if (dn && !R.override) dice = dv || 10;
+  }
   if (sr && sr.dice && !R.override) {
     const d = typeof sr.dice === "function" ? sr.dice() : sr.dice;
     if (d) dice = d;
   }
-  if (R.charge && regRule(ST, "charge") && OFFR.includes(key)) {
+  if (chargeStop(key) === "") {
     const T = rollTargets();
-    // only towards a Far Opponent, and not when they can't change Position at all; Threatened / Surrounded don't stop it
-    if (T.length === 1 && rangeBetween(ST, T[0]) === "Far" && groupOf(T[0])) {
-      const nm = noMoveFx(ST),
-        why = moveHeld(ST).concat(nm ? ["of " + nm.name] : []);
-      if (why.length) log("✕ Charge!", "Can't move: " + why.join(" and "));
-      else {
-        placeIn(ST, groupOf(T[0]).id);
-        R.charge = false;
-        if (dwFor(ST, "charge")) R._chargeDW = 1; // Dedicated Warrior (~Movement~): +10 Extra Physical Damage on this Attack
-        log("Charge!", "Moved Near " + tabName(T[0]));
-      }
-    }
+    placeIn(ST, groupOf(T[0]).id);
+    R.charge = false;
+    if (dwFor(ST, "charge")) R._chargeDW = 1; // Dedicated Warrior (~Movement~): +10 Extra Physical Damage on this Attack
+    log("Charge!", "Moved Near " + tabName(T[0]));
   }
   const cc = corrCast(key); // a Corrupted Elemental's roll made as a Combat Spell or Breath (specials.js)
   let ccCost = 0;
-  if (cc) {
-    if (cc.why) {
-      log("✕ " + cc.name, cc.why);
-      commit();
-      return;
-    }
-    if (cc.spell) {
-      ccCost = manaAdj(fociCost(ST, cc.spell.tier, "Single", cc.md, cc.spell.pens), true);
-      if (ST.status.some(s => s.name === "Heartache") || (auto("spellMana") && !canPay(ccCost))) {
-        log("✕ Not enough Mana", cc.name + " costs " + ccCost);
-        commit();
-        return;
-      }
-    }
-  }
-  {
-    const blk =
-      cc || (sr && sr.anyRange) || wcReach(ST, (sr && sr.name) || (ts && ts.name) || "")
-        ? ""
-        : rangeBlock(key, spell || ts);
-    if (blk) {
-      log("✕ " + blk, "Move Near first (Encounter & Positions), or use Sharpshooter / a Spell.");
-      return;
-    }
-  }
-  if ((spell || ts) && ST.status.some(s => s.name === "Heartache")) {
-    log(
-      "✕ Heartache",
-      "Can't use Mana: Combat Spells are unavailable until it ends (Resistance or Struggle above 50, once per turn)"
-    );
-    return;
-  }
+  if (cc && cc.spell) ccCost = manaAdj(fociCost(ST, cc.spell.tier, "Single", cc.md, cc.spell.pens), true);
   let spCost = 0;
   if (spell) {
     const md = R.spMode || "Normal",
       tp = R.spType || "Single";
     spCost = manaAdj(boostAOE(fociCost(ST, spell.tier, tp, md, spell.pens), tp), true);
-    if (/\+/.test(md) && (!regRule(ST, "denseMix") || (md === "Rapid+Power+Dense" && !regBoost(ST, "tripleMix")))) {
-      log("✕ Dense Mix", "Combining modes needs Dense Mix");
-      commit();
-      return;
-    }
     spCost = castExtras(spCost, tp);
-    if (auto("spellMana") && !canPay(spCost)) {
-      log(
-        "✕ Not enough " + (payWith() === "MM" ? "Mana" : payWith()),
-        spell.tier + " " + tp + " (" + md + ") costs " + spCost
-      );
-      commit();
-      return;
-    }
-    if (md === "Charge" && counter) {
-      log("✕ Counter Dodge", "Charge can't be used for a Counter Dodge");
-      commit();
-      return;
-    }
     if (md === "Charge") {
       const ct = R.vs && tabOf(R.vs) && isAlly(tabOf(R.vs), ST) ? tabOf(R.vs) : ST;
       const cr = chargeAdd(ct, spell.dmg, "Charge · " + spell.tier + " (" + tabName(ST) + ")");
@@ -1020,14 +631,7 @@ function doCombatRoll() {
       return;
     }
   }
-  if (ts) {
-    spCost = castExtras(manaAdj(tsMana(ts), true), tsType(ts));
-    if (auto("spellMana") && !canPay(spCost)) {
-      log("✕ Not enough " + (payWith() === "MM" ? "Mana" : payWith()), ts.name + " costs " + spCost);
-      commit();
-      return;
-    }
-  }
+  if (ts) spCost = castExtras(manaAdj(tsMana(ts), true), tsType(ts));
   const flatL = [],
     mulL = [];
   const use = l =>

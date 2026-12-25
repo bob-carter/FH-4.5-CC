@@ -385,8 +385,10 @@ function rollCostPreview() {
     return "";
   }
   if (!ap && mana == null && !note) return "";
+  const tn = tauntNow(ST, key, spell, rollTargets()); // ignoring a taunt costs AP on top
+  if (tn && tn.ap) ap += tn.ap;
   const short = ap > (ST.cur.ap | 0) || (mana != null && mana > (ST.cur.mm | 0));
-  return `<span class="chip ${short ? "bad" : ""}" title="What this roll will cost (you have ${ST.cur.ap} AP, ${ST.cur.mm} Mana)">Cost: ${ap} AP${mana != null ? " · " + mana + " Mana" : ""}${note ? " · " + esc(note) : ""}</span>`;
+  return `<span class="chip ${short ? "bad" : ""}" title="What this roll will cost (you have ${ST.cur.ap} AP, ${ST.cur.mm} Mana)">Cost: ${ap} AP${tn && tn.ap ? ` (${tn.ap} to ignore the taunt)` : ""}${mana != null ? " · " + mana + " Mana" : ""}${note ? " · " + esc(note) : ""}</span>`;
 }
 // roll-log colours by team (Heroes green, Enemies red, Neutral grey, other teams a colour of their own); a line's actor is whoever rolled:
 // the character themselves, or the roller a line names ("Accepted Brute's Attack", "Reactionary effects on Aria")
@@ -652,16 +654,19 @@ function renderS2() {
     (cxpRollAs() === "ATT"
       ? `<div><label>Weapon</label>${sel("roll.weapon", [["", "Unarmed / all EPD"]].concat(weapons), R.weapon)}</div>`
       : "");
-  const fxBlk = ts ? fxCastBlock(ts) : "";
-  const notes = `${fxBlk ? `<div class="small badline" style="margin-top:6px">✕ ${esc(fxBlk)}</div>` : ""}${fxFlag(ST, "noSpells") && (ts || rtype.startsWith("SPELL")) ? `<div class="small badline">✕ Anti-Magic: no Spells</div>` : ""}${R.counter && R.vs === R.counter.vs ? `<div class="small warnline" style="margin-top:6px">${R.counter.kind === "parry" ? `Parry counter vs ${esc(tabName(tabOf(R.vs) || { id: {} }))}: no AP; they can defend against it.` : `Counter Dodge vs ${esc(tabName(tabOf(R.vs) || { id: {} }))}: no AP, undodgeable, hits automatically unless they have ${esc(DTF)}.`} <button class="sm" data-a="counterCancel">Cancel counter</button></div>` : ""}${ts ? `<div class="small muted" style="margin-top:4px">${esc(ts.e.meta || "")} · effect from the rule text (no automatic damage)</div>` : ""}`;
+  const notes = `${R.counter && R.vs === R.counter.vs ? `<div class="small warnline" style="margin-top:6px">${R.counter.kind === "parry" ? `Parry counter vs ${esc(tabName(tabOf(R.vs) || { id: {} }))}: no AP; they can defend against it.` : `Counter Dodge vs ${esc(tabName(tabOf(R.vs) || { id: {} }))}: no AP, undodgeable, hits automatically unless they have ${esc(DTF)}.`} <button class="sm" data-a="counterCancel">Cancel counter</button></div>` : ""}${ts ? `<div class="small muted" style="margin-top:4px">${esc(ts.e.meta || "")} · effect from the rule text (no automatic damage)</div>` : ""}`;
   const diceOvr = `<div><label>${chk("roll.override", R.override, "Override dice")}</label>${num("roll.ovr", R.ovr)}</div>
    ${ST.id.type !== "Enemy" ? `<div><label>Corruption to spend (${ST.cur.corrSpent}/${Math.abs(C.corr)} used)</label>${num("roll.corr", R.corr)}</div>` : ""}`;
   const diceRow = `<div><label>Dice (auto)</label><input value="${autoD ? "d" + autoD : "disabled"}" disabled></div>
    ${diceOvr}
    <div><label>Situational ±</label>${num("roll.sit", R.sit)}</div>`;
   // warnings under the Roll button (also shown by the beta composer)
-  const rollWarn = `${d.disabled.has(rtype) ? `<span class="badline">${RNAME[rtype]} is disabled by a status effect.</span>` : ""}${R.part === "Cock" && (rtype === "VIO" || rtype === "LEW") && cockCovered ? `<span class="warnline">The Cock must be Exposed to Lewd or Violate with it.</span>` : ""}${R.part === "Cock" && !hasCock ? `<span class="warnline">This character has no Cock.</span>` : ""}${rtype === "EVA" && !d.EVA ? `<span class="badline">Evasion disabled (${esc(d.why.bound || "")})</span>` : ""}`;
-  const rollBtn = `<div class="flex" style="margin-top:10px">${noRoll ? `<button class="alt rollwide" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast</button>` : `<button class="alt rollwide" data-a="rollCombat"${offLimitHit() ? " disabled" : ""} data-tip="${tip(combatPreview())}">Roll${autoD ? " d" + autoD : ""}</button>`}${rollCostPreview()}${offRollUI()}${rollWarn}</div>`;
+  const rollWarn = `${R.part === "Cock" && !hasCock ? `<span class="warnline">This character has no Cock.</span>` : ""}`;
+  const look = noRoll || rtype ? rollLook(ST) : { L: [], may: [] },
+    stopLines = look.L.map(x => `<span class="badline">✕ ${esc(stopTxt(x))}</span>`)
+      .concat(look.may.map(x => `<span class="warnline">${esc(x)}</span>`))
+      .join("");
+  const rollBtn = `<div class="flex" style="margin-top:10px">${noRoll ? `<button class="alt rollwide" data-a="rollCombat"${look.off ? " disabled" : ""} title="No roll needed: spends the cost and applies the effect">${look.free ? "Cast anyway" : "Cast"}</button>` : `<button class="alt rollwide" data-a="rollCombat"${look.off ? " disabled" : ""} data-tip="${tip(combatPreview())}">${look.free ? "Roll anyway" : "Roll"}${autoD ? " d" + autoD : ""}</button>`}${rollCostPreview()}${offRollUI()}${stopLines}${rollWarn}</div>`;
   const result = `<div class="flex" style="margin-top:10px;align-items:stretch"><div class="result copyable" data-a="copyRoll" data-k="C" title="Click to copy a summary of this roll">${R.lastC ? R.lastC.total : "–"}</div><div class="calc" style="flex:1">${R.lastC ? esc(R.lastC.calc) : "Roll to see the breakdown."}</div></div>${vigilButton() ? `<div class="flex" style="margin-top:6px">${vigilButton()}</div>` : ""}`;
   const partWarn = (() => {
     const w = partActWarn(ST, R.part, R.type);

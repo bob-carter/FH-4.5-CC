@@ -130,9 +130,10 @@ function betaChips() {
       mb = sC.parts.find(p => p.n === "Main Body") || sC.parts[0],
       cu = mb ? sC.hpOf(mb.n) : 0,
       mx = mb ? sC.maxOf(mb.n) : 0,
-      on = shown.has(TAB_ID(s));
+      on = shown.has(TAB_ID(s)),
+      down = downState(s, sC);
     const why = phone ? "tap to switch to them" : on ? "tap to make them active" : "tap to show and make them active";
-    return `<span class="bchip ${on ? "shown" : ""}${s === ST ? " cur" : ""}" data-a="bShow" data-i="${i}" data-drag="${TAB_ID(s)}" role="button" tabindex="0" aria-pressed="${on}" style="--side:${sideColor(sideOf(s))}" title="${esc(tabName(s))} · ${esc(s.id.type === "Enemy" ? s.enemy.cat : s.id.type)}${own ? " · " + esc(own) : ""} · ${mb ? esc(mb.n) + " " + cu + "/" + mx : ""}: ${why}">${s.id.img ? `<img class="thumb" src="${esc(s.id.img)}" alt="">` : `<i class="dot"></i>`}<b>${esc(tabName(s))}</b>${mb ? `<span class="bchp ${mx && cu / mx <= 0.25 ? "low" : ""}" aria-hidden="true"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="bchn">${cu}</span>` : ""}${own ? `<span class="tiny muted">${esc(own)}</span>` : ""}${n ? `<span class="badge" title="${n} roll${n > 1 ? "s" : ""} to answer">${n}</span>` : ""}${TABS.length > 1 && !phone ? `<button class="beye ${on ? "on" : ""}" data-a="bEye" data-i="${i}" title="${on ? "Hide" : "Show"} ${esc(tabName(s))}'s column" aria-label="${on ? "Hide" : "Show"} ${esc(tabName(s))}'s column" aria-pressed="${on}">${on ? BETA_EYE : BETA_EYE_OFF}</button>` : ""}<button class="x" data-a="tabClose" data-i="${i}" title="Close ${esc(tabName(s))}" aria-label="Close ${esc(tabName(s))}">✕</button></span>`;
+    return `<span class="bchip ${down === "def" ? "down " : ""}${on ? "shown" : ""}${s === ST ? " cur" : ""}" data-a="bShow" data-i="${i}" data-drag="${TAB_ID(s)}" role="button" tabindex="0" aria-pressed="${on}" style="--side:${sideColor(sideOf(s))}" title="${esc(tabName(s))} · ${esc(s.id.type === "Enemy" ? s.enemy.cat : s.id.type)}${own ? " · " + esc(own) : ""} · ${mb ? esc(mb.n) + " " + cu + "/" + mx : ""}: ${why}">${s.id.img ? `<img class="thumb" src="${esc(s.id.img)}" alt="">` : `<i class="dot"></i>`}<b>${esc(tabName(s))}</b>${mb ? `<span class="bchp ${mx && cu / mx <= 0.25 ? "low" : ""}" aria-hidden="true"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="bchn">${cu}</span>` : ""}${down === "def" ? '<span class="bdef">Defeated</span>' : ""}${own ? `<span class="tiny muted">${esc(own)}</span>` : ""}${n ? `<span class="badge" title="${n} roll${n > 1 ? "s" : ""} to answer">${n}</span>` : ""}${TABS.length > 1 && !phone ? `<button class="beye ${on ? "on" : ""}" data-a="bEye" data-i="${i}" title="${on ? "Hide" : "Show"} ${esc(tabName(s))}'s column" aria-label="${on ? "Hide" : "Show"} ${esc(tabName(s))}'s column" aria-pressed="${on}">${on ? BETA_EYE : BETA_EYE_OFF}</button>` : ""}<button class="x" data-a="tabClose" data-i="${i}" title="Close ${esc(tabName(s))}" aria-label="Close ${esc(tabName(s))}">✕</button></span>`;
   }).join(
     ""
   )}<button class="sm" data-a="tabNew" title="New blank character">+ New</button><button class="sm" data-a="tabDup" title="Copy ${esc(tabName(ST))} (e.g. several identical enemies)">Duplicate</button>${TABS.length > 1 && !phone ? `<span class="tiny muted bchint">Tap a character to show them and make them active · the Sheets drop-down sets how many columns · drag to reorder</span>` : ""}</div>`;
@@ -410,12 +411,17 @@ function betaNav(page) {
 // the phone's pinned button: the next answer to a roll against this character, else the open composer's Roll button. A copy of
 // that button (same action and data), so it does exactly what the one in the column does
 function betaPin(app) {
+  const root = document.documentElement.style;
+  root.setProperty("--pin", "0px");
   const col = app.querySelector(".bcol");
   if (!col) return;
   const src = col.querySelector(".bpreact .bpbig") || col.querySelector(".bpcomp .bpfire");
   if (!src) return;
   const b = src.cloneNode(true);
-  b.className = "bpinbtn" + (src.classList.contains("bpbig") ? " answer" : "");
+  b.className =
+    "bpinbtn" +
+    (src.classList.contains("bpbig") ? " answer" : "") +
+    (src.classList.contains("anyway") ? " anyway" : "");
   b.removeAttribute("data-tip");
   const n = (ST.incoming || []).length;
   if (src.classList.contains("bpbig"))
@@ -430,8 +436,15 @@ function betaPin(app) {
     d.innerHTML = sum.innerHTML + (def.length === 1 ? '<span class="muted">·</span>' + def[0].innerHTML : "");
     pin.appendChild(d);
   }
+  if (b.disabled && b.title) {
+    const d = document.createElement("div");
+    d.className = "bpinl badline small";
+    d.textContent = "✕ " + b.title;
+    pin.appendChild(d);
+  }
   pin.appendChild(b);
   app.appendChild(pin);
+  root.setProperty("--pin", (pin.offsetHeight | 0) + "px"); // the pop-ups sit above it
 }
 function betaBars(s, sC) {
   const mb = sC.parts.find(p => p.n === "Main Body") || sC.parts[0];

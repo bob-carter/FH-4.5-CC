@@ -749,7 +749,8 @@ REG("Wordless Connection", {
     if (ts && tsType(ts) === "Single" && (!st.roll.vs || st.roll.vs === TAB_ID(st)))
       return [
         "Wordless Connection",
-        "Pick the character to connect with (Against character): a Single-Target cast bonds the caster and the target"
+        "Pick the character to connect with (Against character): a Single-Target cast bonds the caster and the target",
+        1
       ];
   },
   spellCast(st, o, name) {

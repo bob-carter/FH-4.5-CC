@@ -2006,6 +2006,13 @@
    "note": "Vine, Mobile Castle: {t: Turn, hp: the Body Parts' HP then}",
    "cleared": []
   },
+  "downSaid": {
+   "lifetime": "battle",
+   "note": "Defeated has been logged for this character (downMark clears it when they aren't any more, or out of battle)",
+   "cleared": [
+    "downMark"
+   ]
+  },
   "drunk": {
    "lifetime": "battle",
    "note": "Zagan, Miracle Liquid: this Turn's d6",

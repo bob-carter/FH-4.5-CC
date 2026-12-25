@@ -63,7 +63,7 @@ function bxAlloc() {
     : d > 0
       ? ` · <b>${d} over the pool</b>: lower some parts' Max HP`
       : ` · <b>${-d} left to give out</b>: raise some parts' Max HP`;
-  return `<div class="bxalloc ${d ? "warnline" : "muted"}">Max HP ${alloc} / ${total} pool${msg}</div>${d > 0 && added.length ? `<div class="bxalloc warnline small">Added parts take their Max HP from the pool too: ${esc(added.join(", "))}.</div>` : ""}`;
+  return `<div class="bxalloc ${d ? "warnline" : "muted"}">Max HP ${alloc} / ${total} pool${msg}</div>${d ? hpGiveHTML(ST, C) : ""}${d > 0 && added.length ? `<div class="bxalloc warnline small">Added parts take their Max HP from the pool too: ${esc(added.join(", "))}.</div>` : ""}`;
 }
 // a hit or heal by hand, and Damage Negation
 function bxHit() {

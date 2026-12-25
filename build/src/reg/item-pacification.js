@@ -186,6 +186,7 @@ REG("Trance Goggles", {
     actGate(w, r, by, key) {
       if (w !== ST || !key) return;
       if (possessImmune(w, "Trance Goggles")) return;
+      if (peekMay("Trance Goggles: Resistance 50, or the AP is wasted")) return;
       const pg = possessRes(w, 50);
       if (pg && pg.ok) return;
       const t = rollTotal(w, "RES");

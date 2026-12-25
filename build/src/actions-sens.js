@@ -1392,15 +1392,19 @@ function displaceOwn(st, cp) {
   L.forEach(c => (c.parts[cp].disp = true));
   return L;
 }
+// the clothing over one's own Cock, Pussy or Ass that can be displaced
+const ownCovers = part =>
+  (ST.clothes || []).filter(c => {
+    const cp = ZONE_PART[{ Cock: "CK", Pussy: "P", Ass: "A" }[part]];
+    return c.eq !== false && c.parts && c.parts[cp] && c.layer !== "Armor" && !c.parts[cp].disp;
+  });
 async function coveredOffer(sr) {
   const R = ST.roll,
     key = ROLLS.includes(R.type) ? R.type : sr && !sr.spell ? srKey(sr) : null;
   const z = { Cock: "CK", Pussy: "P", Ass: "A" }[R.part || ""];
   if (!(key === "LEW" || key === "VIO") || !z || !zoneCovered(ST, z)) return true;
   const cp = ZONE_PART[z];
-  const L = (ST.clothes || []).filter(
-    c => c.eq !== false && c.parts && c.parts[cp] && c.layer !== "Armor" && !c.parts[cp].disp
-  );
+  const L = ownCovers(R.part);
   if (!L.length) return true; // only Armor covers it: the roll explains
   if (inBattle() && ST.cur.ap < 1) return true;
   if (

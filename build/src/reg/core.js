@@ -1205,6 +1205,7 @@ function evaHalfOf(p, k, t) {
             .filter(R => R.commit && regOrd(R, "commit") === l)
             .forEach(R => regSafe(R, "commit", () => R.commit()));
         });
+      TABS.forEach(downMark);
     }
     return cm.apply(this, arguments);
   };
@@ -1213,16 +1214,25 @@ function evaHalfOf(p, k, t) {
   const dc = doCombatRoll;
   doCombatRoll = function () {
     if (!REG_N) return dc.apply(this, arguments);
+    rollFormFix();
+    if (rollStopped()) {
+      commit();
+      return;
+    }
     const R = ST.roll,
       prev = R.lastC;
     const T = rollTargets(),
       before = new Map(T.map(t => [t, (t.incoming || []).length]));
-    const b = regFirst("block", ST) || heldBlock(ST);
+    // the records that roll a die or spend something to stop it do that now (the others were looked up: rollgate.js)
+    const b = regFirst("block", ST);
     if (b) {
       const [t, why] = Array.isArray(b) ? b : ["Blocked", b];
-      log("✕ " + t, why);
-      commit();
-      return;
+      if (!ruleFree()) {
+        log("✕ " + t, why);
+        commit();
+        return;
+      }
+      if (!RULES_IGNORED.includes(why)) log("Rule ignored", t + ": " + why);
     }
     regFire("preRoll", ST);
     const r = dc.apply(this, arguments);

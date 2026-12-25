@@ -67,8 +67,17 @@ function bpHead(s, i, isAct) {
     : "";
   return `<div class="bhead"><button class="bh1" data-a="bpHead" ${TABS.length > 1 && !betaPhone() ? `data-drag="${TAB_ID(s)}" data-kind="col"` : ""} aria-expanded="${open}" title="${open ? "Hide" : "Show"} SP, MR, Corruption, dice${hasHenshin(s) ? " and the form switch" : ""}">${s.id.img ? `<img class="bav" src="${esc(s.id.img)}" alt="">` : ""}<span class="bname"><b class="bdisp">${esc(tabName(s))}</b><span class="muted small">${esc(sub)}</span></span>${badge ? `<span class="bbadge ${s.ctl || T.mode !== "players" ? "here" : "copy"}">${esc(badge)}</span>` : ""}<span class="bhcar" aria-hidden="true">${open ? "▴" : "▾"}</span></button>
    ${terrMeHTML(s)}<div class="bpbars">${mb ? bar("hp:" + mb.n, mb.n + blurTag(s, "HP"), C.hpOf(mb.n), C.maxOf(mb.n), "hp" + (C.maxOf(mb.n) && C.hpOf(mb.n) / C.maxOf(mb.n) <= 0.25 ? " low" : "")) : ""}${bar("mm", "Mana" + blurTag(s, "MM"), s.cur.mm, C.stats.MM, "mm")}${bar("pp", "PP" + blurTag(s, "PP"), s.cur.pp, C.ppMax, "pp")}<button class="bpbar ap" data-a="bpAdj" data-k="ap" title="Adjust AP by hand"><span class="bpbl"><span>AP</span><b>${s.cur.ap}<span class="sub">/${apMax}</span></b></span><span class="pips">${pips}</span></button></div>
-   ${bpAdjBox(s, "head")}${more}
+   ${bpDownHTML(s)}${bpAdjBox(s, "head")}${more}
    ${T.mode === "players" && !s.ctl ? `<div class="bcopy small">${esc(tabName(s))} is played on ${esc(tblOwner(s) === "GM" ? "the GM's" : tblOwner(s) + "'s")} sheet. This is their last pasted state; pasting their next one replaces it.</div>` : ""}</div>`;
+}
+// Defeated, or a Heroine's Main Body at 0 HP
+function bpDownHTML(s) {
+  const d = downState(s, C);
+  if (d === "def")
+    return `<div class="bpdown"><b>Defeated</b>${s.cur.inBattle ? ": no Actions" + (ruleFree() ? " (the Automation setting lets you roll anyway)" : "") : ""}</div>`;
+  return d === "zero"
+    ? `<div class="bpdown zero"><b>Main Body at 0</b>: PP gained is doubled, Defeated at 1000 PP${/Cock|Both/.test(s.id.genitals || "") ? " or on Ejaculation" : ""}</div>`
+    : "";
 }
 // tapping one of your own body parts opens its card: HP with a compact change field (it doesn't grab the keyboard), Escape when
 // it is Bound, a Holding drop-down (equip a carried item here, or nothing), and the clothing and Armor over it: a Worn switch and
@@ -345,6 +354,7 @@ function bpAct(s) {
   const R = s.roll,
     open = bpOpen(s),
     dis = C.dice.disabled,
+    gone = defeatGate(s) && !ruleFree() ? defeatGate(s) : "",
     side = bpSide(s);
   const offs = rollTypeOptions("off"),
     reac = rollTypeOptions("reac");
@@ -361,7 +371,7 @@ function bpAct(s) {
     h = `<div class="bpchips">${reac
       .map(
         ([v, l]) =>
-          `<button class="bpchip ${open === "defend" && R.type === v ? "on" : ""}" data-a="bpReac" data-v="${esc(v)}" ${dis.has(v) ? `disabled title="${esc(l)} is disabled by a status effect"` : ""}>${esc(l)}${dz(v) ? ` <span class="bpw">${dz(v)}</span>` : ""}</button>`
+          `<button class="bpchip ${open === "defend" && R.type === v ? "on" : ""}" data-a="bpReac" data-v="${esc(v)}" ${dis.has(v) && !ruleFree() ? `disabled title="${esc(l)} is disabled by a status effect"` : ""}>${esc(l)}${dz(v) ? ` <span class="bpw">${dz(v)}</span>` : ""}</button>`
       )
       .join(
         ""
@@ -370,10 +380,12 @@ function bpAct(s) {
   } else {
     const ab = bpAbilList();
     h = `<div class="bpchips">${BP_ACTS.filter(([k]) => offs.some(([v]) => v === k))
-      .map(([k, l]) => chip(k, l, dis.has(k) ? l + " is disabled by a status effect" : "", dz(k)))
+      .map(([k, l]) =>
+        chip(k, l, gone || (dis.has(k) && !ruleFree() ? l + " is disabled by a status effect" : ""), dz(k))
+      )
       .join(
         ""
-      )}${spells.length ? chip("spell", "Spell…") : ""}${specials.length ? chip("special", "Special…") : ""}${chip("sens", "Sensitivity", "", C.dice.SEN ? "d" + C.dice.SEN : "")}${ab.length || bpStates(s).length ? chip("abil", "Abilities" + (ab.length ? " · " + ab.length : "")) : ""}</div>`;
+      )}${spells.length ? chip("spell", "Spell…", gone) : ""}${specials.length ? chip("special", "Special…", gone) : ""}${chip("sens", "Sensitivity", "", C.dice.SEN ? "d" + C.dice.SEN : "")}${ab.length || bpStates(s).length ? chip("abil", "Abilities" + (ab.length ? " · " + ab.length : ""), gone) : ""}</div>`;
     if (open === "sens") h += bpSens(s);
     else if (open === "abil") h += bpAbil(s);
     else if (open && open !== "defend") h += bpCompose(s, open, spells, specials, reac);
@@ -484,15 +496,23 @@ function bpCompose(s, open, spells, specials, reac) {
       : T.length > 1
         ? T.length + " targets"
         : "";
-  const blk = offensive && T.length ? rangeBlock(key || "ATT", /^T?SPELL:/.test(R.type)) : "";
+  const look = rollLook(s); // what stops it (rollgate.js)
   const lab = (rollTypeOptions().find(([v]) => v === R.type) || [, RNAME[R.type] || "Roll"])[1];
   const ovr = R.override && R.ovr ? "d" + R.ovr : dice;
+  const fireAttr = tip =>
+    look.off
+      ? ` disabled title="${esc(stopTxt((ruleFree() && look.L.find(x => x.hard)) || look.L[0]))}"`
+      : look.free
+        ? ' title="A rule prevents this: it is rolled anyway (Automation: Allow rolls a rule would prevent)"'
+        : tip
+          ? ` title="${esc(tip)}"`
+          : "";
   const roll = `${S2_PARTS.notes ? `<div class="bpnotes">${S2_PARTS.notes}</div>` : ""}
-   ${offensive && T.length && rollImmuneTxt(curSR(), curTraitSpell()) ? `<div class="badline small">✕ ${esc(rollImmuneTxt(curSR(), curTraitSpell()))}</div>` : ""}${blk ? `<div class="badline small">✕ ${esc(blk)}</div>` : ""}${S2_PARTS.warn ? `<div class="bpwarn small">${S2_PARTS.warn}</div>` : ""}
+   ${look.L.map(x => `<div class="badline small">✕ ${esc(stopTxt(x))}</div>`).join("")}${look.may.map(x => `<div class="warnline small">${esc(x)}</div>`).join("")}${S2_PARTS.warn ? `<div class="bpwarn small">${S2_PARTS.warn}</div>` : ""}
    <div class="bpbar2"><div class="obar">${S2_PARTS.noRoll ? '<span class="small muted">No roll needed</span>' : optPeek(s, () => bpSummary(s, offensive, T))}<span class="r">${optPeek(s, rollCostPreview)}${offRollChip()}</span></div>${
      S2_PARTS.noRoll
-       ? `<button class="bpfire" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast ${esc(lab.replace(/ \(.*\)$/, ""))}${tName ? " → " + esc(tName) : ""}</button>`
-       : `<button class="bpfire" data-a="rollCombat"${offLimitHit() ? ' disabled title="The Offensive Roll Limit: six Offensive Rolls already made this turn"' : ""}>Roll ${esc(lab.replace(/ \(.*\)$/, ""))}${ovr ? " " + ovr : ""}${tName ? " → " + esc(tName) : ""}</button>`
+       ? `<button class="bpfire${look.free ? " anyway" : ""}" data-a="rollCombat"${fireAttr("No roll needed: spends the cost and applies the effect")}>${look.free ? "Cast anyway: " : "Cast "}${esc(lab.replace(/ \(.*\)$/, ""))}${tName ? " → " + esc(tName) : ""}</button>`
+       : `<button class="bpfire${look.free ? " anyway" : ""}" data-a="rollCombat"${fireAttr("")}>${look.free ? "Roll anyway: " : "Roll "}${esc(lab.replace(/ \(.*\)$/, ""))}${ovr ? " " + ovr : ""}${tName ? " → " + esc(tName) : ""}</button>`
    }</div>${R.type === "CUR" ? `<div class="bpbtns" style="margin-top:6px"><button class="sm" data-a="bpAddCurse" title="Open Blessings & Curses on ${esc(T.length === 1 ? tabName(T[0]) : tabName(s))}'s Build page to place the Curse">Add a curse${T.length === 1 ? " to " + esc(tabName(T[0])) : ""} ▸</button></div>` : ""}${S2_PARTS.vigil ? `<div class="bpbtns" style="margin-top:6px">${S2_PARTS.vigil}</div>` : ""}${bpResult(s, "c")}`;
   h += step("", roll);
   return `<div class="bpcomp" style="--rkc:${bpRkVar(R.type)}">${h}</div>`;
@@ -849,14 +869,53 @@ function bpDefaults(s) {
   if (bad) R.partPick = 0;
 }
 // the target's default (v0.7.38.0): the last one picked, else someone on an opposing team (at random, then kept), unless the player
-// chose "Nobody"
+// chose "Nobody". A Spell that helps its Target (spellHelps) starts on the last Ally helped, else on the caster; the two are kept apart,
+// so going back to an Attack goes back to the last Opponent
+const AID_SPELLS = new Set(
+  (
+    "Incorporeal|Armory Creation|Phantom Armor|Teleportation|Lucky|Fixed|Hope|Fate Defiance|Levitation|Flight|Accelerate|Haste|" +
+    "Shadow Puppetry|Darkness Dive|False Doll|Invisibility|Unseen Danger|Doppelganger|Don’t Feel A Thing|Detox|Clot|Empower|Heal|Revive|" +
+    "Auto-Revive|Slow Heal|Soothing Aura|Cleanse|Purify|Stillness|Purge|Exonerate|Contraceptive Magic|Innocence|Living Item|Animate Object|" +
+    "Ideal Self|Fashionista|Item Shift|Material Alteration|Weapon Alteration|Perfect Fit|Forge|Replicate|Enhancement|Embiggen|Invigorate|" +
+    "True Doll|False Shapeshifter|Pasteurization|Inter-Dimensional Storage"
+  ).split("|")
+);
+const AID_OTHERS = new Set(["Heart Knight", "Wordless Connection"]); // for somebody else: never the caster
+const spellHelps = ts => !!ts && (AID_SPELLS.has(ts.name) || AID_OTHERS.has(ts.name));
+const vsKind = s => (spellHelps(curTraitSpell()) ? "help" : "foe");
+function vsNote(s) {
+  const t = tabOf(s.roll.vs);
+  if (!t) return;
+  s.ui.vsWas = s.roll.vs;
+  if (vsKind(s) === "foe") s.ui.lastVs = s.roll.vs;
+  else if (t === s || isAlly(t, s)) s.ui.lastAlly = s.roll.vs;
+}
 function bpTargetDefault(s) {
-  const R = s.roll;
+  const R = s.roll,
+    kind = vsKind(s),
+    was = s.ui.vsKind || "foe";
   const ok = t => t && t !== s && !t.status.some(x => x.name === "Hidden");
-  if (R.vs && tabOf(R.vs)) {
-    s.ui.lastVs = R.vs;
-    return;
+  if (kind !== was) {
+    // a target something else set since (a counter, a question's button) stays
+    if (R.vs === (s.ui.vsWas ?? R.vs) && !(R.counter && R.vs === R.counter.vs)) R.vs = "";
+    (s.ui.vsNo = s.ui.vsNo || {})[was] = R.vsNone ? 1 : 0;
+    R.vsNone = s.ui.vsNo[kind] ? 1 : 0;
+    s.ui.vsKind = kind;
   }
+  if (!(R.vs && tabOf(R.vs)) && !R.vsNone && kind === "help") {
+    const others = AID_OTHERS.has(curTraitSpell().name),
+      last = tabOf(s.ui.lastAlly),
+      t =
+        last && !(others && last === s) && (last === s || isAlly(last, s))
+          ? last
+          : others
+            ? TABS.find(x => x !== s && isAlly(x, s))
+            : s;
+    R.vs = t ? TAB_ID(t) : "";
+  }
+  s.ui.vsWas = R.vs;
+  if (R.vs && tabOf(R.vs)) return vsNote(s);
+  if (kind === "help") return;
   if (R.vsNone) return;
   const last = tabOf(s.ui.lastVs);
   if (ok(last)) R.vs = TAB_ID(last);
@@ -865,6 +924,7 @@ function bpTargetDefault(s) {
     if (!O.length) return;
     R.vs = TAB_ID(O[Math.floor(Math.random() * O.length)]);
   }
+  s.ui.vsWas = R.vs;
   s.ui.lastVs = R.vs;
 }
 function bpSelRow(lab, k, L, cur, title, pre, cls, sty) {
@@ -883,7 +943,9 @@ function bpTargetPick(s, selfOK) {
       hp = mb ? tC.hpOf(mb.n) : 0,
       mx = mb ? tC.maxOf(mb.n) : 0,
       hid = t.status.some(x => x.name === "Hidden"),
-      rg = t === s ? "" : rangeBetween(s, t) + (hid ? " · Hidden" : "");
+      rg = [t === s ? "" : rangeBetween(s, t), hid ? "Hidden" : "", downState(t, tC) === "def" ? "Defeated" : ""]
+        .filter(Boolean)
+        .join(" · ");
     return {
       hid,
       h: `<span class="bptn"><b>${esc(t === s ? "Yourself" : tabName(t))}</b><span>${esc(rg)}</span><span class="num">${hp}/${mx} HP</span></span><span class="bphp"><i style="width:${mx ? Math.max(0, Math.min(100, (hp / mx) * 100)) : 0}%"></i></span>`
@@ -1141,7 +1203,7 @@ function bpTgtFrame(s, t, inner) {
 }
 function bpTgtFrame0(s, t, inner) {
   const self = t === s;
-  return `<div class="bptgt${self ? " self" : ""}" style="--tside:${sideColor(sideOf(t))}"><div class="bptgth">${t.id.img ? `<img class="bav" src="${esc(t.id.img)}" alt="">` : `<i class="dot" style="background:var(--tside)"></i>`}<span class="bptgtn"><b>${esc(self ? "Yourself" : tabName(t))}</b></span>${self ? "" : `<span class="bpw">${esc(rangeBetween(s, t))}</span>`}</div>${inner}</div>`;
+  return `<div class="bptgt${self ? " self" : ""}" style="--tside:${sideColor(sideOf(t))}"><div class="bptgth">${t.id.img ? `<img class="bav" src="${esc(t.id.img)}" alt="">` : `<i class="dot" style="background:var(--tside)"></i>`}<span class="bptgtn"><b>${esc(self ? "Yourself" : tabName(t))}</b></span>${downState(t) === "def" ? '<span class="bdef">Defeated</span>' : ""}${self ? "" : `<span class="bpw">${esc(rangeBetween(s, t))}</span>`}</div>${inner}</div>`;
 }
 // Sensitivity: the Zone hit and its source, then Roll; Climax, Masturbate and Expose beside it
 // the Zones a Sensitivity Roll can hit on this character
@@ -1852,7 +1914,7 @@ function bpBody(s) {
     : "";
   return `<section class="bsec bpbody${acting ? (peek ? " peek" : " acting") : ""}${side ? " facing" : ""}">${side}<div class="bsh bpbsh"><span>Your body</span>${seg}</div>${strip}
    ${st || fx ? `<div class="bptags" style="margin:0 0 6px">${st}${fx}</div>` : ""}${fig}
-   <div class="bpbtns" style="margin-top:8px"><button class="sm primary" data-a="endTurn">End Turn ▸</button>${TABS.length > 1 ? `<button class="sm" data-a="endRound" title="End Turn for every character still on this round, then everyone on the highest turn">End Round ▸▸</button>` : ""}${s.cur.inBattle ? `<button class="sm" data-a="endBattle">End Battle</button>` : `<button class="sm" data-a="startBattle">Start Battle</button>`}<button class="sm" data-a="shortRest">Short Rest…</button><button class="sm" data-a="longRest">Long Rest</button><button class="sm" data-a="bpSheet" title="This character's whole sheet">Full sheet ▸</button></div></section>`;
+   <div class="bpbtns" style="margin-top:8px"><button class="sm primary" data-a="endTurn">End Turn ▸</button>${TABS.length > 1 ? `<button class="sm" data-a="endRound" title="End Turn for every character still on this round, then everyone on the highest turn">End Round ▸▸</button>` : ""}${s.cur.inBattle ? `<button class="sm" data-a="endBattle">End Battle</button>` : `<button class="sm" data-a="startBattleAsk">Start Battle</button>`}<button class="sm" data-a="shortRest">Short Rest…</button><button class="sm" data-a="longRest">Long Rest</button><button class="sm" data-a="bpSheet" title="This character's whole sheet">Full sheet ▸</button></div></section>`;
 }
 
 const BP_ACT = {
@@ -1969,7 +2031,7 @@ const BP_ACT = {
     const v = el.dataset.v;
     ST.roll.vs = v;
     ST.roll.vsNone = v ? 0 : 1;
-    if (v) ST.ui.lastVs = v;
+    vsNote(ST);
     commit();
   },
   bpSel(el) {
@@ -1981,7 +2043,7 @@ const BP_ACT = {
     if (k === "weapon") ST.roll.weaponPick = 1;
     if (k === "vs") {
       ST.roll.vsNone = el.value ? 0 : 1;
-      if (el.value) ST.ui.lastVs = el.value;
+      vsNote(ST);
     }
     commit();
   },

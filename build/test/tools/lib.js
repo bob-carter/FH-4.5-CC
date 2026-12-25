@@ -1,7 +1,7 @@
 render=function(){ C=compute(ST); }; persist=function(){};
 const modal=document.getElementById("modal"); new MutationObserver(()=>{ if(!modal.hidden){ const b=document.getElementById("dlgOk"); if(b) b.click(); } }).observe(modal,{attributes:true,attributeFilter:["hidden"]});
 const entry=(n,b)=>E.find(x=>x.n===n&&(b?x.b===b:x.b!=="Item"));
-function reset(){ TABS.length=0; ENC={groups:[],rel:{}}; for(const k in AUTO) if(typeof AUTO[k]==="boolean") AUTO[k]=true; AUTO.armorSpread="lowCD"; }
+function reset(){ TABS.length=0; ENC={groups:[],rel:{}}; for(const k in AUTO) if(typeof AUTO[k]==="boolean") AUTO[k]=k!=="ruleFree"; AUTO.armorSpread="lowCD"; }
 function mk(name,type,gen){ const s=newState(); s.id.name=name; s.id.type=type||"Heroine"; s.id.genitals=gen||"Pussy"; if(type==="Enemy"&&s.enemy) s.enemy.cat="Devil"; openTab(s,true); encNormalize(); return s; }
 function give(st,e,o){ if(typeof e==="string") e=entry(e); if(!e) throw new Error("no entry "+e); const rec=Object.assign({id:uid(),key:e.key,tier:0,tier2:0,v:0,k:{},c:{},on:true},o||{});
   if(e.b==="Item"){ Object.assign(rec,{eq:true,qty:1},o||{}); st.items.push(rec); return rec; }

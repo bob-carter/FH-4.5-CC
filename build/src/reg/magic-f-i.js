@@ -93,14 +93,25 @@ REG("False Doll", {
   // rolls at someone with decoys (flags.decoy: "lose" = a miss removes the Dolls, "keep" = it doesn't): the decoy roll
   always: {
     block(st) {
-      delete st.roll._dollGo;
-      delete st.roll._dollMiss;
+      if (!ROLL_PEEK) {
+        delete st.roll._dollGo;
+        delete st.roll._dollMiss;
+      }
       if (st.cur.dollOf) return ["False Doll", "A Doll can't interact with anything: it only changes Position"];
       const k = st.roll.type || "";
       if (!OFFR.includes(k) && !k.startsWith("SPELL") && !k.startsWith("SR:")) return;
       const T = rollTargets(),
         many = T.length > 1 || ["group", "omni", "near", "whirl"].includes(rollMode());
       if (!T.length) return;
+      if (ROLL_PEEK) {
+        const own = T.map(t => (t.cur.dollOf ? tabOf(t.cur.dollOf) : t)).find(
+            o => o && o !== st && !isAlly(o, st) && dollFx(o)
+          ),
+          e = own && dollFx(own);
+        if (e && !immuneTo(st, e.name) && !cursedSeen(st, own))
+          peekMay(e.name + ": a die decides whether the Original is found (" + (e.dolls | 0) + " left)");
+        return;
+      }
       if (many) {
         const fam = new Set(
           T.map(t => (t.cur.dollOf ? tabOf(t.cur.dollOf) : t)).filter(o => o && dollFx(o) && !isAlly(o, st))
@@ -129,7 +140,7 @@ REG("False Doll", {
       if (!e) return;
       if (immuneTo(st, e.name) || cursedSeen(st, t))
         return t !== T[0] ? [e.name, tabName(st) + " sees that it is only a Doll"] : undefined;
-      const w = dollRoll(st, t, e, 1, false);
+      const w = ruleFree() ? "" : dollRoll(st, t, e, 1, false);
       if (!w) {
         st.roll.vs = TAB_ID(t);
         return;
@@ -266,6 +277,7 @@ REG("Fatigue", {
       if (
         (spell || ts) &&
         TABS.some(t => t !== st && !isAlly(t, st) && hasName(t, "Fatigue") && reachOf(t, "Fatigue").includes(st)) &&
+        !peekMay("Fatigue: Resistance 50, or this Spell costs double Mana") &&
         !resCheck(st, 50, "Fatigue")
       ) {
         specialChance(st, "Stunted", "Fatigue");
@@ -1040,7 +1052,12 @@ REG("Heartthrob", {
     actGate(st, key, spell, ts, T) {
       for (const t of T) {
         if (isAlly(t, st)) continue;
-        if (fxNamed(t, "Heartthrob") && reachOf(t, "Heartthrob").includes(st) && !resCheck(st, 50, "Heartthrob")) {
+        if (
+          fxNamed(t, "Heartthrob") &&
+          reachOf(t, "Heartthrob").includes(st) &&
+          !peekMay("Heartthrob: Resistance 50 against " + tabName(t) + ", or the action is lost") &&
+          !resCheck(st, 50, "Heartthrob")
+        ) {
           let v = "";
           if (t.cur.heartVul !== t.cur.turn) {
             v = specialChance(st, "Vulnerable", "Heartthrob");

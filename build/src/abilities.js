@@ -21,6 +21,11 @@ const AUTO_INFO = [
         "At most six Offensive Rolls a turn (Spells included); free rolls from Traits and rolls in place of a reaction don't count. Off: the counter still shows, but nothing is refused."
       ],
       [
+        "ruleFree",
+        "Allow rolls a rule would prevent",
+        "Off (default): when a rule stops a roll (out of range, a Disabled roll, a Held item, a taunt, being Defeated …), the panel says why and the Roll button is off. On: it still says why, but the button becomes Roll anyway. AP and Mana are still spent, down to 0, and the Combat Log notes the rule that was ignored."
+      ],
+      [
         "askLanded",
         "Ask whether a roll landed (single sheet)",
         "When an Offensive Roll or Spell has no target on another sheet, ask whether it hit, so on-hit Traits (Mana Drip, Life Drain, Tension Relief, Weapon Mastery, Double Cast, Stylish Finisher…) can apply."
@@ -210,6 +215,7 @@ AUTO.sensAuto = false;
 AUTO.dnAuto = false;
 AUTO.peOffer = false;
 AUTO.corrTrack = false; // opt-in
+AUTO.ruleFree = false; // opt-in (rollgate.js); "Turn all on" leaves it as it is
 AUTO.armorSpread = "lowCD"; // a choice, not a switch (armorSpreadPick)
 // the defaults, before saved settings load (the new layout's Automation dialog marks what differs and can reset)
 const AUTO_DEF = Object.assign({}, AUTO);
@@ -620,7 +626,7 @@ function useAbility(n, inputs) {
   return rapePays(ST, n, () => soterWatch(ST, () => useAbilityNow(n, inputs)));
 }
 function useAbilityNow(n, inputs) {
-  if (defeatGate(ST)) {
+  if (defeatGate(ST) && !ruleFree()) {
     note(defeatGate(ST) + ".");
     return;
   }
@@ -757,7 +763,7 @@ const ABIL_ACT = {
   },
   autoAll(el) {
     const v = el.dataset.v === "1";
-    for (const k in AUTO) if (typeof AUTO[k] === "boolean") AUTO[k] = v; // drop-downs keep their choice
+    for (const k in AUTO) if (typeof AUTO[k] === "boolean" && !(v && k === "ruleFree")) AUTO[k] = v; // drop-downs keep their choice
     persist();
     render();
     openAutoSettings();

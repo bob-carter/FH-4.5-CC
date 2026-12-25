@@ -471,7 +471,9 @@ Object.assign(ACT, {
     const p = document.querySelector(`#modal .bautog[data-g="${el.dataset.g}"]`);
     if (!p) return;
     const v = el.dataset.v === "1";
-    p.querySelectorAll('[data-a="autoSet"]').forEach(c => (AUTO[c.dataset.k] = v));
+    p.querySelectorAll('[data-a="autoSet"]').forEach(c => {
+      if (!(v && c.dataset.k === "ruleFree")) AUTO[c.dataset.k] = v;
+    });
     persist();
     render();
     openAutoSettings();

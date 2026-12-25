@@ -130,6 +130,7 @@ dice, modifiers and notes. Nothing derived is stored.
 - `compact.js`: compact view
 - `examples.js`: example encounters
 - `charfile.js`: character files (import / export, `readImport`)
+- `rollgate.js`: `rollStops`, the one check of what stops a roll (the roll panel and `doCombatRoll` both use it), `ruleFree`
 - `actions.js`: `commit`, the log, `doCombatRoll`
 - `actions-sens.js`: Sensitivity rolls, statuses, climax, rest, `endTurn`
 - `actions-events.js`: event delegation (`ACT`), saves, boot

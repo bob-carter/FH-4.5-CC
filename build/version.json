@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.1.0",
+  "version": "0.8.2.0",
   "changelog": [
+    {
+      "v": "0.8.2.0",
+      "date": "2026-12-25",
+      "notes": [
+        "The roll panel says what stops a roll before you press it (out of range, a Disabled roll, a Held Item, a used-up limit, not enough Mana, Defeated …) and the Roll button is off. Nothing is spent on a roll that can't be made. What a Resistance Roll or a die decides is shown as “May be lost”.",
+        "New Automation setting, “Allow rolls a rule would prevent” (off by default): the reason still shows, but the button becomes Roll anyway. AP and Mana are still spent, down to 0, and the Combat Log notes the rule that was ignored. “Turn all on” leaves this one alone.",
+        "Taunts: the cost shows the AP that ignoring one takes, and with too little AP the roll is stopped instead of the Action being lost. A taunt ends when the one who made it is Defeated, its bonus with it.",
+        "HP that was never handed out shows in Live stats and on Body & Pleasure with “Spread it for me” (half to the Main Body, a tenth to each other part), and Start Battle asks about it (not for Enemies).",
+        "Defeated characters are marked on their tab, in the target list, on the target and on their own sheet, with their Actions greyed out, and the Combat Log notes it. A Heroine at 0 Main Body HP who isn't Defeated yet is marked too.",
+        "Spells that help (Heal, Cleanse, Flight, Invisibility …) start on the last Ally you helped, or on yourself; an Attack goes back to the last Opponent.",
+        "The pop-up cards moved to the bottom corner (above the Roll bar on a phone) and let clicks and drags through."
+      ]
+    },
     {
       "v": "0.8.1.0",
       "date": "2026-12-25",

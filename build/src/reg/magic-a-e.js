@@ -268,7 +268,9 @@ REG("Animate Object", {
       const k = st.roll.type || "";
       if (!st.cur.jerked || (!OFFR.includes(k) && !/^(T?SPELL|SR):/.test(k))) return;
       const by = st.cur.jerked;
+      if (peekMay("Animate Object: jerked around by " + by + ", this Action will fail (−1 AP)")) return;
       delete st.cur.jerked;
+      if (ruleFree()) return;
       if (auto("actAP") && st.cur.ap > 0) st.cur.ap--;
       return ["Animate Object", "Jerked around by " + by + ": the Action Fails (−1 AP)"];
     },
@@ -2155,6 +2157,15 @@ REG("Exonerate", {
     return tabName(t) + " may choose a Curse to remove" + (I.length ? " · choose what to remove from their Items" : "");
   }
 });
+// the taunt this roll would go against: {e, by, ap: the AP that ignores it, 0 when it can't be ignored}, else null. Come Get Some:
+// Opponents can ignore the taunt by spending 1 AP (then for the rest of that turn)
+function tauntNow(st, key, spell, T) {
+  const e = fxFlag(st, "taunt"),
+    by = e && tabOf(e.flags.taunt);
+  if (!by || !(OFFR.includes(key) || spell) || !T.some(t => t !== by && !isAlly(t, st))) return null;
+  if (e.flags.ignoreAP && e.flags.ignored === st.cur.turn) return null;
+  return { e, by, ap: e.flags.ignoreAP | 0 };
+}
 REG("Eyes On Me", {
   order: 5,
   // strength: the tier's 20 / 40 / 60 / 80 / 100 plus the caster's Attack or Lewd modifier (the higher)
@@ -2175,22 +2186,37 @@ REG("Eyes On Me", {
   always: {
     // Offensive Rolls and Spells only at the caster
     actGate(st, key, spell, ts, T) {
-      const e = fxFlag(st, "taunt");
-      if (!e || !(OFFR.includes(key) || spell)) return;
-      const by = tabOf(e.flags.taunt);
-      if (by && T.some(t => t !== by && !isAlly(t, st))) {
-        // Come Get Some: Opponents can ignore the taunt by spending 1 AP (then for the rest of that turn)
-        if (e.flags.ignoreAP) {
-          if (e.flags.ignored === st.cur.turn) return;
-          if ((st.cur.ap | 0) >= 1 + (e.flags.ignoreAP | 0)) {
-            st.cur.ap -= e.flags.ignoreAP;
-            e.flags.ignored = st.cur.turn;
-            log(e.name, tabName(st) + " ignores the taunt (−" + e.flags.ignoreAP + " AP)");
-            return;
-          }
-        }
-        return e.name + ": " + tabName(st) + " can only target " + tabName(by);
-      }
+      const x = tauntNow(st, key, spell, T);
+      if (!x) return;
+      if (!x.ap || (st.cur.ap | 0) < 1 + x.ap)
+        return (
+          x.e.name +
+          ": " +
+          tabName(st) +
+          " can only target " +
+          tabName(x.by) +
+          (x.ap ? " (ignoring it costs " + x.ap + " AP more)" : "")
+        );
+      if (ROLL_PEEK) return;
+      st.cur.ap -= x.ap;
+      x.e.flags.ignored = st.cur.turn;
+      log(x.e.name, tabName(st) + " ignores the taunt (−" + x.ap + " AP)");
+    },
+    // a taunt ends when the one who made it is Defeated (user ruling 2026-12-25), its bonus with it: every effect that forces a Target
+    sync(st) {
+      fxList(st)
+        .filter(e => e.flags && e.flags.taunt)
+        .forEach(e => {
+          const by = tabOf(e.flags.taunt);
+          if (!by || by === st || !by.cur.inBattle || !defeatedNow(by)) return;
+          fxEnd(st, e, tabName(by) + " is Defeated");
+          st.log.unshift({
+            title: e.name + " ended",
+            body: tabName(by) + " is Defeated",
+            turn: st.cur.turn,
+            t: Date.now()
+          });
+        });
     },
     // once per turn, at the start of their turn: Resistance against its strength; breaking free ends the Spell
     turnStart(st, notes) {
@@ -2392,8 +2418,8 @@ REG("Doppelganger", {
   always: {
     // "An Oblivious Opponent cannot make any Actions against them. A Suspicious Opponent … Roll a 2 Sided Dice first"
     block(st) {
-      delete st.roll._dopOut;
-      if (!TABS.some(t => t !== st && dopFx(t))) return;
+      if (!ROLL_PEEK) delete st.roll._dopOut;
+      if (!TABS.some(t => t !== st && dopFx(t)) || (ruleFree() && !ROLL_PEEK)) return;
       const k = st.roll.type || "",
         ts = curTraitSpell();
       if (!OFFR.includes(k) && !k.startsWith("SPELL") && !k.startsWith("SR:") && !ts) return;
@@ -2402,6 +2428,14 @@ REG("Doppelganger", {
         T = all.filter(t => dopAware(st, t));
       if (!T.length) return;
       const many = all.length > 1 || ["group", "omni", "near", "whirl"].includes(rollMode());
+      if (ROLL_PEEK) {
+        const N = T.filter(t => dopAware(st, t) === "Oblivious");
+        if (N.length === all.length) return ["Doppelganger", dopStop(st, N[0]).txt];
+        T.filter(t => !N.includes(t)).forEach(t =>
+          peekMay("Doppelganger: Suspicious of " + tabName(t) + ", a d2 decides whether they Act")
+        );
+        return;
+      }
       if (many) {
         const out = T.map(t => [t, dopStop(st, t)]).filter(x => x[1]);
         if (!out.length) return;

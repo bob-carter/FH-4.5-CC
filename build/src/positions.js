@@ -365,7 +365,7 @@ function moveHeld(st) {
 }
 // a costed move by st relative to target group tg
 async function moveTo(st, tg, to) {
-  if (defeatGate(st)) {
+  if (defeatGate(st) && !ruleFree()) {
     note(defeatGate(st) + ".");
     return;
   }

@@ -54248,5 +54248,81 @@
    "b": "Magic",
    "q": "How the hell is that pile of junk still working?! High Tech Items can be forced into an usable state even if they are Reduced to 0 ID. This brute force method can even be used on Characters with the following to Negate All Zero HP Body Part Consequences."
   }
+ ],
+ "v802.range": [
+  {
+   "r": "Add an automation setting that allows the player to make a roll even when a rule should prevent it.",
+   "d": "2026-12-25"
+  },
+  {
+   "r": "Build all five (the panel says why a roll is stopped before it is pressed; the button is off, or Roll anyway with the setting on).",
+   "d": "2026-12-25"
+  }
+ ],
+ "v802.disabled": [
+  {
+   "r": "Add an automation setting that allows the player to make a roll even when a rule should prevent it.",
+   "d": "2026-12-25"
+  }
+ ],
+ "v802.hard": [
+  {
+   "r": "Build all five (the panel says why a roll is stopped before it is pressed; the button is off, or Roll anyway with the setting on).",
+   "d": "2026-12-25"
+  }
+ ],
+ "v802.lookOnly": [
+  {
+   "r": "Build all five (the panel says why a roll is stopped before it is pressed; the button is off, or Roll anyway with the setting on).",
+   "d": "2026-12-25"
+  }
+ ],
+ "v802.held": [
+  {
+   "r": "Build all five (the panel says why a roll is stopped before it is pressed; the button is off, or Roll anyway with the setting on).",
+   "d": "2026-12-25"
+  }
+ ],
+ "v802.taunt": [
+  {
+   "q": "Opponents can ignore their taunt by spending 1 AP.",
+   "b": "Body"
+  },
+  {
+   "r": "Build all five (the panel says why a roll is stopped before it is pressed; the button is off, or Roll anyway with the setting on).",
+   "d": "2026-12-25"
+  }
+ ],
+ "v802.tauntEnd": [
+  {
+   "r": "Taunt should end when the taunter is defeated.",
+   "d": "2026-12-25"
+  }
+ ],
+ "v802.hp": [
+  {
+   "q": "All HP earned from Level Up Bonuses can be freely distributed to any of their Body Parts.",
+   "b": "Base"
+  },
+  {
+   "r": "Build all five (Spread it for me: half to the Main Body, a tenth to each other part, Extra Parts at least 1 HP).",
+   "d": "2026-12-25"
+  }
+ ],
+ "v802.down": [
+  {
+   "q": "Villains, Distinguished, and Enemies are Defeated upon their Main Body HP reaching Zero.",
+   "b": "Base"
+  },
+  {
+   "q": "Heroine is Defeated at 1000 PP",
+   "b": "Base"
+  }
+ ],
+ "v802.aid": [
+  {
+   "r": "Build all five (helpful Spells start on the last Ally helped, or yourself; the last enemy is remembered separately).",
+   "d": "2026-12-25"
+  }
  ]
 }

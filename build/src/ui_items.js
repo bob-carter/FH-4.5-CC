@@ -525,7 +525,7 @@ function useItemNow(i) {
     o.stored
   )
     return; // use.carried: works from the Inventory (S.P.L.U.R.T)
-  if (defeatGate(ST)) {
+  if (defeatGate(ST) && !ruleFree()) {
     note(defeatGate(ST) + ".");
     return;
   }

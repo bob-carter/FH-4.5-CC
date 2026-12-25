@@ -1484,6 +1484,65 @@ function moreBattleEnd(st) {
   regFire("battleEnd@out", st);
 }
 // a Spell's Mana after the casting options (castCost: Lock On, Malignus)
+// ---- the HP pool (a level's HP is "freely distributed to any of their Body Parts"): what the parts' Max HP leave of it, over 0 still to
+// give out, under 0 more than there is; 0 when the sheet sets each part's Max itself
+function hpToGive(st, c) {
+  c = c || computeFor(st);
+  if (c.hpCap || (st.cur && st.cur.dupOf) || (st.cur.blur && st.cur.blur.hpMax)) return 0;
+  return (c.stats.HP | 0) - c.parts.reduce((a, p) => a + (st.hpMax[p.n] ?? p.def), 0);
+}
+// hand it all out in the shape of the Default 200 (half to the Main Body, a tenth to each other part). An Extra Part (Default 1 HP)
+// gets its 1 HP; what doesn't divide goes to the Main Body. A part at full HP stays full
+function hpSpread(st) {
+  const c = computeFor(st);
+  if (!hpToGive(st, c)) return "";
+  const P = c.parts,
+    small = P.filter(p => p.def <= 1),
+    big = P.filter(p => p.def > 1),
+    total = (c.stats.HP | 0) - small.length,
+    w = big.reduce((a, p) => a + p.def, 0);
+  if (!big.length || total < big.length) return "";
+  const mb = big.find(p => p.n === "Main Body") || big[0],
+    max = {};
+  small.forEach(p => (max[p.n] = 1));
+  big.forEach(p => (max[p.n] = Math.max(1, fl((total * p.def) / w))));
+  max[mb.n] += c.stats.HP - Object.values(max).reduce((a, v) => a + v, 0);
+  P.forEach(p => {
+    const full = c.hpOf(p.n) >= c.maxOf(p.n);
+    st.hpMax[p.n] = max[p.n];
+    st.hp[p.n] = full ? max[p.n] : Math.min(c.hpOf(p.n), max[p.n]);
+  });
+  return P.map(p => p.n + " " + max[p.n]).join(", ");
+}
+const hpGiveTxt = d => (d > 0 ? d + " HP not handed out" : -d + " HP more than the pool");
+const hpGiveHTML = (st, c) => {
+  const d = hpToGive(st, c);
+  return d
+    ? `<div class="hpgive"><span>${hpGiveTxt(d)}</span><button class="sm" data-a="hpSpread" title="Half to the Main Body, a tenth to each other part (the shape of the default 200). You can change it on Body & Pleasure.">Spread it for me</button></div>`
+    : "";
+};
+// the Defeated get one line in the log when it happens (every commit: reg/core.js)
+function downMark(st) {
+  const d = !!(st.cur && st.cur.inBattle && defeatedNow(st));
+  if (d === !!(st.cur && st.cur.downSaid)) return;
+  if (!d) return delete st.cur.downSaid;
+  st.cur.downSaid = 1;
+  st.log.unshift({
+    title: "Defeated",
+    body: "no Actions for the rest of the battle",
+    turn: st.cur.turn,
+    t: Date.now()
+  });
+}
+// "def": Defeated; "zero": a Heroine whose Main Body is at 0 HP but who isn't Defeated yet; "" otherwise
+function downState(st, c) {
+  if (defeatedNow(st)) return "def";
+  c = c || computeFor(st);
+  return st.id.type === "Heroine" && c.maxOf("Main Body") > 0 && c.hpOf("Main Body") <= 0 && !defeatVerdict(st, c)
+    ? "zero"
+    : "";
+}
+
 function castExtras(c, tp) {
   return regReduce("castCost", ST, c, tp);
 }
