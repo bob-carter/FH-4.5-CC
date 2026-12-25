@@ -52568,5 +52568,483 @@
    "b": "Body",
    "q": "A strange Mushroom from a strange being. Fully Restores SP. Does nothing when Consumed by Any Character with Funga."
   }
+ ],
+ "v308.ranges": [
+  {
+   "b": "Magic",
+   "q": "The ability to channel Elementals can be trained to go beyond merely Imbuing. Those with the will or knowledge can expand the influence of an Elemental to directly affect their surroundings."
+  },
+  {
+   "b": "Magic",
+   "q": "Many Elemental Traits below use the Target Range Rules of Spells and are capable of Targeting Characters or Items of Any Position, but are not Spells themselves."
+  },
+  {
+   "b": "Magic",
+   "q": "Target Range Single-Target A Single-Target Costs 1 AP. Only One Character or Item can be selected. Area-of-Effect (AOE) An Area-of-Effect (AOE) will Target All Characters or Items within a Group at the Cost of 2 AP. Omni An Omni will Target All Characters or Items at the Cost of 4 AP. The Caster can exclude themselves if they wish."
+  },
+  {
+   "b": "Magic",
+   "q": "Each Advanced Technique will Require the possession of the Elemental it focuses on."
+  }
+ ],
+ "v308.require": [
+  {
+   "b": "Magic",
+   "q": "Each Advanced Technique will Require the possession of the Elemental it focuses on."
+  },
+  {
+   "b": "Magic",
+   "q": "Pyrokinesis | Incendium"
+  },
+  {
+   "b": "Magic",
+   "q": "Electrokinesis | Fulgur"
+  },
+  {
+   "b": "Magic",
+   "q": "Glaciokinesis | Glacialis"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requires Heat Wave"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Microwave"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requires Cold Front"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Frostbite"
+  }
+ ],
+ "v308.heatWave": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Single-Target / AOE / Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "Make them sweat! Greatly spike the temperature to Inflict a Guaranteed Mana Burn or Flushed. The swelling heat is enough to Remove Frigid and Chilled from All Body Parts from those caught in the haze."
+  }
+ ],
+ "v308.microwave": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requires Heat Wave"
+  },
+  {
+   "b": "Magic",
+   "q": "Hot enough to cook steak right on the hood of a car. Both Penalties from Glacialis and Ice are Removed after 1 Turn. This affects both the Character Themselves and Anybody Near who remains within range of Microwave."
+  }
+ ],
+ "v308.sunSpot": [
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Microwave"
+  },
+  {
+   "b": "Magic",
+   "q": "Drunk on vitamin D. All Near Characters in range of Microwave with Max Total CD higher than 80 will suffer Struggle and Resistance Roll Penalties. Those with Any Means to Reduce Incendium Damage or possess Glacialis are Immune."
+  },
+  {
+   "b": "Magic",
+   "q": "Max Total CD - 80 = Struggle & Resistance Penalty"
+  }
+ ],
+ "v308.desert": [
+  {
+   "b": "Magic",
+   "q": "Desertification Active | Neutral Action | Single-Target / AOE / Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "Nothing but dust and rancid goods. Everything Imbued with Nympha on the Character is Removed and All Effects from Fluids in their Inventory are rendered useless. They are not Destroyed, but their Effects will be Permanently Removed. This includes:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Liquid Consumable"
+  },
+  {
+   "b": "Magic",
+   "q": "- Concoction"
+  },
+  {
+   "b": "Magic",
+   "q": "- Milk"
+  },
+  {
+   "b": "Magic",
+   "q": "It even works on Semen. Desertification will cause Any Character under its Effect for the Next 2 Turns to have a ‘Dry Ejaculation’. They will still have their PP Reduced upon Ejaculation and take Sexually Damage if it was Forced, but will fail to release Semen or suffer Any Sensitivity Penlites."
+  },
+  {
+   "b": "Magic",
+   "q": "Only Liquids carried in a Thermos, Milk preserved by Cold Storage, or Liquids within the Inventory of a Character with Glacialis are Immune."
+  }
+ ],
+ "v308.dryEjac": [
+  {
+   "b": "Magic",
+   "q": "It even works on Semen. Desertification will cause Any Character under its Effect for the Next 2 Turns to have a ‘Dry Ejaculation’. They will still have their PP Reduced upon Ejaculation and take Sexually Damage if it was Forced, but will fail to release Semen or suffer Any Sensitivity Penlites."
+  }
+ ],
+ "v308.explosive": [
+  {
+   "b": "Magic",
+   "q": "Active | Combat Spell Or Energy Blast Must Have Only Incendium Imbued"
+  },
+  {
+   "b": "Magic",
+   "q": "EXPLOSION!"
+  },
+  {
+   "b": "Magic",
+   "q": "Fire has been the bringer of destruction since the day man was gifted with its brilliance. Incendium Spell Damage for a Power Cast can be increased to Sextuple in exchange for also increasing the Mana Cost to Triple."
+  }
+ ],
+ "v308.superHeated": [
+  {
+   "b": "Magic",
+   "q": "Passive | Physical Attacks Must Have Only Incendium Imbued"
+  },
+  {
+   "b": "Magic",
+   "q": "Red hot! Melee Weapons with Deadly Shape will never Falter while Imbued with Incendium."
+  }
+ ],
+ "v308.hotBlooded": [
+  {
+   "b": "Magic",
+   "q": "Hot Blooded Passive"
+  },
+  {
+   "b": "Magic",
+   "q": "AAAAAA! Anything that Cost SP will be Halved (Rounded Down)."
+  }
+ ],
+ "v308.trueSoul": [
+  {
+   "b": "Magic",
+   "q": "True 🜍 Maniplation Passive"
+  },
+  {
+   "b": "Magic",
+   "q": "The will of the Soul. The Weight of 🜍 is Reduced to Zero and can be used infinitely."
+  }
+ ],
+ "v308.path": [
+  {
+   "b": "Magic",
+   "q": "Passive | Must Have Only Fulgur Imbued"
+  },
+  {
+   "b": "Magic",
+   "q": "Negative to positive. Automatically Succeed when Targeting the following with Any Fulgur Imbued Offensive Roll:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Any Metal Item"
+  },
+  {
+   "b": "Magic",
+   "q": "- Any Body Part Equipped with a Metal or High Tech Item"
+  },
+  {
+   "b": "Magic",
+   "q": "- The Main Body of a Wet Character"
+  },
+  {
+   "b": "Magic",
+   "q": "- Superionic Ice"
+  },
+  {
+   "b": "Magic",
+   "q": "- Any Cybernetic Body Part"
+  },
+  {
+   "b": "Magic",
+   "q": "- Any Body Part of a Character with Metallic Frame"
+  },
+  {
+   "b": "Magic",
+   "q": "- Anything with a Positive Charge"
+  }
+ ],
+ "v308.pathOnly": [
+  {
+   "b": "Magic",
+   "q": "Beware; as long as the Character they are Targeting has anything that can Activate Path of Least Resistance, they will be incapable of Targeting Anything Else. They cannot even Target a Character if they possess nothing that would attract Fulgur as long as they are Near Another Character who does."
+  }
+ ],
+ "v308.circuit": [
+  {
+   "b": "Magic",
+   "q": "Complete Circuit Passive | Must Have Only Fulgur Imbued"
+  },
+  {
+   "b": "Magic",
+   "q": "A shock to the whole system. Single-Target Fulgur Attack or Lewd Actions affect All Body Parts. The Targeted Body Part will always receive Full Damage, but the Remaining Body Parts will receive a Damage Modifier based on Elevation Level of the Target."
+  },
+  {
+   "b": "Magic",
+   "q": "| Damage Modifier"
+  },
+  {
+   "b": "Magic",
+   "q": "Airborne | x1"
+  },
+  {
+   "b": "Magic",
+   "q": "Floating | ÷2"
+  },
+  {
+   "b": "Magic",
+   "q": "Grounded | ÷4"
+  },
+  {
+   "b": "Magic",
+   "q": "Subsurface | ÷8"
+  }
+ ],
+ "v308.strikeDown": [
+  {
+   "b": "Magic",
+   "q": "Strike Down Passive | Must Have Only Fulgur Imbued"
+  },
+  {
+   "b": "Magic",
+   "q": "Send them crashing back to Earth. Fulgur Attack or Lewd Actions will make an Airborne Target go into Freefall."
+  }
+ ],
+ "v308.generator": [
+  {
+   "b": "Magic",
+   "q": "Generator Passive"
+  },
+  {
+   "b": "Magic",
+   "q": "You are your own battery. Not only are Rolls for Power Armor and Transformative Mech Suit no longer have a Mana Cost, but Any Spells Cast from High Tech Items will have Zero Mana Cost."
+  }
+ ],
+ "v308.ghostItem": [
+  {
+   "b": "Magic",
+   "q": "Ghost In The Machine Active | Neutral Action | Single-Target"
+  },
+  {
+   "b": "Magic",
+   "q": "How the hell is that pile of junk still working?! High Tech Items can be forced into an usable state even if they are Reduced to 0 ID. This brute force method can even be used on Characters with the following to Negate All Zero HP Body Part Consequences."
+  },
+  {
+   "b": "Magic",
+   "q": "Be aware this is only a temporary measure. Any further Damage will push the Item or Body Part into the Negatives. Once the Battle has concluded, Ghost In The Machine will be incapable of keeping the Item or Body Part functional anymore and cannot be used again until their ID or HP is at Least Zero."
+  }
+ ],
+ "v308.ghostBody": [
+  {
+   "b": "Magic",
+   "q": "How the hell is that pile of junk still working?! High Tech Items can be forced into an usable state even if they are Reduced to 0 ID. This brute force method can even be used on Characters with the following to Negate All Zero HP Body Part Consequences."
+  },
+  {
+   "b": "Magic",
+   "q": "How the hell is that pile of junk still working?! High Tech Items can be forced into an usable state even if they are Reduced to 0 ID. This brute force method can even be used on Characters with the following to Negate All Zero HP Body Part Consequences. - Cybernetics"
+  },
+  {
+   "b": "Magic",
+   "q": "How the hell is that pile of junk still working?! High Tech Items can be forced into an usable state even if they are Reduced to 0 ID. This brute force method can even be used on Characters with the following to Negate All Zero HP Body Part Consequences. - Cybernetics - Metallic Frame"
+  },
+  {
+   "b": "Magic",
+   "q": "- R.A.P.E"
+  },
+  {
+   "b": "Magic",
+   "q": "- Transformative Mech Suit"
+  },
+  {
+   "b": "Magic",
+   "q": "- Tool Conversion: War Trophy (Robotification Only)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Tool Conversion: Perverse Palladium (Robotification Only)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Tool Conversion: Battery Bitch"
+  },
+  {
+   "b": "Magic",
+   "q": "Be aware this is only a temporary measure. Any further Damage will push the Item or Body Part into the Negatives. Once the Battle has concluded, Ghost In The Machine will be incapable of keeping the Item or Body Part functional anymore and cannot be used again until their ID or HP is at Least Zero."
+  }
+ ],
+ "v308.battery": [
+  {
+   "b": "Magic",
+   "q": "Battery Charge Passive"
+  },
+  {
+   "b": "Magic",
+   "q": "Expanded capacity. Charge limit is increased to Six."
+  }
+ ],
+ "v308.hyper": [
+  {
+   "b": "Magic",
+   "q": "Hyper Impulse Active | Neutral Action | Single-Target"
+  },
+  {
+   "b": "Magic",
+   "q": "Stimulate the nervous system and muscle fibers with controlled bursts of bioelectricity, pushing the Body far past its limit. All Offensive and Reactionary Roll, with the exception of Sensitivity, will have their Dice Size increased by +100 for 1 Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "This great power comes at a steep price. Every Roll made will inflict 10 True Damage to All Their Body Parts."
+  }
+ ],
+ "v308.twitch": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Cost: Varies | Single-Target"
+  },
+  {
+   "b": "Magic",
+   "q": "An involuntary movement. Force a Character to make One Physical Action or Disable One Reactionary Action of your choice. The Character can prevent having their Body suddenly jerk about with a Struggle Roll Equal or Greater than the Roll Strength of Twitch. The Roll Strength is Determined by the AP Cost."
+  },
+  {
+   "b": "Magic",
+   "q": "| Roll Strength"
+  },
+  {
+   "b": "Magic",
+   "q": "1 AP | 25"
+  },
+  {
+   "b": "Magic",
+   "q": "2 AP | 50"
+  },
+  {
+   "b": "Magic",
+   "q": "3 AP | 75"
+  },
+  {
+   "b": "Magic",
+   "q": "4 AP | Guaranteed Succuss"
+  }
+ ],
+ "v308.coldFront": [
+  {
+   "b": "Magic",
+   "q": "Cold Front Active | Neutral Action | Single-Target / AOE / Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "Cold enough to see your every breath. Greatly lower the temperature to Inflict a Guaranteed Frigid or Chilled on All Body Parts. The icy atmosphere is enough to Remove Mana Burn and Flushed from those caught in its arctic grasp."
+  }
+ ],
+ "v308.frostbite": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requires Cold Front"
+  },
+  {
+   "b": "Magic",
+   "q": "Temperatures so low that you can use the ground as your own personal refrigerator. Near Characters will be completely unable to use Any Held Item that is Equipped to a Body Part with Frigid or Chilled."
+  }
+ ],
+ "v308.popsicle": [
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Frostbite"
+  },
+  {
+   "b": "Magic",
+   "q": "Frozen solid. All Near Characters in range of Frostbite with Max Total CD lower than 360 will have One Unbound Body Part encased in Ice at the Beginning of their Turn as long as they are in range of Popsicle. Which Body Part gets encased will be chosen by the Character who called upon Frostbite."
+  },
+  {
+   "b": "Magic",
+   "q": "Ice Bound Strength and Ice OD is Determined differently with Popsicle. It is based on the Max Total CD of the Character."
+  },
+  {
+   "b": "Magic",
+   "q": "360 - (Max Total CD x 2) = Ice Bound Strength & Ice OD"
+  },
+  {
+   "b": "Magic",
+   "q": "Those with Any Means to Reduce Glacialis Damage or possess Incendium are Immune."
+  }
+ ],
+ "v308.frosty": [
+  {
+   "b": "Magic",
+   "q": "Stay Frosty Passive"
+  },
+  {
+   "b": "Magic",
+   "q": "Cooler than ice. Max SP is Doubled."
+  }
+ ],
+ "v308.coffin": [
+  {
+   "b": "Magic",
+   "q": "Frozen Coffin Active | Neutral Action | Single-Target / AOE / Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "Completely entomb Opponents in a beautiful crystal prison. Instant Defeat on Any Character that has All Limbs Bound with Ice. Defeat is Removed if Any Limbs are freed from the Ice."
+  }
+ ],
+ "v308.permafrost": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "Transform the Earth below into a frozen wasteland. Double the AP Cost for All Subsurface Characters."
+  }
+ ],
+ "v308.superIce": [
+  {
+   "b": "Magic",
+   "q": "Superionic Ice Active"
+  },
+  {
+   "b": "Magic",
+   "q": "Bizarrely hot and black as tar, Superionic Ice is Immune to Incendium and the Effects of Microwave. Its unique properties also grants it improved durability, Doubling both its Bound Strength and OD. The increased OD and Immunity to Incendium even includes Any Items that are Imbued with Glacialis."
+  },
+  {
+   "b": "Magic",
+   "q": "It does, however, have a crippling weakness to Fulgur. All it takes is Single Point of Damage from a Fulgur Imbued Attack to Destroy a Superionic Ice or anything Imbued with it."
+  }
+ ],
+ "v308.superItem": [
+  {
+   "b": "Magic",
+   "q": "Bizarrely hot and black as tar, Superionic Ice is Immune to Incendium and the Effects of Microwave. Its unique properties also grants it improved durability, Doubling both its Bound Strength and OD. The increased OD and Immunity to Incendium even includes Any Items that are Imbued with Glacialis."
+  },
+  {
+   "b": "Magic",
+   "q": "It does, however, have a crippling weakness to Fulgur. All it takes is Single Point of Damage from a Fulgur Imbued Attack to Destroy a Superionic Ice or anything Imbued with it."
+  }
+ ],
+ "v308.icy": [
+  {
+   "b": "Magic",
+   "q": "Icy Coating Active | Neutral Action | Single-Target / AOE / Omni"
+  },
+  {
+   "b": "Magic",
+   "q": "An outer coating of protective frost. +4 DN to the Target. Lasts 3 Turns or upon taking Direct Damage. Can be Stacked."
+  }
+ ],
+ "v308.iceTarget": [
+  {
+   "b": "Magic",
+   "q": "Grapple Rolls can be performed to encase Body Parts inside Ice. Unlike regular Grapple Rolls, Characters can still make Evasion Rolls. To free a Bound Limb, the Opponent must either make a Successful Escape Roll against the Strength of the Ice or Destroy the Ice with an Attack."
+  }
  ]
 }

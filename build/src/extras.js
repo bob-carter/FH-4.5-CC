@@ -91,6 +91,7 @@ function whisperAt(targets) {
 const INVIG_HOLE = { Oral: [25, 5], Ass: [50, 10], Pussy: [100, 20], Nipples: [10, 2] };
 const INVIG_CAT = { Lowly: 2, Monstrous: 5, Devil: 10, Fiend: 15, Lord: 20 };
 function invigCum(st, forced, manaLost) {
+  if (dryEjac(st)) return ""; // Desertification: no Semen
   return regFire("ejacGift", st, forced, manaLost)
     .filter(x => typeof x === "string")
     .join(" · ");

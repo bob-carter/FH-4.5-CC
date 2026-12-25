@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.307.0",
+  "version": "0.7.308.0",
   "changelog": [
+    {
+      "v": "0.7.308.0",
+      "date": "2026-12-25",
+      "notes": [
+        "Advanced Techniques for Incendium, Fulgur and Glacialis (24 new Magic Traits), used from Abilities: one Target drop-down for a Character (1 AP), a Group (2 AP) or everyone (4 AP), at Any Position",
+        "Pyrokinesis: Heat Wave, Microwave, Sun Spot, Desertification, Explosive Power (a tick on a Power Cast), Super Heated, Hot Blooded, True 🜍 Maniplation",
+        "Electrokinesis: Path of Least Resistance (Item rows get a Metal tick), Complete Circuit, Strike Down, Generator, Ghost In The Machine, Battery Charge, Hyper Impulse, Twitch",
+        "Glaciokinesis: Cold Front, Frostbite, Popsicle, Stay Frosty, Frozen Coffin, Permafrost, Superionic Ice, Icy Coating",
+        "Ice on a Bound Limb can now be Targeted and Destroyed with an Attack, as Glacialis: Pure says; its OD is the Damage Potential it was made with"
+      ]
+    },
     {
       "v": "0.7.307.0",
       "date": "2026-12-24",

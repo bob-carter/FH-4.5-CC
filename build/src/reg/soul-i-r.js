@@ -686,6 +686,7 @@ function minionMake(i) {
       .parts.map(p => p.n)
       .filter(p => p !== "Main Body");
   c.HP += n.lh * 2 * P.length;
+  c.SP = spCut(ST, c.SP);
   const out = TABS.filter(t => t.cur && t.cur.minionOf === TAB_ID(ST)).length + ST.cur.minionBox.length;
   const no = t => (note(t), false);
   if (out >= (C.stats.TP | 0))

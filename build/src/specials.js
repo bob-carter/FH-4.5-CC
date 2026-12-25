@@ -97,7 +97,7 @@ function srBlock(sr) {
     return (
       sr.name + " was already used " + (sr.once === "target" ? "on them this turn" : "this " + (sr.once || "turn"))
     );
-  if (sr.cost && sr.cost.SP && ST.cur.sp < sr.cost.SP) return "Needs " + sr.cost.SP + " SP";
+  if (sr.cost && sr.cost.SP && ST.cur.sp < spCut(ST, sr.cost.SP)) return "Needs " + spCut(ST, sr.cost.SP) + " SP";
   return sr.ok ? sr.ok() : "";
 }
 function srControls(sr) {
@@ -265,6 +265,7 @@ function itemElemProof(st, o, p) {
   const L = (p.imbue || []).map(elemOf);
   if (!o || !L.length) return "";
   const H = (((st.cur || {}).imbued || {})["ITEM:" + o.id] || []).map(elemOf).concat(o.armEl || []);
+  if (o.superI) H.push("Incendium"); // Superionic Ice
   return L.every(n => H.includes(n))
     ? "Imbued with " + [...new Set(L)].join(", ") + ": Immune, its Damage is Negated"
     : "";
@@ -336,11 +337,13 @@ function imbuePay(due) {
     const I = (ST.cur.imbued = ST.cur.imbued || {});
     I[due.act] = [...new Set((I[due.act] || []).concat(due.L))];
   }
+  const sup = ST.cur.inBattle ? superImbue(ST, due.act, due.L) : "";
   return (
     due.L.join(", ") +
     " imbued" +
     (due.ap ? " (−" + due.ap + " AP)" : "") +
-    (ST.cur.inBattle ? " for the rest of the battle" : "")
+    (ST.cur.inBattle ? " for the rest of the battle" : "") +
+    sup
   );
 }
 // an Elemental carried by what the roll is made with (Ammo, Imbued Milk, a Spiritual Object) and not by the Character's own imbue: no AP

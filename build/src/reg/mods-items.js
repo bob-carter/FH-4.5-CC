@@ -210,6 +210,7 @@ const dsPartOff = (st, part) => !!(st.cur.dnOffP || {})[part];
 const dsPartOf = p => p._dsPart || (C.parts.some(x => x.n === p.part) ? p.part : "Main Body");
 // wear on the attacker's Weapon (d: null = its OD to Zero)
 function dsWear(p, d, why) {
+  if (p.dsHot) return; // Super Heated: it never Falters
   const A = tabOf(p.fromId),
     o = A && (A.items || []).find(x => x.id === p.dsW);
   if (!o || idealOn(o, "Immortal")) return;

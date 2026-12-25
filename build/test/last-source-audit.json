@@ -1191,7 +1191,7 @@
    "kind": "unread",
    "line": 465,
    "text": "Pyrokinesis",
-   "n": 4,
+   "n": 1,
    "next": [
     "Heat Wave",
     "Active | Neutral Action | Single-Target / AOE / Omni",
@@ -1202,100 +1202,9 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 474,
-   "text": "Microwave",
-   "n": 3,
-   "next": [
-    "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requ",
-    "Hot enough to cook steak right on the hood of a car. Both Penalties from Glacialis and Ice are Remov",
-    "Sun Spot"
-   ],
-   "key": "MagicTraits|unread|Microwave"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 481,
-   "text": "Sun Spot",
-   "n": 4,
-   "next": [
-    "Passive | Requires Microwave",
-    "Drunk on vitamin D. All Near Characters in range of Microwave with Max Total CD higher than 80 will ",
-    "Max Total CD - 80 = Struggle & Resistance Penalty"
-   ],
-   "key": "MagicTraits|unread|Sun Spot"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 490,
-   "text": "Desertification",
-   "n": 8,
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni",
-    "Nothing but dust and rancid goods. Everything Imbued with Nympha on the Character is Removed and All",
-    "- Liquid Consumable"
-   ],
-   "key": "MagicTraits|unread|Desertification"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 505,
-   "text": "Explosive Power",
-   "n": 4,
-   "next": [
-    "Active | Combat Spell Or Energy Blast Must Have Only Incendium Imbued",
-    "EXPLOSION!",
-    "Fire has been the bringer of destruction since the day man was gifted with its brilliance. Incendium"
-   ],
-   "key": "MagicTraits|unread|Explosive Power"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 514,
-   "text": "Super Heated",
-   "n": 3,
-   "next": [
-    "Passive | Physical Attacks Must Have Only Incendium Imbued",
-    "Red hot! Melee Weapons with Deadly Shape will never Falter while Imbued with Incendium.",
-    "Hot Blooded"
-   ],
-   "key": "MagicTraits|unread|Super Heated"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 521,
-   "text": "Hot Blooded",
-   "n": 3,
-   "next": [
-    "Passive",
-    "AAAAAA! Anything that Cost SP will be Halved (Rounded Down).",
-    "True 🜍 Maniplation"
-   ],
-   "key": "MagicTraits|unread|Hot Blooded"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 528,
-   "text": "True 🜍 Maniplation",
-   "n": 3,
-   "next": [
-    "Passive",
-    "The will of the Soul. The Weight of 🜍 is Reduced to Zero and can be used infinitely.",
-    "Electrokinesis"
-   ],
-   "key": "MagicTraits|unread|True 🜍 Maniplation"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
    "line": 535,
    "text": "Electrokinesis",
-   "n": 12,
+   "n": 1,
    "next": [
     "Path of Least Resistance",
     "Passive | Must Have Only Fulgur Imbued",
@@ -1306,197 +1215,15 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 554,
-   "text": "Complete Circuit",
-   "n": 8,
-   "next": [
-    "Passive | Must Have Only Fulgur Imbued",
-    "A shock to the whole system. Single-Target Fulgur Attack or Lewd Actions affect All Body Parts. The ",
-    "| Damage Modifier"
-   ],
-   "key": "MagicTraits|unread|Complete Circuit"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 571,
-   "text": "Strike Down",
-   "n": 3,
-   "next": [
-    "Passive | Must Have Only Fulgur Imbued",
-    "Send them crashing back to Earth. Fulgur Attack or Lewd Actions will make an Airborne Target go into",
-    "Generator"
-   ],
-   "key": "MagicTraits|unread|Strike Down"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 578,
-   "text": "Generator",
-   "n": 3,
-   "next": [
-    "Passive",
-    "You are your own battery. Not only are Rolls for Power Armor and Transformative Mech Suit no longer ",
-    "Ghost In The Machine"
-   ],
-   "key": "MagicTraits|unread|Generator"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 585,
-   "text": "Ghost In The Machine",
-   "n": 11,
-   "next": [
-    "Active | Neutral Action | Single-Target",
-    "How the hell is that pile of junk still working?! High Tech Items can be forced into an usable state",
-    "- Cybernetics"
-   ],
-   "key": "MagicTraits|unread|Ghost In The Machine"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 602,
-   "text": "Battery Charge",
-   "n": 3,
-   "next": [
-    "Passive",
-    "Expanded capacity. Charge limit is increased to Six.",
-    "Hyper Impulse"
-   ],
-   "key": "MagicTraits|unread|Battery Charge"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 609,
-   "text": "Hyper Impulse",
-   "n": 4,
-   "next": [
-    "Active | Neutral Action | Single-Target",
-    "Stimulate the nervous system and muscle fibers with controlled bursts of bioelectricity, pushing the",
-    "This great power comes at a steep price. Every Roll made will inflict 10 True Damage to All Their Bo"
-   ],
-   "key": "MagicTraits|unread|Hyper Impulse"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 618,
-   "text": "Twitch",
-   "n": 8,
-   "next": [
-    "Active | Neutral Action | Cost: Varies | Single-Target",
-    "An involuntary movement. Force a Character to make One Physical Action or Disable One Reactionary Ac",
-    "| Roll Strength"
-   ],
-   "key": "MagicTraits|unread|Twitch"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
    "line": 635,
    "text": "Glaciokinesis",
-   "n": 4,
+   "n": 1,
    "next": [
     "Cold Front",
     "Active | Neutral Action | Single-Target / AOE / Omni",
     "Cold enough to see your every breath. Greatly lower the temperature to Inflict a Guaranteed Frigid o"
    ],
    "key": "MagicTraits|unread|Glaciokinesis"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 644,
-   "text": "Frostbite",
-   "n": 3,
-   "next": [
-    "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On Or Off | Once Per Turn | Requ",
-    "Temperatures so low that you can use the ground as your own personal refrigerator. Near Characters w",
-    "Popsicle"
-   ],
-   "key": "MagicTraits|unread|Frostbite"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 651,
-   "text": "Popsicle",
-   "n": 6,
-   "next": [
-    "Passive | Requires Frostbite",
-    "Frozen solid. All Near Characters in range of Frostbite with Max Total CD lower than 360 will have O",
-    "Ice Bound Strength and Ice OD is Determined differently with Popsicle. It is based on the Max Total "
-   ],
-   "key": "MagicTraits|unread|Popsicle"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 664,
-   "text": "Stay Frosty",
-   "n": 3,
-   "next": [
-    "Passive",
-    "Cooler than ice. Max SP is Doubled.",
-    "Frozen Coffin"
-   ],
-   "key": "MagicTraits|unread|Stay Frosty"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 671,
-   "text": "Frozen Coffin",
-   "n": 3,
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni",
-    "Completely entomb Opponents in a beautiful crystal prison. Instant Defeat on Any Character that has ",
-    "Permafrost"
-   ],
-   "key": "MagicTraits|unread|Frozen Coffin"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 678,
-   "text": "Permafrost",
-   "n": 3,
-   "next": [
-    "Active | Neutral Action | Omni",
-    "Transform the Earth below into a frozen wasteland. Double the AP Cost for All Subsurface Characters.",
-    "Superionic Ice"
-   ],
-   "key": "MagicTraits|unread|Permafrost"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 685,
-   "text": "Superionic Ice",
-   "n": 4,
-   "next": [
-    "Active",
-    "Bizarrely hot and black as tar, Superionic Ice is Immune to Incendium and the Effects of Microwave. ",
-    "It does, however, have a crippling weakness to Fulgur. All it takes is Single Point of Damage from a"
-   ],
-   "key": "MagicTraits|unread|Superionic Ice"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "unread",
-   "line": 694,
-   "text": "Icy Coating",
-   "n": 3,
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni",
-    "An outer coating of protective frost. +4 DN to the Target. Lasts 3 Turns or upon taking Direct Damag",
-    "Geokinesis"
-   ],
-   "key": "MagicTraits|unread|Icy Coating"
   },
   {
    "file": "MagicTraits",
@@ -2181,48 +1908,6 @@
     "This is repeatable and includes Curses that are limited to one Activation per Opponent."
    ],
    "key": "MagicTraits|heading|Imbuement Effect"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "heading",
-   "line": 467,
-   "text": "Heat Wave",
-   "n": 1,
-   "in": "",
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni",
-    "Make them sweat! Greatly spike the temperature to Inflict a Guaranteed Mana Burn or Flushed. The swe",
-    "Microwave"
-   ],
-   "key": "MagicTraits|heading|Heat Wave"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "heading",
-   "line": 537,
-   "text": "Path of Least Resistance",
-   "n": 1,
-   "in": "",
-   "next": [
-    "Passive | Must Have Only Fulgur Imbued",
-    "Negative to positive. Automatically Succeed when Targeting the following with Any Fulgur Imbued Offe",
-    "- Any Metal Item"
-   ],
-   "key": "MagicTraits|heading|Path of Least Resistance"
-  },
-  {
-   "file": "MagicTraits",
-   "kind": "heading",
-   "line": 637,
-   "text": "Cold Front",
-   "n": 1,
-   "in": "",
-   "next": [
-    "Active | Neutral Action | Single-Target / AOE / Omni",
-    "Cold enough to see your every breath. Greatly lower the temperature to Inflict a Guaranteed Frigid o",
-    "Frostbite"
-   ],
-   "key": "MagicTraits|heading|Cold Front"
   },
   {
    "file": "MagicTraits",

@@ -1251,9 +1251,14 @@ REG("Handholding", {
 REG("Impeccable Timing", {
   rules: { imperiousBarrier: 1 },
   ability: {
-    ok: () => (boosted(ST, "Impeccable Timing") ? (ST.cur.sp < 20 ? "Needs 20 SP" : "") : "Needs Holy"),
+    ok: () =>
+      boosted(ST, "Impeccable Timing")
+        ? ST.cur.sp < spCut(ST, 20)
+          ? "Needs " + spCut(ST, 20) + " SP"
+          : ""
+        : "Needs Holy",
     use: () => {
-      ST.cur.sp -= 20;
+      ST.cur.sp -= spCut(ST, 20);
       addEffect(ST, {
         name: "Imperious (Impeccable Timing)",
         src: "Holy",

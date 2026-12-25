@@ -1,6 +1,6 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.307.0 (2026-12-24): 318 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.308.0 (2026-12-25): 234 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
@@ -8,7 +8,7 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 | Items | 3033 | 0 | 0 |
 | Body | 2044 | 0 | 0 |
 | Soul | 1711 | 0 | 0 |
-| Magic | 1847 | 0 | 189 |
+| Magic | 1931 | 0 | 105 |
 | Physical | 827 | 0 | 0 |
 | Curses | 684 | 0 | 0 |
 
@@ -30,9 +30,9 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 
 
 
-## Magic (189 claims)
+## Magic (105 claims)
 
-- 189 · new in the Doc of 2026-12-24, not built yet (lines 444, 446, 448, 450 …)
+- 105 · new in the Doc of 2026-12-24, not built yet (lines 458, 460, 462, 705 …)
 
 ## Physical (0 claims)
 

@@ -83,6 +83,12 @@ const healPart = (t, part, amt) => {
   const c = computeFor(t),
     p = c.parts.some(x => x.n === part) ? part : "Main Body";
   if (amt > 0 && cyPart(t, p)) return p + " is cybernetic: not restored";
+  if (amt > 0 && (t.cur.ghostNeg || {})[p] > 0) {
+    const k = Math.min(amt, t.cur.ghostNeg[p]); // Ghost In The Machine: out of the Negatives first
+    t.cur.ghostNeg[p] -= k;
+    if (amt === k) return p + " +" + amt + " HP (now −" + t.cur.ghostNeg[p] + ")";
+    amt -= k;
+  }
   t.hp[p] = Math.max(0, Math.min(c.maxOf(p), c.hpOf(p) + amt));
   return p + " " + (amt >= 0 ? "+" : "") + amt + " HP";
 };
@@ -173,6 +179,7 @@ function consApply(st, o, t, lt) {
     c = computeFor(t),
     s = (up ? 1 : -1) * (o.x || 1) * F;
   if (fxFlag(t, "noConsume")) return "it does nothing (" + fxFlag(t, "noConsume").name + ")";
+  if (o.dryUp) return "it does nothing (Desertification)";
   if (o.shroom) return fgEat(t);
   if (fx === "HP") {
     const a = fl(((c.totalHPmax || c.stats.HP) / (isHordeT(t) ? Math.max(1, t.enemy.members | 0) : 1)) * 0.2);

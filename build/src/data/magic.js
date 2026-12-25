@@ -13,6 +13,14 @@ const EL6=["Incendium","Fulgur","Glacialis","Terra","Ventus","Nympha","Sacratus"
 X("Elemental Resistance",{},{t:EL6,multi:1}); X("Elemental Immunity",{},{t:EL6,multi:1}); X("Elemental Absorption",{},{t:EL6,multi:1});
 G("Elemental","Power & Control",0);
 X("Elemental Boost",{},{t:EL6,multi:1}); N("World Flow","Elemental Break");
+// Advanced Techniques: each requires the Elemental it focuses on (Pure or Corrupted)
+const elReq=(e,L,x={})=>L.forEach(n=>X(n,(x[n]||{}).m||{},{req:(x[n]||{}).req||e+": Pure|"+e+": Corrupted"}));
+G("Elemental","Pyrokinesis",0);
+elReq("Incendium",["Heat Wave","Microwave","Sun Spot","Desertification","Explosive Power","Super Heated","Hot Blooded","True 🜍 Maniplation"],{"Microwave":{req:"Heat Wave"},"Sun Spot":{req:"Microwave"}});
+G("Elemental","Electrokinesis",0);
+elReq("Fulgur",["Path of Least Resistance","Complete Circuit","Strike Down","Generator","Ghost In The Machine","Battery Charge","Hyper Impulse","Twitch"]);
+G("Elemental","Glaciokinesis",0);
+elReq("Glacialis",["Cold Front","Frostbite","Popsicle","Stay Frosty","Frozen Coffin","Permafrost","Superionic Ice","Icy Coating"],{"Frostbite":{req:"Cold Front"},"Popsicle":{req:"Frostbite"},"Stay Frosty":{m:{"SP*":2}}});
 G("Manakinesis","Spell Manipulation",0);
 N("Overcharged","Lock On","Spell Magnet","Double Cast","Boom Expert","Omni-Directional","Rune Trap","Magic Mimicry","Copycat","Charge Party","Careful Casting","Selective Casting","Rapid Fire","Power Bomb","Dense Mix","Combo Spell");
 G("Manakinesis","Mana Manipulation",0);

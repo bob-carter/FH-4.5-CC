@@ -618,11 +618,18 @@ const STATUS_PICK = {
   Frigid: ["ATT", "GRA", "LEW", "CUR", "VIO"],
   Chilled: ["EVA", "ESC", "STR", "RES", "BAR"]
 };
-const statusPickN = (st, s) => (s.name === "Frigid" && (st.status || []).some(x => x.name === "Wet") ? 2 : 1);
+// one Roll for each affected Body Part (Cold Front: s.parts), Frigid two while Wet
+const PICK_F = ["pick", "pick2", "pick3", "pick4", "pick5"];
+const statusPickN = (st, s) =>
+  Math.max(1, (s.parts || []).length) * (s.name === "Frigid" && (st.status || []).some(x => x.name === "Wet") ? 2 : 1);
 function statusPicks(st, s) {
   const L = STATUS_PICK[s.name];
   if (!L) return [];
-  return [s.pick, s.pick2].slice(0, statusPickN(st, s)).filter((k, i, a) => L.includes(k) && a.indexOf(k) === i);
+  const n = statusPickN(st, s);
+  if (n >= L.length) return L; // every one of them
+  return PICK_F.map(f => s[f])
+    .slice(0, n)
+    .filter((k, i, a) => L.includes(k) && a.indexOf(k) === i);
 }
 function statusPickMods(st, s) {
   const P = statusPicks(st, s);
@@ -633,9 +640,13 @@ function statusPickHTML(st, s, i) {
   if (s.name === "Dazzled") return dazzPickHTML(st, s, i);
   const L = STATUS_PICK[s.name];
   if (!L) return "";
+  if (statusPickN(st, s) >= L.length)
+    return `<div class="small">Halved: every ${s.name === "Frigid" ? "Offensive" : "Reactionary"} Roll (${statusPickN(st, s)} Body Parts affected)</div>`;
   const opts = [["", "— pick a roll —"]].concat(L.map(k => [k, RNAME[k] || k]));
   const one = (f, lab) => sel(`status.${i}.${f}`, opts, s[f] || "", `style="width:auto" aria-label="${lab}"`);
-  return `<div class="small">Halved: ${one("pick", s.name + ": halved roll")}${statusPickN(st, s) > 1 ? " " + one("pick2", s.name + ": second halved roll (Wet)") : ""}</div>`;
+  return `<div class="small">Halved: ${one("pick", s.name + ": halved roll")}${PICK_F.slice(1, statusPickN(st, s))
+    .map((f, j) => " " + one(f, s.name + ": halved roll " + (j + 2)))
+    .join("")}</div>`;
 }
 // Mindbreak: the threshold (80 from the status; 50 from a Sensitivity result; −10 per failed roll), kept on the status
 function mindbreakNeed(st, set) {

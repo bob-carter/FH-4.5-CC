@@ -164,7 +164,7 @@ function neutralAP(st, c) {
   const up = blessedN(st, "Strenuous Effort"),
     dn = Math.max(0, blessedN(st, "Worthwhile Effort") - turnUses(st, "worthUsed"));
   const caf = c > 0 && fxFlag(st, "apPlus") ? 1 : 0; // Caffeine's side effect: All Actions Cost an Extra +1 AP
-  let w = c + up + caf,
+  let w = (c + up + caf) * permaX(st), // Permafrost: doubled while Subsurface
     t = [up ? "Strenuous Effort +" + up : "", caf ? "Caffeine +1" : ""].filter(Boolean).join(", ");
   if (dn && w > 0) {
     w--;

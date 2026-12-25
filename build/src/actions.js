@@ -424,12 +424,13 @@ let LAST_BAR_COST = 0; // the Mana the last Barrier Roll cost (Barrier Refund)
 let ATK_PD = 0; // the Physical Damage (BPD + EPD) of the Attack being rolled (Deadly Shape: Flat)
 function chargeAdd(t, v, src) {
   const L = (t.cur.charged = t.cur.charged || []);
-  if (L.length >= 3) {
-    note(tabName(t) + " already holds 3 Charges.");
+  const mx = chargeMax(t); // three, or six with Battery Charge
+  if (L.length >= mx) {
+    note(tabName(t) + " already holds " + mx + " Charges.");
     return "";
   }
   L.push({ v, src });
-  return "+" + v + " damage held for " + tabName(t) + "'s next Attack (" + L.length + " of 3)";
+  return "+" + v + " damage held for " + tabName(t) + "'s next Attack (" + L.length + " of " + mx + ")";
 }
 function doCombatRoll() {
   HID_E = null;
@@ -1440,8 +1441,8 @@ function doCombatRoll() {
     if (uhd !== null) lines.push("Unseen Hand: the Weapon's own damage (no BPD)");
     const md = R.spMode || "Normal";
     if (spell && /Rapid/.test(md)) dmg = fl(dmg / 4);
-    if (spell && /Power/.test(md)) dmg *= 3;
-    if (spell && md === "Rapid+Power+Dense") dmg = spell.dmg * 3;
+    if (spell && /Power/.test(md)) dmg *= expOn() ? 6 : 3; // Explosive Power
+    if (spell && md === "Rapid+Power+Dense") dmg = spell.dmg * (expOn() ? 6 : 3);
     const extra = [];
     if (sf && sf.dmgX) {
       const x = sf.dmgX(ST);
@@ -1631,8 +1632,8 @@ function doCombatRoll() {
     dmgTxt += " · Audacious (applied last) " + (aud ? "×2" : "→ 0") + ": " + outDmg + " damage";
   }
   if (sr && sr.cost && sr.cost.SP) {
-    ST.cur.sp = Math.max(0, ST.cur.sp - sr.cost.SP);
-    dmgTxt += " · −" + sr.cost.SP + " SP";
+    ST.cur.sp = Math.max(0, ST.cur.sp - spCut(ST, sr.cost.SP));
+    dmgTxt += " · −" + spCut(ST, sr.cost.SP) + " SP";
   }
   if (sr && sr.once) {
     const k = srUseKey(sr),

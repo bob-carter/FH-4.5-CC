@@ -911,6 +911,7 @@ function itemProps(e, o) {
     dn = itemProps(BYKEY[o.combo.craft.key], o.combo.craft).dn; // a Shield as its Craft Item
   w = modWeight(o, w, false);
   od = modOD(o, od);
+  if (o && o.superI && od > 0) od *= 2; // Imbued with Superionic Ice
   if (o && o.shiftOD != null) od = o.shiftOD; // Item Shift: always the OD of its Original Form
   if (o && o.vanish) w = 0; // materialized: Feathery
   if (o && o.wPlus) w += o.wPlus; // what it carries inside (Extra Storage)
@@ -1802,7 +1803,7 @@ function compute(st) {
   const phantomP = new Set((st.temps || []).filter(x => x.flags && x.flags.phantom).map(x => x.flags.phantom));
   // Undead: with the exception of their Main Body, no Penalties for Any Body Part with 0 HP (Phantom Pain still applies); an
   // Appendage cut by Portal Slice (cur.lasting) has its 0 HP Penalty Applied
-  const noZero = regRule(st, "noZeroPen"),
+  const noZero = regRule(st, "noZeroPen") || !!fxFlag(st, "ghost"), // Undead, Ghost In The Machine
     sliced = (st.cur && st.cur.lasting) || {};
   // Acetaminophen (Pills & Injectables): Negate Zero HP Penalties for Arms, Legs, and Head
   const limbOK = typeof fxFlag === "function" && !!fxFlag(st, "limbZeroOK");

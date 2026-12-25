@@ -299,7 +299,7 @@ function clothAccept(p) {
         (over ? " · " + L + " on " + k.part + " Destroyed (Pointed)" : "")
       );
     }
-    if (p.ds === "Flat" && L !== "Armor") return L + " on " + k.part + ": a Flat Weapon can't Damage it";
+    if (p.ds === "Flat" && !p.dsHot && L !== "Armor") return L + " on " + k.part + ": a Flat Weapon can't Damage it";
     ST.simple[L][k.part] = "Destroyed";
     return L + " on " + k.part + " Destroyed";
   }
@@ -433,7 +433,8 @@ function itemAimList(t) {
       pt = computeFor(t).parts.find(p => p.n === l);
     L.push({
       id: "goo:" + l,
-      label: b.name + " (" + b.od + "/" + b.odMax + " OD) · on the " + l,
+      label:
+        (b.ice ? (b.superI ? "Superionic Ice" : "Ice") : b.name) + " (" + b.od + "/" + b.odMax + " OD) · on the " + l,
       pen: pt ? +(pt.pen || 0) : 0,
       dropped: false
     });
@@ -500,11 +501,19 @@ function gooHit(st, p) {
   const l = ((p.item || {}).id || "").slice(4),
     b = (st.boundBy || {})[l];
   if (!b || !st.bound[l] || !(b.od > 0)) return (p.item || {}).name + " is no longer there";
-  if (p.type !== "ATT" && p.type !== "SPELL") return b.name + " on the " + l + ": no effect";
-  const ice = b.brittle && (p.imbue || []).includes("Glacialis"),
+  const nm = b.ice ? (b.superI ? "Superionic Ice" : "Ice") : b.name,
+    im = (p.imbue || []).map(elemOf);
+  if (p.type !== "ATT" && p.type !== "SPELL") return nm + " on the " + l + ": no effect";
+  if (b.superI && im.length && im.every(n => n === "Incendium")) return nm + " on the " + l + ": Immune to Incendium";
+  const zap = !!b.superI && im.includes("Fulgur") && (p.dmg | 0) > 0; // "All it takes is Single Point of Damage"
+  const ice = zap || (b.brittle && (p.imbue || []).includes("Glacialis")),
     d = ice ? b.od : fl((p.dmg | 0) * (p.imbue || []).reduce((m, k) => m * ((IMBUE[k] && IMBUE[k].itemX) || 1), 1));
   b.od = Math.max(0, (b.od | 0) - d);
-  let t = b.name + " on the " + l + (ice ? ": Glacialis shatters it" : " −" + d + " OD (" + b.od + "/" + b.odMax + ")");
+  let t =
+    nm +
+    " on the " +
+    l +
+    (zap ? ": Fulgur shatters it" : ice ? ": Glacialis shatters it" : " −" + d + " OD (" + b.od + "/" + b.odMax + ")");
   if (b.od <= 0) {
     st.bound[l] = false;
     if (st.boundStr) delete st.boundStr[l];
@@ -608,13 +617,14 @@ function itemAccept(p) {
     mx = ip.od * hm; // a Horde's item OD × members
   if (hm > 1 && !p.multi && !p.multiParts && d > ip.od) d = ip.od; // a Single-Target hit takes one copy's OD at most
   const was = o.od ?? mx;
-  o.od = Math.max(0, was - d);
+  if (o.superI && d > 0 && (p.imbue || []).some(n => elemOf(n) === "Fulgur")) d = Math.max(d, was); // Superionic Ice
+  o.od = o.ghost ? was - d : Math.max(0, was - d); // Ghost In The Machine: into the Negatives
   let t = itemName(o) + " −" + d + " OD" + (x !== 1 ? " (×" + x + ")" : "") + " (" + o.od + "/" + mx + ")";
   {
     const md = mutualDestruction(ST, o, d); // Profane: the same damage to the body part it is equipped to
     if (md) t += " · " + md;
   }
-  if (o.od <= 0 && !o.broken) {
+  if (o.od <= 0 && !o.broken && !o.ghost) {
     o.broken = 1;
     const dx = itemEvent(ST, o, "destroyed");
     if (o.eq && !o.pod) {

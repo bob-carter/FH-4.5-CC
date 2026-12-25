@@ -636,6 +636,7 @@ function pkCost(tier, type, mode, pens) {
   if (mode === "Rapid+Dense") c = fl(c * 1.5);
   if (mode === "Power+Dense") c *= 6;
   if (mode === "Rapid+Power+Dense") c *= 9;
+  if (/Power/.test(mode) && expOn()) c = fl(c * 1.5); // Explosive Power: Triple instead of Double
   return c;
 }
 

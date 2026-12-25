@@ -592,8 +592,8 @@
   "why": "new in the Doc of 2026-12-24, not built yet"
  },
  "MagicTraits|unread|Pyrokinesis": {
-  "s": "gap",
-  "why": "new in the Doc of 2026-12-24, not built yet"
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
  },
  "MagicTraits|unread|Microwave": {
   "s": "gap",
@@ -624,8 +624,8 @@
   "why": "new in the Doc of 2026-12-24, not built yet"
  },
  "MagicTraits|unread|Electrokinesis": {
-  "s": "gap",
-  "why": "new in the Doc of 2026-12-24, not built yet"
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
  },
  "MagicTraits|unread|Complete Circuit": {
   "s": "gap",
@@ -656,8 +656,8 @@
   "why": "new in the Doc of 2026-12-24, not built yet"
  },
  "MagicTraits|unread|Glaciokinesis": {
-  "s": "gap",
-  "why": "new in the Doc of 2026-12-24, not built yet"
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
  },
  "MagicTraits|unread|Frostbite": {
   "s": "gap",

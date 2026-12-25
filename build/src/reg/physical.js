@@ -5392,10 +5392,10 @@ function denyNow(st, kind) {
 REG("Denied", {
   order: 20,
   reaction: {
-    when: p => denyRoll(p) && (ST.cur.sp | 0) >= 20 && denyOpp(ST, tabOf(p.fromId)),
+    when: p => denyRoll(p) && (ST.cur.sp | 0) >= spCut(ST, 20) && denyOpp(ST, tabOf(p.fromId)),
     label: "Denied (20 SP)",
     run: p => {
-      if (auto("abilityCost")) ST.cur.sp -= 20;
+      if (auto("abilityCost")) ST.cur.sp -= spCut(ST, 20);
       const more = dwFor(ST, "Denied") ? nearOpps().filter(t => TAB_ID(t) !== p.fromId) : [],
         L = more.map(denyLast).filter(Boolean);
       denyStop(ST, p);

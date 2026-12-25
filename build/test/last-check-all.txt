@@ -1,15 +1,27 @@
-Full check: current v0.7.307.0 against HEAD (7a3e617)
-Goldens: 2468 / 2474 match; 6 new
+Full check: current v0.7.308.0 against HEAD (1bed175)
+Goldens: 2474 / 2522 match; 48 new
 Interactions: 26 / 26 match
-Tables: 7 differences (517 entries)
+Tables: 16 differences (521 entries)
   ABIL : key order differs
-  ABIL Divine Right Hand: added
-  ABIL Fresh Flora: added
-  ABIL Funny Funga: added
-  SR : key order differs
-  SR Funny Funga: added
-  RX Chastity Barrier: differs
-Rules: 3699 / 3700 pass
-  cc8.armless: expected [true,"Handicapped: Missing Arm,Multi-Armed,Cybernetics: Arm Mod"], got [true,"Handicapped: Missing Arm,Multi-Armed,Cybernetics: Arm Mod,Divine Right Hand"]
+  ABIL Impeccable Timing: differs
+  ABIL Heat Wave: added
+  ABIL Microwave: added
+  ABIL Desertification: added
+  ABIL Ghost In The Machine: added
+  ABIL Hyper Impulse: added
+  ABIL Twitch: added
+  ABIL Cold Front: added
+  ABIL Frostbite: added
+  ABIL Frozen Coffin: added
+  ABIL Permafrost: added
+  ABIL Icy Coating: added
+  SR Energy Blast: differs
+  RX Denied: differs
+  IMBUE Glacialis: Pure: differs
+Rules: 3730 / 3731 pass
+  bulk.requires: expected [true,[]], got [true,["Heat Wave: Incendium: Pure","Heat Wave: Incendium: Corrupted","Desertification: Incendium: Pure","Desertification: Incendium: Corrupted","Explosive Power: Incendium: Pure","Explosive Power: Incendium: Corrupted","Super Heated: Incendium: Pure","Super Heated: Incendium: Corrupted","Hot Blooded: Incendium: Pure","Hot Blooded: Incendium: Corrupted","True 🜍 Maniplation: Incendium: Pure","True 🜍 Maniplation: Incendium: Corrupted","Path of Least Resistance: Fulgur: Pure","Path of Least Resistance: Fulgur: Corrupted","Complete Circuit: Fulgur: Pure","Complete Circuit: Fulgur: Corrupted","Strike Down: Fulgur: Pure","Strike Down: Fulgur: Corrupted","Generator: Fulgur: Pure","Generator: Fulgur: Corrupted","Ghost In The Machine: Fulgur: Pure","Ghost In The Machine: Fulgur: Corrupted","Battery Charge: Fulgur: Pure","Battery Charge: Fulgur: Corrupted","Hyper Impulse: Fulgur: Pure","Hyper Impulse: Fulgur: Corrupted","Twitch: Fulgur: Pure","Twitch: Fulgur: Corrupted","Cold Front: Glacialis: Pure","Cold Front: Glacialis: Corrupted","Stay Frosty: Glacialis: Pure","Stay Frosty: Glacialis: Corrupted","Frozen Coffin: Glacialis: Pure","Frozen Coffin: Glacialis: Corrupted","Permafrost: Glacialis: Pure","Permafrost: Glacialis: Corrupted","Superionic Ice: Glacialis: Pure","Superionic Ice: Glacialis: Corrupted","Icy Coating: Glacialis: Pure","Icy Coating: Glacialis: Corrupted"]]
 Files: 71 / 71 pass
-FAILED in 822 s
+Registry warnings:
+  REG Explosive Power: unknown slot(s) notSpell
+  REG Superionic Ice: unknown slot(s) noAbil
+FAILED in 289 s

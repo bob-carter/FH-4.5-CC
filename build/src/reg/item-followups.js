@@ -1470,6 +1470,7 @@ REG("Tria Prima", {
         t = triaTarget(st, o);
       if (!x) return false;
       const r = x[2](t, st);
+      if (primeTrue(st, o)) return tabName(t) + ": " + r; // True … Maniplation: used infinitely
       o.prU = x[3] ? 0 : triaLeft(o) - 1;
       o.wSet = triaW(o.prU);
       if (!o.prU) {

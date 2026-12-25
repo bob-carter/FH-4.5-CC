@@ -1725,7 +1725,7 @@ function hitCloth(c, part, amt, more) {
       ST.ui.spill = over;
       return;
     }
-  } else if (ds === "Flat" && !dsFlatHits(c)) {
+  } else if (ds === "Flat" && !HIT_FROM.dsHot && !dsFlatHits(c)) {
     // it uses up the SP like any hit, but never the CD (the user's ruling, 2026-12-23)
     msg = c.name + " (" + part + "): a Flat Weapon can't Damage it, CD unchanged";
     log("Clothing hit", msg);

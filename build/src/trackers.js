@@ -198,6 +198,10 @@ let FERT_T = null;
 const ovfX = v => Math.floor(v * OVF * fertX(FERT_T));
 const cumX = v => Math.floor(v * CUM_X * fertX(FERT_T));
 function cumHook(st, willing, cause) {
+  if (dryEjac(st)) {
+    delete st.cur.cumX;
+    return " · Dry Ejaculation (Desertification): no Semen";
+  }
   const out = [];
   let inside = 0;
   const gx = st.cur.cumX;

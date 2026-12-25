@@ -192,7 +192,7 @@ function techShutdown(st, notes) {
 }
 // a roll or a move with Tech running
 function techCharge(st, what) {
-  if (!techOn(st) || artifactHeld(st)) return ""; // Artifact of Power: rolls cost no battery Mana
+  if (!techOn(st) || artifactHeld(st) || (what === "roll" && genFree(st))) return ""; // Artifact of Power: rolls cost no battery Mana
   const n = mechFull(st) ? (masteryOn(st, "Transformative Mech Suit") ? 5 : 10) : 5, // Mastery: 5 a roll or move in Full Mech
     N = [];
   const ok = techSpend(st, n, what);

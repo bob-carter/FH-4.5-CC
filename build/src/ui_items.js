@@ -471,7 +471,7 @@ function itemUIHTML(o, i) {
     Rc = c && REGS[(BYKEY[c.key] || {}).n];
   if (Rc && typeof Rc.itemUI === "function")
     h += regSafe(Rc, "itemUI", () => Rc.itemUI(ST, c, i + ".combo.craft")) || "";
-  h += itemImbUI(o, i);
+  h += itemImbUI(o, i) + metalTick(o, i);
   if (o.combo && o.combo.max) h += `<span class="muted">${o.combo.uses} of ${o.combo.max} Combo use(s) left</span>`;
   return h ? `<span class="flex tiny itui">${h}</span>` : "";
 }
@@ -626,7 +626,7 @@ function useItemNow(i) {
   if (auto("abilityCost")) {
     if (c.AP) ST.cur.ap -= c.AP + (fxFlag(ST, "apPlus") ? 1 : 0); // Caffeine: +1 AP
     if (c.MM) manaSpend(ST, c.MM);
-    if (c.SP) ST.cur.sp = Math.max(0, ST.cur.sp - c.SP);
+    if (c.SP) ST.cur.sp = Math.max(0, ST.cur.sp - spCut(ST, c.SP));
   }
   let gone = "";
   if (!R._craft && (typeof U.consume === "function" ? U.consume(o) : U.consume)) {

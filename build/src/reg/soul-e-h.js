@@ -206,7 +206,11 @@ const EB_MODES = { Normal: [1, 1, 1], Rapid: [0.5, 2, 0.25], Power: [2, 0.5, 3],
 const ebMode = () => (EB_MODES[ST.roll.ebMode] ? ST.roll.ebMode : "Normal");
 // an Energy Blast cast in Rapid mode (Rapid Fire repeats it like a Rapid Combat Spell; user ruling 2026-11-20)
 const ebRapidNow = () => ST.roll.type === "SR:Energy Blast" && ebMode() === "Rapid";
-const ebCost = m => manaAdj(fl(20 * (m === "Charge" ? 0.25 : EB_MODES[m || ebMode()][0])), true);
+const ebCost = m =>
+  manaAdj(
+    fl(20 * (m === "Charge" ? 0.25 : EB_MODES[m || ebMode()][0]) * ((m || ebMode()) === "Power" && expOn() ? 1.5 : 1)),
+    true
+  );
 function ebDamage(x) {
   // Power Bomb counts only with Whirlwind Dance ("Power Bomb: Whirlwind Dance Required")
   const own = EB_COMPAT.filter(n => hasName(ST, n) && (n !== "Power Bomb" || hasName(ST, "Whirlwind Dance"))),
@@ -244,7 +248,7 @@ function ebDamage(x) {
   }
   {
     const m = x.mode || ebMode(),
-      f = (EB_MODES[m] || EB_MODES.Normal)[2];
+      f = (EB_MODES[m] || EB_MODES.Normal)[2] * (m === "Power" && expOn() ? 2 : 1); // Explosive Power
     if (f !== 1) {
       d = fl(d * f);
       txt.push(m + " ×" + (f < 1 ? "¼" : f));

@@ -1018,6 +1018,7 @@ function elemStatus(p) {
       const st1 = ST.status.find(x => x.name === s.n);
       if (st1) st1.str = str;
       if (st1 && s.n === "Brittle" && at && st1.part == null) st1.part = at; // Brittle: the Body Part it hit
+      if (st1 && at && ["Frigid", "Chilled"].includes(s.n)) st1.parts = [at]; // the Body Part it hit (Frostbite)
       if (st1 && s.n === "Petrified" && at) petrifyAdd(ST, st1, at); // Petrified: the Body Part it hit (more picked on the status row)
     }
     out +=
@@ -1597,7 +1598,7 @@ function buildPayload(info, type, t, multi, tC) {
         }
       }
       if (sp && /Rapid/.test(md)) dp = fl(dp / 4);
-      if (sp && /Power/.test(md)) dp *= 3;
+      if (sp && /Power/.test(md)) dp *= expOn() ? 6 : 3;
       P.dmgPot = dp;
     }
     if (info.imb.includes("Nympha: Corrupted") && type === "VIO") {

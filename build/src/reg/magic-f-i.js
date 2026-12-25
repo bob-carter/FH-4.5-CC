@@ -769,12 +769,16 @@ REG("Glacialis: Pure", {
     land: p => {
       if (p.type === "GRA") {
         const b = (ST.boundBy || {})[p.part];
-        const hp = p.dmgPot | 0;
-        if (b) b.ice = { hp };
+        const sup = superIceOn(tabOf(p.fromId)), // Superionic Ice: OD and Strength doubled (reg/elemental-tech.js)
+          hp = (p.dmgPot | 0) * (sup ? 2 : 1);
+        if (b) Object.assign(b, { ice: { hp }, od: hp, odMax: hp }, sup ? { superI: 1 } : {});
+        if (b && sup) ST.boundStr[p.part] = (ST.boundStr[p.part] | 0) * 2;
         return (
           "Glacialis: " +
           p.part +
-          " encased in Ice (Ice Bound Strength " +
+          " encased in " +
+          (sup ? "Superionic " : "") +
+          "Ice (Ice Bound Strength " +
           ((ST.boundStr || {})[p.part] | 0) +
           ", Ice OD " +
           hp +

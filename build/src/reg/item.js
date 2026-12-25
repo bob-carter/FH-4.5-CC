@@ -322,6 +322,7 @@ const junkOn = (st, j) => (st.items || []).filter(o => o.junk === j && !o.droppe
 // Concoction's Lingering Turns, and every Successful Action with it that involves Physical Contact applies the Concoction to the
 // Targeted Character: always.landed below). The Vial is used up (the maker's Apothecary keeps it as lastVial for the Mastery refill)
 function vialUse(st, o) {
+  if (o.dryUp) return "it does nothing (Desertification)";
   const f = o.vial,
     by = tabOf(f.by) || st,
     rec = soulRec(by, "Apothecary");

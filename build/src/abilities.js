@@ -239,7 +239,7 @@ const altPay = () => payWith() !== "MM";
 // an item's ID now: o.od once it has been damaged or repaired, else its full ID (Cast By Material)
 const itemIdNow = o => (o.od != null ? o.od | 0 : BYKEY[o.key] ? itemProps(BYKEY[o.key], o).od | 0 : 0);
 // Cast By Style with Dedicated Warrior (~Style~): the SP Cost is Halved (Rounded Down)
-const spCostOf = c => (dwFor(ST, PAY_SRC.SP) ? fl(c / 2) : c);
+const spCostOf = c => spCut(ST, dwFor(ST, PAY_SRC.SP) ? fl(c / 2) : c); // Hot Blooded: Halved
 function canPay(c) {
   const p = payWith();
   if (p === "EROS") return ST.cur.pp + c <= C.ppMax;
@@ -318,6 +318,7 @@ function apCostOf(spell, ts) {
   )
     w++;
   if (fxFlag(ST, "apX")) w *= 2; // every AP cost doubled (Cracked), AOE / Omni included
+  w *= permaX(ST); // Permafrost: doubled while Subsurface
   if ((spell || ts) && (ST.cur.motionless || ST.cur.incant)) w = 0;
   if (ST.cur.discount) {
     w = Math.max(0, w - ST.cur.discount);
@@ -503,6 +504,7 @@ function abilEntries() {
     const known = !!ABIL[e.n];
     const generic =
       /\bActive\b/.test(m) &&
+      !(REGS[e.n] || {}).noAbil && // it has no button of its own: a reaction, or a switch on its row
       !/\bSpell\b|Roll\b/.test(m) &&
       !SR[e.n] &&
       (e.b === "Physical" || e.b === "Magic" || e.b === "BCTrait" || e.b === "Body" || e.b === "Soul");
@@ -635,6 +637,7 @@ function useAbilityNow(n, inputs) {
     return;
   }
   const c = abilCost(e, A);
+  if (c.SP) c.SP = spCut(ST, c.SP); // Hot Blooded
   if (babbleAP(ST, e.n)) c.AP = (c.AP | 0) + babbleAP(ST, e.n); // Animal Babble on a voice ability
   if (auto("abilityCost")) {
     if ((c.AP | 0) > ST.cur.ap) {

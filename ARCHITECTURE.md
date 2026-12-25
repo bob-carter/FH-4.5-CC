@@ -211,6 +211,7 @@ blocks using an Active.
 | `soul-a-d.js`, `soul-e-h.js`, `soul-i-r.js`, `soul-s.js`, `soul-t-v.js` | Soul Characteristics |
 | `physical.js` | Physical Traits |
 | `magic-a-e.js`, `magic-f-i.js`, `magic-j-p.js`, `magic-r-y.js` | Magic Traits |
+| `elemental-tech.js` | the Elemental Advanced Techniques (Pyro-, Electro-, Glacio-, Geo-, Aero- and Hydrokinesis): Target Ranges that aren't Spells (`etOpts`, `etTech`), toggled fields (`etToggle`, `etFields`), Ice (`iceBind`, `iceOn`), what draws Fulgur (`drawsPart`) |
 | `telepathy.js` | Wordless Connection's Magical Bonds |
 | `bctrait.js`, `blessing.js`, `curse.js` | Blessing / Curse Traits, Blessings, Curses |
 | `item.js` | core Items |

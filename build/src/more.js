@@ -478,7 +478,8 @@ const slotParts = s =>
         : / \+ /.test(s)
           ? s.split(" + ")
           : [s];
-const heldNow = st => (st.items || []).filter(o => itemActive(o) && isHeldItem(o) && !o.bpIn && !o.rpOf); // an Integrated Item is in the limb, not held by it
+const heldNow = st =>
+  (st.items || []).filter(o => (itemActive(o) || (o.frz && o.eq)) && isHeldItem(o) && !o.bpIn && !o.rpOf); // an Integrated Item is in the limb, not held by it
 function heldOn(st, part) {
   return heldNow(st).filter(o => slotParts(o.slot).includes(part) || o.slot === part);
 }

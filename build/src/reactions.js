@@ -33,7 +33,7 @@ const TS_ROLL = {
 const PK_NAMES = PK_TIERS.map(t => t[0]);
 function traitSpell(o) {
   const e = o && BYKEY[o.key];
-  if (!e || e.b !== "Magic" || !/\bSpell\b/.test(e.meta || "")) return null;
+  if (!e || e.b !== "Magic" || (REGS[e.n] || {}).notSpell || !/\bSpell\b/.test(e.meta || "")) return null;
   const m = e.meta;
   const rk = Object.keys(TS_ROLL).find(k => m.includes(k));
   const key = rk ? TS_ROLL[rk] : null;

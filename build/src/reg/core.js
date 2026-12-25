@@ -465,7 +465,9 @@ const REG_SLOTS = new Set(
     "noTierPick",
     "heldZone",
     "summon",
-    "summoned"
+    "summoned",
+    "noAbil", // no button of its own in Abilities (abilEntries)
+    "notSpell" // a Magic entry whose line mentions Spells but isn't one (traitSpell)
   ])
 ); // the last line: Item slots (reg/item.js)
 const REG_BOOKS = ["Body", "Soul", "Physical", "Magic", "BCTrait", "Blessing", "Curse", "Item"];
@@ -703,6 +705,7 @@ function itemActive(o) {
     !o.paStop &&
     o.empOff == null &&
     !o.gold && // turned into Gold (Berith: All That Glitters, reg/item-seals.js)
+    !o.frz && // on a Frigid or Chilled Body Part in range of Frostbite (reg/elemental-tech.js)
     !o.dvOff && // a Supernatural Item touched by a Divine Right Hand (Truth), until the battle ends
     !o.pulseOff && // shut down by a Pulse Grenade until Restarted (reg/soul-s.js)
     !(o.broken && !(o.od > 0)) &&
