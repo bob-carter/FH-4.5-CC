@@ -465,7 +465,7 @@ const chargeFixed = x => regRule(x, "chargeFixed");
 // two of the same Charge on two characters: they can't be in the same group. The other one, if it is in group g
 function repelPartner(st, g) {
   const ch = ENC.charges || [];
-  if (ch.length !== 2 || ch[0].sign !== ch[1].sign || !g) return null;
+  if (ch.length !== 2 || ch[0].sign !== ch[1].sign || !g || !g.members) return null;
   const me = ch.find(c => c.t === TAB_ID(st));
   if (!me) return null;
   const o = ch.find(c => c !== me);

@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.310.0",
+  "version": "0.7.311.0",
   "changelog": [
+    {
+      "v": "0.7.311.0",
+      "date": "2026-12-25",
+      "notes": [
+        "Terrain (optional GM rules), part 1: the Encounter panel has + Terrain. A Terrain has a Category, Size and Position; characters move to its Edge, Enter and Leave for no AP, and go deeper inside a Medium or Massive one.",
+        "Roll modifiers of Water depths, Ice, Land, Grassland, Dense, Cramped and Flooring apply to whoever is in (or, for a Tiny one, Near) the Terrain, after Flight, Haste, Lead Weight and the other Traits and Characteristics that change them.",
+        "Offensive Rolls to and from anyone deep inside a Medium (-50) or Massive (-90) Terrain are penalised, and Push & Pull, Shove! and the other forced moves can put someone into one."
+      ]
+    },
     {
       "v": "0.7.310.0",
       "date": "2026-12-25",

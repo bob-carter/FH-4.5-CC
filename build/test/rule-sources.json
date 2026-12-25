@@ -53604,5 +53604,307 @@
    "b": "Magic",
    "q": "The equivalent of getting sprayed with a supersoaker. Damage and Mana Cost from Any Action Imbued with Nympha is Reduced to Zero for 1 Turn."
   }
+ ],
+ "v311.cats": [
+  {
+   "b": "Base",
+   "q": "For an additional layer of strategic gameplay, the GM can make use of Terrain within the roleplay. Using Terrains is optional and can be omitted from the roleplay. There are Four Different Categories of Terrain; Bodies of Water, Land, Vegetation, and Artificial."
+  },
+  {
+   "b": "Base",
+   "q": "- Bodies of Water"
+  },
+  {
+   "b": "Base",
+   "q": "- Land"
+  },
+  {
+   "b": "Base",
+   "q": "- Vegetation"
+  },
+  {
+   "b": "Base",
+   "q": "- Artificial"
+  },
+  {
+   "b": "Base",
+   "q": "Each Terrain will have their own associated Effects. Terrain Effects are Triggered depending on the Size of said Terrain. Terrain comes in Five Different Sizes; Tiny, Small, Medium, Massive, and All-Encompassing. The Size of a Terrain Determines a number of important factors. All Terrain, with the exception of All-Encompassing, will be assigned a Position."
+  }
+ ],
+ "v311.tiny": [
+  {
+   "b": "Base",
+   "q": "Tiny Terrain will bestow their Effect on Any Character Near it."
+  }
+ ],
+ "v311.occupy": [
+  {
+   "b": "Base",
+   "q": "Most Small, Medium, and Massive Terrain will only bestow their Effect on a Character if they Occupy it. In order to Occupy a Terrain, the Character must be Near it. It does not Cost AP to Occupy a Terrain and can be done at any time during their Turn. This will place the Character inside the Terrain and Trigger its Effects on them."
+  }
+ ],
+ "v311.edge": [
+  {
+   "b": "Base",
+   "q": "Characters Near a Medium or Massive Terrain will not be automatically placed together in a Group. They can be Far or Distant from each other while remaining Near a Terrain. The Size of the Terrain Determines how much Distance Characters can place between each other when Near a Terrain."
+  },
+  {
+   "b": "Base",
+   "q": "Small | Near"
+  },
+  {
+   "b": "Base",
+   "q": "Medium | Far"
+  },
+  {
+   "b": "Base",
+   "q": "Massive | Distant"
+  }
+ ],
+ "v311.from": [
+  {
+   "b": "Base",
+   "q": "Characters who Occupy a Terrain will only have their Position change compared to Characters or Items Near or Occupying the Terrain they are currently inside. Their Position for Characters or Items not inside or Near a Terrain will be the same as the Terrain they are Occupying. Any Characters not inside or Near a Terrain Targeting and being Targeted by Characters Occupying a Terrain will receive Added Penalties to their Offensive Roll. These Penalties are Determined by how Deep a Character is within a Terrain."
+  }
+ ],
+ "v311.deep": [
+  {
+   "b": "Base",
+   "q": "How Deep a Character can travel inside a Terrain is Determined by its Size. The Bigger the Terrain, the Deeper they can travel and the farther they are from the Edge of the Terrain. This also influences the Max Position of All Characters or Items can be from each other inside a Terrain. Characters or Items Near the Edge of a Medium or Massive Terrain will not be automatically placed together in a Group. All Characters or Items Near a Terrain are considered Near the Edge."
+  },
+  {
+   "b": "Base",
+   "q": "Small | Near | N/A"
+  },
+  {
+   "b": "Base",
+   "q": "Medium | Far | -50"
+  },
+  {
+   "b": "Base",
+   "q": "Massive | Distant | -90"
+  }
+ ],
+ "v311.pen": [
+  {
+   "b": "Base",
+   "q": "Characters who Occupy a Terrain will only have their Position change compared to Characters or Items Near or Occupying the Terrain they are currently inside. Their Position for Characters or Items not inside or Near a Terrain will be the same as the Terrain they are Occupying. Any Characters not inside or Near a Terrain Targeting and being Targeted by Characters Occupying a Terrain will receive Added Penalties to their Offensive Roll. These Penalties are Determined by how Deep a Character is within a Terrain."
+  }
+ ],
+ "v311.leave": [
+  {
+   "b": "Base",
+   "q": "To Leave a Terrain, Characters must be Near its Edge. This will not Cost AP and can be done at any time during their Turn. This will place the Character outside the Terrain and Near it. Most Terrain Effects will be removed upon Leaving."
+  }
+ ],
+ "v311.all": [
+  {
+   "b": "Base",
+   "q": "All-Encompassing Terrain encapsulates the entire area with its Effects. All Characters are subject to its Effects unless they are within a different Terrain. Only the Effects of One can be used at any given time."
+  }
+ ],
+ "v311.nest": [
+  {
+   "b": "Base",
+   "q": "Any Terrain can be placed inside another Terrain as long as they are a smaller Size relative to what Terrain they are meant to be placed in. Terrain placed inside a Medium or Massive Terrain will follow the same Position rules as Characters and Items."
+  }
+ ],
+ "v311.force": [
+  {
+   "b": "Base",
+   "q": "Characters can be forced to Occupy a Terrain by Another Character with the use of the following:"
+  },
+  {
+   "b": "Base",
+   "q": "- Push & Pull"
+  },
+  {
+   "b": "Base",
+   "q": "- Fling"
+  },
+  {
+   "b": "Base",
+   "q": "- Polarity Charge"
+  },
+  {
+   "b": "Base",
+   "q": "- Teleportation"
+  },
+  {
+   "b": "Base",
+   "q": "- Exchange"
+  },
+  {
+   "b": "Base",
+   "q": "- Border Crossing"
+  },
+  {
+   "b": "Base",
+   "q": "- Gravity Well"
+  }
+ ],
+ "v311.forcePhys": [
+  {
+   "b": "Base",
+   "q": "Characters can be forced to Occupy a Terrain by Another Character with the use of the following:"
+  },
+  {
+   "b": "Base",
+   "q": "- Carry!"
+  },
+  {
+   "b": "Base",
+   "q": "- Shove!"
+  },
+  {
+   "b": "Base",
+   "q": "- Toss!"
+  },
+  {
+   "b": "Base",
+   "q": "- Slam!"
+  },
+  {
+   "b": "Base",
+   "q": "- Drag!"
+  }
+ ],
+ "v311.traits": [
+  {
+   "b": "Base",
+   "q": "Certain Traits / Characteristics have special interactions with Terrains that are universal."
+  },
+  {
+   "b": "Base",
+   "q": "Levitation | Ignore All Negative and Positive Roll Modifier Terrain Effects while Active."
+  },
+  {
+   "b": "Base",
+   "q": "Flight | Ignore All Negative and Positive Roll Modifier Terrain Effects while Active."
+  },
+  {
+   "b": "Base",
+   "q": "Accelerate | Ignore All Terrain Effects while Active."
+  },
+  {
+   "b": "Base",
+   "q": "Haste | Ignore All Terrain Effects while Active."
+  },
+  {
+   "b": "Base",
+   "q": "Deccelerate | Double All Negative Roll Modifier Terrain Effects."
+  },
+  {
+   "b": "Base",
+   "q": "Slow | Double All Negative Roll Modifier Terrain Effects."
+  },
+  {
+   "b": "Base",
+   "q": "Vacuum Jump | Ignore All Negative and Positive Roll Modifier Terrain Effects while Active."
+  },
+  {
+   "b": "Base",
+   "q": "Zoom | Ignore All Terrain Effects while Active."
+  }
+ ],
+ "v311.chars": [
+  {
+   "b": "Base",
+   "q": "Certain Traits / Characteristics have special interactions with Terrains that are universal."
+  },
+  {
+   "b": "Base",
+   "q": "Wondrous Wings | Ignore All Negative and Positive Roll Modifier Terrain Effects unless Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Amorphous Blob | All Negative Roll Modifier Terrain Effects are Switched to Positive."
+  },
+  {
+   "b": "Base",
+   "q": "Lead Weight | Double All Negative Roll Modifier Terrain Effects."
+  },
+  {
+   "b": "Base",
+   "q": "Feather Weight | Ignore all Negative Roll Modifier Terrain Effects."
+  },
+  {
+   "b": "Base",
+   "q": "Dedicated Warrior | Double All Positive Roll Modifier Terrain Effects."
+  },
+  {
+   "b": "Base",
+   "q": "Undead | Double all Negative Roll Modifier Terrain Effects."
+  }
+ ],
+ "v311.water": [
+  {
+   "b": "Base",
+   "q": "Shallow | -2 Offensive / Evasion."
+  },
+  {
+   "b": "Base",
+   "q": "Somewhat Shallow | -5 Offensive / Evasion."
+  },
+  {
+   "b": "Base",
+   "q": "Ice | Use Special Properties for Ice."
+  },
+  {
+   "b": "Base",
+   "q": "Slippery | -10 Offensive / Evasion."
+  }
+ ],
+ "v311.land": [
+  {
+   "b": "Base",
+   "q": "Flat | +2 Offensive / Evasion."
+  },
+  {
+   "b": "Base",
+   "q": "Loose | -2 Offensive / Evasion."
+  },
+  {
+   "b": "Base",
+   "q": "Squishy | -5 Offensive / Evasion."
+  },
+  {
+   "b": "Base",
+   "q": "Grassland | +2 Offensive / Evasion."
+  }
+ ],
+ "v311.dense": [
+  {
+   "b": "Base",
+   "q": "Dense | All Offensive and Evasion Rolls are Halved (Rounded Down)."
+  },
+  {
+   "b": "Base",
+   "q": "Cramped (Small Only) | All Offensive Rolls are Doubled and Evasion Rolls Halved (Rounded Down)."
+  }
+ ],
+ "v311.floor": [
+  {
+   "b": "Base",
+   "q": "Fine Wood | +1 AP if they have any Sanitization or Vitakinesis Traits."
+  },
+  {
+   "b": "Base",
+   "q": "Polished Stone | +1 AP if they have any Manakinesis or Gyrokinesis Traits."
+  },
+  {
+   "b": "Base",
+   "q": "Hard Concrete | +1 AP if they have any Telekinesis or Acoustikinesis Traits."
+  },
+  {
+   "b": "Base",
+   "q": "Cold Metal | +1 AP if they have any Magnokinesis or Transmutation Traits."
+  }
+ ],
+ "v311.remove": [
+  {
+   "b": "Base",
+   "q": "To Leave a Terrain, Characters must be Near its Edge. This will not Cost AP and can be done at any time during their Turn. This will place the Character outside the Terrain and Near it. Most Terrain Effects will be removed upon Leaving."
+  }
  ]
 }

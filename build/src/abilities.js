@@ -725,7 +725,7 @@ function spellFx(ts) {
   const R = REGS[ts.name];
   const fx1 = t => {
     const mi = magicImmune(t, ts.name, false);
-    return mi ? tabName(t) + ": no effect (" + mi + ")" : f(t, tsTier(ts));
+    return mi ? tabName(t) + ": no effect (" + mi + ")" : terrForceBy(ts.name, t, () => f(t, tsTier(ts)));
   };
   if (R && R.spellMulti && tsType(ts) !== "Single" && !CBO_T) {
     const T = fxTargets(ts).filter(t => t !== ST);

@@ -197,13 +197,13 @@ function combatCalc() {
     sit = +R.sit || 0;
   const vp = vsPenalty();
   const tgt = vp !== null ? vp : R.target === "" ? 0 : +R.target;
-  const rp = rangePenalty(spell);
+  const rp = rangePenalty(spell, terrOn() && OFFR.includes(key), key);
   const extra = [
     ["Corruption spent", corr],
     ["Situational", sit],
     ["Focused Release", ST.cur.focus ? 5 * (dwFocus(ST) ? 2 : 1) * (ST.cur.focus | 0) : 0],
     [tgtLabel(), tgt],
-    ["Distant target", rp],
+    [terrOn() && rp !== -10 ? "Range and Terrain" : "Distant target", rp],
     ["Combined ×" + cmbN(ST), (key === "GRA" || key === "CUR") && !spell ? 4 * (cmbN(ST) - 1) : 0]
   ]
     .filter(x => x[1])

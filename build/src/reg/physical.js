@@ -522,6 +522,7 @@ function carryPut(st, t, forced) {
   });
   if (rangeBetween(st, t) !== "Near") placeIn(t, (groupOf(st) || {}).id);
   if (elevOf(t) !== elevOf(st)) elevSet(t, elevOf(st), "Carry!");
+  if (!isAlly(t, st)) terrOffer(t, "Carry!", st);
 }
 // "Opponents can be forcibly placed on the Character … with the use of the following": the ways st has for t now [[name, Mana]]
 function carryForce(st, t) {
@@ -3890,6 +3891,7 @@ REG("Shove!", {
       const an = clawAnchor(t, "Shove!");
       if (an) return an;
       placeIn(t, "new");
+      terrOffer(t, "Shove!");
       return tabName(t) + " shoved Far";
     }
   }
@@ -3986,6 +3988,7 @@ REG("Slam!", {
       if (an) return an;
       placeIn(ST, "new");
       const A = tabOf(p.fromId);
+      if (A) terrOffer(ST, "Slam!", A);
       if (A) A.cur.slam = { t: TAB_ID(ST), turn: A.cur.turn };
       return "Slammed Far (Slam! (smash): a second Attack Roll can hurl them into another opponent, BPD to both Main Bodies)";
     }
@@ -4823,6 +4826,7 @@ REG("Toss!", {
     const tC = computeFor(T);
     T.hp["Main Body"] = Math.max(0, tC.hpOf("Main Body") - 1);
     placeIn(T, "new");
+    terrOffer(T, "Toss!", A);
     const ev = p.tossAir && elevOf(T) !== "Airborne" ? elevForce(T, "Airborne", "Toss!") : "";
     return " · Toss!: still thrown Far (1 damage)" + (ev ? " · " + ev : "");
   },
@@ -4846,6 +4850,7 @@ REG("Toss!", {
       if (an) return an;
       const d = A ? computeFor(A).stats.BPD | 0 : 0;
       placeIn(ST, "new");
+      if (A) terrOffer(ST, "Toss!", A);
       const t2 = p.tossInto && tabOf(p.tossInto);
       let x = "";
       if (t2 && t2 !== ST) {
@@ -5136,10 +5141,8 @@ REG("Work Up", {
 REG("Wrongful Insertion", {
   rules: { itemViolate: 1 }
 });
-// Zoom!: changes Position freely while Threatened or Surrounded (not with a leg Bound or at 0 HP); AP ×2 is its data toggle
-REG("Zoom!", {
-  rules: { freeMove: "legs" }
-});
+// Zoom!: changes Position freely while Threatened or Surrounded (not with a leg Bound or at 0 HP); AP ×2 is its data toggle. Its record
+// is in reg/terrain.js (it hosts what Terrain does to everyone)
 // ---- Burrow! (Doc of 2026-12-24): Grounded to Subsurface (Submerged at once) for 2 AP, 1 less with Dangerous Claws and 1 less with
 // Dedicated Warrior; also one of the Elevation buttons (reg/elevation.js elevWays). Against an Offensive Roll it stands in for the
 // Evasion Roll: the dive is paid once (cur.burT = its turn), and every waiting Roll outside the Top 20% goes over their head. A Top

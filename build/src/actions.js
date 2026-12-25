@@ -2043,7 +2043,7 @@ function doCombatRoll() {
         corr ? ["Corruption " + sgn(corr)] : [],
         sit ? ["Situational " + sgn(sit)] : [],
         tgt ? [tgtLabel() + " " + sgn(tgt)] : [],
-        rp ? ["Distant target " + sgn(rp)] : []
+        rp ? [(terrOn() && rp !== -10 ? "Range and Terrain " : "Distant target ") + sgn(rp)] : []
       ),
     flatTotal: add + corr + sit + tgt + rp,
     mult: mulL.map(c => c.src + " " + (c.op === "*" ? (c.v === 0 ? "=0" : "×" + c.v) : "÷" + c.v)),

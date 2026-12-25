@@ -426,7 +426,8 @@ function rangePenalty(spell, off, key) {
   /* rule seenFar: no Distant penalty against them */ if (rm && T.length)
     v = at("Distant") ? rm.Distant | 0 : at("Near") ? rm.Near | 0 : v;
   if (off && !spell && T.length && REG_N) v = regReduce("rangeMod", ST, v, key, T);
-  return v < 0 && carnalRoll() ? 0 : v;
+  if (v < 0 && carnalRoll()) v = 0;
+  return (spell || off) && terrOn() ? v + Math.min(0, ...T.map(t => terrPen(ST, t))) : v; // Deep inside a Terrain (reg/terrain.js)
 }
 // a Grapple Roll aims at a limb: the Main Body needs a special that targets it (sr.part, Waist Grab)
 function graNoMain(type, sr, tC, part) {

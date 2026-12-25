@@ -1,10 +1,10 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.7.310.0 (2026-12-25): 129 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.7.311.0 (2026-12-25): 67 gaps. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
-| Base | 1126 | 0 | 129 |
+| Base | 1188 | 0 | 67 |
 | Items | 3033 | 0 | 0 |
 | Body | 2044 | 0 | 0 |
 | Soul | 1711 | 0 | 0 |
@@ -14,9 +14,9 @@ Written by every build from the claims ledger (build/test/claims.json), as of v0
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
 
-## Base (129 claims)
+## Base (67 claims)
 
-- 129 · Terrain (optional GM rules: water, land, vegetation, artificial flooring and their Elemental and Characteristic interactions) isn't in the sheet (lines 3188, 3190, 3191, 3192 …)
+- 67 · Terrain (optional GM rules: water, land, vegetation, artificial flooring and their Elemental and Characteristic interactions) isn't in the sheet (lines 3282, 3297, 3299, 3307 …)
 
 ## Items (0 claims)
 

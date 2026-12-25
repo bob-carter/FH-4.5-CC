@@ -1,0 +1,844 @@
+// ======================= TERRAIN (Base Mechanics, optional GM rules) =======================
+// ENC.terrain = [{ id, cat, name, size, type, props: [], hp, hpMax, at, dep, in }] (absent: nothing here runs and ranges are as before).
+// A Terrain other than All-Encompassing has a Position: it is a node in ENC.rel beside the groups. at = the Terrain a group or a
+// smaller Terrain is at ("Near a Terrain" = at its Edge), dep = how far from its Edge ("Near" / "Far" / "Distant"), in = a smaller
+// Terrain placed inside (0: beside it, outside). ENC.occ = { uid: Terrain id }: who Occupies which one, per character, since Entering
+// changes nobody's Position. relOf (positions.js) reads terrRel; moveTo / moveApply / splitOff call the terr* steps below.
+// Effects: terrOf(st) = the one Terrain whose Effects reach st; terrMods = its roll modifiers after their Traits.
+const TERR_SIZES = ["Tiny", "Small", "Medium", "Massive", "All-Encompassing"];
+const TERR_MAX = { Tiny: 0, Small: 0, Medium: 1, Massive: 2 }; // Max Position from the Edge & other Characters / Items
+const TERR_R = ["Near", "Far", "Distant"];
+const TERR_PEN = [0, -50, -90]; // to and from anyone outside, by how Deep they are
+// the choices: mods = roll modifiers [[key, value]], txt = what it does, sizes / types = where it can be chosen
+const TERR_CAT = {
+  Water: {
+    color: "#3b7fb5",
+    kind: "Depth",
+    types: {
+      Shallow: { mods: [["OFF", -2], ["EVA", -2]] }, // prettier-ignore
+      "Somewhat Shallow": { mods: [["OFF", -5], ["EVA", -5]] }, // prettier-ignore
+      "Somewhat Deep": { mods: [["OFF", -10], ["EVA", -10]] }, // prettier-ignore
+      Deep: { mods: [["OFF", -20], ["EVA", -20]] }, // prettier-ignore
+      Ice: {}
+    },
+    props: { Slippery: { types: ["Ice"], mods: [["OFF", -10], ["EVA", -10]] } } // prettier-ignore
+  },
+  Land: {
+    color: "#a07a45",
+    kind: "Type",
+    types: {
+      Flat: { mods: [["OFF", 2], ["EVA", 2]] }, // prettier-ignore
+      Loose: { mods: [["OFF", -2], ["EVA", -2]] }, // prettier-ignore
+      Squishy: { mods: [["OFF", -5], ["EVA", -5]] } // prettier-ignore
+    },
+    props: {}
+  },
+  Vegetation: {
+    color: "#4f8a4a",
+    kind: "Type",
+    types: {
+      Grassland: { mods: [["OFF", 2], ["EVA", 2]] }, // prettier-ignore
+      Dense: { mods: [["OFF/", 2], ["EVA/", 2]] } // prettier-ignore
+    },
+    props: {}
+  },
+  Artificial: {
+    color: "#7a7f8c",
+    kind: "Flooring",
+    types: {
+      "Fine Wood": { ap: ["Sanitization", "Vitakinesis"] },
+      "Polished Stone": { ap: ["Manakinesis", "Gyrokinesis"] },
+      "Hard Concrete": { ap: ["Telekinesis", "Acoustikinesis"] },
+      "Cold Metal": { ap: ["Magnokinesis", "Transmutation"] }
+    },
+    props: { Cramped: { sizes: ["Small"], mods: [["OFF*", 2], ["EVA/", 2]] } } // prettier-ignore
+  }
+};
+const terrList = () => ENC.terrain || [];
+const terrOn = () => terrList().length > 0;
+const terrBy = id => (id && terrList().find(t => t.id === id)) || null;
+const terrAll = () => terrList().find(t => t.size === "All-Encompassing") || null;
+const terrOpts = T => {
+  const K = TERR_CAT[T.cat];
+  return [K.types[T.type]].concat((T.props || []).map(p => K.props[p])).filter(Boolean);
+};
+const terrHas = (T, p) => !!T && (T.props || []).includes(p);
+
+// ---- Positions
+// a group, a Terrain or an items-only Position ({id}), with what it is at
+const terrReal = x =>
+  ENC.groups.find(g => g.id === x.id) || terrBy(x.id) || Object.assign({ id: x.id }, (ENC.spotAt || {})[x.id]);
+// [itself, what it is at, what that is at …]
+function terrChain(x) {
+  const out = [];
+  for (let n = x && terrReal(x); n && !out.includes(n); n = terrBy(n.at)) out.push(n);
+  return out;
+}
+const terrPair = (x, y, T) => {
+  const mx = T ? TERR_MAX[T.size] : 2,
+    s = TERR_R.indexOf(ENC.rel[relKey(x.id, y.id)]);
+  if (!T) return s > 0 ? TERR_R[s] : "Far";
+  const a = TERR_R.indexOf(x.dep || "Near"),
+    b = TERR_R.indexOf(y.dep || "Near");
+  return TERR_R[Math.min(mx, Math.max(Math.abs(a - b), s > 0 ? s : 1))];
+};
+function terrRel(a, b) {
+  const A = terrChain(a),
+    B = terrChain(b);
+  let i = A.findIndex(x => x.id === b.id);
+  if (i > 0) return A[i - 1].dep || "Near";
+  i = B.findIndex(x => x.id === a.id);
+  if (i > 0) return B[i - 1].dep || "Near";
+  for (i = 1; i < A.length; i++) {
+    const j = B.indexOf(A[i]);
+    if (j > 0) return terrPair(A[i - 1], B[j - 1], A[i]);
+  }
+  return terrPair(A[A.length - 1], B[B.length - 1], null);
+}
+// how far from T's Edge x is ("" = not at T)
+function terrDep(x, T) {
+  const L = terrChain(x),
+    i = L.indexOf(T);
+  return i > 0 ? L[i - 1].dep || "Near" : "";
+}
+const terrSetRel = (a, b, v) => {
+  if (a.id !== b.id && v !== "Near") ENC.rel[relKey(a.id, b.id)] = v;
+};
+const terrNodes = () => ENC.groups.concat(terrList().filter(t => t.size !== "All-Encompassing"));
+// the Terrain st Occupies ("" none), and whether they Occupy T (or one inside it)
+const terrIn = st => terrBy((ENC.occ || {})[TAB_ID(st)]);
+const terrOcc = (st, T) => {
+  const o = terrIn(st);
+  return !!o && (o === T || terrChain(o).includes(T));
+};
+// what st is Near and could Occupy
+const terrNear = st => {
+  const g = groupOf(st);
+  return g
+    ? terrChain(g)
+        .slice(1)
+        .filter(T => T.size !== "Tiny" && !terrOcc(st, T) && terrDep(g, T) === "Near")
+    : [];
+};
+// after every change (encNormalize): places that are gone, depths past the Size, groups Near a Tiny or Small Terrain joined into one,
+// and who Occupies what (anyone Far or Distant from an Edge is inside; leaving a Terrain ends Occupying it)
+function terrNormalize() {
+  const ok = x => {
+    const T = terrBy(x.at);
+    if (!T || T === x) {
+      delete x.at;
+      delete x.dep;
+      delete x.in;
+      return;
+    }
+    if (TERR_R.indexOf(x.dep || "Near") > TERR_MAX[T.size]) x.dep = TERR_R[TERR_MAX[T.size]];
+  };
+  ENC.groups.concat(terrList()).forEach(ok);
+  terrList()
+    .filter(T => TERR_MAX[T.size] === 0)
+    .forEach(T => {
+      const L = ENC.groups.filter(g => g.at === T.id);
+      L.slice(1).forEach(g => {
+        L[0].members.push(...g.members);
+        g.members = [];
+        if ((ENC.piles || {})[g.id]) {
+          pileOf(L[0].id).push(...ENC.piles[g.id]);
+          delete ENC.piles[g.id];
+        }
+      });
+      if (L.length > 1) ENC.groups = ENC.groups.filter(g => g.members.length || g.keep);
+    });
+  const O = (ENC.occ = ENC.occ || {});
+  ENC.groups.forEach(g => {
+    const L = terrChain(g);
+    g.members.forEach(m => {
+      if (O[m] && !L.slice(1).some(T => T.id === O[m])) {
+        const up = terrChain({ id: O[m] }).find(T => L.indexOf(T) > 0);
+        if (up) O[m] = up.id;
+        else delete O[m];
+      }
+      for (let i = 1; i < L.length; i++) {
+        const c = L[i - 1];
+        if (L[i].size === "Tiny" || !((c.dep || "Near") !== "Near" || (c !== g && c.in))) continue;
+        const o = terrBy(O[m]);
+        if (!o || !(o === L[i] || terrChain(o).includes(L[i]))) O[m] = L[i].id;
+        break;
+      }
+    });
+  });
+  const ids = new Set([].concat(...ENC.groups.map(g => g.members)));
+  for (const k in O) if (!ids.has(k)) delete O[k];
+}
+// st's new group n, split from g: the same place (a Tiny or Small Terrain only holds one group: it is now Far from it)
+function terrSplit(g, n) {
+  if (g.at) {
+    n.at = g.at;
+    n.dep = g.dep || "Near";
+  }
+  for (let T = terrBy(n.at); T && TERR_MAX[T.size] === 0; T = terrBy(n.at)) {
+    if (T.at) {
+      n.at = T.at;
+      n.dep = T.dep || "Near";
+    } else {
+      delete n.at;
+      delete n.dep;
+    }
+    ENC.rel[relKey(n.id, T.id)] = "Far";
+  }
+  const up = new Set(terrChain(n));
+  terrList().forEach(T => {
+    if (T.size !== "All-Encompassing" && !up.has(T) && !ENC.rel[relKey(n.id, T.id)]) terrSetRel(n, T, relOf(g, T));
+  });
+}
+const terrPutAt = (n, T, dep) => {
+  terrNodes().forEach(o => delete ENC.rel[relKey(n.id, o.id)]);
+  if (T) {
+    n.at = T.id;
+    n.dep = dep || "Near";
+  } else {
+    delete n.at;
+    delete n.dep;
+  }
+};
+// the move itself (positions.js moveApply): Near / Far / Distant relative to a Terrain, or to a group with Terrain on the table
+function terrMoveApply(st, g, tg, to) {
+  const T = terrBy(tg.id),
+    dep = T && terrDep(g, T);
+  if (to === "Near" && !T) {
+    g.members = g.members.filter(m => m !== TAB_ID(st));
+    tg.members.push(TAB_ID(st));
+    return;
+  }
+  const inside = T && dep && terrOcc(st, T),
+    was = new Map(terrNodes().map(o => [o.id, relOf(g, o)])),
+    n = splitOff(st);
+  if (T && (to === "Near" || inside)) return terrPutAt(n, T, to);
+  // away from tg: out of every Terrain tg isn't at too, that far from the outermost thing they don't share
+  const L = terrChain(tg);
+  let at = terrBy(n.at);
+  while (at && (at === T || !L.includes(at) || (TERR_R.indexOf(to) > TERR_MAX[at.size] && !terrOcc(st, at))))
+    at = terrBy(at.at);
+  const y = at ? L[L.indexOf(at) - 1] : L[L.length - 1],
+    d = at ? terrDep(g, at) || y.dep || "Near" : "";
+  terrPutAt(n, at, d);
+  const up = new Set(terrChain(n));
+  terrNodes().forEach(o => {
+    if (o !== n && !up.has(o) && (o.at || "") === (n.at || "") && was.has(o.id)) terrSetRel(n, o, was.get(o.id));
+  });
+  if (y !== n) ENC.rel[relKey(n.id, y.id)] = to;
+}
+// why st can't go there: they must be Near the Edge to Leave, and Occupy a Terrain to go further in
+function terrMoveWhy(st, tg, to) {
+  const g = groupOf(st),
+    T = terrBy(tg.id),
+    L = terrChain(tg),
+    o = terrIn(st);
+  for (const O of o ? terrChain(o) : []) {
+    if (!terrOcc(st, O) || terrDep(g, O) === "Near" || terrDep(g, O) === "" || L.includes(O)) continue;
+    return "must be Near the Edge of " + O.name + " to Leave it";
+  }
+  if (T && terrOcc(st, T) && TERR_R.indexOf(to) > TERR_MAX[T.size])
+    return T.name + " (" + T.size + ") only goes " + TERR_R[TERR_MAX[T.size]] + " from its Edge";
+  if (to === "Near")
+    for (let i = 1; i < L.length; i++) {
+      const c = L[i - 1];
+      if (L[i].size !== "Tiny" && ((c.dep || "Near") !== "Near" || (terrBy(c.id) && c.in)) && !terrOcc(st, L[i]))
+        return "must Occupy " + L[i].name + " first (from its Edge, no AP)";
+    }
+  return "";
+}
+// ---- Occupying: free, at any time during their Turn, Near the Terrain
+const terrLog = (st, t, b) => (st.log = st.log || []).unshift({ title: t, body: b, turn: st.cur.turn, t: Date.now() });
+const terrHeld = st => {
+  const s = (st.status || []).find(x => x.name === "Knock Down" || x.name === "Paralyzed");
+  return (
+    defeatGate(st) ||
+    (s ? "can't change Position (" + s.name + ")" : noMoveFx(st) ? "can't move (" + noMoveFx(st).name + ")" : "")
+  );
+};
+function terrPutIn(st, T) {
+  (ENC.occ = ENC.occ || {})[TAB_ID(st)] = T.id;
+  encNormalize();
+}
+function terrEnter(st, T) {
+  const w = terrHeld(st);
+  if (w) return (note(tabName(st) + ": " + w + "."), false);
+  if (!terrNear(st).includes(T)) return (note(tabName(st) + " must be Near " + T.name + " to Occupy it."), false);
+  terrPutIn(st, T);
+  terrLog(st, "Terrain", "Occupies " + T.name + " (no AP)");
+  // Carry! and Drag!: whoever they Carry or Drag comes along
+  TABS.forEach(t => {
+    const c = t !== st && fxNamed(t, "Carried"),
+      car = c && c.flags && c.flags.carriedBy === TAB_ID(st),
+      drg =
+        t !== st &&
+        hasName(st, "Drag!") &&
+        groupOf(t) === groupOf(st) &&
+        Object.entries(t.boundBy || {}).some(([l, b]) => b && t.bound[l] && b.by === TAB_ID(st));
+    if ((car || drg) && !terrOcc(t, T)) {
+      terrPutIn(t, T);
+      terrLog(t, car ? "Carry!" : "Drag!", "brought into " + T.name + " by " + tabName(st));
+    }
+  });
+  return true;
+}
+function terrLeave(st) {
+  const T = terrIn(st),
+    g = groupOf(st),
+    w = terrHeld(st);
+  if (!T) return false;
+  if (w) return (note(tabName(st) + ": " + w + "."), false);
+  if (terrDep(g, T) !== "Near")
+    return (note(tabName(st) + " must be Near the Edge of " + T.name + " to Leave it."), false);
+  const up = T.in && terrBy(T.at);
+  if (up) ENC.occ[TAB_ID(st)] = up.id;
+  else delete ENC.occ[TAB_ID(st)];
+  encNormalize();
+  terrLog(st, "Terrain", "Leaves " + T.name + " (no AP)");
+  return true;
+}
+// forced to Occupy by Another Character: these offer it for whoever they reached (or moved) Near a Terrain
+const TERR_FORCE = ["Push & Pull", "Fling", "Polarity Charge", "Teleportation", "Exchange", "Border Crossing", "Gravity Well", "Carry!", "Shove!", "Toss!", "Slam!", "Drag!"]; // prettier-ignore
+let TERR_WAS = {}; // uid → the Terrain they were Near before a forced move
+function terrOffer(t, name, by) {
+  if (!terrOn() || !t) return;
+  by = by || ST;
+  const w = TERR_WAS[TAB_ID(t)] || [],
+    L = [...new Set(terrNear(t).concat(w.filter(T => terrBy(T.id) && !terrOcc(t, T))))];
+  delete TERR_WAS[TAB_ID(t)];
+  if (t === by || !L.length) return;
+  (by.prompts = by.prompts || []).push({
+    id: uid(),
+    title: name + ": Terrain",
+    text: name + " can force " + tabName(t) + " to Occupy a Terrain they are Near.",
+    btns: L.map(T => ({
+      label: "Into " + T.name,
+      fn: "terrForce",
+      arg: TAB_ID(t) + "|" + T.id + "|" + name,
+      cls: "primary"
+    })).concat([{ label: "No", fn: "none" }])
+  });
+}
+function terrForceIn(t, T, name) {
+  if (terrDep(groupOf(t), T) !== "Near") {
+    terrPutAt(splitOff(t), T, "Near");
+    encNormalize();
+  }
+  terrPutIn(t, T);
+  terrLog(t, name, "forced to Occupy " + T.name);
+}
+// st makes f() with name: whoever it targeted or moved is offered (spells: abilities.js spellFx)
+function terrForceBy(name, t, f) {
+  if (!terrOn() || !TERR_FORCE.includes(name)) return f();
+  const was = new Map(TABS.map(x => [x, (groupOf(x) || {}).id])),
+    r = f();
+  TABS.forEach(x => {
+    if (x === t || was.get(x) !== (groupOf(x) || {}).id) terrOffer(x, name);
+  });
+  return r;
+}
+
+// ---- Effects
+// "All-Encompassing … unless they are within a different Terrain. Only the Effects of One can be used at any given time": the one they
+// Occupy, else a Tiny one they are Near, else the All-Encompassing one
+function terrOf(st) {
+  if (!terrOn() || !TABS.includes(st)) return null;
+  const o = terrIn(st);
+  if (o) return o;
+  const g = groupOf(st);
+  return (g && terrList().find(T => T.size === "Tiny" && relOf(g, T) === "Near")) || terrAll();
+}
+const zoomOn = st => {
+  if (!hasName(st, "Zoom!") || elevOf(st) !== "Grounded") return false;
+  return (
+    !Object.entries(st.bound || {}).some(([p, b]) => b && /Leg/.test(p)) &&
+    !Object.entries(st.hp || {}).some(([p, v]) => /Leg/.test(p) && v != null && v <= 0)
+  );
+};
+// Traits and Characteristics with their own answer to Terrain: ["all" (every Effect ignored) or "mods" (roll modifiers ignored), its name]
+function terrIgnore(st) {
+  const fx = n => fxLive(st).some(e => e.name === n);
+  const a = ["Accelerate", "Haste"].find(fx) || (zoomOn(st) ? "Zoom!" : "");
+  if (a) return ["all", a];
+  const m =
+    ["Levitation", "Flight"].find(fx) ||
+    (fx("Airborne (Vacuum Jump!)") ? "Vacuum Jump!" : wingsWork(st) ? "Wondrous Wings" : "");
+  return m ? ["mods", m] : ["", ""];
+}
+// the Terrain whose Effects other than roll modifiers reach st now (null: ignored)
+const terrFx = st => (terrOn() && terrIgnore(st)[0] !== "all" ? terrOf(st) : null);
+// one roll modifier after their Traits: [key, value, why] or null
+function terrMod(st, k, v) {
+  const op = /[*/]$/.test(k) ? k.slice(-1) : "",
+    neg = op ? op === "/" : v < 0,
+    fx = n => fxLive(st).some(e => e.name === n),
+    why = [];
+  let key = k,
+    x = v,
+    bad = neg;
+  if (neg && hasName(st, "Amorphous Blob")) {
+    if (op) key = k.slice(0, -1) + "*";
+    else x = -v;
+    bad = false;
+    why.push("Amorphous Blob");
+  } else if (neg && hasName(st, "Feather Weight")) return null;
+  const D = bad
+    ? ["Decelerate", "Slow"].filter(fx).concat(["Lead Weight", "Undead"].filter(n => hasName(st, n)))
+    : hasName(st, "Dedicated Warrior")
+      ? ["Dedicated Warrior"]
+      : [];
+  if (D.length) {
+    x *= 2 * D.length;
+    why.push(...D);
+  }
+  return [key, x, why.join(", ")];
+}
+function terrMods(st) {
+  const T = terrOf(st);
+  if (!T) return [];
+  const [ig] = terrIgnore(st),
+    out = [];
+  if (ig === "all") return out;
+  terrOpts(T).forEach(o => {
+    if (!ig)
+      (o.mods || []).forEach(([k, v]) => {
+        const r = terrMod(st, k, v);
+        if (r) out.push([r[0], r[1], T.name + " (Terrain" + (r[2] ? ": " + r[2] : "") + ")"]);
+      });
+    if (o.ap && (st.traits || []).some(t => BYKEY[t.key] && o.ap.includes(BYKEY[t.key].g)))
+      out.push(["AP", 1, T.name + " (Terrain)"]);
+  });
+  return out;
+}
+// the Offensive Roll Penalty between a (rolling) and b: for each of them inside a Terrain the other is neither in nor Near, by how
+// Deep they are now
+function terrPen(a, b) {
+  const one = (x, y) => {
+    const g = groupOf(x),
+      o = groupOf(y);
+    if (!g || !o || g === o) return 0;
+    const L = terrChain(o);
+    return Math.min(0, ...terrChain(g).slice(1).filter(T => terrOcc(x, T) && !L.includes(T)).map(T => TERR_PEN[TERR_R.indexOf(terrDep(g, T))])); // prettier-ignore
+  };
+  return terrOn() && a !== b ? one(a, b) + one(b, a) : 0;
+}
+
+// ---- making, changing and removing one
+const terrRank = T => TERR_SIZES.indexOf(T.size);
+const terrSnap = () => {
+  const N = terrNodes(),
+    M = new Map();
+  N.forEach((a, i) => N.slice(i + 1).forEach(b => M.set(relKey(a.id, b.id), relOf(a, b))));
+  return M;
+};
+// T placed: w = "near|group", "far|group", "distant|group" or "in|Terrain|depth"; returns why not, or ""
+function terrPlace(T, w) {
+  if (T.size === "All-Encompassing") {
+    ["at", "dep", "in"].forEach(k => delete T[k]);
+    return terrList().some(x => x !== T && x.size === T.size) ? "There can only be one All-Encompassing Terrain." : "";
+  }
+  const [k, id, d] = (w || "").split("|");
+  if (k === "in") {
+    const P = terrBy(id);
+    if (!P || P === T || terrChain(P).includes(T) || terrRank(P) <= terrRank(T))
+      return "A Terrain can only be placed inside a bigger one.";
+    terrPutAt(T, P, d || "Near");
+    T.in = 1;
+    return "";
+  }
+  const g = ENC.groups.find(x => x.id === id);
+  if (!g) return "";
+  if (k !== "near") {
+    const L = terrChain(g),
+      y = L[L.length - 1];
+    if (y === T) return "They are at " + T.name + " already.";
+    terrPutAt(T, null);
+    delete T.in;
+    terrNodes().forEach(o => o !== T && o !== y && !o.at && terrSetRel(T, o, relOf(y, o)));
+    ENC.rel[relKey(T.id, y.id)] = k === "distant" ? "Distant" : "Far";
+    return "";
+  }
+  // Near that group: beside what they are Near already when that is smaller, else inside it
+  const X = terrBy(g.at);
+  if (X === T) return "";
+  if (X && terrRank(X) === terrRank(T) && T.size !== "Tiny")
+    return groupLabel(g) + " is already Near " + X.name + ", a Terrain of the same Size.";
+  if (X && terrRank(X) >= terrRank(T)) {
+    terrPutAt(T, X, g.dep);
+    T.in = terrRank(X) > terrRank(T) && (g.dep !== "Near" || g.members.every(m => terrOcc(tabOf(m), X))) ? 1 : 0;
+    if (terrRank(X) > terrRank(T)) terrPutAt(g, T, "Near");
+    return "";
+  }
+  const y = X || g,
+    M = terrNodes().filter(o => o !== T && o !== y).map(o => [o, relOf(y, o)]); // prettier-ignore
+  terrPutAt(T, terrBy(y.at), y.dep);
+  T.in = y.in ? 1 : 0;
+  M.forEach(([o, r]) => (o.at || "") === (T.at || "") && terrSetRel(T, o, r));
+  terrPutAt(y, T, "Near");
+  if (X) X.in = 0;
+  return "";
+}
+function terrAdd(d, w) {
+  const T = Object.assign({ id: uid(), cat: "Land", name: "", size: "Small", type: "", props: [] }, d);
+  T.name = (T.name || "").trim() || T.type;
+  ENC.terrain = terrList().concat(T);
+  const why = terrPlace(T, w);
+  if (why) {
+    ENC.terrain = terrList().filter(x => x !== T);
+    if (!ENC.terrain.length) delete ENC.terrain;
+    return why;
+  }
+  encNormalize();
+  return "";
+}
+// gone: whatever was at it stays where it was
+function terrRemove(T) {
+  const M = terrSnap(),
+    kids = ENC.groups.concat(terrList()).filter(x => x.at === T.id);
+  ENC.terrain = terrList().filter(x => x !== T);
+  for (const k in ENC.occ || {}) if (ENC.occ[k] === T.id) (T.in && T.at ? (ENC.occ[k] = T.at) : delete ENC.occ[k]); // prettier-ignore
+  kids.forEach(x => {
+    if (T.at) {
+      x.at = T.at;
+      x.dep = T.dep || "Near";
+      if (terrBy(x.id)) x.in = T.in;
+    } else ["at", "dep", "in"].forEach(k => delete x[k]);
+  });
+  const tiny = kids.find(x => x.size === "Tiny");
+  if (tiny && TERR_MAX[T.size] === 0) kids.filter(x => x.members).forEach(g => ((g.at = tiny.id), (g.dep = "Near")));
+  const N = terrNodes();
+  N.forEach((a, i) =>
+    N.slice(i + 1).forEach(b => {
+      if ((a.at || "") !== (b.at || "") || !(kids.includes(a) || kids.includes(b))) return;
+      terrSetRel(a, b, M.get(relKey(a.id, b.id)) || M.get(relKey(a.id, T.id)) || M.get(relKey(b.id, T.id)) || "Far");
+    })
+  );
+  if (!ENC.terrain.length) ["terrain", "occ", "spotAt"].forEach(k => delete ENC[k]);
+  encNormalize();
+}
+
+// ---- in words
+const TERR_KEY = { OFF: "Offensive", EVA: "Evasion", AP: "AP" };
+const terrModTxt = L => {
+  const by = {};
+  L.forEach(([k, v]) => {
+    const op = /[*/]$/.test(k) ? k.slice(-1) : "",
+      t = op ? (op === "*" ? "×" : "÷") + v : sgn(v).replace("-", "−");
+    (by[t] = by[t] || []).push(TERR_KEY[op ? k.slice(0, -1) : k] || k);
+  });
+  return Object.entries(by).map(([t, K]) => t + " " + [...new Set(K)].join(" / "));
+};
+function terrTexts(T) {
+  const out = [];
+  terrOpts(T).forEach(o => {
+    out.push(...terrModTxt(o.mods || []));
+    if (o.ap) out.push("+1 AP with any " + o.ap.join(" or ") + " Trait");
+    if (o.txt) out.push(o.txt);
+  });
+  return out;
+}
+const terrKind = T => (T.size === "All-Encompassing" ? T.size : T.cat + " · " + T.size);
+const terrPenTxt = T => (TERR_MAX[T.size] ? "Deep inside, to and from anyone neither in nor Near it: " + (TERR_MAX[T.size] > 1 ? "−50 Far from the Edge, −90 Distant" : "−50") + " to Offensive Rolls" : ""); // prettier-ignore
+
+// ---- the Encounter panel
+const terrChip = T => `<div class="ttag" style="--tc:${TERR_CAT[T.cat].color}"><i></i><span><b>${esc(T.name)}</b> · Tiny${T.hpMax ? " · " + (T.hp ?? T.hpMax) + "/" + T.hpMax + " HP" : ""}${terrTexts(T).length ? " · " + esc(terrTexts(T).join(" · ")) : ""}</span><button class="sm ghost" data-a="terrEdit" data-id="${T.id}">Edit</button></div>`; // prettier-ignore
+const terrStrip = () => {
+  const T = terrAll();
+  return T
+    ? `<div class="tall" style="--tc:${TERR_CAT[T.cat].color}"><b>${esc(T.name)}</b><span class="chip">All-Encompassing</span><span>${esc(terrTexts(T).join(" · ") || T.type)}</span><span class="tiny muted">everyone not in another Terrain</span><button class="sm" data-a="terrEdit" data-id="${T.id}">Edit</button></div>`
+    : "";
+};
+// where a group is drawn: the outermost thing it is at (a Tiny Terrain is only a tag on its group)
+const terrRoot = x => {
+  const L = terrChain(x);
+  return L[L.length - 1];
+};
+const terrZones = T =>
+  [["out", "Near the Edge", "outside"], ["in", "Inside", TERR_MAX[T.size] ? "by the Edge" : ""]] // prettier-ignore
+    .concat(TERR_MAX[T.size] > 0 ? [["Far", "Deep inside", "Far from the Edge"]] : [])
+    .concat(TERR_MAX[T.size] > 1 ? [["Distant", "Deepest", "Distant from the Edge"]] : []);
+// the lanes with Terrain: what each draws. U = { card(g, tags), tok, F, me, sel, badge }
+function terrUnit(x, U) {
+  if (x.members) return U.card(x, "");
+  if (x.size === "Tiny") {
+    const g = ENC.groups.find(y => y.at === x.id),
+      tags = terrList().filter(T => T.size === "Tiny" && (T === x || T.at === x.id)).map(terrChip).join(""); // prettier-ignore
+    return g ? U.card(g, tags) : `<div class="pgc tlone">${tags}<div class="tiny muted">Nobody Near it</div></div>`;
+  }
+  const T = x,
+    zone = (g, m) => {
+      const d = terrDep(g, T);
+      return d !== "Near" ? d : terrOcc(tabOf(m), T) ? "in" : "out";
+    },
+    // groups drawn in T itself (not in a smaller Terrain's own card)
+    G = ENC.groups.filter(g => terrChain(g).find(y => y !== g && y.size !== "Tiny") === T),
+    kids = terrList().filter(y => y.at === T.id && y.size !== "Tiny"),
+    lone = terrList().filter(y => y.size === "Tiny" && terrChain(y).slice(1).find(z => z.size !== "Tiny") === T && !ENC.groups.some(g => relOf(g, y) === "Near")); // prettier-ignore
+  const row = ([z, lab, sub]) => {
+    const cl = G.map(g => {
+      const M = g.members.filter(m => tabOf(m) && zone(g, m) === z);
+      if (!M.length) return "";
+      const tags = terrList().filter(y => y.size === "Tiny" && relOf(g, y) === "Near").map(terrChip).join(""), // prettier-ignore
+        v = T.id + "|" + z + "|" + g.id,
+        first = !g.members.some(m => zone(g, m) === "out") || z === "out";
+      return `<div class="tcl${g === U.F ? " focus" : ""}" data-pterr="${v}" ${U.sel ? `data-a="bEncTap" data-k="pterr" data-v="${v}"` : ""}><span class="tiny muted">${esc(groupLabel(g))}${g === U.me ? " · you" : ""}${g !== U.F ? " · " + relOf(U.F, g) : ""}</span>${M.map(m => U.tok(tabOf(m))).join("")}${first ? tags + bPileStrip(g) + (g === U.me ? takeCardHTML() : "") : ""}</div>`;
+    }).join("");
+    const nest = kids.concat(lone).filter(y => (y.dep && y.dep !== "Near" ? y.dep : y.in ? "in" : "out") === z).map(y => terrUnit(y, U)).join(""), // prettier-ignore
+      v = T.id + "|" + z;
+    return `<div class="tz ${z}${U.sel ? " ptarget" : ""}" data-pterr="${v}" ${U.sel ? `data-a="bEncTap" data-k="pterr" data-v="${v}"` : ""}><span class="tzl"><b>${lab}</b> <span class="muted">${sub}</span>${U.badge({ pterr: v })}</span><div class="tzc">${cl}${nest}</div></div>`;
+  };
+  return `<div class="tcard" style="--tc:${TERR_CAT[T.cat].color}"><div class="thd"><i></i><b>${esc(T.name)}</b><span class="chip">${esc(terrKind(T))}</span><span class="chip">${esc(T.type)}</span>${T.hpMax ? `<span class="chip">${T.hp ?? T.hpMax}/${T.hpMax} HP</span>` : ""}<button class="sm" data-a="terrEdit" data-id="${T.id}">Edit</button></div>
+    ${terrTexts(T).length ? `<div class="tfx">Inside: ${esc(terrTexts(T).join(" · "))}</div>` : ""}${terrZones(T).map(row).join("")}${terrPenTxt(T) ? `<div class="tfx">${terrPenTxt(T)}</div>` : ""}</div>`;
+}
+// s dropped (or tapped) onto a part of a Terrain card: "Terrain|zone|group"
+function terrDropAt(s, v) {
+  const [id, z, gid] = v.split("|"),
+    T = terrBy(id),
+    g = groupOf(s),
+    tg = gid && ENC.groups.find(x => x.id === gid);
+  if (!T || !g) return null;
+  const d = terrDep(g, T),
+    want = z === "out" || z === "in" ? "Near" : z,
+    occ = terrOcc(s, T),
+    join = !!tg && tg !== g,
+    here = d === want && !join,
+    from = join ? relOf(g, tg) : d || relOf(g, T);
+  return { T, z, tg: join ? tg : null, d, want, occ, here, cost: here || from === want ? (join ? MOVE_COST[from + ">Near"] | 0 : 0) : MOVE_COST[from + ">" + (join ? "Near" : want)] || 0 }; // prettier-ignore
+}
+function terrDropLabel(s, v, free) {
+  const P = terrDropAt(s, v);
+  if (!P) return "";
+  if (P.here && (P.z === "out" ? !P.occ : P.occ)) return "already here";
+  if (free) return "place · free";
+  if (!P.d && P.want !== "Near") return "Near the Edge first";
+  const w = terrHeld(s);
+  if (w) return "⚠ " + w;
+  return (P.z === "out" ? (P.occ ? "Leave" : "Near") : P.z === "in" ? (P.occ ? "to the Edge" : "Enter") : P.z) + " · " + P.cost + " AP" + (s.cur.ap < P.cost ? " (has " + s.cur.ap + ")" : ""); // prettier-ignore
+}
+async function terrDrop(s, v, free) {
+  const P = terrDropAt(s, v);
+  if (!P || (P.here && (P.z === "out" ? !P.occ : P.occ))) return;
+  const { T, z, tg, want } = P;
+  if (free) {
+    if (tg) placeIn0(s, tg.id);
+    else if (!P.here) terrPutAt(splitOff(s), T, want);
+    encNormalize();
+    if (z === "out") delete ENC.occ[TAB_ID(s)];
+    else (ENC.occ = ENC.occ || {})[TAB_ID(s)] = T.id;
+    encNormalize();
+    terrLog(
+      s,
+      "Placed (Free Move)",
+      (z === "out" ? "Near the Edge of " : "in ") + T.name + (want !== "Near" ? ", " + want + " from its Edge" : "")
+    );
+    return commit();
+  }
+  if (!P.d && want !== "Near")
+    return note(tabName(s) + " must be Near " + T.name + " and Occupy it before going further in.");
+  if (want !== "Near" && !P.occ && !terrEnter(s, T)) return;
+  if (!P.here) await moveTo(s, tg || T, tg ? "Near" : want);
+  if (terrDep(groupOf(s), T) === "Near" && want === "Near") {
+    if (z === "in" && !terrOcc(s, T)) terrEnter(s, T);
+    if (z === "out" && terrOcc(s, T)) terrLeave(s);
+  }
+  commit();
+}
+// ---- the card under a character's name: the Terrain that reaches them, or one they could Occupy
+function terrMeHTML(st) {
+  if (!terrOn() || !TABS.includes(st)) return "";
+  const T = terrIn(st),
+    g = groupOf(st),
+    A = terrOf(st),
+    near = terrNear(st),
+    ig = terrIgnore(st);
+  if (!T && !A && !near.length) return "";
+  const X = T || A || near[0],
+    d = T ? terrDep(g, T) : "",
+    i = TERR_R.indexOf(d),
+    btn = (a, id, lab, pri, x) => `<button class="sm${pri ? " primary" : ""}" data-a="${a}" data-id="${id}" ${x || ""}>${esc(lab)}</button>`, // prettier-ignore
+    B = [];
+  if (T && d === "Near") B.push(btn("terrLeave", T.id, "Leave", 1));
+  if (T && i > 0) B.push(btn("terrGo", T.id, "Toward the Edge (1 AP)", 1, `data-to="${TERR_R[i - 1]}"`));
+  if (T && i < TERR_MAX[T.size]) B.push(btn("terrGo", T.id, "Go deeper (1 AP)", 0, `data-to="${TERR_R[i + 1]}"`));
+  near.forEach(N => B.push(btn("terrEnter", N.id, "Enter " + N.name, !T)));
+  const act = A
+    ? (ig[0] === "all"
+        ? ["ignored: " + ig[1]]
+        : terrModTxt(terrMods(st)).concat(ig[0] ? ["roll modifiers ignored: " + ig[1]] : [], terrOpts(A).map(o => o.txt))) // prettier-ignore
+        .filter(Boolean)
+    : [];
+  const pen = T && TERR_PEN[i] ? "−" + -TERR_PEN[i] + " Offensive to and from anyone neither in nor Near it" : "";
+  const head = T
+    ? `<b>In ${esc(T.name)}</b> · ${i > 0 ? d + " from the Edge" : "by the Edge"} · ${esc(T.type)}`
+    : A
+      ? `<b>${esc(A.name)}</b> · ${A.size === "Tiny" ? "Near" : A.size} · ${esc(A.type)}${near.length ? " · at the Edge of " + esc(near.map(N => N.name).join(", ")) : ""}`
+      : `At the Edge of <b>${esc(near.map(N => N.name).join(", "))}</b>`;
+  return `<div class="tme" style="--tc:${TERR_CAT[X.cat].color}"><div>${head}</div>${act.length || pen ? `<div>${esc(act.concat(pen || []).join(" · "))}</div>` : ""}${B.length ? `<div class="flex">${B.join("")}</div>` : ""}</div>`;
+}
+// ---- the Add / Edit dialog: only what the rules allow for the Category and Size can be picked
+let TERR_D = null;
+const terrTypes = d => Object.entries(TERR_CAT[d.cat].types).filter(([, o]) => !o.sizes || o.sizes.includes(d.size)).map(x => x[0]); // prettier-ignore
+const terrProps = d => Object.entries(TERR_CAT[d.cat].props).filter(([, o]) => (!o.sizes || o.sizes.includes(d.size)) && (!o.types || o.types.includes(d.type))).map(x => x[0]); // prettier-ignore
+function terrFit(d) {
+  if (!terrTypes(d).includes(d.type)) d.type = terrTypes(d)[0];
+  d.props = (d.props || []).filter(p => terrProps(d).includes(p));
+}
+const terrHpWanted = d => terrOpts(d).some(o => o.hp);
+function terrWheres(d) {
+  const T = terrBy(d.id),
+    L = T ? [["", "where it is now"]] : [];
+  ENC.groups.forEach(g => {
+    if (T && terrChain(g).includes(T)) return;
+    const n = groupLabel(g) + " (" + g.members.map(m => tabName(tabOf(m))).join(", ") + ")";
+    L.push(["far|" + g.id, "Far from " + n], ["near|" + g.id, "Near " + n], ["distant|" + g.id, "Distant from " + n]);
+  });
+  terrList().forEach(P => {
+    if (P === T || P.size === "All-Encompassing" || terrRank(P) <= terrRank(d) || (T && terrChain(P).includes(T)))
+      return;
+    TERR_R.slice(0, TERR_MAX[P.size] + 1).forEach(r => L.push(["in|" + P.id + "|" + r, "Inside " + P.name + (r === "Near" ? ", by the Edge" : ", " + r + " from the Edge")])); // prettier-ignore
+  });
+  return L;
+}
+function terrDlg() {
+  const d = TERR_D,
+    m = $("#modal");
+  terrFit(d);
+  const seg = (k, L, on) => `<div class="tseg">${L.map(x => `<button data-a="terrSet" data-k="${k}" data-v="${esc(x)}" aria-pressed="${on(x)}" class="${on(x) ? "on" : ""}">${esc(x)}</button>`).join("")}</div>`, // prettier-ignore
+    row = (l, h) => `<div class="tdr"><div class="tiny muted">${l}</div>${h}</div>`,
+    W = terrWheres(d),
+    P = terrProps(d),
+    tx = terrTexts(d);
+  if (!W.some(w => w[0] === d.where)) d.where = (W[0] || [""])[0];
+  m.innerHTML = `<div class="box tdlg" role="dialog" aria-modal="true" aria-label="${d.id ? "Edit" : "Add"} Terrain"><h3 class="bdisp">${d.id ? "Edit" : "Add"} Terrain</h3>${row(
+    "Category",
+    seg("cat", Object.keys(TERR_CAT), x => x === d.cat)
+  )}${row("Name", `<input id="terrName" value="${esc(d.name || "")}" placeholder="${esc(d.type)}">`)}${row(
+    "Size",
+    seg("size", TERR_SIZES, x => x === d.size)
+  )}${row(
+    TERR_CAT[d.cat].kind,
+    seg("type", terrTypes(d), x => x === d.type)
+  )}${
+    P.length
+      ? row(
+          "Special Properties",
+          seg("prop", P, x => d.props.includes(x))
+        )
+      : ""
+  }${terrHpWanted(d) ? row("HP (decided by the GM)", `<input id="terrHp" type="number" min="1" value="${d.hpMax || 20}">`) : ""}${d.size === "All-Encompassing" ? "" : row("Where", `<select id="terrWhere">${W.map(([v, l]) => `<option value="${v}" ${v === d.where ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`)}
+    <div class="tprev"><b>What it does</b><div>${d.size === "Tiny" ? "Anyone Near it" : d.size === "All-Encompassing" ? "Everyone not in another Terrain" : "Anyone Occupying it"}: ${esc(tx.join(" · ") || "no Effect")}</div>${terrPenTxt(d) ? `<div>${terrPenTxt(d)}</div>` : ""}</div>
+    <div class="flex tdb">${d.id ? `<button class="danger" data-a="terrDel">Remove</button>` : ""}<button data-a="terrCancel" style="margin-left:auto">Cancel</button><button class="primary" data-a="terrOk">${d.id ? "Save" : "Add"}</button></div></div>`;
+  m.hidden = false;
+}
+const terrRead = () => {
+  const v = id => (document.querySelector(id) || {}).value;
+  if (v("#terrName") !== undefined) TERR_D.name = v("#terrName");
+  if (v("#terrHp") !== undefined) TERR_D.hpMax = Math.max(1, v("#terrHp") | 0);
+  if (v("#terrWhere") !== undefined) TERR_D.where = v("#terrWhere");
+};
+const terrClose = () => {
+  TERR_D = null;
+  const m = $("#modal");
+  m.hidden = true;
+  m.innerHTML = "";
+};
+// a draft saved: why not, or ""
+function terrSave(d) {
+  terrFit(d);
+  const f = { cat: d.cat, name: (d.name || "").trim() || d.type, size: d.size, type: d.type, props: d.props.slice() };
+  if (terrHpWanted(d)) f.hpMax = Math.max(1, d.hpMax | 0 || 20);
+  const T = terrBy(d.id);
+  if (!T) return terrAdd(Object.assign(f, f.hpMax ? { hp: f.hpMax } : {}), d.where);
+  const r = TERR_SIZES.indexOf(d.size);
+  if (
+    (T.at && terrRank(terrBy(T.at)) <= r && T.in) ||
+    (r < 4 && terrList().some(x => x.at === T.id && x.in && terrRank(x) >= r))
+  )
+    return "A Terrain can only be placed inside a bigger one.";
+  if (r === 4 && T.size !== d.size && terrList().some(x => x.at === T.id || ENC.groups.some(g => g.at === T.id)))
+    return "Someone or something is at " + T.name + ": remove it and add the All-Encompassing one.";
+  const old = Object.assign({}, T);
+  Object.assign(T, f);
+  if (f.hpMax) T.hp = Math.min(f.hpMax, old.hpMax === f.hpMax ? (old.hp ?? f.hpMax) : f.hpMax);
+  else ["hp", "hpMax"].forEach(k => delete T[k]);
+  const why = d.where || r === 4 ? terrPlace(T, d.where) : "";
+  if (why) Object.assign(T, old);
+  encNormalize();
+  return why;
+}
+const TERR_ACT = {
+  terrNew() {
+    const g = groupOf(ST);
+    TERR_D = { cat: "Water", size: "Medium", type: "", props: [], where: g ? "far|" + g.id : "" };
+    terrDlg();
+  },
+  terrEdit(el) {
+    const T = terrBy(el.dataset.id);
+    if (!T) return;
+    TERR_D = Object.assign(JSON.parse(JSON.stringify(T)), { where: "" });
+    terrDlg();
+  },
+  terrSet(el) {
+    if (!TERR_D) return;
+    terrRead();
+    const { k, v } = el.dataset,
+      d = TERR_D;
+    if (k === "prop") d.props = d.props.includes(v) ? d.props.filter(x => x !== v) : d.props.concat(v);
+    else d[k] = v;
+    terrDlg();
+  },
+  terrCancel() {
+    terrClose();
+  },
+  async terrOk() {
+    if (!TERR_D) return;
+    terrRead();
+    const d = TERR_D,
+      why = terrSave(d);
+    if (why) {
+      await note(why);
+      TERR_D = d;
+      return terrDlg();
+    }
+    log("Terrain", (d.id ? "Changed: " : "Added: ") + ((d.name || "").trim() || d.type) + " (" + terrKind(d) + ")");
+    terrClose();
+    commit();
+  },
+  terrDel() {
+    const T = TERR_D && terrBy(TERR_D.id);
+    if (!T) return;
+    terrRemove(T);
+    log("Terrain", "Removed: " + T.name);
+    terrClose();
+    commit();
+  },
+  terrEnter(el) {
+    const T = terrBy(el.dataset.id);
+    if (T) terrEnter(ST, T);
+    commit();
+  },
+  terrLeave() {
+    terrLeave(ST);
+    commit();
+  },
+  terrGo(el) {
+    const T = terrBy(el.dataset.id);
+    if (T) return moveTo(ST, T, el.dataset.to);
+  }
+};
+// Zoom! hosts what Terrain does to everyone
+REG("Zoom!", {
+  order: 30,
+  rules: { freeMove: "legs" },
+  always: {
+    mods: st => (terrOn() ? terrMods(st) : [])
+  },
+  prompts: {
+    terrForce(arg) {
+      const [u, id, name] = arg.split("|"),
+        t = tabOf(u),
+        T = terrBy(id);
+      if (t && T && !terrOcc(t, T)) terrForceIn(t, T, name);
+    }
+  }
+});

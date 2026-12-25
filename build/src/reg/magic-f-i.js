@@ -871,6 +871,7 @@ REG("Gravity Well", {
         ENC.piles[id] = [];
       }
     encNormalize();
+    moved.forEach(t => terrOffer(t, "Gravity Well"));
     log(
       "Gravity Well",
       (moved.length ? moved.map(tabName).join(", ") + " drawn in" : "no one to draw in") +

@@ -742,6 +742,7 @@ function bcRedirect(x, gid) {
 }
 function bcThrown(x, e) {
   if (e[2] && e[2] !== elevOf(x)) elevForce(x, e[2], "Border Crossing");
+  terrOffer(x, "Border Crossing");
   log("Border Crossing", tabName(x) + " is forced through the Portals to " + groupLabel(groupOf(x)));
 }
 // held by ST with something that moves who it holds: Drag!, Lift, a Rope, T.I.E.D.U.P or a Sticky Rope
@@ -870,6 +871,7 @@ REG("Border Crossing", {
       if (!t || !g) return;
       ST.cur.bcHold = (ST.cur.bcHold || []).filter(h => h.t !== id); // Near now: nothing to keep open
       placeIn(t, g.id);
+      terrOffer(t, "Border Crossing");
       log("Border Crossing", tabName(t) + " pulled through the Portals to " + tabName(ST));
     }
   },

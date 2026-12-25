@@ -13,6 +13,11 @@ function encNormalize() {
   ENC.groups.forEach(g => {
     g.members = (g.members || []).filter(m => ids.has(m) && !seen.has(m) && seen.add(m));
   });
+  if (ENC.terrain)
+    ENC.groups.forEach(g => {
+      // an items-only Position stays at its Terrain (reg/terrain.js)
+      if (!g.members.length && g.at) (ENC.spotAt = ENC.spotAt || {})[g.id] = { at: g.at, dep: g.dep || "Near" };
+    });
   ENC.groups = ENC.groups.filter(g => g.members.length || g.keep);
   TABS.forEach(s => {
     if (!seen.has(TAB_ID(s))) ENC.groups.push({ id: uid(), members: [TAB_ID(s)] });
@@ -21,11 +26,20 @@ function encNormalize() {
   for (const k in ENC.piles) if (!(ENC.piles[k] || []).length) delete ENC.piles[k];
   TABS.forEach(s => (s.items || []).filter(o => o.dropped).forEach(o => pileDrop(s, o, "dropped")));
   if (!Object.keys(ENC.piles).length) delete ENC.piles; // marked dropped before piles (an older save, or one sheet)
-  const gids = new Set(ENC.groups.map(g => g.id).concat(pileSpots()));
+  const gids = new Set(
+    ENC.groups
+      .map(g => g.id)
+      .concat(
+        pileSpots(),
+        (ENC.terrain || []).map(t => t.id)
+      )
+  );
   for (const k in ENC.rel) {
     const [a, b] = k.split("|");
     if (!gids.has(a) || !gids.has(b)) delete ENC.rel[k];
   }
+  if (ENC.spotAt) for (const k in ENC.spotAt) if (!pileSpots().includes(k)) delete ENC.spotAt[k];
+  if (ENC.terrain && ENC.terrain.length) terrNormalize();
 }
 function groupOf(st) {
   return ENC.groups.find(g => g.members.includes(TAB_ID(st)));
@@ -33,13 +47,16 @@ function groupOf(st) {
 // items-only Positions are numbered after the occupied groups
 function groupLabel(g) {
   if (!g) return "—";
+  if (g.cat && g.size) return g.name; // a Terrain
   const i = ENC.groups.indexOf(g);
   if (i >= 0) return "Group " + (i + 1);
   const j = pileSpots().indexOf(g.id);
   return "Group " + (j >= 0 ? ENC.groups.length + j + 1 : 0);
 }
 function relOf(ga, gb) {
-  return !ga || !gb ? "Far" : ga === gb || ga.id === gb.id ? "Near" : ENC.rel[relKey(ga.id, gb.id)] || "Far";
+  if (!ga || !gb) return "Far";
+  if (ga === gb || ga.id === gb.id) return "Near";
+  return ENC.terrain && ENC.terrain.length ? terrRel(ga, gb) : ENC.rel[relKey(ga.id, gb.id)] || "Far";
 }
 // ---- item piles
 const pileOf = id => (id ? (ENC.piles = ENC.piles || {})[id] || (ENC.piles[id] = []) : null);
@@ -212,9 +229,11 @@ function splitOff(st) {
   pileSpots().forEach(id => {
     ENC.rel[relKey(n.id, id)] = relOf(g, { id });
   });
+  if (terrOn()) terrSplit(g, n);
   return n;
 }
 function placeIn(st, gid) {
+  if (terrOn()) TERR_WAS[TAB_ID(st)] = terrNear(st);
   const bcx = REG_N ? bcRedirect(st, gid) : null; // forced through an open Portal (reg/magic-a-e.js)
   if (bcx) {
     placeIn0(st, bcx[1]);
@@ -392,6 +411,10 @@ async function moveTo(st, tg, to) {
   const g = groupOf(st);
   const from = relOf(g, tg);
   if (from === to || (from === "Near" && to === "Near")) return;
+  if (terrOn() && terrMoveWhy(st, tg, to)) {
+    note(tabName(st) + " " + terrMoveWhy(st, tg, to) + ".");
+    return;
+  }
   const why = moveHeld(st).concat(detStuck(st) || []);
   const d = groupDyn(st);
   let fm = regRule(st, "freeMove");
@@ -495,6 +518,11 @@ async function moveTo(st, tg, to) {
 }
 // the move itself: Near joins tg; Far / Distant leaves into a group of its own at that range
 function moveApply(st, g, tg, to) {
+  if (terrOn()) {
+    terrMoveApply(st, g, tg, to);
+    encNormalize();
+    return;
+  }
   if (to === "Near") {
     if (g) g.members = g.members.filter(m => m !== TAB_ID(st));
     tg.members.push(TAB_ID(st));
@@ -580,7 +608,7 @@ function moveChalEnd(m) {
   if (C.made < C.n && C.done.length < C.asked.length) return "";
   delete m.moveChal;
   drop();
-  const tg = ENC.groups.find(x => x.id === C.gid);
+  const tg = ENC.groups.find(x => x.id === C.gid) || terrBy(C.gid);
   if (!tg) return tabName(m) + ": the Position they were moving to is gone";
   moveApply(m, groupOf(m), tg, C.to);
   const t = tabName(m) + " moved " + C.to + " (Escape Roll " + C.esc + " held)";
@@ -685,7 +713,7 @@ function renderPositions() {
       return `<span class="pmove">${groupLabel(o)} <span class="muted">(${r})</span>: ${r !== "Near" ? `<button class="sm alt" data-a="moveTo" data-g="${o.id}" data-to="Near">Near (${MOVE_COST[r + ">Near"]} AP)</button>` : ""}${r !== "Far" ? `<button class="sm" data-a="moveTo" data-g="${o.id}" data-to="Far">Far (${MOVE_COST[r + ">Far"]} AP)</button>` : ""}${r !== "Distant" ? `<button class="sm" data-a="moveTo" data-g="${o.id}" data-to="Distant">Distant (${MOVE_COST[r + ">Distant"]} AP)</button>` : ""}</span>`;
     })
     .join("")}
-   ${mine && mine.members.length > 1 ? `<span class="pmove">Leave ${groupLabel(mine)}: <button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Far">Far (1 AP)</button><button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Distant">Distant (2 AP)</button></span>` : ""}${elevBarHTML()}<details class="encinfo"><summary title="About moving">ⓘ</summary><div class="tiny muted">${esc(DYN_NOTE[groupDyn(ST).dyn])} Bound or Penetrated characters (and those Binding or Penetrating) can't move.</div><div class="tiny warnline" style="margin-top:4px">⚠ manual (GM): Terrain isn't applied by the sheet (water, land, vegetation and flooring, and their Elemental interactions: Base Mechanics, optional GM rules).</div></details></div></div>`;
+   ${mine && mine.members.length > 1 ? `<span class="pmove">Leave ${groupLabel(mine)}: <button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Far">Far (1 AP)</button><button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Distant">Distant (2 AP)</button></span>` : ""}${elevBarHTML()}<details class="encinfo"><summary title="About moving">ⓘ</summary><div class="tiny muted">${esc(DYN_NOTE[groupDyn(ST).dyn])} Bound or Penetrated characters (and those Binding or Penetrating) can't move.</div><div class="tiny" style="margin-top:4px">Terrain (optional GM rules) is added and moved in from the new layout's Encounter panel; its Effects apply here too.</div></details></div></div>`;
   return sec(
     "s0",
     "Encounter & Positions",
@@ -750,7 +778,7 @@ const POS_ACT = {
     const id = el.dataset.g;
     let g = ENC.groups.find(x => x.id === id);
     if (!g) {
-      g = { id, members: [], keep: 1 };
+      g = Object.assign({ id, members: [], keep: 1 }, (ENC.spotAt || {})[id]);
       ENC.groups.push(g);
     }
     try {

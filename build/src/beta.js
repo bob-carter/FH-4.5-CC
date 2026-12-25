@@ -1061,7 +1061,7 @@ function bdragMark(t, x) {
     delete e.dataset.cost;
   });
   if (!t) return null;
-  if (t.dataset.pdrop || t.dataset.plane) {
+  if (t.dataset.pdrop || t.dataset.plane || t.dataset.pterr) {
     t.classList.add("bdropin");
     if (BDRAG) t.dataset.cost = encDropLabel(BDRAG, t);
     return null;
@@ -1210,27 +1210,38 @@ function betaEncounter() {
       drag = encCanDrag(s);
     return `<span class="ptok${s === ST ? " cur" : ""}${drag ? "" : " fixed"}${sel === TAB_ID(s) ? " sel" : ""}" data-a="${ph && drag ? "bTokSel" : "bTokActive"}" data-id="${TAB_ID(s)}" ${drag ? `data-drag="${TAB_ID(s)}" data-kind="tok"` : ""} role="button" tabindex="0" style="--side:${sideColor(sideOf(s))}" title="${esc(tabName(s))} · ${esc(sideOf(s))} · ${esc(d)}: ${esc(DYN_NOTE[d])}${drag ? (free ? " Drag to place (Free Move)." : " Drag to move (" + s.cur.ap + " AP).") : " Moves on its own sheet."} Tap to make active.">${s.id.img ? `<img src="${esc(s.id.img)}" alt="">` : `<i class="dot"></i>`}<b>${esc(tabName(s))}</b><span class="ptap num" title="AP">${s.cur.ap} AP</span><span class="chip ${dynCls(d)}">${esc(d)}</span>${elevOf(s) !== "Grounded" ? `<span class="chip" title="Elevation Level">${esc(elevOf(s))}${s.cur.ff ? " ↓" : ""}</span>` : ""}</span>`;
   };
-  const card = g => {
+  const card = (g, tags) => {
     const mem = g.members.map(tabOf).filter(Boolean);
-    return `<div class="pgc${g === me ? " mine" : ""}${g === F ? " focus" : ""}${sel ? " ptarget" : ""}" data-pdrop="${g.id}" ${sel ? `data-a="bEncTap" data-k="pdrop" data-v="${g.id}"` : ""}><div class="pgch" ${free && g !== F ? `data-drag="${g.id}" data-kind="grp" title="Free Move: drag the group into a lane to set its range from ${esc(groupLabel(F))}"` : ""}><b>${esc(groupLabel(g))}</b>${g === me ? '<span class="pgr here">you</span>' : ""}${badge({ pdrop: g.id })}${free && g !== F ? '<span class="pgrip" aria-hidden="true">⠿</span>' : ""}</div><div class="pgct">${mem.map(tok).join("")}</div>${bPileStrip(g)}${g === me ? takeCardHTML() : ""}</div>`;
+    return `<div class="pgc${g === me ? " mine" : ""}${g === F ? " focus" : ""}${sel ? " ptarget" : ""}" data-pdrop="${g.id}" ${sel ? `data-a="bEncTap" data-k="pdrop" data-v="${g.id}"` : ""}><div class="pgch" ${free && g !== F ? `data-drag="${g.id}" data-kind="grp" title="Free Move: drag the group into a lane to set its range from ${esc(groupLabel(F))}"` : ""}><b>${esc(groupLabel(g))}</b>${g === me ? '<span class="pgr here">you</span>' : ""}${badge({ pdrop: g.id })}${free && g !== F ? '<span class="pgrip" aria-hidden="true">⠿</span>' : ""}</div><div class="pgct">${mem.map(tok).join("")}</div>${tags || ""}${bPileStrip(g)}${g === me ? takeCardHTML() : ""}</div>`;
+  };
+  // a Terrain stands in the lane it is in from the Seen-from group, with everyone at it inside its card (reg/terrain.js)
+  const U = { card, tok, F, me, sel, badge },
+    draw = x => (x.members ? card(x) : terrUnit(x, U)),
+    top = terrOn()
+      ? [...new Set(G.map(terrRoot).concat(terrList().filter(x => !x.at && x.size !== "All-Encompassing")))]
+      : G,
+    root = terrOn() ? terrRoot(F) : F;
+  const laneN = L => {
+    const n = L.filter(x => x.members || (x.size === "Tiny" && G.some(g => g.at === x.id))).length;
+    return [[n, "group"], [L.length - n, "Terrain"]].filter(x => x[0]).map(([c, w]) => c + " " + w + (c > 1 ? "s" : "")).join(" · "); // prettier-ignore
   };
   const lane = (k, lab, L) =>
-    `<div class="plane pl-${k.toLowerCase()}${sel && k !== "Here" ? " ptarget" : ""}" ${k === "Here" ? "" : `data-plane="${k}"`} ${sel && k !== "Here" ? `data-a="bEncTap" data-k="plane" data-v="${k}"` : ""}><div class="plh">${lab}<span class="tiny muted">${L.length ? L.length + " group" + (L.length > 1 ? "s" : "") : ""}</span>${k === "Here" ? "" : badge({ plane: k })}</div><div class="plc">${L.map(card).join("") || `<div class="plempty tiny muted">${k === "Here" ? "" : (ph ? "Tap a character, then here, to move " : "Drop a character here to move ") + k + " from " + esc(groupLabel(F))}</div>`}</div></div>`;
-  const far = G.filter(g => g !== F && relOf(F, g) === "Far"),
-    dist = G.filter(g => g !== F && relOf(F, g) === "Distant");
+    `<div class="plane pl-${k.toLowerCase()}${sel && k !== "Here" ? " ptarget" : ""}" ${k === "Here" ? "" : `data-plane="${k}"`} ${sel && k !== "Here" ? `data-a="bEncTap" data-k="plane" data-v="${k}"` : ""}><div class="plh">${lab}<span class="tiny muted">${laneN(L)}</span>${k === "Here" ? "" : badge({ plane: k })}</div><div class="plc">${L.map(draw).join("") || `<div class="plempty tiny muted">${k === "Here" ? "" : (ph ? "Tap a character, then here, to move " : "Drop a character here to move ") + k + " from " + esc(groupLabel(F))}</div>`}</div></div>`;
+  const far = top.filter(g => g !== root && relOf(F, g) === "Far"),
+    dist = top.filter(g => g !== root && relOf(F, g) === "Distant");
   const from = `<label class="inline small">Seen from <select data-a="bEncFrom" data-ev="change" style="width:auto">${G.map(g => `<option value="${g.id}" ${g === F ? "selected" : ""}>${esc(groupLabel(g))}${g === me ? " (" + esc(tabName(ST)) + ")" : ""}</option>`).join("")}</select></label>`;
   const sw = `<label class="bbswl pfree" title="Free Move: dragging places characters without AP or movement rules (GM setup), and group cards can be dragged into a lane to set ranges"><span class="bpsw"><input type="checkbox" data-a="bFreeMove" data-ev="change" ${free ? "checked" : ""}><span></span></span>Free Move</label>`;
-  return `<section class="bpos2 lanes${free ? " free" : ""}"><div class="bposh"><b>Encounter</b><span class="small">${sum}</span><span class="pghead">${from}${sw}<button class="sm" data-a="bPos">Close</button></span></div>
+  return `<section class="bpos2 lanes${free ? " free" : ""}"><div class="bposh"><b>Encounter</b><span class="small">${sum}</span><span class="pghead">${from}${sw}<button class="sm" data-a="terrNew" title="Add a Terrain (optional GM rules)">+ Terrain</button><button class="sm" data-a="bPos">Close</button></span></div>
    ${sel ? `<div class="pselbar small"><span>Moving <b>${esc(tabName(tabOf(sel)))}</b>${free ? " (Free Move: no AP)" : ` (${tabOf(sel).cur.ap} AP)`}: tap a group to move Near it, or the Far or Distant lane.</span><button class="sm" data-a="bTokSel" data-id="${sel}">Cancel</button></div>` : ""}
    ${ph ? `<div class="tiny muted pghint">Tap a character, then tap the group or lane they go to. ${free ? "Free Move: no AP, no movement rules." : "It costs their AP and follows the movement rules."}</div>` : free ? `<div class="pfreebar small">Free Move: dragging places characters with no AP and no movement rules. Drag a group by its header into a lane to set its range from ${esc(groupLabel(F))}.</div>` : `<div class="tiny muted pghint">Drag a character onto a group to move Near it, or into the Far or Distant lane to move that far from ${esc(groupLabel(F))}. It costs their AP and follows the movement rules. Tap a character to make them active.</div>`}
-   <div class="planes">${lane("Here", "Here", [F])}${lane("Far", "Far", far)}${lane("Distant", "Distant", dist)}</div>
-   ${elevBarHTML()}${pileSpotsHTML()}<details class="encinfo"><summary title="About ranges and moving">ⓘ Ranges and moving</summary><div class="tiny muted">The same group is Near. Far: no Physical attacks unless Sharpshooter. Distant: also −10 to Spells. AOE Combat Spells hit a whole group (allies too); Omni hits everyone but the caster. Moving from Near or Distant to Far costs 1 AP, Far to Distant 1, Far to Near 1, Distant to Near 2. A Threatened or Surrounded character must win Escape Rolls to leave; Bound or Penetrated characters (and those Binding or Penetrating) can't move. Teams are set in Table setup.</div><div class="tiny warnline">⚠ manual (GM): Terrain isn't applied by the sheet.</div></details></section>`;
+   ${terrStrip()}<div class="planes">${lane("Here", "Here", [root])}${lane("Far", "Far", far)}${lane("Distant", "Distant", dist)}</div>
+   ${elevBarHTML()}${pileSpotsHTML()}<details class="encinfo"><summary title="About ranges and moving">ⓘ Ranges and moving</summary><div class="tiny muted">The same group is Near. Far: no Physical attacks unless Sharpshooter. Distant: also −10 to Spells. AOE Combat Spells hit a whole group (allies too); Omni hits everyone but the caster. Moving from Near or Distant to Far costs 1 AP, Far to Distant 1, Far to Near 1, Distant to Near 2. A Threatened or Surrounded character must win Escape Rolls to leave; Bound or Penetrated characters (and those Binding or Penetrating) can't move. Teams are set in Table setup.</div><div class="tiny muted" style="margin-top:4px">Terrain (optional): + Terrain adds one. Anyone Near its Edge can Enter for no AP, at any time in their Turn; to Leave (no AP) they must be back at the Edge. Moving further in or out costs AP like any move. Whoever is Near a Medium or Massive Terrain needn't be in the same group.</div></details></section>`;
 }
 // where a drag lands: a group card (Near it) or a lane (that range from the Seen-from group); a group card drags only to lanes
 function encDropAt(el, D) {
   if (!el) return null;
   if (D.kind === "grp") return el.closest("[data-plane]");
-  return el.closest("[data-pdrop]") || el.closest("[data-plane]");
+  return el.closest("[data-pterr]") || el.closest("[data-pdrop]") || el.closest("[data-plane]");
 }
 // what a drop would do, shown on the target while dragging
 function encDropLabel(D, t) {
@@ -1244,6 +1255,7 @@ function encDropLabel(D, t) {
   const s = tabOf(D.uid),
     mine = s && groupOf(s);
   if (!s) return "";
+  if (t.dataset.pterr) return terrDropLabel(s, t.dataset.pterr, encFree());
   let tg, to;
   if (t.dataset.pdrop) {
     tg = ENC.groups.find(x => x.id === t.dataset.pdrop);
@@ -1273,6 +1285,7 @@ async function encDrop(D, t) {
   }
   const s = tabOf(D.uid);
   if (!s || !encCanDrag(s)) return;
+  if (t.dataset.pterr) return terrDrop(s, t.dataset.pterr, encFree());
   const mine = groupOf(s);
   if (t.dataset.pdrop) {
     const tg = ENC.groups.find(x => x.id === t.dataset.pdrop);
@@ -1316,7 +1329,7 @@ Object.assign(ACT, {
   // a phone: the group (Near it) or lane (that range from the Seen-from group) the selected character goes to
   async bEncTap(el) {
     const uid = BETA_MOVESEL;
-    if (!uid || !/^(pdrop|plane)$/.test(el.dataset.k)) return;
+    if (!uid || !/^(pdrop|plane|pterr)$/.test(el.dataset.k)) return;
     BETA_MOVESEL = "";
     try {
       await encDrop({ kind: "tok", uid }, { dataset: { [el.dataset.k]: el.dataset.v } });

@@ -2094,3 +2094,34 @@ body.beta #app .abfold{flex:1;min-width:0;display:flex;align-items:baseline;gap:
 @media (max-width:500px){.bpab .shut .abfold{display:grid!important;grid-template-columns:10px minmax(0,1fr);gap:1px 6px!important}
 .bpab .shut .abfold b{max-width:none}.bpab .shut .abfold>span{grid-column:2}
 body.beta #app .bpab .shut .abhd>.primary{min-height:36px}}
+/* v0.7.311 · Terrain: the strip (All-Encompassing), the card in a lane with its zones, the tag (Tiny), a character's card, the dialog */
+.tall{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:10px;padding:6px 10px;margin:0 0 8px;font-size:12.5px;background:var(--panel2)}
+.tall .sm,.thd .sm{margin-left:auto}
+.plc .tcard{flex:1 1 100%;max-width:none}
+.tcard{border:1px solid color-mix(in srgb,var(--tc) 55%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--tc) 7%,var(--panel));padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.thd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.thd i,.ttag i{width:10px;height:10px;border-radius:3px;background:var(--tc);flex:none}
+.tfx{font-size:12px;color:var(--muted)}
+.tz{border:1px dashed color-mix(in srgb,var(--tc) 50%,var(--line));border-radius:10px;padding:6px 8px;min-width:0;display:flex;align-items:center;gap:10px;min-height:40px}
+.tz.in,.tz.Far,.tz.Distant{border-style:solid;background:color-mix(in srgb,var(--tc) 13%,transparent)}
+.tz.Far{background:color-mix(in srgb,var(--tc) 22%,transparent)}
+.tz.Distant{background:color-mix(in srgb,var(--tc) 32%,transparent)}
+.tzl{flex:0 0 150px;font-size:12px}
+.tzl .ptbadge{display:inline-block;margin:2px 0 0}
+.tzc{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px}
+.tcl{flex:1 1 190px;max-width:300px;min-width:0;display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:10px}
+.tcl.focus{box-shadow:0 0 0 1px var(--accent)}
+.tz.bdropin,.tcl.bdropin{position:relative;box-shadow:0 0 0 2px var(--accent)}
+.tz.ptarget{border-color:var(--accent)}
+.ttag{display:flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:var(--panel)}
+.ttag span{flex:1;min-width:0}
+.tme{border:1px solid color-mix(in srgb,var(--tc) 55%,var(--line));background:color-mix(in srgb,var(--tc) 9%,var(--panel));border-radius:10px;padding:6px 10px;margin:6px 0;font-size:12.5px;display:flex;flex-direction:column;gap:5px}
+.box.tdlg{max-width:620px}
+.tdlg h3{margin:0 0 10px;font-size:17px}
+.tdr{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.tseg{display:flex;flex-wrap:wrap;gap:6px}
+.tseg button{border-radius:8px}
+.tseg button.on{background:var(--accent);color:var(--accentText,#fff);border-color:var(--accent)}
+.tprev{border-top:1px solid var(--line);padding-top:10px;font-size:13px;line-height:1.5}
+.tdb{margin-top:14px}
+@media (max-width:700px){.tz{flex-direction:column;align-items:stretch;gap:5px}.tzl{flex:none}.tcl{max-width:none}}
