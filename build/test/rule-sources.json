@@ -54442,5 +54442,21 @@
    "r": "Removing an entry from a character currently requires 3 clicks, that's too many. Add a close button that removes the entry. Automation settings needs a toggle to confirm removing the entry, default off.",
    "d": "2026-12-26"
   }
+ ],
+ "v854.text": [
+  {
+   "b": "Soul",
+   "q": "The Character can create a protective shell of Mana to block Offensive Rolls."
+  },
+  {
+   "r": "Mana Barrier's wording seems to be incorrect, hovering over it says 'Only One Specialization can be chosen' and 'Magic Trait Spell (Automatically Given if This Is Chosen)'.",
+   "d": "2026-12-26"
+  }
+ ],
+ "v854.breaks": [
+  {
+   "r": "Formatting for Energy Blast's casting modes is all compressed into one paragraph instead of being split by casting type.",
+   "d": "2026-12-26"
+  }
  ]
 }

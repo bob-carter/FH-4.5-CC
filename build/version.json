@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.5.3",
+  "version": "0.8.5.4",
   "changelog": [
+    {
+      "v": "0.8.5.4",
+      "date": "2026-12-26",
+      "notes": [
+        "Mana Barrier shows its own rule text: it had part of One Spell Pony's. One Spell Pony's text no longer stops halfway. What the sheet does with both was right and is unchanged.",
+        "Rule text that ran together in one paragraph has its line breaks back: Energy Blast's Casting Modes, every Blessing and Curse, Mana Cocoon, Virtue and Sin Embodiment and others.",
+        "Inner Confidence's row no longer claims Resistance −495 before it is chosen."
+      ]
+    },
     {
       "v": "0.8.5.3",
       "date": "2026-12-26",

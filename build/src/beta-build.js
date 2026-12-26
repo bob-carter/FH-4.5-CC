@@ -549,7 +549,16 @@ function bbPreview() {
     if (e) {
       what = "Adding " + e.n;
       apply = x => {
-        const o = { id: "preview", key: e.key, tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {}, on: true };
+        const o = {
+          id: "preview",
+          key: e.key,
+          tier: 0,
+          tier2: 0,
+          v: e.v ? Math.max(0, e.v[1]) : 0,
+          k: {},
+          c: {},
+          on: true
+        };
         const old = kind === "chars" ? mainOwned(x, e) : null;
         if (old) x.chars.splice(x.chars.indexOf(old), 1, o);
         else (kind === "chars" ? x.chars : x.traits).push(o);

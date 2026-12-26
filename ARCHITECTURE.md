@@ -56,6 +56,7 @@ Other scripts in `build/`:
 
 - `bump.js` bumps the version and adds a changelog entry to `version.json`.
 - `rulebook.js` writes `Rulebook.html`, a readable copy of the rulebook (git-ignored).
+- `breaks.js` gives the shown rule text back the line breaks that the import joins (text boxes: Energy Blast's Casting Modes, Blessings and Curses), from the PDF extracts.
 - `encyclopedia.js` writes the user's `Encyclopedia.html`, only when asked (git-ignored).
 - `tools/gdoc-import.js` re-imports the rulebook from the author's Google Doc into `build/raw/`. Diff it before using it.
 

@@ -680,19 +680,6 @@
   {
    "file": "SoulCharacteristics",
    "kind": "unread",
-   "line": 76,
-   "text": "Mana Barrier",
-   "n": 55,
-   "next": [
-    "The Character can create a protective shell of Mana to block Offensive Rolls. This grants them the a",
-    "A Barrier Roll cannot be made if the Character is made incapable of Casting Spells.",
-    "A Failed Roll will cause the Mana Barrier to shatter, allowing the Offensive Roll to continue unhind"
-   ],
-   "key": "SoulCharacteristics|unread|Mana Barrier"
-  },
-  {
-   "file": "SoulCharacteristics",
-   "kind": "unread",
    "line": 1418,
    "text": "Koinos Kosmos",
    "n": 32,

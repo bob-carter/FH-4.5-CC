@@ -144,7 +144,7 @@ function bwChips(e) {
     h = entryModChips(one ? e : Object.assign({}, e, { t: null, t2: null }), {
       tier: 0,
       tier2: 0,
-      v: e.v ? e.v[1] : 0,
+      v: e.v ? Math.max(0, e.v[1]) : 0, // a count that can go below 0 starts at 0 (Inner Confidence)
       k: {},
       c: {}
     });
@@ -255,17 +255,12 @@ const bwBcWhen = e => {
   const a = bwBcParts(e).a;
   return a ? `<div class="small"><b>Activates:</b> ${esc(a)}</div>` : "";
 };
-// the whole text, each part under its own heading
+// the whole text, its headings (on their own lines: build/breaks.js) in bold
 const bwBcText = e =>
-  esc((e.x || "").trim())
-    .replace(
-      /(^|\n\s*|[.)!?]\s+)(Description|Activation|Forced Activation Effects?|Effects?|(?:Blessing|Curse) Trait)\s+(?=[^a-z\s])/g,
-      (m, a, h) => a.trimEnd() + (m[0] === "D" ? "" : "\n\n") + "<b>" + h + "</b>\n"
-    )
-    .replace(
-      /\s+((?:Blessing|Curse) (?:Trait|Counterpart))\s+(?=[^\n]{1,40}(?:$|\s(?:Blessing|Curse) Counterpart))/g,
-      "\n\n<b>$1</b>\n"
-    );
+  esc((e.x || "").trim()).replace(
+    /^(Description|Activation|Forced Activation Effects?|Effects?|(?:Blessing|Curse) (?:Trait|Counterpart))$/gm,
+    "<b>$1</b>"
+  );
 function bwBcRow(e, crumb) {
   const p = bwBcParts(e),
     on = ST.ui.bwPlace === e.key,

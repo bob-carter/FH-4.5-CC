@@ -64,6 +64,10 @@ function findStart(e){
   if(e._from){ const a=L.findIndex(l=>l.trim()===e._from); if(a>=0&&(cursor[ck]||0)<a) cursor[ck]=a; }
   let i=tryFrom(cursor[ck]||0);
   if(i<0) i=tryFrom(0);
+  // a sub-heading of another entry can have the name too (One Spell Pony has a part "Mana Barrier"): the line that opens a section
+  // ("~~~~" above it) is the entry
+  const opens=q=>{ let j=q-1; while(j>=0&&!L[j].trim()) j--; return j>=0&&L[j].trim()==="~~~~"; };
+  if(i>=0&&!opens(i)){ const q=L.findIndex((l,n)=>norm(l)===key&&opens(n)); if(q>=0) i=q; }
   if(i>=0) cursor[ck]=i+1;
   return i;
 }
@@ -270,7 +274,7 @@ for(const e of entries.concat(goetia)){
   if(e.n==="__GOETIA__") continue;
   const o={b:e.b,g:e.g,s:e.s,n:e.n};
   for(const k of ["m","t2","t","tn","c","f","fl","v","k","kAll","req","inc","cp","d","note","parts","dw","max","meta","trait","counter","act","enemy","gate","multi","holes","cat"]) if(e[k]!==undefined && !(k==="m"&&!Object.keys(e.m).length) && !(k==="max"&&!e.max)) o[k]=e[k];
-  if(e._txt) o.x=e._txt;
+  if(e._txt) o.x=e.file?require("./breaks.js")(e._txt,e.file):e._txt;
   out.push(o);
 }
 // "Requires X" on the meta line becomes the entry's req when every name in it is an entry ("A, B, or C" → A|B|C, "A & B" /
