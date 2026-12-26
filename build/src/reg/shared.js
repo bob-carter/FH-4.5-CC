@@ -336,10 +336,11 @@ const addSP = (st, n, why) => {
     });
 };
 const rollInfoType = info => (info.spell ? "SPELL" : info.key);
-// a hit that landed: an Attack / a Spell / a Physical roll
+// a hit that landed: an Attack / a Spell / a Physical roll (not a special whose record is notPhys: Energy Blast, user ruling 2026-12-26; Breath)
 const hitIsAtt = p => p.type === "ATT" && !p.textSpell,
   hitIsSpell = p => p.type === "SPELL" || !!p.textSpell,
-  hitIsPhys = p => ["ATT", "GRA", "LEW", "VIO"].includes(p.type) && !p.textSpell;
+  hitIsPhys = p =>
+    ["ATT", "GRA", "LEW", "VIO"].includes(p.type) && !p.textSpell && !(p.sr && (REGS[p.sr] || {}).notPhys);
 // a free follow-up action next turn (Weapon Mastery, Molester …)
 function freeNext(A, k, label) {
   const F = (A.cur.freeNext = A.cur.freeNext || {});

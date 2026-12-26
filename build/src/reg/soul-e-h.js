@@ -265,6 +265,7 @@ function ebDamage(x) {
 }
 REG("Energy Blast", {
   magicPierce: true,
+  notPhys: true, // raw Mana, not a Physical Offensive Roll: no Life Drain (user ruling 2026-12-26; hitIsPhys, reg/shared.js)
   order: 20,
   special: {
     roll: "ATT",

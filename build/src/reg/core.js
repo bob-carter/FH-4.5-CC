@@ -163,6 +163,7 @@
 //   UI             rollUI       moreRollUI          roll type, trait Spell, roll   HTML
 //                  vAuto        entry rows / sync   st, o                    the entry's count (o.v) when an option sets it (field locked); vAutoWhy: its note
 //                  magicPierce  magicImmune: this Spell still reaches characters immune to Magic (Magic Null, Anti-Magic): true, or "attack" (only its Attacks)
+//                  notPhys      its Attack is no Physical Offensive Roll, though it rolls as one (hitIsPhys: Life Drain, a coated Item): true
 //                  spellForm    doCombatRoll (a Combat Spell cast in this form: roll.spForm = the record's name)   {dice, noMods, noImbue, dmgX(), info()}
 //                  entryUI      entryControls (own Characteristic / Trait row)  list, row index   HTML under the row's tier selects
 //                  integrates   reg/integ.js (Integrated Items)  {parts(st, c) → the parts that house them, max(st, c) → how many}
@@ -390,6 +391,7 @@ const REG_SLOTS = new Set(
     "note",
     "spellForm",
     "magicPierce",
+    "notPhys",
     "vAuto",
     "vAutoWhy",
     "commit",

@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.5.4",
+  "version": "0.8.5.5",
   "changelog": [
+    {
+      "v": "0.8.5.5",
+      "date": "2026-12-26",
+      "notes": [
+        "Life Drain no longer restores HP from an Energy Blast: it needs a Physical Offensive Roll, and an Energy Blast is raw Mana. Incendium still takes Mana with one.",
+        "The same goes for Draconic Spirit's Breath, which is neither Physical nor Magical."
+      ]
+    },
     {
       "v": "0.8.5.4",
       "date": "2026-12-26",

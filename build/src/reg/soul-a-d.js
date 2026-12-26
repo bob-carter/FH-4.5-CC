@@ -1187,6 +1187,7 @@ const breathLast = (st, h) =>
 const breathFree = st => (st.cur.breathFree === st.cur.turn ? 0 : mhMore(st, "Draconic Spirit"));
 REG("Draconic Spirit", {
   order: 20,
+  notPhys: true, // Breath is "neither Physical or Magical": no Life Drain (hitIsPhys, reg/shared.js)
   special: {
     roll: "ATT",
     label: "Breath",

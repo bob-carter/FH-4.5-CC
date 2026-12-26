@@ -22921,7 +22921,7 @@
  "s15.breath": [
   {
    "b": "Soul",
-   "q": "- Actions made with Breath are neither Physical or Magical. As such, they do not benefit or suffer from Any Characteristics or Traits that affect either."
+   "q": "Actions made with Breath are neither Physical or Magical. As such, they do not benefit or suffer from Any Characteristics or Traits that affect either."
   }
  ],
  "cc16.command": [
@@ -37528,6 +37528,18 @@
   {
    "b": "Curses",
    "q": "Your Chaste Blessings hum with a mysterious power. Every Blessing in your possession will add +2 to Any True Damage inflicted on an Opponent."
+  }
+ ],
+ "v855.lifeDrainEb": [
+  {
+   "b": "Magic",
+   "q": "By skillfully manipulating the Life Force of their opponent, a Character can replenish their HP with every Successful Physical Offensive Roll. The Amount gained is directly Equivalent to the Damage inflicted on the Opponent."
+  }
+ ],
+ "v855.lifeDrainBreath": [
+  {
+   "b": "Soul",
+   "q": "Actions made with Breath are neither Physical or Magical."
   }
  ],
  "v53.lifeDrain": [
