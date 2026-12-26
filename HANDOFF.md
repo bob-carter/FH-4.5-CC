@@ -17,7 +17,7 @@ Everything below this section is history. ARCHITECTURE.md is the map of the code
 
 **Each version:** patch (Node or Edit, never Python) → `version.json` with changelog → `node build/build.js` → play the change in the real sheet at 1280 and 390 px → rule check in `build/test/rules.js` with its source in `rule-sources.json` → `npm run check` (5 to 6 min, in the background) → `plan.js` → commit → zip → send the zip and pictures.
 
-**Tools** (`build/test/tools/`): `page.js` opens the real sheet headless (`require("…/page.js")(port, async p => {…}, width)`; stops after 56 s). `node build/test/tools/only.js 8901 "^v85"` runs only the rule checks whose id matches. `node build/test/tools/plan.js . <new> <old> "title; partial table 0 rows" "- **vNew (date).** text"` adds the version to the plan. `bash build/test/tools/zip-itch.sh` makes the zip.
+**Tools** (`build/test/tools/`): `page.js` opens the real sheet headless (`require("…/page.js")(port, async p => {…}, width)`; stops after 56 s). `node build/test/tools/only.js 8901 "^v85"` runs only the rule checks whose id matches (it rewrites `build/test/last-rules.json`: a full check or `git checkout` puts it right). `node build/test/tools/plan.js . <new> <old> "title; partial table 0 rows" "- **vNew (date).** text"` adds the version to the plan. `bash build/test/tools/zip-itch.sh` makes the zip.
 
 **Traps**
 - Prettier reformats `build/src` on each build: read the file again before the next string patch.
