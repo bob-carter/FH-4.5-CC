@@ -54424,5 +54424,17 @@
    "r": "Do blessings and curses as well (in the entry browser).",
    "d": "2026-12-26"
   }
+ ],
+ "v852.scale": [
+  {
+   "r": "For the 7-option main characteristics, can we represent them as a slider or dropdown rather than buttons since they all share the same format?",
+   "d": "2026-12-26"
+  }
+ ],
+ "v852.slider": [
+  {
+   "r": "For the 7-option main characteristics, can we represent them as a slider or dropdown rather than buttons since they all share the same format?",
+   "d": "2026-12-26"
+  }
  ]
 }

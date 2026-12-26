@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.5.1",
+  "version": "0.8.5.2",
   "changelog": [
+    {
+      "v": "0.8.5.2",
+      "date": "2026-12-26",
+      "notes": [
+        "Main Characteristics that are steps of one scale (Form, Height, Mind, Voice, Personality, Hair, Lips and the intimate groups) are a slider: tap a step or drag along it. The line above shows the step's name and numbers while you point at it or drag, before you let go.",
+        "Clear beside it takes the Main off again. Eyes and Tentacles are no scale and stay as cards."
+      ]
+    },
     {
       "v": "0.8.5.1",
       "date": "2026-12-26",

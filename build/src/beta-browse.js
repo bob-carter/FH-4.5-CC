@@ -285,18 +285,132 @@ function bwBcRow(e, crumb) {
       : "");
   return `<div class="bwrow${on ? " sel" : ""}" ${bwRt("bc", e.key)}><div class="bwb" data-a="bwPick" data-k="bc" data-v="${esc(e.key)}" role="button" tabindex="0" aria-expanded="${on}"><b class="bwn">${esc(e.n)}</b><span class="bwt">${tags}</span>${p.a ? `<span class="bwx one"><b>Activates:</b> ${esc(p.a)}</span>` : ""}<span class="bwx${chips ? " one" : ""}">${esc(p.f)}</span>${chips ? `<span class="bbmods">${chips}</span>` : ""}</div><button class="bwadd" data-a="bwPick" data-k="bc" data-v="${esc(e.key)}" title="${on ? "Close" : "Choose the Strength and where it goes"}">${on ? "Close" : "Place…"}</button></div>${on ? bbBcForm(e) : ""}`;
 }
-// a group's Main Characteristics as cards; the chosen one opens to its row (switch, options, Remove)
+// ---- a group's Main Characteristics that are steps of one scale, as a slider (user 2026-12-26): one of them changes nothing (Healthy,
+// Standard, Round …) and the others go away from it, in the rules' order. Eyes and the Tentacle kinds are no scale and stay cards
+const bwPlain = e => !Object.keys(e.m || {}).length && !(e.t && e.t.length) && !(e.c && e.c.length) && !e.f;
+const bwZero = L => (L.length > 4 && L.length < 8 && L.filter(bwPlain).length === 1 ? L.findIndex(bwPlain) : -1);
+// the line above the track: the step's name and numbers. now: the chosen one; else what the finger or mouse is on
+function bwSlRead(key, g, now) {
+  const e = BYKEY[key];
+  if (!e)
+    return `<span class="bwsln"><b class="muted">No Main ${esc(g)} yet</b></span><span class="bbmods small muted">Tap a step, or drag along the line</span>`;
+  const w = now ? [] : bwWarn("chars", e);
+  return `<span class="bwsln"><b>${esc(e.n)}</b>${now ? "" : '<span class="bptag">not chosen</span>'}${w.map(x => `<span class="bptag warn">${esc(x)}</span>`).join("")}</span><span class="bbmods">${bwChips(e) || '<span class="small muted">No changes</span>'}</span>`;
+}
+function bwSlider(g, L, own) {
+  const z = bwZero(L),
+    i = own ? L.findIndex(e => e.key === own.key) : -1,
+    at = n => ((n + 0.5) / L.length) * 100,
+    a = i < 0 ? 0 : Math.min(i, z),
+    b = i < 0 ? 0 : Math.max(i, z);
+  return `<div class="bwsl" data-g="${esc(g)}" data-v="${own ? esc(own.key) : ""}" style="--n:${L.length}"><div class="bwslh"><div class="bwslr" aria-live="polite">${bwSlRead(own ? own.key : "", g, true)}</div>${own ? `<span class="bwslo"><button class="bplink" data-a="bwMainOpen" data-k="chars" data-v="${esc(own.key)}">${ST.ui.bwMain === own.key ? "Close" : "Options"}</button><button class="bplink" data-a="rmEntry" data-k="chars" data-i="${ST.chars.indexOf(own)}" title="Remove ${esc(own.key.split("|")[1])}: no Main ${esc(g)}">Clear</button></span>` : ""}</div>
+   <div class="bwslt" role="radiogroup" aria-label="Main ${esc(g)}"><span class="bwslf" style="left:${at(a)}%;width:${at(b) - at(a)}%"></span>${L.map(
+     (e, n) => {
+       const on = n === i,
+         w = on ? [] : bwWarn("chars", e);
+       return `<button class="bwss${on ? " on" : ""}${n === z ? " z" : ""}${w.length ? " lk" : ""}" role="radio" aria-checked="${on}" aria-label="${esc(e.n)}" tabindex="${on || (i < 0 && n === z) ? 0 : -1}" data-a="${on ? "bwMainOpen" : "bwAdd"}" data-k="chars" data-v="${esc(e.key)}" ${bwRt("chars", e.key)}><i></i><span>${esc(e.n)}</span></button>`;
+     }
+   ).join(
+     ""
+   )}</div><div class="bwsle" aria-hidden="true"><span>${esc(L[0].n)}</span><span>${esc(L[L.length - 1].n)}</span></div></div>`;
+}
+// the step under the finger or mouse shows in the line above; "": back to the chosen one
+function bwSlShow(sl, key) {
+  const k = key || sl.dataset.v,
+    now = k === sl.dataset.v;
+  if (sl.dataset.at === k) return;
+  sl.dataset.at = k;
+  sl.querySelector(".bwslr").innerHTML = bwSlRead(k, sl.dataset.g, now);
+  sl.querySelectorAll(".bwss").forEach(b => b.classList.toggle("at", !now && b.dataset.v === k));
+}
+const bwSlAt = (sl, x) =>
+  [...sl.querySelectorAll(".bwss")]
+    .map(b => [Math.abs(b.getBoundingClientRect().left + b.offsetWidth / 2 - x), b.dataset.v])
+    .sort((a, b) => a[0] - b[0])[0][1];
+{
+  let D = null, // a drag along the track: {sl, x, on}
+    skip = 0;
+  document.addEventListener("pointerdown", ev => {
+    const t = ev.button === 0 && ev.target.closest && ev.target.closest(".bwslt");
+    D = t ? { sl: t.parentNode, x: ev.clientX, on: false } : null;
+  });
+  document.addEventListener("pointermove", ev => {
+    if (!D) return;
+    if (!D.sl.isConnected || (ev.pointerType === "mouse" && !ev.buttons)) return void (D = null);
+    if (!D.on && Math.abs(ev.clientX - D.x) < 8) return;
+    if (!D.on) {
+      D.on = true;
+      D.sl.classList.add("drag");
+    }
+    rtHide();
+    bwSlShow(D.sl, bwSlAt(D.sl, ev.clientX));
+  });
+  document.addEventListener("pointerup", async ev => {
+    const d = D;
+    D = null;
+    if (!d || !d.on) return;
+    skip = Date.now() + 80;
+    d.sl.classList.remove("drag");
+    const v = bwSlAt(d.sl, ev.clientX);
+    if (v !== d.sl.dataset.v) await ACT.bwAdd({ dataset: { k: "chars", v } });
+    if (d.sl.isConnected) bwSlShow(d.sl, "");
+  });
+  document.addEventListener("pointercancel", () => {
+    if (D && D.on) {
+      D.sl.classList.remove("drag");
+      bwSlShow(D.sl, "");
+    }
+    D = null;
+  });
+  // the click that ends a drag is not a tap on a step
+  window.addEventListener(
+    "click",
+    ev => {
+      if (Date.now() >= skip) return;
+      skip = 0;
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+    },
+    true
+  );
+  document.addEventListener("mouseover", ev => {
+    if (RT_TOUCH || D) return;
+    const b = ev.target.closest && ev.target.closest(".bwss");
+    document.querySelectorAll(".bwsl[data-at]").forEach(sl => (!b || !sl.contains(b)) && bwSlShow(sl, ""));
+    if (b) bwSlShow(b.closest(".bwsl"), b.dataset.v);
+  });
+  // arrows, Home and End choose the step beside, the first and the last one
+  document.addEventListener("keydown", async ev => {
+    const b = ev.target;
+    if (!(b instanceof HTMLElement) || !b.classList.contains("bwss")) return;
+    const L = [...b.parentNode.querySelectorAll(".bwss")],
+      n = L.indexOf(b),
+      to = { ArrowLeft: n - 1, ArrowDown: n - 1, ArrowRight: n + 1, ArrowUp: n + 1, Home: 0, End: L.length - 1 }[
+        ev.key
+      ];
+    if (to === undefined) return;
+    ev.preventDefault();
+    if (!L[to] || to === n) return;
+    const v = L[to].dataset.v;
+    await ACT.bwAdd({ dataset: { k: "chars", v } });
+    const x = [...document.querySelectorAll(".bwss")].find(y => y.dataset.v === v);
+    if (x) x.focus();
+  });
+}
+// a group's Main Characteristics: a slider when they are a scale, else cards; the chosen one opens to its row (switch, options, Remove)
 function bwMains(g, L) {
   const own = ST.chars.find(o => L.some(e => e.key === o.key)),
     ix = ST.chars.indexOf(own),
-    open = own && ST.ui.bwMain === own.key;
+    open = own && ST.ui.bwMain === own.key,
+    row = open ? bbOwnRow("chars", own, ix) : "";
+  if (bwZero(L) >= 0) return `<div class="bwsh"><b>Main ${esc(g)}</b></div>${bwSlider(g, L, own)}${row}`;
   return `<div class="bwsh"><b>Main ${esc(g)}</b><span class="tiny muted">${own ? "Tap another to swap, or the chosen one for its options" : "Pick one"}</span></div><div class="bwmains">${L.map(
     e => {
       const on = own && own.key === e.key,
         w = on ? [] : bwWarn("chars", e);
       return `<button class="bwm${on ? " on" : ""}${w.length ? " lk" : ""}" data-a="${on ? "bwMainOpen" : "bwAdd"}" data-k="chars" data-v="${esc(e.key)}" ${bwRt("chars", e.key)} aria-pressed="${!!on}"${w.length ? ` title="${esc(w.join(" · "))}"` : ""}><b>${on ? "✓ " : ""}${esc(e.n)}</b><span class="bbmods">${bwChips(e) || '<span class="tiny muted">No changes</span>'}</span></button>`;
     }
-  ).join("")}</div>${open ? bbOwnRow("chars", own, ix) : ""}`;
+  ).join("")}</div>${row}`;
 }
 // ---- the entries beside the list: a search over everything, "Everything chosen", or the category
 const BW_CAP = 60;

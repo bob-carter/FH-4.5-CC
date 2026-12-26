@@ -2244,3 +2244,28 @@ details.bbsec,section.bbsec{overflow:clip}
 .bwplace{display:flex;flex-direction:column;gap:6px;padding:12px;margin:-4px 0 10px;border:1px solid var(--accent);border-radius:10px;background:var(--panel);scroll-margin:120px 0 84px}
 .bwplace .bpfig{max-width:420px;width:100%}
 .bwx b{color:var(--text);font-weight:600}
+.bwsl{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:10px 12px 8px;margin-bottom:10px;user-select:none;-webkit-user-select:none}
+.bwslh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:start}
+.bwslr{display:contents}
+.bwsln{grid-column:1;grid-row:1;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;min-height:26px;min-width:0}
+.bwsln b{font-size:15px}
+.bwslr .bbmods{grid-column:1/-1;grid-row:2;min-height:24px;align-content:flex-start}
+.bwslo{grid-column:2;grid-row:1;display:flex;gap:2px;flex:none}
+.bwslt{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));touch-action:pan-y;cursor:pointer}
+.bwslt::before{content:"";position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));top:15px;height:6px;border-radius:3px;background:var(--line)}
+.bwslf{position:absolute;top:15px;height:6px;border-radius:3px;background:var(--accent)}
+.bwss,body.dense .bwss{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 3px 4px;margin:0;border:0;border-radius:8px;background:none;box-shadow:none;color:var(--muted);font-size:12px;font-weight:400;line-height:1.2;min-height:44px;min-width:0;white-space:normal;touch-action:pan-y}
+.bwss i{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none}
+.bwss i::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--panel);border:2px solid var(--muted);box-sizing:border-box;transition:transform .1s}
+.bwss.z i::before{border-radius:3px;width:8px;height:20px}
+.bwss span{overflow-wrap:anywhere;text-align:center}
+.bwss:hover,.bwss.at{color:var(--text)}
+.bwss:hover i::before,.bwss.at i::before{border-color:var(--accent);transform:scale(1.25)}
+.bwss.on,body.dense .bwss.on{color:var(--text);font-weight:700}
+.bwss.on i::before{width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);box-shadow:0 0 0 2px var(--accent)}
+.bwss.lk{opacity:.5}
+.bwsl.drag .bwss.on i::before{transform:scale(.6)}
+.bwsl.drag .bwss.at i::before{transform:scale(1.7);background:var(--accent)}
+.bwsle{display:none;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+.bwsle span:last-child{text-align:right}
+@media (max-width:600px){.bwss span{display:none}.bwsle{display:flex}.bwslr .bbmods{min-height:46px}}
