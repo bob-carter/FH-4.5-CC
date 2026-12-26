@@ -1,6 +1,38 @@
 # Fallen Heroine 4.5 Simulator — Handoff
 
-> **Current work (2026-11-24): the claim check.** Start with CLAIM-CHECK-PLAN.md, section "Version 3 (v0.7.86.0): start here". Latest version: v0.7.85.0. The notes below are older.
+## Start here (v0.8.5.4, 2026-12-26)
+
+Everything below this section is history. ARCHITECTURE.md is the map of the code; PARTIAL-BUILDOUT-PLAN.md has one line per version.
+
+**State.** v0.8.5.4 is built, checked, committed and zipped. Claims ledger: 0 gaps. Partial table: 0 rows. Nothing is in progress; the user picks what's next. Recent work is the interface, from the user's feedback while building characters.
+
+**Built in the last session**
+
+| Version | What |
+|---|---|
+| 0.8.5.0, .1 | One entry browser (`beta-browse.js`) for Characteristics, Traits, Items, Clothing and Blessings & Curses: categories beside their entries, rule text on hover / double tap (`#rtbox`). A Curse's placing form is `bbBcForm` in `beta-build.js` |
+| 0.8.5.2 | Mains that are steps of one scale are a slider (`bwSlider`, `bwZero`); Eyes and Tentacle stay cards |
+| 0.8.5.3 | ✕ removes an entry at once, with Undo; Automation setting `rmAsk` (off) asks first |
+| 0.8.5.4 | Mana Barrier's own rule text; `build/breaks.js` gives text from the rulebook's boxes its line breaks back (display only) |
+
+**Each version:** patch (Node or Edit, never Python) → `version.json` with changelog → `node build/build.js` → play the change in the real sheet at 1280 and 390 px → rule check in `build/test/rules.js` with its source in `rule-sources.json` → `npm run check` (5 to 6 min, in the background) → `plan.js` → commit → zip → send the zip and pictures.
+
+**Tools** (`build/test/tools/`): `page.js` opens the real sheet headless (`require("…/page.js")(port, async p => {…}, width)`; stops after 56 s). `node build/test/tools/only.js 8901 "^v85"` runs only the rule checks whose id matches. `node build/test/tools/plan.js . <new> <old> "title; partial table 0 rows" "- **vNew (date).** text"` adds the version to the plan. `bash build/test/tools/zip-itch.sh` makes the zip.
+
+**Traps**
+- Prettier reformats `build/src` on each build: read the file again before the next string patch.
+- Goldens compare with golden.json, not HEAD: re-record intended changes in the same version.
+- The tests turn every AUTO switch on except the opt-in ones (`AUTO_OPT`: ruleFree, rmAsk). A new opt-in switch also goes in `harness.js` and `tools/lib.js`.
+- `Encyclopedia.html` is rebuilt only when the user asks (`node build/encyclopedia.js`; last on v0.8.5.4).
+- Stopped a check? `git checkout -q build/test/baseline.html` before the next one.
+
+**Not committed**
+- Made for the user, who hasn't said whether to commit them: `imports/Heroines and Villains/` (11), `imports/Lyrical Aces/` (8), `imports/Ion/Ion.json` (the user's own character, remade from an old text sheet; they chose this build over their Ion2.json).
+- Here before, leave alone: DW-UPGRADE-SWEEP.md, build/test/backups/, tools/v14-block.js, tools/v15-block.js, imports/Slaver Triad/Slaver_Lieutenant.png.
+
+**Noticed, not raised with the user yet**
+- A Seal in `reg/item-seals.js` (about line 120, `st.status = []`) clears every status, so probably Airborne too. The user ruled that Airborne, Floating and Subsurface are Elevation Levels, not Status Effects (fixed for Super Mode in v0.8.4.1). Read the Seal's rule text first.
+- The Slaver Bodyguard sheet has 252 HP not handed out to body parts.
 
 (Called "Fallen Heroine 4.5 CC" until v0.7.47.0; renamed in v0.7.48.0, and the folder moves to `C:\Users\justi\Documents\Fallen Heroine 4.5 Simulator`. Older notes below may use the old name.)
 

@@ -1,7 +1,7 @@
 # Architecture
 
 How the Fallen Heroine 4.5 Simulator is put together. This file only describes parts that rarely change. The history is in
-HANDOFF.md and git; the current work is in PARTIAL-BUILDOUT-PLAN.md.
+HANDOFF.md and git; where things stand now is at the top of HANDOFF.md (Start here).
 
 **This file is checked.** The build stops if a file under `build/src/` (the code, the data files, `shell.html`,
 `style.css`) or a build script isn't named here. A new file gets a line in this file in the same version.
@@ -255,7 +255,7 @@ goldens split over four), in about 90 s:
 | `report-notes.json` `.partial` | the partial table: entries only partly built, with what's left |
 | `RULES-FOR-CLARIFICATION.md` | rule texts with more than one reading, and the user's rulings (Settled) |
 
-**Tools.** `test/tools/pw.js` drives the page or the runner headless. Scripts there use the helpers in `test/tools/lib.js`.
+**Tools.** `test/tools/pw.js` drives the page or the runner headless. `page.js` opens the real sheet for a script, `only.js` runs the rule checks matching a pattern, `plan.js` adds a version to PARTIAL-BUILDOUT-PLAN.md, `zip-itch.sh` makes the itch.io zip. Scripts there use the helpers in `test/tools/lib.js`.
 `test/serve.js` serves the runner (`runner.html`).
 
 ## Conventions that bite
