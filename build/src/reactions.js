@@ -122,8 +122,19 @@ function reactButtons(p, next) {
       .join("");
   if (regRule(ST, "counterDodge"))
     b += `<button class="sm" data-a="incDodgedOther" data-id="${p.id}" title="Dodged it another way (Autosuggestion, Teleportation, …): the roll is negated and Counter Dodge is offered">Dodged another way</button>`;
-  return b;
+  return b + rxAnyway(p);
 }
+// a Disabled reaction rolled anyway (the Automation setting): beside the answers the rules allow, never in their order
+const rxAnyway = p =>
+  !ruleFree()
+    ? ""
+    : [...new Set(defenseChain(p, C, ST, true, true).flat())]
+        .filter(k => C.dice.disabled.has(k) && !(p.done || []).includes(k))
+        .map(
+          k =>
+            `<button class="sm" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="${esc(RNAME[k])} is disabled by a status effect: the Automation setting lets you roll it">${esc(RNAME[k])} anyway (disabled)</button>`
+        )
+        .join("");
 const dtfBtn = p =>
   p.dtf
     ? `<span class="small muted">${esc(DTF)}: already tried on this roll</span>`

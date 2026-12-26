@@ -1746,6 +1746,7 @@ ACT.endRound = () => endRound();
   ST = TABS[clamp(all.active | 0, 0, TABS.length - 1)];
   ENC = all.enc || { groups: [], rel: {} };
   Object.assign(AUTO, all.auto || {});
+  if (!all.autoV) AUTO.ruleFree = AUTO_DEF.ruleFree; // saved while it was off by default: on once, then as the player sets it
   Object.assign(LAYOUT, all.layout || {});
   try {
     render();

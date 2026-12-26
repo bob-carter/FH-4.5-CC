@@ -1,10 +1,10 @@
 # Fallen Heroine 4.5 Simulator — Handoff
 
-## Start here (v0.8.5.6, 2026-12-26)
+## Start here (v0.8.5.7, 2026-12-26)
 
 Everything below this section is history. ARCHITECTURE.md is the map of the code; PARTIAL-BUILDOUT-PLAN.md has one line per version.
 
-**State.** v0.8.5.6 is built, checked, committed and zipped. Claims ledger: 0 gaps. Partial table: 0 rows. Nothing is in progress; the user picks what's next. Recent work is the interface, from the user's feedback while building characters.
+**State.** v0.8.5.7 is built, checked, committed and zipped. Claims ledger: 0 gaps. Partial table: 0 rows. Nothing is in progress; the user picks what's next. Recent work is the interface, from the user's feedback while building characters.
 
 **Built in the last session**
 
@@ -16,6 +16,7 @@ Everything below this section is history. ARCHITECTURE.md is the map of the code
 | 0.8.5.4 | Mana Barrier's own rule text; `build/breaks.js` gives text from the rulebook's boxes its line breaks back (display only) |
 | 0.8.5.5 | Life Drain only heals from Physical rolls: records with `notPhys` (Energy Blast by user ruling, Draconic Spirit for Breath) fail `hitIsPhys` |
 | 0.8.5.6 | Fixes from a sample fight (Ion against the Slavers): Double Cast once per roll (`p.grp` + `p.rollN`), free actions spent at 0 AP, Attack Order for one roll and without the Defeated (`next` with flag `nextTurns`), the lasso as a Grapple Roll (`lassoRec`, `P.lasso`, `lassoFar`), `castLimbBlock`, `apAhead` |
+| 0.8.5.7 | `apStop` (rollgate.js): in battle, a roll the AP left can't pay for is stopped. `ruleFree` is on by default (`all.autoV` turns it on once for older saves); chance stops use `rollAnyway()`, a Disabled reaction is `rxAnyway` |
 
 **Each version:** patch (Node or Edit, never Python) → `version.json` with changelog → `node build/build.js` → play the change in the real sheet at 1280 and 390 px → rule check in `build/test/rules.js` with its source in `rule-sources.json` → `npm run check` (5 to 6 min, in the background) → `plan.js` → commit → zip → send the zip and pictures.
 
@@ -23,8 +24,9 @@ Everything below this section is history. ARCHITECTURE.md is the map of the code
 
 **Traps**
 - Prettier reformats `build/src` on each build: read the file again before the next string patch.
+- The recorded scenarios run with `apStop` switched off (harness.js `reset`): they roll without counting AP. The rules checks keep it, so give a character AP before each roll.
 - Goldens compare with golden.json, not HEAD: re-record intended changes in the same version.
-- The tests turn every AUTO switch on except the opt-in ones (`AUTO_OPT`: ruleFree, rmAsk). A new opt-in switch also goes in `harness.js` and `tools/lib.js`.
+- The tests turn every AUTO switch on except `ruleFree` (on by default in the sheet, off in the tests) and `rmAsk`. A new opt-in switch goes in `AUTO_OPT`, `harness.js` and `tools/lib.js`.
 - `Encyclopedia.html` is rebuilt only when the user asks (`node build/encyclopedia.js`; last on v0.8.5.4).
 - Stopped a check? `git checkout -q build/test/baseline.html` before the next one.
 

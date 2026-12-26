@@ -270,7 +270,7 @@ REG("Animate Object", {
       const by = st.cur.jerked;
       if (peekMay("Animate Object: jerked around by " + by + ", this Action will fail (−1 AP)")) return;
       delete st.cur.jerked;
-      if (ruleFree()) return;
+      if (rollAnyway()) return;
       if (auto("actAP") && st.cur.ap > 0) st.cur.ap--;
       return ["Animate Object", "Jerked around by " + by + ": the Action Fails (−1 AP)"];
     },
@@ -2426,7 +2426,7 @@ REG("Doppelganger", {
     // "An Oblivious Opponent cannot make any Actions against them. A Suspicious Opponent … Roll a 2 Sided Dice first"
     block(st) {
       if (!ROLL_PEEK) delete st.roll._dopOut;
-      if (!TABS.some(t => t !== st && dopFx(t)) || (ruleFree() && !ROLL_PEEK)) return;
+      if (!TABS.some(t => t !== st && dopFx(t)) || (rollAnyway() && !ROLL_PEEK)) return;
       const k = st.roll.type || "",
         ts = curTraitSpell();
       if (!OFFR.includes(k) && !k.startsWith("SPELL") && !k.startsWith("SR:") && !ts) return;

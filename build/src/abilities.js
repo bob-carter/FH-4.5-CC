@@ -23,7 +23,7 @@ const AUTO_INFO = [
       [
         "ruleFree",
         "Allow rolls a rule would prevent",
-        "Off (default): when a rule stops a roll (out of range, a Disabled roll, a Held item, a taunt, being Defeated …), the panel says why and the Roll button is off. On: it still says why, but the button becomes Roll anyway. AP and Mana are still spent, down to 0, and the Combat Log notes the rule that was ignored."
+        "On (default): when a rule stops a roll (out of range, not enough AP or Mana, a Disabled roll, a Held item, a taunt, being Defeated …), the panel says why and the button becomes Roll anyway. AP and Mana are still spent, down to 0, and the Combat Log notes the rule that was ignored. Off: the Roll button is off until the rule allows it."
       ],
       [
         "askLanded",
@@ -220,9 +220,8 @@ AUTO.sensAuto = false;
 AUTO.dnAuto = false;
 AUTO.peOffer = false;
 AUTO.corrTrack = false; // opt-in
-AUTO.ruleFree = false; // opt-in (rollgate.js); "Turn all on" leaves it as it is
 AUTO.rmAsk = false; // opt-in: ✕ removes at once (removeOk); "Turn all on" leaves it too
-const AUTO_OPT = ["ruleFree", "rmAsk"];
+const AUTO_OPT = ["rmAsk"];
 AUTO.armorSpread = "lowCD"; // a choice, not a switch (armorSpreadPick)
 // the defaults, before saved settings load (the new layout's Automation dialog marks what differs and can reset)
 const AUTO_DEF = Object.assign({}, AUTO);

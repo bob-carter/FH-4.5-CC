@@ -54516,5 +54516,29 @@
    "b": "Magic",
    "q": "All Additional Spell Offensive Rolls earned from Double Cast cannot be used to activate the Trait again."
   }
+ ],
+ "v857.apStop": [
+  {
+   "r": "Rolls are blocked when the AP left can't pay for them",
+   "d": "2026-12-26"
+  }
+ ],
+ "v857.default": [
+  {
+   "r": "Allow rolls a rule would prevent is on by default",
+   "d": "2026-12-26"
+  }
+ ],
+ "v857.chance": [
+  {
+   "r": "Allow rolls a rule would prevent is on by default (what a die decides still applies to a plain Roll)",
+   "d": "2026-12-26"
+  }
+ ],
+ "v857.reaction": [
+  {
+   "r": "Allow rolls a rule would prevent is on by default (a Disabled reaction stays out of the reaction order)",
+   "d": "2026-12-26"
+  }
  ]
 }

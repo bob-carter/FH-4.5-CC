@@ -55,8 +55,8 @@ function bindsWithArms(tst, p) {
     return /Arm|Hand/.test(w) || (!!w && /Tentacle|Tendril/.test(w) && p.part === w);
   });
 }
-function defenseChain(p, tC, tst, all) {
-  const has = k => (tC.dice[k] | 0) > 0 && (ruleFree() || !tC.dice.disabled.has(k)); // a Disabled reaction rolled anyway (Automation)
+function defenseChain(p, tC, tst, all, any) {
+  const has = k => (tC.dice[k] | 0) > 0 && (any || !tC.dice.disabled.has(k)); // any: the Disabled ones too (rxAnyway)
   let chain;
   if (p.type === "ATT" || p.type === "SPELL") chain = ["EVA", "BAR"];
   // Lewd | Evasion → Barrier: Struggle against a Lewd is only Wiggle (Defense While Bound Or Penetrated, holds.js boundOptions)

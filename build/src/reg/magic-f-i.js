@@ -140,7 +140,7 @@ REG("False Doll", {
       if (!e) return;
       if (immuneTo(st, e.name) || cursedSeen(st, t))
         return t !== T[0] ? [e.name, tabName(st) + " sees that it is only a Doll"] : undefined;
-      const w = ruleFree() ? "" : dollRoll(st, t, e, 1, false);
+      const w = rollAnyway() ? "" : dollRoll(st, t, e, 1, false);
       if (!w) {
         st.roll.vs = TAB_ID(t);
         return;

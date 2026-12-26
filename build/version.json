@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.5.6",
+  "version": "0.8.5.7",
   "changelog": [
+    {
+      "v": "0.8.5.7",
+      "date": "2026-12-26",
+      "notes": [
+        "In battle, a roll or Spell that costs more AP than the character has left is stopped, and the panel says so. Free ones (counters, free follow-ups, Motionless Casting and the like) still go through at 0 AP.",
+        "“Allow rolls a rule would prevent” is now on by default, so the button reads Roll anyway instead of being off. It is turned on once for settings saved before this version; switch it off under Automation and it stays off.",
+        "With it on, what a die decides as the roll is made (a False Doll decoy, Fatigue, an action lost to a failed Resistance) still applies unless you pressed Roll anyway.",
+        "With it on, a reaction disabled by a status is a separate “anyway” button and no longer the first answer, and Auto-react doesn't use it."
+      ]
+    },
     {
       "v": "0.8.5.6",
       "date": "2026-12-26",

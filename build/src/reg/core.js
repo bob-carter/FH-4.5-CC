@@ -1230,7 +1230,7 @@ function evaHalfOf(p, k, t) {
     const b = regFirst("block", ST);
     if (b) {
       const [t, why] = Array.isArray(b) ? b : ["Blocked", b];
-      if (!ruleFree()) {
+      if (!rollAnyway()) {
         log("✕ " + t, why);
         commit();
         return;

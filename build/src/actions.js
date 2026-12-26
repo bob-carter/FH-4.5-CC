@@ -520,7 +520,7 @@ function doCombatRoll() {
     if (g === "fatigue") {
       ST.cur.fatigue = 1;
       log("Fatigue", "Failed Resistance: this Spell costs double Mana");
-    } else if (g && ruleFree()) {
+    } else if (g && rollAnyway()) {
       if (!RULES_IGNORED.includes(g)) log("Rule ignored", g);
     } else if (g) {
       log("✕ Action lost", g);
@@ -530,7 +530,7 @@ function doCombatRoll() {
     }
   }
   // a Spell that Fatigue made dearer just now
-  if (ST.cur.fatigue && !ruleFree()) {
+  if (ST.cur.fatigue && !rollAnyway()) {
     const m = manaStop(Q);
     if (m) {
       log("✕ " + m[0], m[1]);

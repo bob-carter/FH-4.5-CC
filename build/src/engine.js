@@ -571,6 +571,7 @@ function persist() {
   }
   all.current = ST;
   all.auto = AUTO;
+  all.autoV = 1; // settings saved since ruleFree is on by default (v0.8.5.7)
   saveAll(all);
 }
 const OIL_NEW = { Aphrodisiac: "Ylang Ylang", Sedative: "Lavender", Brainwash: "Sandalwood" };

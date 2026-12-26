@@ -3,6 +3,9 @@
 // The Automation setting "Allow rolls a rule would prevent" (ruleFree) lets a roll through anyway. A stop marked hard can't be passed:
 // there is nothing to roll (a Spell that isn't there, an Item not chosen).
 const ruleFree = () => AUTO.ruleFree === true;
+// the player pressed Roll anyway: the check stopped this roll and the setting lets it through. What a die decides only as the roll is
+// made (Fatigue, a decoy, being jerked around) still counts for a plain Roll
+const rollAnyway = () => ruleFree() && RULES_IGNORED.length > 0;
 // while the check looks: {may: what a Resistance Roll or a die decides only once the roll is made}
 let ROLL_PEEK = null;
 const peekMay = txt => {
@@ -208,6 +211,25 @@ function countStops(Q, add) {
       );
   }
 }
+// Actions cost AP: in battle, a roll or Spell the AP left can't pay for is stopped (user ruling 2026-12-26). Free ones cost 0: a counter,
+// a reaction, a free follow-up, a written Spell, the Womb, Focused Release (it has already spent All AP)
+function apStop(Q, add) {
+  const R = ST.roll,
+    { key, spell, ts, sr } = Q,
+    c = ST.cur;
+  if (!inBattle() || !auto("actAP") || R.autoAP === false || !(OFFR.includes(key) || ts)) return;
+  if (R._interrupt || R._rf || R._rx || R._reroll || R._sloth || c.focus) return;
+  if (R.counter && R.vs && R.vs === R.counter.vs) return;
+  if (key && ((c.free || {})[spell || ts ? "SPELL" : key] | 0) > 0) return;
+  if ((spell || ts) && (c.wombCast || (c.freeCast || {}).noAP || (R.womb && womanhoodOK()))) return;
+  const cc = corrCast(key);
+  if (cc && cc.breath) return;
+  const bd = c.bdraw;
+  if (key === "ATT" && R.weapon && bd && bd.id === R.weapon && bd.turn === c.turn)
+    if ((bd.used | 0) < (dwFor(ST, "blindingDraw") ? 2 : 1)) return;
+  const need = key ? rollAPBase(sr, spell, ts) : apCostOf(null, ts);
+  if (need > (c.ap | 0)) add("Not enough AP", "it costs " + need + " AP (you have " + (c.ap | 0) + ")");
+}
 // the layers a Lewd Roll slips inside of (under 0: Armor)
 function slipNow() {
   const t = rollTargets().find(x => x !== ST),
@@ -357,6 +379,7 @@ function rollStops() {
     escStops(add);
     partStops(Q, add);
     countStops(Q, add);
+    if (cmbN(ST) < 2) apStop(Q, add); // several Actions in one roll: Combine (countStops)
     const T = rollTargets().filter(t => t !== ST);
     if (!spell && !ts && T.length && T.every(t => coveredTarget(t, key)))
       add(

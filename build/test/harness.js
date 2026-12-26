@@ -47,7 +47,9 @@ const BOOKS=["Body","Soul","Physical","Magic","BCTrait","Blessing","Curse","Item
 const ENTRIES=(()=>{ const seen=new Set(); return E.filter(e=>BOOKS.includes(e.b)&&!seen.has(e.b+":"+e.n)&&seen.add(e.b+":"+e.n)); })();
 const byId=id=>ENTRIES.find(e=>e.b+":"+e.n===id);
 const entry=(n,b)=>E.find(x=>x.n===n&&(b?x.b===b:x.b!=="Item"));
-function reset(seed){ uidN=0; W.__testRand=mulberry(seed); TABS.length=0; ENC={groups:[],rel:{}}; for(const k in AUTO) if(typeof AUTO[k]==="boolean") AUTO[k]=k!=="ruleFree"&&k!=="rmAsk"; AUTO.armorSpread="lowCD"; AUTO.orgasmAuto=false; AUTO.corrTrack=false; AUTO.rollLimit=false; if(typeof GRA_N!=="undefined") GRA_N.clear(); if(typeof MOVE_LOG!=="undefined") MOVE_LOG=[]; if(typeof META_USED!=="undefined") META_USED.clear(); if(typeof REWIND!=="undefined") for(const k in REWIND) delete REWIND[k]; logSeen=new Map(); }   // orgasmAuto is opt-in; the Offensive Roll Limit is off for the scenarios (they loop rolls), base.offRollLimit turns it on
+// the recorded scenarios roll on without counting AP: the stop at too few AP (rollgate.js apStop) is off for them; the rules checks (W.TEST.rules) keep it
+const AP_STOP=typeof apStop==="function"?apStop:null;
+function reset(seed){ if(AP_STOP) apStop=()=>{}; uidN=0; W.__testRand=mulberry(seed); TABS.length=0; ENC={groups:[],rel:{}}; for(const k in AUTO) if(typeof AUTO[k]==="boolean") AUTO[k]=k!=="ruleFree"&&k!=="rmAsk"; AUTO.armorSpread="lowCD"; AUTO.orgasmAuto=false; AUTO.corrTrack=false; AUTO.rollLimit=false; if(typeof GRA_N!=="undefined") GRA_N.clear(); if(typeof MOVE_LOG!=="undefined") MOVE_LOG=[]; if(typeof META_USED!=="undefined") META_USED.clear(); if(typeof REWIND!=="undefined") for(const k in REWIND) delete REWIND[k]; logSeen=new Map(); }   // orgasmAuto is opt-in; the Offensive Roll Limit is off for the scenarios (they loop rolls), base.offRollLimit turns it on
 function mk(name,type,gen){ const s=newState(); s.id.name=name; s.id.type=type; s.id.genitals=gen||"Pussy"; if(type==="Enemy"&&s.enemy) s.enemy.cat="Devil"; openTab(s,true); encNormalize(); return s; }
 function give(st,e,o){ if(typeof e==="string") e=entry(e); if(!e) throw new Error("no entry"); const rec=Object.assign({id:uid(),key:e.key,tier:0,tier2:0,v:0,k:{},c:{},on:true},o||{});
   if(e.b==="Item"){ Object.assign(rec,{eq:true,qty:1},o||{}); st.items.push(rec); return rec; }
@@ -215,7 +217,7 @@ W.TEST={
   async twin(id){ return runTwin(id); },
   // run a hand-written script (string: async (h, id) => { … } using the helpers below) and return its step snapshots
   // ruleset checks (rules.js): an array of {id, rule, expect, got, pass}
-  async rules(src,asrc){ OUT=[]; DETAIL=false; reset(fnv("rules")); const h={mk,give,near,go,roll,accept,hit,sens,move,step,entry,ST:()=>ST}; let r=[]; try{ r=await (eval("("+src+")"))(h); if(asrc) r=await (eval("("+asrc+")"))(h,r); }catch(err){ r.push({id:"crash",rule:"",expect:"",got:String(err&&err.stack||err).slice(0,300),pass:false}); } TABS.length=0; ENC={groups:[],rel:{}}; return r; },
+  async rules(src,asrc){ OUT=[]; DETAIL=false; reset(fnv("rules")); if(AP_STOP) apStop=AP_STOP; const h={mk,give,near,go,roll,accept,hit,sens,move,step,entry,ST:()=>ST}; let r=[]; try{ r=await (eval("("+src+")"))(h); if(asrc) r=await (eval("("+asrc+")"))(h,r); }catch(err){ r.push({id:"crash",rule:"",expect:"",got:String(err&&err.stack||err).slice(0,300),pass:false}); } TABS.length=0; ENC={groups:[],rel:{}}; return r; },
   async custom(id,src,detail){ OUT=[]; DETAIL=!!detail; reset(fnv(id)); const h={mk,give,near,go,roll,accept,hit,sens,move,step,entry,ST:()=>ST}; try{ await (eval("("+src+")"))(h,id); }catch(err){ OUT.push({step:"crash",s:"",l:"",err:String(err&&err.message||err)}); } TABS.length=0; ENC={groups:[],rel:{}}; return OUT; },
   list(){ return ENTRIES.flatMap(e=>[e.b+":"+e.n+"|H",e.b+":"+e.n+"|E"]).concat(Object.keys(SETUPS),MOD_NAMES().map(n=>"Mod:"+n),Object.keys(STYLES).map(n=>"Style:"+n)); },
   version:APP.version,
