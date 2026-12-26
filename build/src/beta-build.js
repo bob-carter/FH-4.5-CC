@@ -367,13 +367,16 @@ function bbAboutHTML(e, o) {
   }
   return "";
 }
-// the row's ⋯ menu: by hand (when the entry has automation), Move up, Remove
+// the row's ⋯ menu: by hand (when the entry has automation), Move up, Add another; and its ✕
 function bbMenu(kind, i, o, e) {
   const hand = regActs(REGS[e.n])
     ? `<label class="bbswr" data-tip="${tip(HAND_TIP)}"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.manual" ${o.manual ? "checked" : ""}><span></span></span><span>Handle by hand</span></label>`
     : "";
-  return `<details class="bbmenu"><summary class="sm" aria-label="More for ${esc(e.n)}" title="More">⋯</summary><div class="bbmenup">${hand}<button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1" ${i ? "" : "disabled"}>↑ Move up</button>${e.s === "Main" || kind === "bc" ? "" : `<button class="sm" data-a="bwAdd" data-k="${kind}" data-v="${esc(e.key)}" title="For an entry that can be taken more than once">+ Add another</button>`}<button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕ Remove ${esc(e.n)}</button></div></details>`;
+  return `<details class="bbmenu"><summary class="sm" aria-label="More for ${esc(e.n)}" title="More">⋯</summary><div class="bbmenup">${hand}<button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1" ${i ? "" : "disabled"}>↑ Move up</button>${e.s === "Main" || kind === "bc" ? "" : `<button class="sm" data-a="bwAdd" data-k="${kind}" data-v="${esc(e.key)}" title="For an entry that can be taken more than once">+ Add another</button>`}</div></details>${bbX(kind, i, e.n)}`;
 }
+// the row's ✕: removes the entry at once (Automation "Confirm before removing an entry" asks first)
+const bbX = (kind, i, n) =>
+  `<button class="sm danger bbx" data-a="rmEntry" data-k="${kind}" data-i="${i}" aria-label="Remove ${esc(n)}" title="Remove ${esc(n)}">✕</button>`;
 function bbOwnRow(kind, o, i) {
   const RO = ST.ui.bbRow || {};
   const e = BYKEY[o.key];

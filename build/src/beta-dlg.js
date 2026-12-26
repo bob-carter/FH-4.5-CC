@@ -472,7 +472,7 @@ Object.assign(ACT, {
     if (!p) return;
     const v = el.dataset.v === "1";
     p.querySelectorAll('[data-a="autoSet"]').forEach(c => {
-      if (!(v && c.dataset.k === "ruleFree")) AUTO[c.dataset.k] = v;
+      if (!(v && AUTO_OPT.includes(c.dataset.k))) AUTO[c.dataset.k] = v;
     });
     persist();
     render();

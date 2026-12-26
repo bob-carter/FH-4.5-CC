@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.5.2",
+  "version": "0.8.5.3",
   "changelog": [
+    {
+      "v": "0.8.5.3",
+      "date": "2026-12-26",
+      "notes": [
+        "Every Characteristic, Trait, Blessing and Curse has a ✕ on its row that removes it with one click. Items, Clothing and custom Spells and Attacks go at once too, and the message that says so has an Undo button.",
+        "New Automation setting under Sheet, “Confirm before removing an entry” (off): turned on, the sheet asks first."
+      ]
+    },
     {
       "v": "0.8.5.2",
       "date": "2026-12-26",

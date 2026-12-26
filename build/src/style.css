@@ -186,6 +186,9 @@ label.boost b{color:var(--accent)}
 .result.copyable:hover{background:var(--chip)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--panel);border:1px solid var(--accent);color:var(--fg,inherit);padding:8px 14px;border-radius:8px;opacity:0;pointer-events:none;transition:all .2s;z-index:100;font-size:13px}
 #toast.show{opacity:1;transform:translateX(-50%)}
+#toast .bplink{margin-left:10px;padding:4px 6px;font-weight:700}
+#toast.show .bplink{pointer-events:auto}
+.bbx,body.dense .bbx{min-width:32px;min-height:28px;padding:2px 8px}
 @media print{ .tabbar,.card.incoming{display:none !important} }
 
 /* transformation bar & positions */
@@ -2269,3 +2272,5 @@ details.bbsec,section.bbsec{overflow:clip}
 .bwsle{display:none;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
 .bwsle span:last-child{text-align:right}
 @media (max-width:600px){.bwss span{display:none}.bwsle{display:flex}.bwslr .bbmods{min-height:46px}}
+#toast{width:max-content;max-width:92vw;box-sizing:border-box}
+@media (max-width:600px){.bbrow .bbract{width:100%}.bbrow .bbx{margin-left:auto}}

@@ -2112,7 +2112,8 @@ function rollSummary(o) {
   ];
   return L.join("\n");
 }
-function showToast(msg) {
+// act, fn: a button on it (Undo)
+function showToast(msg, act, fn) {
   let t = $("#toast");
   if (!t) {
     t = document.createElement("div");
@@ -2120,9 +2121,19 @@ function showToast(msg) {
     document.body.appendChild(t);
   }
   t.textContent = msg;
+  if (act) {
+    const b = document.createElement("button");
+    b.className = "bplink";
+    b.textContent = act;
+    b.onclick = () => {
+      t.className = "";
+      fn();
+    };
+    t.append(b);
+  }
   t.className = "show";
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => (t.className = ""), 1600);
+  showToast._t = setTimeout(() => (t.className = ""), act ? 5000 : 1600);
 }
 // the pop-up cards (this one and the automatic changes, rollio.js) stack in the bottom corner: over the end of the Combat Log on a wide
 // screen, above the Roll bar on a phone. Clicks and drags go through them, all but the ✕

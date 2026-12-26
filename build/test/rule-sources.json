@@ -54436,5 +54436,11 @@
    "r": "For the 7-option main characteristics, can we represent them as a slider or dropdown rather than buttons since they all share the same format?",
    "d": "2026-12-26"
   }
+ ],
+ "v853.remove": [
+  {
+   "r": "Removing an entry from a character currently requires 3 clicks, that's too many. Add a close button that removes the entry. Automation settings needs a toggle to confirm removing the entry, default off.",
+   "d": "2026-12-26"
+  }
  ]
 }

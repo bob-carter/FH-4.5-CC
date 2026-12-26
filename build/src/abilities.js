@@ -204,6 +204,11 @@ const AUTO_INFO = [
         "lockSweep",
         "Clean up locked Characteristics",
         "After Genitals or a Main change, offer to remove Characteristics that no longer qualify."
+      ],
+      [
+        "rmAsk",
+        "Confirm before removing an entry",
+        "Off (default): ✕ removes a Characteristic, Trait, Blessing, Curse, Item or piece of Clothing at once; Undo brings it back. On: the sheet asks first."
       ]
     ]
   ]
@@ -216,6 +221,8 @@ AUTO.dnAuto = false;
 AUTO.peOffer = false;
 AUTO.corrTrack = false; // opt-in
 AUTO.ruleFree = false; // opt-in (rollgate.js); "Turn all on" leaves it as it is
+AUTO.rmAsk = false; // opt-in: ✕ removes at once (removeOk); "Turn all on" leaves it too
+const AUTO_OPT = ["ruleFree", "rmAsk"];
 AUTO.armorSpread = "lowCD"; // a choice, not a switch (armorSpreadPick)
 // the defaults, before saved settings load (the new layout's Automation dialog marks what differs and can reset)
 const AUTO_DEF = Object.assign({}, AUTO);
@@ -763,7 +770,7 @@ const ABIL_ACT = {
   },
   autoAll(el) {
     const v = el.dataset.v === "1";
-    for (const k in AUTO) if (typeof AUTO[k] === "boolean" && !(v && k === "ruleFree")) AUTO[k] = v; // drop-downs keep their choice
+    for (const k in AUTO) if (typeof AUTO[k] === "boolean" && !(v && AUTO_OPT.includes(k))) AUTO[k] = v; // drop-downs keep their choice
     persist();
     render();
     openAutoSettings();

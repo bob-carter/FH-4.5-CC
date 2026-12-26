@@ -537,13 +537,16 @@ const ACT = {
     clothEnforce(ST.clothes.length - 1, "add");
     commit();
   },
-  rmCloth(el) {
-    const c = ST.clothes.splice(+el.dataset.i, 1)[0];
+  async rmCloth(el) {
+    const w = ST.clothes[+el.dataset.i];
+    if (!w || (AUTO.rmAsk && !(await ask("Remove " + w.name + "?", "Remove")))) return;
+    const c = ST.clothes.splice(ST.clothes.indexOf(w), 1)[0];
     if (c)
       ST.items.forEach(o => {
         if (o.stored === c.id) delete o.stored;
       });
     commit();
+    removedToast(w.name);
   }, // what was stored inside comes back to the inventory
   // a style with spRepair (Classy): outside battle, SP × spRepair = CD restored (as much SP as the missing CD needs, or all they have)
   classySP(el) {
@@ -911,7 +914,8 @@ const ACT = {
         ? arr.find(x => x.by === CM_BY && BYKEY[x.key] && BYKEY[x.key].n === "Dual Set")
         : null;
     if (
-      await ask(
+      !AUTO.rmAsk ||
+      (await ask(
         "Remove " +
           (e ? e.n : "entry") +
           "?" +
@@ -920,12 +924,15 @@ const ACT = {
             ? "\n\nCock Metamorphose gives Dual Set: without it the Cock Metamorphose row offers to add it again."
             : ""),
         "Remove"
-      )
+      ))
     ) {
       const j = arr.indexOf(o);
       if (j >= 0) arr.splice(j, 1);
       if (cmDual && arr.indexOf(cmDual) >= 0) arr.splice(arr.indexOf(cmDual), 1);
       commit();
+      removedToast(
+        (el.dataset.k === "items" && e ? itemName(o) : e ? e.n : "Entry") + (cmDual ? " and its Dual Set" : "")
+      );
       if (el.dataset.k === "chars") lockSweep("Removed " + (e ? e.n : "entry") + ".");
     }
   },
@@ -1332,6 +1339,13 @@ function importGroup(st) {
   g.members = g.members.filter(m => m !== me);
   t.members.push(me);
   encNormalize();
+}
+// an entry removed at once: say so, with the way back (only while the removal is still the last change)
+function removedToast(n) {
+  const mine = UNDO[UNDO.length - 1];
+  showToast(n + " removed", "Undo", () =>
+    UNDO[UNDO.length - 1] === mine ? undoLast() : showToast("Something else changed since: use Undo at the top")
+  );
 }
 async function importChars(t) {
   let d, L, fixed;

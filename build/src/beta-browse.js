@@ -404,7 +404,7 @@ function bwMains(g, L) {
     open = own && ST.ui.bwMain === own.key,
     row = open ? bbOwnRow("chars", own, ix) : "";
   if (bwZero(L) >= 0) return `<div class="bwsh"><b>Main ${esc(g)}</b></div>${bwSlider(g, L, own)}${row}`;
-  return `<div class="bwsh"><b>Main ${esc(g)}</b><span class="tiny muted">${own ? "Tap another to swap, or the chosen one for its options" : "Pick one"}</span></div><div class="bwmains">${L.map(
+  return `<div class="bwsh"><b>Main ${esc(g)}</b><span class="tiny muted">${own ? "Tap another to swap, or the chosen one for its options" : "Pick one"}</span>${own ? `<button class="bplink bwf" data-a="rmEntry" data-k="chars" data-i="${ix}" title="Remove ${esc(own.key.split("|")[1])}: no Main ${esc(g)}">Clear</button>` : ""}</div><div class="bwmains">${L.map(
     e => {
       const on = own && own.key === e.key,
         w = on ? [] : bwWarn("chars", e);

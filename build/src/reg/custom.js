@@ -1201,9 +1201,11 @@ Object.assign(ENC_ACT, {
   },
   async cxDel(el) {
     const o = ST.traits.find(x => x.id === el.dataset.id);
-    if (!o || !(await ask("Remove " + BYKEY[o.key].n + "?", "Remove"))) return;
+    if (!o || (AUTO.rmAsk && !(await ask("Remove " + BYKEY[o.key].n + "?", "Remove")))) return;
+    const n = BYKEY[o.key].n;
     ST.traits = ST.traits.filter(x => x !== o);
     commit();
+    removedToast(n);
   }
 });
 // a definition becomes a Trait (or changes the one with this id)
