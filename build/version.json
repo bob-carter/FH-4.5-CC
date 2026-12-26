@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.5.0",
+  "version": "0.8.5.1",
   "changelog": [
+    {
+      "v": "0.8.5.1",
+      "date": "2026-12-26",
+      "notes": [
+        "Blessings & Curses use the same browser: Lewd Curses, Chaste Blessings, Favored Curses and everything placed are listed beside their entries, with a search over both.",
+        "A row shows what activates it, what it does, its Trait, its counterpart and where you have it. Tap it to choose the Strength and the body location right under it, then place it.",
+        "Placed Blessings and Curses fold to a line with their location and Strength. Their rule text has its parts under headings, and shows on hover or a double tap.",
+        "A Blessing's first Strength is 20 when you come from a Curse. Before, the list showed Sympathetic (20) while a Curse's 50 was placed."
+      ]
+    },
     {
       "v": "0.8.5.0",
       "date": "2026-12-25",

@@ -142,7 +142,7 @@ in the code above. The goldens replace `render()`, so none of this runs in them.
 - `beta.js`: frame, Table setup, Recap, Send / Paste
 - `beta-play.js`: Play columns (React / Act / Dashboard), Holding lists
 - `beta-build.js`: Build page
-- `beta-browse.js`: the entry browser (categories beside their entries) for Characteristics, Traits, Items and Clothing; the rule text on hover / double tap
+- `beta-browse.js`: the entry browser (categories beside their entries) for Characteristics, Traits, Items, Clothing and Blessings & Curses; the rule text on hover / double tap
 - `beta-gear.js`: Gear page
 - `beta-body.js`: Body & Pleasure tab
 - `beta-dlg.js`: Text Sheet and dialogs

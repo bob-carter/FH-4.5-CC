@@ -54412,5 +54412,17 @@
    "r": "Just have the full rule text show up when an option is hovered over or double tapped on mobile.",
    "d": "2026-12-25"
   }
+ ],
+ "v851.place": [
+  {
+   "r": "Do blessings and curses as well (in the entry browser).",
+   "d": "2026-12-26"
+  }
+ ],
+ "v851.parts": [
+  {
+   "r": "Do blessings and curses as well (in the entry browser).",
+   "d": "2026-12-26"
+  }
  ]
 }

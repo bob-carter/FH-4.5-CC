@@ -35,7 +35,7 @@ function bbPage() {
     )
     .join("");
   return `<div class="bbuild"><nav class="bbnav" aria-label="Build sections">${nav}<div class="tiny muted bbsaved">Saved in this browser · changes apply at once</div></nav>
-   <div class="bbmain">${bbIdentity()}${isE ? "" : bbLevel()}${bbChars()}${bbTraits()}${bbCard("bc", "Blessings & Curses", `${ST.bc.length} placed · effects, locations, resistance`, bbBC())}${bbNotes()}</div>
+   <div class="bbmain">${bbIdentity()}${isE ? "" : bbLevel()}${bbChars()}${bbTraits()}${bbCard("bc", "Blessings & Curses", `${ST.bc.length} placed · effects, locations, resistance`, bwBrowser("bc"))}${bbNotes()}</div>
    ${bbAside()}</div>`;
 }
 
@@ -648,11 +648,11 @@ Object.assign(ACT, {
   },
   bbRowAll(el) {
     const kind = el.dataset.k,
-      R = (ST.ui.bbRow = ST.ui.bbRow || {}),
-      L = kind === "chars" ? ST.chars : ST.traits;
-    L.forEach(o => {
-      if (el.dataset.v === "1") R[kind + ":" + o.key] = 1;
-      else delete R[kind + ":" + o.key];
+      R = (ST.ui.bbRow = ST.ui.bbRow || {});
+    bwOwnedList(kind).forEach((o, i) => {
+      const k = kind === "bc" ? bbBcId(o, i) : kind + ":" + o.key;
+      if (el.dataset.v === "1") R[k] = 1;
+      else delete R[k];
     });
     commit();
   }
@@ -696,16 +696,13 @@ const BC_ON = {
   "Left Leg": ["Upper Leg", "Lower Leg"],
   "Right Leg": ["Upper Leg", "Lower Leg"]
 };
-function bbBC() {
-  const P = ST.ui.pick_bc || (ST.ui.pick_bc = { kind: "Curse", sel: "", str: 50, loc: "Stomach" });
-  const list = E.filter(e => e.b === P.kind);
-  if (!list.some(e => e.key === P.sel)) P.sel = list[0] ? list[0].key : "";
-  const e = BYKEY[P.sel];
-  const curse = P.kind === "Curse";
-  const locMod = (BC_LOCS.find(x => x[0] === P.loc) || [0, 0])[1];
-  const partOf = l => Object.keys(BC_ON).find(n => BC_ON[n].includes(l));
-  const open = ST.ui.bbBcPart || "";
-  const here = l => ST.bc.filter(o => o.loc === l && BYKEY[o.key]);
+// Blessings & Curses are found in the entry browser (beta-browse.js) and placed with this form under their row: the Strength, then the
+// body part and its location (user 2026-12-26). ui.bwPlace: the entry whose form is open; ui.pick_bc: what is being placed
+const bbBcMod = l => (BC_LOCS.find(x => x[0] === l) || [0, 0])[1];
+const bbBcHere = l => ST.bc.filter(o => o.loc === l && BYKEY[o.key]);
+function bbBcFig(P, curse) {
+  const partOf = l => Object.keys(BC_ON).find(n => BC_ON[n].includes(l)),
+    open = ST.ui.bbBcPart || "";
   const pane =
     open && BC_ON[open]
       ? `<div class="bpcov" role="dialog" aria-label="Locations on the ${esc(open)}"><div class="bpcovh"><b>${esc(open)}</b><span class="muted small">pick the location</span><button class="bpx2c" data-a="bbBcPart" data-p="" aria-label="Close">✕</button></div>${BC_ON[
@@ -713,13 +710,12 @@ function bbBC() {
         ]
           .filter(l => BC_LOCS.some(x => x[0] === l))
           .map(l => {
-            const m = (BC_LOCS.find(x => x[0] === l) || [0, 0])[1];
-            const H = here(l);
-            return `<button class="bpcovo ${P.loc === l ? "on" : ""}" data-a="bbBcLoc" data-v="${esc(l)}"><b>${esc(l)}</b><span>${curse ? "Resistance " + sgn(m) : ""}${H.length ? (curse ? " · " : "") + H.map(o => BYKEY[o.key].b + ": " + BYKEY[o.key].n).join(", ") : ""}${isCovered(l) ? " · covered" : ""}</span></button>`;
+            const H = bbBcHere(l);
+            return `<button class="bpcovo ${P.loc === l ? "on" : ""}" data-a="bbBcLoc" data-v="${esc(l)}"><b>${esc(l)}</b><span>${curse ? "Resistance " + sgn(bbBcMod(l)) : ""}${H.length ? (curse ? " · " : "") + H.map(o => BYKEY[o.key].b + ": " + BYKEY[o.key].n).join(", ") : ""}${isCovered(l) ? " · covered" : ""}</span></button>`;
           })
           .join("")}</div>`
       : "";
-  const fig = bpFigure(
+  return bpFigure(
     ST,
     C,
     C.parts.map(p => p.n).filter(n => BC_ON[n]),
@@ -728,47 +724,50 @@ function bbBC() {
       after: pane
     }
   );
-  let h = `<div class="bbbcadd"><div class="bbchips">${["Curse", "Blessing"].map(k => `<button class="bbch ${P.kind === k ? "on" : ""}" data-a="bbBcSet" data-k="kind" data-v="${k}"><b>${k === "Curse" ? "Lewd Curse" : "Chaste Blessing"}</b></button>`).join("")}</div>
-   <div class="bbfields"><label>${curse ? "Curse" : "Blessing"} ${sel(
-     "ui.pick_bc.sel",
-     list.map(x => [x.key, x.n]),
-     P.sel
-   )}</label><label>Strength ${P.kind === "Blessing" ? sel("ui.pick_bc.str", BLESS_TIERS, P.str) : num("ui.pick_bc.str", P.str, "", "min=0 max=200")}</label>${P.kind === "Blessing" && TABS.some(t => regRule(t, "generousSplit")) ? `<label>Generous Split ${sel("ui.pick_bc.sel2", [["", "— no second Blessing —"]].concat(list.filter(x => x.key !== P.sel).map(x => [x.key, x.n])), P.sel2 || "")}</label>` : ""}</div>
-   <div class="bblbl">Where <span class="muted">· tap a body part, then the location</span></div>${fig}
-   <div class="bpaimnow small">Placing on <b>${esc(P.loc)}</b>${curse ? ` · Resistance ${sgn(locMod)}` : ""}${
-     here(P.loc).length
-       ? ` · already there: ${esc(
-           here(P.loc)
-             .map(o => BYKEY[o.key].n)
-             .join(", ")
-         )}`
-       : ""
-   }</div>
-   ${e ? `<div class="small muted">${e.act ? "Activation: " + esc(e.act) + " · " : ""}${e.trait ? "Trait: <b>" + esc(e.trait) + "</b> · " : ""}${e.counter ? "Counterpart: " + esc(e.counter) : ""}</div><details class="bbtext"><summary>Rule text</summary><div class="entry-text">${esc(e.x || "")}</div></details>` : ""}
-   <div class="bbbtns"><button class="primary" data-a="addBC">Place ${e ? esc(e.n) : ""} on ${esc(P.loc)}</button>${curse ? `<button class="sm" data-a="addFavored">Add to Favored Curses</button>` : ""}</div>
-   <div class="tiny muted">${curse ? "Resist a Curse: Resistance ≥ Curse Strength, with the location's modifier." : "Blessings raise the EP needed for future levels by their Strength."}</div></div>`;
-  // placed
-  h += `<div class="bblbl">Placed · ${ST.bc.length}</div>${
-    ST.bc
-      .map((o, i) => {
-        const x = BYKEY[o.key];
-        if (!x) return "";
-        const lm = (BC_LOCS.find(y => y[0] === o.loc) || [0, 0])[1];
-        return `<div class="bbrow ${o.dis ? "off" : ""}"><div class="bbrh"><span class="bbrn"><b>${esc(x.n)}</b>${implChip(x)}<span class="tiny muted">${x.b === "Curse" ? "Lewd Curse" : "Chaste Blessing"}${x.trait ? " · Trait: " + esc(x.trait) : ""}${x.counter ? " · Counterpart: " + esc(x.counter) : ""}</span></span><span class="bbract"><button class="sm" data-a="resistCurse" data-i="${i}">${x.b === "Curse" ? "Resist" : "Resist a curse here"}</button><span class="bbswl"><span class="bpsw"><input type="checkbox" data-a="bbBcDis" data-ev="change" data-i="${i}" ${o.dis ? "" : "checked"} aria-label="Active"><span></span></span>Active</span>${handChk("bc", i, o, x)}<button class="sm danger" data-a="rmEntry" data-k="bc" data-i="${i}" aria-label="Remove ${esc(x.n)}">✕</button></span></div>
-         <div class="bbfields bbf3"><label>Location ${sel(
-           `bc.${i}.loc`,
-           BC_LOCS.map(y => y[0]),
-           o.loc
-         )}</label><label>Strength ${num(`bc.${i}.str`, o.str, "s")}</label>${x.b === "Blessing" ? `<label>Current ${num(`bc.${i}.temp`, o.temp ?? o.str, "s")}</label>` : `<label>Resistance <input value="${sgn(lm)}" disabled></label>`}</div>
-         ${isCovered(o.loc) ? '<div class="tiny muted">Hidden by clothing</div>' : ""}${x.act ? `<div class="small"><b>Activation:</b> ${esc(x.act)}</div>` : ""}${bcRowHTML(i, o, x)}
-         <div class="bbmods">${entryModChips(x, o)}</div>${entryControls("bc", i, o, x) ? `<div class="bbctl">${entryControls("bc", i, o, x)}</div>` : ""}
-         <details class="bbtext"><summary>Effects</summary><div class="entry-text">${esc(x.x || "")}</div></details></div>`;
-      })
-      .join("") || `<div class="small muted">No Blessings or Curses.</div>`
-  }
-   <div class="bblbl">Favored Curses · wish-list</div><textarea data-bind="favored" rows="3" placeholder="One per line: curses you'd like your character to be afflicted with">${esc(ST.favored)}</textarea>`;
-  return h;
 }
+function bbBcForm(e) {
+  const P = ST.ui.pick_bc,
+    curse = e.b === "Curse",
+    H = bbBcHere(P.loc),
+    clash = H.some(o => BYKEY[o.key].b !== e.b);
+  const split =
+    !curse && TABS.some(t => regRule(t, "generousSplit"))
+      ? `<label>Generous Split ${sel("ui.pick_bc.sel2", [["", "— no second Blessing —"]].concat(E.filter(x => x.b === "Blessing" && x.key !== e.key).map(x => [x.key, x.n])), P.sel2 || "")}</label>`
+      : "";
+  return `<div class="bwplace"><div class="bbfields"><label>Strength ${curse ? num("ui.pick_bc.str", P.str, "", "min=0 max=200") : sel("ui.pick_bc.str", BLESS_TIERS, P.str)}</label>${split}</div>
+   <div class="bblbl">Where <span class="muted">· tap a body part, then the location</span></div>${bbBcFig(P, curse)}
+   <div class="bpaimnow small">Placing on <b>${esc(P.loc)}</b>${curse ? " · Resistance " + sgn(bbBcMod(P.loc)) : ""}${H.length ? " · already there: " + esc(H.map(o => BYKEY[o.key].n).join(", ")) : ""}</div>
+   ${clash ? `<div class="bbwarn">⚠ ${curse ? "A Curse cannot be placed on a Blessing: it must corrupt it." : "A Chaste Blessing cannot be placed on a Body Part that has a Lewd Curse."}</div>` : ""}
+   <div class="bbbtns"><button class="primary" data-a="bbBcPlace" ${clash && !curse ? "disabled" : ""}>Place ${esc(e.n)} on ${esc(P.loc)}</button>${curse ? `<button class="sm" data-a="bbBcFav" data-v="${esc(e.key)}">${bwFavs().includes(e.n) ? "Remove from" : "Add to"} Favored Curses</button>` : ""}</div>
+   <div class="tiny muted">${curse ? "Resist a Curse: Resistance ≥ Curse Strength, with the location's modifier." : "Blessings raise the EP needed for future levels by their Strength."}</div></div>`;
+}
+// a placed Blessing or Curse: folded to its place and Strength, like the character's other entries
+const bbBcId = (o, i) => "bc:" + (o.id || i);
+function bbBcRow(o, i) {
+  const x = BYKEY[o.key];
+  if (!x) return "";
+  const curse = x.b === "Curse",
+    rk = bbBcId(o, i),
+    open = !!(ST.ui.bbRow || {})[rk],
+    mods = entryModChips(x, o),
+    chips = /No fixed modifiers/.test(mods) ? "" : mods,
+    ctl = open ? bcRowHTML(i, o, x) + (entryControls("bc", i, o, x) || "") : "";
+  const body = () =>
+    `<div class="bbfields bbf3"><label>Location ${sel(
+      `bc.${i}.loc`,
+      BC_LOCS.map(y => y[0]),
+      o.loc
+    )}</label><label>Strength ${num(`bc.${i}.str`, o.str, "s")}</label>${curse ? `<label>Resistance <input value="${sgn(bbBcMod(o.loc))}" disabled></label>` : `<label>Current ${num(`bc.${i}.temp`, o.temp ?? o.str, "s")}</label>`}</div>${bwBcWhen(x)}${chips ? `<div class="bbmods">${chips}</div>` : ""}${ctl ? `<div class="bbctl">${ctl}</div>` : ""}<div class="tiny muted">${[x.trait ? "Trait: " + esc(x.trait) : "", x.counter ? "Counterpart: " + esc(x.counter) : ""].filter(Boolean).join(" · ")}</div><details class="bbtext"><summary>Rule text</summary><div class="entry-text">${bwBcText(x)}</div></details>`;
+  return `<div class="bbrow bk-${x.b.toLowerCase()}${o.dis ? " off" : ""}${open ? " open" : ""}" id="bbr-${esc(rk.replace(/[^\w-]/g, "_"))}" data-rt="${esc("bc:" + o.key)}"><div class="bbrh"><button class="bbrt" data-a="bbRowTog" data-k="${esc(rk)}" aria-expanded="${open}" title="${open ? "Fold" : "Unfold: place, Strength and rule text"}"><span class="bbrcar" aria-hidden="true"></span><span class="bbrn"><b>${esc(x.n)}</b><span class="tiny muted">${curse ? "Lewd Curse" : "Chaste Blessing"} · ${esc(o.loc)} · Strength ${esc(String(curse ? o.str : (o.temp ?? o.str) + "/" + o.str))}${isCovered(o.loc) ? " · hidden by clothing" : ""}</span></span></button>${implChip(x)}<span class="bbract"><button class="sm" data-a="resistCurse" data-i="${i}">${curse ? "Resist" : "Resist a curse here"}</button><label class="bbswl"><span class="bpsw"><input type="checkbox" data-a="bbBcDis" data-ev="change" data-i="${i}" ${o.dis ? "" : "checked"} aria-label="${esc(x.n)} active"><span></span></span>Active</label>${bbMenu("bc", i, o, x)}</span></div>${open ? body() : chips ? `<div class="bbmods bbmods1">${chips}</div>` : ""}</div>`;
+}
+function bbBcHave() {
+  const n = ST.bc.length,
+    k = ST.bc.filter((o, i) => (ST.ui.bbRow || {})[bbBcId(o, i)]).length;
+  if (!n) return '<div class="small muted">Nothing placed yet. Pick a Curse or a Blessing, then where it goes.</div>';
+  return `<div class="bbownt">${k < n ? '<button class="bplink" data-a="bbRowAll" data-k="bc" data-v="1">Unfold all</button>' : ""}${k ? '<button class="bplink" data-a="bbRowAll" data-k="bc" data-v="0">Fold all</button>' : ""}<span class="tiny muted">Tap a name for its place, Strength and rule text</span></div>${ST.bc.map(bbBcRow).join("")}`;
+}
+const bbBcFavs = () =>
+  `<div class="bwsh"><b>Favored Curses</b><span class="tiny muted">a wish-list</span></div><textarea data-bind="favored" rows="6" placeholder="One per line: curses you'd like your character to be afflicted with">${esc(ST.favored)}</textarea><div class="tiny muted">A Curse's own form can add it here too.</div>`;
 
 Object.assign(ACT, {
   // a choice card on an owned entry: the same field as its classic drop-down
@@ -801,15 +800,27 @@ Object.assign(ACT, {
     if (ST.ui.bbAsk) delete ST.ui.bbAsk[el.dataset.v];
     commit();
   },
-  bbBcSet(el) {
-    const P = ST.ui.pick_bc;
-    if (!P || el.dataset.k !== "kind") return;
-    P.kind = el.dataset.v === "Blessing" ? "Blessing" : "Curse";
+  async bbBcPlace() {
+    const n = ST.bc.length,
+      P = ST.ui.pick_bc,
+      e = BYKEY[P.sel];
+    await ACT.addBC();
+    if (ST.bc.length === n) return;
+    ST.ui.bwPlace = "";
+    commit();
+    showToast(e.n + " placed on " + P.loc);
+  },
+  bbBcFav(el) {
+    const n = BYKEY[el.dataset.v].n,
+      L = (ST.favored || "").split("\n").filter(Boolean);
+    ST.favored = (bwFavs().includes(n) ? L.filter(x => x.trim() !== n) : L.concat(n)).join("\n");
     commit();
   },
   // the figure on Blessings & Curses: a part opens its locations (again, or ✕: close)
   bbBcPart(el) {
     const p = el.dataset.p || "";
+    // a part with one location is that location
+    if ((BC_ON[p] || []).length === 1) return ACT.bbBcLoc({ dataset: { v: BC_ON[p][0] } });
     ST.ui.bbBcPart = ST.ui.bbBcPart === p ? "" : p;
     commit();
   },

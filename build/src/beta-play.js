@@ -2217,6 +2217,7 @@ const BP_ACT = {
     C = compute(ST);
     const P = (ST.ui.pick_bc = ST.ui.pick_bc || { kind: "Curse", sel: "", str: 50, loc: "Stomach" });
     P.kind = "Curse";
+    Object.assign(bwUi("bc"), { cat: "Curse", q: "" });
     (ST.ui.bbOpen = ST.ui.bbOpen || {}).bc = true;
     LAYOUT.page = "sheet";
     LAYOUT.sheetTab = "build";

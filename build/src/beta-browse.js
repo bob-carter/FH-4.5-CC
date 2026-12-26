@@ -1,15 +1,22 @@
 // ======================= NEW LAYOUT: THE ENTRY BROWSER (beta) =======================
-// Characteristics, Traits, Items and Clothing are found the same way (user 2026-12-25): the categories in a list on the left (a strip to
+// Characteristics, Traits, Items, Clothing and Blessings & Curses are found the same way (user 2026-12-25, 26): the categories in a list on the left (a strip to
 // swipe on a phone), the chosen category's entries beside it. A Characteristic's category shows its Main as cards (tap one to choose it,
 // another to swap) and its Secondaries as rows. What the character has stands in place, with its options; "Everything chosen" lists it all.
 // The full rule text shows while the mouse is over an entry, in the Live stats column, and on a double tap on a touch screen.
-// Kinds: chars, traits, items, cloth. State: ui.bw[kind] = {cat, q, f: the filter, fold: {heading: open}}
-const BW_NAME = { chars: "Characteristics", traits: "Traits", items: "Items", cloth: "Clothing" };
+// Kinds: chars, traits, items, cloth, bc (Blessings & Curses: a row opens the form that places it, bbBcForm in beta-build.js). State: ui.bw[kind] = {cat, q, f: the filter, fold: {heading: open}}
+const BW_NAME = {
+  chars: "Characteristics",
+  traits: "Traits",
+  items: "Items",
+  cloth: "Clothing",
+  bc: "Blessings & Curses"
+};
 const BW_HAVE = {
   chars: "Everything chosen",
   traits: "Everything chosen",
   items: "Your items",
-  cloth: "What you wear"
+  cloth: "What you wear",
+  bc: "Everything placed"
 };
 const BW_PERSON = ["Form", "Height", "Mind", "Voice", "Personality", "Hair", "Eyes", "Lips"];
 const bwUi = kind => {
@@ -23,10 +30,17 @@ const bwEntries = {
   chars: () => E.filter(e => (e.b === "Body" || e.b === "Soul") && !genLock(ST, e) && !entryDeny(ST, e)),
   traits: () => E.filter(e => /^(Physical|Magic|BCTrait)$/.test(e.b) && !entryDeny(ST, e)),
   items: () => E.filter(e => e.b === "Item" && !entryDeny(ST, e)),
+  bc: () => ["Curse", "Blessing"].flatMap(b => E.filter(e => e.b === b)),
   cloth: () => CLOTHES.map((c, i) => ({ cloth: c, i, n: c.n, x: (c.d || "") + " " + c.group }))
 };
-const bwCat = (kind, e) => (kind === "cloth" ? e.cloth.layer + "|" + e.cloth.group : bwCatOf(e));
-const bwOwnedList = kind => (kind === "chars" ? ST.chars : kind === "items" ? ST.items : ST.traits);
+const bwCat = (kind, e) => (kind === "cloth" ? e.cloth.layer + "|" + e.cloth.group : kind === "bc" ? e.b : bwCatOf(e));
+const bwOwnedList = kind =>
+  kind === "chars" ? ST.chars : kind === "items" ? ST.items : kind === "bc" ? ST.bc : ST.traits;
+const bwFavs = () =>
+  (ST.favored || "")
+    .split("\n")
+    .map(s => s.trim())
+    .filter(Boolean);
 // the list on the left: [{h: heading, open: open unless folded, cats: [[id, name]]}]
 function bwRail(kind, L) {
   const H = [],
@@ -38,6 +52,7 @@ function bwRail(kind, L) {
   L.forEach(e => {
     const id = bwCat(kind, e);
     if (kind === "cloth") put(e.cloth.layer, id, e.cloth.group);
+    else if (kind === "bc") put("", id, e.b === "Curse" ? "Lewd Curses" : "Chaste Blessings");
     else if (kind === "items") put(e.g, id, e.s || e.g, e.g === "Pacification Equipment");
     else if (e.b === "Soul") put("Soul", id, e.g);
     else if (e.b === "Body")
@@ -46,6 +61,7 @@ function bwRail(kind, L) {
       else put("Intimate", id, e.g, 1);
     else put(e.b === "BCTrait" ? "Blessing & Curse" : e.b, id, e.g, e.b !== "Physical");
   });
+  if (kind === "bc") put("", "fav", "Favored Curses");
   if (kind === "cloth") {
     put("Armor", "armor", "Armor Piece");
     put("Armor", "custom", "Custom piece");
@@ -62,7 +78,7 @@ function bwNow(kind, H) {
 // a heading is open when its category is the one shown, when it was opened by hand, and (Characteristics) unless it starts folded: the
 // other kinds have too many categories to show them all
 const bwOpenHead = (kind, U, h) =>
-  h.cats.some(c => c[0] === U.cat) || (U.fold && h.h in U.fold ? U.fold[h.h] : kind === "chars" && h.open);
+  !h.h || h.cats.some(c => c[0] === U.cat) || (U.fold && h.h in U.fold ? U.fold[h.h] : kind === "chars" && h.open);
 function bwRailHTML(kind, H, U) {
   const cnt = {},
     main = {},
@@ -78,11 +94,12 @@ function bwRailHTML(kind, H, U) {
     bwOwnedList(kind).forEach(o => {
       const e = BYKEY[o.key];
       if (!e) return;
-      const id = bwCatOf(e);
+      const id = bwCat(kind, e);
       cnt[id] = (cnt[id] | 0) + 1;
       if (e.s === "Main") main[id] = e.n;
       if (e.s === "Secondary") sec[id] = (sec[id] | 0) + 1;
     });
+  if (kind === "bc") cnt.fav = bwFavs().length;
   if (kind === "chars") E.forEach(e => e.s === "Secondary" && e.max && (mx[bwCatOf(e)] = e.max));
   const n = kind === "cloth" ? ST.clothes.length : bwOwnedList(kind).length;
   const item = (id, name, num, sub, empty) =>
@@ -91,7 +108,7 @@ function bwRailHTML(kind, H, U) {
     h => {
       const open = bwOpenHead(kind, U, h),
         k = h.cats.reduce((a, c) => a + (cnt[c[0]] | 0), 0);
-      return `<button class="bwh" data-a="bwFold" data-k="${kind}" data-v="${esc(h.h)}" aria-expanded="${open}">${esc(h.h)} <span>${open ? "▾" : "▸ " + h.cats.length}${!open && k ? " · " + k + " chosen" : ""}</span></button>${
+      return `${h.h ? `<button class="bwh" data-a="bwFold" data-k="${kind}" data-v="${esc(h.h)}" aria-expanded="${open}">${esc(h.h)} <span>${open ? "▾" : "▸ " + h.cats.length}${!open && k ? " · " + k + " chosen" : ""}</span></button>` : ""}${
         open
           ? h.cats
               .map(([id, name]) =>
@@ -131,7 +148,10 @@ function bwChips(e) {
       k: {},
       c: {}
     });
-  return /No fixed modifiers/.test(h) ? "" : h;
+  // what its value gives while that value is still 0 says nothing yet
+  return /No fixed modifiers/.test(h)
+    ? ""
+    : h.replace(/<span class="chip " title="set by its value">[^<=]* 0 <\/span>/g, "");
 }
 function bwTags(e, w) {
   const t = (s, c) => `<span class="bptag ${c || ""}">${esc(s)}</span>`,
@@ -204,6 +224,7 @@ function bwRow(kind, e, crumb) {
 // an entry in the list: the character's copies of it as their own rows, else the row to choose it
 function bwEntry(kind, e, crumb) {
   if (kind === "cloth") return bwClothRow(e, crumb);
+  if (kind === "bc") return bwBcRow(e, crumb);
   if (kind === "items") return bwRow(kind, e, crumb);
   const own = bwOwnedList(kind)
     .map((o, i) => [o, i])
@@ -215,6 +236,54 @@ function bwClothRow(e, crumb) {
     cd = Object.values(c.parts).reduce((a, b) => a + b, 0),
     n = ST.clothes.filter(x => x.name === c.n && x.layer === c.layer).length;
   return `<div class="bwrow" ${bwRt("cloth", e.i)}><div class="bwb"><b class="bwn">${esc(c.n)}</b><span class="bwt">${crumb ? `<span class="bptag">${esc(crumb)}</span>` : ""}<span class="bptag">CD ${cd}</span><span class="bptag">${esc(c.w)}</span>${n ? `<button class="bptag on bwown" data-a="bwHave" data-k="cloth" data-v="${esc(c.n)}">you have ${n} ▸</button>` : ""}</span><span class="bwx">Covers ${esc(Object.keys(c.parts).join(", "))}</span></div><button class="bwadd" data-a="bwAdd" data-k="cloth" data-v="${e.i}" title="Add ${esc(c.n)}: ${ITEM_COST.Apparel} points">Add</button></div>`;
+}
+// ---- a Blessing's or Curse's text in its parts: what activates it, what it does ("Description … Activation … Effects …" run together)
+function bwBcParts(e) {
+  const m = /^Description\s+([\s\S]*?)\s+Activation\s+([\s\S]*?[.)!?])\s+Effects?\s+(?=[^a-z])([\s\S]*)$/.exec(
+    e.x || ""
+  );
+  if (!m) return { d: "", a: "", f: entrySummary(e) };
+  const tail = m[3].search(/\s(Blessing|Curse) Trait\s/);
+  return {
+    d: m[1],
+    // "Active | Neutral Action | … | Once Per Turn Given an Order …": the words after the tags
+    a: m[2].replace(/^(?:Active|Passive)(?: \| [^|]+)*? \| Once Per Turn\s+/, "").replace(/\s+/g, " "),
+    f: (tail > 0 ? m[3].slice(0, tail) : m[3]).replace(/\s+/g, " ").trim()
+  };
+}
+const bwBcWhen = e => {
+  const a = bwBcParts(e).a;
+  return a ? `<div class="small"><b>Activates:</b> ${esc(a)}</div>` : "";
+};
+// the whole text, each part under its own heading
+const bwBcText = e =>
+  esc((e.x || "").trim())
+    .replace(
+      /(^|\n\s*|[.)!?]\s+)(Description|Activation|Forced Activation Effects?|Effects?|(?:Blessing|Curse) Trait)\s+(?=[^a-z\s])/g,
+      (m, a, h) => a.trimEnd() + (m[0] === "D" ? "" : "\n\n") + "<b>" + h + "</b>\n"
+    )
+    .replace(
+      /\s+((?:Blessing|Curse) (?:Trait|Counterpart))\s+(?=[^\n]{1,40}(?:$|\s(?:Blessing|Curse) Counterpart))/g,
+      "\n\n<b>$1</b>\n"
+    );
+function bwBcRow(e, crumb) {
+  const p = bwBcParts(e),
+    on = ST.ui.bwPlace === e.key,
+    H = ST.bc.filter(o => o.key === e.key),
+    chips = bwChips(e),
+    t = (s, c) => `<span class="bptag ${c || ""}">${s}</span>`,
+    cost = /Cost: (\d+ AP)/.exec((e.x || "").slice(0, (e.x || "").indexOf("Once Per Turn") + 1));
+  const tags =
+    (crumb ? t(esc(crumb)) : "") +
+    implChip(e, 1) +
+    (cost ? t("Active") + t(cost[1]) : "") +
+    (e.trait ? t("Trait: " + esc(e.trait)) : "") +
+    (e.counter ? t("↔ " + esc(e.counter)) : "") +
+    (e.b === "Curse" && bwFavs().includes(e.n) ? t("★ Favored") : "") +
+    (H.length
+      ? `<button class="bptag on bwown" data-a="bwHave" data-k="bc" data-v="${esc(e.key)}">on ${esc(H.map(o => o.loc).join(", "))} ▸</button>`
+      : "");
+  return `<div class="bwrow${on ? " sel" : ""}" ${bwRt("bc", e.key)}><div class="bwb" data-a="bwPick" data-k="bc" data-v="${esc(e.key)}" role="button" tabindex="0" aria-expanded="${on}"><b class="bwn">${esc(e.n)}</b><span class="bwt">${tags}</span>${p.a ? `<span class="bwx one"><b>Activates:</b> ${esc(p.a)}</span>` : ""}<span class="bwx${chips ? " one" : ""}">${esc(p.f)}</span>${chips ? `<span class="bbmods">${chips}</span>` : ""}</div><button class="bwadd" data-a="bwPick" data-k="bc" data-v="${esc(e.key)}" title="${on ? "Close" : "Choose the Strength and where it goes"}">${on ? "Close" : "Place…"}</button></div>${on ? bbBcForm(e) : ""}`;
 }
 // a group's Main Characteristics as cards; the chosen one opens to its row (switch, options, Remove)
 function bwMains(g, L) {
@@ -252,6 +321,7 @@ function bwPane(kind) {
       .join("")}`;
   }
   if (U.cat === "have") return bwHave(kind);
+  if (U.cat === "fav") return bbBcFavs();
   if (kind === "cloth" && /^(armor|custom)$/.test(U.cat)) return bgClothForm(U.cat);
   const A = L.filter(e => bwCat(kind, e) === U.cat),
     secs = [...new Set(A.map(e => (kind === "cloth" ? "" : e.s || "")))],
@@ -287,9 +357,11 @@ function bwPane(kind) {
           ? "Secondary " + g
           : secs.length > 1
             ? s
-            : kind === "cloth"
-              ? U.cat.split("|").join(" · ")
-              : s || g;
+            : kind === "bc"
+              ? g + "s"
+              : kind === "cloth"
+                ? U.cat.split("|").join(" · ")
+                : s || g;
     h += `<div class="bwsh" id="bws-${kind}-${i}"><b>${esc(t)}</b><span class="tiny muted">${max ? n + " of " + max + " chosen" : S.length + (S.length < M.length ? " of " + M.length : "")}</span>${i === (secs[0] === "Main" ? 1 : 0) ? bar : ""}</div>${S.map(e => bwEntry(kind, e)).join("") || '<div class="small muted">None with this filter.</div>'}`;
   });
   return jump + h;
@@ -297,6 +369,7 @@ function bwPane(kind) {
 function bwHave(kind) {
   if (kind === "items") return bgItems();
   if (kind === "cloth") return bgClothing();
+  if (kind === "bc") return bbBcHave();
   return (
     bbOwned(kind, bwOwnedList(kind)) +
     (kind === "traits"
@@ -347,6 +420,25 @@ function bwTop(kind) {
   if (y < 0) window.scrollBy(0, y);
   if (betaPhone()) bwSeen(b.querySelector(".bwrail"));
 }
+// a Blessing's or Curse's row tapped: the form that places it opens under it (again: closes), and the row stays where it is on the screen
+function bwPlace(key) {
+  const e = BYKEY[key],
+    P = (ST.ui.pick_bc = ST.ui.pick_bc || { kind: "Curse", sel: "", str: 50, loc: "Stomach" }),
+    row = () => document.querySelector('.bw[data-kind="bc"] [data-rt="' + CSS.escape("bc:" + key) + '"]'),
+    y = row() ? row().getBoundingClientRect().top : 0;
+  const open = ST.ui.bwPlace !== key;
+  ST.ui.bwPlace = open ? key : "";
+  ST.ui.bbBcPart = "";
+  if (P.kind !== e.b || (e.b === "Blessing" && !BLESS_TIERS.some(t => t[0] === +P.str)))
+    P.str = e.b === "Curse" ? 50 : 20;
+  Object.assign(P, { kind: e.b, sel: key, sel2: "" });
+  rtHide();
+  RT_MUTE = "bc:" + key;
+  commit();
+  if (row()) window.scrollBy(0, row().getBoundingClientRect().top - y);
+  const f = open && document.querySelector(".bwplace");
+  if (f) f.scrollIntoView({ block: "nearest" });
+}
 Object.assign(ACT, {
   bwCat(el) {
     const U = bwUi(el.dataset.k);
@@ -381,6 +473,7 @@ Object.assign(ACT, {
   },
   // a row tapped: what choosing it would change shows in the row and in Live stats (again: off)
   bwPick(el) {
+    if (el.dataset.k === "bc") return bwPlace(el.dataset.v);
     const k = el.dataset.k,
       P = (ST.ui["pick_" + k] = ST.ui["pick_" + k] || {}),
       on = ST.ui.bbPrev === k && P.sel === el.dataset.v;
@@ -414,7 +507,9 @@ Object.assign(ACT, {
   bwHave(el) {
     const k = el.dataset.k,
       O = (ST.ui.bgOpen = ST.ui.bgOpen || {});
-    if (k === "items") ST.items.forEach((o, i) => o.key === el.dataset.v && (O["i:" + (o.id || i)] = true));
+    if (k === "bc")
+      ST.bc.forEach((o, i) => o.key === el.dataset.v && ((ST.ui.bbRow = ST.ui.bbRow || {})[bbBcId(o, i)] = 1));
+    else if (k === "items") ST.items.forEach((o, i) => o.key === el.dataset.v && (O["i:" + (o.id || i)] = true));
     else ST.clothes.forEach((c, i) => c.name === el.dataset.v && (O["c:" + (c.id || i)] = true));
     Object.assign(bwUi(k), { cat: "have", q: "" });
     commit();
@@ -447,7 +542,7 @@ function rtHTML(id) {
   const e = BYKEY[v];
   if (!e) return "";
   const x = ((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim();
-  return `<b class="rtn">${esc(e.n)}</b><div class="tiny muted">${esc([e.b === "BCTrait" ? "Blessing & Curse" : e.b, e.g, e.s].filter(Boolean).join(" · "))}</div>${e.meta ? `<div class="rtm">${esc(e.meta)}</div>` : ""}<div class="rtx">${esc(x || "(no rule text)")}</div>${e.note ? `<div class="note small">${esc(e.note)}</div>` : ""}`;
+  return `<b class="rtn">${esc(e.n)}</b><div class="tiny muted">${esc([e.b === "BCTrait" ? "Blessing & Curse" : e.b, e.g, e.s].filter(Boolean).join(" · "))}</div>${e.meta ? `<div class="rtm">${esc(e.meta)}</div>` : ""}<div class="rtx">${/^(Curse|Blessing)$/.test(e.b) ? bwBcText(e) : esc(x || "(no rule text)")}</div>${e.note ? `<div class="note small">${esc(e.note)}</div>` : ""}`;
 }
 let RT_ID = "",
   RT_MUTE = "", // the entry just tapped: its text stays away (Live stats shows what it changes) until the mouse has been elsewhere

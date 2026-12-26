@@ -1155,8 +1155,6 @@ details.bbsec[open] .bbcar{transform:rotate(45deg)}
 .bbpkdh b{font-size:15px}
 .bbswl{display:inline-flex;align-items:center;gap:6px;font-size:12px}
 .bbswl .bpsw{display:inline-block;position:relative}
-.bbbcadd{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);margin-bottom:8px}
-.bbbcadd .bpfig{max-width:420px}
 .bgd{display:flex;flex-direction:column;gap:8px}
 .bgflags{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .bgx{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
@@ -2243,3 +2241,6 @@ details.bbsec,section.bbsec{overflow:clip}
   .bwmains{grid-template-columns:1fr 1fr}
   .bwf{margin-left:0}
 }
+.bwplace{display:flex;flex-direction:column;gap:6px;padding:12px;margin:-4px 0 10px;border:1px solid var(--accent);border-radius:10px;background:var(--panel);scroll-margin:120px 0 84px}
+.bwplace .bpfig{max-width:420px;width:100%}
+.bwx b{color:var(--text);font-weight:600}
