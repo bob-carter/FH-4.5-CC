@@ -1039,7 +1039,7 @@ function doCombatRoll() {
     if (R.weapon && !R.breathless && !(sr && sr.allWeapons)) {
       const all = weps.reduce((a, o) => a + itemEPD(o), 0);
       const w = weps.find(o => o.id === R.weapon);
-      epd = s.EPD - all + (w ? itemEPD(w) : 0);
+      epd = s.EPD - all + (w ? itemEPD(w) : 0) - ammoElsewhere(ST, R.weapon);
       if (w && ST.cur.dispose === w.id) {
         const dx = dwFor(ST, "disposeWeapon") ? 4 : 3; // Dedicated Warrior (~Item Mastery~): Extra Physical Damage is Quadrupled
         epd += itemEPD(w) * (dx - 1);

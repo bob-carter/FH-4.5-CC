@@ -392,6 +392,7 @@ const armPEs = () => E.filter(e => e.b === "Item" && e.g === "Pacification Equip
 // Armory Creation: a Character with Any Elementals can Imbue their Materialized Shield (o.armShield) with One for 0 AP (o.armEl): the
 // Shield Negates Any Damage from the Same Elemental (reg/item.js shieldTake)
 const armShields = st => (st.items || []).filter(o => o.armShield && !o.dropped);
+const armEraOf = i => ["Antiquated", "Modern", "Energy"][(i | 0) % 3];
 REG("Armory Creation", {
   order: 0, // explicit since v0.7.41.0: the default it always ran at
   ability: {
@@ -474,7 +475,12 @@ REG("Armory Creation", {
         t,
         "Special Ammo",
         "Materialized Ammo (+" + d + " EPD)",
-        Object.assign(ex, { qty: 6, od: 1, tierSet: ["Materialized", { EPD: d }, {}, [], [], { w: 0 }] })
+        Object.assign(ex, {
+          qty: 6,
+          od: 1,
+          era: armEraOf(ST.roll.armEra),
+          tierSet: ["Materialized", { EPD: d }, {}, [], [], { w: 0 }]
+        })
       );
       return tabName(t) + " receives 6 materialized Ammo (+" + d + " EPD)";
     }

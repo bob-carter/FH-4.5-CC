@@ -102,7 +102,15 @@ const reloadCount = w => {
   return m ? Object.values(m.lim || {}).filter(Boolean).length : 0;
 };
 const ammoLoaded = st => (st.items || []).filter(o => itemActive(o) && (BYKEY[o.key] || {}).n === "Special Ammo");
-const AMMO_EPD = o => [2, 4, 8, 16, 32][o.tier | 0] || 2;
+// a piece's own Extra Damage: a materialized one carries it (o.tierSet)
+const AMMO_EPD = o => (((BYKEY[o.key] && tierOf(BYKEY[o.key], o, 1)) || [])[1] || {}).EPD || 2;
+// Ammo is Equipped to one Weapon (o.load): what the Weapon with this id can fire
+const ammoIn = (st, id) => ammoLoaded(st).filter(o => !o.load || o.load === id);
+// the Extra Damage in the total from Ammo loaded in another Weapon than the one the Attack is made with
+const ammoElsewhere = (st, id) =>
+  ammoLoaded(st)
+    .filter(o => o.load && o.load !== id && !tierGate(st, BYKEY[o.key], o))
+    .reduce((a, o) => a + AMMO_EPD(o), 0);
 const rollWeapon = st => (st.roll && st.roll.weapon && (st.items || []).find(o => o.id === st.roll.weapon)) || null;
 let RELOAD_FIRED = null;
 REG("Reload", {
@@ -112,7 +120,7 @@ REG("Reload", {
       if ((st.roll || {}).type !== "ATT") return;
       const w = rollWeapon(st);
       if (!w || !modOn(w, "Reload")) return;
-      const A = ammoLoaded(st),
+      const A = ammoIn(st, w.id),
         mine = A.filter(o => isOwnerOf(st, o));
       if (reloadHas(w, "Limited Attacks") && !A.length)
         return ["Reload: Limited Attacks", "Every Attack with " + itemName(w) + " must use Ammo"];
@@ -133,7 +141,7 @@ REG("Reload", {
       if ((st.roll || {}).type !== "ATT") return;
       const w = rollWeapon(st),
         k = w ? reloadCount(w) : 0,
-        A = ammoLoaded(st).filter(o => !reloadHas(w, "One of a Kind") || isOwnerOf(st, o));
+        A = w ? ammoIn(st, w.id).filter(o => !reloadHas(w, "One of a Kind") || isOwnerOf(st, o)) : [];
       if (!w || !A.length) return;
       RELOAD_FIRED = { w, a: A[0] };
       if (!k) return;
@@ -141,7 +149,7 @@ REG("Reload", {
         id: uid(),
         name: "Reload",
         src: itemName(w),
-        mods: { EPD: AMMO_EPD(A[0]) * (2 ** k - 1) },
+        mods: { EPD: AMMO_EPD(A[0]) * ammoShots(st, A[0]) * (2 ** k - 1) },
         next: true
       });
       C = compute(st);

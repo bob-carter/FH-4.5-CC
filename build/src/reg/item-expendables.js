@@ -2402,6 +2402,13 @@ const rangedHeld = st =>
   (st.items || []).some(
     o => itemActive(o) && itemIs(o, "weapon") && /^Ranged/.test((tierOf(BYKEY[o.key], o, 2) || [""])[0])
   );
+// how many pieces of it one Attack fires: all with Unload (The Art of War), the volley with Item Proficiency, else one
+const ammoShots = (st, o) =>
+  o.eq && cxpItem("unload")
+    ? o.qty || 1
+    : ipState(st).pro.has("Special Ammo")
+      ? Math.max(1, Math.min(o.volley | 0, o.qty || 1))
+      : 1;
 const AMMO_EL = [
   "Incendium: Pure",
   "Fulgur: Pure",
@@ -2521,15 +2528,16 @@ REG("Special Ammo", {
   preRoll(st, o) {
     if (o.ammoTr) C = compute(st);
     const un = o.eq && cxpItem("unload"), // Unload (The Art of War): every piece of it at once
-      n = un ? o.qty || 1 : Math.min(o.volley | 0, o.qty || 1);
+      n = ammoShots(st, o);
     st.temps = st.temps.filter(t => t.name !== "Special Ammo volley" || (un && t.ammo !== o.id));
-    if (n > 1 && (un || ipState(st).pro.has("Special Ammo")) && cxpRollAs() === "ATT" && rangedHeld(st)) {
+    if (o.load && st.roll.weapon && o.load !== st.roll.weapon) return; // loaded in another Weapon
+    if (n > 1 && cxpRollAs() === "ATT" && rangedHeld(st)) {
       st.temps.push({
         id: uid(),
         name: "Special Ammo volley",
         ammo: o.id,
         src: "Special Ammo",
-        mods: { EPD: ([2, 4, 8, 16, 32][o.tier | 0] || 2) * (n - 1) },
+        mods: { EPD: AMMO_EPD(o) * (n - 1) },
         next: true
       });
       C = compute(st);
@@ -2554,7 +2562,7 @@ REG("Special Ammo", {
     // Item Proficiency skill issue: the Weapon takes the Ammo's EPD as damage
     let x = "";
     if (ipState(st).bad.has("Special Ammo")) {
-      const d = [2, 4, 8, 16, 32][o.tier | 0] || 2,
+      const d = AMMO_EPD(o),
         mx = itemProps(BYKEY[w.key], w).od;
       if (mx) {
         w.od = Math.max(0, (w.od ?? mx) - d);

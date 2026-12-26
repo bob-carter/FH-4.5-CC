@@ -54540,5 +54540,47 @@
    "r": "Allow rolls a rule would prevent is on by default (a Disabled reaction stays out of the reaction order)",
    "d": "2026-12-26"
   }
+ ],
+ "v858.conjEra": [
+  {
+   "b": "Magic",
+   "q": "A Single Cast can create 6 Materialized Ammo. Only its Era can be chosen."
+  },
+  {
+   "b": "Items",
+   "q": "The Era of the Ammo must match the Era of the Weapon."
+  }
+ ],
+ "v858.conjReload": [
+  {
+   "b": "Items",
+   "q": "Each Limitation will Double the Extra Damage from Ammo."
+  },
+  {
+   "b": "Magic",
+   "q": "The Amount of EPD Any Piece of Ammo can inflict is Determined by the Spell Tier."
+  }
+ ],
+ "v858.conjVolley": [
+  {
+   "b": "Soul",
+   "q": "Can unload Multiple Ammo Equipped to a Weapon in quick succession from a Single Attack."
+  },
+  {
+   "b": "Items",
+   "q": "Each Limitation will Double the Extra Damage from Ammo."
+  }
+ ],
+ "v858.ammoOther": [
+  {
+   "b": "Items",
+   "q": "To use Ammo, it must be Equipped to a Ranged Weapon."
+  }
+ ],
+ "v858.mundane": [
+  {
+   "b": "Items",
+   "q": "Mundane | Item ID and Extra Physical Damage Doubled."
+  }
  ]
 }

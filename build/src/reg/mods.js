@@ -312,7 +312,12 @@ MOD("Tsukumogami", {
       return "";
     return m.mode === "Bestow" || m.mode === "Endow" || (m.mode === "Gift" && m.giftOn) ? m.soul : "";
   },
-  // Ideal's ID / EPD / Weight (reg/mods-tsuku.js) apply after every modification: modOD, itemEPD, modWeight
+  // Ideal's ID / EPD / Weight (reg/mods-tsuku.js) apply after every modification: modOD, itemEPD, modWeight; the EPD is in the
+  // wielder's total too, as every other modification's is
+  effects(x) {
+    const ep = x.e && itemIs(x.o, "weapon") ? idealEPD(x.o, tierEPD(x.e, x.o)) : 0;
+    if (ep) x.add("EPD", ep, x.src + " (Ideal)");
+  },
   ui(x) {
     const m = x.m,
       b = x.b;

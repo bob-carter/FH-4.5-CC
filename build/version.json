@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.5.7",
+  "version": "0.8.5.8",
   "changelog": [
+    {
+      "v": "0.8.5.8",
+      "date": "2026-12-26",
+      "notes": [
+        "Ammo made with Armory Creation counts at its own damage everywhere. Reload and firing several at once treated every piece as +2, whatever Spell Tier made it.",
+        "Ammo made with Armory Creation has the Era picked when it is cast. It was always Antiquated, so it didn't fit a Modern or Energy weapon.",
+        "Reload doubles the Extra Damage of every piece fired in one Attack (Item Proficiency, Unload), not just the first.",
+        "Ammo only adds to Attacks with the weapon it is loaded in. With two weapons held, it added to both.",
+        "A weapon with a Mundane Soul (Ideal) gets its doubled Extra Physical Damage. It was missing from the wielder's damage, and it lowered the damage of the other weapon held."
+      ]
+    },
     {
       "v": "0.8.5.7",
       "date": "2026-12-26",
