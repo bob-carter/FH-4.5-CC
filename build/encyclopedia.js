@@ -25,17 +25,19 @@ const warn=[];
 const E=DB.entries.map(e=>Object.assign({},e));
 { const seen={}; E.forEach(e=>{ let id=slug(e.n); if(seen[id]) id+="-"+slug(e.b); seen[id]=1; e.id=id; }); }
 const byName=new Map(); E.forEach(e=>{ if(!byName.has(e.n)) byName.set(e.n,e); });
+// the sheet's text can have line breaks the rulebook line doesn't (build/breaks.js): one rulebook line = one or more of its lines
+const flat=s=>s.replace(/^- /,""), takes=(l,xl,n)=>{ let a=""; for(let k=n;k<xl.length;k++){ a+=(k>n?" ":"")+(l.includes(a+(k>n?" ":"")+xl[k])?xl[k]:flat(xl[k])); if(a===l||a===flat(l)) return k+1-n; if(!l.startsWith(a)&&!flat(l).startsWith(a)) return 0; } return 0; };
 const cursor={};
 for(const e of E){ const f=BOOK[e.b][1], L=lines(f); e.file=f; let c=cursor[f]||0;
   const near=(i,k)=>{ for(let j=i;j>=Math.max(0,i-k);j--) if(L[j]&&(headOf(L[j])===norm(e.n)||norm(L[j])===norm(e.n))) return j; return -1; };
   if(e.x){ const xl=e.x.split("\n").map(s=>s.trim()).filter(Boolean), first=xl[0], last=xl[xl.length-1];
-    const C=[]; L.forEach((l,i)=>{ if(l===first) C.push(i); });
+    const C=[]; L.forEach((l,i)=>{ if(l===first||takes(l,xl,0)) C.push(i); });
     let pick=C.find(i=>i>=c&&near(i,14)>=0); if(pick==null) pick=C.find(i=>near(i,14)>=0); if(pick==null) pick=C.find(i=>i>=c); if(pick==null) pick=C[0];
     if(pick==null){ warn.push("text not located: "+e.n); continue; }
     const h=near(pick,14); e.start=h>=0?h:pick;
     // the end: walk the text line by line (blank lines and separators in between); if it stops matching, the first line equal to the last
-    let ok=true, q=pick; for(let n=0;n<xl.length;n++){ while(q<L.length&&(!L[q]||L[q]==="~~~~"||/^一+$/.test(L[q]))) q++; if(L[q]===xl[n]) q++; else { ok=false; break; } }
-    let end=pick; if(ok) end=q-1; else for(let j2=pick;j2<L.length&&j2<pick+1200;j2++) if(L[j2]===last){ end=j2; break; } e.end=end; cursor[f]=end+1; }
+    let ok=true, q=pick; for(let n=0;n<xl.length;n++){ while(q<L.length&&(!L[q]||L[q]==="~~~~"||/^一+$/.test(L[q]))) q++; const m=q<L.length?(L[q]===xl[n]?1:takes(L[q],xl,n)):0; if(m){ q++; n+=m-1; } else { ok=false; break; } }
+    let end=pick; if(ok) end=q-1; else for(let j2=pick;j2<L.length&&j2<pick+1200;j2++) if(L[j2]===last||(last.length>25&&L[j2].endsWith(last))){ end=j2; break; } e.end=end; cursor[f]=end+1; }
   else { // a table row ("Name | description | bonuses"); or no text of its own (the section text holds its rules)
     let i=L.findIndex((l,j)=>j>=c&&/ \| /.test(l)&&headOf(l)===norm(e.n)); if(i<0) i=L.findIndex(l=>/ \| /.test(l)&&headOf(l)===norm(e.n));
     if(i>=0){ e.start=e.end=i; e.row=L[i]; cursor[f]=i+1; }
