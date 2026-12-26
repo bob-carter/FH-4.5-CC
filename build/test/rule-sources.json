@@ -54470,5 +54470,51 @@
    "r": "Formatting for Energy Blast's casting modes is all compressed into one paragraph instead of being split by casting type.",
    "d": "2026-12-26"
   }
+ ],
+ "v856.doubleCast": [
+  {
+   "b": "Magic",
+   "q": "Every Successful Spell Offensive Roll will allow them to perform an Additional Spell Offensive Roll for Zero Action on their Next Turn."
+  }
+ ],
+ "v856.orderOne": [
+  {
+   "b": "Body",
+   "q": "All Participating Characters gain Roll Bonuses for 1 Roll."
+  }
+ ],
+ "v856.lassoRoll": [
+  {
+   "r": "The lasso of Rope, Steel Chains and Leather Bullwhip is a Grapple Roll with the piece in hand: landed, Near binds one limb and Far pulls them Near with Knock Down, for 1 AP",
+   "d": "2026-12-26"
+  }
+ ],
+ "v856.castLimb": [
+  {
+   "r": "A Spell needs a limb that isn't Bound, like a Barrier Roll; Motionless Casting and other limb-free casting still work",
+   "d": "2026-12-26"
+  }
+ ],
+ "v856.dtf": [
+  {
+   "r": "Don't Think, Feel: one try per Offensive Roll; as many AP can be borrowed as the next turn will have, and no more",
+   "d": "2026-12-26"
+  }
+ ],
+ "v856.lockLabel": [
+  {
+   "b": "Soul",
+   "q": "Lock On | AOE Spells can be made guaranteed for Double the Mana."
+  }
+ ],
+ "v856.freeAtZero": [
+  {
+   "b": "Magic",
+   "q": "The Character is quite the Spellslinger. Every Successful Spell Offensive Roll will allow them to perform an Additional Spell Offensive Roll for Zero Action on their Next Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "All Additional Spell Offensive Rolls earned from Double Cast cannot be used to activate the Trait again."
+  }
  ]
 }

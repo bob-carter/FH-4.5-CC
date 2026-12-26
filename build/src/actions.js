@@ -1280,7 +1280,8 @@ function doCombatRoll() {
     dmgTxt += " · Barrier costs " + bc + " " + (payWith() === "MM" ? "Mana" : payWith());
   }
   if (counter) dmgTxt += " · " + (R.counter.kind === "parry" ? "Parry counter" : "Counter Dodge") + " (no AP)";
-  if (OFFR.includes(key) && R.autoAP !== false && auto("actAP") && !counter && ST.cur.ap > 0) {
+  const freeNow = ((ST.cur.free || {})[spell || ts ? "SPELL" : key] | 0) > 0; // spent at 0 AP too
+  if (OFFR.includes(key) && R.autoAP !== false && auto("actAP") && !counter && (ST.cur.ap > 0 || freeNow)) {
     let w =
       ((sr && sr.noAP) || (cc && cc.breath)
         ? 0

@@ -440,6 +440,9 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Multi-Armed / Two-Handed Weapon | Multi-Armed characters can equip Two-Handed Weapons, one per pair of Arms (against the rulebook text). 2026-10-27/28. |
 | Armor Piece | Armor stops Attacks, Combat Spells (any form, Sonic Boom) and Energy Blast: a fully covered body part can't be hit directly, the hit lands on a piece, the shared Damage Negation die comes off and the body part takes a quarter; exposed parts get no armor Damage Negation. A hit on one piece of a partly armored body part also puts a quarter on that body part. 2026-10-28. |
 | Barrier Rolls | Need an unbound limb (Arms, Legs, Tails, Tentacles, Long Tongue, Snake Body) unless the character has Motionless Casting; Barrier Burst works regardless. 2026-10-28. |
+| Casting while Bound | A Spell needs a limb that isn't Bound, like a Barrier Roll: a Bound limb can't cast, and none can with every limb Bound. Motionless Casting, Incantation, written Spells, the Womb and Metaphysical Spells don't need one. 2026-12-26. |
+| Lasso (Rope, Steel Chains, Leather Bullwhip) | A Grapple Roll with the piece in hand, 1 AP, that can be evaded or blocked: landed, Near binds the limb aimed at and Far pulls them Near with Knock Down. 2026-12-26. |
+| Don't Think, Feel | One try per Offensive Roll. As many AP can be borrowed as the next turn will have, no more (applied to Twitchy Antennae and the Mirror too, same wording). 2026-12-26. |
 | Unseen Hand + Motionless Casting | Any number of items; any landed Attack or Grapple on the Head (even for 0 damage) drops them. 2026-10-28. |
 | Block | Combat Spells count as Attack Rolls for Block's item redirect; Block to a Shield works as a won Shield Roll with no Shield Roll of its own. 2026-10-28. |
 | Nymphomaniac | Lewd and Violate take the final Attack dice, overriding entries that set them (Carnal Mode). 2026-10-28. |

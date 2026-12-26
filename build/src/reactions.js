@@ -125,7 +125,14 @@ function reactButtons(p, next) {
   return b;
 }
 const dtfBtn = p =>
-  `<button class="sm alt" data-a="incDTF" data-id="${p.id}" title="${esc(DTF)}: spend 1 AP (this turn, or next turn's if none left) to perfectly evade. Attackers with ${DTF_PIERCE.join(" / ")} still hit on a 1 (d2).">${esc(DTF)} (1 AP)</button>`;
+  p.dtf
+    ? `<span class="small muted">${esc(DTF)}: already tried on this roll</span>`
+    : !apAhead(ST)
+      ? `<span class="small muted">${esc(DTF)}: no AP left this turn or next</span>`
+      : `<button class="sm alt" data-a="incDTF" data-id="${p.id}" title="${esc(DTF)}: spend 1 AP (this turn, or next turn's if none left) to perfectly evade. Attackers with ${DTF_PIERCE.join(" / ")} still hit on a 1 (d2).">${esc(DTF)} (1 AP)</button>`;
+// "1 AP from either their Current Turn or Future Next Turn": as many as the next turn will have, no more (user ruling 2026-12-26)
+const apAhead = st =>
+  (st.cur.ap | 0) > 0 || (st.cur.apDebt | 0) < ((st === ST ? C : computeFor(st)).stats.AP | 0) + (st.cur.carry | 0);
 function spendDTF() {
   if (ST.cur.ap > 0) {
     ST.cur.ap--;
@@ -238,6 +245,8 @@ const REACT_FN = {
 };
 const REACT_ACT = {
   incDTF(el) {
+    const q = (ST.incoming || []).find(x => x.id === el.dataset.id);
+    if (!q || q.dtf || !apAhead(ST)) return;
     const p = takeIncoming(el.dataset.id);
     if (!p) return;
     const A = tabOf(p.fromId);
@@ -250,6 +259,7 @@ const REACT_ACT = {
       if (r === 1) {
         (ST.incoming = ST.incoming || []).push(p);
         delete p.undodge;
+        p.dtf = 1; // one try per Offensive Roll (user ruling 2026-12-26)
         p.tried.push(DTF + " (d2 = 1: " + pierce.join("/") + " lands)");
         (p.done = p.done || []).push("EVA");
         log(DTF + " failed", ap + " · " + p.from + " has " + pierce.join(", ") + ": d2 = 1, the roll still lands");

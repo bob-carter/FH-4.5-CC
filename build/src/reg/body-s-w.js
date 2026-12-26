@@ -1357,7 +1357,7 @@ REG("Twitchy", {
 REG("Twitchy Antennae", {
   reaction: {
     dodge: 1,
-    has: () => hasName(ST, "Twitchy Antennae") && !C.dice.disabled.has("EVA"),
+    has: () => hasName(ST, "Twitchy Antennae") && !C.dice.disabled.has("EVA") && apAhead(ST),
     when: p => p.type === "SPELL",
     label: "Twitchy Antennae (1 AP)",
     run: () => ({ negate: 1, txt: "sensed and evaded (" + spendDTF() + ")" })

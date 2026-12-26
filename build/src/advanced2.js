@@ -526,6 +526,10 @@ function pePayload(P, type) {
     P.label += " (also the " + R.vsPart2 + ")";
   }
   if (type === "VIO") P.using = "Item: " + itemName(o);
+  if (type === "GRA" && !tape && (REGS[BYKEY[o.key].n] || {}).lasso) {
+    const t = rollTargets()[0];
+    if (t && rangeBetween(ST, t) === "Far") P.lasso = 1; // it pulls them Near instead of binding a limb
+  }
   const hz = !tape && peHeldZone(type);
   if (hz) {
     P.zone = hz.zone;
@@ -559,6 +563,7 @@ function peLand(p) {
     return txt + " (taped)";
   }
   if (p.type === "GRA") {
+    if (p.lasso && rangeBetween(A, ST) === "Far") return lassoFar(A, ST, o);
     const txt = pePlaceOn(A, ST, o, { type: "GRA", at: e.s === "Restraints" ? p.part : "" });
     const r = ST.peApplied[ST.peApplied.length - 1];
     if (r && e.s === "Restraints" && C.parts.some(x => x.n === r.part)) {

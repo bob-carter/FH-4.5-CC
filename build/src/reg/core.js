@@ -459,6 +459,7 @@ const REG_SLOTS = new Set(
     "placeBlock",
     "pullBack",
     "tether",
+    "lasso",
     "aimPen",
     "wornImmune",
     "itemHit",

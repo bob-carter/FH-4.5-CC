@@ -364,7 +364,7 @@ REG("Attack Order", {
         }
         ST.cur.ap -= 1;
       }
-      const allies = TABS.filter(t => t !== ST && isAlly(t, ST));
+      const allies = TABS.filter(t => t !== ST && isAlly(t, ST) && !defeatedNow(t)); // the Defeated make no Actions
       const L = (part ? [ST] : []).concat(allies);
       if (!L.length) {
         note("No allies to direct.");
@@ -385,7 +385,9 @@ REG("Attack Order", {
           src: tabName(ST),
           unique: 1,
           mods: { OFF: b * aoX(t) },
+          next: true, // "gain Roll Bonuses for 1 Roll", lost at their End Turn when they made none
           turns: 1,
+          flags: { nextTurns: 1 },
           note: "Coordinated: +" + b * aoX(t) + " to their next Offensive Roll"
         })
       );

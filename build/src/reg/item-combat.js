@@ -880,7 +880,7 @@ REG("Mirror", {
       Object.keys(MIRROR_W).find(k => MIRROR_W[k] === (o.maxTier || "Minor"))
     ) + `<span class="tiny muted">holds up to ${mirrorMax(o)}</span>`,
   reaction: {
-    has: () => hasItem(ST, "Mirror"),
+    has: () => hasItem(ST, "Mirror") && (novFree(ST, itemsNamed(ST, "Mirror")[0]) || apAhead(ST)),
     when: p => (p.type === "SPELL" || !!p.textSpell) && p.textSpell !== "Unseen Hand",
     label: "Mirror (reflect, 1 AP)",
     run: p => {

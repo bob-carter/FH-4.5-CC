@@ -1,7 +1,9 @@
-Full check: current v0.8.5.5 against HEAD (cd4c3bb)
+Full check: current v0.8.5.6 against HEAD (9881931)
 Goldens: 2570 / 2570 match
 Interactions: 26 / 26 match
-Tables: identical (554 entries)
-Rules: 3845 / 3845 pass
+Tables: 2 differences (554 entries)
+  RX Twitchy Antennae: differs
+  RX Mirror: differs
+Rules: 3852 / 3852 pass
 Files: 71 / 71 pass
-PASSED in 315 s
+FAILED in 333 s

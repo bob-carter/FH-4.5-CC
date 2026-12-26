@@ -816,11 +816,19 @@ REG("Cat O' Nine Tails Flogger", {
     return "Cat O' Nine Tails: −30 to all rolls for 1 turn · " + sensAs(T, p.zone || "NE", -10, "Cat O' Nine Tails", 9);
   })
 });
+// the lasso is a Grapple Roll made with the piece in hand (user ruling 2026-12-26: "Initiated By Grapple"): landed on a Near character
+// it binds the limb aimed at (peLand), on a Far one it pulls them Near. lassoRec: the slots its three records share
+const lassoRec = {
+  lasso: true, // advanced2.js pePayload / peLand
+  tether: true,
+  itemUI: () =>
+    `<span class="tiny muted">Lasso: Grapple with it in hand. Near: binds a limb. Far: pulls them Near.</span>`,
+  rangeOK: (st, o, key) =>
+    key === "GRA" && st.roll.peUse === o.id && rollTargets().every(t => rangeBetween(st, t) !== "Distant")
+};
 REG("Leather Bullwhip", {
   order: 5,
-  tether: true,
-  itemUI: (st, o, i) => lassoUI(st, o, i),
-  use: { cost: { AP: 1 }, run: (st, o) => lassoUse(st, o) },
+  ...lassoRec,
   applied: {
     placed(w, r) {
       return peBindParts(w, r, { test: p => p === r.part });
@@ -829,8 +837,8 @@ REG("Leather Bullwhip", {
       return peFreeParts(w, r);
     }
   },
-  // Lewd: three Sensitivity Rolls and −10 Offensive / Reactionary for 1 turn; Attack: a Sensitivity Roll at −20. Grapple
-  // (bind and pull) is rule text.
+  // Lewd: three Sensitivity Rolls and −10 Offensive / Reactionary for 1 turn; Attack: a Sensitivity Roll at −20. Grapple:
+  // the lasso (reg/item-followups.js).
   landed(A, o, T, p) {
     if (!T || !toolUsed(o, p)) return;
     if (p.type === "LEW") {

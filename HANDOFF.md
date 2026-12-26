@@ -1,10 +1,10 @@
 # Fallen Heroine 4.5 Simulator — Handoff
 
-## Start here (v0.8.5.5, 2026-12-26)
+## Start here (v0.8.5.6, 2026-12-26)
 
 Everything below this section is history. ARCHITECTURE.md is the map of the code; PARTIAL-BUILDOUT-PLAN.md has one line per version.
 
-**State.** v0.8.5.5 is built, checked, committed and zipped. Claims ledger: 0 gaps. Partial table: 0 rows. Nothing is in progress; the user picks what's next. Recent work is the interface, from the user's feedback while building characters.
+**State.** v0.8.5.6 is built, checked, committed and zipped. Claims ledger: 0 gaps. Partial table: 0 rows. Nothing is in progress; the user picks what's next. Recent work is the interface, from the user's feedback while building characters.
 
 **Built in the last session**
 
@@ -15,6 +15,7 @@ Everything below this section is history. ARCHITECTURE.md is the map of the code
 | 0.8.5.3 | ✕ removes an entry at once, with Undo; Automation setting `rmAsk` (off) asks first |
 | 0.8.5.4 | Mana Barrier's own rule text; `build/breaks.js` gives text from the rulebook's boxes its line breaks back (display only) |
 | 0.8.5.5 | Life Drain only heals from Physical rolls: records with `notPhys` (Energy Blast by user ruling, Draconic Spirit for Breath) fail `hitIsPhys` |
+| 0.8.5.6 | Fixes from a sample fight (Ion against the Slavers): Double Cast once per roll (`p.grp` + `p.rollN`), free actions spent at 0 AP, Attack Order for one roll and without the Defeated (`next` with flag `nextTurns`), the lasso as a Grapple Roll (`lassoRec`, `P.lasso`, `lassoFar`), `castLimbBlock`, `apAhead` |
 
 **Each version:** patch (Node or Edit, never Python) → `version.json` with changelog → `node build/build.js` → play the change in the real sheet at 1280 and 390 px → rule check in `build/test/rules.js` with its source in `rule-sources.json` → `npm run check` (5 to 6 min, in the background) → `plan.js` → commit → zip → send the zip and pictures.
 

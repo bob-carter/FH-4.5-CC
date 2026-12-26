@@ -1423,9 +1423,16 @@ REG("Don’t Feel A Thing", {
 REG("Double Cast", {
   order: 5,
   orders: { landed: 5.09 },
-  // not by a Counter Dodge or Parry (neither can Activate Double Cast)
+  // not by a Counter Dodge or Parry (neither can Activate Double Cast); once per Successful Roll, however many it hits: an AOE / Omni
+  // roll's copies share p.grp, and a target rolled for by itself has its own p.rollN (encounter.js sendIncoming)
   landed(A, o, T, p) {
     if (p.freeRoll || !hitIsSpell(p) || p.counter || p.parry) return;
+    if (p.grp) {
+      const k = p.grp + ":" + (p.rollN | 0),
+        seen = A.cur.dcRolls || [];
+      if (seen.includes(k)) return;
+      A.cur.dcRolls = seen.concat(k).slice(-12);
+    }
     const t = [freeNext(A, "SPELL", "Double Cast")];
     if (boosted(A, "Double Cast")) t.push(freeNext(A, "SPELL", "Double Cast"));
     return t.join(" · ");

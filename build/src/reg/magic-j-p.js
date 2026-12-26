@@ -553,7 +553,7 @@ REG("Lock On", {
   },
   rollUI(st, o, rtype, ts, R) {
     if (rtype.startsWith("SPELL:") || (ts && ts.key))
-      return `<div class="shrink"><label>&nbsp;</label>${st.cur.lockOnTurn === st.cur.turn ? '<span class="tiny muted">Lock On used this turn</span>' : chk("roll.lockOn", R.lockOn, "Lock On (×3 Mana, guaranteed)")}</div>`;
+      return `<div class="shrink"><label>&nbsp;</label>${st.cur.lockOnTurn === st.cur.turn ? '<span class="tiny muted">Lock On used this turn</span>' : chk("roll.lockOn", R.lockOn, "Lock On (×" + (lockOnType(st) === "AOE" ? 2 : 3) + " Mana, guaranteed)")}</div>`;
   },
   // its Elemental Status Effects are guaranteed, at Strength 50
   send(st, o, P) {

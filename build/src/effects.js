@@ -57,7 +57,7 @@ function removeEffect(st, id) {
 function tickEffects(st, notes) {
   const tick = a =>
     a.filter(x => {
-      if (x.next || x.turns == null) return true;
+      if ((x.next && !(x.flags && x.flags.nextTurns)) || x.turns == null) return true;
       x.turns--;
       if (x.turns <= 0) {
         notes.push(x.name + " ended");

@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.5.5",
+  "version": "0.8.5.6",
   "changelog": [
+    {
+      "v": "0.8.5.6",
+      "date": "2026-12-26",
+      "notes": [
+        "Double Cast gives its free Spell once per successful roll. An AOE used to give one for every character it hit.",
+        "A free Spell or follow-up is used up when it is rolled with 0 AP left. Until now it stayed, so it could be repeated, and Double Cast's free Spells earned more of them.",
+        "Attack Order's bonus lasts for one roll, not the whole turn, and Defeated allies no longer count as participants.",
+        "Rope, Steel Chains and Leather Bullwhip: the lasso is now a Grapple Roll with the piece in hand (pick it under Use), which can be evaded or blocked. Landed, it binds a Near target's limb or pulls a Far target Near with Knock Down. The Use button that did this without a roll is gone.",
+        "A Spell needs a limb that isn't Bound, like a Barrier Roll. Motionless Casting and Incantation still work with every limb Bound.",
+        "Don't Think, Feel: one try per roll, and no more AP can be borrowed than the next turn will have. The same limit goes for Twitchy Antennae and the Mirror.",
+        "Lock On says ×2 Mana for an AOE, which is what it already cost."
+      ]
+    },
     {
       "v": "0.8.5.5",
       "date": "2026-12-26",

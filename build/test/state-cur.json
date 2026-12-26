@@ -2178,6 +2178,11 @@
    "lifetime": "saved",
    "note": "Noise Pollution: Animal Ears Disabled, set every commit",
    "cleared": []
+  },
+  "dcRolls": {
+   "lifetime": "saved",
+   "note": "Double Cast: the last twelve AOE / Omni rolls that already gave their free Spell",
+   "cleared": []
   }
  }
 }

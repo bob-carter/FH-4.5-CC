@@ -214,12 +214,26 @@ function slipNow() {
     cp = t && ZONE_PART[ST.roll.vsZone || "P"];
   return cp ? slipLayers(t, cp) : 0;
 }
+// a Spell needs a limb that isn't Bound, as a Barrier Roll does (user rulings 2026-10-28, 2026-12-26): not with Motionless Casting or
+// Incantation on this cast, a written Spell, the Womb, or a Metaphysical Spell (no Body Part)
+function castLimbBlock(st, Q, ts) {
+  const c = st.cur,
+    part = Q.part || st.roll.part || "",
+    held = p => !!(st.bound || {})[p] && !boundFree(st, p);
+  if (c.motionless || c.incant || c.wombCast || st.roll.womb || (c.freeCast || {}).noAP) return "";
+  if (ts && /Metaphysical/.test(ts.e.meta || "")) return "";
+  const L = C.parts.map(p => p.n).filter(n => /Arm|Leg|Tail|Tentacle|Tongue|Snake Body/.test(n));
+  if (L.length && L.every(held)) return "every limb is Bound: a Spell needs a free one (Motionless Casting doesn't)";
+  return L.includes(part) && held(part) ? part + " is Bound: cast with a free limb" : "";
+}
 // Spells: what forbids casting this one
 function spellStops(Q, add) {
   const { key, spell, ts } = Q;
   if (!spell && !ts) return;
   const nm = ts ? ts.name : spell.tier + " Spell",
     tier = spell ? spell.tier : tsTier(ts);
+  const lb = castLimbBlock(ST, Q, ts);
+  if (lb) add(nm, lb);
   if (fxFlag(ST, "noSpells") && !(ts && ts.name === "Anti-Magic"))
     add("Anti-Magic", "Spells can't be cast or maintained under Anti-Magic");
   if (ts) {

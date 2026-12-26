@@ -526,8 +526,8 @@ REG("Bodysack", {
   }
 });
 // Rope and Steel Chains: with any Arm or Leg already Bound, or with Evasion disabled, they restrain every Arm and Leg (Evasion
-// disabled); otherwise the limb they are placed on. The lasso (Use, 1 AP): bind one limb of a Near character, or pull a Far one
-// Near with Knock Down (not Lead Weight). Rope and Steel Chains (pullBack): a Target whose BPD is Equal or Greater chooses to be
+// disabled); otherwise the limb they are placed on. The lasso (a Grapple Roll with the
+// piece): bind one limb of a Near character, or pull a Far one Near with Knock Down (not Lead Weight). Rope and Steel Chains (pullBack): a Target whose BPD is Equal or Greater chooses to be
 // pulled or to pull them instead for 1 AP (t.pullBack, pullChoice). tether: the piece attached to the Bound character can be
 // Targeted (clothaccess.js itemAimList, tetherHit)
 const ROPE_LIMB = /Arm|Leg/;
@@ -551,31 +551,8 @@ const ropeApplied = nm => ({
     }
   }
 });
-const lassoUI = (st, o, i) => {
-  const L = TABS.filter(t => foeOf(t, st) && rangeBetween(st, t) !== "Distant");
-  return L.length
-    ? `<label class="inline">Lasso ${sel(
-        `items.${i}.to`,
-        L.map(t => [TAB_ID(t), tabName(t) + " (" + rangeBetween(st, t) + ")"]),
-        o.to || TAB_ID(L[0]),
-        'style="width:auto"'
-      )}</label>`
-    : "";
-};
-function lassoUse(st, o) {
-  const t = o.to && tabOf(o.to);
-  if (!t || t === st) {
-    note("Pick who to lasso.");
-    return false;
-  }
-  const rg = rangeBetween(st, t);
-  if (rg === "Near") {
-    const c = computeFor(t),
-      part = c.parts.find(p => ROPE_LIMB.test(p.n) && !t.bound[p.n]);
-    if (!part) return tabName(t) + " has no free limb to bind";
-    return pePlaceOn(st, t, o, { type: "GRA", at: part.n, zone: "" });
-  }
-  if (rg !== "Far") return tabName(t) + " is too far";
+// the lasso landed on a Far character (lassoRec: reg/item-pacification.js)
+function lassoFar(st, t, o) {
   if (hasName(t, "Lead Weight")) return tabName(t) + " (Lead Weight) can't be pulled";
   {
     const an = clawAnchor(t, itemName(o), st);
@@ -648,21 +625,17 @@ function pullBackHTML() {
 }
 REG("Rope", {
   order: 5,
+  ...lassoRec,
   pullBack: true,
-  tether: true,
-  itemUI: lassoUI,
-  use: { cost: { AP: 1 }, run: (st, o) => lassoUse(st, o) },
   applied: ropeApplied("Rope")
 });
 REG("Steel Chains", {
   order: 5,
+  ...lassoRec,
   pullBack: true,
-  tether: true,
   mods(st, o) {
     return [["GRA", -20, "Steel Chains (unwieldy)"]];
   },
-  itemUI: lassoUI,
-  use: { cost: { AP: 1 }, run: (st, o) => lassoUse(st, o) },
   applied: ropeApplied("Steel Chains")
 });
 // ---- Thoth Tarot (v0.7.302.0): 1 AP: a random Card for themselves or Any Ally. d2 the Arcana; Major: d22, a Trait of Choice from its

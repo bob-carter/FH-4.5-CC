@@ -145,7 +145,7 @@ function defenseChain(p, tC, tst, all) {
 const OUT_TEXT = {
   ATT: p => p.dmg + " damage to " + p.part,
   SPELL: p => p.dmg + " Spell Damage to " + p.part,
-  GRA: p => p.part + " Bound (Bound Roll Strength " + p.bstr + ")",
+  GRA: p => (p.lasso ? "pulled Near, with Knock Down" : p.part + " Bound (Bound Roll Strength " + p.bstr + ")"),
   LEW: p =>
     p.blocked
       ? "Blocked with " + p.blocked + ": no Sensitivity Roll"
@@ -1868,6 +1868,7 @@ function sendIncoming(info) {
     if (multi && rollMode() === "omni") P.omni = 1;
     if (k > 0 && k < nR) rollsTxt.push(tabName(t) + " " + P.total);
     if (grp) P.grp = grp;
+    if (grp && k > 0 && k < nR) P.rollN = k; // its own roll; the others share the first
     if (conc > 1) {
       P.dmg = (P.dmg | 0) * conc;
       P.label += " (×" + conc + ": the AOE / Omni Spell pulled onto them)";
