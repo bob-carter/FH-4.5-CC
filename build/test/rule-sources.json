@@ -54637,6 +54637,20 @@
   {
    "b": "Soul",
    "q": "Their MM or MR will remain static regardless of the changes made by the following during the game:"
+  },
+  {
+   "r": "Dedicated Warrior: MM and MR from Magical Girl and the others count when taken in Character Creation; a transformation state has what it was built with; Disabled during play, a Magical Girl stays at 2000 / 40.",
+   "d": "2026-12-27"
+  }
+ ],
+ "v865.dwMagical": [
+  {
+   "b": "Soul",
+   "q": "Their MM or MR will remain static regardless of the changes made by the following during the game:"
+  },
+  {
+   "r": "Dedicated Warrior: MM and MR from Magical Girl and the others count when taken in Character Creation; a transformation state has what it was built with; Disabled during play, a Magical Girl stays at 2000 / 40.",
+   "d": "2026-12-27"
   }
  ]
 }

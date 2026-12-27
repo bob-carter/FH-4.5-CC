@@ -2183,6 +2183,14 @@
    "lifetime": "saved",
    "note": "Double Cast: the last twelve AOE / Omni rolls that already gave their free Spell",
    "cleared": []
+  },
+  "dwHold": {
+   "lifetime": "battle",
+   "note": "Dedicated Warrior: the MM and MR Magical Girl, Cybernetics, Amorphous Blob and Vibrancy gave each state when the battle started or it was transformed into",
+   "cleared": [
+    "battleEnd",
+    "battleStart"
+   ]
   }
  }
 }

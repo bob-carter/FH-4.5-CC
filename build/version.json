@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.6.4",
+  "version": "0.8.6.5",
   "changelog": [
+    {
+      "v": "0.8.6.5",
+      "date": "2026-12-27",
+      "notes": [
+        "Dedicated Warrior: Magical Girl Transformation's MM and MR count (2000 / 40 for a new Pure Magical Girl), and so does the MR that Cybernetics cost, when they are part of the character. They were always ignored.",
+        "Dedicated Warrior in battle: transforming gives the MM and MR that state was built with. Losing or gaining Magical Girl Transformation, Cybernetics, Amorphous Blob or Vibrancy during the battle leaves MM and MR as they were."
+      ]
+    },
     {
       "v": "0.8.6.4",
       "date": "2026-12-27",

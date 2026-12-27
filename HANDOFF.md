@@ -1,10 +1,10 @@
 # Fallen Heroine 4.5 Simulator — Handoff
 
-## Start here (v0.8.6.4, 2026-12-27)
+## Start here (v0.8.6.5, 2026-12-27)
 
 The sections below are reference that still applies. The older history (session notes up to v0.6.4.21, the version history, old gap lists) is in `docs/archive/HANDOFF-HISTORY.md`, moved 2026-12-27. ARCHITECTURE.md is the map of the code; PARTIAL-BUILDOUT-PLAN.md has one line per version.
 
-**State.** v0.8.6.4 is built, checked, committed and zipped. GitHub (public, reixivt-create/FH-4.5-CC, `main`): compare with `git fetch`. Claims ledger: 0 gaps. Partial table: 0 rows. Nothing is in progress; the user picks what's next. Recent work is the interface, from the user's feedback while building characters.
+**State.** v0.8.6.5 is built, checked, committed and zipped. GitHub (public, reixivt-create/FH-4.5-CC, `main`): compare with `git fetch`. Claims ledger: 0 gaps. Partial table: 0 rows. Nothing is in progress; the user picks what's next. Recent work is the interface, from the user's feedback while building characters.
 
 **Built in the last session**
 
@@ -23,7 +23,7 @@ The sections below are reference that still applies. The older history (session 
 | 0.8.6.1 | Pull request 1 (Bob Carter): No Breasts through the whole sheet: `syncNoBreastsChars` (off and restored, `o.noBreastsRestore`), `zoneAvailable(st, zone)` in engine.js. A new list of zones to pick from should filter by `zoneAvailable` |
 | 0.8.6.2 | No Breasts is stored with each transformation state, like the Genitals (`formSnapshot` / `formLoad`, forms.js), instead of pull request 2 (Bob Carter), which paused it in every transformed state |
 | 0.8.6.3 | The version in every export and on import (charfile.js: `verTag` in file names, `verStamp` = `cc`, `ver` in a state; `verNewerOk` asks before a file from a newer sheet). A new export uses `fileBase(st) + verTag()` and `verStamp` |
-| 0.8.6.4 | Dedicated Warrior: a form keeps MM and MR static only in battle (`dwHeld`); while building, each state counts its own picks |
+| 0.8.6.4, .5 | Dedicated Warrior: each transformation state has the MM and MR it was built with, Magical Girl's included. In battle what Magical Girl, Cybernetics, Amorphous Blob and Vibrancy give is held (`cur.dwHold` per state, noted by `dwHold` at battle start and on transforming; `dwRaw` / `dwAside` in compute) |
 
 **GitHub (since 2026-12-27).** Push only when the user asks, fetch first, never force. The imports/ character folders listed below stay out unless the user says so. A pull request that edits the built HTML: compare it with the version it started from, move the changes into `build/src`, rebuild, and commit with the pull request as second parent so GitHub marks it merged.
 

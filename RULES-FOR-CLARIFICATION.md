@@ -6,6 +6,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
+| Dedicated Warrior with Magical Girl Transformation (Soul) | Dedicated Warrior: "incapable of spending Mana", with "any Traits or Characteristics that require Mana"; Magical Girl: "Maintaining her Magical Girl State will Cost 100 Mana per Turn" | Does a Dedicated Warrior pay the 100 Mana, or can't she keep the state? | She pays it, and reverts when she runs out (asked 2026-12-27). |
 | Embiggen (Magic · Polymorphism, claim check v31) | "Most Wearable Items will also have their ID reduced to Zero as well" | Item Durability (ID) is Clothing-only in Base Mechanics; does this mean a Wearable Item's OD goes to Zero (broken)? | Yes: at Major or higher, every Equipped Wearable Item (not Enchanted Piercings or Jewelry) goes to 0 OD; Insertables are Dropped. |
 | Embiggen / Miniaturize with Super Giant / Super Mini (Magic · Polymorphism, claim check v31) | Height Characteristic Bonus & Penalty Increase ×2 … ×6 by Tier; Super Giant / Super Mini multiply their Main Height Characteristic too | A Magnificent Spell gives Super Giant / Super Mini: do the two multipliers stack (×5 × ×6)? | No: the larger one applies (a Magnificent Miniaturize gives Mini ×6, not ×30). |
 | Miniaturize (Magic · Polymorphism, claim check v31) | "too small to wear or carry Non-Shunken Items, Dropping everything to the ground" | Does this include their clothing? | Yes: at Major or higher their clothing is unequipped too (Enchanted Piercings and Jewelry stay). |
@@ -170,6 +171,8 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Divide & Conquer: starting state (v0.7.241.0) | "Upon Creation Duplicates will always spawn Near the Character who created them and without Any Items." | Does Clothing count as Items here, and is a new Duplicate Bound or Penetrated like the Original? | No Clothing, and neither Bound nor Penetrated. |
 
 ## Settled (user rulings)
+
+- **Dedicated Warrior, "Their MM or MR will remain static … during the game" (2026-12-27):** what Magical Girl, Cybernetics, Amorphous Blob and Vibrancy give counts when they are taken in Character Creation. Each transformation state has the MM and MR it was built with, in battle too. If Magical Girl is Disabled during play, MM and MR stay (2000 / 40). The sheet's "during the game" is a battle (v0.8.6.5).
 
 - **Henshin A Go Go Baby!: Item points per state (2026-12-26):** "Players are given 100 Points that can be used to purchase Items and Modifications." / "Items can be tied to a Specific State if they wish." Does each state get its own 100 Points, or do both share one? 100 per state. As already built: the Gear budget counts the active state's Items and Clothing, with those shared by both states counted in each.
 - **Sharpshooter: which entry (2026-12-26):** Base Mechanics, "Enemy Build Guide (Very Outdated)": "Damage for Weapons is Doubled when paired with Weapon User, but if Weapon is not Equipped or Dropped, Sharpshooter is Disabled and Physical Damage is Halved (Rounded Down)." The Soul Characteristics entry has no such line. Which one counts? The Soul Characteristics entry: no doubling, no halving. As already built.

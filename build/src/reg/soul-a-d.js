@@ -925,11 +925,10 @@ function dwFreeCast(st) {
   }
 }
 // a Transformation (change) that mustn't change a Dedicated Warrior's MM or MR: what it changed is kept in cur.dwAdj[slot] and taken
-// back in compute. dwDrop: the Transformation is undone. A form (Henshin, Magical Girl) counts only in battle (dwHeld): "static ... during
-// the game", and outside one its state is being built, where every pick has to count as it is
-const dwHeld = (st, slot) => slot !== "form" || !!st.cur.inBattle;
+// back in compute. dwDrop: the Transformation is undone.
+// Only the Shapeshifters use it. Each Henshin / Magical Girl state has the MM and MR it was built with (user ruling 2026-12-27)
 function dwKeep(st, slot, change) {
-  const on = dwHeld(st, slot) && !!regRule(st, "dwUpgrades"),
+  const on = !!regRule(st, "dwUpgrades"),
     at = () => {
       const c = compute(st);
       return { MM: c.g("MM").add, MR: c.g("MR").add };
@@ -943,6 +942,17 @@ function dwKeep(st, slot, change) {
     w.MR += a.MR - b.MR;
   }
   return r;
+}
+// "Their MM or MR will remain static regardless of the changes made by ... during the game": while a character is built, DW_STATIC's MM
+// and MR (engine.js) count like any other. In battle they stay what they were at its start, or when a state was first transformed into:
+// cur.dwHold {state: {MM, MR}}, none = 0, read by compute. So Magical Girl Disabled in battle changes neither (user ruling 2026-12-27)
+const dwStateKey = st => (st.forms && st.forms.active) || "base";
+function dwHold(st, start) {
+  if (start) delete st.cur.dwHold;
+  const k = dwStateKey(st);
+  if (!st.cur.inBattle || !regRule(st, "dwUpgrades") || (st.cur.dwHold && st.cur.dwHold[k])) return;
+  const r = compute(st).dwRaw;
+  if (r.MM || r.MR) (st.cur.dwHold = st.cur.dwHold || {})[k] = { MM: r.MM, MR: r.MR };
 }
 function dwDrop(st, slot, to) {
   const D = st.cur.dwAdj,

@@ -60,10 +60,9 @@ function formSwitch(st, id, why) {
     formSnapshot(st);
     formLoad(st, id);
   };
-  if (id === "base") {
-    go();
-    dwDrop(st, "form");
-  } else dwKeep(st, "form", go);
+  go();
+  dwDrop(st, "form"); // saved before v0.8.6.5
+  dwHold(st);
   // back to the Unpowered State (Henshin A Go Go Baby!): a Transformative Mech Suit drops out of Full Mech Mode
   if (id === "base" && regRule(st, "henshin")) {
     const m = mechRec(st);
