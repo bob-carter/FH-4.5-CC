@@ -1,7 +1,7 @@
 # Architecture
 
 How the Fallen Heroine 4.5 Simulator is put together. This file only describes parts that rarely change. The history is in
-HANDOFF.md and git; where things stand now is at the top of HANDOFF.md (Start here).
+docs/archive/HANDOFF-HISTORY.md and git; where things stand now is at the top of HANDOFF.md (Start here).
 
 **This file is checked.** The build stops if a file under `build/src/` (the code, the data files, `shell.html`,
 `style.css`) or a build script isn't named here. A new file gets a line in this file in the same version.
