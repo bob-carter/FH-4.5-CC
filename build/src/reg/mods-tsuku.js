@@ -56,11 +56,14 @@ function refinedHas(st, n) {
     e = r && BYKEY[r.key];
   return !!(e && e.b === "Soul");
 }
-// the same test read straight from the character's own lists (no name lookups), for code that runs inside those lookups
+// the same test read straight from the character's own lists and items (no name lookups), for code that runs inside those lookups
 // (regOffTest, boost grants, the second-tier picker): refinedHas there recurses
 function refinedRaw(st, n) {
   const own = (L, x) => (L || []).some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === x);
-  return !!st && own(st.chars, n) && own(st.traits, "Refined Gold") && !!bOn(st, "Deliberation");
+  // the Trait: their own, or an equipped item's (Miracle Infused); itemGrantedKeys reads the items without a name lookup
+  const gold = () =>
+    own(st.traits, "Refined Gold") || itemGrantedKeys(st).some(k => BYKEY[k] && BYKEY[k].n === "Refined Gold");
+  return !!st && own(st.chars, n) && !!bOn(st, "Deliberation") && gold();
 }
 const resOn = (st, n) => !!resItem(st, n) || refinedHas(st, n);
 // the Improved Effects with no Tsukumogami match (Refined Gold only)
@@ -535,13 +538,18 @@ REGS["Mana Barrier"].elemTaken = (st, o, el) =>
   el === "Sacratus" && resOn(st, "Mana Barrier")
     ? { x: 0, txt: "Mana Barrier (Resonate): Sacratus immune" }
     : undefined;
+REGS["Mana Barrier"].orders = Object.assign({}, REGS["Mana Barrier"].orders, { targeted: 20.5 }); // just after the Trait's own send (order 20)
 REGS["Mana Barrier"].targeted = (st, o, P) => {
   if (!P.apb || !resOn(st, "Mana Barrier")) return;
+  const was = P.apbWas || { bar: false, by: [] };
   delete P.apb;
+  delete P.apbWas;
   delete P.apbCloth;
-  delete P.noBar;
-  P.bypass = (P.bypass || []).filter(n => !["Shield Bearer", "Brace Yourself"].includes(n));
-  if (P.top && P.type === "ATT") P.dmg = fl((P.dmg | 0) / 2); // its top-20% doubling (actions.js)
+  delete P.apbPart;
+  if (!was.bar) delete P.noBar;
+  P.bypass = was.by;
+  if (P.apbX) P.dmg = fl((P.dmg | 0) / 2); // its doubled damage (actions.js)
+  delete P.apbX;
   P.label =
     String(P.label || "").replace(" (Armor Piercing)", "") + " (Armor Piercing Blow: immune, Mana Barrier Resonate)";
 };

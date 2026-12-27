@@ -1031,7 +1031,8 @@ function doCombatRoll() {
     R.corr = 0;
   }
   let dmgTxt = "",
-    outDmg = 0;
+    outDmg = 0,
+    apbX = 0; // 1: the damage was doubled by Armor Piercing Blow
   if (type === "ATT" || spell || (sr && !sr.spell && key === "ATT" && !sr.noDmg && !sr.dmg)) {
     const s = C.stats;
     let epd = s.EPD;
@@ -1118,7 +1119,10 @@ function doCombatRoll() {
       (top || (dwFor(ST, "armorPiercing") && raw > dice - fl(dice * 0.6))) &&
       !spell &&
       regRule(ST, "armorPiercing");
-    if (apb) dmg *= 2;
+    if (apb) {
+      dmg *= 2;
+      apbX = 1;
+    }
     {
       const ocB = regBoost(ST, "overchargeTop40"),
         ocTop = ocB ? raw >= dice - fl(dice * 0.4) + 1 : top;
@@ -1231,6 +1235,7 @@ function doCombatRoll() {
   }
   if (sr && sr.dmg) {
     const sdF = (C.g("SD").mul || 1) / (C.g("SD").div || 1);
+    apbX = 0;
     outDmg = sr.dmg({ tier: ts ? tsTier(ts) : null, sdF, top, raw, dice });
     if (C.horde && C.horde.idx > 1 && outDmg) {
       outDmg *= C.horde.idx;
@@ -1544,6 +1549,7 @@ function doCombatRoll() {
           imb,
           spellForm: sf,
           pct: raw / dice,
+          apbX,
           anima: !!ST.cur.anima,
           dense: spell && /Dense/.test(R.spMode || ""),
           cc,

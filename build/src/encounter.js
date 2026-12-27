@@ -1648,6 +1648,7 @@ function buildPayload(info, type, t, multi, tC) {
   }
   if (R._free) P.freeRoll = 1;
   P.pct = info.pct;
+  if (info.apbX) P.apbX = 1; // doubled by Armor Piercing Blow (undone when the target is immune to it)
   if (info.anima) P.anima = 1;
   if (type === "LEW" && P.zone === "NE" && nePlaceOf(t, "NE", R.vsNe)) P.nePl = R.vsNe; // Strange Sensitivity's place
   if (rollMode() === "whirl" && typeof musicOn === "function" && musicOn(ST))

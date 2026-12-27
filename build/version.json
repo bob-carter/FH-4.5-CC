@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.5.9",
+  "version": "0.8.6.0",
   "changelog": [
+    {
+      "v": "0.8.6.0",
+      "date": "2026-12-27",
+      "notes": [
+        "Mana Barrier with a Resonate Tsukumogami, or improved by Refined Gold, is immune to Armor Piercing Blow in play. Real Armor Piercing attacks still got past the Barrier and kept their doubled damage.",
+        "Refined Gold from an equipped item (Miracle Infused) gives all its improvements: World Flow with Elemental Affinity, Henshin's Unpowered State without limits, a second Virtue or Sin, One Spell Pony's free item Spells and Spellbound. It only gave some of them."
+      ]
+    },
     {
       "v": "0.8.5.9",
       "date": "2026-12-27",

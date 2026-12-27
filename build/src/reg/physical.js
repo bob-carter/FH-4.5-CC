@@ -207,6 +207,8 @@ REG("Armor Piercing Blow", {
   // (P.apb); part of its damage can go to the clothing over the part (roll.apbCloth, Chest / Stomach or Upper / Lower: roll.apbPart)
   send(st, o, P) {
     if (P.type !== "ATT" || P.textSpell) return;
+    // what another effect already lets it past (kept if the target is immune to this Trait: Mana Barrier Resonate)
+    if (P.noBar || (P.bypass || []).length) P.apbWas = { bar: !!P.noBar, by: P.bypass || [] };
     P.apb = 1;
     P.noBar = 1;
     P.bypass = [...new Set((P.bypass || []).concat(["Shield Bearer", "Brace Yourself"]))];

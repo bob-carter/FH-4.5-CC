@@ -54598,5 +54598,17 @@
    "b": "Items",
    "q": "Each individual piece of Ammo can be given a Physical Trait or Imbued with a Pure Elemental."
   }
+ ],
+ "v860.apbImmune": [
+  {
+   "b": "Items",
+   "q": "Mana Barrier | Immunity to Sacratus and Armor Piercing Blow."
+  }
+ ],
+ "v860.goldItem": [
+  {
+   "b": "Curses",
+   "q": "All Soul Characteristics they possess have been Improved."
+  }
  ]
 }
