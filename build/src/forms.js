@@ -32,7 +32,7 @@ function formShared(field, o) {
 const FORM_FIELDS = ["chars", "traits", "bc", "items", "clothes"];
 function formSnapshot(st) {
   const F = formsOf(st);
-  const s = { hpMax: st.hpMax || {}, genitals: st.id.genitals };
+  const s = { hpMax: st.hpMax || {}, genitals: st.id.genitals, noBreasts: !!st.id.noBreasts };
   FORM_FIELDS.forEach(f => (s[f] = (st[f] || []).filter(o => !formShared(f, o))));
   F.snap[F.active] = s;
 }
@@ -44,6 +44,8 @@ function formLoad(st, id) {
   });
   st.hpMax = s.hpMax || {};
   if (s.genitals) st.id.genitals = s.genitals;
+  // No Breasts belongs to the state, like the Genitals (a state saved before v0.8.6.2, or a new one, keeps the current setting)
+  if (s.noBreasts != null) st.id.noBreasts = s.noBreasts;
   F.active = id;
   delete F.snap[id];
 }

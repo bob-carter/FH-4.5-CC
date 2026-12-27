@@ -1,10 +1,7 @@
-Full check: current v0.8.6.1 against HEAD (736bf24)
+Full check: current v0.8.6.2 against HEAD (914584a)
 Goldens: 2570 / 2570 match
 Interactions: 26 / 26 match
-Tables: 3 differences (554 entries)
-  ABIL The Look: differs
-  FX_DEFS Heated: differs
-  IMBUE Fulgur: Corrupted: differs
-Rules: 3867 / 3867 pass
+Tables: identical (554 entries)
+Rules: 3868 / 3868 pass
 Files: 71 / 71 pass
-FAILED in 371 s
+PASSED in 369 s

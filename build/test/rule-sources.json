@@ -54622,5 +54622,15 @@
    "r": "No Breasts switches every Breast and Nipple Characteristic off while it is on and restores them when it is turned off; those zones can't be used or Targeted (Bob Carter's pull request 1, accepted by the user).",
    "d": "2026-12-27"
   }
+ ],
+ "v862.noBreastsState": [
+  {
+   "b": "Soul",
+   "q": "The Character can choose to give each State their own set of Body and Soul Characteristics if they wish."
+  },
+  {
+   "r": "No Breasts is a setting of each transformation state, like the Genitals, instead of being off in every transformed state (the user, on Bob Carter's pull request 2).",
+   "d": "2026-12-27"
+  }
  ]
 }
