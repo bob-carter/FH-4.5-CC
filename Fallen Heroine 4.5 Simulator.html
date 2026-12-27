@@ -4357,12 +4357,15 @@ const ZONE_PART = {
 // No Breasts removes Breast/Nipple zones and temporarily disables their Characteristics. GK
 const breastZone = z => z === "B" || z === "N";
 const breastCharacteristic = e => e && e.b === "Body" && (e.g === "Breast" || e.g === "Nipples");
-// Save active Breast/Nipple Characteristics while No Breasts is on, then restore them later. GK
+// Keep the sheet toggle as-is and pause No Breasts only outside transformations. GK
+const transformationActive = st => !!(st && st.forms && st.forms.active && st.forms.active !== "base");
+const noBreastsActive = st => !!(st && st.id && st.id.noBreasts && !transformationActive(st));
+// Save Breast picks while No Breasts is active, and bring them back for transformations. GK
 function syncNoBreastsChars(st) {
   if (!st || !Array.isArray(st.chars)) return;
   st.chars.forEach(o => {
     const breast = breastCharacteristic(BYKEY[o.key]);
-    if (st.id && st.id.noBreasts && breast) {
+    if (noBreastsActive(st) && breast) {
       if (!Object.prototype.hasOwnProperty.call(o, "noBreastsRestore")) o.noBreastsRestore = o.on !== false;
       o.on = false;
     } else if (Object.prototype.hasOwnProperty.call(o, "noBreastsRestore")) {
@@ -4371,7 +4374,7 @@ function syncNoBreastsChars(st) {
     }
   });
 }
-const zoneAvailable = (st, z) => !(breastZone(z) && st && st.id && st.id.noBreasts);
+const zoneAvailable = (st, z) => !(breastZone(z) && noBreastsActive(st));
 // erogenous zones used for a roll ("Using body part"): picking one applies that zone's roll modifiers (Lips "Full": Lewd (Oral) +4)
 const USE_ZONE = { Cock: "CK", Mouth: "O", Pussy: "P", Ass: "A", Breasts: "B" };
 // the zone mods a roll made with this part takes: a Tentacle's are its "Tentacle …" mods (LEW@TENT and the like)
@@ -6673,8 +6676,8 @@ function renderOwned(kind, arr) {
       const e = BYKEY[o.key];
       if (!e)
         return `<tr><td>${i + 1}</td><td colspan="5" class="badline">Unknown entry ${esc(o.key)} <button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕</button></td></tr>`;
-      // Keep the saved pick visible, but lock its On switch. GK
-      const noBreasts = kind === "chars" && ST.id.noBreasts && breastCharacteristic(e),
+      // Lock Breast picks only when No Breasts is active outside transformations. GK
+      const noBreasts = kind === "chars" && noBreastsActive(ST) && breastCharacteristic(e),
         w = reqCheck(e, o).filter(x => !/Incompatible/.test(x) || true);
       return `<tr><td class="oc-c">${i + 1}</td><td class="oc-n"><b>${esc(e.n)}</b>${implChip(e)}<div class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}</div>${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}${w.map(x => `<div class="warnline tiny">⚠ ${esc(x)}</div>`).join("")}${(() => {
         const wg = kind === "chars" && WEIGHT_OPP[e.n] ? weightGrant(ST) : null;
@@ -9199,9 +9202,9 @@ function cyReqOK(st, g) {
   const gen = st.id.genitals;
   if (g.req === "pussy") return gen === "Pussy" || gen === "Both";
   if (g.req === "cock") return gen === "Cock" || gen === "Both";
-  // Disabled Breast picks don't meet a Breast requirement. GK
+  // Breast picks count again while transformed. GK
   if (g.req === "breast")
-    return !st.id.noBreasts && st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === "Breast");
+    return !noBreastsActive(st) && st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === "Breast");
   return hasName(st, g.req);
 }
 function cyHosts(g, parts) {
@@ -15675,8 +15678,8 @@ function anySecOf(st) {
 }
 function genLock(st, e) {
   if (e.b !== "Body") return "";
-  // No Breasts also locks Breast and Nipple Characteristics without removing them. GK
-  if (st.id.noBreasts && breastCharacteristic(e)) return "No Breasts";
+  // No Breasts locks Breast and Nipple picks only outside transformations. GK
+  if (noBreastsActive(st) && breastCharacteristic(e)) return "No Breasts";
   if (!GEN_GATE[e.g]) return "";
   const g = st.id.genitals;
   if (!GEN_GATE[e.g].includes(g))
@@ -15695,9 +15698,9 @@ function genLock(st, e) {
 }
 const REQ_SPECIAL = {
   cock: st => st.id.genitals === "Cock" || st.id.genitals === "Both",
-  // Don't let disabled Breast picks count for this requirement. GK
+  // Breast picks count again while transformed. GK
   breast: st =>
-    !st.id.noBreasts &&
+    !noBreastsActive(st) &&
     st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === "Breast" && BYKEY[o.key].s === "Main"),
   personality: st => st.chars.some(o => BYKEY[o.key] && BYKEY[o.key].g === "Personality" && BYKEY[o.key].s === "Main"),
   elem3: st => elemOwned(st) >= 3, // Tri Elemental Mastery
@@ -76434,7 +76437,8 @@ REG("D.R.A.I.N (Detain Remove Analyze Isolate Negate)", {
       const t = tabOf(o.to) || TABS.find(x => x !== st && !isAlly(x, st));
       if (!t) return false;
       if (hasName(t, "Mundane")) return tabName(t) + " is immune (Mundane)";
-      if (t.id.noBreasts) return tabName(t) + " is immune (no Breasts)";
+      // D.R.A.I.N can affect Breasts again during a transformation. GK
+      if (noBreastsActive(t)) return tabName(t) + " is immune (no Breasts)";
       const r = rollTotal(t, "RES");
       if (r.total >= 70) return tabName(t) + " resists (Resistance " + r.total + ")";
       // Additional Hits From DRAIN: a Breast Sensitivity Roll with a −10 Modifier
@@ -94302,8 +94306,8 @@ const ACT = {
     const P = ST.ui["pick_" + kind];
     const e = BYKEY[P && P.sel];
     if (!e) return;
-    // Don't let the old picker add Breast picks while No Breasts is on. GK
-    if (kind === "chars" && ST.id.noBreasts && breastCharacteristic(e))
+    // Block the old picker only when No Breasts is active outside transformations. GK
+    if (kind === "chars" && noBreastsActive(ST) && breastCharacteristic(e))
       return note("Can't add " + e.n + " while No Breasts is on.");
     if (entryDeny(ST, e)) return note("Can't add " + e.n + ": " + entryDeny(ST, e) + ".");
     const o = { id: uid(), key: e.key, tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {}, on: true };
@@ -98826,6 +98830,7 @@ const bbAskN = (kind, L) => {
   return n ? ` · <span class="bbask">${n} need${n > 1 ? "" : "s"} a choice</span>` : "";
 };
 // ---- Identity: type, name, player, picture, genitals; an Enemy's Category and Horde; forms and Mech
+// Note that transformations temporarily bring Breast mechanics back. GK
 function bbIdentity() {
   const t = ST.id.type,
     isE = t === "Enemy";
@@ -98846,7 +98851,7 @@ function bbIdentity() {
     <label>Name ${txt("id.name", ST.id.name)}</label><label>Player ${txt("id.player", ST.id.player)}</label></div></div>
    <div class="bblbl">Character type</div><div class="bbchips">${types.map(([v, s]) => bbChip("id.type", v, v, t === v, s)).join("")}</div>
    <div class="bblbl">Genitals <span class="muted">· chooses the Sensitivity chart${hasHenshin(ST) ? " · " + esc(formName(ST)) + " only" : ""}</span></div><div class="bbchips">${gen.map(([v, s]) => bbChip("id.genitals", v, v, ST.id.genitals === v, s)).join("")}</div>
-   <div class="bbtoggles">${t === "Villain" || t === "Distinguished" ? chk("id.heroineDice", ST.id.heroineDice, "Use the Heroine dice rules") : ""}${chk("id.curseApp", !!ST.id.curseApp, "Curse Application: offer a Curse Roll after a top-20% Attack, Lewd or Violate lands")}${chk("id.noBreasts", !!ST.id.noBreasts, "No Breasts (disables Breast/Nipple Characteristics and restores them when turned off)")}</div>`;
+   <div class="bbtoggles">${t === "Villain" || t === "Distinguished" ? chk("id.heroineDice", ST.id.heroineDice, "Use the Heroine dice rules") : ""}${chk("id.curseApp", !!ST.id.curseApp, "Curse Application: offer a Curse Roll after a top-20% Attack, Lewd or Violate lands")}${chk("id.noBreasts", !!ST.id.noBreasts, "No Breasts (disables Breast/Nipple Characteristics except while transformed)")}</div>`;
   if (isE) {
     const ec = ENEMY[ST.enemy.cat] || ENEMY.Devil,
       u = hordeUnit(ST.enemy.members || 1);
@@ -99116,8 +99121,8 @@ function bbAboutHTML(e, o) {
 }
 // the row's ⋯ menu: by hand (when the entry has automation), Move up, Add another; and its ✕
 function bbMenu(kind, i, o, e) {
-  // Don't offer more Breast picks while No Breasts is on. GK
-  const noBreasts = kind === "chars" && ST.id.noBreasts && breastCharacteristic(e);
+  // Hide extra Breast picks only when No Breasts is active outside transformations. GK
+  const noBreasts = kind === "chars" && noBreastsActive(ST) && breastCharacteristic(e);
   const hand = regActs(REGS[e.n])
     ? `<label class="bbswr" data-tip="${tip(HAND_TIP)}"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.manual" ${o.manual ? "checked" : ""}><span></span></span><span>Handle by hand</span></label>`
     : "";
@@ -99131,8 +99136,8 @@ function bbOwnRow(kind, o, i) {
   const e = BYKEY[o.key];
   if (!e)
     return `<div class="bbrow"><span class="badline">Unknown entry ${esc(o.key)}</span><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕</button></div>`;
-  // Keep the saved pick visible, but lock its On switch. GK
-  const noBreasts = kind === "chars" && ST.id.noBreasts && breastCharacteristic(e),
+  // Lock Breast picks only when No Breasts is active outside transformations. GK
+  const noBreasts = kind === "chars" && noBreastsActive(ST) && breastCharacteristic(e),
     w = reqCheck(e),
     off = o.on === false,
     rk = kind + ":" + o.key,
@@ -99664,13 +99669,14 @@ const bwUi = kind => {
 // the category an entry is in: its group (Main and Secondary together; Elemental and Manakinesis with all their kinds), but each
 // Non-Human kind and each kind of Item by itself
 const bwCatOf = e => e.b + "|" + e.g + (e.s && (e.g === "Non-Human" || e.b === "Item") ? "|" + e.s : "");
+// Keep Breast picks out of the picker only outside transformations. GK
 const bwEntries = {
-  // Hide Breast and Nipple Characteristics from Intimate when No Breasts is on. GK
+  // Hide Breast and Nipple picks only when No Breasts is active outside transformations. GK
   chars: () =>
     E.filter(
       e =>
         (e.b === "Body" || e.b === "Soul") &&
-        !(ST.id.noBreasts && breastCharacteristic(e)) &&
+        !(noBreastsActive(ST) && breastCharacteristic(e)) &&
         !genLock(ST, e) &&
         !entryDeny(ST, e)
     ),
