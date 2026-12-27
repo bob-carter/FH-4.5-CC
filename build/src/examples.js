@@ -384,7 +384,7 @@ const EX_ACT = {
   },
   exportEncounter() {
     download(
-      "encounter.json",
+      "encounter" + verTag() + ".json",
       JSON.stringify({ encounter: true, cc: APP.name + " v" + APP.version, tabs: TABS, enc: ENC }, null, 1),
       "application/json"
     );

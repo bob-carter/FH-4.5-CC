@@ -984,6 +984,9 @@ async function importCharText(t) {
   }
   if (!(await sheetProblems(parsed))) return;
   for (const k of Object.keys(TS_LISTS)) parsed.st[k] = parsed.st[k].filter(Boolean);
+  // the version is in its first line, a note the reader skips
+  const made = verOf((/^#.*· character sheet · (v[\d.]+)[ \t]*\r?$/m.exec(t) || [])[1]);
+  if (made) parsed.st.cc = "v" + made;
   return importChars(JSON.stringify(parsed.st));
 }
 // a file of any kind, read by its content: a PNG card, or text (a character, a Text Sheet, a state, a roll code)
@@ -1055,6 +1058,41 @@ document.addEventListener("drop", async ev => {
   for (const f of [...ev.dataTransfer.files]) await importFileObj(f);
 });
 const fileBase = st => (st.id.name || "character").replace(/[^\w-]+/g, "_");
+// ---- the version of the sheet an export was made with: in its file name, in the file (cc; ver in a state), shown on import
+const verTag = () => "_v" + APP.version;
+// the export's data with this version's stamp first (an imported character may still carry the one it came with)
+const verStamp = s => {
+  const cc = APP.name + " v" + APP.version;
+  return Object.assign({ cc }, s, { cc });
+};
+// "… v0.8.6.3" → "0.8.6.3"; "" without one
+const verOf = s => (/(?:^|[\sv])(\d{1,4}(?:\.\d{1,4}){1,4})\s*$/.exec(typeof s === "string" ? s : "") || [])[1] || "";
+function verCmp(a, b) {
+  const A = a.split(".").map(Number),
+    B = b.split(".").map(Number);
+  for (let i = 0; i < Math.max(A.length, B.length); i++)
+    if ((A[i] || 0) !== (B[i] || 0)) return (A[i] || 0) - (B[i] || 0);
+  return 0;
+}
+// the newest version stamped on an import (a character, an encounter or a list of characters)
+const verMade = d =>
+  (Array.isArray(d) ? d : [d])
+    .map(x => verOf((x || {}).cc))
+    .filter(Boolean)
+    .sort(verCmp)
+    .pop() || "";
+// made with a newer version than this sheet: ask before importing. An older one is brought up to date as always
+async function verNewerOk(v) {
+  if (!v || verCmp(v, APP.version) <= 0) return true;
+  return !!(await dlg(
+    "This was made in v" +
+      v +
+      " and you have v" +
+      APP.version +
+      ". Some things may be missing or work differently here.",
+    { ok: "Import anyway", cancel: "Cancel" }
+  ));
+}
 const FILE_ACT = {
   importAny() {
     importAnyFile();
@@ -1080,7 +1118,11 @@ const FILE_ACT = {
       .finally(() => commit());
   },
   dlSheet() {
-    download(fileBase(ST) + (sheetView() === "read" ? " (readable)" : "") + ".txt", sheetViewText(), "text/plain");
+    download(
+      fileBase(ST) + verTag() + (sheetView() === "read" ? " (readable)" : "") + ".txt",
+      sheetViewText(),
+      "text/plain"
+    );
   }
 };
 
@@ -1382,7 +1424,7 @@ async function cardFor(st) {
       cv = null;
     }
   if (!cv) cv = coverCanvas(st);
-  return cardWrite(await canvasPng(cv), JSON.stringify(Object.assign({ cc: APP.name + " v" + APP.version }, st)));
+  return cardWrite(await canvasPng(cv), JSON.stringify(verStamp(st)));
 }
 async function encCardFor(title) {
   const cv = await encCoverCanvas(TABS, title);
@@ -1450,7 +1492,7 @@ const CARD_ACT = {
   },
   async dlCard() {
     try {
-      downloadBytes(fileBase(ST) + ".png", await cardFor(ST), "image/png");
+      downloadBytes(fileBase(ST) + verTag() + ".png", await cardFor(ST), "image/png");
     } catch (e) {
       note("Could not make the card: " + e.message);
     }
@@ -1459,7 +1501,7 @@ const CARD_ACT = {
     const t = await askText("A title for the encounter card (optional):", "");
     if (t === null) return;
     try {
-      downloadBytes((t || "encounter").replace(/[^\w-]+/g, "_") + ".png", await encCardFor(t), "image/png");
+      downloadBytes((t || "encounter").replace(/[^\w-]+/g, "_") + verTag() + ".png", await encCardFor(t), "image/png");
     } catch (e) {
       note("Could not make the card: " + e.message);
     }
@@ -1724,16 +1766,16 @@ const COMP_ACT = {
         COMP.note = n + " updated from " + tabName(ST) + ".";
       }
     } else if (what === "txt")
-      download(fileBase(s) + ".txt", textSheet(migrate(JSON.parse(JSON.stringify(s)))), "text/plain");
+      download(fileBase(s) + verTag() + ".txt", textSheet(migrate(JSON.parse(JSON.stringify(s)))), "text/plain");
     else if (what === "json")
-      download(
-        fileBase(s) + ".json",
-        JSON.stringify(Object.assign({ cc: APP.name + " v" + APP.version }, s), null, 1),
-        "application/json"
-      );
+      download(fileBase(s) + verTag() + ".json", JSON.stringify(verStamp(s), null, 1), "application/json");
     else if (what === "png")
       try {
-        downloadBytes(fileBase(s) + ".png", await cardFor(migrate(JSON.parse(JSON.stringify(s)))), "image/png");
+        downloadBytes(
+          fileBase(s) + verTag() + ".png",
+          await cardFor(migrate(JSON.parse(JSON.stringify(s)))),
+          "image/png"
+        );
       } catch (e) {
         note("Could not make the card: " + e.message);
       }
@@ -2040,6 +2082,7 @@ function stateOf(list, withEnc) {
   list.forEach(syncMark);
   const o = {
     v: 3,
+    ver: APP.version,
     at: Date.now(),
     from: { id: me.id, seq: me.seq },
     chars: list.map(st => {
@@ -2148,6 +2191,7 @@ function stateText(o) {
       (o.chars.length === 1 ? "" : "s") +
       (o.enc ? " + the encounter" : "") +
       (o.b ? " · in battle" : "") +
+      (o.ver ? " · v" + o.ver : "") +
       " · #" +
       o.from.id +
       "." +
@@ -2265,6 +2309,7 @@ async function stateRead(t) {
     o = {
       v: /^FH45 STATE 2\b/.test(lines[0]) ? 2 : 3,
       b: /· in battle\b/.test(lines[0]) ? 1 : undefined,
+      ver: (/ · v([\d.]+) · #/.exec(lines[0]) || [])[1],
       at: Date.now(),
       from: {
         id: m ? m[1] : "",
@@ -2781,6 +2826,7 @@ async function applyStateText(t) {
   } catch (e) {
     return note("Could not read that state: " + e.message);
   }
+  if (!(await verNewerOk(verOf(o.ver)))) return;
   return stateApply(o);
 }
 // a state as the settings say: readable text, or the short code (Automation settings)

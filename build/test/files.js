@@ -1454,6 +1454,58 @@ window.FILES_CHECK = async () => {
       [TABS.length, ENC.groups.length, TABS.filter(t => sideOf(t) === "Enemies").length, Object.values(ENC.rel).includes("Distant"), bad, isTransformed(by("Aurora Frost")), armorCovers(by("Slaver Lieutenant"), "Main Body") && armorCovers(by("Slaver Lieutenant"), "Left Arm") && armorCovers(by("Slaver Lieutenant"), "Right Arm"), ["Slaver Thug", "Slaver Thug 2", "Slaver Thug 3"].every(x => armorCovers(by(x), "Main Body") && armorCovers(by(x), "Right Arm"))]);
   });
 
+  // ---- v0.8.6.3: the version of the sheet in every export, and on import
+  await try_("ver.names", "", async () => {
+    fresh();
+    ST.id.name = "Ion";
+    ST.cc = "Fallen Heroine 4.5 Simulator v0.8.5.2"; // as an imported character carries it
+    const got = [], d0 = download, b0 = downloadBytes;
+    let json = "", enc = "", card = "";
+    download = (n, x) => { got.push(n); if (/^Ion.*json$/.test(n)) json = x; if (/^enc/.test(n)) enc = x; }; // eslint-disable-line no-global-assign
+    downloadBytes = (n, u) => { got.push(n); card = u; }; // eslint-disable-line no-global-assign
+    try {
+      ACT.exportJSON();
+      ACT.dlSheet();
+      await ACT.dlCard();
+      ACT.exportEncounter();
+    } finally {
+      download = d0; // eslint-disable-line no-global-assign
+      downloadBytes = b0; // eslint-disable-line no-global-assign
+    }
+    const v = "_v" + APP.version, cc = x => verOf(JSON.parse(x).cc) === APP.version;
+    eq("ver.names", "Every export has the version in its file name and in the file, the one it is exported from (not the one an imported character came with)",
+      [["Ion" + v + ".json", "Ion" + v + ".txt", "Ion" + v + ".png", "encounter" + v + ".json"], true, true, true],
+      [got, cc(json), cc(enc), cc(await cardRead(card))]);
+  });
+  await try_("ver.newer", "", async () => {
+    const ask1 = dlg, go = async (txt, yes) => {
+      fresh();
+      const said = [];
+      dlg = async m => { said.push(String(m)); return /^This was made in/.test(m) ? yes : true; }; // eslint-disable-line no-global-assign
+      try { await importAnyText(txt); } finally { dlg = ask1; } // eslint-disable-line no-global-assign
+      return [TABS.some(x => x.id.name === "Ion"), said.some(m => /^This was made in v99\.1\.0 and you have/.test(m)), (said.map(m => /Made in v([\d.]+)/.exec(m)).filter(Boolean)[0] || [])[1] || ""];
+    };
+    const s = newState();
+    s.id.name = "Ion";
+    const js = v => JSON.stringify(Object.assign({}, s, v ? { cc: "Fallen Heroine 4.5 Simulator v" + v } : {}));
+    const tx = v => textSheet(s).replace("v" + APP.version, "v" + v);
+    eq("ver.newer", "Importing says the version a file was made in; a newer one than the sheet's asks first (Cancel imports nothing), an older one or one without a version doesn't",
+      [[true, false, "0.8.5.2"], [true, false, ""], [true, true, "99.1.0"], [false, true, ""], [true, false, "0.8.5.2"], [false, true, ""], [true, true, "99.1.0"]],
+      [await go(js("0.8.5.2"), true), await go(js(""), true), await go(js("99.1.0"), true), await go(js("99.1.0"), false), await go(tx("0.8.5.2"), true), await go(tx("99.1.0"), false), await go(JSON.stringify({ encounter: true, cc: "x v99.1.0", tabs: [s], enc: {} }), true)]);
+    eq("ver.cmp", "Versions compare part by part, not as text", [true, true, true, 0], [verCmp("0.8.10.0", "0.8.9.9") > 0, verCmp("0.8.6", "0.8.6.1") < 0, verCmp("1.0", "0.9.9.9") > 0, verCmp("0.8.6", "0.8.6.0")]);
+  });
+  await try_("ver.state", "", async () => {
+    fresh();
+    ST.id.name = "Ion";
+    const o = stateOf([ST], false), text = stateText(o), code = await stateCode(o), old = text.replace(" · v" + APP.version, "");
+    const ask1 = dlg, said = [];
+    const run = async x => { said.length = 0; ST.cur.pp = 7; dlg = async m => { said.push(m); return !/^This was made in/.test(m); }; try { await importAnyText(x); } finally { dlg = ask1; } return [ST.cur.pp, said.some(m => /^This was made in/.test(m))]; }; // eslint-disable-line no-global-assign
+    const r = [(await stateRead(text)).ver, (await stateRead(code)).ver, (await stateRead(old)).ver, (await stateRead(text)).from.seq === o.from.seq, (await stateRead(old)).chars.length];
+    eq("ver.state", "A state names the version it was made in, as text and as a code; one without it is still read; a newer one asks first",
+      [[APP.version, APP.version, null, true, 1], [7, true], [0, false]],
+      [r, await run(text.replace("v" + APP.version, "v99.1.0")), await run(text)]);
+  });
+
   dlg = dlg0; // eslint-disable-line no-global-assign
   TABS.length = 0;
   ENC = { groups: [], rel: {} };

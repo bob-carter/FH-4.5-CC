@@ -1277,11 +1277,7 @@ const ACT = {
     showConfirm("Copy added", tabName(ST) + " opened in a new tab");
   },
   exportJSON() {
-    download(
-      (ST.id.name || "character").replace(/[^\w-]+/g, "_") + ".json",
-      JSON.stringify(Object.assign({ cc: APP.name + " v" + APP.version }, ST), null, 1),
-      "application/json"
-    );
+    download(fileBase(ST) + verTag() + ".json", JSON.stringify(verStamp(ST), null, 1), "application/json");
   },
   showVersion() {
     $("#modal").innerHTML =
@@ -1362,6 +1358,8 @@ async function importChars(t) {
     note("Could not read that file: " + e.message);
     return;
   }
+  const made = verMade(d); // charfile.js: the version it was exported with
+  if (!(await verNewerOk(made))) return;
   // pictures are redrawn (charfile.js): whatever else the file held goes; one that won't open is dropped
   {
     const n = await importPictures(L);
@@ -1433,6 +1431,7 @@ async function importChars(t) {
   const ok = L.map(slotPut).filter(Boolean),
     one = L.length === 1;
   const msg = [
+    made ? "Made in v" + made + (made === APP.version ? " (this version)." : "; you have v" + APP.version + ".") : "",
     fixed,
     ok.length
       ? (one ? ok[0] + " was saved" : ok.length + " characters were saved") +

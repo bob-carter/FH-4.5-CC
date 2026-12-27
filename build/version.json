@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.6.2",
+  "version": "0.8.6.3",
   "changelog": [
+    {
+      "v": "0.8.6.3",
+      "date": "2026-12-27",
+      "notes": [
+        "Exports name the version they were made in: character and encounter files have it in the file name (Ion_v0.8.6.3.json), and state exports carry it too.",
+        "Importing says which version a file was made in, and asks first when it is newer than this sheet. Older files are brought up to date as before.",
+        "An imported character exported again names the version it is exported from. It kept the one it first came with."
+      ]
+    },
     {
       "v": "0.8.6.2",
       "date": "2026-12-27",
