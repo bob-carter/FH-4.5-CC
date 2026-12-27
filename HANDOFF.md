@@ -35,6 +35,7 @@ Everything below this section is history. ARCHITECTURE.md is the map of the code
 
 **Not committed**
 - Made for the user, who hasn't said whether to commit them: `imports/Heroines and Villains/` (11), `imports/Lyrical Aces/` (8), `imports/Ion/Ion.json` (the user's own character, remade from an old text sheet; they chose this build over their Ion2.json), `imports/Blaze Phoenix/Blaze_Phoenix.json` (the user's heroine, from their own file, with gear and Traits added).
+- Finished plans and proposals moved to `docs/archive/` (2026-12-27): CHANGES-SINCE-CHECK, CLAIM-CHECK-PLAN, GAP-CHECK-PLAN, FLAVOUR-REVIEW, IMPORT-EXPORT-PROPOSAL, ITEM-MODS-PROPOSAL, MANUAL-LIST, ROLL-SYNC-PROPOSAL, TELEPATHY-PROPOSAL. Older notes and code comments still use the bare file names.
 - Here before, leave alone: DW-UPGRADE-SWEEP.md, build/test/backups/, tools/v14-block.js, tools/v15-block.js, imports/Slaver Triad/Slaver_Lieutenant.png.
 
 **Noticed, not raised with the user yet**
