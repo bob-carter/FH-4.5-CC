@@ -54582,5 +54582,21 @@
    "b": "Items",
    "q": "Mundane | Item ID and Extra Physical Damage Doubled."
   }
+ ],
+ "v859.boomWeight": [
+  {
+   "b": "Items",
+   "q": "The Weight of the Explosive is Multiplied depending on how large the Explosion can become upon detonation."
+  }
+ ],
+ "v859.conjPlain": [
+  {
+   "b": "Magic",
+   "q": "Only its Era can be chosen."
+  },
+  {
+   "b": "Items",
+   "q": "Each individual piece of Ammo can be given a Physical Trait or Imbued with a Pure Elemental."
+  }
  ]
 }

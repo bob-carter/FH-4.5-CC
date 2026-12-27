@@ -2244,8 +2244,8 @@ const boomOf = st => {
 };
 // Blast Radius (Items, Explosive Crash): Tiny one body part; Small every body part of one character; Medium every character in a
 // group, every body part; Large the group and the characters Far from it; Massive everyone
-const boomRadius = o =>
-  ((tierOf(BYKEY[o.key], o, 2) || [""])[0].match(/^(Tiny|Small|Medium|Large|Massive)/) || [, "Tiny"])[1];
+const boomRadius = (o, e) =>
+  ((tierOf(e || BYKEY[o.key], o, 2) || [""])[0].match(/^(Tiny|Small|Medium|Large|Massive)/) || [, "Tiny"])[1];
 const boomLabel = o =>
   itemName(o) +
   " · " +
@@ -2266,6 +2266,10 @@ const boomDmg = o => {
 const boomWide = o => /Medium|Large|Massive/.test((tierOf(BYKEY[o.key], o, 2) || [""])[0]);
 REG("Explosive Crash", {
   order: 5,
+  // "The Weight of the Explosive is Multiplied depending on how large the Explosion can become": Tiny ×1 … Massive ×5
+  item: {
+    weightX: (o, e) => 1 + Math.max(0, ["Tiny", "Small", "Medium", "Large", "Massive"].indexOf(boomRadius(o, e)))
+  },
   proficiency: ["Unaffected by their own Explosives.", "Any Explosive they equip explodes after 1 Turn."],
   // Damage: Physical (one guaranteed Physical Status Effect of choice) or Magical (one Pure or Corrupted Elemental imbued)
   itemUI: (st, o, i) =>
@@ -2493,8 +2497,10 @@ REG("Special Ammo", {
     (ipState(st).pro.has("Special Ammo")
       ? `<label class="inline">Per Attack ${num(`items.${i}.volley`, o.volley || 1, "s", 'min="1"')}</label>`
       : "") +
-    `<label class="inline">Imbued ${sel(`items.${i}.ammoEl`, [["", "none"]].concat(AMMO_EL.map(n => [n, n])), o.ammoEl || "", 'style="width:auto"')}</label>` +
-    (o.ammoEl
+    (o.vanish
+      ? ""
+      : `<label class="inline">Imbued ${sel(`items.${i}.ammoEl`, [["", "none"]].concat(AMMO_EL.map(n => [n, n])), o.ammoEl || "", 'style="width:auto"')}</label>`) +
+    (o.ammoEl || o.vanish
       ? ""
       : `<label class="inline">Trait ${sel(`items.${i}.ammoTr`, [["", "none"]].concat(AMMO_TR.map(n => [n, n])), o.ammoTr || "", 'style="width:auto"')}</label>`),
   // "Each individual piece of Ammo can be … Imbued with a Pure Elemental": a Ranged Attack firing it carries that Elemental
@@ -2520,6 +2526,10 @@ REG("Special Ammo", {
     return "Special Ammo (Energy) still Equipped is useless after the Rest: thrown away";
   },
   sync(st, o) {
+    if (o.vanish) {
+      delete o.ammoTr; // Armory Creation: "Only its Era can be chosen"
+      delete o.ammoEl;
+    }
     if (o.ammoEl && o.ammoTr) delete o.ammoTr; // one or the other
   },
   afterRoll(st, o) {

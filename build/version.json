@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.5.8",
+  "version": "0.8.5.9",
   "changelog": [
+    {
+      "v": "0.8.5.9",
+      "date": "2026-12-27",
+      "notes": [
+        "An Explosive's Weight is multiplied by its Blast Radius: Tiny ×1, Small ×2, Medium ×3, Large ×4, Massive ×5. It counted as ×1 whatever its radius.",
+        "Ammo made with Armory Creation can't be given a Trait or an Elemental: only its Era can be chosen. The row no longer offers them."
+      ]
+    },
     {
       "v": "0.8.5.8",
       "date": "2026-12-26",

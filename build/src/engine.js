@@ -881,6 +881,7 @@ function itemProps(e, o) {
     const m = meta.match(/Weight: (\w+)/);
     w = m ? (WEIGHTS[m[1]] ?? 0) : 0;
   }
+  if (o && itemRec(e).weightX) w *= itemRec(e).weightX(o, e); // Explosives: by Blast Radius
   if (o && o.shroom) [w, od] = [0, 1]; // a Mushroom Piece (Funny Funga): Feathery, OD 1/1
   if (o && o.dollW != null) w = o.dollW; // a Living Doll: half of their WC
   if (o && o.pod && o.podOD != null) od = o.podOD | 0; // Piece of Divine (Ascension): OD Based On Max SP

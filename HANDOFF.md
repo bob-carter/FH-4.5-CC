@@ -1,10 +1,10 @@
 # Fallen Heroine 4.5 Simulator — Handoff
 
-## Start here (v0.8.5.8, 2026-12-26)
+## Start here (v0.8.5.9, 2026-12-27)
 
 Everything below this section is history. ARCHITECTURE.md is the map of the code; PARTIAL-BUILDOUT-PLAN.md has one line per version.
 
-**State.** v0.8.5.8 is built, checked, committed and zipped. Claims ledger: 0 gaps. Partial table: 0 rows. Nothing is in progress; the user picks what's next. Recent work is the interface, from the user's feedback while building characters.
+**State.** v0.8.5.9 is built, checked, committed and zipped. Claims ledger: 0 gaps. Partial table: 0 rows. Nothing is in progress; the user picks what's next. Recent work is the interface, from the user's feedback while building characters.
 
 **Built in the last session**
 
@@ -18,6 +18,7 @@ Everything below this section is history. ARCHITECTURE.md is the map of the code
 | 0.8.5.6 | Fixes from a sample fight (Ion against the Slavers): Double Cast once per roll (`p.grp` + `p.rollN`), free actions spent at 0 AP, Attack Order for one roll and without the Defeated (`next` with flag `nextTurns`), the lasso as a Grapple Roll (`lassoRec`, `P.lasso`, `lassoFar`), `castLimbBlock`, `apAhead` |
 | 0.8.5.7 | `apStop` (rollgate.js): in battle, a roll the AP left can't pay for is stopped. `ruleFree` is on by default (`all.autoV` turns it on once for older saves); chance stops use `rollAnyway()`, a Disabled reaction is `rxAnyway` |
 | 0.8.5.8 | Ammo damage: `AMMO_EPD` reads the piece's own tier (materialized: `tierSet`), `ammoIn` / `ammoElsewhere` keep it to the weapon it is loaded in, `ammoShots` counts a volley for Reload too; Armory Creation sets the Ammo's Era. Mundane (Ideal) EPD is in the wielder's total |
+| 0.8.5.9 | Explosives: Weight × Blast Radius (`item.weightX(o, e)`, read by `itemProps`); materialized Ammo (`vanish`) takes no Trait or Elemental |
 
 **Each version:** patch (Node or Edit, never Python) → `version.json` with changelog → `node build/build.js` → play the change in the real sheet at 1280 and 390 px → rule check in `build/test/rules.js` with its source in `rule-sources.json` → `npm run check` (5 to 6 min, in the background) → `plan.js` → commit → zip → send the zip and pictures.
 
