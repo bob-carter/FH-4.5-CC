@@ -1885,9 +1885,10 @@ function compute(st) {
       hydraAP = tP.filter(p => hpOf(p.n) > 0).length * (terrMaw(st) ? 2 : 1);
   }
   if (hasDW)
-    for (const w of Object.values(st.cur.dwAdj || {}))
+    for (const [slot, w] of Object.entries(st.cur.dwAdj || {}))
       ["MM", "MR"].forEach(
-        k => w[k] && add(k, w[k], "Dedicated Warrior: " + k + " kept static through a Transformation")
+        k =>
+          w[k] && dwHeld(st, slot) && add(k, w[k], "Dedicated Warrior: " + k + " kept static through a Transformation")
       );
   const T = totals(C.contrib);
   const SS = statsFrom(T);

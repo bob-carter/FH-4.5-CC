@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.6.3",
+  "version": "0.8.6.4",
   "changelog": [
+    {
+      "v": "0.8.6.4",
+      "date": "2026-12-27",
+      "notes": [
+        "Dedicated Warrior with Henshin or Magical Girl Transformation: outside battle, each state's own Characteristics count for its MM and MR as picked. Switching states while building could cancel a Breast's MM or add a Pussy's MR twice. In battle, transforming still leaves MM and MR as they were. Characters already affected are right again."
+      ]
+    },
     {
       "v": "0.8.6.3",
       "date": "2026-12-27",

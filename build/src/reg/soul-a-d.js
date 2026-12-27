@@ -925,9 +925,11 @@ function dwFreeCast(st) {
   }
 }
 // a Transformation (change) that mustn't change a Dedicated Warrior's MM or MR: what it changed is kept in cur.dwAdj[slot] and taken
-// back in compute. dwDrop: the Transformation is undone
+// back in compute. dwDrop: the Transformation is undone. A form (Henshin, Magical Girl) counts only in battle (dwHeld): "static ... during
+// the game", and outside one its state is being built, where every pick has to count as it is
+const dwHeld = (st, slot) => slot !== "form" || !!st.cur.inBattle;
 function dwKeep(st, slot, change) {
-  const on = !!regRule(st, "dwUpgrades"),
+  const on = dwHeld(st, slot) && !!regRule(st, "dwUpgrades"),
     at = () => {
       const c = compute(st);
       return { MM: c.g("MM").add, MR: c.g("MR").add };
