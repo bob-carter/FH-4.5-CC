@@ -618,16 +618,18 @@ REG("Poppet", {
       h +=
         sel(`items.${i}.ppPart`, P, P.includes(o.ppPart) ? o.ppPart : "Main Body", 'style="width:auto"') +
         num(`items.${i}.ppN`, o.ppN || 5, "s");
-    } else if (s && act === "lewd")
+    } else if (s && act === "lewd") {
+      // Hide zones missing from the Poppet's subject. GK
+      const zones = Object.keys(ZONENAME)
+        .filter(z => ["O", "B", "N", "A", "P", "CT", "CK"].includes(z) && zoneAvailable(s, z))
+        .map(z => [z, ZONENAME[z]]);
       h += sel(
         `items.${i}.ppZone`,
-        Object.keys(ZONENAME)
-          .filter(z => ["O", "B", "N", "A", "P", "CT", "CK"].includes(z))
-          .map(z => [z, ZONENAME[z]]),
-        o.ppZone || "B",
+        zones,
+        zones.some(([z]) => z === o.ppZone) ? o.ppZone : zones[0][0],
         'style="width:auto"'
       );
-    else if (s && act === "vio")
+    } else if (s && act === "vio")
       h += sel(`items.${i}.ppHole`, ["Oral", "Pussy", "Ass"], o.ppHole || "Pussy", 'style="width:auto"');
     else if (s && act === "fluid")
       h += sel(

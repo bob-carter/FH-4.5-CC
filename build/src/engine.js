@@ -605,6 +605,8 @@ function migrate(s) {
   if (!s.uid) s.uid = uid();
   if (!Array.isArray(s.incoming)) s.incoming = [];
   if (Array.isArray(s.chars)) tentMigrate(s);
+  // Keep saved Breast picks off while No Breasts is on. GK
+  syncNoBreastsChars(s);
   return s;
 }
 
@@ -946,6 +948,8 @@ const DW_STATIC = ["Amorphous Blob", "Cybernetics", "Magical Girl Transformation
 
 // ======================= COMPUTE =======================
 function compute(st) {
+  // Make sure disabled Breast picks stay off before computing. GK
+  syncNoBreastsChars(st);
   const C = {
     contrib: [],
     flags: {},
@@ -2058,6 +2062,24 @@ const ZONE_PART = {
   NE: "Stomach",
   TAIL: "Hips"
 };
+// No Breasts removes Breast/Nipple zones and temporarily disables their Characteristics. GK
+const breastZone = z => z === "B" || z === "N";
+const breastCharacteristic = e => e && e.b === "Body" && (e.g === "Breast" || e.g === "Nipples");
+// Save active Breast/Nipple Characteristics while No Breasts is on, then restore them later. GK
+function syncNoBreastsChars(st) {
+  if (!st || !Array.isArray(st.chars)) return;
+  st.chars.forEach(o => {
+    const breast = breastCharacteristic(BYKEY[o.key]);
+    if (st.id && st.id.noBreasts && breast) {
+      if (!Object.prototype.hasOwnProperty.call(o, "noBreastsRestore")) o.noBreastsRestore = o.on !== false;
+      o.on = false;
+    } else if (Object.prototype.hasOwnProperty.call(o, "noBreastsRestore")) {
+      o.on = o.noBreastsRestore === true;
+      delete o.noBreastsRestore;
+    }
+  });
+}
+const zoneAvailable = (st, z) => !(breastZone(z) && st && st.id && st.id.noBreasts);
 // erogenous zones used for a roll ("Using body part"): picking one applies that zone's roll modifiers (Lips "Full": Lewd (Oral) +4)
 const USE_ZONE = { Cock: "CK", Mouth: "O", Pussy: "P", Ass: "A", Breasts: "B" };
 // the zone mods a roll made with this part takes: a Tentacle's are its "Tentacle …" mods (LEW@TENT and the like)
@@ -2065,10 +2087,7 @@ const useZone = part => USE_ZONE[part] || (/^Tentacle( \d+)?$/.test(part || "") 
 const ZONE_ROLLS = ["LEW", "VIO", "CUR"];
 function zoneUseParts(st, C) {
   const g = st.id.genitals;
-  return [
-    ["Mouth", "Mouth (Oral)"],
-    ["Breasts", "Breasts"]
-  ]
+  return [["Mouth", "Mouth (Oral)"], ...(zoneAvailable(st, "B") ? [["Breasts", "Breasts"]] : [])]
     .concat(g === "Pussy" || g === "Both" ? [["Pussy", "Pussy"]] : [], [["Ass", "Ass"]])
     .map(([v, l]) => {
       const p = v !== "Mouth" && C.cov.parts[ZONE_PART[USE_ZONE[v]]];

@@ -325,21 +325,34 @@ const gazeNoDmg = (n, txt) => {
 REG("The Look", {
   ability: {
     once: "turn",
-    ui: () =>
-      pickTab(nearOf(ST).filter(gazeOk), "Near character who can see them") +
-      " " +
-      sel(
-        "",
-        ["NE", "O", "B", "N", "A", "P", "CT", "CK"].map(z => [z, ZONENAME[z]]),
-        "NE",
-        'class="abil-in" data-in="z" style="width:auto"'
-      ),
+    ui: () => {
+      // Offer only zones present on at least one eligible target. GK
+      const targets = nearOf(ST).filter(gazeOk),
+        zones = ["NE", "O", "B", "N", "A", "P", "CT", "CK"].filter(
+          z => !targets.length || targets.some(t => zoneAvailable(t, z))
+        );
+      return (
+        pickTab(targets, "Near character who can see them") +
+        " " +
+        sel(
+          "",
+          zones.map(z => [z, ZONENAME[z]]),
+          "NE",
+          'class="abil-in" data-in="z" style="width:auto"'
+        )
+      );
+    },
     use: i => {
       const t = tabOf(i.t),
         z = i.z || "NE";
       if (!t) return false;
       if (!gazeOk(t)) {
         note(tabName(t) + " is immune (Headless or Blind Savant).");
+        return false;
+      }
+      // Do not prompt for an unavailable Breast or Nipple zone. GK
+      if (!zoneAvailable(t, z)) {
+        note(tabName(t) + " has no Breasts.");
         return false;
       }
       if (z !== "NE" && zoneCovered(t, z)) {

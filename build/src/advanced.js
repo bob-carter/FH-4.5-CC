@@ -558,7 +558,9 @@ function cyReqOK(st, g) {
   const gen = st.id.genitals;
   if (g.req === "pussy") return gen === "Pussy" || gen === "Both";
   if (g.req === "cock") return gen === "Cock" || gen === "Both";
-  if (g.req === "breast") return st.chars.some(o => BYKEY[o.key] && BYKEY[o.key].g === "Breast");
+  // Disabled Breast picks don't meet a Breast requirement. GK
+  if (g.req === "breast")
+    return !st.id.noBreasts && st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === "Breast");
   return hasName(st, g.req);
 }
 function cyHosts(g, parts) {

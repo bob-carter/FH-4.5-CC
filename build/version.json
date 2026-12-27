@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.6.0",
+  "version": "0.8.6.1",
   "changelog": [
+    {
+      "v": "0.8.6.1",
+      "date": "2026-12-27",
+      "notes": [
+        "No Breasts works through the whole sheet (by Bob Carter): Breast and Nipple Characteristics switch off while it is on and come back as they were when it is turned off, and Breast and Nipple zones can't be rolled with, Targeted or picked. It only stopped one Item before.",
+        "Text Sheet: its draft is ready before the page first shows it (by Bob Carter)."
+      ]
+    },
     {
       "v": "0.8.6.0",
       "date": "2026-12-27",

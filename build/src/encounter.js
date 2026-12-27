@@ -550,6 +550,7 @@ function hordeControls(mode) {
         2 * u.idx,
         "Also Penetrate"
       );
+    // Hide extra Horde zones the target does not have. GK
     if (R.type === "LEW")
       h += box(
         "roll.hZones",
@@ -563,7 +564,7 @@ function hordeControls(mode) {
           ["N", "Nipples"],
           ["CT", "Clit"],
           ["NE", "Non-Erotic"]
-        ].filter(([z]) => z !== (R.vsZone || "P") && !zoneBlock(t, "LEW", z)),
+        ].filter(([z]) => z !== (R.vsZone || "P") && zoneAvailable(t, z) && !zoneBlock(t, "LEW", z)),
         (HORDE_LEW[u.size] || 2) - 1,
         "Also the zones"
       );
@@ -851,6 +852,8 @@ function lewdPart(tC, z) {
 // flags nipT / clitT change the threshold). Returns why it can't, or "".
 function zoneBlock(t, type, z) {
   if (type !== "LEW" && type !== "VIO") return "";
+  // Refuse Breast and Nipple targets when the target has No Breasts. GK
+  if (!zoneAvailable(t, z)) return "No Breasts";
   {
     const sy = symZone(t, type, z); // Cryptoid Symbiont
     if (sy) return sy;
@@ -1462,9 +1465,10 @@ function hordeExtras(P, t) {
     return hordeOn(R.hZones, 2 * u.idx)
       .filter(z => z !== P.zone && ["O", "P", "A"].includes(z))
       .map(z => cp({ zone: z }, "also " + (ZONENAME[z] || z)));
+  // Ignore saved extra zones that the target does not have. GK
   if (P.type === "LEW")
     return hordeOn(R.hZones, (HORDE_LEW[u.size] || 2) - 1)
-      .filter(z => z !== P.zone)
+      .filter(z => z !== P.zone && zoneAvailable(t, z))
       .map(z => cp({ zone: z, part: lewdPart(tC, z) }, "also " + (ZONENAME[z] || z)));
   if (P.type === "CUR")
     return Array.from({ length: Math.min(+R.hCurses || 0, HORDE_CUR[u.size] || 1) }, (x, i) =>
@@ -1785,7 +1789,11 @@ function sendIncoming(info) {
       }
     }
     {
-      const zb = !multi && !(rod && rod.rods.includes(t)) && zoneBlock(t, type, R.vsZone || "P");
+      // Block stale Breast targets even in multi-target rolls. GK
+      const zb =
+        (type === "LEW" || type === "VIO") && !zoneAvailable(t, R.vsZone || "P")
+          ? "No Breasts"
+          : !multi && !(rod && rod.rods.includes(t)) && zoneBlock(t, type, R.vsZone || "P");
       if (zb) {
         immune.push(tabName(t) + " (" + zb + ")");
         return;

@@ -27,7 +27,15 @@ const bwUi = kind => {
 // Non-Human kind and each kind of Item by itself
 const bwCatOf = e => e.b + "|" + e.g + (e.s && (e.g === "Non-Human" || e.b === "Item") ? "|" + e.s : "");
 const bwEntries = {
-  chars: () => E.filter(e => (e.b === "Body" || e.b === "Soul") && !genLock(ST, e) && !entryDeny(ST, e)),
+  // Hide Breast and Nipple Characteristics from Intimate when No Breasts is on. GK
+  chars: () =>
+    E.filter(
+      e =>
+        (e.b === "Body" || e.b === "Soul") &&
+        !(ST.id.noBreasts && breastCharacteristic(e)) &&
+        !genLock(ST, e) &&
+        !entryDeny(ST, e)
+    ),
   traits: () => E.filter(e => /^(Physical|Magic|BCTrait)$/.test(e.b) && !entryDeny(ST, e)),
   items: () => E.filter(e => e.b === "Item" && !entryDeny(ST, e)),
   bc: () => ["Curse", "Blessing"].flatMap(b => E.filter(e => e.b === b)),

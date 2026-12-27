@@ -175,6 +175,8 @@ const curseForced = (st, n, ctx) => curseAct(st, n, ctx, "forced");
 function sensAs(st, zone, extra, label, times) {
   const anima = ST.cur.sensAnima; // every one of these rolls comes from an Anima Imbued action
   delete ST.cur.sensAnima;
+  // Do not prompt for a Breast or Nipple roll when the target has No Breasts. GK
+  if (!zoneAvailable(st, zone)) return label + ": no Breasts";
   if (st !== ST) {
     st.prompts.push({
       id: uid(),

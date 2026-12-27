@@ -1257,10 +1257,17 @@ function tcSSDRollUI(st, rtype) {
   if (rtype !== "LEW" && rtype !== "VIO") return "";
   const L = (st.items || []).filter(o => o.ppTab && SSD_FORMS[o.ppForm] && o.eq && !o.dropped && tabOf(o.ppTab));
   if (!L.length) return "";
+  // The doll cannot choose zones its character does not have. GK
   const o = tcSSDUsed(st),
+    t = o && tabOf(o.ppTab),
+    zones = SSD_ZONES.filter(([z]) => !t || zoneAvailable(t, z)),
     z =
       o && !(rtype === "VIO" && o.ppForm === "dildo")
-        ? `<div><label>Its body part</label>${sel("roll.ssdZone", rtype === "VIO" ? SSD_ZONES.slice(0, 3) : SSD_ZONES, st.roll.ssdZone || "P")}</div>`
+        ? `<div><label>Its body part</label>${sel(
+            "roll.ssdZone",
+            rtype === "VIO" ? zones.slice(0, 3) : zones,
+            zones.some(([zone]) => zone === st.roll.ssdZone) ? st.roll.ssdZone : zones[0][0]
+          )}</div>`
         : "";
   return (
     `<div><label>Sex Doll</label>${sel(
@@ -1278,6 +1285,8 @@ function tcSSDSent(st, key) {
   const t = tabOf(o.ppTab),
     z = key === "VIO" && o.ppForm === "dildo" ? "CK" : st.roll.ssdZone || "P",
     zn = (/^[AEIOU]/.test(ZONENAME[z] || z) ? "an " : "a ") + (ZONENAME[z] || z);
+  // Skip the prompt if a saved doll zone is unavailable. GK
+  if (!zoneAvailable(t, z)) return tabName(t) + ": no Breasts";
   (t.prompts = t.prompts || []).push({
     id: uid(),
     title: "Sentient Sex Doll",

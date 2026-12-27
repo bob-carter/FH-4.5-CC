@@ -18,7 +18,10 @@ function anySecOf(st) {
   return s;
 }
 function genLock(st, e) {
-  if (e.b !== "Body" || !GEN_GATE[e.g]) return "";
+  if (e.b !== "Body") return "";
+  // No Breasts also locks Breast and Nipple Characteristics without removing them. GK
+  if (st.id.noBreasts && breastCharacteristic(e)) return "No Breasts";
+  if (!GEN_GATE[e.g]) return "";
   const g = st.id.genitals;
   if (!GEN_GATE[e.g].includes(g))
     return "Needs " + (GEN_GATE[e.g][0] === "Pussy" ? "a Pussy" : "a Cock") + " (Genitals: " + g + ")";
@@ -36,7 +39,10 @@ function genLock(st, e) {
 }
 const REQ_SPECIAL = {
   cock: st => st.id.genitals === "Cock" || st.id.genitals === "Both",
-  breast: st => st.chars.some(o => BYKEY[o.key] && BYKEY[o.key].g === "Breast" && BYKEY[o.key].s === "Main"),
+  // Don't let disabled Breast picks count for this requirement. GK
+  breast: st =>
+    !st.id.noBreasts &&
+    st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === "Breast" && BYKEY[o.key].s === "Main"),
   personality: st => st.chars.some(o => BYKEY[o.key] && BYKEY[o.key].g === "Personality" && BYKEY[o.key].s === "Main"),
   elem3: st => elemOwned(st) >= 3, // Tri Elemental Mastery
   elem6: st => elemOwned(st) >= 6, // Arc-en-Ciel

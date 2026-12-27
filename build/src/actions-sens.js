@@ -40,6 +40,12 @@ function orgasmAfter(total) {
   }
 }
 function doSensRoll(extra, label) {
+  // Stop a stale Breast or Nipple selection before rolling. GK
+  if (!zoneAvailable(ST, ST.roll.zone || "P")) {
+    delete ST.cur.sensAnima;
+    note("This character has no Breasts.");
+    return;
+  }
   SENS_CTX++;
   try {
     return sensRollRaw(extra, label);

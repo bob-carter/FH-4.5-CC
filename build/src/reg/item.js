@@ -377,11 +377,15 @@ REG("Challenge Badge", {
   item: { noAim: (st, o) => !!o.eq },
   itemUI: (st, o, i) => {
     const b = BADGES[o.tier | 0];
-    if (b === "Squirm")
+    if (b === "Squirm") {
+      // Hide unavailable zones and leave an old choice inactive. GK
+      const zones = SQUIRM_Z.filter(([z]) => zoneAvailable(st, z)),
+        zone = zones.some(([z]) => z === o.sqZone) ? o.sqZone : "";
       return (
-        `<label class="inline">Squirm on ${sel(`items.${i}.sqZone`, [["", "— pick —"]].concat(SQUIRM_Z), o.sqZone || "", 'style="width:auto"')}</label>` +
+        `<label class="inline">Squirm on ${sel(`items.${i}.sqZone`, [["", "— pick —"]].concat(zones), zone, 'style="width:auto"')}</label>` +
         `<label class="inline">penalty ${num(`items.${i}.sqPen`, o.sqPen | 0, "xs")}</label>`
       );
+    }
     if (b === "Stay Pure" && (o.vLost || []).length)
       return `<span class="tiny muted">Max MM lost to: ${esc(o.vLost.map(n => VIRG_LOST[n][0] + " " + VIRG_LOST[n][1] + "%").join(", "))}</span>`;
     return "";
@@ -420,7 +424,8 @@ REG("Challenge Badge", {
         "Stay Pure: Max MM ×" + Math.round(f * 100) / 100 + " (" + o.vLost.map(n => VIRG_LOST[n][0]).join(", ") + ")"
       ]);
     }
-    if (b === "Squirm" && o.sqZone && Math.abs(+o.sqPen || 0))
+    // Ignore a saved Breast penalty until that zone is available again. GK
+    if (b === "Squirm" && o.sqZone && zoneAvailable(st, o.sqZone) && Math.abs(+o.sqPen || 0))
       L.push(["SEN_" + o.sqZone, -Math.abs(+o.sqPen | 0), "Squirm (Challenge Badge)"]);
     return L;
   },

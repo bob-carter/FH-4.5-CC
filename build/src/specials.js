@@ -109,20 +109,20 @@ function srControls(sr) {
       srKey(sr)
     )}</div>`;
   if (sr.ui) h += sr.ui();
-  if (sr.zoneSel)
-    h += `<div><label>Their body part</label>${sel(
-      "roll.vsZone",
-      [
-        ["B", "Breasts"],
-        ["A", "Ass"],
-        ["P", "Pussy"],
-        ["CK", "Cock"],
-        ["N", "Nipples"],
-        ["CT", "Clit"],
-        ["NE", "Non-Erotic"]
-      ],
-      ST.roll.vsZone || "B"
-    )}</div>`;
+  if (sr.zoneSel) {
+    // Hide unavailable zones and replace a saved one. GK
+    const zones = [
+      ["B", "Breasts"],
+      ["A", "Ass"],
+      ["P", "Pussy"],
+      ["CK", "Cock"],
+      ["N", "Nipples"],
+      ["CT", "Clit"],
+      ["NE", "Non-Erotic"]
+    ].filter(([z]) => zoneAvailable(ST, z));
+    if (!zoneAvailable(ST, ST.roll.vsZone)) ST.roll.vsZone = "A";
+    h += `<div><label>Their body part</label>${sel("roll.vsZone", zones, ST.roll.vsZone || "B")}</div>`;
+  }
   const b = srBlock(sr);
   const facts = [
     sr.def ? (sr.def.length ? "defended with " + sr.def.map(k => RNAME[k]).join(" or ") : "can't be defended") : "",
@@ -394,6 +394,8 @@ function corrCast(key) {
 // the Zones of t an Offensive Roll reaches when it Targets All Exposed Body Parts (Oral, Breast, Nipples, Ass, Pussy, Clit, Cock)
 const exposedZones = (t, type) =>
   ["O", "B", "N", "A", "P", "CT", "CK"].filter(z => {
+    // Multi-zone effects skip Breast and Nipple zones the target does not have. GK
+    if (!zoneAvailable(t, z)) return false;
     const g = t.id.genitals;
     if ("P CT CK".split(" ").includes(z) && g === "None") return false;
     if ((z === "P" || z === "CT") && g === "Cock") return false;

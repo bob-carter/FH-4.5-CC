@@ -36,6 +36,8 @@ function apFollow(st) {
   };
 }
 function commit() {
+  // Sync Breast picks on every sheet before saving or rendering. GK
+  TABS.forEach(syncNoBreastsChars);
   CURSE_ONE.clear();
   advHooks();
   sonSync(ST);
@@ -141,6 +143,18 @@ function afterBind(path, val) {
     if (m) lvlSPMark(ST, +m[1]);
   }
   if (/^enemy\.(horde|members)$|^id\.type$/.test(path)) hordeHPRescale(ST);
+  if (path === "id.noBreasts") {
+    syncNoBreastsChars(ST);
+    if (val) {
+      // Clear current Breast selections when No Breasts is enabled. GK
+      if (ST.roll.part === "Breasts") ST.roll.part = "";
+      if (!zoneAvailable(ST, ST.roll.zone)) ST.roll.zone = "P";
+      if (ST.roll.vs === TAB_ID(ST) && !zoneAvailable(ST, ST.roll.vsZone)) ST.roll.vsZone = "A";
+    }
+  } else if (/^chars\.\d+\.on$/.test(path) && ST.id.noBreasts) {
+    // Keep a Breast Characteristic disabled while No Breasts is on. GK
+    syncNoBreastsChars(ST);
+  }
   if (path === "id.type") {
     if (val !== "Enemy") {
       ST.cur.corrAdj = ST.cur.corrAdj || 0;

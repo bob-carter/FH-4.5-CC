@@ -1,10 +1,10 @@
 # Fallen Heroine 4.5 Simulator — Handoff
 
-## Start here (v0.8.6.0, 2026-12-27)
+## Start here (v0.8.6.1, 2026-12-27)
 
 The sections below are reference that still applies. The older history (session notes up to v0.6.4.21, the version history, old gap lists) is in `docs/archive/HANDOFF-HISTORY.md`, moved 2026-12-27. ARCHITECTURE.md is the map of the code; PARTIAL-BUILDOUT-PLAN.md has one line per version.
 
-**State.** v0.8.6.0 is built, checked, committed and zipped. Claims ledger: 0 gaps. Partial table: 0 rows. Nothing is in progress; the user picks what's next. Recent work is the interface, from the user's feedback while building characters.
+**State.** v0.8.6.1 is built, checked, committed, zipped and on GitHub (public, reixivt-create/FH-4.5-CC, `main`). Claims ledger: 0 gaps. Partial table: 0 rows. Nothing is in progress; the user picks what's next. Recent work is the interface, from the user's feedback while building characters.
 
 **Built in the last session**
 
@@ -20,6 +20,9 @@ The sections below are reference that still applies. The older history (session 
 | 0.8.5.8 | Ammo damage: `AMMO_EPD` reads the piece's own tier (materialized: `tierSet`), `ammoIn` / `ammoElsewhere` keep it to the weapon it is loaded in, `ammoShots` counts a volley for Reload too; Armory Creation sets the Ammo's Era. Mundane (Ideal) EPD is in the wielder's total |
 | 0.8.5.9 | Explosives: Weight × Blast Radius (`item.weightX(o, e)`, read by `itemProps`); materialized Ammo (`vanish`) takes no Trait or Elemental |
 | 0.8.6.0 | Mana Barrier (Resonate / Refined Gold) is immune to Armor Piercing Blow in play: its `targeted` runs at order 20.5, after the Trait; `P.apbX` = doubled by it, `P.apbWas` = what else already let the Attack past. `refinedRaw` also reads item-given Refined Gold |
+| 0.8.6.1 | Pull request 1 (Bob Carter): No Breasts through the whole sheet: `syncNoBreastsChars` (off and restored, `o.noBreastsRestore`), `zoneAvailable(st, zone)` in engine.js. A new list of zones to pick from should filter by `zoneAvailable` |
+
+**GitHub (since 2026-12-27).** Push only when the user asks, fetch first, never force. The imports/ character folders listed below stay out unless the user says so. A pull request that edits the built HTML: compare it with the version it started from, move the changes into `build/src`, rebuild, and commit with the pull request as second parent so GitHub marks it merged.
 
 **Each version:** patch (Node or Edit, never Python) → `version.json` with changelog → `node build/build.js` → play the change in the real sheet at 1280 and 390 px → rule check in `build/test/rules.js` with its source in `rule-sources.json` → `npm run check` (5 to 6 min, in the background) → `plan.js` → commit → zip → send the zip and pictures.
 
@@ -57,7 +60,7 @@ A single self-contained HTML **character sheet + character creator + encounter t
 - Preview: this folder's `.claude/launch.json` has "sheet" (port 8765, this folder) and "tests" (8766). If the session's working directory is the old folder, its launch.json has "sheet v0.5.4" (port 8767, serves this folder).
 
 **Standing user instructions**
-- **Don't push to GitHub** ("Forget about pushing to GitHub for now and save locally. Keep sending .zips."). Commit locally only; when the stop hook asks to push, say briefly that pushing is on hold. After each sub-phase / version, zip the working tree and send it (below).
+- **GitHub:** push only when the user asks (see "Start here"). After each version, zip the built sheet and send it.
 - One version per phase; prompt only where a choice changes mechanics; GM / narrative calls stay rule text; readings that need the rules author go in `RULES-FOR-CLARIFICATION.md` (Open table, above "## Settled").
 
 **Pitfalls seen in 7a**
@@ -94,10 +97,10 @@ Moved to **ARCHITECTURE.md** (v0.7.193.0), which the build keeps complete: every
 - **When to run the full check (user's rule, 2026-10-23):** small changes and bugfixes are logged in `CHANGES-SINCE-CHECK.md` instead (no full goldens run, no HANDOFF update). Run all four checks when building a new version number or when asked; then move the log's entries into this file and clear it.
 
 ## User preferences
-- The project is local only: never mention GitHub, pushing or pull requests (user, 2026-10-28). Releases are a local commit plus the project zip and the itch.io zip.
+- Releases are a commit plus the itch.io zip; the user decides when to push to GitHub (since 2026-12-27).
 - Wants features implemented end-to-end and verified in the browser, with a concise summary of what changed and any interpretation calls.
 - Prefers compact UI, in-page dialogs, and automation of rules where possible, with manual override. UI changes must stay compact and readable at many widths: small cards side by side in the wrapping grids, checked at desktop, 768 px and 375 px.
 - **Versioning:** a new version number only when asked, or once per registry phase while that plan ran; `node build/bump.js "notes"` before the first build of the version.
 
 ## Prompt for a new session
-> You are continuing work on **Fallen Heroine 4.5 Simulator**, a single-file HTML character sheet, creator and encounter tool for the Fallen Heroine 4.5 TTRPG. Read "Start here" at the top of `HANDOFF.md` first (current version, steps for each version, tools, traps), then `ARCHITECTURE.md` for the code. Never edit `Fallen Heroine 4.5 Simulator.html` directly: change `build/src` and run `node build/build.js`. The rule text is `build/raw/gdoc/rulebook.txt`. The project is local only. Then ask the user what to work on.
+> You are continuing work on **Fallen Heroine 4.5 Simulator**, a single-file HTML character sheet, creator and encounter tool for the Fallen Heroine 4.5 TTRPG. Read "Start here" at the top of `HANDOFF.md` first (current version, steps for each version, tools, traps), then `ARCHITECTURE.md` for the code. Never edit `Fallen Heroine 4.5 Simulator.html` directly: change `build/src` and run `node build/build.js`. The rule text is `build/raw/gdoc/rulebook.txt`. Push to GitHub only when the user asks. Then ask the user what to work on.

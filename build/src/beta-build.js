@@ -95,11 +95,12 @@ function bbIdentity() {
     ["Both", "both charts"],
     ["None", "no genitals"]
   ];
+  // No Breasts turns off Breast and Nipple picks until switched back on. GK
   let h = `<div class="bbgrid2"><div>${picHTML()}</div><div class="bbfields">
     <label>Name ${txt("id.name", ST.id.name)}</label><label>Player ${txt("id.player", ST.id.player)}</label></div></div>
    <div class="bblbl">Character type</div><div class="bbchips">${types.map(([v, s]) => bbChip("id.type", v, v, t === v, s)).join("")}</div>
    <div class="bblbl">Genitals <span class="muted">· chooses the Sensitivity chart${hasHenshin(ST) ? " · " + esc(formName(ST)) + " only" : ""}</span></div><div class="bbchips">${gen.map(([v, s]) => bbChip("id.genitals", v, v, ST.id.genitals === v, s)).join("")}</div>
-   <div class="bbtoggles">${t === "Villain" || t === "Distinguished" ? chk("id.heroineDice", ST.id.heroineDice, "Use the Heroine dice rules") : ""}${chk("id.curseApp", !!ST.id.curseApp, "Curse Application: offer a Curse Roll after a top-20% Attack, Lewd or Violate lands")}${chk("id.noBreasts", !!ST.id.noBreasts, "No Breasts (immune to effects that need them)")}</div>`;
+   <div class="bbtoggles">${t === "Villain" || t === "Distinguished" ? chk("id.heroineDice", ST.id.heroineDice, "Use the Heroine dice rules") : ""}${chk("id.curseApp", !!ST.id.curseApp, "Curse Application: offer a Curse Roll after a top-20% Attack, Lewd or Violate lands")}${chk("id.noBreasts", !!ST.id.noBreasts, "No Breasts (disables Breast/Nipple Characteristics and restores them when turned off)")}</div>`;
   if (isE) {
     const ec = ENEMY[ST.enemy.cat] || ENEMY.Devil,
       u = hordeUnit(ST.enemy.members || 1);
@@ -369,10 +370,12 @@ function bbAboutHTML(e, o) {
 }
 // the row's ⋯ menu: by hand (when the entry has automation), Move up, Add another; and its ✕
 function bbMenu(kind, i, o, e) {
+  // Don't offer more Breast picks while No Breasts is on. GK
+  const noBreasts = kind === "chars" && ST.id.noBreasts && breastCharacteristic(e);
   const hand = regActs(REGS[e.n])
     ? `<label class="bbswr" data-tip="${tip(HAND_TIP)}"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.manual" ${o.manual ? "checked" : ""}><span></span></span><span>Handle by hand</span></label>`
     : "";
-  return `<details class="bbmenu"><summary class="sm" aria-label="More for ${esc(e.n)}" title="More">⋯</summary><div class="bbmenup">${hand}<button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1" ${i ? "" : "disabled"}>↑ Move up</button>${e.s === "Main" || kind === "bc" ? "" : `<button class="sm" data-a="bwAdd" data-k="${kind}" data-v="${esc(e.key)}" title="For an entry that can be taken more than once">+ Add another</button>`}</div></details>${bbX(kind, i, e.n)}`;
+  return `<details class="bbmenu"><summary class="sm" aria-label="More for ${esc(e.n)}" title="More">⋯</summary><div class="bbmenup">${hand}<button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1" ${i ? "" : "disabled"}>↑ Move up</button>${e.s === "Main" || kind === "bc" || noBreasts ? "" : `<button class="sm" data-a="bwAdd" data-k="${kind}" data-v="${esc(e.key)}" title="For an entry that can be taken more than once">+ Add another</button>`}</div></details>${bbX(kind, i, e.n)}`;
 }
 // the row's ✕: removes the entry at once (Automation "Confirm before removing an entry" asks first)
 const bbX = (kind, i, n) =>
@@ -382,14 +385,16 @@ function bbOwnRow(kind, o, i) {
   const e = BYKEY[o.key];
   if (!e)
     return `<div class="bbrow"><span class="badline">Unknown entry ${esc(o.key)}</span><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕</button></div>`;
-  const w = reqCheck(e),
+  // Keep the saved pick visible, but lock its On switch. GK
+  const noBreasts = kind === "chars" && ST.id.noBreasts && breastCharacteristic(e),
+    w = reqCheck(e),
     off = o.on === false,
     rk = kind + ":" + o.key,
     open = !!RO[rk],
     ctl = open ? bbEntryControls(kind, i, o, e) : "";
   const mods = entryModChips(e, o),
     noMods = /No fixed modifiers/.test(mods);
-  return `<div class="bbrow bk-${esc(String(e.b || "").toLowerCase())}${off ? " off" : ""}${open ? " open" : ""}" id="bbr-${esc(rk.replace(/[^\w-]/g, "_"))}" data-rt="${esc(rk)}"><div class="bbrh"><button class="bbrt" data-a="bbRowTog" data-k="${esc(rk)}" aria-expanded="${open}" title="${open ? "Fold" : "Unfold: options and rule text"}"><span class="bbrcar" aria-hidden="true"></span><span class="bbrn"><b>${esc(e.n)}</b><span class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}${o.by ? " · given by " + esc(o.by) : ""}${o.free ? " · free" : ""}${o.manual ? " · by hand" : ""}</span></span></button>${implChip(e, 1)}${bbAsks(kind, o, e) ? `<span class="bptag warn">${bbAsks(kind, o, e)}</span>` : ""}${w.length && !open ? `<span class="bptag warn" title="${esc(w.join(" · "))}">⚠ ${w.length}</span>` : ""}<span class="bbract"><label class="bbswl"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.on" ${off ? "" : "checked"} aria-label="${esc(e.n)} on"><span></span></span>On</label>${bbMenu(kind, i, o, e)}</span></div>
+  return `<div class="bbrow bk-${esc(String(e.b || "").toLowerCase())}${off ? " off" : ""}${open ? " open" : ""}" id="bbr-${esc(rk.replace(/[^\w-]/g, "_"))}" data-rt="${esc(rk)}"><div class="bbrh"><button class="bbrt" data-a="bbRowTog" data-k="${esc(rk)}" aria-expanded="${open}" title="${open ? "Fold" : "Unfold: options and rule text"}"><span class="bbrcar" aria-hidden="true"></span><span class="bbrn"><b>${esc(e.n)}</b><span class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}${o.by ? " · given by " + esc(o.by) : ""}${o.free ? " · free" : ""}${o.manual ? " · by hand" : ""}${o.noBreastsRestore != null ? " · inactive: No Breasts" : ""}</span></span></button>${implChip(e, 1)}${bbAsks(kind, o, e) ? `<span class="bptag warn">${bbAsks(kind, o, e)}</span>` : ""}${w.length && !open ? `<span class="bptag warn" title="${esc(w.join(" · "))}">⚠ ${w.length}</span>` : ""}<span class="bbract"><label class="bbswl"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.on" ${off ? "" : "checked"} ${noBreasts ? 'disabled title="Disabled while No Breasts is on"' : ""} aria-label="${esc(e.n)} on"><span></span></span>On</label>${bbMenu(kind, i, o, e)}</span></div>
        ${
          open
            ? `${bbWarnHTML(kind, w)}${bbAsks(kind, o, e) === "Needs a choice" ? `<div class="bbwarn">Pick one of the options below, or <button class="bplink" data-a="bbAskOk" data-v="${esc(o.id)}">keep it as it is</button></div>` : ""}${bbAboutHTML(e, o)}${noMods ? "" : `<div class="bbmods">${mods}</div>`}${ctl ? `<div class="bbctl">${ctl}</div>` : ""}${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}

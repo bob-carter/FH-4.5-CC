@@ -54610,5 +54610,17 @@
    "b": "Curses",
    "q": "All Soul Characteristics they possess have been Improved."
   }
+ ],
+ "v861.noBreastsChars": [
+  {
+   "r": "No Breasts switches every Breast and Nipple Characteristic off while it is on and restores them when it is turned off; those zones can't be used or Targeted (Bob Carter's pull request 1, accepted by the user).",
+   "d": "2026-12-27"
+  }
+ ],
+ "v861.noBreastsZones": [
+  {
+   "r": "No Breasts switches every Breast and Nipple Characteristic off while it is on and restores them when it is turned off; those zones can't be used or Targeted (Bob Carter's pull request 1, accepted by the user).",
+   "d": "2026-12-27"
+  }
  ]
 }

@@ -80,8 +80,9 @@ function num(bind, val, cls, attrs) {
 function txt(bind, val, attrs) {
   return `<input type="text" data-bind="${bind}" value="${esc(val ?? "")}" ${attrs || ""}>`;
 }
-function chk(bind, val, label) {
-  return `<label class="inline"><input type="checkbox" data-bind="${bind}" ${val ? "checked" : ""}>${esc(label || "")}</label>`;
+// Let a checkbox take extra options like disabled. GK
+function chk(bind, val, label, attrs) {
+  return `<label class="inline"><input type="checkbox" data-bind="${bind}" ${val ? "checked" : ""}${attrs ? " " + attrs : ""}>${esc(label || "")}</label>`;
 }
 function sec(id, title, hint, body) {
   return `<details class="sec" data-sec="${id}" ${openOf(ST)[id] ? "open" : ""}><summary>${title}<span class="hint">${hint || ""}</span></summary><div class="body">${body}</div></details>`;
@@ -472,6 +473,8 @@ function renderS2() {
   })();
   if (srUse) R.part = srUse;
   else if (dsdPart(ST)) R.part = dsdPart(ST); // the Double-Sided Dildo in both: their Pussies do the Violating (reg/item-expendables.js)
+  // Clear a saved Breast source while No Breasts is on. GK
+  if (!zoneAvailable(ST, "B") && R.part === "Breasts") R.part = "";
   const usingParts = C.parts
     .filter(p => !/Main Body|Head/.test(p.n) || /Head/.test(p.n))
     .map(p => [
@@ -680,6 +683,8 @@ function renderS2() {
     h += `${typeRow}${spellBits ? `<div class="row" style="margin-top:8px">${spellBits}</div>` : ""}${notes}${vsControls()}${rollBtn}${result}
    <details class="more" data-a="rollMore" ${ST.ui.rollMore ? "open" : ""}><summary>More ▾ <span class="muted">target · zone · dice override · corruption · situational</span></summary><div class="row" style="margin-top:6px">${tgtZone}</div><div class="row" style="margin-top:6px">${diceRow}</div></details>`;
   // sensitivity
+  // Replace a saved Breast or Nipple Sensitivity zone and hide both options. GK
+  if (!zoneAvailable(ST, R.zone)) R.zone = "P";
   const zone = R.zone || "P";
   const cp = clothPenaltyFor(C, zone);
   const hole = holeFor(zone);
@@ -694,7 +699,7 @@ function renderS2() {
     ["P", "Pussy"],
     ["CT", "Clit"],
     ["CK", "Cock"]
-  ];
+  ].filter(([z]) => zoneAvailable(ST, z));
   if (C.parts.some(p => /Tail/.test(p.n))) zoneOpts.push(["TAIL", "Tail"]);
   if (C.flags.earZone) zoneOpts.push(["EARS", "Ears"]);
   if (C.parts.some(p => p.n === "Snake Body")) zoneOpts.push(["SNAKE", "Snake Body"]);

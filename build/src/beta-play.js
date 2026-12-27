@@ -1068,6 +1068,8 @@ function bpTargets(s) {
       .concat(R.type === "LEW" ? lewdZonesOf(t) : [])
       .filter(([z]) => !zoneBlock(t, R.type, z) && (!hz || z === hz.zone))
       .filter(([z]) => bpHasZone(t, z));
+    if (!Z.some(([z]) => z === R.vsZone))
+      R.vsZone = Z.some(([z]) => z === "P") ? "P" : Z.some(([z]) => z === "O") ? "O" : (Z[0] || [""])[0];
     // the figure greys out and the Zones sit where they are on the body; Non-Erotic beside the heading
     const zon = R.vsZone || "P",
       za = z => `data-a="bpSet" data-k="vsZone" data-v="${z}"`,
@@ -1242,7 +1244,8 @@ function bpSensZones(s) {
   if (C.flags.earZone) Z.push(["EARS", "Ears"]);
   if (C.parts.some(p => p.n === "Snake Body")) Z.push(["SNAKE", "Snake Body"]);
   if (C.parts.some(p => /Tentacle/.test(p.n))) Z.push(["TENT", "Tentacle"]);
-  return Z;
+  // Keep unavailable Breast and Nipple zones out of the body figure. GK
+  return Z.filter(([z]) => zoneAvailable(s, z));
 }
 function bpSens(s) {
   const R = s.roll,
@@ -1425,7 +1428,10 @@ const BP_ZROWS = [
 // the figure draws only the genitals the character has (id.genitals: Pussy, Cock or Both)
 function bpHasZone(t, z) {
   const g = (t.id && t.id.genitals) || "Pussy";
-  return z === "CK" ? g === "Cock" || g === "Both" : z === "P" || z === "CT" ? g !== "Cock" : true;
+  // Do not draw a selectable Breast or Nipple zone for this target. GK
+  return (
+    zoneAvailable(t, z) && (z === "CK" ? g === "Cock" || g === "Both" : z === "P" || z === "CT" ? g !== "Cock" : true)
+  );
 }
 const BP_ZEXTRA = { TAIL: /Tail/, TENT: /Tentacle/, SNAKE: /^Snake Body$/ };
 const bpIc = d => `<svg class="bpic" viewBox="0 0 12 12" aria-hidden="true">${d}</svg>`;
@@ -2369,5 +2375,7 @@ document.addEventListener(
 );
 
 // boot drew the classic layout before the beta files ran (this is the last of them): draw the beta one now
+// Create text-sheet drafts before this first render can read them. GK
+const TX_DRAFT = {};
 BETA_READY = true;
 if (betaOn() && TABS.length) render();

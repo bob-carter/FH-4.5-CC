@@ -585,8 +585,11 @@ REG("Fulgur: Corrupted", {
     land: p => {
       if (p.elecAll) {
         // electrified Water: "Effects for All Body Parts are Activated" (reg/terrain.js)
+        // Skip Breast zones when this character has No Breasts. GK
         const g = ST.id.genitals,
-          Z = ["B", "N", "A"].concat(g === "Cock" ? ["CK"] : g === "Both" ? ["P", "CT", "CK"] : ["P", "CT"]);
+          Z = ["B", "N", "A"]
+            .concat(g === "Cock" ? ["CK"] : g === "Both" ? ["P", "CT", "CK"] : ["P", "CT"])
+            .filter(q => zoneAvailable(ST, q));
         return Z.map(q => IMBUE["Fulgur: Corrupted"].land(Object.assign({}, p, { elecAll: 0, zone: q }))).join(" · ");
       }
       const v = p.dmgPot | 0,
@@ -1098,8 +1101,12 @@ const HEAT_ZONES = [
 REG("Heated", {
   order: 30,
   rollUI(st, o, rtype, ts, R) {
-    if (ts && ts.name === "Heated")
-      return `<div style="flex-basis:100%"><label>Heated body parts</label><div class="flex" style="gap:8px">${HEAT_ZONES.map(([z, l]) => chk("roll.heat." + z, !!(R.heat || {})[z], l)).join("")}</div></div>`;
+    if (ts && ts.name === "Heated") {
+      // Hide unavailable zones for the selected targets. GK
+      const targets = rollTargets(),
+        zones = HEAT_ZONES.filter(([z]) => !targets.length || targets.some(t => zoneAvailable(t, z)));
+      return `<div style="flex-basis:100%"><label>Heated body parts</label><div class="flex" style="gap:8px">${zones.map(([z, l]) => chk("roll.heat." + z, !!(R.heat || {})[z], l)).join("")}</div></div>`;
+    }
   },
   always: {
     // Heated wears off the body part that just rolled, and ends with the battle
@@ -1118,8 +1125,12 @@ REG("Heated", {
     }
   },
   spellFx: (t, x) => {
-    const v = 10 * (tierIx(t) + 1);
-    const Z = HEAT_ZONES.map(z => z[0]).filter(z => (ST.roll.heat || {})[z]);
+    const v = 10 * (tierIx(t) + 1),
+      selected = HEAT_ZONES.map(z => z[0]).filter(z => (ST.roll.heat || {})[z]),
+      Z = selected.filter(z => zoneAvailable(x.target, z));
+    // Do not fall back to another zone when all saved choices are unavailable. GK
+    if (selected.length && !Z.length)
+      return { sustained: false, mods: {}, flags: {}, note: "No effect: the selected zones aren't present." };
     if (!Z.length) Z.push("P");
     x.target.temps = (x.target.temps || []).filter(e => {
       if (!(e.flags && e.flags.heated)) return true;

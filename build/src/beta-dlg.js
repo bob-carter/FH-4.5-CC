@@ -10,7 +10,6 @@ const bSwitch = (attrs, on, label, sub) =>
 // ---------------------------------------------------------------- TEXT SHEET
 // a toolbar (view, Copy, Download, Import, Print), the sheet in a readable panel, Read / Edit; an edit is applied through the
 // character import (which asks whether to replace the character or add a copy) after a summary of what changes
-const TX_DRAFT = {};
 function txPage() {
   const v = sheetView(),
     id = TAB_ID(ST),
