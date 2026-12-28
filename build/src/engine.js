@@ -944,7 +944,6 @@ const apPartLost = (st, P, hpOf, need) => {
 const AP_ONLY = {};
 // Max Total HP: every Body Part's Max HP, or the one pool they share (a Duplicate, an Apparition)
 const hpSum = c => (c.hpPool ? c.maxOf("Main Body") : c.parts.reduce((a, p) => a + (c.maxOf(p.n) | 0), 0));
-const DW_STATIC = ["Amorphous Blob", "Cybernetics", "Magical Girl Transformation", "Vibrancy"];
 
 // ======================= COMPUTE =======================
 function compute(st) {
@@ -1187,8 +1186,6 @@ function compute(st) {
     scanRx = !!scan && !!scan.by && (st.roll || {})._scanFrom === scan.by;
   let curBody = false;
   const combed = typeof fxFlag === "function" && !!fxFlag(st, "hairEvaFree"); // Comb: no Evasion Penalty from Hair
-  const dwAside = [];
-  C.dwRaw = { MM: 0, MR: 0 };
   const add = (key, v, src, extra) => {
     if (combed && key === "EVA@H" && v < 0) return;
     if (!v && v !== 0) return;
@@ -1200,15 +1197,8 @@ function compute(st) {
       (!p.op || p.op === "+" ? +v > 0 : p.op === "*" && +v > 1)
     )
       return;
-    const z = curTent && p.z === "TENT" ? "PART:" + curTent : p.z,
-      c = Object.assign({ k: p.k, z, op: p.op, v: +v, src }, curIt ? { it: curIt } : {}, extra || {});
-    // Dedicated Warrior: "Their MM or MR will remain static regardless of the changes made by" these "during the game": in battle they
-    // are set aside (dwAside) for what they gave when it was noted (cur.dwHold, reg/soul-a-d.js dwHold). The Shapeshifters: cur.dwAdj
-    if (hasDW && (p.k === "MM" || p.k === "MR") && DW_STATIC.some(n => (src || "").startsWith(n))) {
-      if (!p.op || p.op === "+") C.dwRaw[p.k] += +v;
-      if (st.cur.inBattle) return void dwAside.push(c);
-    }
-    C.contrib.push(c);
+    const z = curTent && p.z === "TENT" ? "PART:" + curTent : p.z;
+    C.contrib.push(Object.assign({ k: p.k, z, op: p.op, v: +v, src }, curIt ? { it: curIt } : {}, extra || {}));
   };
   const multiT = !!tentMulti(st);
   const fpend = []; // pending formulas
@@ -1890,15 +1880,6 @@ function compute(st) {
     if (abom && (abom[0].tier | 0) === 1 && tP.length)
       hydraAP = tP.filter(p => hpOf(p.n) > 0).length * (terrMaw(st) ? 2 : 1);
   }
-  if (hasDW && st.cur.inBattle) {
-    const H = (st.cur.dwHold || {})[dwStateKey(st)] || { MM: 0, MR: 0 };
-    ["MM", "MR"].forEach(k => {
-      if (C.dwRaw[k] === H[k])
-        C.contrib.push(...dwAside.filter(c => c.k === k)); // unchanged: under their own names
-      else if (H[k])
-        C.contrib.push({ k, z: "", op: "+", v: H[k], src: "Dedicated Warrior: " + k + " kept static in battle" });
-    });
-  }
   if (hasDW)
     for (const [slot, w] of Object.entries(st.cur.dwAdj || {}))
       ["MM", "MR"].forEach(
@@ -1918,6 +1899,7 @@ function compute(st) {
   if (C.hpCap) SS.HP = C.hpCap.total;
   C.T = T;
   C.stats = SS;
+  if (hasDW) dwLockStats(st, C);
   C.totalHPmax = totalHPmax;
   C.totalHP = totalHP;
   C.maxOf = maxOf;

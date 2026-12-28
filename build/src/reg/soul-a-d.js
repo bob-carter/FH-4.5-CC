@@ -943,16 +943,32 @@ function dwKeep(st, slot, change) {
   }
   return r;
 }
-// "Their MM or MR will remain static regardless of the changes made by ... during the game": while a character is built, DW_STATIC's MM
-// and MR (engine.js) count like any other. In battle they stay what they were at its start, or when a state was first transformed into:
-// cur.dwHold {state: {MM, MR}}, none = 0, read by compute. So Magical Girl Disabled in battle changes neither (user ruling 2026-12-27)
+// "Their MM or MR will remain static regardless of the changes made by ... during the game": while a character is built everything counts.
+// In battle both are locked, whatever would change them, the entries the rule doesn't name included (user ruling 2026-12-28): cur.dwLock
+// {state: {MM, MR}}, noted when the battle starts and when a state is first transformed into (what it was built with, without the
+// effects on them). Decarabia's Switch (cur.blur) moves the stats themselves, so it isn't held back
 const dwStateKey = st => (st.forms && st.forms.active) || "base";
-function dwHold(st, start) {
-  if (start) delete st.cur.dwHold;
-  const k = dwStateKey(st);
-  if (!st.cur.inBattle || !regRule(st, "dwUpgrades") || (st.cur.dwHold && st.cur.dwHold[k])) return;
-  const r = compute(st).dwRaw;
-  if (r.MM || r.MR) (st.cur.dwHold = st.cur.dwHold || {})[k] = { MM: r.MM, MR: r.MR };
+const dwLockOf = st => (st.cur.inBattle && !st.cur.blur && (st.cur.dwLock || {})[dwStateKey(st)]) || null;
+function dwLockNote(st, start) {
+  if (start) delete st.cur.dwLock;
+  if (!st.cur.inBattle || !regRule(st, "dwUpgrades") || (st.cur.dwLock && st.cur.dwLock[dwStateKey(st)])) return;
+  const temps = st.temps;
+  if (!start) st.temps = [];
+  const s = compute(st).stats;
+  st.temps = temps;
+  (st.cur.dwLock = st.cur.dwLock || {})[dwStateKey(st)] = { MM: s.MM, MR: s.MR };
+}
+// compute: the locked values in place of what the sheet adds up to (once for what is worked out from them, once after the caps slots)
+function dwLockStats(st, C) {
+  const L = dwLockOf(st);
+  if (!L || (C.stats.MM === L.MM && C.stats.MR === L.MR)) return;
+  ["MM", "MR"].forEach(k => {
+    if (C.stats[k] === L[k]) return;
+    C.stats[k] = L[k];
+    const x = { k, z: "", op: "+", v: L[k], src: "Dedicated Warrior: " + k + " locked in battle" };
+    C.T[k] = { add: L[k], mul: 0, div: 0, zero: false, list: [x], mrPct: 0 };
+    if (k === "MM") delete C.T.MMbase;
+  });
 }
 function dwDrop(st, slot, to) {
   const D = st.cur.dwAdj,
@@ -964,6 +980,10 @@ function dwDrop(st, slot, to) {
 REG("Dedicated Warrior", {
   order: 0, // explicit since v0.7.41.0: the default it always ran at
   rules: { dwUpgrades: 1, gemTransfer: 1 },
+  // gained in the middle of a battle, or a battle saved by an older version: locked from then on
+  sync(st) {
+    dwLockNote(st);
+  },
   // incapable of spending Mana: no Spells (nor Barriers, repairs, Curse removal or Mana Traits: manaBarred, reg/tech.js), unless Full
   // Mech runs with a Power Source or Power Armor runs
   // a Spell that costs no Mana spends none, so it is allowed ("incapable of spending Mana", Soul Characteristics; user ruling

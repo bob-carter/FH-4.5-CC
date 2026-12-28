@@ -1,7 +1,8 @@
-Full check: current v0.8.6.5 against HEAD (f6ed1af)
-Goldens: 2570 / 2570 match
-Interactions: 26 / 26 match
+Full check: current v0.8.6.6 against HEAD (2164dd4)
+Goldens: 2568 / 2570 match; 2 differ: Soul:Dedicated Warrior|H (battle start: state), Soul:Dedicated Warrior|E (battle start: state)
+Interactions: 25 / 26 match
+  body rules: setup state, sheets state, bound state, rolls state, turn state log
 Tables: identical (554 entries)
-Rules: 3870 / 3870 pass
+Rules: 3871 / 3871 pass
 Files: 75 / 75 pass
-PASSED in 338 s
+FAILED in 328 s

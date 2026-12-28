@@ -1178,6 +1178,7 @@ function evaHalfOf(p, k, t) {
     if (REG_N) {
       regFire("dice", st, C0.dice, C0);
       regFire("caps", st, C0);
+      if (regRule(st, "dwUpgrades")) dwLockStats(st, C0); // Dedicated Warrior (soul-a-d.js)
     }
     return C0;
   };

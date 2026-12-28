@@ -1025,10 +1025,11 @@ function endTurn() {
     notes.push("Mana Aura: " + given + " Mana to " + L.length + " ally/allies" + (L.length ? ", −1 AP" : ""));
   }
   const stunted = ST.status.some(x => x.name === "Stunted" || x.name === "Heartache"),
-    burn = ST.status.some(x => x.name === "Mana Burn");
+    dwL = regRule(ST, "dwUpgrades") && dwLockOf(ST), // MR locked in battle: nothing flips it
+    burn = !dwL && ST.status.some(x => x.name === "Mana Burn");
   if (!auto("turnMR")) {
   } else if (fxFlag(ST, "noMR")) notes.push("No Mana Recovery (" + fxFlag(ST, "noMR").name + ")");
-  else if (fxFlag(ST, "mrDrain") && s.MR > 0) {
+  else if (!dwL && fxFlag(ST, "mrDrain") && s.MR > 0) {
     // Virtual Illness on a Battery Bitch: "Their Positive MR is reversed, causing them to instead take a Mana Loss Once per Turn"
     const b = ST.cur.mm;
     ST.cur.mm = Math.max(0, b - s.MR);

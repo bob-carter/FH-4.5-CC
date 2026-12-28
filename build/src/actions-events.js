@@ -226,7 +226,7 @@ const ACT = {
     delete ST.cur.innocence;
     ST.cur.henshinUsed = false;
     if (isTransformed(ST)) formSwitch(ST, "base", "Battles start Untransformed");
-    dwHold(ST, 1);
+    dwLockNote(ST, 1);
     ST.cur.turn = 1;
     ST.cur.ap = C.stats.AP;
     {
@@ -257,7 +257,7 @@ const ACT = {
       if (c) log("Corruption", c.slice(3));
     }
     ST.cur.inBattle = false;
-    delete ST.cur.dwHold;
+    delete ST.cur.dwLock;
     sustainCancel(ST, null, "battle ended");
     ST.cur.fxCD = {};
     if (ST.cur.drained) {

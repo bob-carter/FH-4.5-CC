@@ -62,7 +62,6 @@ function formSwitch(st, id, why) {
   };
   go();
   dwDrop(st, "form"); // saved before v0.8.6.5
-  dwHold(st);
   // back to the Unpowered State (Henshin A Go Go Baby!): a Transformative Mech Suit drops out of Full Mech Mode
   if (id === "base" && regRule(st, "henshin")) {
     const m = mechRec(st);
@@ -83,6 +82,7 @@ function formSwitch(st, id, why) {
     st.status = st.status.filter(s => ["Pregnant", "Lactating"].includes(s.name));
     st.prompts = [];
   }
+  dwLockNote(st);
   st.log.unshift({
     title: (id === "base" ? "Reverted to " : "Transformed into ") + formName(st, id),
     body: (why || "") + (heal ? (why ? " · " : "") + "HP fully restored, all penalties removed" : ""),

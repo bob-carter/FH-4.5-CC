@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.6.5",
+  "version": "0.8.6.6",
   "changelog": [
+    {
+      "v": "0.8.6.6",
+      "date": "2026-12-28",
+      "notes": [
+        "Dedicated Warrior: MM and MR are locked in battle. Nothing changes them until it ends, the entries the rule doesn't name included (Embiggen, Miniaturize, Level Drain, Super Mode, Overclock, Mana Burn, Robe and the like). Transforming still gives the MM and MR that state was built with. Current Mana can still be spent by upkeep, lost and drained."
+      ]
+    },
     {
       "v": "0.8.6.5",
       "date": "2026-12-27",

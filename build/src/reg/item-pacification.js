@@ -940,7 +940,7 @@ REG("Crystal Butt Plug", {
   applied: {
     turnStart(w, r, by, notes) {
       const mr = computeFor(w).stats.MR | 0;
-      if (mr > 0) {
+      if (mr > 0 && !(regRule(w, "dwUpgrades") && dwLockOf(w))) {
         w.cur.mm = Math.max(0, w.cur.mm - 2 * mr);
         notes.push("Crystal Butt Plug: MR flipped (−" + 2 * mr + " Mana)");
       }
